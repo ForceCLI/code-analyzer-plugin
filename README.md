@@ -1,0 +1,80 @@
+# code-analyzer-plugin
+
+A Go port of [Salesforce Code Analyzer](https://github.com/forcedotcom/code-analyzer) 5.16.0 and of the [code-analyzer-core](https://github.com/forcedotcom/code-analyzer-core) packages it is built on, as a plugin for the sf-compatible mode of the [force CLI](https://github.com/ForceCLI/force). It provides the `sf code-analyzer` commands:
+
+| Command | What it does |
+|---|---|
+| `sf code-analyzer run` | Runs a selection of rules on a workspace and reports the violations as a table, as details, or in JSON, CSV, HTML, SARIF or XML files. `--severity-threshold` makes the command fail when a violation of that severity or worse is found. |
+| `sf code-analyzer rules` | Lists the rules a selection matches. |
+| `sf code-analyzer config` | Prints the configuration in effect, as a `code-analyzer.yml` file with descriptions of each field. |
+
+The plugin is one executable. It needs neither Node.js nor Python. The configuration file, rule selectors, suppression markers, flags, messages, output formats and exit statuses are those of Code Analyzer 5.16.0, so its documentation applies: <https://developer.salesforce.com/docs/platform/salesforce-code-analyzer/overview>.
+
+## Install
+
+```
+sf plugins install code-analyzer
+```
+
+`sf` here is the force CLI in sf-compatible mode (the `force` binary under the name `sf`, or `force --sf`). The name resolves to `ghcr.io/forcecli/sf-plugins/code-analyzer:latest`.
+
+To use a local build:
+
+```
+go build -o code-analyzer .
+sf plugins link ./code-analyzer
+```
+
+## Engines
+
+| Engine | Upstream | State in this port |
+|---|---|---|
+| `regex` | regex engine 0.40.0 | Ported. JavaScript regular expressions, including the custom rules of a configuration file, are evaluated with JavaScript semantics on UTF-16 code units. |
+| `retire-js` | retire-js engine 0.39.0 and retire 5.4.3 | Ported, with retire's matching code and the bundled vulnerability repository. |
+| `flow` | flow engine 0.41.0 and Flow Scanner 0.9.9 (Python) | Ported to Go; Python is not used. `python_command` is accepted and ignored. |
+| `apexguru` | ApexGuru engine 0.43.0 | Ported. Uses the org that force passes to the plugin (see below). |
+| `uibundle` | uibundle engine 0.2.0 | Ported. JavaScript and TypeScript are parsed with [skyfire](https://github.com/octoberswimmer/skyfire) in place of Babel. |
+| `sfge` | Salesforce Graph Engine (sfge engine 0.25.0) | Replaced by rules evaluated with `aer deduce`. Needs an [aer](https://aertest.com) whose `aer deduce` provides the code occurrence facts. One rule is exact, five are approximations, and ApexNullPointerException is not provided. See [engines/sfge/README.md](engines/sfge/README.md). |
+| `pmd`, `cpd` | PMD engine 0.46.0 (Java) | Not ported yet. |
+| `eslint` | ESLint engine 0.47.0 (Node.js) | Not ported yet. |
+
+A selector that names an engine that is not present selects no rules, as in upstream. `sf code-analyzer ast-dump` uses PMD and is not provided.
+
+## The Target Org Of ApexGuru
+
+`run` declares that it can use an org. force resolves `--target-org` (or the default org) and passes the instance URL and an access token to the plugin in the `SF_PLUGIN_*` environment variables described in force's `docs/sf-plugins.md`; the plugin does not read sf authorization files. The ApexGuru engine uses that org. When `engines.apexguru.target_org` in the configuration file names an org other than the one force passed, the engine reports an error that asks for `--target-org <name>` on the command line. Because force resolves the org for every `run`, a default org adds one request to the org at the start of each run, even when no ApexGuru rule is selected.
+
+## Differences From Upstream
+
+- Violations are reported in a fixed order. Upstream's order depends on which engine and which asynchronous file operation finishes first.
+- Error violations for an engine that failed carry the error message without a JavaScript stack trace.
+- Messages for malformed JSON or YAML configuration files come from Go's parsers after the same prefix as upstream.
+- Telemetry is not sent.
+- Help is printed without the colors of sf's theme file. The confirmation prompt of `config --output-file` for an existing file is a plain `(y/N)` question.
+
+Each package lists its own differences in detail:
+[engines/sfge/README.md](engines/sfge/README.md),
+[engines/flow/PORT_NOTES.md](engines/flow/PORT_NOTES.md),
+[cmd/PORT_CHECKLIST.md](cmd/PORT_CHECKLIST.md).
+
+## Development
+
+```
+go test ./...
+go build -o code-analyzer .
+./code-analyzer sf-plugin-manifest
+```
+
+When developing alongside force, create a local `go.work` (not committed):
+
+```
+go work init . ../force
+```
+
+The SFGE tests that run a real aer use `SFGE_AER_COMMAND` or `aer` on the path, and are skipped when that aer lacks the occurrence facts.
+
+Releases are published by the GitHub Actions workflow in `.github/workflows/publish.yml` when a `v*` tag is pushed. It builds the executable for Linux, macOS and Windows on amd64 and arm64 and publishes them with `force --sf plugins publish` to `ghcr.io/forcecli/sf-plugins/code-analyzer`.
+
+## License
+
+BSD-3-Clause, as upstream; see [LICENSE](LICENSE). Ported third-party code is listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

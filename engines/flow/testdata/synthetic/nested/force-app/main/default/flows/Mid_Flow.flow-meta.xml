@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <description>synthetic test flow</description>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>To_Leaf_One</targetReference>
+        </connector>
+    </start>
+    <subflows>
+        <name>To_Leaf_One</name>
+        <label>To Leaf One</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>To_Leaf_Two</targetReference>
+        </connector>
+        <flowName>Leaf_Flow</flowName>
+        <inputAssignments>
+            <name>leafIn</name>
+            <value>
+                <elementReference>midIn</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>To_Leaf_Two</name>
+        <label>To Leaf Two</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Mid_Pad</targetReference>
+        </connector>
+        <flowName>Leaf_Flow</flowName>
+        <inputAssignments>
+            <name>leafIn</name>
+            <value>
+                <elementReference>other</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <assignments>
+        <name>Mid_Pad</name>
+        <label>Mid Pad</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>other</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>midIn</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>To_Leaf_Three</targetReference>
+        </connector>
+    </assignments>
+    <subflows>
+        <name>To_Leaf_Three</name>
+        <label>To Leaf Three</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <flowName>Leaf_Flow</flowName>
+        <inputAssignments>
+            <name>leafIn</name>
+            <value>
+                <elementReference>other</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <variables>
+        <name>midIn</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>other</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <label>Mid Flow</label>
+    <processType>AutoLaunchedFlow</processType>
+    <status>Active</status>
+</Flow>

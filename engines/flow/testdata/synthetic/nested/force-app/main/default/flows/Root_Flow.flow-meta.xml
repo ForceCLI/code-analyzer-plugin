@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <description>synthetic test flow</description>
+    <screens>
+        <name>Ask</name>
+        <label>Ask</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>To_Mid</targetReference>
+        </connector>
+        <fields>
+            <name>answer</name>
+            <dataType>String</dataType>
+            <fieldText>Answer</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>true</isRequired>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Ask</targetReference>
+        </connector>
+    </start>
+    <subflows>
+        <name>To_Mid</name>
+        <label>To Mid</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <flowName>myns__Mid_Flow</flowName>
+        <inputAssignments>
+            <name>midIn</name>
+            <value>
+                <elementReference>answer</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <label>Root Flow</label>
+    <processType>Flow</processType>
+    <runInMode>SystemModeWithoutSharing</runInMode>
+    <status>Active</status>
+</Flow>

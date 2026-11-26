@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <description>synthetic test flow</description>
+    <recordUpdates>
+        <name>Child_Update</name>
+        <label>Child Update</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Child_Wait</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <stringValue>child</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Account</object>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Child_Update</targetReference>
+        </connector>
+    </start>
+    <waits>
+        <name>Child_Wait</name>
+        <label>Child Wait</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Default</defaultConnectorLabel>
+        <waitEvents>
+            <name>Child_Event</name>
+            <conditionLogic>and</conditionLogic>
+            <eventType>AlarmEvent</eventType>
+            <label>Child Event</label>
+        </waitEvents>
+    </waits>
+    <variables>
+        <name>recordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <label>Waiter Child</label>
+    <processType>AutoLaunchedFlow</processType>
+    <status>Active</status>
+</Flow>

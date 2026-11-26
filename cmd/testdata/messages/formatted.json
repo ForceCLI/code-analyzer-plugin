@@ -1,0 +1,188 @@
+[
+	{
+		"bundle": "progress-event-listener",
+		"key": "selection-spinner.in-progress-status",
+		"tokens": [
+			"retire-js, regex",
+			42,
+			3
+		],
+		"message": "Eligible engines: retire-js, regex; Completion: 42%; Elapsed time: 3s",
+		"messages": [
+			"Eligible engines: retire-js, regex; Completion: 42%; Elapsed time: 3s"
+		]
+	},
+	{
+		"bundle": "progress-event-listener",
+		"key": "execution-spinner.engine-progress",
+		"tokens": [
+			"regex",
+			50
+		],
+		"message": "- regex at 50% completion.",
+		"messages": [
+			"- regex at 50% completion."
+		]
+	},
+	{
+		"bundle": "progress-event-listener",
+		"key": "execution-spinner.engine-progress-with-message",
+		"tokens": [
+			"regex",
+			50,
+			"scanning"
+		],
+		"message": "- regex at 50% completion - scanning",
+		"messages": [
+			"- regex at 50% completion - scanning"
+		]
+	},
+	{
+		"bundle": "run-command",
+		"key": "error.invalid-severity-threshold",
+		"tokens": [
+			"9",
+			"[\"Critical\",\"High\",\"Moderate\",\"Low\",\"Info\",1,2,3,4,5]"
+		],
+		"message": "Expected --severity-threshold=9 to be one of: [\"Critical\",\"High\",\"Moderate\",\"Low\",\"Info\",1,2,3,4,5]",
+		"messages": [
+			"Expected --severity-threshold=9 to be one of: [\"Critical\",\"High\",\"Moderate\",\"Low\",\"Info\",1,2,3,4,5]"
+		]
+	},
+	{
+		"bundle": "run-action",
+		"key": "error.severity-threshold-exceeded",
+		"tokens": [
+			3,
+			"High"
+		],
+		"message": "3 violations met or exceeded the severity threshold of \"High\".",
+		"messages": [
+			"3 violations met or exceeded the severity threshold of \"High\"."
+		]
+	},
+	{
+		"bundle": "action-summary-viewer",
+		"key": "run-action.violations-total",
+		"tokens": [
+			12,
+			3
+		],
+		"message": "Found 12 violation(s) across 3 file(s):",
+		"messages": [
+			"Found 12 violation(s) across 3 file(s):"
+		]
+	},
+	{
+		"bundle": "action-summary-viewer",
+		"key": "run-action.violations-total",
+		"tokens": [
+			12
+		],
+		"message": "Found 12 violation(s) across %d file(s):",
+		"messages": [
+			"Found 12 violation(s) across %d file(s):"
+		]
+	},
+	{
+		"bundle": "action-summary-viewer",
+		"key": "run-action.violations-total",
+		"tokens": [],
+		"message": "Found %d violation(s) across %d file(s):",
+		"messages": [
+			"Found %d violation(s) across %d file(s):"
+		]
+	},
+	{
+		"bundle": "action-summary-viewer",
+		"key": "run-action.violations-total",
+		"tokens": [
+			1,
+			2,
+			3
+		],
+		"message": "Found 1 violation(s) across 2 file(s):",
+		"messages": [
+			"Found 1 violation(s) across 2 file(s):"
+		]
+	},
+	{
+		"bundle": "results-viewer",
+		"key": "summary.detail.violation-header",
+		"tokens": [
+			1,
+			"Rule"
+		],
+		"message": "1. Rule",
+		"messages": [
+			"1. Rule"
+		]
+	},
+	{
+		"bundle": "progress-event-listener",
+		"key": "execution-spinner.progress-summary",
+		"tokens": [
+			1,
+			2,
+			5
+		],
+		"message": "1 of 2 engines finished after 5s.",
+		"messages": [
+			"1 of 2 engines finished after 5s."
+		]
+	},
+	{
+		"bundle": "config-model",
+		"key": "template.last-calculated-as",
+		"tokens": [
+			"\"/a/b\""
+		],
+		"message": "Last calculated by the config command as: \"/a/b\"",
+		"messages": [
+			"Last calculated by the config command as: \"/a/b\""
+		]
+	},
+	{
+		"bundle": "workspace-util",
+		"key": "error.negative-globs-unsupported",
+		"tokens": [
+			"Workspace",
+			"!foo"
+		],
+		"message": "Workspace path !foo is invalid: Negative globs are unsupported.",
+		"messages": [
+			"Workspace path !foo is invalid: Negative globs are unsupported."
+		]
+	},
+	{
+		"bundle": "run-command",
+		"key": "command.examples",
+		"tokens": [
+			"ignored"
+		],
+		"message": "Analyze code using the default behavior: analyze all the files in the current folder (default workspace) using the Recommended rules; display the output in the terminal with the concise table view; and automatically apply rule or engine overrides if a `code-analyzer.yml` or `code-analyzer.yaml` file exists in the current folder:\n<%= config.bin %> <%= command.id %>\nThe previous example is equivalent to this example:\n<%= config.bin %> <%= command.id %> --rule-selector Recommended --workspace . --target . --view table --config-file ./code-analyzer.yml\nAnalyze the files using the recommended \"eslint\" rules and show details of the violations:\n<%= config.bin %> <%= command.id %> --rule-selector eslint:Recommended --view detail\nAnalyze the files using all the \"eslint\" rules:\n<%= config.bin %> <%= command.id %> --rule-selector eslint\nThe previous example is equivalent to this example:\n<%= config.bin %> <%= command.id %> --rule-selector eslint:all\nAnalyze the files using all rules for all engines:\n<%= config.bin %> <%= command.id %> --rule-selector all\nAnalyze the files using only rules in the \"pmd\" engine with a severity of high (2) or moderate (3), and the \"Performance\" tag.\n<%= config.bin %> <%= command.id %> --rule-selector \"pmd:(2,3):Performance\"\nAnalyze files using the recommended \"retire-js\" rules; target all the files in the folder \"./other-source\" and only the Apex class files (extension .cls) in the folder \"./force-app\":\n<%= config.bin %> <%= command.id %> --rule-selector retire-js:Recommended --target ./other-source --target ./force-app/**/*.cls\nSpecify a custom configuration file and output the results to the \"results.csv\" file in CSV format; the commands fails if it finds a violation that exceeds the moderate severity level (3):\n<%= config.bin %> <%= command.id %> --config-file ./code-analyzer2.yml --output-file results.csv --severity-threshold 3\nAnalyze the files using all the \"eslint\" engine rules that have a moderate severity (3) and the recommended \"retire-js\" engine rules with any severity:\n<%= config.bin %> <%= command.id %> --rule-selector eslint:3 --rule-selector retire-js:Recommended\nAnalyze the files using only the \"getter-return\" rule of the \"eslint\" engine and any rule named \"no-inner-declarations\" from any engine:\n<%= config.bin %> <%= command.id %> --rule-selector eslint:getter-return --rule-selector no-inner-declarations\nAnalyze the files and ignore all inline suppression markers (code-analyzer-suppress/unsuppress) in the source code:\n<%= config.bin %> <%= command.id %> --no-suppressions",
+		"messages": [
+			"Analyze code using the default behavior: analyze all the files in the current folder (default workspace) using the Recommended rules; display the output in the terminal with the concise table view; and automatically apply rule or engine overrides if a `code-analyzer.yml` or `code-analyzer.yaml` file exists in the current folder:\n<%= config.bin %> <%= command.id %>",
+			"The previous example is equivalent to this example:\n<%= config.bin %> <%= command.id %> --rule-selector Recommended --workspace . --target . --view table --config-file ./code-analyzer.yml",
+			"Analyze the files using the recommended \"eslint\" rules and show details of the violations:\n<%= config.bin %> <%= command.id %> --rule-selector eslint:Recommended --view detail",
+			"Analyze the files using all the \"eslint\" rules:\n<%= config.bin %> <%= command.id %> --rule-selector eslint",
+			"The previous example is equivalent to this example:\n<%= config.bin %> <%= command.id %> --rule-selector eslint:all",
+			"Analyze the files using all rules for all engines:\n<%= config.bin %> <%= command.id %> --rule-selector all",
+			"Analyze the files using only rules in the \"pmd\" engine with a severity of high (2) or moderate (3), and the \"Performance\" tag.\n<%= config.bin %> <%= command.id %> --rule-selector \"pmd:(2,3):Performance\"",
+			"Analyze files using the recommended \"retire-js\" rules; target all the files in the folder \"./other-source\" and only the Apex class files (extension .cls) in the folder \"./force-app\":\n<%= config.bin %> <%= command.id %> --rule-selector retire-js:Recommended --target ./other-source --target ./force-app/**/*.cls",
+			"Specify a custom configuration file and output the results to the \"results.csv\" file in CSV format; the commands fails if it finds a violation that exceeds the moderate severity level (3):\n<%= config.bin %> <%= command.id %> --config-file ./code-analyzer2.yml --output-file results.csv --severity-threshold 3",
+			"Analyze the files using all the \"eslint\" engine rules that have a moderate severity (3) and the recommended \"retire-js\" engine rules with any severity:\n<%= config.bin %> <%= command.id %> --rule-selector eslint:3 --rule-selector retire-js:Recommended",
+			"Analyze the files using only the \"getter-return\" rule of the \"eslint\" engine and any rule named \"no-inner-declarations\" from any engine:\n<%= config.bin %> <%= command.id %> --rule-selector eslint:getter-return --rule-selector no-inner-declarations",
+			"Analyze the files and ignore all inline suppression markers (code-analyzer-suppress/unsuppress) in the source code:\n<%= config.bin %> <%= command.id %> --no-suppressions"
+		]
+	},
+	{
+		"bundle": "shared",
+		"key": "log.give-us-feedback",
+		"tokens": [],
+		"message": "We're continually improving Salesforce Code Analyzer. Tell us what you think! Give feedback at http://sfdc.co/CodeAnalyzerFeedback.",
+		"messages": [
+			"We're continually improving Salesforce Code Analyzer. Tell us what you think! Give feedback at http://sfdc.co/CodeAnalyzerFeedback."
+		]
+	}
+]

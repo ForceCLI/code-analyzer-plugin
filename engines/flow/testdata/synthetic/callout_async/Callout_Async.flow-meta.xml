@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <description>synthetic test flow</description>
+    <actionCalls>
+        <name>Callout</name>
+        <label>Callout</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>MyService.op</actionName>
+        <actionType>externalService</actionType>
+        <faultConnector>
+            <targetReference>Sync_Update</targetReference>
+        </faultConnector>
+    </actionCalls>
+    <recordUpdates>
+        <name>Sync_Update</name>
+        <label>Sync Update</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Sync_Update</targetReference>
+        </connector>
+        <filterFormula>true</filterFormula>
+        <object>Account</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <scheduledPaths>
+            <name>Later</name>
+            <connector>
+            <targetReference>Callout</targetReference>
+            </connector>
+            <label>Later</label>
+            <offsetNumber>1</offsetNumber>
+            <offsetUnit>Hours</offsetUnit>
+            <timeSource>RecordTriggerEvent</timeSource>
+        </scheduledPaths>
+        <scheduledPaths>
+            <name>Async</name>
+            <pathType>AsyncAfterCommit</pathType>
+            <connector>
+            <targetReference>Callout</targetReference>
+            </connector>
+        </scheduledPaths>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <label>Callout_Async</label>
+    <processType>AutoLaunchedFlow</processType>
+    <status>Active</status>
+</Flow>

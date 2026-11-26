@@ -1,0 +1,23 @@
+{"versions": {"wrap-ansi":"9.0.2","string-width (StringWidth)":"8.2.1","string-width (wrap-ansi)":"7.2.0","strip-ansi":"7.2.0","indent-string":"4.0.0","node":"v25.2.1"},
+"cases": [
+{"input":"plain","expected":"plain"},
+{"input":"\u001b[31mred\u001b[39m","expected":"red"},
+{"input":"\u001b[1;31;42mmulti\u001b[0m","expected":"multi"},
+{"input":"\u001b[38;2;255;0;0mtrue color\u001b[0m","expected":"true color"},
+{"input":"\u001b]8;;https://example.com\u0007link\u001b]8;;\u0007","expected":"link"},
+{"input":"\u001b]8;;https://example.com\u001b\\link\u001b]8;;\u001b\\","expected":"link"},
+{"input":"\u001b]0;title rest","expected":" rest"},
+{"input":"\u001b[?25l hidden cursor \u001b[?25h","expected":" hidden cursor "},
+{"input":"\u001b[2J\u001b[H","expected":""},
+{"input":"\u001b[K","expected":""},
+{"input":"31mx0m","expected":"x"},
+{"input":"\u001b]unterminated osc","expected":"nterminated osc"},
+{"input":"\u001b[12345m too many digits","expected":"m too many digits"},
+{"input":"\u001b[1:2m colon","expected":" colon"},
+{"input":"\u001b(B","expected":""},
+{"input":"\u001b#8","expected":""},
+{"input":"a\u001bb","expected":"a\u001bb"},
+{"input":"\u001b[","expected":"\u001b["},
+{"input":"\u001b","expected":"\u001b"},
+{"input":"\u001b[31;m","expected":""}
+]}

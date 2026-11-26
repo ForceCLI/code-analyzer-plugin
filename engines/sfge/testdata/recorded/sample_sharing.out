@@ -1,0 +1,64 @@
+# out_fls_read(E,Q): 3 facts
+out_fls_read("ApexMethod:Entry.noPolicy","SoqlQuery:Worker.work:3:21")
+out_fls_read("ApexMethod:SafeEntry.viaOmitted","SoqlQuery:Worker.work:3:21")
+out_fls_read("ApexMethod:SafeEntry.viaWithout","SoqlQuery:Unsafe.work:3:10")
+
+# out_fls_strip(E,Q,S): 0 facts
+
+# out_fls_dml(E,Op,Kind): 2 facts
+out_fls_dml("ApexMethod:SafeEntry.viaChild","DmlStatement:ChildOfSafe.work:3:3","insert")
+out_fls_dml("ApexMethod:SafeEntry.viaWithout","DmlStatement:Unsafe.work:3:3","delete")
+
+# out_fls_dbquery(E,Op): 0 facts
+
+# out_db_loop(E,Op,L): 0 facts
+
+# out_schema_loop(E,X,L): 0 facts
+
+# out_schema_preceded(E,Sink,X): 0 facts
+
+# out_schema_call_stack(E,Sink,C,S): 0 facts
+
+# out_sharing(E,Op,Kind,Inheritance,Class): 5 facts
+out_sharing("ApexMethod:Entry.noPolicy","SoqlQuery:Worker.work:3:21","violation","","")
+out_sharing("ApexMethod:SafeEntry.viaChild","DmlStatement:ChildOfSafe.work:3:3","warning","parent","ApexClass:SafeParent")
+out_sharing("ApexMethod:SafeEntry.viaOmitted","SoqlQuery:Worker.work:3:21","warning","calling","ApexClass:SafeEntry")
+out_sharing("ApexMethod:SafeEntry.viaWithout","DmlStatement:Unsafe.work:3:3","violation","","")
+out_sharing("ApexMethod:SafeEntry.viaWithout","SoqlQuery:Unsafe.work:3:10","violation","","")
+
+# out_null_check(E,B,V): 0 facts
+
+# out_unimplemented(T,Kind): 0 facts
+
+# out_location(X,File,Line,Column): 8 facts
+out_location("ApexMethod:Entry.noPolicy","{{TESTDATA}}/samples/sharing/Entry.cls",2,21)
+out_location("ApexMethod:SafeEntry.viaChild","{{TESTDATA}}/samples/sharing/SafeEntry.cls",8,21)
+out_location("ApexMethod:SafeEntry.viaOmitted","{{TESTDATA}}/samples/sharing/SafeEntry.cls",2,21)
+out_location("ApexMethod:SafeEntry.viaWithout","{{TESTDATA}}/samples/sharing/SafeEntry.cls",5,21)
+out_location("DmlStatement:ChildOfSafe.work:3:3","{{TESTDATA}}/samples/sharing/ChildOfSafe.cls",3,3)
+out_location("DmlStatement:Unsafe.work:3:3","{{TESTDATA}}/samples/sharing/Unsafe.cls",3,3)
+out_location("SoqlQuery:Unsafe.work:3:10","{{TESTDATA}}/samples/sharing/Unsafe.cls",3,10)
+out_location("SoqlQuery:Worker.work:3:21","{{TESTDATA}}/samples/sharing/Worker.cls",3,21)
+
+# out_attr(X,Name,Value): 15 facts
+out_attr("ApexMethod:Entry.noPolicy","type","ApexMethod")
+out_attr("ApexMethod:SafeEntry.viaChild","type","ApexMethod")
+out_attr("ApexMethod:SafeEntry.viaOmitted","type","ApexMethod")
+out_attr("ApexMethod:SafeEntry.viaWithout","type","ApexMethod")
+out_attr("DmlStatement:ChildOfSafe.work:3:3","recordType","Account")
+out_attr("DmlStatement:ChildOfSafe.work:3:3","setsField","Name")
+out_attr("DmlStatement:ChildOfSafe.work:3:3","type","DmlStatement")
+out_attr("DmlStatement:Unsafe.work:3:3","recordType","Contact")
+out_attr("DmlStatement:Unsafe.work:3:3","type","DmlStatement")
+out_attr("SoqlQuery:Unsafe.work:3:10","fromObject","Contact")
+out_attr("SoqlQuery:Unsafe.work:3:10","selectsField","Id")
+out_attr("SoqlQuery:Unsafe.work:3:10","type","SoqlQuery")
+out_attr("SoqlQuery:Worker.work:3:21","fromObject","Account")
+out_attr("SoqlQuery:Worker.work:3:21","selectsField","Id")
+out_attr("SoqlQuery:Worker.work:3:21","type","SoqlQuery")
+
+# out_class(X,Class): 4 facts
+out_class("DmlStatement:ChildOfSafe.work:3:3","ApexClass:ChildOfSafe")
+out_class("DmlStatement:Unsafe.work:3:3","ApexClass:Unsafe")
+out_class("SoqlQuery:Unsafe.work:3:10","ApexClass:Unsafe")
+out_class("SoqlQuery:Worker.work:3:21","ApexClass:Worker")

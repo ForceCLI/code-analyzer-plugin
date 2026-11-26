@@ -1,0 +1,29 @@
+[
+ {
+  "locations": [
+   [
+    "child_with_source.flow-meta.xml",
+    35,
+    "enter_text_subflow.enter_text_subflow: Initialization"
+   ],
+   [
+    "child_with_source.flow-meta.xml",
+    10,
+    "enter_text_subflow.enter_text_subflow influences assign_enter_to_output.output_var1: Variable Assignment"
+   ],
+   [
+    "parent_with_sink.flow-meta.xml",
+    35,
+    "assign_enter_to_output.output_var1 influences call_subflow.call_subflow.output_var1: output via subflow assignment"
+   ],
+   [
+    "parent_with_sink.flow-meta.xml",
+    8,
+    "call_subflow.call_subflow.output_var1 influences get_records.SuppliedName: flow into recordLookups via influence over SuppliedName in run mode SystemModeWithoutSharing"
+   ]
+  ],
+  "message": "User controlled data is sent to a DB Element (RecordLookups, RecordCreates, RecordUpdates, RecordDeletes) in System context without sharing. This can result in privilege escalation if the user does not have permission to access the underlying record.",
+  "primary": 3,
+  "rule": "PreventPassingUserDataIntoElementWithoutSharing"
+ }
+]

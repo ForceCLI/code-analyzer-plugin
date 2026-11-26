@@ -1,0 +1,144 @@
+
+Streaming logs in real time to:
+    /tmp/sfca-2026_11_25_07_33_32_918.log
+
+
+[2m# ======================================================================[22m
+[2m# CODE ANALYZER CONFIGURATION[22m
+[2m# To learn more about this configuration, visit:[22m
+[2m#   https://developer.salesforce.com/docs/platform/salesforce-code-analyzer/guide/config-custom.html[22m
+[2m# ======================================================================[22m
+
+[2m# The absolute folder path to which all other path values in this configuration may be relative to.[22m
+[2m# If unspecified, or if specified as null, then the value is automatically chosen to be the parent folder of your Code Analyzer[22m
+[2m# configuration file if it exists, or the current working directory otherwise.[22m
+config_root: null [2m# Last calculated by the config command as: "/capture/ws1"[22m
+
+[2m# Folder where to store log files. May be an absolute path or a path relative to config_root.[22m
+[2m# If unspecified, or if specified as null, then the value is automatically chosen to be your machine's default temporary directory.[22m
+log_folder: null [2m# Last calculated by the config command as: "/tmp"[22m
+
+[2m# Level at which to log messages to log files.[22m
+[2m# Possible values are:[22m
+[2m#   1 or 'Error' - Includes only error messages in the log.[22m
+[2m#   2 or 'Warn' - Includes warning and error messages in the log.[22m
+[2m#   3 or 'Info' - Includes informative, warning, and error messages in the log.[22m
+[2m#   4 or 'Debug' - Includes debug, informative, warning, and error messages in the log.[22m
+[2m#   5 or 'Fine' - Includes fine detail, debug, informative, warning, and error messages in the log.[22m
+[2m# If unspecified, or if specified as null, then the 'Debug' log level will be used.[22m
+log_level: 4
+
+[2m# Configuration for ignoring files during analysis.[22m
+[2m#   files: An array of glob patterns specifying files to exclude from scanning.[22m
+[2m# ---- [Example usage]: ---------------------[22m
+[2m# ignores:[22m
+[2m#   files:[22m
+[2m#     - "**/node_modules/**"[22m
+[2m#     - "**/*.test.js"[22m
+[2m# -------------------------------------------[22m
+ignores:
+  files: []
+
+[2m# Configuration for inline and bulk suppressions.[22m
+[2m#   disable_suppressions: Boolean to disable processing of suppression markers.[22m
+[2m#   {file_path}: Array of bulk suppression rules for specific files or folders.[22m
+[2m# ---- [Example usage]: ---------------------[22m
+[2m# suppressions:[22m
+[2m#   disable_suppressions: false[22m
+[2m#   "src/legacy.js":[22m
+[2m#     - rule_selector: "eslint:no-console"[22m
+[2m#       max_suppressed_violations: 5[22m
+[2m# -------------------------------------------[22m
+suppressions:
+  disable_suppressions: false
+
+[2m# Rule override settings of the format rules.{engine_name}.{rule_name}.{property_name} = {override_value} where:[22m
+[2m#   {engine_name} is the name of the engine containing the rule that you want to override.[22m
+[2m#   {rule_name} is the name of the rule that you want to override.[22m
+[2m#   {property_name} can either be:[22m
+[2m#     'severity' - [Optional] The severity level value that you want to use to override the default severity level for the rule[22m
+[2m#                  Possible values: 1 or 'Critical', 2 or 'High', 3 or 'Moderate', 4 or 'Low', 5 or 'Info'[22m
+[2m#     'tags'     - [Optional] The string array of tag values that you want to use to override the default tags for the rule[22m
+[2m#     'disabled' - [Optional] Boolean value to disable the rule for all files. When set to true, the rule will not run during analysis[22m
+[2m# ---- [Example usage]: ---------------------[22m
+[2m# rules:[22m
+[2m#   eslint:[22m
+[2m#     sort-vars:[22m
+[2m#       severity: "Info"[22m
+[2m#       tags: ["Recommended", "Suggestion"][22m
+[2m#   regex:[22m
+[2m#     NoTrailingWhiteSpace:[22m
+[2m#       disabled: true[22m
+[2m# -------------------------------------------[22m
+rules:
+
+  [2m# ======================================================================[22m
+  [2m# REGEX ENGINE RULE OVERRIDES[22m
+  [2m# ======================================================================[22m
+  regex: {} [2m# Remove this empty object {} when you are ready to specify your first rule override[22m
+
+[2m# Engine specific custom configuration settings of the format engines.{engine_name}.{property_name} = {value} where:[22m
+[2m#   {engine_name} is the name of the engine containing the setting that you want to override.[22m
+[2m#   {property_name} is the name of a property that you would like to override.[22m
+[2m# Each engine may have its own set of properties available to help customize that particular engine's behavior.[22m
+engines:
+
+  [2m# ======================================================================[22m
+  [2m# REGEX ENGINE CONFIGURATION[22m
+  [2m# To learn more about this configuration, visit:[22m
+  [2m#   https://developer.salesforce.com/docs/platform/salesforce-code-analyzer/guide/engine-regex.html#regex-configuration-reference[22m
+  [2m# ======================================================================[22m
+  regex:
+
+    [2m# Whether to turn off the 'regex' engine so that it is not included when running Code Analyzer commands.[22m
+    disable_engine: false
+
+    [2m# Custom rules to be added to the 'regex' engine of the format custom_rules.{rule_name}.{rule_property_name} = {value} where:[22m
+    [2m#   {rule_name} is the name you would like to give to your custom rule[22m
+    [2m#   {rule_property_name} is the name of one of the rule properties. You may specify the following rule properties:[22m
+    [2m#     'regex'             - The regular expression that triggers a violation when matched against the contents of a file.[22m
+    [2m#     'regex_ignore' - [Optional] The negative pattern - matches that also match this pattern will be excluded.[22m
+    [2m#                           This allows you to exclude false positives by specifying patterns that should NOT be flagged.[22m
+    [2m#                           Example: To match email headers with user input but exclude 'validatedMessageId':[22m
+    [2m#                           regex: /(To|From):\s*\$\([^)]+\)/gi[22m
+    [2m#                           regex_ignore: /\$\(\s*validatedMessageId\s*\)/gi[22m
+    [2m#     'file_extensions'   - The extensions of the files that you would like to test the regular expression against.[22m
+    [2m#     'description'       - A description of the rule's purpose[22m
+    [2m#     'violation_message' - [Optional] The message emitted when a rule violation occurs.[22m
+    [2m#                           This message is intended to help the user understand the violation.[22m
+    [2m#                           Default: 'A match of the regular expression {regex} was found for rule {rule_name}: {description}'[22m
+    [2m#     'severity'          - [Optional] The severity level to apply to this rule by default.[22m
+    [2m#                           Possible values: 1 or 'Critical', 2 or 'High', 3 or 'Moderate', 4 or 'Low', 5 or 'Info'[22m
+    [2m#                           Default: 3[22m
+    [2m#     'tags'              - [Optional] The string array of tag values to apply to this rule by default.[22m
+    [2m#                           Default: ['Recommended'][22m
+    [2m# ---- [Example usage]: ---------------------[22m
+    [2m# engines: [22m
+    [2m#   regex:[22m
+    [2m#     custom_rules:[22m
+    [2m#       "NoTodoComments":[22m
+    [2m#         regex: /\/\/[ \t]*TODO/gi[22m
+    [2m#         file_extensions: [".apex", ".cls", ".trigger"][22m
+    [2m#         description: "Prevents TODO comments from being in apex code."[22m
+    [2m#         violation_message: "A comment with a TODO statement was found. Please remove TODO statements from your apex code."[22m
+    [2m#         severity: "Info"[22m
+    [2m#         tags: ["TechDebt"][22m
+    [2m#       "DataWeaveEmailHeaderInjection":[22m
+    [2m#         regex: /(To|From|Subject):\s*\$\([^)]+\)/gi[22m
+    [2m#         regex_ignore: /\$\(\s*validatedMessageId\s*\)/gi[22m
+    [2m#         file_extensions: [".dwl"][22m
+    [2m#         description: "Detects user input in email headers, excluding validated IDs."[22m
+    [2m#         severity: "Critical"[22m
+    [2m#         tags: ["Security"][22m
+    [2m# -------------------------------------------[22m
+    custom_rules: {}
+
+[2m# ======================================================================[22m
+[2m# END OF CODE ANALYZER CONFIGURATION[22m
+[2m# ======================================================================[22m
+
+
+[2m===[22m [1mSummary[22m
+
+Additional log information written to:
+    /tmp/sfca-2026_11_25_07_33_32_918.log

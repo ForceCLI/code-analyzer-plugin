@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <description>synthetic test flow</description>
+    <assignments>
+        <name>Child_Assign</name>
+        <label>Child Assign</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>childOut</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>childIn</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Child_Lookup</targetReference>
+        </connector>
+    </assignments>
+    <recordLookups>
+        <name>Child_Lookup</name>
+        <label>Child Lookup</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>childIn</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contact</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Child_Assign</targetReference>
+        </connector>
+    </start>
+    <variables>
+        <name>childIn</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>childOut</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <label>Screen Child</label>
+    <processType>AutoLaunchedFlow</processType>
+    <status>Active</status>
+</Flow>
