@@ -1,0 +1,349 @@
+package eslint
+
+// Tests transcribed from test/engine.test.ts of the upstream engine: the
+// tests of getName, describeRules, getEngineVersion, the events of
+// describeRules and the Fixable tag.  Upstream tests that apply a user
+// ESLint configuration file expect here the error this port reports for
+// those files.  The tests of runRules are pending until rules run; see
+// PORT_NOTES.md.
+
+import (
+	"context"
+	"math"
+	"path/filepath"
+	"slices"
+	"testing"
+
+	"github.com/ForceCLI/code-analyzer-plugin/engineapi"
+)
+
+type goldfiles struct {
+	lwc, js, ts, css, html, react, reactA11y, slds, defaults []engineapi.RuleDescription
+}
+
+func loadGoldfiles(t *testing.T) goldfiles {
+	t.Helper()
+	g := goldfiles{
+		lwc:       loadRuleDescriptions(t, "rules_OnlyLwcBaseConfig.goldfile.json"),
+		js:        loadRuleDescriptions(t, "rules_OnlyJavaScriptBaseConfig.goldfile.json"),
+		ts:        loadRuleDescriptions(t, "rules_OnlyTypeScriptBaseConfig.goldfile.json"),
+		css:       loadRuleDescriptions(t, "rules_OnlySldsCssBaseConfig.goldfile.json"),
+		html:      loadRuleDescriptions(t, "rules_OnlySldsHtmlBaseConfig.goldfile.json"),
+		react:     loadRuleDescriptions(t, "rules_ReactConfig.goldfile.json"),
+		reactA11y: loadRuleDescriptions(t, "rules_ReactA11yConfig.goldfile.json"),
+	}
+	g.slds = makeUniqueAndSorted(g.css, g.html)
+	g.defaults = makeUniqueAndSorted(g.lwc, g.js, g.ts, g.slds, g.react, g.reactA11y)
+	return g
+}
+
+func workspaceWithNoCustomConfig(t *testing.T) string {
+	return testDataPath(t, "workspace_NoCustomConfig")
+}
+
+func TestEngine_getName_returns_eslint(t *testing.T) {
+	if name := createEngineFromPlugin(t, defaultConfigForTesting(t)).Name(); name != "eslint" {
+		t.Errorf("name = %q", name)
+	}
+}
+
+func TestEngine_getEngineVersion_returns_the_upstream_version(t *testing.T) {
+	version, err := createEngineFromPlugin(t, defaultConfigForTesting(t)).EngineVersion(context.Background())
+	if err != nil || version != "0.47.0" {
+		t.Errorf("version = %q, %v", version, err)
+	}
+}
+
+func TestDescribeRules_with_no_customizations_returns_the_default_rules(t *testing.T) {
+	g := loadGoldfiles(t)
+	folder := workspaceWithNoCustomConfig(t)
+	t.Run("while cwd is the folder", func(t *testing.T) {
+		t.Chdir(folder)
+		config := defaultConfigForTesting(t)
+		config.AutoDiscoverESLintConfig = true
+		expectDescriptions(t, describe(t, createEngineFromPlugin(t, config), nil), g.defaults)
+	})
+	t.Run("from a workspace", func(t *testing.T) {
+		config := defaultConfigForTesting(t)
+		config.AutoDiscoverESLintConfig = true
+		expectDescriptions(t, describe(t, createEngineFromPlugin(t, config), newWorkspace(folder)), g.defaults)
+	})
+	t.Run("while config_root is the folder", func(t *testing.T) {
+		config := defaultConfigForTesting(t)
+		config.AutoDiscoverESLintConfig = true
+		config.ConfigRoot = folder
+		expectDescriptions(t, describe(t, createEngineFromPlugin(t, config), nil), g.defaults)
+	})
+}
+
+// The other two scenarios of upstream's testScenarios apply an
+// eslint_config_file.  This port reports that it cannot.
+func TestDescribeRules_with_an_explicit_eslint_config_file_errors(t *testing.T) {
+	for _, file := range []string{
+		testDataPath(t, "workspaceWithFlatConfigCjs", "eslint.config.cjs"),
+		testDataPath(t, "workspaceWithFlatConfigJs", "eslint.config.js"),
+		testDataPath(t, "workspaceWithFlatConfigJs", "a-config-file-that-uses-ignores.js"),
+		testDataPath(t, "workspaceWithFlatConfigMjs", "eslint.config.mjs"),
+		testDataPath(t, "workspaceWithInvalidFlatConfig", "eslint.invalid.config.js"),
+		testDataPath(t, "workspaceWithLegacyConfigJson", ".eslintrc.json"),
+	} {
+		for _, autoDiscover := range []bool{false, true} {
+			config := defaultConfigForTesting(t)
+			config.ESLintConfigFile = file
+			config.AutoDiscoverESLintConfig = autoDiscover
+			engine := createEngineFromPlugin(t, config)
+			events := collectEvents(engine)
+			_, err := engine.DescribeRules(context.Background(), describeOptions(t, newWorkspace(filepath.Dir(file))))
+			expectError(t, err, getMessage("UserConfigFileNotSupported", file,
+				getMessage("RemoveConfigFieldToUseBaseConfig", "eslint_config_file")))
+			if warnings := events.logEvents(engineapi.LogLevelWarn); len(warnings) != 0 {
+				t.Errorf("%s: warnings %v", file, warnings)
+			}
+			_, err = engine.RunRules(context.Background(), []string{"no-unused-vars"}, runOptions(t, newWorkspace(filepath.Dir(file))))
+			expectError(t, err, getMessage("UserConfigFileNotSupported", file,
+				getMessage("RemoveConfigFieldToUseBaseConfig", "eslint_config_file")))
+		}
+	}
+}
+
+func TestDescribeRules_skips_an_auto_discovered_executable_flat_config_with_a_warning(t *testing.T) {
+	g := loadGoldfiles(t)
+	folder := testDataPath(t, "workspaceWithFlatConfigCjs")
+	config := defaultConfigForTesting(t)
+	config.AutoDiscoverESLintConfig = true
+	config.ConfigRoot = folder
+	engine := createEngineFromPlugin(t, config)
+	events := collectEvents(engine)
+	expectDescriptions(t, describe(t, engine, nil), g.defaults)
+	if !events.hasLog(engineapi.LogLevelWarn, getMessage("SkippedAutoDiscoveredExecutableConfigFile", filepath.Join(folder, "eslint.config.cjs"))) {
+		t.Errorf("warnings: %s", events.logMessages(engineapi.LogLevelWarn))
+	}
+}
+
+func TestDescribeRules_from_a_workspace_targeting_no_javascript_files_returns_no_javascript_rules(t *testing.T) {
+	g := loadGoldfiles(t)
+	engine := createEngineFromPlugin(t, defaultConfigForTesting(t))
+	ws := newWorkspaceWithTargets([]string{testDataPath(t)}, []string{
+		filepath.Join(workspaceWithNoCustomConfig(t), "dummy3.txt"),
+		filepath.Join(workspaceWithNoCustomConfig(t), "dummy2.ts"),
+	})
+	expectDescriptions(t, describe(t, engine, ws), makeUniqueAndSorted(g.ts, g.react, g.reactA11y))
+}
+
+func TestDescribeRules_from_a_workspace_with_no_typescript_files_returns_no_typescript_rules(t *testing.T) {
+	g := loadGoldfiles(t)
+	engine := createEngineFromPlugin(t, defaultConfigForTesting(t))
+	ws := newWorkspace(filepath.Join(workspaceWithNoCustomConfig(t), "dummy1.js"), filepath.Join(workspaceWithNoCustomConfig(t), "dummy3.txt"))
+	expectDescriptions(t, describe(t, engine, ws), makeUniqueAndSorted(g.lwc, g.js, g.react, g.reactA11y))
+}
+
+func TestDescribeRules_from_a_workspace_with_no_javascript_or_typescript_files_returns_no_rules(t *testing.T) {
+	engine := createEngineFromPlugin(t, defaultConfigForTesting(t))
+	if got := describe(t, engine, newWorkspace(filepath.Join(workspaceWithNoCustomConfig(t), "dummy3.txt"))); len(got) != 0 {
+		t.Errorf("got %d rules", len(got))
+	}
+}
+
+func TestDescribeRules_from_an_empty_workspace_returns_no_rules(t *testing.T) {
+	engine := createEngineFromPlugin(t, defaultConfigForTesting(t))
+	if got := describe(t, engine, newWorkspace()); len(got) != 0 {
+		t.Errorf("got %d rules", len(got))
+	}
+}
+
+func TestDescribeRules_with_base_configs_disabled(t *testing.T) {
+	g := loadGoldfiles(t)
+	type flags struct{ js, lwc, slds, ts, react bool }
+	for _, c := range []struct {
+		name     string
+		disabled flags
+		want     []engineapi.RuleDescription
+	}{
+		{"javascript", flags{js: true}, makeUniqueAndSorted(g.lwc, g.ts, g.slds, g.react, g.reactA11y)},
+		{"lwc", flags{lwc: true}, makeUniqueAndSorted(g.js, g.ts, g.slds, g.react, g.reactA11y)},
+		{"slds", flags{slds: true}, makeUniqueAndSorted(g.lwc, g.js, g.ts, g.react, g.reactA11y)},
+		{"typescript", flags{ts: true}, makeUniqueAndSorted(g.lwc, g.js, g.slds, g.react, g.reactA11y)},
+		{"lwc, typescript and slds", flags{lwc: true, ts: true, slds: true}, makeUniqueAndSorted(g.js, g.react, g.reactA11y)},
+		{"javascript, lwc and slds", flags{js: true, lwc: true, slds: true}, makeUniqueAndSorted(g.ts, g.react, g.reactA11y)},
+		{"javascript, typescript and slds", flags{js: true, ts: true, slds: true}, makeUniqueAndSorted(g.lwc, g.react, g.reactA11y)},
+		{"react", flags{react: true}, makeUniqueAndSorted(g.lwc, g.js, g.ts, g.slds)},
+		{"all but react", flags{js: true, lwc: true, ts: true, slds: true}, makeUniqueAndSorted(g.react, g.reactA11y)},
+		{"javascript, typescript and lwc", flags{js: true, ts: true, lwc: true}, makeUniqueAndSorted(g.slds, g.react, g.reactA11y)},
+		{"all", flags{js: true, lwc: true, ts: true, slds: true, react: true}, nil},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			config := defaultConfigForTesting(t)
+			config.DisableJavaScriptBaseConfig = c.disabled.js
+			config.DisableLWCBaseConfig = c.disabled.lwc
+			config.DisableSLDSBaseConfig = c.disabled.slds
+			config.DisableTypeScriptBaseConfig = c.disabled.ts
+			config.DisableReactBaseConfig = c.disabled.react
+			expectDescriptions(t, describe(t, createEngineFromPlugin(t, config), nil), c.want)
+		})
+	}
+}
+
+func TestDescribeRules_from_a_workspace_with_jsx_files_includes_react_rules(t *testing.T) {
+	g := loadGoldfiles(t)
+	engine := createEngineFromPlugin(t, defaultConfigForTesting(t))
+	got := describe(t, engine, newWorkspace(testDataPath(t, "workspaceWithReactFiles")))
+	expectDescriptions(t, got, makeUniqueAndSorted(g.lwc, g.js, g.react, g.reactA11y))
+	for _, name := range []string{"react-hooks/rules-of-hooks", "react-hooks/exhaustive-deps"} {
+		i := slices.IndexFunc(got, func(d engineapi.RuleDescription) bool { return d.Name == name })
+		if i < 0 || !slices.Contains(got[i].Tags, "Recommended") || !slices.Contains(got[i].Tags, "React") {
+			t.Errorf("%s missing or not tagged Recommended and React", name)
+		}
+	}
+}
+
+func TestDescribeRules_with_file_extensions(t *testing.T) {
+	g := loadGoldfiles(t)
+	for _, c := range []struct {
+		name string
+		exts FileExtensions
+		want []engineapi.RuleDescription
+	}{
+		{"javascript empty", FileExtensions{JavaScript: []string{}, TypeScript: []string{".ts", ".tsx"}, HTML: []string{".html", ".htm", ".cmp"}, CSS: []string{".css", ".scss"}, Other: []string{}},
+			makeUniqueAndSorted(g.ts, g.slds, g.react, g.reactA11y)},
+		{"only tsx", FileExtensions{JavaScript: []string{}, TypeScript: []string{".tsx"}, HTML: []string{}, CSS: []string{}, Other: []string{}},
+			makeUniqueAndSorted(g.ts, g.react, g.reactA11y)},
+		{"typescript empty", FileExtensions{JavaScript: []string{".js", ".cjs", ".mjs", ".jsx"}, TypeScript: []string{}, HTML: []string{".html", ".htm", ".cmp"}, CSS: []string{".css", ".scss"}, Other: []string{}},
+			makeUniqueAndSorted(g.lwc, g.js, g.slds, g.react, g.reactA11y)},
+		{"html empty", FileExtensions{JavaScript: []string{".js", ".cjs", ".mjs", ".jsx"}, TypeScript: []string{".ts", ".tsx"}, HTML: []string{}, CSS: []string{".css", ".scss"}, Other: []string{}},
+			makeUniqueAndSorted(g.lwc, g.js, g.ts, g.css, g.react, g.reactA11y)},
+		{"css empty", FileExtensions{JavaScript: []string{".js", ".cjs", ".mjs", ".jsx"}, TypeScript: []string{".ts", ".tsx"}, HTML: []string{".html", ".htm", ".cmp"}, CSS: []string{}, Other: []string{}},
+			makeUniqueAndSorted(g.lwc, g.js, g.ts, g.html, g.react, g.reactA11y)},
+		{"all empty", FileExtensions{JavaScript: []string{}, TypeScript: []string{}, HTML: []string{}, CSS: []string{}, Other: []string{}}, nil},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			config := defaultConfigForTesting(t)
+			config.FileExtensions = c.exts
+			expectDescriptions(t, describe(t, createEngineFromPlugin(t, config), nil), c.want)
+		})
+	}
+}
+
+func TestDescribeRules_without_auto_discovery_reports_an_unused_eslint_config_file(t *testing.T) {
+	g := loadGoldfiles(t)
+	folder := testDataPath(t, "workspaceWithFlatConfigCjs")
+	t.Chdir(folder)
+	config := defaultConfigForTesting(t)
+	config.ConfigRoot = folder
+	engine := createEngineFromPlugin(t, config)
+	events := collectEvents(engine)
+	expectDescriptions(t, describe(t, engine, newWorkspace(folder)), g.defaults)
+	if !events.hasLog(engineapi.LogLevelInfo, getMessage("UnusedESLintConfigFile", "eslint.config.cjs", "eslint.config.cjs")) {
+		t.Errorf("info logs: %s", events.logMessages(engineapi.LogLevelInfo))
+	}
+}
+
+// Upstream applies a legacy configuration file found by auto-discovery
+// with ESLint v8.  This port reports that it cannot.
+func TestDescribeRules_with_an_auto_discovered_legacy_config_errors(t *testing.T) {
+	folder := testDataPath(t, "workspaceWithLegacyConfigJson")
+	config := defaultConfigForTesting(t)
+	config.AutoDiscoverESLintConfig = true
+	config.ConfigRoot = folder
+	engine := createEngineFromPlugin(t, config)
+	events := collectEvents(engine)
+	_, err := engine.DescribeRules(context.Background(), describeOptions(t, nil))
+	expectError(t, err, getMessage("UserConfigFileNotSupported", filepath.Join(folder, ".eslintrc.json"),
+		getMessage("TurnOffAutoDiscoveryToUseBaseConfig")))
+	if warnings := events.logEvents(engineapi.LogLevelWarn); len(warnings) != 0 {
+		t.Errorf("warnings %v", warnings)
+	}
+}
+
+// Upstream runs ESLint v8 when only a legacy ignore file applies.  This
+// port reports that it cannot.
+func TestRunRules_with_only_a_legacy_ignore_file_errors(t *testing.T) {
+	ignoreFile := testDataPath(t, "workspaceWithLegacyIgnoreFile", ".eslintignore")
+	config := defaultConfigForTesting(t)
+	config.ESLintIgnoreFile = ignoreFile
+	engine := createEngineFromPlugin(t, config)
+	_, err := engine.RunRules(context.Background(), []string{"no-invalid-regexp"}, runOptions(t, newWorkspace(testDataPath(t, "workspaceWithLegacyIgnoreFile"))))
+	expectError(t, err, getMessage("LegacyIgnoreFileNotSupported", ignoreFile, getMessage("RemoveConfigFieldToUseBaseConfig", "eslint_ignore_file")))
+
+	config = defaultConfigForTesting(t)
+	config.AutoDiscoverESLintConfig = true
+	config.ConfigRoot = testDataPath(t, "workspaceWithLegacyIgnoreFile")
+	_, err = createEngineFromPlugin(t, config).DescribeRules(context.Background(), describeOptions(t, nil))
+	expectError(t, err, getMessage("LegacyIgnoreFileNotSupported", ignoreFile, getMessage("TurnOffAutoDiscoveryToUseBaseConfig")))
+}
+
+func TestDescribeRules_emits_progress_events(t *testing.T) {
+	engine := createEngineFromPlugin(t, defaultConfigForTesting(t))
+	events := collectEvents(engine)
+	describe(t, engine, nil)
+	var got []float64
+	for _, event := range events.events {
+		if progress, ok := event.(engineapi.DescribeRulesProgressEvent); ok {
+			got = append(got, math.Round(progress.PercentComplete))
+		}
+	}
+	want := []float64{0, 10, 14, 18, 23, 29, 34, 40, 45, 51, 56, 62, 67, 73, 78, 82, 86, 90, 95, 100}
+	if !slices.Equal(got, want) {
+		t.Errorf("progress %v\nwant %v", got, want)
+	}
+}
+
+func TestDescribeRules_tags_fixable_rules_Fixable(t *testing.T) {
+	engine := createEngineFromPlugin(t, defaultConfigForTesting(t))
+	got := describe(t, engine, newWorkspace(workspaceWithNoCustomConfig(t)))
+	tagsOf := func(name string) []string {
+		i := slices.IndexFunc(got, func(d engineapi.RuleDescription) bool { return d.Name == name })
+		if i < 0 {
+			t.Fatalf("no rule %s", name)
+		}
+		return got[i].Tags
+	}
+	if !slices.Contains(tagsOf("prefer-const"), "Fixable") {
+		t.Error("prefer-const is not tagged Fixable")
+	}
+	if slices.Contains(tagsOf("no-invalid-regexp"), "Fixable") {
+		t.Error("no-invalid-regexp is tagged Fixable")
+	}
+}
+
+func TestRunRules_warns_about_selected_rules_that_are_not_ported_and_emits_progress(t *testing.T) {
+	engine := createEngineFromPlugin(t, defaultConfigForTesting(t))
+	events := collectEvents(engine)
+	results, err := engine.RunRules(context.Background(), []string{"no-unused-vars", "prefer-const"}, runOptions(t, newWorkspace(workspaceWithNoCustomConfig(t))))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if results.Violations == nil || len(results.Violations) != 0 {
+		t.Errorf("violations %v", results.Violations)
+	}
+	if !events.hasLog(engineapi.LogLevelWarn, getMessage("RulesNotPorted", 2, 2)) {
+		t.Errorf("warnings: %s", events.logMessages(engineapi.LogLevelWarn))
+	}
+	var progress []float64
+	for _, event := range events.events {
+		if p, ok := event.(engineapi.RunRulesProgressEvent); ok {
+			progress = append(progress, p.PercentComplete)
+		}
+	}
+	// From upstream's "When runRules is called, then it emits correct
+	// progress events": dummy1.css, dummy1.html, dummy1.js and dummy2.ts
+	// are scanned.
+	want := []float64{0, 1.5, 3, 8.63, 14.25, 19.88, 25.5, 27, 28.5, 30, 46.25, 62.5, 78.75, 95, 100}
+	if !slices.Equal(progress, want) {
+		t.Errorf("progress %v\nwant %v", progress, want)
+	}
+}
+
+func TestRunRules_with_no_files_to_scan_does_not_warn(t *testing.T) {
+	engine := createEngineFromPlugin(t, defaultConfigForTesting(t))
+	events := collectEvents(engine)
+	results, err := engine.RunRules(context.Background(), []string{"no-unused-vars"}, runOptions(t, newWorkspace(filepath.Join(workspaceWithNoCustomConfig(t), "dummy3.txt"))))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(results.Violations) != 0 {
+		t.Errorf("violations %v", results.Violations)
+	}
+	if warnings := events.logEvents(engineapi.LogLevelWarn); len(warnings) != 0 {
+		t.Errorf("warnings %v", warnings)
+	}
+}

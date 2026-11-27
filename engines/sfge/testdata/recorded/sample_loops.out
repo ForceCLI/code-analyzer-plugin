@@ -1,6 +1,11 @@
-# out_fls_read(E,Q): 2 facts
+# out_npe(E,X): 0 facts
+
+# out_fls_read(E,Q): 5 facts
 out_fls_read("ApexMethod:LoopEntry.directLoops","SoqlQuery:LoopEntry.directLoops:11:23")
 out_fls_read("ApexMethod:LoopEntry.directLoops","SoqlQuery:LoopEntry.directLoops:6:20")
+out_fls_read("ApexMethod:LoopHeaders.inlineQuery","SoqlQuery:LoopHeaders.inlineQuery:3:20")
+out_fls_read("ApexMethod:LoopHeaders.methodCall","SoqlQuery:LoopHeaders.contacts:18:10")
+out_fls_read("ApexMethod:LoopHeaders.property","SoqlQuery:LoopHeaders.leads:22:11")
 
 # out_fls_strip(E,Q,S): 0 facts
 
@@ -34,16 +39,21 @@ out_schema_preceded("ApexMethod:LoopEntry.schemaLookups","MethodCall:LoopHelper.
 out_schema_call_stack("ApexMethod:LoopEntry.schemaLookups","MethodCall:LoopHelper.describe:6:10","ApexMethod:LoopHelper.describe","MethodCall:LoopEntry.schemaLookups:33:14")
 out_schema_call_stack("ApexMethod:LoopEntry.schemaLookups","MethodCall:LoopHelper.describe:6:10","ApexMethod:LoopHelper.describe","MethodCall:LoopEntry.schemaLookups:34:14")
 
+# out_schema_call_repeat(E,Sink,C,S): 0 facts
+
 # out_sharing(E,Op,Kind,Inheritance,Class): 0 facts
 
 # out_null_check(E,B,V): 0 facts
 
 # out_unimplemented(T,Kind): 0 facts
 
-# out_location(X,File,Line,Column): 21 facts
+# out_location(X,File,Line,Column): 27 facts
 out_location("ApexMethod:LoopEntry.directLoops","{{TESTDATA}}/samples/loops/LoopEntry.cls",2,21)
 out_location("ApexMethod:LoopEntry.schemaLookups","{{TESTDATA}}/samples/loops/LoopEntry.cls",27,21)
 out_location("ApexMethod:LoopEntry.viaHelper","{{TESTDATA}}/samples/loops/LoopEntry.cls",20,21)
+out_location("ApexMethod:LoopHeaders.inlineQuery","{{TESTDATA}}/samples/loops/LoopHeaders.cls",2,14)
+out_location("ApexMethod:LoopHeaders.methodCall","{{TESTDATA}}/samples/loops/LoopHeaders.cls",7,14)
+out_location("ApexMethod:LoopHeaders.property","{{TESTDATA}}/samples/loops/LoopHeaders.cls",12,14)
 out_location("DmlStatement:LoopEntry.directLoops:17:35","{{TESTDATA}}/samples/loops/LoopEntry.cls",17,35)
 out_location("DmlStatement:LoopEntry.directLoops:4:4","{{TESTDATA}}/samples/loops/LoopEntry.cls",4,4)
 out_location("DmlStatement:LoopHelper.save:3:3","{{TESTDATA}}/samples/loops/LoopHelper.cls",3,3)
@@ -61,12 +71,18 @@ out_location("MethodCall:LoopEntry.schemaLookups:34:14","{{TESTDATA}}/samples/lo
 out_location("MethodCall:LoopHelper.describe:6:10","{{TESTDATA}}/samples/loops/LoopHelper.cls",6,10)
 out_location("SoqlQuery:LoopEntry.directLoops:11:23","{{TESTDATA}}/samples/loops/LoopEntry.cls",11,23)
 out_location("SoqlQuery:LoopEntry.directLoops:6:20","{{TESTDATA}}/samples/loops/LoopEntry.cls",6,20)
+out_location("SoqlQuery:LoopHeaders.contacts:18:10","{{TESTDATA}}/samples/loops/LoopHeaders.cls",18,10)
+out_location("SoqlQuery:LoopHeaders.inlineQuery:3:20","{{TESTDATA}}/samples/loops/LoopHeaders.cls",3,20)
+out_location("SoqlQuery:LoopHeaders.leads:22:11","{{TESTDATA}}/samples/loops/LoopHeaders.cls",22,11)
 out_location("WhileLoop:LoopEntry.directLoops:10:3","{{TESTDATA}}/samples/loops/LoopEntry.cls",10,3)
 
-# out_attr(X,Name,Value): 38 facts
+# out_attr(X,Name,Value): 50 facts
 out_attr("ApexMethod:LoopEntry.directLoops","type","ApexMethod")
 out_attr("ApexMethod:LoopEntry.schemaLookups","type","ApexMethod")
 out_attr("ApexMethod:LoopEntry.viaHelper","type","ApexMethod")
+out_attr("ApexMethod:LoopHeaders.inlineQuery","type","ApexMethod")
+out_attr("ApexMethod:LoopHeaders.methodCall","type","ApexMethod")
+out_attr("ApexMethod:LoopHeaders.property","type","ApexMethod")
 out_attr("DmlStatement:LoopEntry.directLoops:17:35","recordType","Account")
 out_attr("DmlStatement:LoopEntry.directLoops:17:35","setsField","Name")
 out_attr("DmlStatement:LoopEntry.directLoops:17:35","type","DmlStatement")
@@ -101,9 +117,18 @@ out_attr("SoqlQuery:LoopEntry.directLoops:11:23","type","SoqlQuery")
 out_attr("SoqlQuery:LoopEntry.directLoops:6:20","fromObject","Account")
 out_attr("SoqlQuery:LoopEntry.directLoops:6:20","selectsField","Id")
 out_attr("SoqlQuery:LoopEntry.directLoops:6:20","type","SoqlQuery")
+out_attr("SoqlQuery:LoopHeaders.contacts:18:10","fromObject","Contact")
+out_attr("SoqlQuery:LoopHeaders.contacts:18:10","selectsField","LastName")
+out_attr("SoqlQuery:LoopHeaders.contacts:18:10","type","SoqlQuery")
+out_attr("SoqlQuery:LoopHeaders.inlineQuery:3:20","fromObject","Account")
+out_attr("SoqlQuery:LoopHeaders.inlineQuery:3:20","selectsField","Name")
+out_attr("SoqlQuery:LoopHeaders.inlineQuery:3:20","type","SoqlQuery")
+out_attr("SoqlQuery:LoopHeaders.leads:22:11","fromObject","Lead")
+out_attr("SoqlQuery:LoopHeaders.leads:22:11","selectsField","Company")
+out_attr("SoqlQuery:LoopHeaders.leads:22:11","type","SoqlQuery")
 out_attr("WhileLoop:LoopEntry.directLoops:10:3","type","WhileLoop")
 
-# out_class(X,Class): 18 facts
+# out_class(X,Class): 21 facts
 out_class("DmlStatement:LoopEntry.directLoops:17:35","ApexClass:LoopEntry")
 out_class("DmlStatement:LoopEntry.directLoops:4:4","ApexClass:LoopEntry")
 out_class("DmlStatement:LoopHelper.save:3:3","ApexClass:LoopHelper")
@@ -121,4 +146,9 @@ out_class("MethodCall:LoopEntry.schemaLookups:34:14","ApexClass:LoopEntry")
 out_class("MethodCall:LoopHelper.describe:6:10","ApexClass:LoopHelper")
 out_class("SoqlQuery:LoopEntry.directLoops:11:23","ApexClass:LoopEntry")
 out_class("SoqlQuery:LoopEntry.directLoops:6:20","ApexClass:LoopEntry")
+out_class("SoqlQuery:LoopHeaders.contacts:18:10","ApexClass:LoopHeaders")
+out_class("SoqlQuery:LoopHeaders.inlineQuery:3:20","ApexClass:LoopHeaders")
+out_class("SoqlQuery:LoopHeaders.leads:22:11","ApexClass:LoopHeaders")
 out_class("WhileLoop:LoopEntry.directLoops:10:3","ApexClass:LoopEntry")
+
+# out_custom_setting(Name): 0 facts

@@ -4,6 +4,7 @@ import (
 	_ "embed"
 	"fmt"
 	"path/filepath"
+	"regexp"
 	"sort"
 	"strconv"
 	"strings"
@@ -13,8 +14,75 @@ import (
 var rulesProgram string
 
 // infoQueries are the queries whose facts describe the entities of the
-// results: their locations, attributes and classes.
-var infoQueries = []string{"out_location(X, File, Line, Column)", "out_attr(X, Name, Value)", "out_class(X, Class)"}
+// results: their locations, attributes and classes, and the custom settings
+// of the workspace.
+var infoQueries = []string{"out_location(X, File, Line, Column)", "out_attr(X, Name, Value)", "out_class(X, Class)", "out_custom_setting(Name)"}
+
+//go:embed system_read_only_objects.txt
+var systemReadOnlyObjectList string
+
+// systemReadOnlyObjects holds, in lowercase, the standard objects that SFGE
+// requires no FLS check to read.
+var systemReadOnlyObjects = func() map[string]bool {
+	objects := map[string]bool{}
+	for _, line := range strings.Split(systemReadOnlyObjectList, "\n") {
+		line = strings.TrimSpace(line)
+		if line != "" && !strings.HasPrefix(line, "#") {
+			objects[strings.ToLower(line)] = true
+		}
+	}
+	return objects
+}()
+
+// builtinPredicates are the predicates the program reads that aer deduce
+// provides without listing them, and the facts the engine appends itself.
+var builtinPredicates = map[string]bool{"isa": true, "sf_target_file": true}
+
+var (
+	manglePattern   = regexp.MustCompile(`"(?:[^"\\]|\\.)*"|#[^\n]*`)
+	headPattern     = regexp.MustCompile(`(?m)^([a-z_][A-Za-z0-9_]*)\(`)
+	premisePattern  = regexp.MustCompile(`(?:^|[^A-Za-z0-9_:])([a-zA-Z_][A-Za-z0-9_]*)\(`)
+	predicateLister = regexp.MustCompile(`(?m)^([A-Za-z_][A-Za-z0-9_]*)/[0-9]+`)
+)
+
+// requiredPredicates returns, sorted, the predicates the rules read from
+// aer deduce: those the program uses that none of its rules defines.
+func requiredPredicates() []string {
+	text := manglePattern.ReplaceAllString(rulesProgram, "")
+	defined := map[string]bool{}
+	for _, m := range headPattern.FindAllStringSubmatch(text, -1) {
+		defined[m[1]] = true
+	}
+	seen := map[string]bool{}
+	var required []string
+	for _, m := range premisePattern.FindAllStringSubmatch(text, -1) {
+		name := m[1]
+		if defined[name] || builtinPredicates[name] || seen[name] {
+			continue
+		}
+		seen[name] = true
+		required = append(required, name)
+	}
+	sort.Strings(required)
+	return required
+}
+
+// missingPredicates returns the predicates the rules read that are not in
+// the output of aer deduce --predicates, which lists one predicate per line
+// as name/arity.
+func missingPredicates(listing string) []string {
+	given := map[string]bool{}
+	for _, m := range predicateLister.FindAllStringSubmatch(listing, -1) {
+		given[m[1]] = true
+	}
+	var missing []string
+	for _, name := range requiredPredicates() {
+		if !given[name] {
+			missing = append(missing, name)
+		}
+	}
+	return missing
+}
 
 // program returns the rules followed by a fact for each targeted file.
 func program(targetFiles []string) string {
@@ -76,6 +144,8 @@ type deduced struct {
 	locations map[string][]sourceLocation
 	attrs     map[string]map[string][]string
 	classes   map[string]string
+	// customSettings holds the lowercase names of the custom settings.
+	customSettings map[string]bool
 	// files maps the canonical path of each workspace file to the path the
 	// workspace gives it.
 	files map[string]string
@@ -88,6 +158,8 @@ func newDeduced(results []queryResult, files map[string]string) (*deduced, error
 		attrs:     map[string]map[string][]string{},
 		classes:   map[string]string{},
 		files:     files,
+
+		customSettings: map[string]bool{},
 	}
 	for _, r := range results {
 		name, arity := r.query, 0
@@ -124,6 +196,12 @@ func newDeduced(results []queryResult, files map[string]string) (*deduced, error
 		}
 		d.attrs[f[0]][f[1]] = append(d.attrs[f[0]][f[1]], f[2])
 	}
+	for _, f := range d.results["out_custom_setting"] {
+		if err := factArgs(f, 1); err != nil {
+			return nil, err
+		}
+		d.customSettings[strings.ToLower(f[0])] = true
+	}
 	for _, f := range d.results["out_class"] {
 		if err := factArgs(f, 2); err != nil {
 			return nil, err
@@ -131,6 +209,20 @@ func newDeduced(results []queryResult, files map[string]string) (*deduced, error
 		d.classes[f[0]] = definingType(f[1])
 	}
 	return d, nil
+}
+
+// isCustomSetting reports whether an object is a custom setting, which
+// SFGE requires no CRUD or FLS check for.
+func (d *deduced) isCustomSetting(object string) bool {
+	return d.customSettings[strings.ToLower(object)]
+}
+
+// needsReadCheck reports whether SFGE requires an FLS check to read an
+// object: not for a custom setting, a custom metadata type, or a standard
+// object it treats as system read-only.
+func (d *deduced) needsReadCheck(object string) bool {
+	lower := strings.ToLower(object)
+	return !d.isCustomSetting(object) && !strings.HasSuffix(lower, "__mdt") && !systemReadOnlyObjects[lower]
 }
 
 func (d *deduced) workspacePath(file string) string {

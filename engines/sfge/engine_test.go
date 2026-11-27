@@ -7,13 +7,14 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"sort"
 	"strings"
 	"testing"
 
 	"github.com/ForceCLI/code-analyzer-plugin/engineapi"
 )
 
-var allRuleNames = []string{"ApexFlsViolation", "AvoidDatabaseOperationInLoop", "AvoidMultipleMassSchemaLookups",
+var allRuleNames = []string{"ApexFlsViolation", "ApexNullPointerException", "AvoidDatabaseOperationInLoop", "AvoidMultipleMassSchemaLookups",
 	"DatabaseOperationsMustUseWithSharing", "MissingNullCheckOnSoqlVariable", "UnimplementedType"}
 
 // upstreamCases are the runs of upstream's engine tests with the goldfile
@@ -88,8 +89,11 @@ func TestRunRules_recorded_upstream_workspaces_match_goldfiles(t *testing.T) {
 // TestRunRules_recorded_samples_match_expected_violations runs every rule on
 // the sample workspaces under testdata/samples and compares the violations
 // with testdata/expected/<sample>.json, which SFGE_RECORD=1 rewrites.
+// samples are the sample workspaces under testdata/samples.
+var samples = []string{"argtypes", "dbquery", "dml", "fls", "loops", "nullcheck", "overloads", "regressions", "sharing", "types", "upstream_npe", "upstream_nullcheck", "values", "properties", "receivers", "statics", "vfpages"}
+
 func TestRunRules_recorded_samples_match_expected_violations(t *testing.T) {
-	for _, sample := range []string{"fls", "loops", "regressions", "sharing", "types"} {
+	for _, sample := range samples {
 		t.Run(sample, func(t *testing.T) {
 			dir := mustAbs(filepath.Join("testdata", "samples", sample))
 			results, _ := runEngine(t, recordingRunner{t: t, name: "sample_" + sample}, "aer", []string{dir}, nil, allRuleNames)
@@ -112,6 +116,130 @@ func TestRunRules_recorded_samples_match_expected_violations(t *testing.T) {
 			}
 		})
 	}
+}
+
+// TestRunRules_recorded_samples_differ_from_SFGE_only_as_documented compares
+// the violations of each sample workspace with those SFGE 5.16.0 reports for
+// it, recorded in testdata/sfge/<sample>.txt by running SFGE on the sample.
+// Each difference ("< " lines only SFGE reports, "> " lines only the engine
+// reports) must be listed either in testdata/sfge/<sample>.bugs, after the
+// name of the SFGE bug that causes it, or in testdata/sfge/<sample>.diff.
+// The bugs are those engines/sfge/README.md lists as SFGE bugs the engine
+// does not reproduce, and the .diff lines are the other differences.
+// SFGE_RECORD=1 rewrites the .diff files with the differences the .bugs
+// files do not list.
+func TestRunRules_recorded_samples_differ_from_SFGE_only_as_documented(t *testing.T) {
+	readme, err := os.ReadFile("README.md")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, sample := range samples {
+		t.Run(sample, func(t *testing.T) {
+			dir := mustAbs(filepath.Join("testdata", "samples", sample))
+			results, _ := runEngine(t, recordingRunner{t: t, name: "sample_" + sample}, "aer", []string{dir}, nil, allRuleNames)
+			sfgeText, err := os.ReadFile(filepath.Join("testdata", "sfge", sample+".txt"))
+			if err != nil {
+				t.Fatal(err)
+			}
+			differences := sfgeDifferences(strings.Split(strings.TrimSpace(string(sfgeText)), "\n"), sfgeLines(results))
+			bugs := map[string]bool{}
+			if text, err := os.ReadFile(filepath.Join("testdata", "sfge", sample+".bugs")); err == nil {
+				for _, line := range strings.Split(strings.TrimSpace(string(text)), "\n") {
+					if line == "" {
+						continue
+					}
+					name, difference, ok := strings.Cut(line, " ")
+					if !ok {
+						t.Fatalf("%s.bugs: no bug name in %q", sample, line)
+					}
+					if !strings.Contains(string(readme), "`"+name+"`") {
+						t.Errorf("%s.bugs: README.md does not describe SFGE bug %s", sample, name)
+					}
+					bugs[difference] = true
+				}
+			} else if !os.IsNotExist(err) {
+				t.Fatal(err)
+			}
+			var rest []string
+			for _, line := range differences {
+				if bugs[line] {
+					delete(bugs, line)
+					continue
+				}
+				rest = append(rest, line)
+			}
+			for line := range bugs {
+				t.Errorf("%s.bugs lists a difference the engine no longer has: %s", sample, line)
+			}
+			got := ""
+			if len(rest) > 0 {
+				got = strings.Join(rest, "\n") + "\n"
+			}
+			path := filepath.Join("testdata", "sfge", sample+".diff")
+			if os.Getenv("SFGE_RECORD") != "" {
+				if err := os.WriteFile(path, []byte(got), 0o644); err != nil {
+					t.Fatal(err)
+				}
+			}
+			want, err := os.ReadFile(path)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if got != string(want) {
+				t.Errorf("differences from SFGE not explained by SFGE bugs\ngot:\n%s\nwant:\n%s", got, want)
+			}
+		})
+	}
+}
+
+// sfgeLines writes violations in the form of testdata/sfge/<sample>.txt:
+// "Rule Entry.cls:line -> Sink.cls:line:column message" for a violation
+// with an entry point, and "Rule File.cls:line:column message" otherwise.
+func sfgeLines(results engineapi.EngineRunResults) []string {
+	var lines []string
+	for _, v := range results.Violations {
+		locs := v.CodeLocations
+		if len(locs) == 2 {
+			lines = append(lines, fmt.Sprintf("%s %s:%d -> %s:%d:%d %s", v.RuleName, filepath.Base(locs[0].File), locs[0].StartLine,
+				filepath.Base(locs[1].File), locs[1].StartLine, locs[1].StartColumn, v.Message))
+		} else if len(locs) == 1 {
+			lines = append(lines, fmt.Sprintf("%s %s:%d:%d %s", v.RuleName, filepath.Base(locs[0].File), locs[0].StartLine, locs[0].StartColumn, v.Message))
+		}
+	}
+	return lines
+}
+
+// sfgeDifferences lists, sorted, the lines only sfge has, prefixed "< ", and
+// those only port has, prefixed "> ".
+func sfgeDifferences(sfge, port []string) []string {
+	in := func(lines []string) map[string]bool {
+		set := map[string]bool{}
+		for _, l := range lines {
+			if l != "" {
+				set[l] = true
+			}
+		}
+		return set
+	}
+	sfgeSet, portSet := in(sfge), in(port)
+	var diff []string
+	for l := range sfgeSet {
+		if !portSet[l] {
+			diff = append(diff, "< "+l)
+		}
+	}
+	for l := range portSet {
+		if !sfgeSet[l] {
+			diff = append(diff, "> "+l)
+		}
+	}
+	sort.Slice(diff, func(i, j int) bool {
+		if diff[i][2:] != diff[j][2:] {
+			return diff[i][2:] < diff[j][2:]
+		}
+		return diff[i] < diff[j]
+	})
+	return diff
 }
 
 func TestRunRules_returns_no_violations_when_no_rules_are_selected(t *testing.T) {
@@ -183,6 +311,47 @@ func TestRunRules_reports_a_missing_aer_command_by_name(t *testing.T) {
 	}
 }
 
+func TestRunRules_names_the_facts_the_aer_command_does_not_give(t *testing.T) {
+	var given []string
+	for _, name := range requiredPredicates() {
+		if name != "occursIn" && name != "overloadOf" {
+			given = append(given, name)
+		}
+	}
+	runner := &fakeRunner{predicates: given}
+	engine := NewEngine(Config{AerCommand: "/opt/old/aer"}, runner)
+	if _, err := engine.DescribeRules(context.Background(), engineapi.DescribeOptions{}); err != nil {
+		t.Fatalf("describing the rules: %v", err)
+	}
+	workspace := engineapi.NewWorkspace("id", []string{filepath.Join(upstreamDataFolder, "sampleRelevantWorkspace")}, nil, nil)
+	_, err := engine.RunRules(context.Background(), allRuleNames, engineapi.RunOptions{Workspace: workspace})
+	if err == nil {
+		t.Fatal("expected an error")
+	}
+	if len(runner.calls) != 1 {
+		t.Errorf("runs %+v, want only the check of the facts", runner.calls)
+	}
+	for _, part := range []string{"The command '/opt/old/aer' for the 'sfge' engine", "does not give these facts", "occursIn, overloadOf.", "engines.sfge.aer_command"} {
+		if !strings.Contains(err.Error(), part) {
+			t.Errorf("error %q does not contain %q", err, part)
+		}
+	}
+}
+
+func TestRequiredPredicates_lists_the_facts_the_rules_read_and_not_the_ones_they_derive(t *testing.T) {
+	required := strings.Join(requiredPredicates(), " ")
+	for _, name := range []string{"occursIn", "invokes", "overloadOf", "assignsNull", "bindsRoot", "type"} {
+		if !strings.Contains(" "+required+" ", " "+name+" ") {
+			t.Errorf("%s is not required: %s", name, required)
+		}
+	}
+	for _, name := range []string{"reach", "entry", "out_location", "isa", "sf_target_file", "matches"} {
+		if strings.Contains(" "+required+" ", " "+name+" ") {
+			t.Errorf("%s is required: %s", name, required)
+		}
+	}
+}
+
 func TestDescribeRules_reports_an_aer_command_that_does_not_exist(t *testing.T) {
 	engine := NewEngine(Config{AerCommand: "/nonexistent/bin/aer"}, ExecRunner{})
 	_, err := engine.DescribeRules(context.Background(), engineapi.DescribeOptions{})
@@ -208,7 +377,7 @@ func TestRunRules_reports_the_exit_code_and_standard_error_of_a_failed_aer_run(t
 	}
 }
 
-func TestDescribeRules_matches_the_upstream_catalog_without_ApexNullPointerException(t *testing.T) {
+func TestDescribeRules_matches_the_upstream_catalog(t *testing.T) {
 	engine := NewEngine(Config{AerCommand: "aer"}, &fakeRunner{})
 	descriptions, err := engine.DescribeRules(context.Background(), engineapi.DescribeOptions{})
 	if err != nil {
@@ -230,9 +399,7 @@ func TestDescribeRules_matches_the_upstream_catalog_without_ApexNullPointerExcep
 	}
 	var want, got []string
 	for _, r := range upstream {
-		if r.Name != "ApexNullPointerException" {
-			want = append(want, fmt.Sprintf("%s|%d|%s|%s|%s", r.Name, r.SeverityLevel, strings.Join(r.Tags, ","), r.Description, strings.Join(r.ResourceURLs, ",")))
-		}
+		want = append(want, fmt.Sprintf("%s|%d|%s|%s|%s", r.Name, r.SeverityLevel, strings.Join(r.Tags, ","), r.Description, strings.Join(r.ResourceURLs, ",")))
 	}
 	for _, d := range descriptions {
 		got = append(got, fmt.Sprintf("%s|%d|%s|%s|%s", d.Name, d.SeverityLevel, strings.Join(d.Tags, ","), d.Description, strings.Join(d.ResourceURLs, ",")))
@@ -277,12 +444,15 @@ type fakeCall struct {
 }
 
 // fakeRunner records the commands it is asked to run.  err fails every run;
-// deduceErr and deduceStderr fail only aer deduce runs.
+// deduceErr fails the runs other than the probe of the predicates aer
+// deduce gives, which predicates answers; nil predicates answers with every
+// predicate the rules read.
 type fakeRunner struct {
 	calls        []fakeCall
 	err          error
 	deduceErr    error
 	deduceStderr string
+	predicates   []string
 }
 
 func (f *fakeRunner) Run(ctx context.Context, command string, args []string, stdin []byte) ([]byte, []byte, error) {
@@ -290,7 +460,13 @@ func (f *fakeRunner) Run(ctx context.Context, command string, args []string, std
 	if f.err != nil {
 		return nil, nil, f.err
 	}
-	if len(args) > 1 && args[1] != "--help" && f.deduceErr != nil {
+	if isPredicateProbe(args) {
+		if f.predicates != nil {
+			return []byte(predicateListing(f.predicates)), nil, nil
+		}
+		return []byte(predicateListing(requiredPredicates())), nil, nil
+	}
+	if f.deduceErr != nil {
 		return nil, []byte(f.deduceStderr), f.deduceErr
 	}
 	return nil, nil, nil

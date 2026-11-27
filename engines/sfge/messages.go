@@ -26,6 +26,9 @@ var messageCatalog = engineapi.MessageCatalog{
 		"  Exit code: %d\n" +
 		"  StdErr:\n%s",
 
+	"AerLacksFacts": "The command '%s' for the 'sfge' engine runs an 'aer deduce' that does not give these facts, which the engine's rules read: %s.\n" +
+		"Install a version of aer whose 'aer deduce --predicates' lists them, and specify its command in your Code Analyzer configuration as the value of property '%s' if it is not the 'aer' on the path.",
+
 	"UnparsableAerOutput": "Could not read the output of 'aer deduce': %s",
 
 	"WorkspaceAppearsIncomplete": `Specified workspace is missing %d possibly-relevant file(s) from the folder %s. Salesforce Graph Engine may be unable to create a complete graph of your project without all apex files included in your workspace. This may result in incomplete or incorrect results.`,

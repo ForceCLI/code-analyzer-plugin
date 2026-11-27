@@ -1,0 +1,519 @@
+package eslint
+
+import (
+	"bytes"
+	_ "embed"
+	"encoding/json"
+	"fmt"
+	"os"
+	"path/filepath"
+	"runtime"
+	"slices"
+	"sort"
+	"strings"
+	"sync"
+
+	"github.com/ForceCLI/code-analyzer-plugin/engineapi"
+	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/linter"
+	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/rules"
+	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/scope"
+	"github.com/octoberswimmer/skyfire/estree"
+	"github.com/octoberswimmer/skyfire/estree/ast"
+)
+
+// language_options.json is written by generate/extract-language-options.js:
+// the language options ESLint computes for each default file extension
+// with the base configuration.
+//
+//go:embed language_options.json
+var languageOptionsJSON []byte
+
+type fileLanguageOptions struct {
+	EcmaVersion   int            `json:"ecmaVersion"`
+	SourceType    string         `json:"sourceType"`
+	Parser        string         `json:"parser"`
+	ParserOptions map[string]any `json:"parserOptions"`
+	GlobalCount   int            `json:"globalCount"`
+	Settings      map[string]any `json:"settings"`
+}
+
+var loadLanguageOptions = sync.OnceValue(func() map[string]fileLanguageOptions {
+	data := map[string]fileLanguageOptions{}
+	if err := json.Unmarshal(languageOptionsJSON, &data); err != nil {
+		panic("eslint: the embedded language_options.json is invalid: " + err.Error())
+	}
+	return data
+})
+
+// linterRule returns the linter rule of a catalog rule: its metadata from
+// the catalog and, when it is ported, its create function. Rules that are
+// not ported have no Create; they are still defined, so that directive
+// comments that name them are valid, as in ESLint.
+func linterRule(info RuleInfo) *linter.Rule {
+	rule := &linter.Rule{Meta: linter.RuleMeta{
+		Type:           info.Type,
+		Fixable:        info.Fixable,
+		HasSuggestions: info.HasSuggestions,
+		Messages:       info.Messages,
+		Schema:         info.Schema,
+	}}
+	if len(info.DefaultOptions) > 0 {
+		var defaults []any
+		if err := json.Unmarshal(info.DefaultOptions, &defaults); err == nil {
+			rule.Meta.DefaultOptions = defaults
+		}
+	}
+	if create, ok := rules.Lookup(info.Name); ok {
+		rule.Create = create
+	}
+	return rule
+}
+
+var linterRules = sync.OnceValue(func() map[string]*linter.Rule {
+	result := map[string]*linter.Rule{}
+	for _, info := range loadCatalog().Rules {
+		result[info.Name] = linterRule(info)
+	}
+	return result
+})
+
+// LinterRule returns the rule of the catalog with the given name as the
+// linter runs it, with its metadata. Rule.Create is nil for rules that are
+// not ported.
+func LinterRule(name string) (*linter.Rule, bool) {
+	rule, ok := linterRules()[name]
+	return rule, ok
+}
+
+func ruleDefinition(name string) *linter.Rule {
+	return linterRules()[name]
+}
+
+// isPorted reports whether a rule has a Go implementation.
+func isPorted(name string) bool {
+	rule, ok := linterRules()[name]
+	return ok && rule.Create != nil
+}
+
+// fileKind is how the base configuration parses a file.
+type fileKind int
+
+const (
+	kindOther fileKind = iota
+	kindJavaScript
+	kindTypeScript
+)
+
+func (e *Engine) fileKind(file string) fileKind {
+	ext := strings.ToLower(filepath.Ext(file))
+	for _, candidate := range e.config.FileExtensions.JavaScript {
+		if strings.HasSuffix(filepath.Base(file), candidate) || strings.ToLower(candidate) == ext {
+			return kindJavaScript
+		}
+	}
+	for _, candidate := range e.config.FileExtensions.TypeScript {
+		if strings.HasSuffix(filepath.Base(file), candidate) || strings.ToLower(candidate) == ext {
+			return kindTypeScript
+		}
+	}
+	return kindOther
+}
+
+// languageOptionsFor returns the language options that upstream's base
+// configuration gives a file. TypeScript files use typescript-eslint's
+// parser. JavaScript files use @babel/eslint-parser where an element with
+// Babel's options applies to them (the LWC elements, and the JavaScript
+// element when the extensions include ".js"), and espree with JSX
+// otherwise. The globals are those of the first element, and for the
+// files the LWC elements apply to, those of the LWC, Jest and Lightning
+// elements.
+func (e *Engine) languageOptionsFor(file string, kind fileKind) linter.LanguageOptions {
+	data := loadLanguageOptions()
+	ext := filepath.Ext(file)
+	entry, known := data[ext]
+	if !known {
+		entry = data[".js"]
+		if kind == kindTypeScript {
+			entry = data[".ts"]
+		}
+		entry.SourceType = "module"
+	}
+	options := linter.LanguageOptions{
+		EcmaVersion:   entry.EcmaVersion,
+		SourceType:    entry.SourceType,
+		Globals:       scope.EngineBaseConfigGlobals,
+		ParserName:    entry.Parser,
+		ParserOptions: entry.ParserOptions,
+	}
+	if kind == kindTypeScript {
+		options.Parser = estree.Options{TypeScript: true, Flavor: estree.FlavorTSESTree, SourceType: "module"}
+		// typescript-estree enables JSX by the extension: never for .ts,
+		// .mts and .cts, always for .tsx, and for other extensions when
+		// ecmaFeatures.jsx is set, as the React configuration does.
+		switch strings.ToLower(ext) {
+		case ".ts", ".mts", ".cts":
+		default:
+			options.Parser.JSX = true
+		}
+		return options
+	}
+	exts := e.config.FileExtensions.JavaScript
+	useJS := !e.config.DisableJavaScriptBaseConfig && len(exts) > 0
+	useLWC := !e.config.DisableLWCBaseConfig && len(exts) > 0
+	lwcFile := useLWC && !strings.HasSuffix(filepath.Base(file), ".jsx")
+	babel := false
+	switch {
+	case useJS && useLWC:
+		babel = true
+		options.Globals = scope.MergeGlobals(scope.EngineBaseConfigGlobals, scope.LWCConfigGlobals)
+	case useLWC:
+		babel = lwcFile
+	default:
+		babel = slices.Contains(exts, ".js")
+	}
+	if lwcFile {
+		options.Globals = scope.MergeGlobals(scope.EngineBaseConfigGlobals, scope.LWCConfigGlobals, scope.JestConfigGlobals, scope.LightningConfigGlobals)
+	}
+	if babel {
+		// @babel/eslint-parser parses every file as a module, with JSX
+		// (@babel/preset-react) and decorators.
+		options.Parser = estree.Options{JSX: true, Flavor: estree.FlavorBabel, SourceType: "module"}
+		options.ParserName = "@babel/eslint-parser"
+		return options
+	}
+	options.Parser = estree.Options{
+		JSX:          true,
+		Flavor:       estree.FlavorESTree,
+		SourceType:   options.SourceType,
+		GlobalReturn: globalReturn(options.ParserOptions) && options.SourceType != "module",
+	}
+	options.ParserName = "espree"
+	options.ParserOptions = map[string]any{"ecmaFeatures": map[string]any{"jsx": true}}
+	return options
+}
+
+// fileConfig returns the linter configuration of a file: the rules the
+// base configuration turns on for it, with their options merged with the
+// rules' default options, in rule name order.
+func (e *Engine) fileConfig(elements []configElement, file string, kind fileKind) (*linter.Config, bool) {
+	ruleEntries, configured := calculateRulesForFile(elements, file)
+	if !configured {
+		return nil, false
+	}
+	names := make([]string, 0, len(ruleEntries))
+	for name := range ruleEntries {
+		names = append(names, name)
+	}
+	sort.Strings(names)
+	config := &linter.Config{
+		LanguageOptions:               e.languageOptionsFor(file, kind),
+		ReportUnusedDisableDirectives: "off",
+		ReportUnusedInlineConfigs:     "off",
+		RuleDefinition:                ruleDefinition,
+	}
+	config.Settings = loadLanguageOptions()[".js"].Settings
+	for _, name := range names {
+		entry := ruleEntries[name]
+		var options []any
+		for _, raw := range entry.Options {
+			var v any
+			if err := json.Unmarshal(raw, &v); err == nil {
+				options = append(options, v)
+			}
+		}
+		if rule := ruleDefinition(name); rule != nil {
+			options = linter.DeepMergeArrays(rule.Meta.DefaultOptions, options)
+		}
+		config.Rules = append(config.Rules, linter.ConfiguredRule{ID: name, Severity: entry.Severity, Options: options})
+	}
+	return config, true
+}
+
+// lintResult is ESLint's LintResult for a file: its messages and its text.
+type lintResult struct {
+	file     string
+	source   string
+	messages []linter.Message
+	err      error
+}
+
+// runFiles lints the files to scan with the selected rules that are
+// ported, emitting progress from 30% to 95% as each file is parsed.
+func (e *Engine) runFiles(files []string, ruleNames []string) []lintResult {
+	selected := map[string]bool{}
+	for _, name := range ruleNames {
+		selected[name] = true
+	}
+	elements := createBaseConfigArray(e.config)
+	cwd, _ := os.Getwd()
+	l := &linter.Linter{Cwd: cwd}
+
+	results := make([]lintResult, len(files))
+	var progressMu sync.Mutex
+	scanned := 0
+	fileScanned := func() {
+		progressMu.Lock()
+		defer progressMu.Unlock()
+		scanned++
+		e.EmitRunRulesProgressEvent(30+(95-30)*(float64(scanned)/float64(len(files))), "")
+	}
+	ruleFilter := func(ruleID string, _ int) bool {
+		return selected[ruleID] && isPorted(ruleID)
+	}
+
+	jobs := make(chan int)
+	var wg sync.WaitGroup
+	for w := 0; w < runtime.GOMAXPROCS(0); w++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			for i := range jobs {
+				results[i] = e.lintFile(l, elements, files[i], ruleFilter, fileScanned)
+			}
+		}()
+	}
+	for i := range files {
+		jobs <- i
+	}
+	close(jobs)
+	wg.Wait()
+	return results
+}
+
+func (e *Engine) lintFile(l *linter.Linter, elements []configElement, file string, ruleFilter func(string, int) bool, fileScanned func()) lintResult {
+	result := lintResult{file: file}
+	kind := e.fileKind(file)
+	if kind == kindOther {
+		// HTML and CSS files need parsers this port does not have; none of
+		// their rules is ported.
+		fileScanned()
+		return result
+	}
+	content, err := os.ReadFile(file)
+	if err != nil {
+		result.err = err
+		return result
+	}
+	result.source = string(content)
+	config, ok := e.fileConfig(elements, file, kind)
+	if !ok {
+		// ESLint warns about a file that no configuration element with
+		// file patterns matches.
+		result.messages = []linter.Message{{Severity: 1, Message: "File ignored because no matching configuration was supplied."}}
+		return result
+	}
+	if kind == kindTypeScript && !e.config.DisableTypeScriptBaseConfig {
+		if message := projectServiceError(file); message != "" {
+			result.messages = []linter.Message{{Fatal: true, Severity: 2, Message: "Parsing error: " + message}}
+			return result
+		}
+	}
+	verified, err := l.Verify(result.source, config, linter.VerifyOptions{
+		Filename:     file,
+		RuleFilter:   ruleFilter,
+		OnSourceCode: func(*linter.SourceCode) { fileScanned() },
+	})
+	if err != nil {
+		result.err = err
+		return result
+	}
+	result.messages = verified.Messages
+	return result
+}
+
+// toViolations ports toViolations of upstream's engine.ts: messages
+// without a rule are logged, and the violations of rules that were not
+// selected are logged at debug level and left out.
+func (e *Engine) toViolations(results []lintResult, specifiedRules map[string]bool, includeFixes, includeSuggestions bool) []engineapi.Violation {
+	violations := []engineapi.Violation{}
+	for _, result := range results {
+		var lineStartOffsets []int
+		for _, m := range result.messages {
+			if m.RuleID == "" {
+				// ESLint reports a parsing error and other problems of the
+				// file without a rule.
+				if m.Fatal {
+					e.EmitLogEvent(engineapi.LogLevelError, getMessage("ESLintErroredWhenScanningFile", result.file, engineapi.Indent(m.Message, "    ")))
+				} else {
+					e.EmitLogEvent(engineapi.LogLevelWarn, getMessage("ESLintWarnedWhenScanningFile", result.file, engineapi.Indent(m.Message, "    ")))
+				}
+				continue
+			}
+			needsFileContent := (includeFixes && m.Fix != nil) || (includeSuggestions && len(m.Suggestions) > 0)
+			if needsFileContent && lineStartOffsets == nil {
+				lineStartOffsets = computeLineStartOffsets(result.source)
+			}
+			violation := toViolation(result.file, m, includeFixes, includeSuggestions, lineStartOffsets)
+			if specifiedRules[violation.RuleName] {
+				violations = append(violations, violation)
+			} else {
+				e.EmitLogEvent(engineapi.LogLevelDebug, getMessage("ViolationFoundFromUnregisteredRule", violation.RuleName, violationJSON(violation)))
+			}
+		}
+	}
+	return violations
+}
+
+func toViolation(file string, m linter.Message, includeFixes, includeSuggestions bool, lineStartOffsets []int) engineapi.Violation {
+	violation := engineapi.Violation{
+		RuleName: m.RuleID,
+		Message:  m.Message,
+		CodeLocations: []engineapi.CodeLocation{{
+			File:        file,
+			StartLine:   max(m.Line, 1),
+			StartColumn: max(m.Column, 1),
+			EndLine:     normalizeEndValue(m.EndLine),
+			EndColumn:   normalizeEndValue(m.EndColumn),
+		}},
+		PrimaryLocationIndex: 0,
+	}
+	if lineStartOffsets == nil {
+		return violation
+	}
+	if includeFixes && m.Fix != nil {
+		violation.Fixes = []engineapi.Fix{{Location: fixLocation(file, m.Fix.Range, lineStartOffsets), FixedCode: m.Fix.Text}}
+	}
+	if includeSuggestions && len(m.Suggestions) > 0 {
+		for _, s := range m.Suggestions {
+			violation.Suggestions = append(violation.Suggestions, engineapi.Suggestion{Location: fixLocation(file, s.Fix.Range, lineStartOffsets), Message: s.Desc})
+		}
+	}
+	return violation
+}
+
+func normalizeEndValue(v int) *int {
+	if v > 0 {
+		return engineapi.Int(v)
+	}
+	return nil
+}
+
+// computeLineStartOffsets returns the UTF-16 offsets of the lines of the
+// file's content, split at "\n" only, as upstream does. The content
+// includes a byte order mark when the file has one.
+func computeLineStartOffsets(content string) []int {
+	offsets := []int{0}
+	unit := 0
+	for _, r := range content {
+		if r >= 0x10000 {
+			unit += 2
+		} else {
+			unit++
+		}
+		if r == '\n' {
+			offsets = append(offsets, unit)
+		}
+	}
+	return offsets
+}
+
+// indexToLineColumn converts a UTF-16 offset to a 1-based line and column.
+func indexToLineColumn(index int, lineStartOffsets []int) (int, int) {
+	low, high := 0, len(lineStartOffsets)-1
+	for low < high {
+		mid := (low + high + 2) / 2
+		if mid >= len(lineStartOffsets) || lineStartOffsets[mid] > index {
+			high = mid - 1
+		} else {
+			low = mid
+		}
+	}
+	return low + 1, index - lineStartOffsets[low] + 1
+}
+
+func fixLocation(file string, r ast.Range, lineStartOffsets []int) engineapi.CodeLocation {
+	startLine, startColumn := indexToLineColumn(r[0], lineStartOffsets)
+	endLine, endColumn := indexToLineColumn(r[1], lineStartOffsets)
+	return engineapi.CodeLocation{
+		File:        file,
+		StartLine:   startLine,
+		StartColumn: startColumn,
+		EndLine:     engineapi.Int(endLine),
+		EndColumn:   engineapi.Int(endColumn),
+	}
+}
+
+type jsonLocation struct {
+	File        string `json:"file"`
+	StartLine   int    `json:"startLine"`
+	StartColumn int    `json:"startColumn"`
+	EndLine     *int   `json:"endLine,omitempty"`
+	EndColumn   *int   `json:"endColumn,omitempty"`
+}
+
+type jsonFix struct {
+	Location  jsonLocation `json:"location"`
+	FixedCode string       `json:"fixedCode"`
+}
+
+type jsonSuggestion struct {
+	Location jsonLocation `json:"location"`
+	Message  string       `json:"message"`
+}
+
+type jsonViolation struct {
+	RuleName             string           `json:"ruleName"`
+	Message              string           `json:"message"`
+	CodeLocations        []jsonLocation   `json:"codeLocations"`
+	PrimaryLocationIndex int              `json:"primaryLocationIndex"`
+	Fixes                []jsonFix        `json:"fixes,omitempty"`
+	Suggestions          []jsonSuggestion `json:"suggestions,omitempty"`
+}
+
+func toJSONLocation(l engineapi.CodeLocation) jsonLocation {
+	return jsonLocation{File: l.File, StartLine: l.StartLine, StartColumn: l.StartColumn, EndLine: l.EndLine, EndColumn: l.EndColumn}
+}
+
+// violationJSON is JSON.stringify(violation, null, 2).
+func violationJSON(v engineapi.Violation) string {
+	j := jsonViolation{RuleName: v.RuleName, Message: v.Message, PrimaryLocationIndex: v.PrimaryLocationIndex}
+	for _, l := range v.CodeLocations {
+		j.CodeLocations = append(j.CodeLocations, toJSONLocation(l))
+	}
+	for _, f := range v.Fixes {
+		j.Fixes = append(j.Fixes, jsonFix{Location: toJSONLocation(f.Location), FixedCode: f.FixedCode})
+	}
+	for _, s := range v.Suggestions {
+		j.Suggestions = append(j.Suggestions, jsonSuggestion{Location: toJSONLocation(s.Location), Message: s.Message})
+	}
+	var out bytes.Buffer
+	enc := json.NewEncoder(&out)
+	enc.SetEscapeHTML(false)
+	enc.SetIndent("", "  ")
+	_ = enc.Encode(j)
+	return strings.TrimSuffix(out.String(), "\n")
+}
+
+// unportedRules returns the selected rules that have no Go implementation.
+func unportedRules(ruleNames []string) []string {
+	var result []string
+	for _, name := range ruleNames {
+		if !isPorted(name) {
+			result = append(result, name)
+		}
+	}
+	return result
+}
+
+// ruleErrorMessage is the message of the engine error for an exception
+// that ESLint throws while linting, without its stack trace and the dump
+// of the ESLint options.
+func ruleErrorMessage(err error) string {
+	text := err.Error()
+	name := "Error"
+	if re, ok := err.(*linter.RuleError); ok {
+		switch re.Cause.(type) {
+		case linter.TypeError:
+			name = "TypeError"
+		}
+	}
+	return getMessage("ESLintThrewException", "ESLint.lintFiles", engineapi.Indent(fmt.Sprintf("%s: %s", name, text), "  | "))
+}
+
+// globalReturn reports whether parserOptions.ecmaFeatures.globalReturn is
+// set. espree applies it only to scripts and CommonJS files.
+func globalReturn(parserOptions map[string]any) bool {
+	ecmaFeatures, _ := parserOptions["ecmaFeatures"].(map[string]any)
+	value, _ := ecmaFeatures["globalReturn"].(bool)
+	return value
+}

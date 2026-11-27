@@ -34,9 +34,9 @@ sf plugins link ./code-analyzer
 | `flow` | flow engine 0.41.0 and Flow Scanner 0.9.9 (Python) | Ported to Go; Python is not used. `python_command` is accepted and ignored. |
 | `apexguru` | ApexGuru engine 0.43.0 | Ported. Uses the org that force passes to the plugin (see below). |
 | `uibundle` | uibundle engine 0.2.0 | Ported. JavaScript and TypeScript are parsed with [skyfire](https://github.com/octoberswimmer/skyfire) in place of Babel. |
-| `sfge` | Salesforce Graph Engine (sfge engine 0.25.0) | Replaced by rules evaluated with `aer deduce`. Needs an [aer](https://aertest.com) whose `aer deduce` provides the code occurrence facts. One rule is exact, five are approximations, and ApexNullPointerException is not provided. See [engines/sfge/README.md](engines/sfge/README.md). |
+| `sfge` | Salesforce Graph Engine (sfge engine 0.25.0) | Replaced by rules evaluated with `aer deduce`. Needs an [aer](https://aertest.com) whose `aer deduce` provides the facts the rules read; a run names any that are missing. One rule is exact; the other six follow SFGE's entry points, call resolution and paths, using a value analysis in `aer deduce` (local variables and parameters, not fields) for the paths SFGE proves impossible and for ApexNullPointerException, and do not reproduce the SFGE bugs listed in the engine's README. The tests compare each sample workspace with SFGE's recorded results. See [engines/sfge/README.md](engines/sfge/README.md). |
 | `pmd`, `cpd` | PMD engine 0.46.0 (Java) | Not ported yet. |
-| `eslint` | ESLint engine 0.47.0 (Node.js) | Not ported yet. |
+| `eslint` | ESLint engine 0.47.0 (Node.js) | ESLint 9.39.5's linter is ported (directives, selectors, fixes and suggestions), with skyfire's ESTree parser, scope analysis and code path analysis. Rules are being ported: selected rules without a Go implementation are not run, and a warning gives their number. User ESLint configuration files and legacy ignore files are reported as an error of the engine, since they need Node.js. See [engines/eslint/PORT_NOTES.md](engines/eslint/PORT_NOTES.md). |
 
 A selector that names an engine that is not present selects no rules, as in upstream. `sf code-analyzer ast-dump` uses PMD and is not provided.
 
@@ -55,6 +55,7 @@ A selector that names an engine that is not present selects no rules, as in upst
 Each package lists its own differences in detail:
 [engines/sfge/README.md](engines/sfge/README.md),
 [engines/flow/PORT_NOTES.md](engines/flow/PORT_NOTES.md),
+[engines/eslint/PORT_NOTES.md](engines/eslint/PORT_NOTES.md),
 [cmd/PORT_CHECKLIST.md](cmd/PORT_CHECKLIST.md).
 
 ## Development
@@ -71,7 +72,7 @@ When developing alongside force, create a local `go.work` (not committed):
 go work init . ../force
 ```
 
-The SFGE tests that run a real aer use `SFGE_AER_COMMAND` or `aer` on the path, and are skipped when that aer lacks the occurrence facts.
+The SFGE tests that run a real aer use `SFGE_AER_COMMAND` or `aer` on the path, and are skipped when that aer lacks the facts the rules read.
 
 Releases are published by the GitHub Actions workflow in `.github/workflows/publish.yml` when a `v*` tag is pushed. It builds the executable for Linux, macOS and Windows on amd64 and arm64 and publishes them with `force --sf plugins publish` to `ghcr.io/forcecli/sf-plugins/code-analyzer`.
 

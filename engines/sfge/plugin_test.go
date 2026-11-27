@@ -2,6 +2,7 @@ package sfge
 
 import (
 	"context"
+	"reflect"
 	"strings"
 	"testing"
 
@@ -93,8 +94,8 @@ func TestPlugin_creates_an_engine_that_runs_the_configured_command(t *testing.T)
 	if _, err := engine.DescribeRules(context.Background(), engineapi.DescribeOptions{}); err != nil {
 		t.Fatal(err)
 	}
-	if len(runner.calls) != 1 || runner.calls[0].command != "/opt/aer/bin/aer" || strings.Join(runner.calls[0].args, " ") != "deduce --help" {
-		t.Errorf("runs %+v, want one of /opt/aer/bin/aer deduce --help", runner.calls)
+	if len(runner.calls) != 1 || runner.calls[0].command != "/opt/aer/bin/aer" || !isPredicateProbe(runner.calls[0].args) {
+		t.Errorf("runs %+v, want one of /opt/aer/bin/aer deduce <empty folder> --quiet --predicates", runner.calls)
 	}
 }
 
@@ -155,6 +156,19 @@ func TestReadMessages_merge_levels_by_object_and_skip_protected_subqueries(t *te
 	for query, want := range cases {
 		if got := readMessages(d, query); strings.Join(got, "\n") != strings.Join(want, "\n") {
 			t.Errorf("%s: got %q, want %q", query, got, want)
+		}
+	}
+}
+
+func TestDmlValidations_checks_an_upsert_as_an_insert_and_an_update(t *testing.T) {
+	cases := map[string][]string{
+		"upsert": {"insert", "update"},
+		"insert": {"insert"},
+		"delete": {"delete"},
+	}
+	for kind, want := range cases {
+		if got := dmlValidations(kind); !reflect.DeepEqual(got, want) {
+			t.Errorf("dmlValidations(%q) = %v, want %v", kind, got, want)
 		}
 	}
 }

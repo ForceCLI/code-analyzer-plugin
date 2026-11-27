@@ -25,8 +25,10 @@ type Engine struct {
 	runner CommandRunner
 
 	mu sync.Mutex
-	// aerChecked records that the aer command ran.
+	// aerChecked records that the aer command ran, and missingFacts the
+	// facts the rules read that its aer deduce does not give.
 	aerChecked    bool
+	missingFacts  []string
 	relevantFiles map[string][]string
 }
 
@@ -50,8 +52,9 @@ func (e *Engine) EngineVersion(ctx context.Context) (string, error) {
 }
 
 // DescribeRules returns the rules, or none when the workspace has no file
-// the rules read.  It runs "aer deduce --help" so that a missing aer command
-// is reported before rules are selected.
+// the rules read.  It runs the aer command (see checkAer) so that a missing
+// aer command is reported before rules are selected; an aer without the
+// facts the rules read is reported when they run.
 func (e *Engine) DescribeRules(ctx context.Context, options engineapi.DescribeOptions) ([]engineapi.RuleDescription, error) {
 	e.EmitDescribeRulesProgressEvent(5)
 	if options.Workspace != nil {
@@ -73,6 +76,8 @@ func (e *Engine) DescribeRules(ctx context.Context, options engineapi.DescribeOp
 	return descriptions, nil
 }
 
+// checkAer checks that the aer command runs, and records the facts the
+// rules read that its aer deduce does not give.
 func (e *Engine) checkAer(ctx context.Context) error {
 	e.mu.Lock()
 	checked := e.aerChecked
@@ -80,16 +85,40 @@ func (e *Engine) checkAer(ctx context.Context) error {
 	if checked {
 		return nil
 	}
-	args := []string{"deduce", "--help"}
+	// aer deduce lists the predicates it gives facts for, whether or not
+	// the folder it reads has any; an empty folder makes this quick.
+	dir, err := os.MkdirTemp("", "sfge-aer-")
+	if err != nil {
+		return err
+	}
+	defer os.RemoveAll(dir)
+	args := []string{"deduce", dir, "--quiet", "--predicates"}
 	e.EmitLogEvent(engineapi.LogLevelFine, getMessage("LoggingAerCommand", formatCommand(e.config.AerCommand, args)))
-	_, stderr, err := e.runner.Run(ctx, e.config.AerCommand, args, nil)
+	stdout, stderr, err := e.runner.Run(ctx, e.config.AerCommand, args, nil)
 	if err != nil {
 		return commandError(ctx, e.config.AerCommand, args, stderr, err)
 	}
+	missing := missingPredicates(string(stdout))
 	e.EmitLogEvent(engineapi.LogLevelDebug, getMessage("FoundAer", e.config.AerCommand))
 	e.mu.Lock()
 	e.aerChecked = true
+	e.missingFacts = missing
 	e.mu.Unlock()
+	return nil
+}
+
+// checkAerFacts checks the aer command and returns an error naming the
+// facts the rules read that its aer deduce does not give.
+func (e *Engine) checkAerFacts(ctx context.Context) error {
+	if err := e.checkAer(ctx); err != nil {
+		return err
+	}
+	e.mu.Lock()
+	missing := e.missingFacts
+	e.mu.Unlock()
+	if len(missing) > 0 {
+		return errors.New(getMessage("AerLacksFacts", e.config.AerCommand, strings.Join(missing, ", "), aerCommandFieldPath))
+	}
 	return nil
 }
 
@@ -151,7 +180,7 @@ func (e *Engine) RunRules(ctx context.Context, ruleNames []string, options engin
 	if err := e.warnIfWorkspaceIncomplete(options.Workspace); err != nil {
 		return empty, err
 	}
-	if err := e.checkAer(ctx); err != nil {
+	if err := e.checkAerFacts(ctx); err != nil {
 		return empty, err
 	}
 	e.EmitRunRulesProgressEvent(5, "")

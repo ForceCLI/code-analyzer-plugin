@@ -1,14 +1,19 @@
 # Graph Engine rules evaluated by aer deduce.
 #
-# The program reads facts that aer deduce derives from the Apex code: calls,
-# belongsTo, type, modifier, extends, implements, implementsMethod,
+# The program reads facts that aer deduce derives from the Apex code:
+# belongsTo, overloadOf, type, modifier, extends, implements, implementsMethod,
 # containsMember, controllerFor and controllerExtensionFor; the location of
 # declarations (sourceFile, line, column, returnType, hasParameter); and the
-# code occurrences SoqlQuery, DmlStatement, MethodCall and Loop with occursIn,
-# invokes, inLoop, argumentOf, receiverOf, subqueryOf, methodName, calledAs,
-# dmlOperation, accessMode, accessType, recordType, setsField, assignsLocal,
-# passesLocal, fromObject, selectsField and selectsAllFields; and the SoqlBind
-# entities of bind variables with boundIn, bindsVariable and nullChecked.
+# code occurrences SoqlQuery, DmlStatement, MethodCall, PropertyAccess and
+# Loop with occursIn, invokes, accessesProperty, inLoop, argumentOf,
+# receiverOf, subqueryOf, methodName, calledAs, dmlOperation, accessMode,
+# accessType, recordType, setsField, assignsLocal, passesLocal, fromObject,
+# sObjectTypeFilter, selectsField and selectsAllFields; accessorBody of
+# properties and instantiates of code; the SoqlBind
+# entities of bind variables with boundIn, bindsVariable and nullChecked; and
+# the value analysis: contexts (rootContext, contextOf, and ContextCall
+# entities with callFrom, callOf and callTo), unreachableIn, endsInThrow,
+# nullDereference and operator.
 #
 # The engine appends sf_target_file(File) for each targeted file.
 #
@@ -53,10 +58,20 @@ safe_sharing("inherited").
 # public and global methods of Visualforce controllers, methods that return
 # PageReference, and InboundEmailHandler.handleInboundEmail.  Methods of test
 # classes and test methods are not entry points.
+#
+# Each overload of a class's method has an entity of its own, linked to the
+# method's entity by overloadOf; code occurs in, and calls invoke, the
+# overload's entity.  method_entity(M) holds for the entity of each
+# declaration.
+overloaded(M) :- overloadOf(_, M).
+method_entity(M) :- isa(M, "ApexMethod"), !overloaded(M).
+implements_method(M, I) :- implementsMethod(M, I), method_entity(M).
+implements_method(D, I) :- overloadOf(D, M), implementsMethod(M, I).
+
 test_scope(C) :- type(C, "TestClass").
 test_scope(C) :- test_scope(O), containsMember(O, C).
 entry_class(C) :- user_class(C), !test_scope(C).
-entry_candidate(M) :- isa(M, "ApexMethod"), belongsTo(M, C), entry_class(C), !type(M, "TestMethod").
+entry_candidate(M) :- method_entity(M), belongsTo(M, C), entry_class(C), !type(M, "TestMethod").
 
 page_reference("PageReference").
 page_reference("pageReference").
@@ -75,20 +90,82 @@ annotated_entry(M) :- type(M, "RemoteActionMethod").
 annotated_entry(M) :- modifier(M, "@NamespaceAccessible").
 
 entry(M) :- entry_candidate(M), modifier(M, "global"), !modifier(M, "abstract").
+# A webService method is global in Apex; SFGE's parser marks it global.
+entry(M) :- entry_candidate(M), modifier(M, "webservice").
 entry(M) :- entry_candidate(M), annotated_entry(M).
 entry(M) :- entry_candidate(M), returnType(M, T), page_reference(T).
-entry(M) :- entry_candidate(M), implementsMethod(M, "ApexMethod:Messaging.InboundEmailHandler.handleInboundEmail").
+entry(M) :- entry_candidate(M), implements_method(M, "ApexMethod:Messaging.InboundEmailHandler.handleInboundEmail").
 entry(M) :- entry_candidate(M), belongsTo(M, C), vf_controller(C), exposed_method(M), !type(M, "ApexConstructor").
+
+# A property's getter and setter are methods for SFGE (__sfdc_name), so a
+# global property whose accessor has a body, and a public or global one of a
+# Visualforce controller, is an entry point, located at the property's name.
+entry_property(P) :- accessorBody(P, _), belongsTo(P, C), entry_class(C).
+entry(P) :- entry_property(P), modifier(P, "global").
+entry(P) :- entry_property(P), belongsTo(P, C), vf_controller(C), exposed_method(P).
 
 target_entry(E) :- entry(E), sourceFile(E, F), sf_target_file(F).
 
-# Methods reached from each entry point, with the class whose sharing policy
+# Calls and the methods and constructors they invoke.
+site_callee(S, M, C) :- type(S, "MethodCall"), occursIn(S, M), invokes(S, C).
+# Reading or writing a property whose accessor has a body runs the accessor,
+# as SFGE runs it.
+site_callee(S, M, C) :- type(S, "PropertyAccess"), occursIn(S, M), accessesProperty(S, C).
+site_in_loop(S) :- inLoop(S, _).
+op_in_loop(Op) :- inLoop(Op, _).
+
+# As in SFGE, an entry point that is an instance method runs after one of
+# its class's constructors: each path from the entry point starts with a
+# path through a constructor the class declares.
+instance_entry(E) :- target_entry(E), !modifier(E, "static"), !type(E, "ApexConstructor").
+declared_constructor(C, K) :- type(K, "ApexConstructor"), method_entity(K), belongsTo(K, C), sourceFile(K, _).
+entry_constructor(E, K) :- instance_entry(E), belongsTo(E, C), declared_constructor(C, K).
+entry_root(E, E) :- target_entry(E).
+entry_root(E, K) :- entry_constructor(E, K).
+
+# Before the entry point, SFGE runs the initializers of its class's static
+# fields and its initializer blocks, and for an instance entry point the
+# initializers of the instance fields.  A property's accessors run only when
+# it is read or written, so properties are left out.
+field_initializer(C, F) :- isa(F, "ApexField"), !type(F, "ApexProperty"), belongsTo(F, C).
+entry_root(E, F) :- target_entry(E), belongsTo(E, C), field_initializer(C, F), modifier(F, "static").
+entry_root(E, F) :- instance_entry(E), belongsTo(E, C), field_initializer(C, F), !modifier(F, "static").
+entry_root(E, C) :- target_entry(E), belongsTo(E, C).
+
+# Contexts.  aer runs each method in a root context, in which its
+# parameters hold values that are not known, and in a context for the known
+# argument values a call passes it.  A call that cannot run in a context,
+# because known values make the branch it is in impossible, has no
+# ContextCall, and unreachableIn lists the queries, DML and calls that cannot
+# run in it.  SFGE excludes the same paths.
+ctx_call(X, S, X2) :- callFrom(K, X), callOf(K, S), callTo(K, X2).
+entry_context(E, X) :- entry_root(E, R), rootContext(R, X).
+
+# As in SFGE, the paths of the entry point that end in a throw are not
+# followed (in Apex the exception also undoes the transaction's DML).
+thrown(E, X, Y) :- entry_context(E, X), contextOf(X, E), endsInThrow(Y, E).
+
+# Contexts reached from each entry point, with the class whose sharing policy
 # is in effect: the latest class on the call stack whose applicable policy is
 # "with sharing" or "without sharing", or the entry point's class.
-effective(E, E, C) :- target_entry(E), belongsTo(E, C).
-effective(E, M2, C2) :- effective(E, M1, _), calls(M1, M2), belongsTo(M2, C2), applicable_sharing(C2, P), sets_sharing(P).
-effective(E, M2, Ce) :- effective(E, M1, Ce), calls(M1, M2), belongsTo(M2, C2), applicable_sharing(C2, P), passes_sharing(P).
-reach(E, M) :- effective(E, M, _).
+effective(E, X, C) :- entry_context(E, X), belongsTo(E, C).
+effective(E, X2, C2) :- effective(E, X, _), ctx_call(X, S, X2), !thrown(E, X, S), contextOf(X2, M2), belongsTo(M2, C2),
+    applicable_sharing(C2, P), sets_sharing(P).
+effective(E, X2, Ce) :- effective(E, X, Ce), ctx_call(X, S, X2), !thrown(E, X, S), contextOf(X2, M2), belongsTo(M2, C2),
+    applicable_sharing(C2, P), passes_sharing(P).
+# When a path first uses a class, SFGE initializes the class's static scope
+# (ApexPathExpander.initializeClassStaticScope): the initializers of its
+# static fields and its initializer blocks run, under the sharing policy in
+# effect where the class is first used.  The engine runs them when an entry
+# point calls a method or constructor of the class or creates an instance of
+# it.
+static_root(C, F) :- field_initializer(C, F), modifier(F, "static").
+static_root(C, C) :- type(C, "ApexClass").
+uses_class(E, X, C) :- effective(E, X, _), ctx_call(X, S, X2), !thrown(E, X, S), contextOf(X2, M2), belongsTo(M2, C).
+uses_class(E, X, C) :- effective(E, X, _), contextOf(X, M), instantiates(M, C).
+effective(E, X2, Ce) :- effective(E, X, Ce), uses_class(E, X, C), static_root(C, R), rootContext(R, X2).
+ctx_reach(E, X) :- effective(E, X, _).
+reach(E, M) :- ctx_reach(E, X), contextOf(X, M).
 
 # Database operations: SOQL queries, DML statements and calls of Database
 # methods.
@@ -127,7 +204,9 @@ db_op(Op, M) :- type(Op, "DmlStatement"), occursIn(Op, M).
 db_op(Op, M) :- type(Op, "MethodCall"), occursIn(Op, M), invokes(Op, D), database_method(D).
 
 # DatabaseOperationsMustUseWithSharing
-op_reach(E, Op, Ck, Ce) :- effective(E, M, Ce), db_op(Op, M), belongsTo(M, Ck).
+live_in(E, X, Op) :- ctx_reach(E, X), contextOf(X, M), db_op(Op, M), !unreachableIn(X, Op), !thrown(E, X, Op).
+live_op(E, Op) :- live_in(E, _, Op).
+op_reach(E, Op, Ck, Ce) :- effective(E, X, Ce), contextOf(X, M), db_op(Op, M), !unreachableIn(X, Op), !thrown(E, X, Op), belongsTo(M, Ck).
 class_pair(Ck, Ce) :- op_reach(_, _, Ck, Ce).
 
 # The class with the operation implicitly inherits a policy from its
@@ -160,45 +239,50 @@ out_sharing(E, Op, "violation", "", "") :- op_reach(E, Op, _, Ce), applicable_sh
 out_sharing(E, Op, "violation", "", "") :- op_reach(E, Op, Ck, Ce), applicable_sharing(Ce, "omitted"), !sharing_warned(Ck, Ce).
 out_sharing(E, Op, "warning", Kind, A) :- op_reach(E, Op, Ck, Ce), applicable_sharing(Ce, P), P != "without", sharing_warning(Ck, Ce, Kind, A).
 
-# Calls and the methods and constructors they invoke.
-site_callee(S, M, C) :- type(S, "MethodCall"), occursIn(S, M), invokes(S, C).
-site_in_loop(S) :- inLoop(S, _).
-op_in_loop(Op) :- inLoop(Op, _).
-
 # The innermost loop around each invocation of a method on a path from an
 # entry point; "" when there is none.
-loop_context(E, E, "") :- target_entry(E).
-loop_context(E, C, L) :- loop_context(E, M, _), site_callee(S, M, C), inLoop(S, L).
-loop_context(E, C, L) :- loop_context(E, M, L), site_callee(S, M, C), !site_in_loop(S).
+loop_context(E, X, "") :- entry_context(E, X).
+loop_context(E, X2, L) :- loop_context(E, X, _), ctx_call(X, S, X2), !thrown(E, X, S), inLoop(S, L).
+loop_context(E, X2, L) :- loop_context(E, X, L), ctx_call(X, S, X2), !thrown(E, X, S), !site_in_loop(S).
 
 # AvoidDatabaseOperationInLoop
-out_db_loop(E, Op, L) :- loop_context(E, M, _), db_op(Op, M), inLoop(Op, L).
-out_db_loop(E, Op, L) :- loop_context(E, M, L), L != "", db_op(Op, M), !op_in_loop(Op).
+out_db_loop(E, Op, L) :- loop_context(E, X, _), contextOf(X, M), db_op(Op, M), inLoop(Op, L), !unreachableIn(X, Op), !thrown(E, X, Op).
+out_db_loop(E, Op, L) :- loop_context(E, X, L), L != "", contextOf(X, M), db_op(Op, M), !op_in_loop(Op), !unreachableIn(X, Op),
+    !thrown(E, X, Op).
 
 # AvoidMultipleMassSchemaLookups
 schema_method("ApexMethod:System.Schema.getGlobalDescribe").
 schema_method("ApexMethod:System.Schema.describeSObjects").
 schema_call(X, M) :- type(X, "MethodCall"), occursIn(X, M), invokes(X, D), schema_method(D).
 
-out_schema_loop(E, X, L) :- loop_context(E, M, _), schema_call(X, M), inLoop(X, L).
-out_schema_loop(E, X, L) :- loop_context(E, M, L), L != "", schema_call(X, M), !op_in_loop(X).
+out_schema_loop(E, Y, L) :- loop_context(E, X, _), contextOf(X, M), schema_call(Y, M), inLoop(Y, L), !unreachableIn(X, Y), !thrown(E, X, Y).
+out_schema_loop(E, Y, L) :- loop_context(E, X, L), L != "", contextOf(X, M), schema_call(Y, M), !op_in_loop(Y), !unreachableIn(X, Y),
+    !thrown(E, X, Y).
 
 reaches_schema(M, X) :- schema_call(X, M).
 reaches_schema(M, X) :- site_callee(_, M, C), reaches_schema(C, X).
 
-# A point in method M, at a line and column, that leads to the schema call X:
-# the call itself or a call of a method that reaches it.
-schema_event(M, L, Col, X) :- schema_call(X, M), line(X, L), column(X, Col).
-schema_event(M, L, Col, X) :- site_callee(S, M, C), line(S, L), column(S, Col), reaches_schema(C, X).
-
-# X runs before the sink in the same method or in a method called earlier.
-out_schema_preceded(E, Sink, X) :- reach(E, M), schema_event(M, L1, _, X), schema_event(M, L2, _, Sink), L1 < L2, X != Sink.
-out_schema_preceded(E, Sink, X) :- reach(E, M), schema_event(M, L, C1, X), schema_event(M, L, C2, Sink), C1 < C2, X != Sink.
+# A point that can run in context X, at a line and column, that leads to the
+# schema call Y: the call itself or a call of a method that reaches it.  Y
+# runs before the sink when its point comes first in the same context.
+live_event(E, X, L, Col, Y) :- ctx_reach(E, X), contextOf(X, M), schema_call(Y, M), !unreachableIn(X, Y), !thrown(E, X, Y), line(Y, L), column(Y, Col).
+live_event(E, X, L, Col, Y) :- ctx_reach(E, X), ctx_call(X, S, X2), !thrown(E, X, S), contextOf(X2, C), reaches_schema(C, Y), line(S, L), column(S, Col).
+out_schema_preceded(E, Sink, Y) :- live_event(E, X, L1, _, Y), live_event(E, X, L2, _, Sink), L1 < L2, Y != Sink.
+out_schema_preceded(E, Sink, Y) :- live_event(E, X, L, C1, Y), live_event(E, X, L, C2, Sink), C1 < C2, Y != Sink.
 
 # A method that reaches the sink is called from two places on paths from the
 # entry point.
-schema_call_site(E, Sink, C, S) :- reach(E, M), site_callee(S, M, C), reaches_schema(C, Sink).
+schema_call_site(E, Sink, C, S) :- ctx_reach(E, X), ctx_call(X, S, X2), !thrown(E, X, S), contextOf(X2, C), reaches_schema(C, Sink).
 out_schema_call_stack(E, Sink, C, S) :- schema_call_site(E, Sink, C, S), schema_call_site(E, Sink, C, S2), S != S2.
+
+# SFGE counts each time a call runs on a path, so a call in a method that
+# runs twice on paths from the entry point, because two calls invoke it or
+# because the method calling it runs twice, counts twice.
+schema_reaching(M) :- reaches_schema(M, _).
+called_from(E, M, S) :- schema_reaching(M), contextOf(X2, M), ctx_call(X, S, X2), ctx_reach(E, X).
+runs_twice(E, M) :- called_from(E, M, S1), called_from(E, M, S2), S1 != S2.
+runs_twice(E, M) :- runs_twice(E, N), site_callee(_, N, M), schema_reaching(M).
+out_schema_call_repeat(E, Sink, C, S) :- schema_call_site(E, Sink, C, S), occursIn(S, N), runs_twice(E, N).
 
 # ApexFlsViolation.  A describe check anywhere on the paths from the entry
 # point counts as sanitizing the operations the entry point reaches.
@@ -227,12 +311,12 @@ strip_value(Y, T) :- receiverOf(X, Y), strip_value(X, T).
 local_from_strip(M, V, T) :- strip_value(X, T), occursIn(X, M), assignsLocal(X, V).
 
 # A query whose results are passed to stripInaccessible with READABLE.
-strip_of(Q, S) :- top_query(Q), argumentOf(Q, S), strip_call(S, "READABLE").
-strip_of(Q, S) :- top_query(Q), assignsLocal(Q, V), occursIn(Q, M), occursIn(S, M), passesLocal(S, V), strip_call(S, "READABLE").
+strip_of(Q, S) :- read_query(Q), argumentOf(Q, S), strip_call(S, "READABLE").
+strip_of(Q, S) :- read_query(Q), assignsLocal(Q, V), occursIn(Q, M), occursIn(S, M), passesLocal(S, V), strip_call(S, "READABLE").
 has_strip(Q) :- strip_of(Q, _).
 
-out_fls_read(E, Q) :- reach(E, M), occursIn(Q, M), top_query(Q), !has_strip(Q), !entry_has_check(E, "isaccessible").
-out_fls_strip(E, Q, S) :- reach(E, M), occursIn(Q, M), top_query(Q), strip_of(Q, S).
+out_fls_read(E, Q) :- live_op(E, Q), read_query(Q), !has_strip(Q), !entry_has_check(E, "isaccessible").
+out_fls_strip(E, Q, S) :- live_op(E, Q), read_query(Q), strip_of(Q, S).
 
 dml_kind(Op, K) :- type(Op, "DmlStatement"), dmlOperation(Op, K).
 dml_kind(Op, "insert") :- invokes(Op, "ApexMethod:System.Database.insert").
@@ -254,24 +338,72 @@ strip_type_for("insert", "CREATABLE").
 strip_type_for("update", "UPDATABLE").
 strip_type_for("upsert", "UPSERTABLE").
 
-# As in SFGE, "as user" makes a DML statement safe, and AccessLevel.USER_MODE
-# makes Database.query safe; SFGE does not read the access level of the
-# Database DML methods, so Database.insert(record, AccessLevel.USER_MODE)
-# still needs checks.
-user_mode(Op) :- type(Op, "DmlStatement"), accessMode(Op, "user").
-query_user_mode(Op) :- accessMode(Op, "user").
+# "as user" on a DML statement, and AccessLevel.USER_MODE on a Database DML
+# call, make the operation run with the user's permissions, so it needs no
+# checks.  (SFGE reads the access level only for Database.query; see
+# README.md, SFGE bugs the engine does not reproduce.)
+user_mode(Op) :- dml_kind(Op, _), accessMode(Op, "user").
 dml_stripped(Op) :- dml_kind(Op, K), strip_type_for(K, T), argumentOf(X, Op), strip_value(X, T).
 dml_stripped(Op) :- dml_kind(Op, K), strip_type_for(K, T), passesLocal(Op, V), occursIn(Op, M), local_from_strip(M, V, T).
-dml_unchecked(E, Op) :- reach(E, M), occursIn(Op, M), dml_kind(Op, K), check_for(K, Check), !entry_has_check(E, Check).
+dml_unchecked(E, Op) :- live_op(E, Op), dml_kind(Op, K), check_for(K, Check), !entry_has_check(E, Check).
 
 out_fls_dml(E, Op, K) :- dml_unchecked(E, Op), dml_kind(Op, K), !user_mode(Op), !dml_stripped(Op).
-out_fls_dbquery(E, Op) :- reach(E, M), occursIn(Op, M), invokes(Op, "ApexMethod:System.Database.query"), !query_user_mode(Op),
-    !entry_has_check(E, "isaccessible").
 
-# MissingNullCheckOnSoqlVariable: a bind variable that is a parameter of the
-# method with the query and that no null check guards.  The violation is at
-# the variable, as SFGE reports it.
-out_null_check(E, B, V) :- reach(E, M), occursIn(B, M), type(B, "SoqlBind"), bindsVariable(B, V), !nullChecked(B, V), hasParameter(M, V).
+# Database.query.  A string literal, or a local variable the code assigns
+# only that literal, is parsed and checked as an inline query is (aer gives
+# the call the facts of the query).  Any other query argument is one the
+# engine cannot resolve: as SFGE does for a query it cannot resolve, it
+# reports the call whatever describe checks the code has, unless
+# AccessLevel.USER_MODE runs it with the user's permissions.
+dbquery(Op) :- invokes(Op, "ApexMethod:System.Database.query").
+literal_query(Op) :- dbquery(Op), fromObject(Op, _).
+read_query(Q) :- top_query(Q).
+read_query(Op) :- literal_query(Op).
+query_user_mode(Op) :- accessMode(Op, "user").
+unresolved_query(Op) :- dbquery(Op), !literal_query(Op), !query_user_mode(Op).
+
+out_fls_dbquery(E, Op) :- live_op(E, Op), unresolved_query(Op).
+
+# MissingNullCheckOnSoqlVariable.  SFGE reports a bind variable whose value
+# on a path from the entry point is null or one it does not know, unless a
+# null check on the path guards it.  open_value(E, M, V) holds for a variable
+# V of method M that can hold such a value: a parameter of the entry point,
+# or of a constructor run before it; a parameter of a method called on a
+# path with null, or with a variable that can hold such a value and that no
+# null check guards at the call; a local variable assigned the result of a
+# query, or of a call of a method that is not declared in the workspace; and
+# a variable the method only declares without a value or assigns null.  A
+# field of the method's class initialized to null, bound by its name or as
+# this.name where no local variable or parameter has the name, is null.  A
+# bind of a field path such as acc.Name binds such a value when its variable
+# does.  The violation is at the variable, as SFGE reports it.
+open_value(E, R, V) :- entry_root(E, R), hasParameter(R, V).
+open_value(E, M, V) :- open_argument(E, S, I), invokes(S, M), parameterOf(P, M), position(P, I), parameterName(P, V).
+open_argument(E, S, I) :- ctx_reach(E, X), ctx_call(X, S, _), argumentOf(A, S), type(A, "Argument"), expressionKind(A, "Null"), position(A, I).
+open_argument(E, S, I) :- open_value(E, M, V), contextOf(X, M), ctx_call(X, S, _), ctx_reach(E, X), argumentOf(A, S), type(A, "Argument"), variableName(A, V), !nullChecked(A, V),
+    position(A, I).
+declared(C) :- sourceFile(C, _).
+open_value(E, M, V) :- reach(E, M), occursIn(S, M), type(S, "MethodCall"), assignsLocal(S, V), invokes(S, C), !declared(C).
+open_value(E, M, V) :- reach(E, M), assignsNull(M, V).
+open_value(E, M, V) :- reach(E, M), occursIn(Q, M), type(Q, "SoqlQuery"), assignsLocal(Q, V).
+null_field(C, N) :- isa(F, "ApexField"), belongsTo(F, C), assignsNull(F, N).
+local_name(M, N) :- hasParameter(M, N).
+local_name(M, N) :- declaresLocal(M, N).
+local_name(D, N) :- overloadOf(D, M), declaresLocal(M, N).
+null_field_bind(B) :- type(B, "SoqlBind"), bindsRoot(B, R), occursIn(B, M), belongsTo(M, C), null_field(C, R), !local_name(M, R).
+this_bind(B) :- bindsVariable(B, V), :string:matches(V, "(?i)^this\\.").
+null_field_bind(B) :- this_bind(B), bindsRoot(B, R), occursIn(B, M), belongsTo(M, C), null_field(C, R).
+query_bind(Q, B) :- boundIn(B, Q), top_query(Q).
+query_bind(Q, B) :- boundIn(B, S), subqueryOf(S, Q).
+out_null_check(E, B, V) :- live_op(E, Q), query_bind(Q, B), occursIn(B, M), bindsRoot(B, R), open_value(E, M, R), !this_bind(B), bindsVariable(B, V),
+    !nullChecked(B, V).
+out_null_check(E, B, V) :- live_op(E, Q), query_bind(Q, B), null_field_bind(B), bindsVariable(B, V), !nullChecked(B, V).
+
+# ApexNullPointerException: a call on a local variable or parameter, an
+# arithmetic operand, or an Integer.valueOf-style argument whose value is
+# null on a path from the entry point (aer's nullDereference, computed in the
+# context the path runs the code in).
+out_npe(E, Y) :- ctx_reach(E, X), nullDereference(X, Y).
 
 # UnimplementedType
 extended_type(T) :- extends(_, T).
@@ -297,6 +429,9 @@ reported(X) :- out_schema_preceded(_, _, X).
 reported(E) :- out_schema_call_stack(E, _, _, _).
 reported(X) :- out_schema_call_stack(_, X, _, _).
 reported(X) :- out_schema_call_stack(_, _, _, X).
+reported(E) :- out_schema_call_repeat(E, _, _, _).
+reported(X) :- out_schema_call_repeat(_, X, _, _).
+reported(X) :- out_schema_call_repeat(_, _, _, X).
 reported(E) :- out_fls_read(E, _).
 reported(X) :- out_fls_read(_, X).
 reported(E) :- out_fls_strip(E, _, _).
@@ -308,6 +443,8 @@ reported(E) :- out_fls_dbquery(E, _).
 reported(X) :- out_fls_dbquery(_, X).
 reported(E) :- out_null_check(E, _, _).
 reported(X) :- out_null_check(_, X, _).
+reported(E) :- out_npe(E, _).
+reported(X) :- out_npe(_, X).
 reported(S) :- reported(Q), subqueryOf(S, Q).
 
 out_location(X, F, L, C) :- reported(X), sourceFile(X, F), line(X, L), column(X, C).
@@ -317,8 +454,13 @@ out_attr(X, "type", V) :- reported(X), type(X, V).
 out_attr(X, "fromObject", V) :- reported(X), fromObject(X, V).
 out_attr(X, "selectsField", V) :- reported(X), selectsField(X, V).
 out_attr(X, "selectsAllFields", V) :- reported(X), selectsAllFields(X, V).
+out_attr(X, "sObjectTypeFilter", V) :- reported(X), sObjectTypeFilter(X, V).
 out_attr(X, "accessMode", V) :- reported(X), accessMode(X, V).
 out_attr(X, "subqueryOf", V) :- reported(X), subqueryOf(X, V).
 out_attr(X, "recordType", V) :- reported(X), recordType(X, V).
 out_attr(X, "setsField", V) :- reported(X), setsField(X, V).
 out_attr(X, "calledAs", V) :- reported(X), calledAs(X, V).
+out_attr(X, "operator", V) :- reported(X), operator(X, V).
+
+# The custom settings, which SFGE requires no CRUD or FLS check for.
+out_custom_setting(N) :- type(X, "CustomSetting"), apiName(X, N).

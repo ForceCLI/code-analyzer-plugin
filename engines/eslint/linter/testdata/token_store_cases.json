@@ -1,0 +1,6762 @@
+[
+ {
+  "test": "TokenStore when calling getTokens should retrieve all tokens for root node",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokens",
+  "args": [
+   {
+    "node": ""
+   }
+  ],
+  "result": [
+   {
+    "type": "Keyword",
+    "value": "var",
+    "range": [
+     5,
+     8
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "answer",
+    "range": [
+     9,
+     15
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "=",
+    "range": [
+     20,
+     21
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "*",
+    "range": [
+     32,
+     33
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "b",
+    "range": [
+     34,
+     35
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "call",
+    "range": [
+     48,
+     52
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "(",
+    "range": [
+     52,
+     53
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": ")",
+    "range": [
+     53,
+     54
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": ";",
+    "range": [
+     54,
+     55
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getTokens should retrieve all tokens for binary expression",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokens",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   }
+  ],
+  "result": [
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "*",
+    "range": [
+     32,
+     33
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "b",
+    "range": [
+     34,
+     35
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getTokens should retrieve all tokens plus one before for binary expression",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokens",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "value": 1
+   }
+  ],
+  "result": [
+   {
+    "type": "Punctuator",
+    "value": "=",
+    "range": [
+     20,
+     21
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "*",
+    "range": [
+     32,
+     33
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "b",
+    "range": [
+     34,
+     35
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getTokens should retrieve all tokens plus one after for binary expression",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokens",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "value": 0
+   },
+   {
+    "value": 1
+   }
+  ],
+  "result": [
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "*",
+    "range": [
+     32,
+     33
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "b",
+    "range": [
+     34,
+     35
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "call",
+    "range": [
+     48,
+     52
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getTokens should retrieve all tokens plus two before and one after for binary expression",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokens",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "value": 2
+   },
+   {
+    "value": 1
+   }
+  ],
+  "result": [
+   {
+    "type": "Identifier",
+    "value": "answer",
+    "range": [
+     9,
+     15
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "=",
+    "range": [
+     20,
+     21
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "*",
+    "range": [
+     32,
+     33
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "b",
+    "range": [
+     34,
+     35
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "call",
+    "range": [
+     48,
+     52
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getTokens should retrieve all matched tokens for root node with filter",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokens",
+  "args": [
+   {
+    "node": ""
+   },
+   {
+    "filter": "t => t.type === \"Identifier\""
+   }
+  ],
+  "result": [
+   {
+    "type": "Identifier",
+    "value": "answer",
+    "range": [
+     9,
+     15
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "b",
+    "range": [
+     34,
+     35
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "call",
+    "range": [
+     48,
+     52
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getTokens should retrieve all matched tokens for root node with filter",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokens",
+  "args": [
+   {
+    "node": ""
+   },
+   {
+    "options": {
+     "filter": {
+      "filter": "t => t.type === \"Identifier\""
+     }
+    }
+   }
+  ],
+  "result": [
+   {
+    "type": "Identifier",
+    "value": "answer",
+    "range": [
+     9,
+     15
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "b",
+    "range": [
+     34,
+     35
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "call",
+    "range": [
+     48,
+     52
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getTokens should retrieve all tokens and comments in the node for root node with includeComments option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokens",
+  "args": [
+   {
+    "node": ""
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": [
+   {
+    "type": "Keyword",
+    "value": "var",
+    "range": [
+     5,
+     8
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "answer",
+    "range": [
+     9,
+     15
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "B",
+    "range": [
+     15,
+     20
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "=",
+    "range": [
+     20,
+     21
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "C",
+    "range": [
+     21,
+     26
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "D",
+    "range": [
+     27,
+     32
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "*",
+    "range": [
+     32,
+     33
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "b",
+    "range": [
+     34,
+     35
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "E",
+    "range": [
+     35,
+     40
+    ]
+   },
+   {
+    "type": "Line",
+    "value": "F",
+    "range": [
+     40,
+     43
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "call",
+    "range": [
+     48,
+     52
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "(",
+    "range": [
+     52,
+     53
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": ")",
+    "range": [
+     53,
+     54
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": ";",
+    "range": [
+     54,
+     55
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getTokens should retrieve matched tokens and comments in the node for root node with includeComments and filter options",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokens",
+  "args": [
+   {
+    "node": ""
+   },
+   {
+    "options": {
+     "includeComments": true,
+     "filter": {
+      "filter": "t => t.type.startsWith(\"Block\")"
+     }
+    }
+   }
+  ],
+  "result": [
+   {
+    "type": "Block",
+    "value": "B",
+    "range": [
+     15,
+     20
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "C",
+    "range": [
+     21,
+     26
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "D",
+    "range": [
+     27,
+     32
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "E",
+    "range": [
+     35,
+     40
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getTokens should retrieve all tokens and comments in the node for binary expression with includeComments option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokens",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": [
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "D",
+    "range": [
+     27,
+     32
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "*",
+    "range": [
+     32,
+     33
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "b",
+    "range": [
+     34,
+     35
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getTokensBefore should retrieve zero tokens before a node",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokensBefore",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "value": 0
+   }
+  ],
+  "result": []
+ },
+ {
+  "test": "TokenStore when calling getTokensBefore should retrieve one token before a node",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokensBefore",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "value": 1
+   }
+  ],
+  "result": [
+   {
+    "type": "Punctuator",
+    "value": "=",
+    "range": [
+     20,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getTokensBefore should retrieve more than one token before a node",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokensBefore",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "value": 2
+   }
+  ],
+  "result": [
+   {
+    "type": "Identifier",
+    "value": "answer",
+    "range": [
+     9,
+     15
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "=",
+    "range": [
+     20,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getTokensBefore should retrieve all tokens before a node",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokensBefore",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "value": 9000000000
+   }
+  ],
+  "result": [
+   {
+    "type": "Keyword",
+    "value": "var",
+    "range": [
+     5,
+     8
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "answer",
+    "range": [
+     9,
+     15
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "=",
+    "range": [
+     20,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getTokensBefore should retrieve more than one token before a node with count option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokensBefore",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "count": 2
+    }
+   }
+  ],
+  "result": [
+   {
+    "type": "Identifier",
+    "value": "answer",
+    "range": [
+     9,
+     15
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "=",
+    "range": [
+     20,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getTokensBefore should retrieve matched tokens before a node with count and filter options",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokensBefore",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "count": 1,
+     "filter": {
+      "filter": "t => t.value !== \"=\""
+     }
+    }
+   }
+  ],
+  "result": [
+   {
+    "type": "Identifier",
+    "value": "answer",
+    "range": [
+     9,
+     15
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getTokensBefore should retrieve all matched tokens before a node with filter option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokensBefore",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "filter": {
+      "filter": "t => t.value !== \"answer\""
+     }
+    }
+   }
+  ],
+  "result": [
+   {
+    "type": "Keyword",
+    "value": "var",
+    "range": [
+     5,
+     8
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "=",
+    "range": [
+     20,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getTokensBefore should retrieve no tokens before the root node",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokensBefore",
+  "args": [
+   {
+    "node": ""
+   },
+   {
+    "options": {
+     "count": 1
+    }
+   }
+  ],
+  "result": []
+ },
+ {
+  "test": "TokenStore when calling getTokensBefore should retrieve tokens and comments before a node with count and includeComments option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokensBefore",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "count": 3,
+     "includeComments": true
+    }
+   }
+  ],
+  "result": [
+   {
+    "type": "Block",
+    "value": "B",
+    "range": [
+     15,
+     20
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "=",
+    "range": [
+     20,
+     21
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "C",
+    "range": [
+     21,
+     26
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getTokensBefore should retrieve all tokens and comments before a node with includeComments option only",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokensBefore",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": [
+   {
+    "type": "Block",
+    "value": "A",
+    "range": [
+     0,
+     5
+    ]
+   },
+   {
+    "type": "Keyword",
+    "value": "var",
+    "range": [
+     5,
+     8
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "answer",
+    "range": [
+     9,
+     15
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "B",
+    "range": [
+     15,
+     20
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "=",
+    "range": [
+     20,
+     21
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "C",
+    "range": [
+     21,
+     26
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getTokensBefore should retrieve all tokens and comments before a node with includeComments and filter options",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokensBefore",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "includeComments": true,
+     "filter": {
+      "filter": "t => t.type.startsWith(\"Block\")"
+     }
+    }
+   }
+  ],
+  "result": [
+   {
+    "type": "Block",
+    "value": "A",
+    "range": [
+     0,
+     5
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "B",
+    "range": [
+     15,
+     20
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "C",
+    "range": [
+     21,
+     26
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getTokenBefore should retrieve one token before a node",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokenBefore",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": "=",
+   "range": [
+    20,
+    21
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getTokenBefore should skip a given number of tokens",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokenBefore",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "value": 1
+   }
+  ],
+  "result": {
+   "type": "Identifier",
+   "value": "answer",
+   "range": [
+    9,
+    15
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getTokenBefore should skip a given number of tokens",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokenBefore",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "value": 2
+   }
+  ],
+  "result": {
+   "type": "Keyword",
+   "value": "var",
+   "range": [
+    5,
+    8
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getTokenBefore should skip a given number of tokens with skip option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokenBefore",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "skip": 1
+    }
+   }
+  ],
+  "result": {
+   "type": "Identifier",
+   "value": "answer",
+   "range": [
+    9,
+    15
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getTokenBefore should skip a given number of tokens with skip option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokenBefore",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "skip": 2
+    }
+   }
+  ],
+  "result": {
+   "type": "Keyword",
+   "value": "var",
+   "range": [
+    5,
+    8
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getTokenBefore should retrieve matched token with filter option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokenBefore",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "filter": "t => t.value !== \"=\""
+   }
+  ],
+  "result": {
+   "type": "Identifier",
+   "value": "answer",
+   "range": [
+    9,
+    15
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getTokenBefore should retrieve matched token with skip and filter options",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokenBefore",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "skip": 1,
+     "filter": {
+      "filter": "t => t.value !== \"=\""
+     }
+    }
+   }
+  ],
+  "result": {
+   "type": "Keyword",
+   "value": "var",
+   "range": [
+    5,
+    8
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getTokenBefore should retrieve one token or comment before a node with includeComments option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokenBefore",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Block",
+   "value": "C",
+   "range": [
+    21,
+    26
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getTokenBefore should retrieve one token or comment before a node with includeComments and skip options",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokenBefore",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "includeComments": true,
+     "skip": 1
+    }
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": "=",
+   "range": [
+    20,
+    21
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getTokenBefore should retrieve one token or comment before a node with includeComments and skip and filter options",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokenBefore",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "includeComments": true,
+     "skip": 1,
+     "filter": {
+      "filter": "t => t.type.startsWith(\"Block\")"
+     }
+    }
+   }
+  ],
+  "result": {
+   "type": "Block",
+   "value": "B",
+   "range": [
+    15,
+    20
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getTokenBefore should retrieve the previous node if the comment at the end of source code is specified.",
+  "code": "a + b /*comment*/",
+  "method": "getTokenBefore",
+  "args": [
+   {
+    "comment": 0
+   }
+  ],
+  "result": {
+   "type": "Identifier",
+   "value": "b",
+   "range": [
+    4,
+    5
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getTokenBefore should retrieve the previous comment if the first token is specified.",
+  "code": "/*comment*/ a + b",
+  "method": "getTokenBefore",
+  "args": [
+   {
+    "token": 0
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Block",
+   "value": "comment",
+   "range": [
+    0,
+    11
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getTokenBefore should retrieve null if the first comment is specified.",
+  "code": "/*comment*/ a + b",
+  "method": "getTokenBefore",
+  "args": [
+   {
+    "comment": 0
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": null
+ },
+ {
+  "test": "TokenStore when calling getTokensAfter should retrieve zero tokens after a node",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokensAfter",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "value": 0
+   }
+  ],
+  "result": []
+ },
+ {
+  "test": "TokenStore when calling getTokensAfter should retrieve one token after a node",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokensAfter",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "value": 1
+   }
+  ],
+  "result": [
+   {
+    "type": "Punctuator",
+    "value": "=",
+    "range": [
+     20,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getTokensAfter should retrieve more than one token after a node",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokensAfter",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "value": 2
+   }
+  ],
+  "result": [
+   {
+    "type": "Punctuator",
+    "value": "=",
+    "range": [
+     20,
+     21
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getTokensAfter should retrieve all tokens after a node",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokensAfter",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "value": 9000000000
+   }
+  ],
+  "result": [
+   {
+    "type": "Punctuator",
+    "value": "=",
+    "range": [
+     20,
+     21
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "*",
+    "range": [
+     32,
+     33
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "b",
+    "range": [
+     34,
+     35
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "call",
+    "range": [
+     48,
+     52
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "(",
+    "range": [
+     52,
+     53
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": ")",
+    "range": [
+     53,
+     54
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": ";",
+    "range": [
+     54,
+     55
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getTokensAfter should retrieve more than one token after a node with count option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokensAfter",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "options": {
+     "count": 2
+    }
+   }
+  ],
+  "result": [
+   {
+    "type": "Punctuator",
+    "value": "=",
+    "range": [
+     20,
+     21
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getTokensAfter should retrieve all matched tokens after a node with filter option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokensAfter",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "options": {
+     "filter": {
+      "filter": "t => t.type === \"Identifier\""
+     }
+    }
+   }
+  ],
+  "result": [
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "b",
+    "range": [
+     34,
+     35
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "call",
+    "range": [
+     48,
+     52
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getTokensAfter should retrieve matched tokens after a node with count and filter options",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokensAfter",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "options": {
+     "count": 2,
+     "filter": {
+      "filter": "t => t.type === \"Identifier\""
+     }
+    }
+   }
+  ],
+  "result": [
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "b",
+    "range": [
+     34,
+     35
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getTokensAfter should retrieve all tokens and comments after a node with includeComments option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokensAfter",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": [
+   {
+    "type": "Block",
+    "value": "B",
+    "range": [
+     15,
+     20
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "=",
+    "range": [
+     20,
+     21
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "C",
+    "range": [
+     21,
+     26
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "D",
+    "range": [
+     27,
+     32
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "*",
+    "range": [
+     32,
+     33
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "b",
+    "range": [
+     34,
+     35
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "E",
+    "range": [
+     35,
+     40
+    ]
+   },
+   {
+    "type": "Line",
+    "value": "F",
+    "range": [
+     40,
+     43
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "call",
+    "range": [
+     48,
+     52
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "(",
+    "range": [
+     52,
+     53
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": ")",
+    "range": [
+     53,
+     54
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": ";",
+    "range": [
+     54,
+     55
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "Z",
+    "range": [
+     56,
+     61
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getTokensAfter should retrieve several tokens and comments after a node with includeComments and count options",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokensAfter",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "options": {
+     "includeComments": true,
+     "count": 3
+    }
+   }
+  ],
+  "result": [
+   {
+    "type": "Block",
+    "value": "B",
+    "range": [
+     15,
+     20
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "=",
+    "range": [
+     20,
+     21
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "C",
+    "range": [
+     21,
+     26
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getTokensAfter should retrieve matched tokens and comments after a node with includeComments and count and filter options",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokensAfter",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "options": {
+     "includeComments": true,
+     "count": 3,
+     "filter": {
+      "filter": "t => t.type.startsWith(\"Block\")"
+     }
+    }
+   }
+  ],
+  "result": [
+   {
+    "type": "Block",
+    "value": "B",
+    "range": [
+     15,
+     20
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "C",
+    "range": [
+     21,
+     26
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "D",
+    "range": [
+     27,
+     32
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getTokenAfter should retrieve one token after a node",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokenAfter",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": "=",
+   "range": [
+    20,
+    21
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getTokenAfter should skip a given number of tokens",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokenAfter",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "value": 1
+   }
+  ],
+  "result": {
+   "type": "Identifier",
+   "value": "a",
+   "range": [
+    26,
+    27
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getTokenAfter should skip a given number of tokens",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokenAfter",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "value": 2
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": "*",
+   "range": [
+    32,
+    33
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getTokenAfter should skip a given number of tokens with skip option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokenAfter",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "options": {
+     "skip": 1
+    }
+   }
+  ],
+  "result": {
+   "type": "Identifier",
+   "value": "a",
+   "range": [
+    26,
+    27
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getTokenAfter should skip a given number of tokens with skip option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokenAfter",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "options": {
+     "skip": 2
+    }
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": "*",
+   "range": [
+    32,
+    33
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getTokenAfter should retrieve matched token with filter option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokenAfter",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "filter": "t => t.type === \"Identifier\""
+   }
+  ],
+  "result": {
+   "type": "Identifier",
+   "value": "a",
+   "range": [
+    26,
+    27
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getTokenAfter should retrieve matched token with filter option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokenAfter",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "options": {
+     "filter": {
+      "filter": "t => t.type === \"Identifier\""
+     }
+    }
+   }
+  ],
+  "result": {
+   "type": "Identifier",
+   "value": "a",
+   "range": [
+    26,
+    27
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getTokenAfter should retrieve matched token with filter and skip options",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokenAfter",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "options": {
+     "skip": 1,
+     "filter": {
+      "filter": "t => t.type === \"Identifier\""
+     }
+    }
+   }
+  ],
+  "result": {
+   "type": "Identifier",
+   "value": "b",
+   "range": [
+    34,
+    35
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getTokenAfter should retrieve one token or comment after a node with includeComments option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokenAfter",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Block",
+   "value": "B",
+   "range": [
+    15,
+    20
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getTokenAfter should retrieve one token or comment after a node with includeComments and skip options",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokenAfter",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "options": {
+     "includeComments": true,
+     "skip": 2
+    }
+   }
+  ],
+  "result": {
+   "type": "Block",
+   "value": "C",
+   "range": [
+    21,
+    26
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getTokenAfter should retrieve one token or comment after a node with includeComments and skip and filter options",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokenAfter",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "options": {
+     "includeComments": true,
+     "skip": 2,
+     "filter": {
+      "filter": "t => t.type.startsWith(\"Block\")"
+     }
+    }
+   }
+  ],
+  "result": {
+   "type": "Block",
+   "value": "D",
+   "range": [
+    27,
+    32
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getTokenAfter should retrieve the next node if the comment at the first of source code is specified.",
+  "code": "/*comment*/ a + b",
+  "method": "getTokenAfter",
+  "args": [
+   {
+    "comment": 0
+   }
+  ],
+  "result": {
+   "type": "Identifier",
+   "value": "a",
+   "range": [
+    12,
+    13
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getTokenAfter should retrieve the next comment if the last token is specified.",
+  "code": "a + b /*comment*/",
+  "method": "getTokenAfter",
+  "args": [
+   {
+    "token": 2
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Block",
+   "value": "comment",
+   "range": [
+    6,
+    17
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getTokenAfter should retrieve null if the last comment is specified.",
+  "code": "a + b /*comment*/",
+  "method": "getTokenAfter",
+  "args": [
+   {
+    "comment": 0
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": null
+ },
+ {
+  "test": "TokenStore when calling getFirstTokens should retrieve zero tokens from a node's token stream",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getFirstTokens",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "value": 0
+   }
+  ],
+  "result": []
+ },
+ {
+  "test": "TokenStore when calling getFirstTokens should retrieve one token from a node's token stream",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getFirstTokens",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "value": 1
+   }
+  ],
+  "result": [
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getFirstTokens should retrieve more than one token from a node's token stream",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getFirstTokens",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "value": 2
+   }
+  ],
+  "result": [
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "*",
+    "range": [
+     32,
+     33
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getFirstTokens should retrieve all tokens from a node's token stream",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getFirstTokens",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "value": 9000000000
+   }
+  ],
+  "result": [
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "*",
+    "range": [
+     32,
+     33
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "b",
+    "range": [
+     34,
+     35
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getFirstTokens should retrieve more than one token from a node's token stream with count option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getFirstTokens",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "count": 2
+    }
+   }
+  ],
+  "result": [
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "*",
+    "range": [
+     32,
+     33
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getFirstTokens should retrieve matched tokens from a node's token stream with filter option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getFirstTokens",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "filter": "t => t.type === \"Identifier\""
+   }
+  ],
+  "result": [
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "b",
+    "range": [
+     34,
+     35
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getFirstTokens should retrieve matched tokens from a node's token stream with filter option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getFirstTokens",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "filter": {
+      "filter": "t => t.type === \"Identifier\""
+     }
+    }
+   }
+  ],
+  "result": [
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "b",
+    "range": [
+     34,
+     35
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getFirstTokens should retrieve matched tokens from a node's token stream with filter and count options",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getFirstTokens",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "count": 1,
+     "filter": {
+      "filter": "t => t.type === \"Identifier\""
+     }
+    }
+   }
+  ],
+  "result": [
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getFirstTokens should retrieve all tokens and comments from a node's token stream with includeComments option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getFirstTokens",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": [
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "D",
+    "range": [
+     27,
+     32
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "*",
+    "range": [
+     32,
+     33
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "b",
+    "range": [
+     34,
+     35
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getFirstTokens should retrieve several tokens and comments from a node's token stream with includeComments and count options",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getFirstTokens",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "includeComments": true,
+     "count": 3
+    }
+   }
+  ],
+  "result": [
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "D",
+    "range": [
+     27,
+     32
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "*",
+    "range": [
+     32,
+     33
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getFirstTokens should retrieve several tokens and comments from a node's token stream with includeComments and count and filter options",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getFirstTokens",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "includeComments": true,
+     "count": 3,
+     "filter": {
+      "filter": "t => t.value !== \"a\""
+     }
+    }
+   }
+  ],
+  "result": [
+   {
+    "type": "Block",
+    "value": "D",
+    "range": [
+     27,
+     32
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "*",
+    "range": [
+     32,
+     33
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "b",
+    "range": [
+     34,
+     35
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getFirstToken should retrieve the first token of a node's token stream",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getFirstToken",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   }
+  ],
+  "result": {
+   "type": "Identifier",
+   "value": "a",
+   "range": [
+    26,
+    27
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstToken should skip a given number of tokens",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getFirstToken",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "value": 1
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": "*",
+   "range": [
+    32,
+    33
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstToken should skip a given number of tokens",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getFirstToken",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "value": 2
+   }
+  ],
+  "result": {
+   "type": "Identifier",
+   "value": "b",
+   "range": [
+    34,
+    35
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstToken should skip a given number of tokens with skip option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getFirstToken",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "skip": 1
+    }
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": "*",
+   "range": [
+    32,
+    33
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstToken should skip a given number of tokens with skip option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getFirstToken",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "skip": 2
+    }
+   }
+  ],
+  "result": {
+   "type": "Identifier",
+   "value": "b",
+   "range": [
+    34,
+    35
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstToken should retrieve matched token with filter option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getFirstToken",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "filter": "t => t.type === \"Identifier\""
+   }
+  ],
+  "result": {
+   "type": "Identifier",
+   "value": "a",
+   "range": [
+    26,
+    27
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstToken should retrieve matched token with filter option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getFirstToken",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "filter": {
+      "filter": "t => t.type === \"Identifier\""
+     }
+    }
+   }
+  ],
+  "result": {
+   "type": "Identifier",
+   "value": "a",
+   "range": [
+    26,
+    27
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstToken should retrieve matched token with filter and skip options",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getFirstToken",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "skip": 1,
+     "filter": {
+      "filter": "t => t.type === \"Identifier\""
+     }
+    }
+   }
+  ],
+  "result": {
+   "type": "Identifier",
+   "value": "b",
+   "range": [
+    34,
+    35
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstToken should retrieve the first token or comment of a node's token stream with includeComments option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getFirstToken",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Identifier",
+   "value": "a",
+   "range": [
+    26,
+    27
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstToken should retrieve the first matched token or comment of a node's token stream with includeComments and skip options",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getFirstToken",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "includeComments": true,
+     "skip": 1
+    }
+   }
+  ],
+  "result": {
+   "type": "Block",
+   "value": "D",
+   "range": [
+    27,
+    32
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstToken should retrieve the first matched token or comment of a node's token stream with includeComments and skip and filter options",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getFirstToken",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "includeComments": true,
+     "skip": 1,
+     "filter": {
+      "filter": "t => t.value !== \"a\""
+     }
+    }
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": "*",
+   "range": [
+    32,
+    33
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstToken should retrieve the first comment if the comment is at the last of nodes",
+  "code": "a + b\n/*comment*/ c + d",
+  "method": "getFirstToken",
+  "args": [
+   {
+    "range": [
+     6,
+     23
+    ]
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Block",
+   "value": "comment",
+   "range": [
+    6,
+    17
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstToken should retrieve the first token (without includeComments option) if the comment is at the last of nodes",
+  "code": "a + b\n/*comment*/ c + d",
+  "method": "getFirstToken",
+  "args": [
+   {
+    "range": [
+     6,
+     23
+    ]
+   }
+  ],
+  "result": {
+   "type": "Identifier",
+   "value": "c",
+   "range": [
+    18,
+    19
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstToken should retrieve the first token if the root node contains a trailing comment",
+  "code": "foo // comment",
+  "method": "getFirstToken",
+  "args": [
+   {
+    "node": ""
+   }
+  ],
+  "result": {
+   "type": "Identifier",
+   "value": "foo",
+   "range": [
+    0,
+    3
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstToken should return null if the source contains only comments",
+  "code": "// comment",
+  "method": "getFirstToken",
+  "args": [
+   {
+    "node": ""
+   },
+   {
+    "options": {
+     "filter": {
+      "filter": "filter() {\n\t\t\t\t\tassert.fail(\"Unexpected call to filter callback\");\n\t\t\t\t}"
+     }
+    }
+   }
+  ],
+  "result": null
+ },
+ {
+  "test": "TokenStore when calling getFirstToken should return null if the source is empty",
+  "code": "",
+  "method": "getFirstToken",
+  "args": [
+   {
+    "node": ""
+   }
+  ],
+  "result": null
+ },
+ {
+  "test": "TokenStore when calling getLastTokens should retrieve zero tokens from the end of a node's token stream",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getLastTokens",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "value": 0
+   }
+  ],
+  "result": []
+ },
+ {
+  "test": "TokenStore when calling getLastTokens should retrieve one token from the end of a node's token stream",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getLastTokens",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "value": 1
+   }
+  ],
+  "result": [
+   {
+    "type": "Identifier",
+    "value": "b",
+    "range": [
+     34,
+     35
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getLastTokens should retrieve more than one token from the end of a node's token stream",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getLastTokens",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "value": 2
+   }
+  ],
+  "result": [
+   {
+    "type": "Punctuator",
+    "value": "*",
+    "range": [
+     32,
+     33
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "b",
+    "range": [
+     34,
+     35
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getLastTokens should retrieve all tokens from the end of a node's token stream",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getLastTokens",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "value": 9000000000
+   }
+  ],
+  "result": [
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "*",
+    "range": [
+     32,
+     33
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "b",
+    "range": [
+     34,
+     35
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getLastTokens should retrieve more than one token from the end of a node's token stream with count option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getLastTokens",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "count": 2
+    }
+   }
+  ],
+  "result": [
+   {
+    "type": "Punctuator",
+    "value": "*",
+    "range": [
+     32,
+     33
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "b",
+    "range": [
+     34,
+     35
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getLastTokens should retrieve matched tokens from the end of a node's token stream with filter option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getLastTokens",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "filter": "t => t.type === \"Identifier\""
+   }
+  ],
+  "result": [
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "b",
+    "range": [
+     34,
+     35
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getLastTokens should retrieve matched tokens from the end of a node's token stream with filter option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getLastTokens",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "filter": {
+      "filter": "t => t.type === \"Identifier\""
+     }
+    }
+   }
+  ],
+  "result": [
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "b",
+    "range": [
+     34,
+     35
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getLastTokens should retrieve matched tokens from the end of a node's token stream with filter and count options",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getLastTokens",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "count": 1,
+     "filter": {
+      "filter": "t => t.type === \"Identifier\""
+     }
+    }
+   }
+  ],
+  "result": [
+   {
+    "type": "Identifier",
+    "value": "b",
+    "range": [
+     34,
+     35
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getLastTokens should retrieve all tokens from the end of a node's token stream with includeComments option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getLastTokens",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": [
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "D",
+    "range": [
+     27,
+     32
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "*",
+    "range": [
+     32,
+     33
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "b",
+    "range": [
+     34,
+     35
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getLastTokens should retrieve matched tokens from the end of a node's token stream with includeComments and count options",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getLastTokens",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "includeComments": true,
+     "count": 3
+    }
+   }
+  ],
+  "result": [
+   {
+    "type": "Block",
+    "value": "D",
+    "range": [
+     27,
+     32
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "*",
+    "range": [
+     32,
+     33
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "b",
+    "range": [
+     34,
+     35
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getLastTokens should retrieve matched tokens from the end of a node's token stream with includeComments and count and filter options",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getLastTokens",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "includeComments": true,
+     "count": 3,
+     "filter": {
+      "filter": "t => t.type !== \"Punctuator\""
+     }
+    }
+   }
+  ],
+  "result": [
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "D",
+    "range": [
+     27,
+     32
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "b",
+    "range": [
+     34,
+     35
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getLastToken should retrieve the last token of a node's token stream",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getLastToken",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   }
+  ],
+  "result": {
+   "type": "Identifier",
+   "value": "b",
+   "range": [
+    34,
+    35
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastToken should retrieve the last token of a node's token stream",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getLastToken",
+  "args": [
+   {
+    "node": "body.0"
+   }
+  ],
+  "result": {
+   "type": "Identifier",
+   "value": "b",
+   "range": [
+    34,
+    35
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastToken should skip a given number of tokens",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getLastToken",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "value": 1
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": "*",
+   "range": [
+    32,
+    33
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastToken should skip a given number of tokens",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getLastToken",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "value": 2
+   }
+  ],
+  "result": {
+   "type": "Identifier",
+   "value": "a",
+   "range": [
+    26,
+    27
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastToken should skip a given number of tokens with skip option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getLastToken",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "skip": 1
+    }
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": "*",
+   "range": [
+    32,
+    33
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastToken should skip a given number of tokens with skip option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getLastToken",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "skip": 2
+    }
+   }
+  ],
+  "result": {
+   "type": "Identifier",
+   "value": "a",
+   "range": [
+    26,
+    27
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastToken should retrieve the last matched token of a node's token stream with filter option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getLastToken",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "filter": "t => t.value !== \"b\""
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": "*",
+   "range": [
+    32,
+    33
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastToken should retrieve the last matched token of a node's token stream with filter option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getLastToken",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "filter": {
+      "filter": "t => t.value !== \"b\""
+     }
+    }
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": "*",
+   "range": [
+    32,
+    33
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastToken should retrieve the last matched token of a node's token stream with filter and skip options",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getLastToken",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "skip": 1,
+     "filter": {
+      "filter": "t => t.type === \"Identifier\""
+     }
+    }
+   }
+  ],
+  "result": {
+   "type": "Identifier",
+   "value": "a",
+   "range": [
+    26,
+    27
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastToken should retrieve the last token of a node's token stream with includeComments option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getLastToken",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Identifier",
+   "value": "b",
+   "range": [
+    34,
+    35
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastToken should retrieve the last token of a node's token stream with includeComments and skip options",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getLastToken",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "includeComments": true,
+     "skip": 2
+    }
+   }
+  ],
+  "result": {
+   "type": "Block",
+   "value": "D",
+   "range": [
+    27,
+    32
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastToken should retrieve the last token of a node's token stream with includeComments and skip and filter options",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getLastToken",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "includeComments": true,
+     "skip": 1,
+     "filter": {
+      "filter": "t => t.type !== \"Identifier\""
+     }
+    }
+   }
+  ],
+  "result": {
+   "type": "Block",
+   "value": "D",
+   "range": [
+    27,
+    32
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastToken should retrieve the last comment if the comment is at the last of nodes",
+  "code": "a + b /*comment*/\nc + d",
+  "method": "getLastToken",
+  "args": [
+   {
+    "range": [
+     0,
+     17
+    ]
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Block",
+   "value": "comment",
+   "range": [
+    6,
+    17
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastToken should retrieve the last token (without includeComments option) if the comment is at the last of nodes",
+  "code": "a + b /*comment*/\nc + d",
+  "method": "getLastToken",
+  "args": [
+   {
+    "range": [
+     0,
+     17
+    ]
+   }
+  ],
+  "result": {
+   "type": "Identifier",
+   "value": "b",
+   "range": [
+    4,
+    5
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastToken should retrieve the last token if the root node contains a trailing comment",
+  "code": "foo // comment",
+  "method": "getLastToken",
+  "args": [
+   {
+    "node": ""
+   }
+  ],
+  "result": {
+   "type": "Identifier",
+   "value": "foo",
+   "range": [
+    0,
+    3
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastToken should return null if the source contains only comments",
+  "code": "// comment",
+  "method": "getLastToken",
+  "args": [
+   {
+    "node": ""
+   },
+   {
+    "options": {
+     "filter": {
+      "filter": "filter() {\n\t\t\t\t\tassert.fail(\"Unexpected call to filter callback\");\n\t\t\t\t}"
+     }
+    }
+   }
+  ],
+  "result": null
+ },
+ {
+  "test": "TokenStore when calling getLastToken should return null if the source is empty",
+  "code": "",
+  "method": "getLastToken",
+  "args": [
+   {
+    "node": ""
+   }
+  ],
+  "result": null
+ },
+ {
+  "test": "TokenStore when calling getFirstTokensBetween should retrieve zero tokens between adjacent nodes",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getFirstTokensBetween",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "node": "body.1.expression"
+   }
+  ],
+  "result": []
+ },
+ {
+  "test": "TokenStore when calling getFirstTokensBetween should retrieve multiple tokens between non-adjacent nodes with count option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getFirstTokensBetween",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "node": "body.0.declarations.0.init.right"
+   },
+   {
+    "value": 2
+   }
+  ],
+  "result": [
+   {
+    "type": "Punctuator",
+    "value": "=",
+    "range": [
+     20,
+     21
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getFirstTokensBetween should retrieve multiple tokens between non-adjacent nodes with count option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getFirstTokensBetween",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "node": "body.0.declarations.0.init.right"
+   },
+   {
+    "options": {
+     "count": 2
+    }
+   }
+  ],
+  "result": [
+   {
+    "type": "Punctuator",
+    "value": "=",
+    "range": [
+     20,
+     21
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getFirstTokensBetween should retrieve matched tokens between non-adjacent nodes with filter option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getFirstTokensBetween",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "node": "body.0.declarations.0.init.right"
+   },
+   {
+    "options": {
+     "filter": {
+      "filter": "t => t.type !== \"Punctuator\""
+     }
+    }
+   }
+  ],
+  "result": [
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getFirstTokensBetween should retrieve all tokens between non-adjacent nodes with empty object option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getFirstTokensBetween",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "node": "body.0.declarations.0.init.right"
+   },
+   {
+    "options": {}
+   }
+  ],
+  "result": [
+   {
+    "type": "Punctuator",
+    "value": "=",
+    "range": [
+     20,
+     21
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "*",
+    "range": [
+     32,
+     33
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getFirstTokensBetween should retrieve multiple tokens between non-adjacent nodes with includeComments option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getFirstTokensBetween",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "node": "body.0.declarations.0.init.right"
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": [
+   {
+    "type": "Block",
+    "value": "B",
+    "range": [
+     15,
+     20
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "=",
+    "range": [
+     20,
+     21
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "C",
+    "range": [
+     21,
+     26
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "D",
+    "range": [
+     27,
+     32
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "*",
+    "range": [
+     32,
+     33
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getFirstTokensBetween should retrieve multiple tokens between non-adjacent nodes with includeComments and count options",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getFirstTokensBetween",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "node": "body.0.declarations.0.init.right"
+   },
+   {
+    "options": {
+     "includeComments": true,
+     "count": 3
+    }
+   }
+  ],
+  "result": [
+   {
+    "type": "Block",
+    "value": "B",
+    "range": [
+     15,
+     20
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "=",
+    "range": [
+     20,
+     21
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "C",
+    "range": [
+     21,
+     26
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getFirstTokensBetween should retrieve multiple tokens and comments between non-adjacent nodes with includeComments and filter options",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getFirstTokensBetween",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "node": "body.0.declarations.0.init.right"
+   },
+   {
+    "options": {
+     "includeComments": true,
+     "filter": {
+      "filter": "t => t.type !== \"Punctuator\""
+     }
+    }
+   }
+  ],
+  "result": [
+   {
+    "type": "Block",
+    "value": "B",
+    "range": [
+     15,
+     20
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "C",
+    "range": [
+     21,
+     26
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "D",
+    "range": [
+     27,
+     32
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getFirstTokenBetween should return null between adjacent nodes",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getFirstTokenBetween",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "node": "body.1.expression"
+   }
+  ],
+  "result": null
+ },
+ {
+  "test": "TokenStore when calling getFirstTokenBetween should retrieve one token between non-adjacent nodes with count option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getFirstTokenBetween",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "node": "body.0.declarations.0.init.right"
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": "=",
+   "range": [
+    20,
+    21
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstTokenBetween should retrieve one token between non-adjacent nodes with skip option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getFirstTokenBetween",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "node": "body.0.declarations.0.init.right"
+   },
+   {
+    "value": 1
+   }
+  ],
+  "result": {
+   "type": "Identifier",
+   "value": "a",
+   "range": [
+    26,
+    27
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstTokenBetween should retrieve one token between non-adjacent nodes with skip option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getFirstTokenBetween",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "node": "body.0.declarations.0.init.right"
+   },
+   {
+    "options": {
+     "skip": 2
+    }
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": "*",
+   "range": [
+    32,
+    33
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstTokenBetween should return null if it's skipped beyond the right token",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getFirstTokenBetween",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "node": "body.0.declarations.0.init.right"
+   },
+   {
+    "options": {
+     "skip": 3
+    }
+   }
+  ],
+  "result": null
+ },
+ {
+  "test": "TokenStore when calling getFirstTokenBetween should return null if it's skipped beyond the right token",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getFirstTokenBetween",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "node": "body.0.declarations.0.init.right"
+   },
+   {
+    "options": {
+     "skip": 4
+    }
+   }
+  ],
+  "result": null
+ },
+ {
+  "test": "TokenStore when calling getFirstTokenBetween should retrieve the first matched token between non-adjacent nodes with filter option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getFirstTokenBetween",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "node": "body.0.declarations.0.init.right"
+   },
+   {
+    "options": {
+     "filter": {
+      "filter": "t => t.type !== \"Identifier\""
+     }
+    }
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": "=",
+   "range": [
+    20,
+    21
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstTokenBetween should retrieve first token or comment between non-adjacent nodes with includeComments option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getFirstTokenBetween",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "node": "body.0.declarations.0.init.right"
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Block",
+   "value": "B",
+   "range": [
+    15,
+    20
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstTokenBetween should retrieve first token or comment between non-adjacent nodes with includeComments and skip options",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getFirstTokenBetween",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "node": "body.0.declarations.0.init.right"
+   },
+   {
+    "options": {
+     "includeComments": true,
+     "skip": 1
+    }
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": "=",
+   "range": [
+    20,
+    21
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstTokenBetween should retrieve first token or comment between non-adjacent nodes with includeComments and skip and filter options",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getFirstTokenBetween",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "node": "body.0.declarations.0.init.right"
+   },
+   {
+    "options": {
+     "includeComments": true,
+     "skip": 1,
+     "filter": {
+      "filter": "t => t.type !== \"Punctuator\""
+     }
+    }
+   }
+  ],
+  "result": {
+   "type": "Block",
+   "value": "C",
+   "range": [
+    21,
+    26
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastTokensBetween should retrieve zero tokens between adjacent nodes",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getLastTokensBetween",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "node": "body.1.expression"
+   }
+  ],
+  "result": []
+ },
+ {
+  "test": "TokenStore when calling getLastTokensBetween should retrieve multiple tokens between non-adjacent nodes with count option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getLastTokensBetween",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "node": "body.0.declarations.0.init.right"
+   },
+   {
+    "value": 2
+   }
+  ],
+  "result": [
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "*",
+    "range": [
+     32,
+     33
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getLastTokensBetween should retrieve multiple tokens between non-adjacent nodes with count option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getLastTokensBetween",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "node": "body.0.declarations.0.init.right"
+   },
+   {
+    "options": {
+     "count": 2
+    }
+   }
+  ],
+  "result": [
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "*",
+    "range": [
+     32,
+     33
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getLastTokensBetween should retrieve matched tokens between non-adjacent nodes with filter option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getLastTokensBetween",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "node": "body.0.declarations.0.init.right"
+   },
+   {
+    "options": {
+     "filter": {
+      "filter": "t => t.type !== \"Punctuator\""
+     }
+    }
+   }
+  ],
+  "result": [
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getLastTokensBetween should retrieve all tokens between non-adjacent nodes with empty object option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getLastTokensBetween",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "node": "body.0.declarations.0.init.right"
+   },
+   {
+    "options": {}
+   }
+  ],
+  "result": [
+   {
+    "type": "Punctuator",
+    "value": "=",
+    "range": [
+     20,
+     21
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "*",
+    "range": [
+     32,
+     33
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getLastTokensBetween should retrieve all tokens and comments between non-adjacent nodes with includeComments option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getLastTokensBetween",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "node": "body.0.declarations.0.init.right"
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": [
+   {
+    "type": "Block",
+    "value": "B",
+    "range": [
+     15,
+     20
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "=",
+    "range": [
+     20,
+     21
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "C",
+    "range": [
+     21,
+     26
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "D",
+    "range": [
+     27,
+     32
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "*",
+    "range": [
+     32,
+     33
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getLastTokensBetween should retrieve multiple tokens between non-adjacent nodes with includeComments and count options",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getLastTokensBetween",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "node": "body.0.declarations.0.init.right"
+   },
+   {
+    "options": {
+     "includeComments": true,
+     "count": 3
+    }
+   }
+  ],
+  "result": [
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "D",
+    "range": [
+     27,
+     32
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "*",
+    "range": [
+     32,
+     33
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getLastTokensBetween should retrieve multiple tokens and comments between non-adjacent nodes with includeComments and filter options",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getLastTokensBetween",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "node": "body.0.declarations.0.init.right"
+   },
+   {
+    "options": {
+     "includeComments": true,
+     "filter": {
+      "filter": "t => t.type !== \"Punctuator\""
+     }
+    }
+   }
+  ],
+  "result": [
+   {
+    "type": "Block",
+    "value": "B",
+    "range": [
+     15,
+     20
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "C",
+    "range": [
+     21,
+     26
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "D",
+    "range": [
+     27,
+     32
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getLastTokenBetween should return null between adjacent nodes",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getLastTokenBetween",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "node": "body.1.expression"
+   }
+  ],
+  "result": null
+ },
+ {
+  "test": "TokenStore when calling getLastTokenBetween should retrieve one token between non-adjacent nodes with count option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getLastTokenBetween",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "node": "body.0.declarations.0.init.right"
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": "*",
+   "range": [
+    32,
+    33
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastTokenBetween should retrieve one token between non-adjacent nodes with skip option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getLastTokenBetween",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "node": "body.0.declarations.0.init.right"
+   },
+   {
+    "value": 1
+   }
+  ],
+  "result": {
+   "type": "Identifier",
+   "value": "a",
+   "range": [
+    26,
+    27
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastTokenBetween should retrieve one token between non-adjacent nodes with skip option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getLastTokenBetween",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "node": "body.0.declarations.0.init.right"
+   },
+   {
+    "options": {
+     "skip": 2
+    }
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": "=",
+   "range": [
+    20,
+    21
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastTokenBetween should return null if it's skipped beyond the right token",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getLastTokenBetween",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "node": "body.0.declarations.0.init.right"
+   },
+   {
+    "options": {
+     "skip": 3
+    }
+   }
+  ],
+  "result": null
+ },
+ {
+  "test": "TokenStore when calling getLastTokenBetween should return null if it's skipped beyond the right token",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getLastTokenBetween",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "node": "body.0.declarations.0.init.right"
+   },
+   {
+    "options": {
+     "skip": 4
+    }
+   }
+  ],
+  "result": null
+ },
+ {
+  "test": "TokenStore when calling getLastTokenBetween should retrieve the first matched token between non-adjacent nodes with filter option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getLastTokenBetween",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "node": "body.0.declarations.0.init.right"
+   },
+   {
+    "options": {
+     "filter": {
+      "filter": "t => t.type !== \"Identifier\""
+     }
+    }
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": "*",
+   "range": [
+    32,
+    33
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastTokenBetween should retrieve first token or comment between non-adjacent nodes with includeComments option",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getLastTokenBetween",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "node": "body.0.declarations.0.init.right"
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": "*",
+   "range": [
+    32,
+    33
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastTokenBetween should retrieve first token or comment between non-adjacent nodes with includeComments and skip options",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getLastTokenBetween",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "node": "body.0.declarations.0.init.right"
+   },
+   {
+    "options": {
+     "includeComments": true,
+     "skip": 1
+    }
+   }
+  ],
+  "result": {
+   "type": "Block",
+   "value": "D",
+   "range": [
+    27,
+    32
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastTokenBetween should retrieve first token or comment between non-adjacent nodes with includeComments and skip and filter options",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getLastTokenBetween",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "node": "body.0.declarations.0.init.right"
+   },
+   {
+    "options": {
+     "includeComments": true,
+     "skip": 1,
+     "filter": {
+      "filter": "t => t.type !== \"Punctuator\""
+     }
+    }
+   }
+  ],
+  "result": {
+   "type": "Identifier",
+   "value": "a",
+   "range": [
+    26,
+    27
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getTokensBetween should retrieve zero tokens between adjacent nodes",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokensBetween",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "node": "body.1.expression"
+   }
+  ],
+  "result": []
+ },
+ {
+  "test": "TokenStore when calling getTokensBetween should retrieve one token between nodes",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokensBetween",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init.left"
+   },
+   {
+    "node": "body.0.declarations.0.init.right"
+   }
+  ],
+  "result": [
+   {
+    "type": "Punctuator",
+    "value": "*",
+    "range": [
+     32,
+     33
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getTokensBetween should retrieve multiple tokens between non-adjacent nodes",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokensBetween",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "node": "body.0.declarations.0.init.right"
+   }
+  ],
+  "result": [
+   {
+    "type": "Punctuator",
+    "value": "=",
+    "range": [
+     20,
+     21
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "*",
+    "range": [
+     32,
+     33
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getTokensBetween should retrieve surrounding tokens when asked for padding",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokensBetween",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "node": "body.0.declarations.0.init.left"
+   },
+   {
+    "value": 2
+   }
+  ],
+  "result": [
+   {
+    "type": "Keyword",
+    "value": "var",
+    "range": [
+     5,
+     8
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "answer",
+    "range": [
+     9,
+     15
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "=",
+    "range": [
+     20,
+     21
+    ]
+   },
+   {
+    "type": "Identifier",
+    "value": "a",
+    "range": [
+     26,
+     27
+    ]
+   },
+   {
+    "type": "Punctuator",
+    "value": "*",
+    "range": [
+     32,
+     33
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore when calling getTokenByRangeStart should return identifier token",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokenByRangeStart",
+  "args": [
+   {
+    "value": 9
+   }
+  ],
+  "result": {
+   "type": "Identifier",
+   "value": "answer",
+   "range": [
+    9,
+    15
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getTokenByRangeStart should return null when token doesn't exist",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokenByRangeStart",
+  "args": [
+   {
+    "value": 10
+   }
+  ],
+  "result": null
+ },
+ {
+  "test": "TokenStore when calling getTokenByRangeStart should return a comment token when includeComments is true",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokenByRangeStart",
+  "args": [
+   {
+    "value": 15
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Block",
+   "value": "B",
+   "range": [
+    15,
+    20
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getTokenByRangeStart should not return a comment token at the supplied index when includeComments is false",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokenByRangeStart",
+  "args": [
+   {
+    "value": 15
+   },
+   {
+    "options": {
+     "includeComments": false
+    }
+   }
+  ],
+  "result": null
+ },
+ {
+  "test": "TokenStore when calling getTokenByRangeStart should not return comment tokens by default",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokenByRangeStart",
+  "args": [
+   {
+    "value": 15
+   }
+  ],
+  "result": null
+ },
+ {
+  "test": "TokenStore when calling getTokenOrCommentBefore should retrieve one token or comment before a node",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokenBefore",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Block",
+   "value": "C",
+   "range": [
+    21,
+    26
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getTokenOrCommentBefore should retrieve one token or comment before a node",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokenOrCommentBefore",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   }
+  ],
+  "result": {
+   "type": "Block",
+   "value": "C",
+   "range": [
+    21,
+    26
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getTokenOrCommentBefore should skip a given number of tokens",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokenBefore",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "includeComments": true,
+     "skip": 1
+    }
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": "=",
+   "range": [
+    20,
+    21
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getTokenOrCommentBefore should skip a given number of tokens",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokenOrCommentBefore",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "value": 1
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": "=",
+   "range": [
+    20,
+    21
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getTokenOrCommentBefore should skip a given number of tokens",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokenBefore",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "includeComments": true,
+     "skip": 2
+    }
+   }
+  ],
+  "result": {
+   "type": "Block",
+   "value": "B",
+   "range": [
+    15,
+    20
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getTokenOrCommentBefore should skip a given number of tokens",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokenOrCommentBefore",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "value": 2
+   }
+  ],
+  "result": {
+   "type": "Block",
+   "value": "B",
+   "range": [
+    15,
+    20
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getTokenOrCommentAfter should retrieve one token or comment after a node",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokenAfter",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Block",
+   "value": "B",
+   "range": [
+    15,
+    20
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getTokenOrCommentAfter should retrieve one token or comment after a node",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokenOrCommentAfter",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   }
+  ],
+  "result": {
+   "type": "Block",
+   "value": "B",
+   "range": [
+    15,
+    20
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getTokenOrCommentAfter should skip a given number of tokens",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokenAfter",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "options": {
+     "includeComments": true,
+     "skip": 1
+    }
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": "=",
+   "range": [
+    20,
+    21
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getTokenOrCommentAfter should skip a given number of tokens",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokenOrCommentAfter",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "value": 1
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": "=",
+   "range": [
+    20,
+    21
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getTokenOrCommentAfter should skip a given number of tokens",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokenAfter",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "options": {
+     "includeComments": true,
+     "skip": 2
+    }
+   }
+  ],
+  "result": {
+   "type": "Block",
+   "value": "C",
+   "range": [
+    21,
+    26
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getTokenOrCommentAfter should skip a given number of tokens",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokenOrCommentAfter",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   },
+   {
+    "value": 2
+   }
+  ],
+  "result": {
+   "type": "Block",
+   "value": "C",
+   "range": [
+    21,
+    26
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstToken & getTokenAfter should retrieve all tokens and comments in the node",
+  "code": "(function(a, /*b,*/ c){})",
+  "method": "getFirstToken",
+  "args": [
+   {
+    "node": ""
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": "(",
+   "range": [
+    0,
+    1
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstToken & getTokenAfter should retrieve all tokens and comments in the node",
+  "code": "(function(a, /*b,*/ c){})",
+  "method": "getTokenAfter",
+  "args": [
+   {
+    "token": 0
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Keyword",
+   "value": "function",
+   "range": [
+    1,
+    9
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstToken & getTokenAfter should retrieve all tokens and comments in the node",
+  "code": "(function(a, /*b,*/ c){})",
+  "method": "getTokenAfter",
+  "args": [
+   {
+    "token": 1
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": "(",
+   "range": [
+    9,
+    10
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstToken & getTokenAfter should retrieve all tokens and comments in the node",
+  "code": "(function(a, /*b,*/ c){})",
+  "method": "getTokenAfter",
+  "args": [
+   {
+    "token": 2
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Identifier",
+   "value": "a",
+   "range": [
+    10,
+    11
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstToken & getTokenAfter should retrieve all tokens and comments in the node",
+  "code": "(function(a, /*b,*/ c){})",
+  "method": "getTokenAfter",
+  "args": [
+   {
+    "token": 3
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": ",",
+   "range": [
+    11,
+    12
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstToken & getTokenAfter should retrieve all tokens and comments in the node",
+  "code": "(function(a, /*b,*/ c){})",
+  "method": "getTokenAfter",
+  "args": [
+   {
+    "token": 4
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Block",
+   "value": "b,",
+   "range": [
+    13,
+    19
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstToken & getTokenAfter should retrieve all tokens and comments in the node",
+  "code": "(function(a, /*b,*/ c){})",
+  "method": "getTokenAfter",
+  "args": [
+   {
+    "comment": 0
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Identifier",
+   "value": "c",
+   "range": [
+    20,
+    21
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstToken & getTokenAfter should retrieve all tokens and comments in the node",
+  "code": "(function(a, /*b,*/ c){})",
+  "method": "getTokenAfter",
+  "args": [
+   {
+    "token": 5
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": ")",
+   "range": [
+    21,
+    22
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstToken & getTokenAfter should retrieve all tokens and comments in the node",
+  "code": "(function(a, /*b,*/ c){})",
+  "method": "getTokenAfter",
+  "args": [
+   {
+    "token": 6
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": "{",
+   "range": [
+    22,
+    23
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstToken & getTokenAfter should retrieve all tokens and comments in the node",
+  "code": "(function(a, /*b,*/ c){})",
+  "method": "getTokenAfter",
+  "args": [
+   {
+    "token": 7
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": "}",
+   "range": [
+    23,
+    24
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstToken & getTokenAfter should retrieve all tokens and comments in the node",
+  "code": "(function(a, /*b,*/ c){})",
+  "method": "getTokenAfter",
+  "args": [
+   {
+    "token": 8
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": ")",
+   "range": [
+    24,
+    25
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstToken & getTokenAfter should retrieve all tokens and comments in the node",
+  "code": "(function(a, /*b,*/ c){})",
+  "method": "getTokenAfter",
+  "args": [
+   {
+    "token": 9
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": null
+ },
+ {
+  "test": "TokenStore when calling getFirstToken & getTokenAfter should retrieve all tokens and comments in the node (no spaces)",
+  "code": "(function(a,/*b,*/c){})",
+  "method": "getFirstToken",
+  "args": [
+   {
+    "node": ""
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": "(",
+   "range": [
+    0,
+    1
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstToken & getTokenAfter should retrieve all tokens and comments in the node (no spaces)",
+  "code": "(function(a,/*b,*/c){})",
+  "method": "getTokenAfter",
+  "args": [
+   {
+    "token": 0
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Keyword",
+   "value": "function",
+   "range": [
+    1,
+    9
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstToken & getTokenAfter should retrieve all tokens and comments in the node (no spaces)",
+  "code": "(function(a,/*b,*/c){})",
+  "method": "getTokenAfter",
+  "args": [
+   {
+    "token": 1
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": "(",
+   "range": [
+    9,
+    10
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstToken & getTokenAfter should retrieve all tokens and comments in the node (no spaces)",
+  "code": "(function(a,/*b,*/c){})",
+  "method": "getTokenAfter",
+  "args": [
+   {
+    "token": 2
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Identifier",
+   "value": "a",
+   "range": [
+    10,
+    11
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstToken & getTokenAfter should retrieve all tokens and comments in the node (no spaces)",
+  "code": "(function(a,/*b,*/c){})",
+  "method": "getTokenAfter",
+  "args": [
+   {
+    "token": 3
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": ",",
+   "range": [
+    11,
+    12
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstToken & getTokenAfter should retrieve all tokens and comments in the node (no spaces)",
+  "code": "(function(a,/*b,*/c){})",
+  "method": "getTokenAfter",
+  "args": [
+   {
+    "token": 4
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Block",
+   "value": "b,",
+   "range": [
+    12,
+    18
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstToken & getTokenAfter should retrieve all tokens and comments in the node (no spaces)",
+  "code": "(function(a,/*b,*/c){})",
+  "method": "getTokenAfter",
+  "args": [
+   {
+    "comment": 0
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Identifier",
+   "value": "c",
+   "range": [
+    18,
+    19
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstToken & getTokenAfter should retrieve all tokens and comments in the node (no spaces)",
+  "code": "(function(a,/*b,*/c){})",
+  "method": "getTokenAfter",
+  "args": [
+   {
+    "token": 5
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": ")",
+   "range": [
+    19,
+    20
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstToken & getTokenAfter should retrieve all tokens and comments in the node (no spaces)",
+  "code": "(function(a,/*b,*/c){})",
+  "method": "getTokenAfter",
+  "args": [
+   {
+    "token": 6
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": "{",
+   "range": [
+    20,
+    21
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstToken & getTokenAfter should retrieve all tokens and comments in the node (no spaces)",
+  "code": "(function(a,/*b,*/c){})",
+  "method": "getTokenAfter",
+  "args": [
+   {
+    "token": 7
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": "}",
+   "range": [
+    21,
+    22
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstToken & getTokenAfter should retrieve all tokens and comments in the node (no spaces)",
+  "code": "(function(a,/*b,*/c){})",
+  "method": "getTokenAfter",
+  "args": [
+   {
+    "token": 8
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": ")",
+   "range": [
+    22,
+    23
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getFirstToken & getTokenAfter should retrieve all tokens and comments in the node (no spaces)",
+  "code": "(function(a,/*b,*/c){})",
+  "method": "getTokenAfter",
+  "args": [
+   {
+    "token": 9
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": null
+ },
+ {
+  "test": "TokenStore when calling getLastToken & getTokenBefore should retrieve all tokens and comments in the node",
+  "code": "(function(a, /*b,*/ c){})",
+  "method": "getLastToken",
+  "args": [
+   {
+    "node": ""
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": ")",
+   "range": [
+    24,
+    25
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastToken & getTokenBefore should retrieve all tokens and comments in the node",
+  "code": "(function(a, /*b,*/ c){})",
+  "method": "getTokenBefore",
+  "args": [
+   {
+    "token": 9
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": "}",
+   "range": [
+    23,
+    24
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastToken & getTokenBefore should retrieve all tokens and comments in the node",
+  "code": "(function(a, /*b,*/ c){})",
+  "method": "getTokenBefore",
+  "args": [
+   {
+    "token": 8
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": "{",
+   "range": [
+    22,
+    23
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastToken & getTokenBefore should retrieve all tokens and comments in the node",
+  "code": "(function(a, /*b,*/ c){})",
+  "method": "getTokenBefore",
+  "args": [
+   {
+    "token": 7
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": ")",
+   "range": [
+    21,
+    22
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastToken & getTokenBefore should retrieve all tokens and comments in the node",
+  "code": "(function(a, /*b,*/ c){})",
+  "method": "getTokenBefore",
+  "args": [
+   {
+    "token": 6
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Identifier",
+   "value": "c",
+   "range": [
+    20,
+    21
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastToken & getTokenBefore should retrieve all tokens and comments in the node",
+  "code": "(function(a, /*b,*/ c){})",
+  "method": "getTokenBefore",
+  "args": [
+   {
+    "token": 5
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Block",
+   "value": "b,",
+   "range": [
+    13,
+    19
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastToken & getTokenBefore should retrieve all tokens and comments in the node",
+  "code": "(function(a, /*b,*/ c){})",
+  "method": "getTokenBefore",
+  "args": [
+   {
+    "comment": 0
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": ",",
+   "range": [
+    11,
+    12
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastToken & getTokenBefore should retrieve all tokens and comments in the node",
+  "code": "(function(a, /*b,*/ c){})",
+  "method": "getTokenBefore",
+  "args": [
+   {
+    "token": 4
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Identifier",
+   "value": "a",
+   "range": [
+    10,
+    11
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastToken & getTokenBefore should retrieve all tokens and comments in the node",
+  "code": "(function(a, /*b,*/ c){})",
+  "method": "getTokenBefore",
+  "args": [
+   {
+    "token": 3
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": "(",
+   "range": [
+    9,
+    10
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastToken & getTokenBefore should retrieve all tokens and comments in the node",
+  "code": "(function(a, /*b,*/ c){})",
+  "method": "getTokenBefore",
+  "args": [
+   {
+    "token": 2
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Keyword",
+   "value": "function",
+   "range": [
+    1,
+    9
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastToken & getTokenBefore should retrieve all tokens and comments in the node",
+  "code": "(function(a, /*b,*/ c){})",
+  "method": "getTokenBefore",
+  "args": [
+   {
+    "token": 1
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": "(",
+   "range": [
+    0,
+    1
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastToken & getTokenBefore should retrieve all tokens and comments in the node",
+  "code": "(function(a, /*b,*/ c){})",
+  "method": "getTokenBefore",
+  "args": [
+   {
+    "token": 0
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": null
+ },
+ {
+  "test": "TokenStore when calling getLastToken & getTokenBefore should retrieve all tokens and comments in the node (no spaces)",
+  "code": "(function(a,/*b,*/c){})",
+  "method": "getLastToken",
+  "args": [
+   {
+    "node": ""
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": ")",
+   "range": [
+    22,
+    23
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastToken & getTokenBefore should retrieve all tokens and comments in the node (no spaces)",
+  "code": "(function(a,/*b,*/c){})",
+  "method": "getTokenBefore",
+  "args": [
+   {
+    "token": 9
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": "}",
+   "range": [
+    21,
+    22
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastToken & getTokenBefore should retrieve all tokens and comments in the node (no spaces)",
+  "code": "(function(a,/*b,*/c){})",
+  "method": "getTokenBefore",
+  "args": [
+   {
+    "token": 8
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": "{",
+   "range": [
+    20,
+    21
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastToken & getTokenBefore should retrieve all tokens and comments in the node (no spaces)",
+  "code": "(function(a,/*b,*/c){})",
+  "method": "getTokenBefore",
+  "args": [
+   {
+    "token": 7
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": ")",
+   "range": [
+    19,
+    20
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastToken & getTokenBefore should retrieve all tokens and comments in the node (no spaces)",
+  "code": "(function(a,/*b,*/c){})",
+  "method": "getTokenBefore",
+  "args": [
+   {
+    "token": 6
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Identifier",
+   "value": "c",
+   "range": [
+    18,
+    19
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastToken & getTokenBefore should retrieve all tokens and comments in the node (no spaces)",
+  "code": "(function(a,/*b,*/c){})",
+  "method": "getTokenBefore",
+  "args": [
+   {
+    "token": 5
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Block",
+   "value": "b,",
+   "range": [
+    12,
+    18
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastToken & getTokenBefore should retrieve all tokens and comments in the node (no spaces)",
+  "code": "(function(a,/*b,*/c){})",
+  "method": "getTokenBefore",
+  "args": [
+   {
+    "comment": 0
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": ",",
+   "range": [
+    11,
+    12
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastToken & getTokenBefore should retrieve all tokens and comments in the node (no spaces)",
+  "code": "(function(a,/*b,*/c){})",
+  "method": "getTokenBefore",
+  "args": [
+   {
+    "token": 4
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Identifier",
+   "value": "a",
+   "range": [
+    10,
+    11
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastToken & getTokenBefore should retrieve all tokens and comments in the node (no spaces)",
+  "code": "(function(a,/*b,*/c){})",
+  "method": "getTokenBefore",
+  "args": [
+   {
+    "token": 3
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": "(",
+   "range": [
+    9,
+    10
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastToken & getTokenBefore should retrieve all tokens and comments in the node (no spaces)",
+  "code": "(function(a,/*b,*/c){})",
+  "method": "getTokenBefore",
+  "args": [
+   {
+    "token": 2
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Keyword",
+   "value": "function",
+   "range": [
+    1,
+    9
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastToken & getTokenBefore should retrieve all tokens and comments in the node (no spaces)",
+  "code": "(function(a,/*b,*/c){})",
+  "method": "getTokenBefore",
+  "args": [
+   {
+    "token": 1
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": {
+   "type": "Punctuator",
+   "value": "(",
+   "range": [
+    0,
+    1
+   ]
+  }
+ },
+ {
+  "test": "TokenStore when calling getLastToken & getTokenBefore should retrieve all tokens and comments in the node (no spaces)",
+  "code": "(function(a,/*b,*/c){})",
+  "method": "getTokenBefore",
+  "args": [
+   {
+    "token": 0
+   },
+   {
+    "options": {
+     "includeComments": true
+    }
+   }
+  ],
+  "result": null
+ },
+ {
+  "test": "TokenStore when calling commentsExistBetween should retrieve false if comments don't exist",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "commentsExistBetween",
+  "args": [
+   {
+    "token": 0
+   },
+   {
+    "token": 1
+   }
+  ],
+  "result": false
+ },
+ {
+  "test": "TokenStore when calling commentsExistBetween should retrieve true if comments exist",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "commentsExistBetween",
+  "args": [
+   {
+    "token": 1
+   },
+   {
+    "token": 2
+   }
+  ],
+  "result": true
+ },
+ {
+  "test": "TokenStore getCommentsBefore should retrieve comments before a node",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getCommentsBefore",
+  "args": [
+   {
+    "node": "body.0"
+   }
+  ],
+  "result": [
+   {
+    "type": "Block",
+    "value": "A",
+    "range": [
+     0,
+     5
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore getCommentsBefore should retrieve comments before a token",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getCommentsBefore",
+  "args": [
+   {
+    "token": 2
+   }
+  ],
+  "result": [
+   {
+    "type": "Block",
+    "value": "B",
+    "range": [
+     15,
+     20
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore getCommentsBefore should retrieve multiple comments before a node",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getCommentsBefore",
+  "args": [
+   {
+    "node": "body.1.expression"
+   }
+  ],
+  "result": [
+   {
+    "type": "Block",
+    "value": "E",
+    "range": [
+     35,
+     40
+    ]
+   },
+   {
+    "type": "Line",
+    "value": "F",
+    "range": [
+     40,
+     43
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore getCommentsBefore should retrieve comments before a Program node",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getCommentsBefore",
+  "args": [
+   {
+    "node": ""
+   }
+  ],
+  "result": [
+   {
+    "type": "Block",
+    "value": "A",
+    "range": [
+     0,
+     5
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore getCommentsBefore should return an empty array if there are no comments before a node or token",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getCommentsBefore",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init.right"
+   }
+  ],
+  "result": []
+ },
+ {
+  "test": "TokenStore getCommentsBefore should return an empty array if there are no comments before a node or token",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getCommentsBefore",
+  "args": [
+   {
+    "token": 1
+   }
+  ],
+  "result": []
+ },
+ {
+  "test": "TokenStore getCommentsAfter should retrieve comments after a node",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getCommentsAfter",
+  "args": [
+   {
+    "node": "body.0.declarations.0.id"
+   }
+  ],
+  "result": [
+   {
+    "type": "Block",
+    "value": "B",
+    "range": [
+     15,
+     20
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore getCommentsAfter should retrieve comments after a token",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getCommentsAfter",
+  "args": [
+   {
+    "token": 2
+   }
+  ],
+  "result": [
+   {
+    "type": "Block",
+    "value": "C",
+    "range": [
+     21,
+     26
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore getCommentsAfter should retrieve multiple comments after a node",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getCommentsAfter",
+  "args": [
+   {
+    "node": "body.0"
+   }
+  ],
+  "result": [
+   {
+    "type": "Block",
+    "value": "E",
+    "range": [
+     35,
+     40
+    ]
+   },
+   {
+    "type": "Line",
+    "value": "F",
+    "range": [
+     40,
+     43
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore getCommentsAfter should retrieve comments after a Program node",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getCommentsAfter",
+  "args": [
+   {
+    "node": ""
+   }
+  ],
+  "result": [
+   {
+    "type": "Block",
+    "value": "Z",
+    "range": [
+     56,
+     61
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore getCommentsAfter should return an empty array if there are no comments after a node or token",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getCommentsAfter",
+  "args": [
+   {
+    "node": "body.1.expression.callee"
+   }
+  ],
+  "result": []
+ },
+ {
+  "test": "TokenStore getCommentsAfter should return an empty array if there are no comments after a node or token",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getCommentsAfter",
+  "args": [
+   {
+    "token": 0
+   }
+  ],
+  "result": []
+ },
+ {
+  "test": "TokenStore getCommentsInside should retrieve comments inside a node",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokens",
+  "args": [
+   {
+    "node": ""
+   },
+   {
+    "options": {
+     "includeComments": true,
+     "filter": {
+      "filter": "function isCommentToken(token) {\n    return [\"Block\", \"Line\", \"Shebang\"].includes(token.type)\n}"
+     }
+    }
+   }
+  ],
+  "result": [
+   {
+    "type": "Block",
+    "value": "B",
+    "range": [
+     15,
+     20
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "C",
+    "range": [
+     21,
+     26
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "D",
+    "range": [
+     27,
+     32
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "E",
+    "range": [
+     35,
+     40
+    ]
+   },
+   {
+    "type": "Line",
+    "value": "F",
+    "range": [
+     40,
+     43
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore getCommentsInside should retrieve comments inside a node",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getCommentsInside",
+  "args": [
+   {
+    "node": ""
+   }
+  ],
+  "result": [
+   {
+    "type": "Block",
+    "value": "B",
+    "range": [
+     15,
+     20
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "C",
+    "range": [
+     21,
+     26
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "D",
+    "range": [
+     27,
+     32
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "E",
+    "range": [
+     35,
+     40
+    ]
+   },
+   {
+    "type": "Line",
+    "value": "F",
+    "range": [
+     40,
+     43
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore getCommentsInside should retrieve comments inside a node",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokens",
+  "args": [
+   {
+    "node": "body.0"
+   },
+   {
+    "options": {
+     "includeComments": true,
+     "filter": {
+      "filter": "function isCommentToken(token) {\n    return [\"Block\", \"Line\", \"Shebang\"].includes(token.type)\n}"
+     }
+    }
+   }
+  ],
+  "result": [
+   {
+    "type": "Block",
+    "value": "B",
+    "range": [
+     15,
+     20
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "C",
+    "range": [
+     21,
+     26
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "D",
+    "range": [
+     27,
+     32
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore getCommentsInside should retrieve comments inside a node",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getCommentsInside",
+  "args": [
+   {
+    "node": "body.0"
+   }
+  ],
+  "result": [
+   {
+    "type": "Block",
+    "value": "B",
+    "range": [
+     15,
+     20
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "C",
+    "range": [
+     21,
+     26
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "D",
+    "range": [
+     27,
+     32
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore getCommentsInside should retrieve comments inside a node",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokens",
+  "args": [
+   {
+    "node": "body.0.declarations.0"
+   },
+   {
+    "options": {
+     "includeComments": true,
+     "filter": {
+      "filter": "function isCommentToken(token) {\n    return [\"Block\", \"Line\", \"Shebang\"].includes(token.type)\n}"
+     }
+    }
+   }
+  ],
+  "result": [
+   {
+    "type": "Block",
+    "value": "B",
+    "range": [
+     15,
+     20
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "C",
+    "range": [
+     21,
+     26
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "D",
+    "range": [
+     27,
+     32
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore getCommentsInside should retrieve comments inside a node",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getCommentsInside",
+  "args": [
+   {
+    "node": "body.0.declarations.0"
+   }
+  ],
+  "result": [
+   {
+    "type": "Block",
+    "value": "B",
+    "range": [
+     15,
+     20
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "C",
+    "range": [
+     21,
+     26
+    ]
+   },
+   {
+    "type": "Block",
+    "value": "D",
+    "range": [
+     27,
+     32
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore getCommentsInside should retrieve comments inside a node",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokens",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   },
+   {
+    "options": {
+     "includeComments": true,
+     "filter": {
+      "filter": "function isCommentToken(token) {\n    return [\"Block\", \"Line\", \"Shebang\"].includes(token.type)\n}"
+     }
+    }
+   }
+  ],
+  "result": [
+   {
+    "type": "Block",
+    "value": "D",
+    "range": [
+     27,
+     32
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore getCommentsInside should retrieve comments inside a node",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getCommentsInside",
+  "args": [
+   {
+    "node": "body.0.declarations.0.init"
+   }
+  ],
+  "result": [
+   {
+    "type": "Block",
+    "value": "D",
+    "range": [
+     27,
+     32
+    ]
+   }
+  ]
+ },
+ {
+  "test": "TokenStore getCommentsInside should return an empty array if a node does not contain any comments",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getTokens",
+  "args": [
+   {
+    "token": 2
+   },
+   {
+    "options": {
+     "includeComments": true,
+     "filter": {
+      "filter": "function isCommentToken(token) {\n    return [\"Block\", \"Line\", \"Shebang\"].includes(token.type)\n}"
+     }
+    }
+   }
+  ],
+  "result": []
+ },
+ {
+  "test": "TokenStore getCommentsInside should return an empty array if a node does not contain any comments",
+  "code": "/*A*/var answer/*B*/=/*C*/a/*D*/* b/*E*///F\n    call();\n/*Z*/",
+  "method": "getCommentsInside",
+  "args": [
+   {
+    "token": 2
+   }
+  ],
+  "result": []
+ }
+]

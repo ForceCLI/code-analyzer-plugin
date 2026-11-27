@@ -23,10 +23,17 @@ type rule struct {
 }
 
 // The names, severities, categories, descriptions and URLs are those that
-// SFGE 5.16.0 reports.  ApexNullPointerException is left out: it needs the
-// values variables hold along each path, which the facts of aer deduce do
-// not describe.
+// SFGE 5.16.0 reports.
 var rules = []rule{
+	{
+		name:        "ApexNullPointerException",
+		severity:    engineapi.SeverityModerate,
+		category:    "Error Prone",
+		description: "Identifies Apex operations that dereference null objects and throw NullPointerExceptions.",
+		url:         "https://developer.salesforce.com/docs/platform/salesforce-code-analyzer/guide/rules-sfge.html#apexnullpointerexception",
+		queries:     []string{"out_npe(E, X)"},
+		convert:     convertNullPointer,
+	},
 	{
 		name:        "ApexFlsViolation",
 		severity:    engineapi.SeverityHigh,
@@ -51,7 +58,7 @@ var rules = []rule{
 		category:    "Performance",
 		description: "Detects mass schema lookups that can cause performance degradation if made more than once in a path. These methods are: Schema.getGlobalDescribe() and Schema.describeSObjects(...). Flagged lookups include those within a loop or multiple invocations in a path.",
 		url:         "https://developer.salesforce.com/docs/platform/salesforce-code-analyzer/guide/rules-sfge.html#avoidmultiplemassschemalookups",
-		queries:     []string{"out_schema_loop(E, X, L)", "out_schema_preceded(E, Sink, X)", "out_schema_call_stack(E, Sink, C, S)"},
+		queries:     []string{"out_schema_loop(E, X, L)", "out_schema_preceded(E, Sink, X)", "out_schema_call_stack(E, Sink, C, S)", "out_schema_call_repeat(E, Sink, C, S)"},
 		convert:     convertSchemaLookups,
 	},
 	{
@@ -175,16 +182,21 @@ func convertFls(d *deduced, e *Engine) []engineapi.Violation {
 	}
 	for _, f := range d.results["out_fls_strip"] {
 		if len(readMessages(d, f[1])) > 0 {
-			e.addPathViolation(&violations, d, ruleName, stripWarningMessage(), f[0], f[2])
+			e.addPathViolation(&violations, d, ruleName, stripWarningMessage(), f[0], f[1])
 		}
 	}
 	for _, f := range d.results["out_fls_dml"] {
-		vt, ok := validationTypes[f[2]]
-		if !ok {
+		if d.isCustomSetting(d.attr(f[1], "recordType")) {
 			continue
 		}
-		message := writeMessage(vt, d.attr(f[1], "recordType"), d.attrValues(f[1], "setsField"))
-		e.addPathViolation(&violations, d, ruleName, message, f[0], f[1])
+		for _, kind := range dmlValidations(f[2]) {
+			vt, ok := validationTypes[kind]
+			if !ok {
+				continue
+			}
+			message := writeMessage(vt, d.attr(f[1], "recordType"), d.attrValues(f[1], "setsField"))
+			e.addPathViolation(&violations, d, ruleName, message, f[0], f[1])
+		}
 	}
 	for _, f := range d.results["out_fls_dbquery"] {
 		e.addPathViolation(&violations, d, ruleName, unresolvedMessage(validationTypes["query"]), f[0], f[1])
@@ -228,15 +240,34 @@ func convertSchemaLookups(d *deduced, e *Engine) []engineapi.Violation {
 	type callStackKey struct{ entry, sink, callee string }
 	sites := map[callStackKey][]string{}
 	var keys []callStackKey
-	for _, f := range d.results["out_schema_call_stack"] {
+	add := func(f []string, times int) {
 		key := callStackKey{f[0], f[1], f[2]}
 		if _, ok := sites[key]; !ok {
 			keys = append(keys, key)
 		}
-		sites[key] = append(sites[key], f[3])
+		for i := 0; i < times; i++ {
+			sites[key] = append(sites[key], f[3])
+		}
+	}
+	listed := map[[4]string]bool{}
+	for _, f := range d.results["out_schema_call_stack"] {
+		listed[[4]string{f[0], f[1], f[2], f[3]}] = true
+		add(f, 1)
+	}
+	// A call that runs twice on the path is listed twice, as SFGE lists
+	// each time a call runs.
+	for _, f := range d.results["out_schema_call_repeat"] {
+		times := 2
+		if listed[[4]string{f[0], f[1], f[2], f[3]}] {
+			times = 1
+		}
+		add(f, times)
 	}
 	for _, key := range keys {
 		calls := sites[key]
+		if len(calls) < 2 {
+			continue
+		}
 		sort.SliceStable(calls, func(i, j int) bool {
 			a, _ := d.location(calls[i])
 			b, _ := d.location(calls[j])
@@ -258,10 +289,29 @@ func convertSchemaLookups(d *deduced, e *Engine) []engineapi.Violation {
 	return violations
 }
 
+// convertNullPointer writes SFGE's message for an operation that uses a
+// null value: "Method call [s.length]" or "Operator [+]".
+func convertNullPointer(d *deduced, e *Engine) []engineapi.Violation {
+	var violations []engineapi.Violation
+	for _, f := range d.results["out_npe"] {
+		display := fmt.Sprintf("Method call [%s]", d.attr(f[1], "calledAs"))
+		if op := d.attr(f[1], "operator"); op != "" {
+			display = fmt.Sprintf("Operator [%s]", op)
+		}
+		message := fmt.Sprintf("%s dereferences a null object. Review your code and add a null check.", display)
+		e.addPathViolation(&violations, d, "ApexNullPointerException", message, f[0], f[1])
+	}
+	return violations
+}
+
 func convertNullCheck(d *deduced, e *Engine) []engineapi.Violation {
 	var violations []engineapi.Violation
 	for _, f := range d.results["out_null_check"] {
-		message := fmt.Sprintf("Null check is missing for variable %s used in SOQL query.", f[2])
+		variable := f[2]
+		if len(variable) > 5 && strings.EqualFold(variable[:5], "this.") {
+			variable = variable[5:]
+		}
+		message := fmt.Sprintf("Null check is missing for variable %s used in SOQL query.", variable)
 		e.addPathViolation(&violations, d, "MissingNullCheckOnSoqlVariable", message, f[0], f[1])
 	}
 	return violations

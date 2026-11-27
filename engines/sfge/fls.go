@@ -33,10 +33,19 @@ var validationTypes = map[string]validationType{
 	"query":    {"READ", true},
 	"insert":   {"INSERT", true},
 	"update":   {"UPDATE", true},
-	"upsert":   {"UPSERT", true},
 	"delete":   {"DELETE", false},
 	"undelete": {"UNDELETE", false},
 	"merge":    {"MERGE", false},
+}
+
+// dmlValidations lists the validations SFGE makes for a DML kind: an upsert
+// is checked as an insert and as an update (FlsValidationRepresentation), and
+// every other kind as itself.
+func dmlValidations(kind string) []string {
+	if kind == "upsert" {
+		return []string{"insert", "update"}
+	}
+	return []string{kind}
 }
 
 // queryLevel is a query or subquery, with the fields it reads.
@@ -47,7 +56,8 @@ type queryLevel struct {
 }
 
 // readMessages returns a message for each object a query reads without WITH
-// USER_MODE or WITH SECURITY_ENFORCED and with a field other than Id.  WITH
+// USER_MODE or WITH SECURITY_ENFORCED and with a field other than Id, other
+// than the objects SFGE requires no check to read (needsReadCheck).  WITH
 // USER_MODE and WITH SECURITY_ENFORCED on a query also protect its
 // subqueries.
 func readMessages(d *deduced, query string) []string {
@@ -57,9 +67,10 @@ func readMessages(d *deduced, query string) []string {
 		mode := d.attr(id, "accessMode")
 		protected = protected || mode == "user" || mode == "security_enforced"
 		if !protected {
+			object, fields := recordTypeObject(d.attr(id, "fromObject"), d.attrValues(id, "selectsField"), d.attr(id, "sObjectTypeFilter"))
 			levels = mergeLevel(levels, queryLevel{
-				object:    d.attr(id, "fromObject"),
-				fields:    d.attrValues(id, "selectsField"),
+				object:    object,
+				fields:    fields,
 				allFields: len(d.attrValues(id, "selectsAllFields")) > 0,
 			})
 		}
@@ -70,6 +81,9 @@ func readMessages(d *deduced, query string) []string {
 	visit(query, false)
 	var messages []string
 	for _, level := range levels {
+		if level.object != "" && !d.needsReadCheck(level.object) {
+			continue
+		}
 		fields := withoutAlwaysAccessible(level.fields)
 		if len(fields) == 0 && !level.allFields {
 			continue
@@ -81,6 +95,29 @@ func readMessages(d *deduced, query string) []string {
 		messages = append(messages, fmt.Sprintf(missingCrudFlsTemplate, "FLS", "READ", object, flsFieldInformation(fields, level.allFields, object)))
 	}
 	return messages
+}
+
+// recordTypeObject returns the object and fields SFGE checks for a query:
+// for a query of RecordType that compares SObjectType to a string, as in
+// WHERE SObjectType = 'Account', SFGE checks the object the string names, with
+// the other fields of the query (SoqlParserUtil.getObjectName).
+func recordTypeObject(object string, fields []string, filter string) (string, []string) {
+	if !strings.EqualFold(object, "RecordType") || filter == "" {
+		return object, fields
+	}
+	var rest []string
+	found := false
+	for _, f := range fields {
+		if strings.EqualFold(f, "SObjectType") {
+			found = true
+			continue
+		}
+		rest = append(rest, f)
+	}
+	if !found {
+		return object, fields
+	}
+	return filter, rest
 }
 
 // mergeLevel adds a level to levels, merging it with a level of the same

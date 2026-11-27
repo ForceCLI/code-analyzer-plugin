@@ -1,0 +1,2026 @@
+[
+ {
+  "test": "matches falsey node",
+  "kind": "parse",
+  "selector": "*",
+  "result": {
+   "type": "wildcard",
+   "value": "*"
+  },
+  "error": null
+ },
+ {
+  "test": "matches falsey ancestry",
+  "kind": "parse",
+  "selector": "*",
+  "result": {
+   "type": "wildcard",
+   "value": "*"
+  },
+  "error": null
+ },
+ {
+  "test": "matches missing parent",
+  "kind": "parse",
+  "selector": "!VariableDeclaration + !ExpressionStatement",
+  "result": {
+   "type": "adjacent",
+   "left": {
+    "type": "identifier",
+    "value": "VariableDeclaration",
+    "subject": true
+   },
+   "right": {
+    "type": "identifier",
+    "value": "ExpressionStatement",
+    "subject": true
+   }
+  },
+  "error": null
+ },
+ {
+  "test": "matches missing parent",
+  "kind": "parse",
+  "selector": "!VariableDeclaration ~ IfStatement",
+  "result": {
+   "type": "sibling",
+   "left": {
+    "type": "identifier",
+    "value": "VariableDeclaration",
+    "subject": true
+   },
+   "right": {
+    "type": "identifier",
+    "value": "IfStatement"
+   }
+  },
+  "error": null
+ },
+ {
+  "test": "matches adjacent/sibling",
+  "kind": "parse",
+  "selector": "!VariableDeclaration + !ExpressionStatement",
+  "result": {
+   "type": "adjacent",
+   "left": {
+    "type": "identifier",
+    "value": "VariableDeclaration",
+    "subject": true
+   },
+   "right": {
+    "type": "identifier",
+    "value": "ExpressionStatement",
+    "subject": true
+   }
+  },
+  "error": null
+ },
+ {
+  "test": "matches adjacent/sibling",
+  "kind": "parse",
+  "selector": "!VariableDeclaration ~ IfStatement",
+  "result": {
+   "type": "sibling",
+   "left": {
+    "type": "identifier",
+    "value": "VariableDeclaration",
+    "subject": true
+   },
+   "right": {
+    "type": "identifier",
+    "value": "IfStatement"
+   }
+  },
+  "error": null
+ },
+ {
+  "test": "matches Non-array list prop",
+  "kind": "parse",
+  "selector": "!IfStatement ~ IfStatement",
+  "result": {
+   "type": "sibling",
+   "left": {
+    "type": "identifier",
+    "value": "IfStatement",
+    "subject": true
+   },
+   "right": {
+    "type": "identifier",
+    "value": "IfStatement"
+   }
+  },
+  "error": null
+ },
+ {
+  "test": "matches Non-array list prop",
+  "kind": "parse",
+  "selector": "!IfStatement + IfStatement",
+  "result": {
+   "type": "adjacent",
+   "left": {
+    "type": "identifier",
+    "value": "IfStatement",
+    "subject": true
+   },
+   "right": {
+    "type": "identifier",
+    "value": "IfStatement"
+   }
+  },
+  "error": null
+ },
+ {
+  "test": "matches with custom AST and custom visitor keys adjacent/sibling",
+  "kind": "parse",
+  "selector": "CustomChild + CustomChild",
+  "result": {
+   "type": "adjacent",
+   "left": {
+    "type": "identifier",
+    "value": "CustomChild"
+   },
+   "right": {
+    "type": "identifier",
+    "value": "CustomChild"
+   }
+  },
+  "error": null
+ },
+ {
+  "test": "matches with custom AST and custom visitor keys adjacent/sibling",
+  "kind": "parse",
+  "selector": "CustomChild ~ CustomChild",
+  "result": {
+   "type": "sibling",
+   "left": {
+    "type": "identifier",
+    "value": "CustomChild"
+   },
+   "right": {
+    "type": "identifier",
+    "value": "CustomChild"
+   }
+  },
+  "error": null
+ },
+ {
+  "test": "matches with custom AST and nodeTypeKey and custom visitor keys adjacent/sibling",
+  "kind": "parse",
+  "selector": "CustomChild + CustomChild",
+  "result": {
+   "type": "adjacent",
+   "left": {
+    "type": "identifier",
+    "value": "CustomChild"
+   },
+   "right": {
+    "type": "identifier",
+    "value": "CustomChild"
+   }
+  },
+  "error": null
+ },
+ {
+  "test": "matches with custom AST and nodeTypeKey and custom visitor keys adjacent/sibling",
+  "kind": "parse",
+  "selector": "CustomChild ~ CustomChild",
+  "result": {
+   "type": "sibling",
+   "left": {
+    "type": "identifier",
+    "value": "CustomChild"
+   },
+   "right": {
+    "type": "identifier",
+    "value": "CustomChild"
+   }
+  },
+  "error": null
+ },
+ {
+  "test": "matches with custom AST and fallback option adjacent/sibling",
+  "kind": "parse",
+  "selector": "CustomChild + CustomChild",
+  "result": {
+   "type": "adjacent",
+   "left": {
+    "type": "identifier",
+    "value": "CustomChild"
+   },
+   "right": {
+    "type": "identifier",
+    "value": "CustomChild"
+   }
+  },
+  "error": null
+ },
+ {
+  "test": "matches with custom AST and fallback option adjacent/sibling",
+  "kind": "parse",
+  "selector": "CustomChild ~ CustomChild",
+  "result": {
+   "type": "sibling",
+   "left": {
+    "type": "identifier",
+    "value": "CustomChild"
+   },
+   "right": {
+    "type": "identifier",
+    "value": "CustomChild"
+   }
+  },
+  "error": null
+ },
+ {
+  "test": "matches with custom AST and default fallback adjacent/sibling",
+  "kind": "parse",
+  "selector": "CustomChild + CustomChild",
+  "result": {
+   "type": "adjacent",
+   "left": {
+    "type": "identifier",
+    "value": "CustomChild"
+   },
+   "right": {
+    "type": "identifier",
+    "value": "CustomChild"
+   }
+  },
+  "error": null
+ },
+ {
+  "test": "matches with custom AST and default fallback adjacent/sibling",
+  "kind": "parse",
+  "selector": "CustomChild ~ CustomChild",
+  "result": {
+   "type": "sibling",
+   "left": {
+    "type": "identifier",
+    "value": "CustomChild"
+   },
+   "right": {
+    "type": "identifier",
+    "value": "CustomChild"
+   }
+  },
+  "error": null
+ },
+ {
+  "test": "basic query parsing empty query",
+  "kind": "parse",
+  "selector": "",
+  "result": null,
+  "error": null
+ },
+ {
+  "test": "basic query parsing empty query",
+  "kind": "parse",
+  "selector": "      ",
+  "result": null,
+  "error": null
+ },
+ {
+  "test": "basic query parsing leading/trailing whitespace",
+  "kind": "parse",
+  "selector": " A",
+  "result": {
+   "type": "identifier",
+   "value": "A"
+  },
+  "error": null
+ },
+ {
+  "test": "basic query parsing leading/trailing whitespace",
+  "kind": "parse",
+  "selector": "     A",
+  "result": {
+   "type": "identifier",
+   "value": "A"
+  },
+  "error": null
+ },
+ {
+  "test": "basic query parsing leading/trailing whitespace",
+  "kind": "parse",
+  "selector": "A ",
+  "result": {
+   "type": "identifier",
+   "value": "A"
+  },
+  "error": null
+ },
+ {
+  "test": "basic query parsing leading/trailing whitespace",
+  "kind": "parse",
+  "selector": "A     ",
+  "result": {
+   "type": "identifier",
+   "value": "A"
+  },
+  "error": null
+ },
+ {
+  "test": "basic query parsing leading/trailing whitespace",
+  "kind": "parse",
+  "selector": " A ",
+  "result": {
+   "type": "identifier",
+   "value": "A"
+  },
+  "error": null
+ },
+ {
+  "test": "basic query parsing leading/trailing whitespace",
+  "kind": "parse",
+  "selector": "     A     ",
+  "result": {
+   "type": "identifier",
+   "value": "A"
+  },
+  "error": null
+ },
+ {
+  "test": "Attribute query conditional",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": "[name=\"x\"]",
+  "result": [
+   "body.0.test.left",
+   "body.0.alternate.body.0.expression.left",
+   "body.1.test.left.left.left",
+   "body.1.test.right"
+  ]
+ },
+ {
+  "test": "Attribute query conditional",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": "[callee.name=\"foo\"]",
+  "result": [
+   "body.0.consequent.body.0.expression"
+  ]
+ },
+ {
+  "test": "Attribute query conditional",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": "[operator]",
+  "result": [
+   "body.0.test",
+   "body.0.alternate.body.0.expression",
+   "body.1.test",
+   "body.1.test.left",
+   "body.1.test.left.left",
+   "body.1.consequent.body.0.expression",
+   "body.1.consequent.body.0.expression.right",
+   "body.1.alternate.consequent.body.0.expression"
+  ]
+ },
+ {
+  "test": "Attribute query conditional",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": "[prefix=true]",
+  "result": [
+   "body.1.consequent.body.0.expression.right"
+  ]
+ },
+ {
+  "test": "Attribute query literal with special escapes",
+  "kind": "query",
+  "code": "\n    var y = '\b\f\\n\\r\t\u000b and just a  back\\slash';\n    var x = 21.35;\n    var z = '\\z';\n    var a = 'abc\\z';\n",
+  "selector": "Literal[value='\\b\\f\\n\\r\\t\\v and just a \\ back\\slash']",
+  "result": [
+   "body.0.declarations.0.init"
+  ]
+ },
+ {
+  "test": "Attribute query literal with decimal",
+  "kind": "query",
+  "code": "\n    var y = '\b\f\\n\\r\t\u000b and just a  back\\slash';\n    var x = 21.35;\n    var z = '\\z';\n    var a = 'abc\\z';\n",
+  "selector": "Literal[value=21.35]",
+  "result": [
+   "body.1.declarations.0.init"
+  ]
+ },
+ {
+  "test": "Attribute query literal with extra whitespace",
+  "kind": "query",
+  "code": "\n    var y = '\b\f\\n\\r\t\u000b and just a  back\\slash';\n    var x = 21.35;\n    var z = '\\z';\n    var a = 'abc\\z';\n",
+  "selector": "Literal[value  =  21.35]",
+  "result": [
+   "body.1.declarations.0.init"
+  ]
+ },
+ {
+  "test": "Attribute query literal with backslashes",
+  "kind": "query",
+  "code": "\n    var y = '\b\f\\n\\r\t\u000b and just a  back\\slash';\n    var x = 21.35;\n    var z = '\\z';\n    var a = 'abc\\z';\n",
+  "selector": "Literal[value=\"\\z\"]",
+  "result": [
+   "body.2.declarations.0.init"
+  ]
+ },
+ {
+  "test": "Attribute query literal with backslash after beginning",
+  "kind": "query",
+  "code": "\n    var y = '\b\f\\n\\r\t\u000b and just a  back\\slash';\n    var x = 21.35;\n    var z = '\\z';\n    var a = 'abc\\z';\n",
+  "selector": "Literal[value=\"abc\\z\"]",
+  "result": [
+   "body.3.declarations.0.init"
+  ]
+ },
+ {
+  "test": "Attribute query for loop",
+  "kind": "query",
+  "code": "for (i = 0; i < foo.length; i++) { foo[i](); }",
+  "selector": "[operator=\"=\"]",
+  "result": [
+   "body.0.init"
+  ]
+ },
+ {
+  "test": "Attribute query for loop",
+  "kind": "query",
+  "code": "for (i = 0; i < foo.length; i++) { foo[i](); }",
+  "selector": "[object.name=\"foo\"]",
+  "result": [
+   "body.0.test.right",
+   "body.0.body.body.0.expression.callee"
+  ]
+ },
+ {
+  "test": "Attribute query for loop",
+  "kind": "query",
+  "code": "for (i = 0; i < foo.length; i++) { foo[i](); }",
+  "selector": "[operator]",
+  "result": [
+   "body.0.init",
+   "body.0.test",
+   "body.0.update"
+  ]
+ },
+ {
+  "test": "Attribute query simple function",
+  "kind": "query",
+  "code": "\n    function foo(x, y) {\n      var z = x + y;\n      z++;\n      return z;\n    }\n",
+  "selector": "[kind=\"var\"]",
+  "result": [
+   "body.0.body.body.0"
+  ]
+ },
+ {
+  "test": "Attribute query simple function",
+  "kind": "query",
+  "code": "\n    function foo(x, y) {\n      var z = x + y;\n      z++;\n      return z;\n    }\n",
+  "selector": "[id.name=\"foo\"]",
+  "result": [
+   "body.0"
+  ]
+ },
+ {
+  "test": "Attribute query simple function",
+  "kind": "query",
+  "code": "\n    function foo(x, y) {\n      var z = x + y;\n      z++;\n      return z;\n    }\n",
+  "selector": "[left]",
+  "result": [
+   "body.0.body.body.0.declarations.0.init"
+  ]
+ },
+ {
+  "test": "Attribute query simple program",
+  "kind": "query",
+  "code": "\n    var x = 1;\n    var y = 'y';\n    x = x * 2;\n    if (y) { y += 'z'; }\n",
+  "selector": "[kind=\"var\"]",
+  "result": [
+   "body.0",
+   "body.1"
+  ]
+ },
+ {
+  "test": "Attribute query simple program",
+  "kind": "query",
+  "code": "\n    var x = 1;\n    var y = 'y';\n    x = x * 2;\n    if (y) { y += 'z'; }\n",
+  "selector": "[id.name=\"y\"]",
+  "result": [
+   "body.1.declarations.0"
+  ]
+ },
+ {
+  "test": "Attribute query simple program",
+  "kind": "query",
+  "code": "\n    var x = 1;\n    var y = 'y';\n    x = x * 2;\n    if (y) { y += 'z'; }\n",
+  "selector": "[body]",
+  "result": [
+   "",
+   "body.3.consequent"
+  ]
+ },
+ {
+  "test": "Attribute query conditional regexp",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": "[name=/x|foo/]",
+  "result": [
+   "body.0.test.left",
+   "body.0.consequent.body.0.expression.callee",
+   "body.0.alternate.body.0.expression.left",
+   "body.1.test.left.left.left",
+   "body.1.test.right"
+  ]
+ },
+ {
+  "test": "Attribute query simple function regexp",
+  "kind": "query",
+  "code": "\n    function foo(x, y) {\n      var z = x + y;\n      z++;\n      return z;\n    }\n",
+  "selector": "[name=/x|foo/]",
+  "result": [
+   "body.0.id",
+   "body.0.params.0",
+   "body.0.body.body.0.declarations.0.init.left"
+  ]
+ },
+ {
+  "test": "Attribute query simple function numeric",
+  "kind": "query",
+  "code": "\n    function foo(x, y) {\n      var z = x + y;\n      z++;\n      return z;\n    }\n",
+  "selector": "FunctionDeclaration[params.0.name=x]",
+  "result": [
+   "body.0"
+  ]
+ },
+ {
+  "test": "Attribute query simple program regexp",
+  "kind": "query",
+  "code": "\n    var x = 1;\n    var y = 'y';\n    x = x * 2;\n    if (y) { y += 'z'; }\n",
+  "selector": "[name=/[asdfy]/]",
+  "result": [
+   "body.1.declarations.0.id",
+   "body.3.test",
+   "body.3.consequent.body.0.expression.left"
+  ]
+ },
+ {
+  "test": "Attribute query single backslash-escaped slash in a literal",
+  "kind": "query",
+  "code": "\n    var s1 = \"foo/bar\";\n    var s2 = \"foo//bar\";\n\n    var b1 = \"foo\\/bar\";\n    var b2 = \"foo\\/\\/bar\";\n",
+  "selector": "[value=\"foo\\/bar\"]",
+  "result": [
+   "body.0.declarations.0.init",
+   "body.2.declarations.0.init"
+  ]
+ },
+ {
+  "test": "Attribute query single backslash-escaped slash in a literal",
+  "kind": "query",
+  "code": "\n    var s1 = \"foo/bar\";\n    var s2 = \"foo//bar\";\n\n    var b1 = \"foo\\/bar\";\n    var b2 = \"foo\\/\\/bar\";\n",
+  "selector": "[value=/foo\\/bar/]",
+  "result": [
+   "body.0.declarations.0.init",
+   "body.2.declarations.0.init"
+  ]
+ },
+ {
+  "test": "Attribute query single slash in a regexp character class",
+  "kind": "query",
+  "code": "\n    var s1 = \"foo/bar\";\n    var s2 = \"foo//bar\";\n\n    var b1 = \"foo\\/bar\";\n    var b2 = \"foo\\/\\/bar\";\n",
+  "selector": "[value=/foo[/]bar/]",
+  "result": [
+   "body.0.declarations.0.init",
+   "body.2.declarations.0.init"
+  ]
+ },
+ {
+  "test": "Attribute query single encoded slash in a regexp (\\x2F)",
+  "kind": "query",
+  "code": "\n    var s1 = \"foo/bar\";\n    var s2 = \"foo//bar\";\n\n    var b1 = \"foo\\/bar\";\n    var b2 = \"foo\\/\\/bar\";\n",
+  "selector": "[value=/foo\\x2Fbar/]",
+  "result": [
+   "body.0.declarations.0.init",
+   "body.2.declarations.0.init"
+  ]
+ },
+ {
+  "test": "Attribute query single encoded slash in a regexp (\\u002F)",
+  "kind": "query",
+  "code": "\n    var s1 = \"foo/bar\";\n    var s2 = \"foo//bar\";\n\n    var b1 = \"foo\\/bar\";\n    var b2 = \"foo\\/\\/bar\";\n",
+  "selector": "[value=/foo\\u002Fbar/]",
+  "result": [
+   "body.0.declarations.0.init",
+   "body.2.declarations.0.init"
+  ]
+ },
+ {
+  "test": "Attribute query double backslash-escaped slash in a literal",
+  "kind": "query",
+  "code": "\n    var s1 = \"foo/bar\";\n    var s2 = \"foo//bar\";\n\n    var b1 = \"foo\\/bar\";\n    var b2 = \"foo\\/\\/bar\";\n",
+  "selector": "[value=\"foo\\/\\/bar\"]",
+  "result": [
+   "body.1.declarations.0.init",
+   "body.3.declarations.0.init"
+  ]
+ },
+ {
+  "test": "Attribute query double backslash-escaped slash in a regexp",
+  "kind": "query",
+  "code": "\n    var s1 = \"foo/bar\";\n    var s2 = \"foo//bar\";\n\n    var b1 = \"foo\\/bar\";\n    var b2 = \"foo\\/\\/bar\";\n",
+  "selector": "[value=/foo\\/\\/bar/]",
+  "result": [
+   "body.1.declarations.0.init",
+   "body.3.declarations.0.init"
+  ]
+ },
+ {
+  "test": "Attribute query double slash in a regexp character class",
+  "kind": "query",
+  "code": "\n    var s1 = \"foo/bar\";\n    var s2 = \"foo//bar\";\n\n    var b1 = \"foo\\/bar\";\n    var b2 = \"foo\\/\\/bar\";\n",
+  "selector": "[value=/foo[/][/]bar/]",
+  "result": [
+   "body.1.declarations.0.init",
+   "body.3.declarations.0.init"
+  ]
+ },
+ {
+  "test": "Attribute query double backslash-escaped slash in a regexp (\\x2F)",
+  "kind": "query",
+  "code": "\n    var s1 = \"foo/bar\";\n    var s2 = \"foo//bar\";\n\n    var b1 = \"foo\\/bar\";\n    var b2 = \"foo\\/\\/bar\";\n",
+  "selector": "[value=/foo\\x2F\\x2Fbar/]",
+  "result": [
+   "body.1.declarations.0.init",
+   "body.3.declarations.0.init"
+  ]
+ },
+ {
+  "test": "Attribute query double backslash-escaped slash in a regexp (\\u002F)",
+  "kind": "query",
+  "code": "\n    var s1 = \"foo/bar\";\n    var s2 = \"foo//bar\";\n\n    var b1 = \"foo\\/bar\";\n    var b2 = \"foo\\/\\/bar\";\n",
+  "selector": "[value=/foo\\u002F\\u002Fbar/]",
+  "result": [
+   "body.1.declarations.0.init",
+   "body.3.declarations.0.init"
+  ]
+ },
+ {
+  "test": "Attribute query multiple regexp flags (i and u)",
+  "kind": "query",
+  "code": "\n    var x = 1;\n    var y = 'y';\n    x = x * 2;\n    if (y) { y += 'z'; }\n",
+  "selector": "[name=/\\u{61}|[SDFY]/iu]",
+  "result": [
+   "body.1.declarations.0.id",
+   "body.3.test",
+   "body.3.consequent.body.0.expression.left"
+  ]
+ },
+ {
+  "test": "Attribute query regexp flag (m)",
+  "kind": "query",
+  "code": "\n    var y = '\b\f\\n\\r\t\u000b and just a  back\\slash';\n    var x = 21.35;\n    var z = '\\z';\n    var a = 'abc\\z';\n",
+  "selector": "[value=/^\r/m]",
+  "result": [
+   "body.0.declarations.0.init"
+  ]
+ },
+ {
+  "test": "Attribute query for loop regexp",
+  "kind": "query",
+  "code": "for (i = 0; i < foo.length; i++) { foo[i](); }",
+  "selector": "[name=/i|foo/]",
+  "result": [
+   "body.0.init.left",
+   "body.0.test.left",
+   "body.0.test.right.object",
+   "body.0.update.argument",
+   "body.0.body.body.0.expression.callee.object",
+   "body.0.body.body.0.expression.callee.property"
+  ]
+ },
+ {
+  "test": "Attribute query nonexistent attribute regexp",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": "[foobar=/./]",
+  "result": []
+ },
+ {
+  "test": "Attribute query not string",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": "[name!=\"x\"]",
+  "result": [
+   "",
+   "body.0",
+   "body.0.test",
+   "body.0.test.right",
+   "body.0.consequent",
+   "body.0.consequent.body.0",
+   "body.0.consequent.body.0.expression",
+   "body.0.consequent.body.0.expression.callee",
+   "body.0.alternate",
+   "body.0.alternate.body.0",
+   "body.0.alternate.body.0.expression",
+   "body.0.alternate.body.0.expression.right",
+   "body.1",
+   "body.1.test",
+   "body.1.test.left",
+   "body.1.test.left.left",
+   "body.1.test.left.left.right",
+   "body.1.test.left.right",
+   "body.1.consequent",
+   "body.1.consequent.body.0",
+   "body.1.consequent.body.0.expression",
+   "body.1.consequent.body.0.expression.left",
+   "body.1.consequent.body.0.expression.right",
+   "body.1.consequent.body.0.expression.right.argument",
+   "body.1.alternate",
+   "body.1.alternate.test",
+   "body.1.alternate.consequent",
+   "body.1.alternate.consequent.body.0",
+   "body.1.alternate.consequent.body.0.expression",
+   "body.1.alternate.consequent.body.0.expression.left",
+   "body.1.alternate.consequent.body.0.expression.right"
+  ]
+ },
+ {
+  "test": "Attribute query not type",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": "[value!=type(number)]",
+  "result": [
+   "",
+   "body.0",
+   "body.0.test",
+   "body.0.test.left",
+   "body.0.consequent",
+   "body.0.consequent.body.0",
+   "body.0.consequent.body.0.expression",
+   "body.0.consequent.body.0.expression.callee",
+   "body.0.alternate",
+   "body.0.alternate.body.0",
+   "body.0.alternate.body.0.expression",
+   "body.0.alternate.body.0.expression.left",
+   "body.1",
+   "body.1.test",
+   "body.1.test.left",
+   "body.1.test.left.left",
+   "body.1.test.left.left.left",
+   "body.1.test.left.left.right",
+   "body.1.test.left.right",
+   "body.1.test.right",
+   "body.1.consequent",
+   "body.1.consequent.body.0",
+   "body.1.consequent.body.0.expression",
+   "body.1.consequent.body.0.expression.left",
+   "body.1.consequent.body.0.expression.right",
+   "body.1.alternate",
+   "body.1.alternate.test",
+   "body.1.alternate.consequent",
+   "body.1.alternate.consequent.body.0",
+   "body.1.alternate.consequent.body.0.expression",
+   "body.1.alternate.consequent.body.0.expression.left"
+  ]
+ },
+ {
+  "test": "Attribute query not regexp",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": "[name!=/x|y/]",
+  "result": [
+   "",
+   "body.0",
+   "body.0.test",
+   "body.0.test.right",
+   "body.0.consequent",
+   "body.0.consequent.body.0",
+   "body.0.consequent.body.0.expression",
+   "body.0.consequent.body.0.expression.callee",
+   "body.0.alternate",
+   "body.0.alternate.body.0",
+   "body.0.alternate.body.0.expression",
+   "body.0.alternate.body.0.expression.right",
+   "body.1",
+   "body.1.test",
+   "body.1.test.left",
+   "body.1.test.left.left",
+   "body.1.test.left.left.right",
+   "body.1.test.left.right",
+   "body.1.consequent",
+   "body.1.consequent.body.0",
+   "body.1.consequent.body.0.expression",
+   "body.1.consequent.body.0.expression.right",
+   "body.1.consequent.body.0.expression.right.argument",
+   "body.1.alternate",
+   "body.1.alternate.test",
+   "body.1.alternate.consequent",
+   "body.1.alternate.consequent.body.0",
+   "body.1.alternate.consequent.body.0.expression",
+   "body.1.alternate.consequent.body.0.expression.right"
+  ]
+ },
+ {
+  "test": "Attribute query less than",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": "[body.length<2]",
+  "result": [
+   "body.0.consequent",
+   "body.0.alternate",
+   "body.1.consequent",
+   "body.1.alternate.consequent"
+  ]
+ },
+ {
+  "test": "Attribute query greater than",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": "[body.length>1]",
+  "result": [
+   ""
+  ]
+ },
+ {
+  "test": "Attribute query less than or equal",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": "[body.length<=2]",
+  "result": [
+   "",
+   "body.0.consequent",
+   "body.0.alternate",
+   "body.1.consequent",
+   "body.1.alternate.consequent"
+  ]
+ },
+ {
+  "test": "Attribute query greater than or equal",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": "[body.length>=1]",
+  "result": [
+   "",
+   "body.0.consequent",
+   "body.0.alternate",
+   "body.1.consequent",
+   "body.1.alternate.consequent"
+  ]
+ },
+ {
+  "test": "Attribute query attribute type",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": "[test=type(object)]",
+  "result": [
+   "body.0",
+   "body.1",
+   "body.1.alternate"
+  ]
+ },
+ {
+  "test": "Attribute query attribute type",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": "[value=type(boolean)]",
+  "result": [
+   "body.1.test.left.right",
+   "body.1.alternate.test"
+  ]
+ },
+ {
+  "test": "Complex selector query two types child",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": "IfStatement > BinaryExpression",
+  "result": [
+   "body.0.test"
+  ]
+ },
+ {
+  "test": "Complex selector query three types child",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": "IfStatement > BinaryExpression > Identifier",
+  "result": [
+   "body.0.test.left"
+  ]
+ },
+ {
+  "test": "Complex selector query two types descendant",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": "IfStatement BinaryExpression",
+  "result": [
+   "body.0.test",
+   "body.1.test.left.left"
+  ]
+ },
+ {
+  "test": "Complex selector query two types sibling",
+  "kind": "query",
+  "code": "\n    var x = 1;\n    var y = 'y';\n    x = x * 2;\n    if (y) { y += 'z'; }\n",
+  "selector": "VariableDeclaration ~ IfStatement",
+  "result": [
+   "body.3"
+  ]
+ },
+ {
+  "test": "Complex selector query two types adjacent",
+  "kind": "query",
+  "code": "\n    var x = 1;\n    var y = 'y';\n    x = x * 2;\n    if (y) { y += 'z'; }\n",
+  "selector": "VariableDeclaration + ExpressionStatement",
+  "result": [
+   "body.2"
+  ]
+ },
+ {
+  "test": "Complex selector query can not match a top level node",
+  "kind": "query",
+  "code": "\n    var x = 1;\n    var y = 'y';\n    x = x * 2;\n    if (y) { y += 'z'; }\n",
+  "selector": "NonExistingNodeType > *",
+  "result": []
+ },
+ {
+  "test": "Compound query two attributes",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": "[left.name=\"x\"][right.value=1]",
+  "result": [
+   "body.0.test"
+  ]
+ },
+ {
+  "test": "Compound query type and pseudo",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": "[left.name=\"x\"]:matches(*)",
+  "result": [
+   "body.0.test",
+   "body.0.alternate.body.0.expression",
+   "body.1.test.left.left"
+  ]
+ },
+ {
+  "test": "Pseudo matches query conditional matches",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": "Program IfStatement",
+  "result": [
+   "body.0",
+   "body.1",
+   "body.1.alternate"
+  ]
+ },
+ {
+  "test": "Pseudo matches query #8: descendant selector includes ancestor in search",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": "Identifier[name=x]",
+  "result": [
+   "body.0.test.left",
+   "body.0.alternate.body.0.expression.left",
+   "body.1.test.left.left.left",
+   "body.1.test.right"
+  ]
+ },
+ {
+  "test": "Pseudo matches query #8: descendant selector includes ancestor in search",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": "Identifier [name=x]",
+  "result": []
+ },
+ {
+  "test": "Pseudo matches query #8: descendant selector includes ancestor in search",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": "BinaryExpression [name=x]",
+  "result": [
+   "body.0.test.left",
+   "body.1.test.left.left.left"
+  ]
+ },
+ {
+  "test": "Pseudo matches query #8: descendant selector includes ancestor in search",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": "AssignmentExpression [name=x]",
+  "result": [
+   "body.0.alternate.body.0.expression.left"
+  ]
+ },
+ {
+  "test": "Field query single field",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": ".test",
+  "result": [
+   "body.0.test",
+   "body.1.test",
+   "body.1.alternate.test"
+  ]
+ },
+ {
+  "test": "Field query field sequence",
+  "kind": "query",
+  "code": "\n    var x = 1;\n    var y = 'y';\n    x = x * 2;\n    if (y) { y += 'z'; }\n",
+  "selector": ".declarations.init",
+  "result": [
+   "body.0.declarations.0.init",
+   "body.1.declarations.0.init"
+  ]
+ },
+ {
+  "test": "Field query field sequence (long)",
+  "kind": "query",
+  "code": "\n    var x = 1;\n    var y = 'y';\n    x = x * 2;\n    if (y) { y += 'z'; }\n",
+  "selector": ".body.declarations.init",
+  "result": [
+   "body.0.declarations.0.init",
+   "body.1.declarations.0.init"
+  ]
+ },
+ {
+  "test": "Parent selector query conditional",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": "ExpressionStatement:has([name=\"foo\"][type=\"Identifier\"])",
+  "result": [
+   "body.0.consequent.body.0"
+  ]
+ },
+ {
+  "test": "Parent selector query one of",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": "IfStatement:has(LogicalExpression [name=\"foo\"], LogicalExpression [name=\"x\"])",
+  "result": [
+   "body.1"
+  ]
+ },
+ {
+  "test": "Parent selector query chaining",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": "BinaryExpression:has(Identifier[name=\"x\"]):has(Literal[value=\"test\"])",
+  "result": [
+   "body.1.test.left.left"
+  ]
+ },
+ {
+  "test": "Parent selector query nesting",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": "Program:has(IfStatement:has(Literal[value=true], Literal[value=false]))",
+  "result": [
+   ""
+  ]
+ },
+ {
+  "test": "Parent selector query non-matching",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": ":has([value=\"impossible\"])",
+  "result": []
+ },
+ {
+  "test": "Parent selector query binary op",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": "IfStatement:has(> Identifier[name=\"x\"])",
+  "result": []
+ },
+ {
+  "test": "Parent selector query binary op",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": "IfStatement:has(> LogicalExpression.test, > Identifier[name=\"x\"])",
+  "result": [
+   "body.1"
+  ]
+ },
+ {
+  "test": "Pseudo matches query conditional matches",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": ":matches(IfStatement)",
+  "result": [
+   "body.0",
+   "body.1",
+   "body.1.alternate"
+  ]
+ },
+ {
+  "test": "Pseudo matches query for loop matches",
+  "kind": "query",
+  "code": "for (i = 0; i < foo.length; i++) { foo[i](); }",
+  "selector": ":matches(BinaryExpression, MemberExpression)",
+  "result": [
+   "body.0.test",
+   "body.0.test.right",
+   "body.0.body.body.0.expression.callee"
+  ]
+ },
+ {
+  "test": "Pseudo matches query simple function matches",
+  "kind": "query",
+  "code": "\n    function foo(x, y) {\n      var z = x + y;\n      z++;\n      return z;\n    }\n",
+  "selector": ":matches([name=\"foo\"], ReturnStatement)",
+  "result": [
+   "body.0.id",
+   "body.0.body.body.2"
+  ]
+ },
+ {
+  "test": "Pseudo matches query simple program matches",
+  "kind": "query",
+  "code": "\n    var x = 1;\n    var y = 'y';\n    x = x * 2;\n    if (y) { y += 'z'; }\n",
+  "selector": ":matches(AssignmentExpression, BinaryExpression)",
+  "result": [
+   "body.2.expression",
+   "body.2.expression.right",
+   "body.3.consequent.body.0.expression"
+  ]
+ },
+ {
+  "test": "Pseudo matches query implicit matches",
+  "kind": "query",
+  "code": "\n    var x = 1;\n    var y = 'y';\n    x = x * 2;\n    if (y) { y += 'z'; }\n",
+  "selector": "AssignmentExpression, BinaryExpression, NonExistant",
+  "result": [
+   "body.2.expression",
+   "body.2.expression.right",
+   "body.3.consequent.body.0.expression"
+  ]
+ },
+ {
+  "test": "Pseudo matches query simple function is (alias)",
+  "kind": "query",
+  "code": "\n    function foo(x, y) {\n      var z = x + y;\n      z++;\n      return z;\n    }\n",
+  "selector": ":is([name=\"foo\"], ReturnStatement)",
+  "result": [
+   "body.0.id",
+   "body.0.body.body.2"
+  ]
+ },
+ {
+  "test": "Pseudo matches query conditional",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": ":not(Literal)",
+  "result": [
+   "",
+   "body.0",
+   "body.0.test",
+   "body.0.test.left",
+   "body.0.consequent",
+   "body.0.consequent.body.0",
+   "body.0.consequent.body.0.expression",
+   "body.0.consequent.body.0.expression.callee",
+   "body.0.alternate",
+   "body.0.alternate.body.0",
+   "body.0.alternate.body.0.expression",
+   "body.0.alternate.body.0.expression.left",
+   "body.1",
+   "body.1.test",
+   "body.1.test.left",
+   "body.1.test.left.left",
+   "body.1.test.left.left.left",
+   "body.1.test.right",
+   "body.1.consequent",
+   "body.1.consequent.body.0",
+   "body.1.consequent.body.0.expression",
+   "body.1.consequent.body.0.expression.left",
+   "body.1.consequent.body.0.expression.right",
+   "body.1.alternate",
+   "body.1.alternate.consequent",
+   "body.1.alternate.consequent.body.0",
+   "body.1.alternate.consequent.body.0.expression",
+   "body.1.alternate.consequent.body.0.expression.left"
+  ]
+ },
+ {
+  "test": "Pseudo matches query for loop",
+  "kind": "query",
+  "code": "for (i = 0; i < foo.length; i++) { foo[i](); }",
+  "selector": ":not([name=\"x\"])",
+  "result": [
+   "",
+   "body.0",
+   "body.0.init",
+   "body.0.init.left",
+   "body.0.init.right",
+   "body.0.test",
+   "body.0.test.left",
+   "body.0.test.right",
+   "body.0.test.right.object",
+   "body.0.test.right.property",
+   "body.0.update",
+   "body.0.update.argument",
+   "body.0.body",
+   "body.0.body.body.0",
+   "body.0.body.body.0.expression",
+   "body.0.body.body.0.expression.callee",
+   "body.0.body.body.0.expression.callee.object",
+   "body.0.body.body.0.expression.callee.property"
+  ]
+ },
+ {
+  "test": "Pseudo matches query simple function",
+  "kind": "query",
+  "code": "\n    function foo(x, y) {\n      var z = x + y;\n      z++;\n      return z;\n    }\n",
+  "selector": ":not(*)",
+  "result": []
+ },
+ {
+  "test": "Pseudo matches query simple program",
+  "kind": "query",
+  "code": "\n    var x = 1;\n    var y = 'y';\n    x = x * 2;\n    if (y) { y += 'z'; }\n",
+  "selector": ":not(Identifier, IfStatement)",
+  "result": [
+   "",
+   "body.0",
+   "body.0.declarations.0",
+   "body.0.declarations.0.init",
+   "body.1",
+   "body.1.declarations.0",
+   "body.1.declarations.0.init",
+   "body.2",
+   "body.2.expression",
+   "body.2.expression.right",
+   "body.2.expression.right.right",
+   "body.3.consequent",
+   "body.3.consequent.body.0",
+   "body.3.consequent.body.0.expression",
+   "body.3.consequent.body.0.expression.right"
+  ]
+ },
+ {
+  "test": "Pseudo *-child query conditional first child",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": ":first-child",
+  "result": [
+   "body.0",
+   "body.0.consequent.body.0",
+   "body.0.alternate.body.0",
+   "body.1.consequent.body.0",
+   "body.1.alternate.consequent.body.0"
+  ]
+ },
+ {
+  "test": "Pseudo *-child query conditional last child",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": ":last-child",
+  "result": [
+   "body.0.consequent.body.0",
+   "body.0.alternate.body.0",
+   "body.1",
+   "body.1.consequent.body.0",
+   "body.1.alternate.consequent.body.0"
+  ]
+ },
+ {
+  "test": "Pseudo *-child query conditional nth child",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": ":nth-child(2)",
+  "result": [
+   "body.1"
+  ]
+ },
+ {
+  "test": "Pseudo *-child query conditional nth child",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": ":nth-last-child(2)",
+  "result": [
+   "body.0"
+  ]
+ },
+ {
+  "test": "Pseudo *-child query conditional nth child (multiple digits)",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(1); }\n    if (x === 2) { foo(2); }\n    if (x === 3) { foo(3); }\n    if (x === 4) { foo(4); }\n    if (x === 5) { foo(5); }\n    if (x === 6) { foo(6); }\n    if (x === 7) { foo(7); }\n    if (x === 8) { foo(8); }\n    if (x === 9) { foo(9); }\n    if (x === 10) { foo(10); }\n    if (x === 11) { foo(11); }\n",
+  "selector": ":nth-child(10)",
+  "result": [
+   "body.9"
+  ]
+ },
+ {
+  "test": "Pseudo *-child query conditional nth-last child (multiple digits)",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(1); }\n    if (x === 2) { foo(2); }\n    if (x === 3) { foo(3); }\n    if (x === 4) { foo(4); }\n    if (x === 5) { foo(5); }\n    if (x === 6) { foo(6); }\n    if (x === 7) { foo(7); }\n    if (x === 8) { foo(8); }\n    if (x === 9) { foo(9); }\n    if (x === 10) { foo(10); }\n    if (x === 11) { foo(11); }\n",
+  "selector": ":nth-last-child(10)",
+  "result": [
+   "body.1"
+  ]
+ },
+ {
+  "test": "Pseudo *-child query for loop first child",
+  "kind": "query",
+  "code": "for (i = 0; i < foo.length; i++) { foo[i](); }",
+  "selector": ":first-child",
+  "result": [
+   "body.0",
+   "body.0.body.body.0"
+  ]
+ },
+ {
+  "test": "Pseudo *-child query for loop last child",
+  "kind": "query",
+  "code": "for (i = 0; i < foo.length; i++) { foo[i](); }",
+  "selector": ":last-child",
+  "result": [
+   "body.0",
+   "body.0.body.body.0"
+  ]
+ },
+ {
+  "test": "Pseudo *-child query for loop nth child",
+  "kind": "query",
+  "code": "for (i = 0; i < foo.length; i++) { foo[i](); }",
+  "selector": ":nth-last-child(1)",
+  "result": [
+   "body.0",
+   "body.0.body.body.0"
+  ]
+ },
+ {
+  "test": "Pseudo *-child query simple function first child",
+  "kind": "query",
+  "code": "\n    function foo(x, y) {\n      var z = x + y;\n      z++;\n      return z;\n    }\n",
+  "selector": ":first-child",
+  "result": [
+   "body.0",
+   "body.0.params.0",
+   "body.0.body.body.0",
+   "body.0.body.body.0.declarations.0"
+  ]
+ },
+ {
+  "test": "Pseudo *-child query simple function last child",
+  "kind": "query",
+  "code": "\n    function foo(x, y) {\n      var z = x + y;\n      z++;\n      return z;\n    }\n",
+  "selector": ":last-child",
+  "result": [
+   "body.0",
+   "body.0.params.1",
+   "body.0.body.body.0.declarations.0",
+   "body.0.body.body.2"
+  ]
+ },
+ {
+  "test": "Pseudo *-child query simple function nth child",
+  "kind": "query",
+  "code": "\n    function foo(x, y) {\n      var z = x + y;\n      z++;\n      return z;\n    }\n",
+  "selector": ":nth-child(2)",
+  "result": [
+   "body.0.params.1",
+   "body.0.body.body.1"
+  ]
+ },
+ {
+  "test": "Pseudo *-child query simple function nth child",
+  "kind": "query",
+  "code": "\n    function foo(x, y) {\n      var z = x + y;\n      z++;\n      return z;\n    }\n",
+  "selector": ":nth-child(3)",
+  "result": [
+   "body.0.body.body.2"
+  ]
+ },
+ {
+  "test": "Pseudo *-child query simple function nth child",
+  "kind": "query",
+  "code": "\n    function foo(x, y) {\n      var z = x + y;\n      z++;\n      return z;\n    }\n",
+  "selector": ":nth-last-child(2)",
+  "result": [
+   "body.0.params.0",
+   "body.0.body.body.1"
+  ]
+ },
+ {
+  "test": "Pseudo *-child query simple program first child",
+  "kind": "query",
+  "code": "\n    var x = 1;\n    var y = 'y';\n    x = x * 2;\n    if (y) { y += 'z'; }\n",
+  "selector": ":first-child",
+  "result": [
+   "body.0",
+   "body.0.declarations.0",
+   "body.1.declarations.0",
+   "body.3.consequent.body.0"
+  ]
+ },
+ {
+  "test": "Pseudo *-child query simple program last child",
+  "kind": "query",
+  "code": "\n    var x = 1;\n    var y = 'y';\n    x = x * 2;\n    if (y) { y += 'z'; }\n",
+  "selector": ":last-child",
+  "result": [
+   "body.0.declarations.0",
+   "body.1.declarations.0",
+   "body.3",
+   "body.3.consequent.body.0"
+  ]
+ },
+ {
+  "test": "Pseudo *-child query simple program nth child",
+  "kind": "query",
+  "code": "\n    var x = 1;\n    var y = 'y';\n    x = x * 2;\n    if (y) { y += 'z'; }\n",
+  "selector": ":nth-child(2)",
+  "result": [
+   "body.1"
+  ]
+ },
+ {
+  "test": "Pseudo *-child query simple program nth child",
+  "kind": "query",
+  "code": "\n    var x = 1;\n    var y = 'y';\n    x = x * 2;\n    if (y) { y += 'z'; }\n",
+  "selector": ":nth-child(3)",
+  "result": [
+   "body.2"
+  ]
+ },
+ {
+  "test": "Pseudo *-child query simple program nth child",
+  "kind": "query",
+  "code": "\n    var x = 1;\n    var y = 'y';\n    x = x * 2;\n    if (y) { y += 'z'; }\n",
+  "selector": ":nth-last-child(2)",
+  "result": [
+   "body.2"
+  ]
+ },
+ {
+  "test": "Query subject type subject",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": "!IfStatement Identifier",
+  "result": [
+   "body.0",
+   "body.0",
+   "body.0",
+   "body.1",
+   "body.1",
+   "body.1",
+   "body.1.alternate",
+   "body.1"
+  ]
+ },
+ {
+  "test": "Query subject * subject",
+  "kind": "query",
+  "code": "for (i = 0; i < foo.length; i++) { foo[i](); }",
+  "selector": "!* > [name=\"foo\"]",
+  "result": [
+   "body.0.test.right.object",
+   "body.0.test.right",
+   "body.0.test",
+   "body.0",
+   "",
+   "body.0.body.body.0.expression.callee.object",
+   "body.0.body.body.0.expression.callee",
+   "body.0.body.body.0.expression",
+   "body.0.body.body.0",
+   "body.0.body",
+   "body.0",
+   ""
+  ]
+ },
+ {
+  "test": "Query subject :nth-child subject",
+  "kind": "query",
+  "code": "\n    function foo(x, y) {\n      var z = x + y;\n      z++;\n      return z;\n    }\n",
+  "selector": "!:nth-child(1) [name=\"y\"]",
+  "result": [
+   "body.0",
+   "body.0.body.body.0.declarations.0",
+   "body.0.body.body.0",
+   "body.0"
+  ]
+ },
+ {
+  "test": "Query subject :nth-last-child subject",
+  "kind": "query",
+  "code": "\n    var x = 1;\n    var y = 'y';\n    x = x * 2;\n    if (y) { y += 'z'; }\n",
+  "selector": "!:nth-last-child(1) [name=\"y\"]",
+  "result": [
+   "body.1.declarations.0",
+   "body.3",
+   "body.3.consequent.body.0",
+   "body.3"
+  ]
+ },
+ {
+  "test": "Query subject attribute literal subject",
+  "kind": "query",
+  "code": "\n    var x = 1;\n    var y = 'y';\n    x = x * 2;\n    if (y) { y += 'z'; }\n",
+  "selector": "![test] [name=\"y\"]",
+  "result": [
+   "body.3",
+   "body.3"
+  ]
+ },
+ {
+  "test": "Query subject attribute type subject",
+  "kind": "query",
+  "code": "\n    function foo() {\n      var x = 1;\n      function bar() {\n        x = 2;\n      }\n    }\n",
+  "selector": "![generator=type(boolean)] > BlockStatement",
+  "result": [
+   "body.0",
+   "body.0.body.body.1",
+   "body.0"
+  ]
+ },
+ {
+  "test": "Query subject attribute regexp subject",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": "![operator=/=+/] > [name=\"x\"]",
+  "result": [
+   "body.0.test",
+   "body.0.alternate.body.0.expression",
+   "body.1.test.left.left"
+  ]
+ },
+ {
+  "test": "Query subject field subject",
+  "kind": "query",
+  "code": "for (i = 0; i < foo.length; i++) { foo[i](); }",
+  "selector": "!.test",
+  "result": [
+   "body.0.test"
+  ]
+ },
+ {
+  "test": "Query subject :matches subject",
+  "kind": "query",
+  "code": "for (i = 0; i < foo.length; i++) { foo[i](); }",
+  "selector": "!:matches(*) > [name=\"foo\"]",
+  "result": [
+   "body.0.test.right.object",
+   "body.0.test.right",
+   "body.0.test",
+   "body.0",
+   "",
+   "body.0.body.body.0.expression.callee.object",
+   "body.0.body.body.0.expression.callee",
+   "body.0.body.body.0.expression",
+   "body.0.body.body.0",
+   "body.0.body",
+   "body.0",
+   ""
+  ]
+ },
+ {
+  "test": "Query subject :not subject",
+  "kind": "query",
+  "code": "\n    function foo() {\n      var x = 1;\n      function bar() {\n        x = 2;\n      }\n    }\n",
+  "selector": "!:not(BlockStatement) > [name=\"foo\"]",
+  "result": [
+   "body.0.id",
+   "body.0",
+   ""
+  ]
+ },
+ {
+  "test": "Query subject compound attributes subject",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": "![left.name=\"x\"][right.value=1]",
+  "result": [
+   "body.0.test"
+  ]
+ },
+ {
+  "test": "Query subject descendant right subject",
+  "kind": "query",
+  "code": "for (i = 0; i < foo.length; i++) { foo[i](); }",
+  "selector": "* !AssignmentExpression",
+  "result": [
+   "body.0.init"
+  ]
+ },
+ {
+  "test": "Query subject child right subject",
+  "kind": "query",
+  "code": "for (i = 0; i < foo.length; i++) { foo[i](); }",
+  "selector": "* > !AssignmentExpression",
+  "result": [
+   "body.0.init"
+  ]
+ },
+ {
+  "test": "Query subject sibling left subject",
+  "kind": "query",
+  "code": "\n    var x = 1;\n    var y = 'y';\n    x = x * 2;\n    if (y) { y += 'z'; }\n",
+  "selector": "!VariableDeclaration ~ IfStatement",
+  "result": [
+   "body.0",
+   "body.1"
+  ]
+ },
+ {
+  "test": "Query subject sibling right subject",
+  "kind": "query",
+  "code": "\n    var x = 1;\n    var y = 'y';\n    x = x * 2;\n    if (y) { y += 'z'; }\n",
+  "selector": "!VariableDeclaration ~ !IfStatement",
+  "result": [
+   "body.0",
+   "body.0",
+   "body.1",
+   "body.1",
+   "body.3"
+  ]
+ },
+ {
+  "test": "Query subject adjacent right subject",
+  "kind": "query",
+  "code": "\n    var x = 1;\n    var y = 'y';\n    x = x * 2;\n    if (y) { y += 'z'; }\n",
+  "selector": "!VariableDeclaration + !ExpressionStatement",
+  "result": [
+   "body.1",
+   "body.1",
+   "body.2"
+  ]
+ },
+ {
+  "test": "Query subject multiple adjacent siblings",
+  "kind": "query",
+  "code": "[1, 2, 3, foo, bar, 4, 5, baz, qux, 6]",
+  "selector": "Identifier + Identifier",
+  "result": [
+   "body.0.expression.elements.4",
+   "body.0.expression.elements.8"
+  ]
+ },
+ {
+  "test": "Query subject multiple siblings",
+  "kind": "query",
+  "code": "[1, 2, 3, foo, bar, 4, 5, baz, qux, 6]",
+  "selector": "Identifier ~ Identifier",
+  "result": [
+   "body.0.expression.elements.4",
+   "body.0.expression.elements.7",
+   "body.0.expression.elements.8"
+  ]
+ },
+ {
+  "test": "Type query conditional",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": "Program",
+  "result": [
+   ""
+  ]
+ },
+ {
+  "test": "Type query conditional",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": "IfStatement",
+  "result": [
+   "body.0",
+   "body.1",
+   "body.1.alternate"
+  ]
+ },
+ {
+  "test": "Type query conditional",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": "LogicalExpression",
+  "result": [
+   "body.1.test",
+   "body.1.test.left"
+  ]
+ },
+ {
+  "test": "Type query conditional",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": "ExpressionStatement",
+  "result": [
+   "body.0.consequent.body.0",
+   "body.0.alternate.body.0",
+   "body.1.consequent.body.0",
+   "body.1.alternate.consequent.body.0"
+  ]
+ },
+ {
+  "test": "Type query for loop",
+  "kind": "query",
+  "code": "for (i = 0; i < foo.length; i++) { foo[i](); }",
+  "selector": "Program",
+  "result": [
+   ""
+  ]
+ },
+ {
+  "test": "Type query for loop",
+  "kind": "query",
+  "code": "for (i = 0; i < foo.length; i++) { foo[i](); }",
+  "selector": "ForStatement",
+  "result": [
+   "body.0"
+  ]
+ },
+ {
+  "test": "Type query for loop",
+  "kind": "query",
+  "code": "for (i = 0; i < foo.length; i++) { foo[i](); }",
+  "selector": "BinaryExpression",
+  "result": [
+   "body.0.test"
+  ]
+ },
+ {
+  "test": "Type query simple function",
+  "kind": "query",
+  "code": "\n    function foo(x, y) {\n      var z = x + y;\n      z++;\n      return z;\n    }\n",
+  "selector": "Program",
+  "result": [
+   ""
+  ]
+ },
+ {
+  "test": "Type query simple function",
+  "kind": "query",
+  "code": "\n    function foo(x, y) {\n      var z = x + y;\n      z++;\n      return z;\n    }\n",
+  "selector": "VariableDeclaration",
+  "result": [
+   "body.0.body.body.0"
+  ]
+ },
+ {
+  "test": "Type query simple function",
+  "kind": "query",
+  "code": "\n    function foo(x, y) {\n      var z = x + y;\n      z++;\n      return z;\n    }\n",
+  "selector": "FunctionDeclaration",
+  "result": [
+   "body.0"
+  ]
+ },
+ {
+  "test": "Type query simple function",
+  "kind": "query",
+  "code": "\n    function foo(x, y) {\n      var z = x + y;\n      z++;\n      return z;\n    }\n",
+  "selector": "ReturnStatement",
+  "result": [
+   "body.0.body.body.2"
+  ]
+ },
+ {
+  "test": "Type query simple program",
+  "kind": "query",
+  "code": "\n    var x = 1;\n    var y = 'y';\n    x = x * 2;\n    if (y) { y += 'z'; }\n",
+  "selector": "Program",
+  "result": [
+   ""
+  ]
+ },
+ {
+  "test": "Type query simple program",
+  "kind": "query",
+  "code": "\n    var x = 1;\n    var y = 'y';\n    x = x * 2;\n    if (y) { y += 'z'; }\n",
+  "selector": "VariableDeclaration",
+  "result": [
+   "body.0",
+   "body.1"
+  ]
+ },
+ {
+  "test": "Type query simple program",
+  "kind": "query",
+  "code": "\n    var x = 1;\n    var y = 'y';\n    x = x * 2;\n    if (y) { y += 'z'; }\n",
+  "selector": "AssignmentExpression",
+  "result": [
+   "body.2.expression",
+   "body.3.consequent.body.0.expression"
+  ]
+ },
+ {
+  "test": "Type query simple program",
+  "kind": "query",
+  "code": "\n    var x = 1;\n    var y = 'y';\n    x = x * 2;\n    if (y) { y += 'z'; }\n",
+  "selector": "Identifier",
+  "result": [
+   "body.0.declarations.0.id",
+   "body.1.declarations.0.id",
+   "body.2.expression.left",
+   "body.2.expression.right.left",
+   "body.3.test",
+   "body.3.consequent.body.0.expression.left"
+  ]
+ },
+ {
+  "test": "Type query # type",
+  "kind": "query",
+  "code": "for (i = 0; i < foo.length; i++) { foo[i](); }",
+  "selector": "#Program",
+  "result": [
+   ""
+  ]
+ },
+ {
+  "test": "Type query # type",
+  "kind": "query",
+  "code": "for (i = 0; i < foo.length; i++) { foo[i](); }",
+  "selector": "#ForStatement",
+  "result": [
+   "body.0"
+  ]
+ },
+ {
+  "test": "Type query # type",
+  "kind": "query",
+  "code": "for (i = 0; i < foo.length; i++) { foo[i](); }",
+  "selector": "#BinaryExpression",
+  "result": [
+   "body.0.test"
+  ]
+ },
+ {
+  "test": "Type query case insensitive type",
+  "kind": "query",
+  "code": "for (i = 0; i < foo.length; i++) { foo[i](); }",
+  "selector": "Program",
+  "result": [
+   ""
+  ]
+ },
+ {
+  "test": "Type query case insensitive type",
+  "kind": "query",
+  "code": "for (i = 0; i < foo.length; i++) { foo[i](); }",
+  "selector": "forStatement",
+  "result": [
+   "body.0"
+  ]
+ },
+ {
+  "test": "Type query case insensitive type",
+  "kind": "query",
+  "code": "for (i = 0; i < foo.length; i++) { foo[i](); }",
+  "selector": "binaryexpression",
+  "result": [
+   "body.0.test"
+  ]
+ },
+ {
+  "test": "Wildcard query empty",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": "",
+  "result": []
+ },
+ {
+  "test": "Wildcard query conditional",
+  "kind": "query",
+  "code": "\n    if (x === 1) { foo(); } else { x = 2; }\n    if (x == 'test' && true || x) { y = -1; } else if (false) { y = 1; }\n",
+  "selector": "*",
+  "result": [
+   "",
+   "body.0",
+   "body.0.test",
+   "body.0.test.left",
+   "body.0.test.right",
+   "body.0.consequent",
+   "body.0.consequent.body.0",
+   "body.0.consequent.body.0.expression",
+   "body.0.consequent.body.0.expression.callee",
+   "body.0.alternate",
+   "body.0.alternate.body.0",
+   "body.0.alternate.body.0.expression",
+   "body.0.alternate.body.0.expression.left",
+   "body.0.alternate.body.0.expression.right",
+   "body.1",
+   "body.1.test",
+   "body.1.test.left",
+   "body.1.test.left.left",
+   "body.1.test.left.left.left",
+   "body.1.test.left.left.right",
+   "body.1.test.left.right",
+   "body.1.test.right",
+   "body.1.consequent",
+   "body.1.consequent.body.0",
+   "body.1.consequent.body.0.expression",
+   "body.1.consequent.body.0.expression.left",
+   "body.1.consequent.body.0.expression.right",
+   "body.1.consequent.body.0.expression.right.argument",
+   "body.1.alternate",
+   "body.1.alternate.test",
+   "body.1.alternate.consequent",
+   "body.1.alternate.consequent.body.0",
+   "body.1.alternate.consequent.body.0.expression",
+   "body.1.alternate.consequent.body.0.expression.left",
+   "body.1.alternate.consequent.body.0.expression.right"
+  ]
+ },
+ {
+  "test": "Wildcard query for loop",
+  "kind": "query",
+  "code": "for (i = 0; i < foo.length; i++) { foo[i](); }",
+  "selector": "*",
+  "result": [
+   "",
+   "body.0",
+   "body.0.init",
+   "body.0.init.left",
+   "body.0.init.right",
+   "body.0.test",
+   "body.0.test.left",
+   "body.0.test.right",
+   "body.0.test.right.object",
+   "body.0.test.right.property",
+   "body.0.update",
+   "body.0.update.argument",
+   "body.0.body",
+   "body.0.body.body.0",
+   "body.0.body.body.0.expression",
+   "body.0.body.body.0.expression.callee",
+   "body.0.body.body.0.expression.callee.object",
+   "body.0.body.body.0.expression.callee.property"
+  ]
+ },
+ {
+  "test": "Wildcard query simple function",
+  "kind": "query",
+  "code": "\n    function foo(x, y) {\n      var z = x + y;\n      z++;\n      return z;\n    }\n",
+  "selector": "*",
+  "result": [
+   "",
+   "body.0",
+   "body.0.id",
+   "body.0.params.0",
+   "body.0.params.1",
+   "body.0.body",
+   "body.0.body.body.0",
+   "body.0.body.body.0.declarations.0",
+   "body.0.body.body.0.declarations.0.id",
+   "body.0.body.body.0.declarations.0.init",
+   "body.0.body.body.0.declarations.0.init.left",
+   "body.0.body.body.0.declarations.0.init.right",
+   "body.0.body.body.1",
+   "body.0.body.body.1.expression",
+   "body.0.body.body.1.expression.argument",
+   "body.0.body.body.2",
+   "body.0.body.body.2.argument"
+  ]
+ },
+ {
+  "test": "Wildcard query simple program",
+  "kind": "query",
+  "code": "\n    var x = 1;\n    var y = 'y';\n    x = x * 2;\n    if (y) { y += 'z'; }\n",
+  "selector": "*",
+  "result": [
+   "",
+   "body.0",
+   "body.0.declarations.0",
+   "body.0.declarations.0.id",
+   "body.0.declarations.0.init",
+   "body.1",
+   "body.1.declarations.0",
+   "body.1.declarations.0.id",
+   "body.1.declarations.0.init",
+   "body.2",
+   "body.2.expression",
+   "body.2.expression.left",
+   "body.2.expression.right",
+   "body.2.expression.right.left",
+   "body.2.expression.right.right",
+   "body.3",
+   "body.3.test",
+   "body.3.consequent",
+   "body.3.consequent.body.0",
+   "body.3.consequent.body.0.expression",
+   "body.3.consequent.body.0.expression.left",
+   "body.3.consequent.body.0.expression.right"
+  ]
+ },
+ {
+  "test": "traverse iterates matches",
+  "kind": "parse",
+  "selector": ":matches(IfStatement)",
+  "result": {
+   "type": "matches",
+   "selectors": [
+    {
+     "type": "identifier",
+     "value": "IfStatement"
+    }
+   ]
+  },
+  "error": null
+ },
+ {
+  "test": "Unknown node type does not throw",
+  "kind": "query",
+  "code": "var x = 's'",
+  "selector": "*",
+  "result": [
+   "",
+   "body.0",
+   "body.0.declarations.0",
+   "body.0.declarations.0.id",
+   "body.0.declarations.0.init"
+  ]
+ }
+]

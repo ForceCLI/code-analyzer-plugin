@@ -92,8 +92,8 @@ type recordingRunner struct {
 var testdataFolder = canonicalPath(mustAbs("testdata"))
 
 func (r recordingRunner) Run(ctx context.Context, command string, args []string, stdin []byte) ([]byte, []byte, error) {
-	if len(args) == 2 && args[1] == "--help" {
-		return nil, nil, nil
+	if isPredicateProbe(args) {
+		return []byte(predicateListing(requiredPredicates())), nil, nil
 	}
 	path := filepath.Join("testdata", "recorded", r.name+".out")
 	if os.Getenv("SFGE_RECORD") != "" {
@@ -125,8 +125,8 @@ func jsonUnescapedMangle(path string) string {
 
 // requireAer returns the aer command the integration tests run: the
 // SFGE_AER_COMMAND environment variable, or aer on the PATH.  The test is
-// skipped when there is none or when its aer deduce does not give the
-// occurrence facts the rules read (occursIn, inLoop, line and the others).
+// skipped when there is none or when its aer deduce does not give every fact
+// the rules read.
 func requireAer(t *testing.T) string {
 	t.Helper()
 	command := os.Getenv("SFGE_AER_COMMAND")
@@ -141,10 +141,25 @@ func requireAer(t *testing.T) string {
 	if err != nil {
 		t.Skipf("%s deduce --predicates failed: %v", command, err)
 	}
-	if !strings.Contains(string(out), "occursIn/2") {
-		t.Skipf("%s deduce does not give occursIn facts; set SFGE_AER_COMMAND to an aer that does", command)
+	if missing := missingPredicates(string(out)); len(missing) > 0 {
+		t.Skipf("%s deduce does not give %s; set SFGE_AER_COMMAND to an aer that does", command, strings.Join(missing, ", "))
 	}
 	return command
+}
+
+// isPredicateProbe reports whether args are those of the engine's check of
+// the predicates aer deduce gives.
+func isPredicateProbe(args []string) bool {
+	return len(args) > 0 && args[0] == "deduce" && args[len(args)-1] == "--predicates"
+}
+
+// predicateListing writes predicates as aer deduce --predicates lists them.
+func predicateListing(names []string) string {
+	var b strings.Builder
+	for _, name := range names {
+		b.WriteString(name + "/2\t0\n")
+	}
+	return b.String()
 }
 
 func runEngine(t *testing.T, runner CommandRunner, command string, files, targets []string, ruleNames []string) (engineapi.EngineRunResults, []engineapi.Event) {

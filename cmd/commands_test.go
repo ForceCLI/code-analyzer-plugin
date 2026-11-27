@@ -17,7 +17,7 @@ package cmd
 //   - run.test.ts "end to end tests for inline suppressions" (2 cases):
 //     they run PMD rules (ApexDoc, AvoidDebugStatements).
 //   - rules.test.ts "Testing default arguments": it expects rules from the
-//     cpd, eslint and pmd engines, which are not ported.  e2e_test.go runs
+//     cpd and pmd engines, which are not ported.  e2e_test.go runs
 //     "rules -r regex" instead.
 //   - config.test.ts "Testing default arguments" is ported as the config
 //     case of TestE2E in e2e_test.go, with -r regex, since it needs the

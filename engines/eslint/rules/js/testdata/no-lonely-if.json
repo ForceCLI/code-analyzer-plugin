@@ -1,0 +1,409 @@
+{
+ "rule": "no-lonely-if",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "if (a) {;} else if (b) {;}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "if (a) {;} else { if (b) {;} ; }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "if (a) if (a) {} else { if (b) {} } else {}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "if (a) {;} else { if (b) {;} }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-lonely-if",
+     "fatal": false,
+     "message": "Unexpected if as the only statement in an else block.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       16,
+       30
+      ],
+      "text": "if (b) {;}"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "if (a) {\n  foo();\n} else {\n  if (b) {\n    bar();\n  }\n}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-lonely-if",
+     "fatal": false,
+     "message": "Unexpected if as the only statement in an else block.",
+     "line": 4,
+     "column": 3,
+     "endLine": 6,
+     "endColumn": 4,
+     "fix": {
+      "range": [
+       25,
+       54
+      ],
+      "text": "if (b) {\n    bar();\n  }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "if (a) {\n  foo();\n} else /* comment */ {\n  if (b) {\n    bar();\n  }\n}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-lonely-if",
+     "fatal": false,
+     "message": "Unexpected if as the only statement in an else block.",
+     "line": 4,
+     "column": 3,
+     "endLine": 6,
+     "endColumn": 4,
+     "fix": {
+      "range": [
+       39,
+       68
+      ],
+      "text": "if (b) {\n    bar();\n  }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "if (a) {\n  foo();\n} else {\n  /* otherwise, do the other thing */ if (b) {\n    bar();\n  }\n}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-lonely-if",
+     "fatal": false,
+     "message": "Unexpected if as the only statement in an else block.",
+     "line": 4,
+     "column": 39,
+     "endLine": 6,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "if (a) {\n  foo();\n} else {\n  if /* this comment is ok */ (b) {\n    bar();\n  }\n}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-lonely-if",
+     "fatal": false,
+     "message": "Unexpected if as the only statement in an else block.",
+     "line": 4,
+     "column": 3,
+     "endLine": 6,
+     "endColumn": 4,
+     "fix": {
+      "range": [
+       25,
+       79
+      ],
+      "text": "if /* this comment is ok */ (b) {\n    bar();\n  }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "if (a) {\n  foo();\n} else {\n  if (b) {\n    bar();\n  } /* this comment will prevent this test case from being autofixed. */\n}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-lonely-if",
+     "fatal": false,
+     "message": "Unexpected if as the only statement in an else block.",
+     "line": 4,
+     "column": 3,
+     "endLine": 6,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "if (foo) {} else { if (bar) baz(); }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-lonely-if",
+     "fatal": false,
+     "message": "Unexpected if as the only statement in an else block.",
+     "line": 1,
+     "column": 20,
+     "endLine": 1,
+     "endColumn": 35,
+     "fix": {
+      "range": [
+       17,
+       36
+      ],
+      "text": "if (bar) baz();"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "if (foo) {} else { if (bar) baz() } qux();",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-lonely-if",
+     "fatal": false,
+     "message": "Unexpected if as the only statement in an else block.",
+     "line": 1,
+     "column": 20,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "if (foo) {} else { if (bar) baz(); } qux();",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-lonely-if",
+     "fatal": false,
+     "message": "Unexpected if as the only statement in an else block.",
+     "line": 1,
+     "column": 20,
+     "endLine": 1,
+     "endColumn": 35,
+     "fix": {
+      "range": [
+       17,
+       36
+      ],
+      "text": "if (bar) baz();"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "if (foo) {\n} else {\n  if (bar) baz()\n}\n[1, 2, 3].forEach(foo);",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-lonely-if",
+     "fatal": false,
+     "message": "Unexpected if as the only statement in an else block.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "if (foo) {\n} else {\n  if (bar) baz++\n}\nfoo;",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-lonely-if",
+     "fatal": false,
+     "message": "Unexpected if as the only statement in an else block.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "if (foo) {\n} else {\n  if (bar) baz++;\n}\nfoo;",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-lonely-if",
+     "fatal": false,
+     "message": "Unexpected if as the only statement in an else block.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 18,
+     "fix": {
+      "range": [
+       18,
+       39
+      ],
+      "text": "if (bar) baz++;"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "if (a) {\n  foo();\n} else {\n  if (b) bar()\n}\n`template literal`;",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-lonely-if",
+     "fatal": false,
+     "message": "Unexpected if as the only statement in an else block.",
+     "line": 4,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "if (a) {\n  foo();\n} else {\n  if (b) {\n    bar();\n  } else if (c) {\n    baz();\n  } else {\n    qux();\n  }\n}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-lonely-if",
+     "fatal": false,
+     "message": "Unexpected if as the only statement in an else block.",
+     "line": 4,
+     "column": 3,
+     "endLine": 10,
+     "endColumn": 4,
+     "fix": {
+      "range": [
+       25,
+       105
+      ],
+      "text": "if (b) {\n    bar();\n  } else if (c) {\n    baz();\n  } else {\n    qux();\n  }"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}
