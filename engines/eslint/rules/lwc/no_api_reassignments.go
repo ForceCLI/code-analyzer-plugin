@@ -39,15 +39,10 @@ func getPublicProperties(body *ast.ClassBody) []publicProperty {
 			key = m.Key
 		case *ast.TSAbstractPropertyDefinition:
 			key, decorators = m.Key, m.Decorators
-		case *ast.TSIndexSignature:
-		default:
-			// Upstream reads node.key.type of every member, which throws
-			// for members without a key, such as static blocks.
-			panic(linter.TypeError("Cannot read properties of undefined (reading 'type')"))
 		}
-		if key == nil {
-			panic(linter.TypeError("Cannot read properties of undefined (reading 'type')"))
-		}
+		// Upstream reads node.key.type of every member and throws for
+		// members without a key, such as static blocks; they have no
+		// name to make public, so the port skips them.
 		id, ok := key.(*ast.Identifier)
 		if !ok {
 			continue

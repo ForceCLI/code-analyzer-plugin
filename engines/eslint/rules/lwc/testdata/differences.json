@@ -1,0 +1,140 @@
+[
+ {
+  "file": "testdata/extra/newer-version-available.json",
+  "code": "import x from 'toString';",
+  "difference": "an import path that names an Object.prototype property: upstream finds the property and throws for a report without a message; the port treats the path as a module without a newer version",
+  "messages": []
+ },
+ {
+  "file": "testdata/extra/no-api-reassignments.json",
+  "code": "class Foo { static {} @api foo; bar() { this.foo = 1; } }",
+  "difference": "a class with a static block: upstream reads key.type of the block and throws; the port skips members without a key",
+  "messages": [
+   {
+    "ruleId": "@lwc/lwc/no-api-reassignments",
+    "fatal": false,
+    "message": "Invalid reassignment of public property \"foo\"",
+    "line": 1,
+    "column": 41,
+    "endLine": 1,
+    "endColumn": 53,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "testdata/extra/no-deprecated.json",
+  "code": "import lwc, { LightningElement } from 'lwc'; class Foo extends LightningElement {}",
+  "difference": "a default import before LightningElement in an import of lwc: upstream reads imported.name of the default specifier and throws; the port skips specifiers without an imported name",
+  "messages": []
+ },
+ {
+  "file": "testdata/extra/no-leading-uppercase-api-name.json",
+  "code": "class Foo { static {} @api Foo }",
+  "difference": "a class with a static block: upstream reads key.type of the block and throws; the port skips members without a key",
+  "messages": [
+   {
+    "ruleId": "@lwc/lwc/no-leading-uppercase-api-name",
+    "fatal": false,
+    "message": "Invalid property name syntax in \"Foo\". Property name must start with a lowercase character.",
+    "line": 1,
+    "column": 11,
+    "endLine": 1,
+    "endColumn": 33,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "testdata/extra/no-template-children.json",
+  "code": "const {...rest} = this.template;",
+  "difference": "a rest element in the object pattern: upstream reads key.type of the rest element and throws; the port treats it as a property that is not disallowed",
+  "messages": []
+ },
+ {
+  "file": "testdata/extra/no-template-children.json",
+  "code": "const {...rest} = this;",
+  "difference": "a rest element in the object pattern: upstream reads key.type of the rest element and throws; the port treats it as a property that is not disallowed",
+  "messages": []
+ },
+ {
+  "file": "testdata/extra/no-template-children.json",
+  "code": "const {template: {...rest}} = this;",
+  "difference": "a rest element in the object pattern: upstream reads key.type of the rest element and throws; the port treats it as a property that is not disallowed",
+  "messages": []
+ },
+ {
+  "file": "testdata/extra/no-unexpected-wire-adapter-usages.json",
+  "code": "import { getRecord } from 'lightning/uiRecordApi'; getRecord();",
+  "difference": "the rule without options, which its schema allows: upstream reads options[0].adapters and throws; the port uses an empty list of adapters",
+  "messages": []
+ },
+ {
+  "file": "testdata/extra/no-unknown-wire-adapters.json",
+  "code": "class Foo { @wire(window) a; }",
+  "difference": "an adapter that is a configured global: upstream reads the parent of its missing declaration and throws; the port reports it as not a known adapter",
+  "messages": [
+   {
+    "ruleId": "@lwc/lwc/no-unknown-wire-adapters",
+    "fatal": false,
+    "message": "\"window\" is not a known adapter.",
+    "line": 1,
+    "column": 19,
+    "endLine": 1,
+    "endColumn": 25,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "testdata/extra/no-unknown-wire-adapters.json",
+  "code": "import getFoo from 'adapter-foo'; @wire(getFoo) class Foo {} @wire(other) class Bar {}",
+  "difference": "a @wire decorator of a class: upstream looks for the adapter's reference in the class scope only and throws; the port looks in the enclosing scopes",
+  "messages": [
+   {
+    "ruleId": "@lwc/lwc/no-unknown-wire-adapters",
+    "fatal": false,
+    "message": "\"other\" is not a known adapter.",
+    "line": 1,
+    "column": 68,
+    "endLine": 1,
+    "endColumn": 73,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "testdata/extra/no-unknown-wire-adapters.json",
+  "code": "import { getFoo } from 'adapter'; class Foo { @wire(getFoo) a; }",
+  "difference": "the rule without options, which its schema allows: upstream reads options[0].adapters and throws; the port uses an empty list of adapters",
+  "messages": [
+   {
+    "ruleId": "@lwc/lwc/no-unknown-wire-adapters",
+    "fatal": false,
+    "message": "\"getFoo\" from \"adapter\" is not a known adapter.",
+    "line": 1,
+    "column": 53,
+    "endLine": 1,
+    "endColumn": 59,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "testdata/extra/valid-api.json",
+  "code": "@api class Foo {}",
+  "difference": "an @api decorator of a class: upstream reads key.type of the class and throws; the port checks the names and values of class members only",
+  "messages": []
+ },
+ {
+  "file": "testdata/extra/valid-graphql-wire-adapter-callback-parameters.json",
+  "code": "class Foo { @wire(graphql) foo({...rest}) {} }",
+  "difference": "a rest element in the callback's object pattern: upstream reads value.name of the rest element and throws; the port skips it",
+  "messages": []
+ }
+]

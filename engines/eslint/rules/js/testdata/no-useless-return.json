@@ -1,0 +1,976 @@
+{
+ "rule": "no-useless-return",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "function foo() { return 5; }",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function foo() { return null; }",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function foo() { return doSomething(); }",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n          function foo() {\n            if (bar) {\n              doSomething();\n              return;\n            } else {\n              doSomethingElse();\n            }\n            qux();\n          }\n        ",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n          function foo() {\n            switch (bar) {\n              case 1:\n                doSomething();\n                return;\n              default:\n                doSomethingElse();\n            }\n          }\n        ",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n          function foo() {\n            switch (bar) {\n              default:\n                doSomething();\n                return;\n              case 1:\n                doSomethingElse();\n            }\n          }\n        ",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n          function foo() {\n            switch (bar) {\n              case 1:\n                if (a) {\n                  doSomething();\n                  return;\n                } else {\n                  doSomething();\n                  return;\n                }\n              default:\n                doSomethingElse();\n            }\n          }\n        ",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n          function foo() {\n            for (var foo = 0; foo < 10; foo++) {\n              return;\n            }\n          }\n        ",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n          function foo() {\n            for (var foo in bar) {\n              return;\n            }\n          }\n        ",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n          function foo() {\n            try {\n              return 5;\n            } finally {\n              return; // This is allowed because it can override the returned value of 5\n            }\n          }\n        ",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n          function foo() {\n            try {\n              bar();\n              return;\n            } catch (err) {}\n            baz();\n          }\n        ",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n          function foo() {\n              if (something) {\n                  try {\n                      bar();\n                      return;\n                  } catch (err) {}\n              }\n              baz();\n          }\n        ",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n          function foo() {\n            return;\n            doSomething();\n          }\n        ",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n              function foo() {\n                for (var foo of bar) return;\n              }\n            ",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "() => { if (foo) return; bar(); }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "() => 5",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "() => { return; doSomething(); }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "if (foo) { return; } doSomething();",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": true,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n          function foo() {\n            if (bar) return;\n            return baz;\n          }\n        ",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n          function foo() {\n            if (bar) {\n              return;\n            }\n            return baz;\n          }\n        ",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n          function foo() {\n            if (bar) baz();\n            else return;\n            return 5;\n          }\n        ",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n          function foo() {\n            return;\n            while (foo) return;\n            foo;\n          }\n        ",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n          try {\n            throw new Error('foo');\n            while (false);\n          } catch (err) {}\n        ",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n          function foo(arg) {\n            throw new Error(\"Debugging...\");\n            if (!arg) {\n              return;\n            }\n            console.log(arg);\n          }\n        ",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function foo() {\n          try {\n              bar();\n              return;\n          } finally {\n              baz();\n          }\n          qux();\n        }\n        ",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "function foo() { return; }",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-useless-return",
+     "fatal": false,
+     "message": "Unnecessary return statement.",
+     "line": 1,
+     "column": 18,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": {
+      "range": [
+       0,
+       26
+      ],
+      "text": "function foo() {  }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function foo() { doSomething(); return; }",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-useless-return",
+     "fatal": false,
+     "message": "Unnecessary return statement.",
+     "line": 1,
+     "column": 33,
+     "endLine": 1,
+     "endColumn": 40,
+     "fix": {
+      "range": [
+       0,
+       41
+      ],
+      "text": "function foo() { doSomething();  }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function foo() { if (condition) { bar(); return; } else { baz(); } }",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-useless-return",
+     "fatal": false,
+     "message": "Unnecessary return statement.",
+     "line": 1,
+     "column": 42,
+     "endLine": 1,
+     "endColumn": 49,
+     "fix": {
+      "range": [
+       0,
+       68
+      ],
+      "text": "function foo() { if (condition) { bar();  } else { baz(); } }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function foo() { if (foo) return; }",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-useless-return",
+     "fatal": false,
+     "message": "Unnecessary return statement.",
+     "line": 1,
+     "column": 27,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function foo() { bar(); return/**/; }",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-useless-return",
+     "fatal": false,
+     "message": "Unnecessary return statement.",
+     "line": 1,
+     "column": 25,
+     "endLine": 1,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function foo() { bar(); return//\n; }",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-useless-return",
+     "fatal": false,
+     "message": "Unnecessary return statement.",
+     "line": 1,
+     "column": 25,
+     "endLine": 2,
+     "endColumn": 2,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo(); return;",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": true,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-useless-return",
+     "fatal": false,
+     "message": "Unnecessary return statement.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 15,
+     "fix": {
+      "range": [
+       0,
+       14
+      ],
+      "text": "foo(); "
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "if (foo) { bar(); return; } else { baz(); }",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": true,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-useless-return",
+     "fatal": false,
+     "message": "Unnecessary return statement.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": {
+      "range": [
+       0,
+       43
+      ],
+      "text": "if (foo) { bar();  } else { baz(); }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              function foo() {\n                if (foo) {\n                  return;\n                }\n                return;\n              }\n            ",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-useless-return",
+     "fatal": false,
+     "message": "Unnecessary return statement.",
+     "line": 4,
+     "column": 19,
+     "endLine": 4,
+     "endColumn": 26,
+     "fix": {
+      "range": [
+       15,
+       142
+      ],
+      "text": "function foo() {\n                if (foo) {\n                  \n                }\n                return;\n              }"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-useless-return",
+     "fatal": false,
+     "message": "Unnecessary return statement.",
+     "line": 6,
+     "column": 17,
+     "endLine": 6,
+     "endColumn": 24,
+     "fix": {
+      "range": [
+       15,
+       142
+      ],
+      "text": "function foo() {\n                if (foo) {\n                  return;\n                }\n                \n              }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              function foo() {\n                switch (bar) {\n                  case 1:\n                    doSomething();\n                  default:\n                    doSomethingElse();\n                    return;\n                }\n              }\n            ",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-useless-return",
+     "fatal": false,
+     "message": "Unnecessary return statement.",
+     "line": 8,
+     "column": 21,
+     "endLine": 8,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       15,
+       251
+      ],
+      "text": "function foo() {\n                switch (bar) {\n                  case 1:\n                    doSomething();\n                  default:\n                    doSomethingElse();\n                    \n                }\n              }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              function foo() {\n                switch (bar) {\n                  default:\n                    doSomething();\n                  case 1:\n                    doSomething();\n                    return;\n                }\n              }\n            ",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-useless-return",
+     "fatal": false,
+     "message": "Unnecessary return statement.",
+     "line": 8,
+     "column": 21,
+     "endLine": 8,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       15,
+       247
+      ],
+      "text": "function foo() {\n                switch (bar) {\n                  default:\n                    doSomething();\n                  case 1:\n                    doSomething();\n                    \n                }\n              }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              function foo() {\n                switch (bar) {\n                  case 1:\n                    if (a) {\n                      doSomething();\n                      return;\n                    }\n                    break;\n                  default:\n                    doSomethingElse();\n                }\n              }\n            ",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-useless-return",
+     "fatal": false,
+     "message": "Unnecessary return statement.",
+     "line": 7,
+     "column": 23,
+     "endLine": 7,
+     "endColumn": 30,
+     "fix": {
+      "range": [
+       15,
+       333
+      ],
+      "text": "function foo() {\n                switch (bar) {\n                  case 1:\n                    if (a) {\n                      doSomething();\n                      \n                    }\n                    break;\n                  default:\n                    doSomethingElse();\n                }\n              }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              function foo() {\n                switch (bar) {\n                  case 1:\n                    if (a) {\n                      doSomething();\n                      return;\n                    } else {\n                      doSomething();\n                    }\n                    break;\n                  default:\n                    doSomethingElse();\n                }\n              }\n            ",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-useless-return",
+     "fatal": false,
+     "message": "Unnecessary return statement.",
+     "line": 7,
+     "column": 23,
+     "endLine": 7,
+     "endColumn": 30,
+     "fix": {
+      "range": [
+       15,
+       399
+      ],
+      "text": "function foo() {\n                switch (bar) {\n                  case 1:\n                    if (a) {\n                      doSomething();\n                      \n                    } else {\n                      doSomething();\n                    }\n                    break;\n                  default:\n                    doSomethingElse();\n                }\n              }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              function foo() {\n                switch (bar) {\n                  case 1:\n                    if (a) {\n                      doSomething();\n                      return;\n                    }\n                  default:\n                }\n              }\n            ",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-useless-return",
+     "fatal": false,
+     "message": "Unnecessary return statement.",
+     "line": 7,
+     "column": 23,
+     "endLine": 7,
+     "endColumn": 30,
+     "fix": {
+      "range": [
+       15,
+       267
+      ],
+      "text": "function foo() {\n                switch (bar) {\n                  case 1:\n                    if (a) {\n                      doSomething();\n                      \n                    }\n                  default:\n                }\n              }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              function foo() {\n                try {} catch (err) { return; }\n              }\n            ",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-useless-return",
+     "fatal": false,
+     "message": "Unnecessary return statement.",
+     "line": 3,
+     "column": 38,
+     "endLine": 3,
+     "endColumn": 45,
+     "fix": {
+      "range": [
+       15,
+       94
+      ],
+      "text": "function foo() {\n                try {} catch (err) {  }\n              }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              function foo() {\n                try {\n                  foo();\n                  return;\n                } catch (err) {\n                  return 5;\n                }\n              }\n            ",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-useless-return",
+     "fatal": false,
+     "message": "Unnecessary return statement.",
+     "line": 5,
+     "column": 19,
+     "endLine": 5,
+     "endColumn": 26,
+     "fix": {
+      "range": [
+       15,
+       198
+      ],
+      "text": "function foo() {\n                try {\n                  foo();\n                  \n                } catch (err) {\n                  return 5;\n                }\n              }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              function foo() {\n                  if (something) {\n                      try {\n                          bar();\n                          return;\n                      } catch (err) {}\n                  }\n              }\n            ",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-useless-return",
+     "fatal": false,
+     "message": "Unnecessary return statement.",
+     "line": 6,
+     "column": 27,
+     "endLine": 6,
+     "endColumn": 34,
+     "fix": {
+      "range": [
+       15,
+       236
+      ],
+      "text": "function foo() {\n                  if (something) {\n                      try {\n                          bar();\n                          \n                      } catch (err) {}\n                  }\n              }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              function foo() {\n                try {\n                  return;\n                } catch (err) {\n                  foo();\n                }\n              }\n            ",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-useless-return",
+     "fatal": false,
+     "message": "Unnecessary return statement.",
+     "line": 4,
+     "column": 19,
+     "endLine": 4,
+     "endColumn": 26,
+     "fix": {
+      "range": [
+       15,
+       170
+      ],
+      "text": "function foo() {\n                try {\n                  \n                } catch (err) {\n                  foo();\n                }\n              }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              function foo() {\n                  try {\n                      return;\n                  } finally {\n                      bar();\n                  }\n              }\n            ",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-useless-return",
+     "fatal": false,
+     "message": "Unnecessary return statement.",
+     "line": 4,
+     "column": 23,
+     "endLine": 4,
+     "endColumn": 30,
+     "fix": {
+      "range": [
+       15,
+       180
+      ],
+      "text": "function foo() {\n                  try {\n                      \n                  } finally {\n                      bar();\n                  }\n              }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              function foo() {\n                try {\n                  bar();\n                } catch (e) {\n                  try {\n                    baz();\n                    return;\n                  } catch (e) {\n                    qux();\n                  }\n                }\n              }\n            ",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-useless-return",
+     "fatal": false,
+     "message": "Unnecessary return statement.",
+     "line": 8,
+     "column": 21,
+     "endLine": 8,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       15,
+       300
+      ],
+      "text": "function foo() {\n                try {\n                  bar();\n                } catch (e) {\n                  try {\n                    baz();\n                    \n                  } catch (e) {\n                    qux();\n                  }\n                }\n              }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              function foo() {\n                try {} finally {}\n                return;\n              }\n            ",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-useless-return",
+     "fatal": false,
+     "message": "Unnecessary return statement.",
+     "line": 4,
+     "column": 17,
+     "endLine": 4,
+     "endColumn": 24,
+     "fix": {
+      "range": [
+       15,
+       105
+      ],
+      "text": "function foo() {\n                try {} finally {}\n                \n              }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              function foo() {\n                try {\n                  return 5;\n                } finally {\n                  function bar() {\n                    return;\n                  }\n                }\n              }\n            ",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-useless-return",
+     "fatal": false,
+     "message": "Unnecessary return statement.",
+     "line": 7,
+     "column": 21,
+     "endLine": 7,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       128,
+       192
+      ],
+      "text": "function bar() {\n                    \n                  }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "() => { return; }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-useless-return",
+     "fatal": false,
+     "message": "Unnecessary return statement.",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": {
+      "range": [
+       0,
+       17
+      ],
+      "text": "() => {  }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function foo() { return; return; }",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-useless-return",
+     "fatal": false,
+     "message": "Unnecessary return statement.",
+     "line": 1,
+     "column": 18,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": {
+      "range": [
+       0,
+       34
+      ],
+      "text": "function foo() {  return; }"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

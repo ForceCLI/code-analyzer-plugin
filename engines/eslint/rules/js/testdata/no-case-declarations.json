@@ -1,0 +1,558 @@
+{
+ "rule": "no-case-declarations",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "switch (a) { case 1: { let x = 1; break; } default: { let x = 2; break; } }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "switch (a) { case 1: { const x = 1; break; } default: { const x = 2; break; } }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "switch (a) { case 1: { function f() {} break; } default: { function f() {} break; } }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "switch (a) { case 1: { class C {} break; } default: { class C {} break; } }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n            switch (a) {\n                case 1:\n                case 2: {}\n            }\n        ",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n            switch (a) {\n                case 1: var x;\n            }\n        ",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\n                switch (a) {\n                    case 1:\n                        {}\n                        function f() {}\n                        break;\n                }\n            ",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-case-declarations",
+     "fatal": false,
+     "message": "Unexpected lexical declaration in case block.",
+     "line": 5,
+     "column": 25,
+     "endLine": 5,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add {} brackets around the case block.",
+       "fix": {
+        "range": [
+         82,
+         155
+        ],
+        "text": "{ {}\n                        function f() {}\n                        break; }"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                switch (a) {\n                    case 1:\n                    case 2:\n                        let x;\n                }\n            ",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-case-declarations",
+     "fatal": false,
+     "message": "Unexpected lexical declaration in case block.",
+     "line": 5,
+     "column": 25,
+     "endLine": 5,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add {} brackets around the case block.",
+       "fix": {
+        "range": [
+         110,
+         116
+        ],
+        "text": "{ let x; }"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                switch (a) {\n                    case 1:\n                        let x;\n                    case 2:\n                        let y;\n                }\n            ",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-case-declarations",
+     "fatal": false,
+     "message": "Unexpected lexical declaration in case block.",
+     "line": 4,
+     "column": 25,
+     "endLine": 4,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add {} brackets around the case block.",
+       "fix": {
+        "range": [
+         82,
+         88
+        ],
+        "text": "{ let x; }"
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "no-case-declarations",
+     "fatal": false,
+     "message": "Unexpected lexical declaration in case block.",
+     "line": 6,
+     "column": 25,
+     "endLine": 6,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add {} brackets around the case block.",
+       "fix": {
+        "range": [
+         141,
+         147
+        ],
+        "text": "{ let y; }"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                switch (a) {\n                    case 1:\n                        let x;\n                    default:\n                        let y;\n                }\n            ",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-case-declarations",
+     "fatal": false,
+     "message": "Unexpected lexical declaration in case block.",
+     "line": 4,
+     "column": 25,
+     "endLine": 4,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add {} brackets around the case block.",
+       "fix": {
+        "range": [
+         82,
+         88
+        ],
+        "text": "{ let x; }"
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "no-case-declarations",
+     "fatal": false,
+     "message": "Unexpected lexical declaration in case block.",
+     "line": 6,
+     "column": 25,
+     "endLine": 6,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add {} brackets around the case block.",
+       "fix": {
+        "range": [
+         142,
+         148
+        ],
+        "text": "{ let y; }"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "switch (a) { case 1: let x = 1; break; }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-case-declarations",
+     "fatal": false,
+     "message": "Unexpected lexical declaration in case block.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add {} brackets around the case block.",
+       "fix": {
+        "range": [
+         21,
+         38
+        ],
+        "text": "{ let x = 1; break; }"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "switch (a) { default: let x = 2; break; }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-case-declarations",
+     "fatal": false,
+     "message": "Unexpected lexical declaration in case block.",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add {} brackets around the case block.",
+       "fix": {
+        "range": [
+         22,
+         39
+        ],
+        "text": "{ let x = 2; break; }"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "switch (a) { case 1: const x = 1; break; }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-case-declarations",
+     "fatal": false,
+     "message": "Unexpected lexical declaration in case block.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add {} brackets around the case block.",
+       "fix": {
+        "range": [
+         21,
+         40
+        ],
+        "text": "{ const x = 1; break; }"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "switch (a) { default: const x = 2; break; }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-case-declarations",
+     "fatal": false,
+     "message": "Unexpected lexical declaration in case block.",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add {} brackets around the case block.",
+       "fix": {
+        "range": [
+         22,
+         41
+        ],
+        "text": "{ const x = 2; break; }"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "switch (a) { case 1: function f() {} break; }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-case-declarations",
+     "fatal": false,
+     "message": "Unexpected lexical declaration in case block.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add {} brackets around the case block.",
+       "fix": {
+        "range": [
+         21,
+         43
+        ],
+        "text": "{ function f() {} break; }"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "switch (a) { default: function f() {} break; }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-case-declarations",
+     "fatal": false,
+     "message": "Unexpected lexical declaration in case block.",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add {} brackets around the case block.",
+       "fix": {
+        "range": [
+         22,
+         44
+        ],
+        "text": "{ function f() {} break; }"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "switch (a) { case 1: class C {} break; }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-case-declarations",
+     "fatal": false,
+     "message": "Unexpected lexical declaration in case block.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add {} brackets around the case block.",
+       "fix": {
+        "range": [
+         21,
+         38
+        ],
+        "text": "{ class C {} break; }"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "switch (a) { default: class C {} break; }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-case-declarations",
+     "fatal": false,
+     "message": "Unexpected lexical declaration in case block.",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add {} brackets around the case block.",
+       "fix": {
+        "range": [
+         22,
+         39
+        ],
+        "text": "{ class C {} break; }"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                switch (\"foo\") {\n                    case \"bar\":\n                        function baz() { }\n                        break;\n                    default:\n                        baz();\n                }\n            ",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-case-declarations",
+     "fatal": false,
+     "message": "Unexpected lexical declaration in case block.",
+     "line": 4,
+     "column": 25,
+     "endLine": 4,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add {} brackets around the case block.",
+       "fix": {
+        "range": [
+         90,
+         139
+        ],
+        "text": "{ function baz() { }\n                        break; }"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

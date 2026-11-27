@@ -1,0 +1,479 @@
+{
+ "rule": "jest/no-identical-title",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "it(); it();",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe(); describe();",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe(\"foo\", () => {}); it(\"foo\", () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe(\"foo\", () => {\n  it(\"works\", () => {});\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('one', () => {});\nit('two', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('foo', () => {});\ndescribe('foe', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it(`one`, () => {});\nit(`two`, () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe(`foo`, () => {});\ndescribe(`foe`, () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('foo', () => {\n  test('this', () => {});\n  test('that', () => {});\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test.concurrent('this', () => {});\ntest.concurrent('that', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test.concurrent('this', () => {});\ntest.only.concurrent('that', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test.only.concurrent('this', () => {});\ntest.concurrent('that', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test.only.concurrent('this', () => {});\ntest.only.concurrent('that', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test.only('this', () => {});\ntest.only('that', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('foo', () => {\n  it('works', () => {});\n\n  describe('foe', () => {\n    it('works', () => {});\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('foo', () => {\n  describe('foe', () => {\n    it('works', () => {});\n  });\n\n  it('works', () => {});\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('foo', () => describe('foe', () => {}));",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('foo', () => {\n  describe('foe', () => {});\n});\n\ndescribe('foe', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test(\"number\" + n, function() {});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test(\"number\" + n, function() {}); test(\"number\" + n, function() {});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it(`${n}`, function() {});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it(`${n}`, function() {}); it(`${n}`, function() {});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('a class named ' + myClass.name, () => {\n  describe('#myMethod', () => {});\n});\n\ndescribe('something else', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('my class', () => {\n  describe('#myMethod', () => {});\n  describe('a class named ' + myClass.name, () => {});\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe(\"foo\", () => {\n  it(`ignores ${someVar} with the same title`, () => {});\n  it(`ignores ${someVar} with the same title`, () => {});\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const test = { content: () => \"foo\" };\ntest.content(`something that is not from jest`, () => {});\ntest.content(`something that is not from jest`, () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const describe = { content: () => \"foo\" };\ndescribe.content(`something that is not from jest`, () => {});\ndescribe.content(`something that is not from jest`, () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe.each`\n  description\n  ${'b'}\n`('$description', () => {});\n\ndescribe.each`\n  description\n  ${'a'}\n`('$description', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('top level', () => {\n  describe.each``('nested each', () => {\n    describe.each``('nested nested each', () => {});\n  });\n\n  describe('nested', () => {});\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe.each``('my title', value => {});\ndescribe.each``('my title', value => {});\ndescribe.each([])('my title', value => {});\ndescribe.each([])('my title', value => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe.each([])('when the value is %s', value => {});\ndescribe.each([])('when the value is %s', value => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "describe('foo', () => {\n  it('works', () => {});\n  it('works', () => {});\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-identical-title",
+     "fatal": false,
+     "message": "Test title is used multiple times in the same describe block",
+     "line": 3,
+     "column": 6,
+     "endLine": 3,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('works', () => {});\nit('works', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-identical-title",
+     "fatal": false,
+     "message": "Test title is used multiple times in the same describe block",
+     "line": 2,
+     "column": 4,
+     "endLine": 2,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test.only('this', () => {});\ntest('this', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-identical-title",
+     "fatal": false,
+     "message": "Test title is used multiple times in the same describe block",
+     "line": 2,
+     "column": 6,
+     "endLine": 2,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "xtest('this', () => {});\ntest('this', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-identical-title",
+     "fatal": false,
+     "message": "Test title is used multiple times in the same describe block",
+     "line": 2,
+     "column": 6,
+     "endLine": 2,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test.only('this', () => {});\ntest.only('this', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-identical-title",
+     "fatal": false,
+     "message": "Test title is used multiple times in the same describe block",
+     "line": 2,
+     "column": 11,
+     "endLine": 2,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test.concurrent('this', () => {});\ntest.concurrent('this', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-identical-title",
+     "fatal": false,
+     "message": "Test title is used multiple times in the same describe block",
+     "line": 2,
+     "column": 17,
+     "endLine": 2,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test.only('this', () => {});\ntest.concurrent('this', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-identical-title",
+     "fatal": false,
+     "message": "Test title is used multiple times in the same describe block",
+     "line": 2,
+     "column": 17,
+     "endLine": 2,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('foo', () => {});\ndescribe('foo', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-identical-title",
+     "fatal": false,
+     "message": "Describe block title is used multiple times in the same describe block",
+     "line": 2,
+     "column": 10,
+     "endLine": 2,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('foo', () => {});\nxdescribe('foo', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-identical-title",
+     "fatal": false,
+     "message": "Describe block title is used multiple times in the same describe block",
+     "line": 2,
+     "column": 11,
+     "endLine": 2,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "fdescribe('foo', () => {});\ndescribe('foo', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-identical-title",
+     "fatal": false,
+     "message": "Describe block title is used multiple times in the same describe block",
+     "line": 2,
+     "column": 10,
+     "endLine": 2,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('foo', () => {\n  describe('foe', () => {});\n});\ndescribe('foo', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-identical-title",
+     "fatal": false,
+     "message": "Describe block title is used multiple times in the same describe block",
+     "line": 4,
+     "column": 10,
+     "endLine": 4,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe(\"foo\", () => {\n  it(`catches backticks with the same title`, () => {});\n  it(`catches backticks with the same title`, () => {});\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-identical-title",
+     "fatal": false,
+     "message": "Test title is used multiple times in the same describe block",
+     "line": 3,
+     "column": 6,
+     "endLine": 3,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "context('foo', () => {\n  describe('foe', () => {});\n});\ndescribe('foo', () => {});",
+   "options": [],
+   "parser": "babel",
+   "settings": {
+    "jest": {
+     "globalAliases": {
+      "describe": [
+       "context"
+      ]
+     }
+    }
+   },
+   "messages": [
+    {
+     "ruleId": "jest/no-identical-title",
+     "fatal": false,
+     "message": "Describe block title is used multiple times in the same describe block",
+     "line": 4,
+     "column": 10,
+     "endLine": 4,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

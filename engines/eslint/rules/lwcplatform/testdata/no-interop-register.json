@@ -1,0 +1,94 @@
+{
+ "rule": "@lwc/lwc-platform/no-interop-register",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import { registerModule } from 'other';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import registerModule from 'aura';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as ns from 'aura'; ns.registerModule();",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { other } from 'aura';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { 'registerModule' as m } from 'aura';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export { registerModule } from 'aura';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { registerModule } from 'aura';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/no-interop-register",
+     "fatal": false,
+     "message": "Do not use 'registerModule' from 'aura'",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import def, { registerModule as m, other } from 'aura';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/no-interop-register",
+     "fatal": false,
+     "message": "Do not use 'registerModule' from 'aura'",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

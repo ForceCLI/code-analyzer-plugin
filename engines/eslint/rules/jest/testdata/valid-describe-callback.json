@@ -1,0 +1,655 @@
+{
+ "rule": "jest/valid-describe-callback",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "describe.each([1, 2, 3])(\"%s\", (a, b) => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe(\"foo\", function() {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe(\"foo\", () => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe(`foo`, () => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "xdescribe(\"foo\", () => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "fdescribe(\"foo\", () => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe.only(\"foo\", () => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe.skip(\"foo\", () => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('foo', () => {\n  it('bar', () => {\n    return Promise.resolve(42).then(value => {\n      expect(value).toBe(42)\n    })\n  })\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('foo', () => {\n  it('bar', async () => {\n    expect(await Promise.resolve(42)).toBe(42)\n  })\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "if (hasOwnProperty(obj, key)) {\n}",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe.each`\n  foo  | foe\n  1 | 2\n`('$something', ({ foo, foe }) => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "describe.each()()",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-describe-callback",
+     "fatal": false,
+     "message": "Describe requires name and callback arguments",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe[\"each\"]()()",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-describe-callback",
+     "fatal": false,
+     "message": "Describe requires name and callback arguments",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe.each(() => {})()",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-describe-callback",
+     "fatal": false,
+     "message": "Describe requires name and callback arguments",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe.each(() => {})(\"foo\")",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-describe-callback",
+     "fatal": false,
+     "message": "Describe requires name and callback arguments",
+     "line": 1,
+     "column": 25,
+     "endLine": 1,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe.each()(() => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-describe-callback",
+     "fatal": false,
+     "message": "Describe requires name and callback arguments",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe[\"each\"]()(() => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-describe-callback",
+     "fatal": false,
+     "message": "Describe requires name and callback arguments",
+     "line": 1,
+     "column": 20,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe.each(\"foo\")(() => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-describe-callback",
+     "fatal": false,
+     "message": "Describe requires name and callback arguments",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe.only.each(\"foo\")(() => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-describe-callback",
+     "fatal": false,
+     "message": "Describe requires name and callback arguments",
+     "line": 1,
+     "column": 27,
+     "endLine": 1,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe(() => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-describe-callback",
+     "fatal": false,
+     "message": "Describe requires name and callback arguments",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe(\"foo\")",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-describe-callback",
+     "fatal": false,
+     "message": "Describe requires name and callback arguments",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe(\"foo\", \"foo2\")",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-describe-callback",
+     "fatal": false,
+     "message": "Second argument must be function",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe()",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-describe-callback",
+     "fatal": false,
+     "message": "Describe requires name and callback arguments",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe(\"foo\", async () => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-describe-callback",
+     "fatal": false,
+     "message": "No async describe callback",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe(\"foo\", async function () {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-describe-callback",
+     "fatal": false,
+     "message": "No async describe callback",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "xdescribe(\"foo\", async function () {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-describe-callback",
+     "fatal": false,
+     "message": "No async describe callback",
+     "line": 1,
+     "column": 18,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "fdescribe(\"foo\", async function () {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-describe-callback",
+     "fatal": false,
+     "message": "No async describe callback",
+     "line": 1,
+     "column": 18,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { fdescribe } from '@jest/globals';\n\nfdescribe(\"foo\", async function () {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-describe-callback",
+     "fatal": false,
+     "message": "No async describe callback",
+     "line": 3,
+     "column": 18,
+     "endLine": 3,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe.only(\"foo\", async function () {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-describe-callback",
+     "fatal": false,
+     "message": "No async describe callback",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe.skip(\"foo\", async function () {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-describe-callback",
+     "fatal": false,
+     "message": "No async describe callback",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('sample case', () => {\n  it('works', () => {\n    expect(true).toEqual(true);\n  });\n  describe('async', async () => {\n    await new Promise(setImmediate);\n    it('breaks', () => {\n      throw new Error('Fail');\n    });\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-describe-callback",
+     "fatal": false,
+     "message": "No async describe callback",
+     "line": 5,
+     "column": 21,
+     "endLine": 10,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('foo', function () {\n  return Promise.resolve().then(() => {\n    it('breaks', () => {\n      throw new Error('Fail')\n    })\n  })\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-describe-callback",
+     "fatal": false,
+     "message": "Unexpected return statement in describe callback",
+     "line": 2,
+     "column": 3,
+     "endLine": 6,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('foo', () => {\n  return Promise.resolve().then(() => {\n    it('breaks', () => {\n      throw new Error('Fail')\n    })\n  })\n  describe('nested', () => {\n    return Promise.resolve().then(() => {\n      it('breaks', () => {\n        throw new Error('Fail')\n      })\n    })\n  })\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-describe-callback",
+     "fatal": false,
+     "message": "Unexpected return statement in describe callback",
+     "line": 2,
+     "column": 3,
+     "endLine": 6,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/valid-describe-callback",
+     "fatal": false,
+     "message": "Unexpected return statement in describe callback",
+     "line": 8,
+     "column": 5,
+     "endLine": 12,
+     "endColumn": 7,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('foo', async () => {\n  await something()\n  it('does something')\n  describe('nested', () => {\n    return Promise.resolve().then(() => {\n      it('breaks', () => {\n        throw new Error('Fail')\n      })\n    })\n  })\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-describe-callback",
+     "fatal": false,
+     "message": "No async describe callback",
+     "line": 1,
+     "column": 17,
+     "endLine": 11,
+     "endColumn": 2,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/valid-describe-callback",
+     "fatal": false,
+     "message": "Unexpected return statement in describe callback",
+     "line": 5,
+     "column": 5,
+     "endLine": 9,
+     "endColumn": 7,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('foo', () =>\n  test('bar', () => {})\n)",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-describe-callback",
+     "fatal": false,
+     "message": "Unexpected return statement in describe callback",
+     "line": 1,
+     "column": 17,
+     "endLine": 2,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe(\"foo\", done => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-describe-callback",
+     "fatal": false,
+     "message": "Unexpected argument(s) in describe callback",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe(\"foo\", function (done) {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-describe-callback",
+     "fatal": false,
+     "message": "Unexpected argument(s) in describe callback",
+     "line": 1,
+     "column": 27,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe(\"foo\", function (one, two, three) {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-describe-callback",
+     "fatal": false,
+     "message": "Unexpected argument(s) in describe callback",
+     "line": 1,
+     "column": 27,
+     "endLine": 1,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe(\"foo\", async function (done) {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-describe-callback",
+     "fatal": false,
+     "message": "No async describe callback",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/valid-describe-callback",
+     "fatal": false,
+     "message": "Unexpected argument(s) in describe callback",
+     "line": 1,
+     "column": 33,
+     "endLine": 1,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

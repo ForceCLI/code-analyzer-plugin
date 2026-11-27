@@ -1,0 +1,154 @@
+{
+ "rule": "no-ex-assign",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "try { } catch (e) { three = 2 + 1; }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "try { } catch ({e}) { this.something = 2; }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function foo() { try { } catch (e) { return false; } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "try { } catch (e) { e = 10; }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-ex-assign",
+     "fatal": false,
+     "message": "Do not assign to the exception parameter.",
+     "line": 1,
+     "column": 21,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "try { } catch (ex) { ex = 10; }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-ex-assign",
+     "fatal": false,
+     "message": "Do not assign to the exception parameter.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "try { } catch (ex) { [ex] = []; }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-ex-assign",
+     "fatal": false,
+     "message": "Do not assign to the exception parameter.",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "try { } catch (ex) { ({x: ex = 0} = {}); }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-ex-assign",
+     "fatal": false,
+     "message": "Do not assign to the exception parameter.",
+     "line": 1,
+     "column": 27,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "try { } catch ({message}) { message = 10; }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-ex-assign",
+     "fatal": false,
+     "message": "Do not assign to the exception parameter.",
+     "line": 1,
+     "column": 29,
+     "endLine": 1,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

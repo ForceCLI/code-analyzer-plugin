@@ -1,0 +1,939 @@
+{
+ "rule": "no-lone-blocks",
+ "skipped": 2,
+ "cases": [
+  {
+   "valid": true,
+   "code": "if (foo) { if (bar) { baz(); } }",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "do { bar(); } while (foo)",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function foo() { while (bar) { baz() } }",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "{ let x = 1; }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "{ const x = 1; }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "'use strict'; { function bar() {} }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "{ function bar() {} }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": true,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "{ class Bar {} }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "{ {let y = 1;} let x = 1; }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n          switch (foo) {\n            case bar: {\n              baz;\n            }\n          }\n        ",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n          switch (foo) {\n            case bar: {\n              baz;\n            }\n            case qux: {\n              boop;\n            }\n          }\n        ",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n          switch (foo) {\n            case bar:\n            {\n              baz;\n            }\n          }\n        ",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function foo() { { const x = 4 } const x = 3 }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class C { static {} }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class C { static { foo; } }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class C { static { if (foo) { block; } } }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class C { static { lbl: { block; } } }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class C { static { { let block; } something; } }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class C { static { something; { const block = 1; } } }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class C { static { { function block(){} } something; } }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class C { static { something; { class block {}  } } }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "{}",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-lone-blocks",
+     "fatal": false,
+     "message": "Block is redundant.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "{var x = 1;}",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-lone-blocks",
+     "fatal": false,
+     "message": "Block is redundant.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo(); {} bar();",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-lone-blocks",
+     "fatal": false,
+     "message": "Block is redundant.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "if (foo) { bar(); {} baz(); }",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-lone-blocks",
+     "fatal": false,
+     "message": "Nested block is redundant.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "{ \n{ } }",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-lone-blocks",
+     "fatal": false,
+     "message": "Block is redundant.",
+     "line": 1,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 6,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-lone-blocks",
+     "fatal": false,
+     "message": "Nested block is redundant.",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function foo() { bar(); {} baz(); }",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-lone-blocks",
+     "fatal": false,
+     "message": "Nested block is redundant.",
+     "line": 1,
+     "column": 25,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "while (foo) { {} }",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-lone-blocks",
+     "fatal": false,
+     "message": "Nested block is redundant.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "{ function bar() {} }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-lone-blocks",
+     "fatal": false,
+     "message": "Block is redundant.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "{var x = 1;}",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-lone-blocks",
+     "fatal": false,
+     "message": "Block is redundant.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "{ \n{var x = 1;}\n let y = 2; } {let z = 1;}",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-lone-blocks",
+     "fatal": false,
+     "message": "Nested block is redundant.",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "{ \n{let x = 1;}\n var y = 2; } {let z = 1;}",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-lone-blocks",
+     "fatal": false,
+     "message": "Block is redundant.",
+     "line": 1,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "{ \n{var x = 1;}\n var y = 2; }\n {var z = 1;}",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-lone-blocks",
+     "fatal": false,
+     "message": "Block is redundant.",
+     "line": 1,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-lone-blocks",
+     "fatal": false,
+     "message": "Nested block is redundant.",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-lone-blocks",
+     "fatal": false,
+     "message": "Block is redundant.",
+     "line": 4,
+     "column": 2,
+     "endLine": 4,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              switch (foo) {\n                case 1:\n                    foo();\n                    {\n                        bar;\n                    }\n              }\n            ",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-lone-blocks",
+     "fatal": false,
+     "message": "Block is redundant.",
+     "line": 5,
+     "column": 21,
+     "endLine": 7,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              switch (foo) {\n                case 1:\n                {\n                    bar;\n                }\n                foo();\n              }\n            ",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-lone-blocks",
+     "fatal": false,
+     "message": "Block is redundant.",
+     "line": 4,
+     "column": 17,
+     "endLine": 6,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              function foo () {\n                {\n                  const x = 4;\n                }\n              }\n            ",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-lone-blocks",
+     "fatal": false,
+     "message": "Nested block is redundant.",
+     "line": 3,
+     "column": 17,
+     "endLine": 5,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              function foo () {\n                {\n                  var x = 4;\n                }\n              }\n            ",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-lone-blocks",
+     "fatal": false,
+     "message": "Nested block is redundant.",
+     "line": 3,
+     "column": 17,
+     "endLine": 5,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              class C {\n                static {\n                  if (foo) {\n                    {\n                        let block;\n                    }\n                  }\n                }\n              }\n            ",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-lone-blocks",
+     "fatal": false,
+     "message": "Nested block is redundant.",
+     "line": 5,
+     "column": 21,
+     "endLine": 7,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              class C {\n                static {\n                  if (foo) {\n                    {\n                        block;\n                    }\n                    something;\n                  }\n                }\n              }\n            ",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-lone-blocks",
+     "fatal": false,
+     "message": "Nested block is redundant.",
+     "line": 5,
+     "column": 21,
+     "endLine": 7,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              class C {\n                static {\n                  {\n                    block;\n                  }\n                }\n              }\n            ",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-lone-blocks",
+     "fatal": false,
+     "message": "Nested block is redundant.",
+     "line": 4,
+     "column": 19,
+     "endLine": 6,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              class C {\n                static {\n                  {\n                    let block;\n                  }\n                }\n              }\n            ",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-lone-blocks",
+     "fatal": false,
+     "message": "Nested block is redundant.",
+     "line": 4,
+     "column": 19,
+     "endLine": 6,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              class C {\n                static {\n                  {\n                    const block = 1;\n                  }\n                }\n              }\n            ",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-lone-blocks",
+     "fatal": false,
+     "message": "Nested block is redundant.",
+     "line": 4,
+     "column": 19,
+     "endLine": 6,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              class C {\n                static {\n                  {\n                    function block() {}\n                  }\n                }\n              }\n            ",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-lone-blocks",
+     "fatal": false,
+     "message": "Nested block is redundant.",
+     "line": 4,
+     "column": 19,
+     "endLine": 6,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              class C {\n                static {\n                  {\n                    class block {}\n                  }\n                }\n              }\n            ",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-lone-blocks",
+     "fatal": false,
+     "message": "Nested block is redundant.",
+     "line": 4,
+     "column": 19,
+     "endLine": 6,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              class C {\n                static {\n                  {\n                    var block;\n                  }\n                  something;\n                }\n              }\n            ",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-lone-blocks",
+     "fatal": false,
+     "message": "Nested block is redundant.",
+     "line": 4,
+     "column": 19,
+     "endLine": 6,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              class C {\n                static {\n                  something;\n                  {\n                    var block;\n                  }\n                }\n              }\n            ",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-lone-blocks",
+     "fatal": false,
+     "message": "Nested block is redundant.",
+     "line": 5,
+     "column": 19,
+     "endLine": 7,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              class C {\n                static {\n                  {\n                    block;\n                  }\n                  something;\n                }\n              }\n            ",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-lone-blocks",
+     "fatal": false,
+     "message": "Nested block is redundant.",
+     "line": 4,
+     "column": 19,
+     "endLine": 6,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              class C {\n                static {\n                  something;\n                  {\n                    block;\n                  }\n                }\n              }\n            ",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-lone-blocks",
+     "fatal": false,
+     "message": "Nested block is redundant.",
+     "line": 5,
+     "column": 19,
+     "endLine": 7,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

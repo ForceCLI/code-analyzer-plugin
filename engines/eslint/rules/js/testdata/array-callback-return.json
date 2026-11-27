@@ -1,0 +1,4624 @@
+{
+ "rule": "array-callback-return",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "foo.every(function(){}())",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.every(function(){ return function() { return true; }; }())",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.every(function(){ return function() { return; }; })",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.forEach(bar || function(x) { var a=0; })",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.forEach(bar || function(x) { return a; })",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.forEach(function() {return function() { var a = 0;}}())",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.forEach(function(x) { var a=0; })",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.forEach(function(x) { return a;})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.forEach(function(x) { return; })",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.forEach(function(x) { if (a === b) { return;} var a=0; })",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.forEach(function(x) { if (a === b) { return x;} var a=0; })",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.bar().forEach(function(x) { return; })",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "[\"foo\",\"bar\",\"baz\"].forEach(function(x) { return x; })",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.forEach(x => { var a=0; })",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.forEach(x => { if (a === b) { return;} var a=0; })",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.forEach(x => x)",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.forEach(val => y += val)",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.map(async function(){})",
+   "options": [],
+   "ecmaVersion": 8,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.map(async () => {})",
+   "options": [],
+   "ecmaVersion": 8,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.map(function* () {})",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Array.from(x, function() { return true; })",
+   "options": [
+    {
+     "allowImplicit": false
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Int32Array.from(x, function() { return true; })",
+   "options": [
+    {
+     "allowImplicit": false
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.every(function() { return true; })",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.filter(function() { return true; })",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.find(function() { return true; })",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.findIndex(function() { return true; })",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.findLast(function() { return true; })",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.findLastIndex(function() { return true; })",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.flatMap(function() { return true; })",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.forEach(function() { return; })",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.map(function() { return true; })",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.reduce(function() { return true; })",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.reduceRight(function() { return true; })",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.some(function() { return true; })",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.sort(function() { return 0; })",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.toSorted(function() { return 0; })",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.every(() => { return true; })",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.every(function() { if (a) return true; else return false; })",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.every(function() { switch (a) { case 0: bar(); default: return true; } })",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.every(function() { try { bar(); return true; } catch (err) { return false; } })",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.every(function() { try { bar(); } finally { return true; } })",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Array.from(x, function() { return; })",
+   "options": [
+    {
+     "allowImplicit": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Int32Array.from(x, function() { return; })",
+   "options": [
+    {
+     "allowImplicit": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.every(function() { return; })",
+   "options": [
+    {
+     "allowImplicit": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.filter(function() { return; })",
+   "options": [
+    {
+     "allowImplicit": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.find(function() { return; })",
+   "options": [
+    {
+     "allowImplicit": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.findIndex(function() { return; })",
+   "options": [
+    {
+     "allowImplicit": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.findLast(function() { return; })",
+   "options": [
+    {
+     "allowImplicit": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.findLastIndex(function() { return; })",
+   "options": [
+    {
+     "allowImplicit": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.flatMap(function() { return; })",
+   "options": [
+    {
+     "allowImplicit": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.forEach(function() { return; })",
+   "options": [
+    {
+     "allowImplicit": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.map(function() { return; })",
+   "options": [
+    {
+     "allowImplicit": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.reduce(function() { return; })",
+   "options": [
+    {
+     "allowImplicit": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.reduceRight(function() { return; })",
+   "options": [
+    {
+     "allowImplicit": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.some(function() { return; })",
+   "options": [
+    {
+     "allowImplicit": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.sort(function() { return; })",
+   "options": [
+    {
+     "allowImplicit": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.toSorted(function() { return; })",
+   "options": [
+    {
+     "allowImplicit": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.every(() => { return; })",
+   "options": [
+    {
+     "allowImplicit": true
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.every(function() { if (a) return; else return a; })",
+   "options": [
+    {
+     "allowImplicit": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.every(function() { switch (a) { case 0: bar(); default: return; } })",
+   "options": [
+    {
+     "allowImplicit": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.every(function() { try { bar(); return; } catch (err) { return; } })",
+   "options": [
+    {
+     "allowImplicit": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.every(function() { try { bar(); } finally { return; } })",
+   "options": [
+    {
+     "allowImplicit": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.forEach(function(x) { return; })",
+   "options": [
+    {
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.forEach(function(x) { var a=0; })",
+   "options": [
+    {
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.forEach(function(x) { if (a === b) { return;} var a=0; })",
+   "options": [
+    {
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.forEach(function() {return function() { if (a == b) { return; }}}())",
+   "options": [
+    {
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.forEach(x => { var a=0; })",
+   "options": [
+    {
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.forEach(x => { if (a === b) { return;} var a=0; })",
+   "options": [
+    {
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.forEach(x => { x })",
+   "options": [
+    {
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.forEach(bar || function(x) { return; })",
+   "options": [
+    {
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Array.from(x, function() { return true; })",
+   "options": [
+    {
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Int32Array.from(x, function() { return true; })",
+   "options": [
+    {
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.every(() => { return true; })",
+   "options": [
+    {
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.every(function() { if (a) return 1; else return a; })",
+   "options": [
+    {
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.every(function() { switch (a) { case 0: return bar(); default: return a; } })",
+   "options": [
+    {
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.every(function() { try { bar(); return 1; } catch (err) { return err; } })",
+   "options": [
+    {
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.every(function() { try { bar(); } finally { return 1; } })",
+   "options": [
+    {
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.every(function() { return; })",
+   "options": [
+    {
+     "allowImplicit": true,
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.forEach((x) => void x)",
+   "options": [
+    {
+     "checkForEach": true,
+     "allowVoid": true
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.forEach((x) => void bar(x))",
+   "options": [
+    {
+     "checkForEach": true,
+     "allowVoid": true
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.forEach(function (x) { return void bar(x); })",
+   "options": [
+    {
+     "checkForEach": true,
+     "allowVoid": true
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.forEach((x) => { return void bar(x); })",
+   "options": [
+    {
+     "checkForEach": true,
+     "allowVoid": true
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.forEach((x) => { if (a === b) { return void a; } bar(x) })",
+   "options": [
+    {
+     "checkForEach": true,
+     "allowVoid": true
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Arrow.from(x, function() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.abc(function() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "every(function() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo[every](function() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var every = function() {}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo[`${every}`](function() {})",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.every(() => true)",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "Array.from(x, function() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.from() expects a return value from function.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Array.from(x, function foo() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.from() expects a return value from function 'foo'.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Int32Array.from(x, function() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.from() expects a return value from function.",
+     "line": 1,
+     "column": 20,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Int32Array.from(x, function foo() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.from() expects a return value from function 'foo'.",
+     "line": 1,
+     "column": 20,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.every(function() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.every() expects a return value from function.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.every(function foo() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.every() expects a return value from function 'foo'.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.filter(function() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.filter() expects a return value from function.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.filter(function foo() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.filter() expects a return value from function 'foo'.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.find(function() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.find() expects a return value from function.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.find(function foo() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.find() expects a return value from function 'foo'.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.findLast(function() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.findLast() expects a return value from function.",
+     "line": 1,
+     "column": 14,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.findLast(function foo() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.findLast() expects a return value from function 'foo'.",
+     "line": 1,
+     "column": 14,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.findIndex(function() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.findIndex() expects a return value from function.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.findIndex(function foo() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.findIndex() expects a return value from function 'foo'.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.findLastIndex(function() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.findLastIndex() expects a return value from function.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.findLastIndex(function foo() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.findLastIndex() expects a return value from function 'foo'.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.flatMap(function() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.flatMap() expects a return value from function.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.flatMap(function foo() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.flatMap() expects a return value from function 'foo'.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.map(function() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.map() expects a return value from function.",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.map(function foo() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.map() expects a return value from function 'foo'.",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.reduce(function() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.reduce() expects a return value from function.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.reduce(function foo() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.reduce() expects a return value from function 'foo'.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.reduceRight(function() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.reduceRight() expects a return value from function.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.reduceRight(function foo() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.reduceRight() expects a return value from function 'foo'.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.some(function() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.some() expects a return value from function.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.some(function foo() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.some() expects a return value from function 'foo'.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.sort(function() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.sort() expects a return value from function.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.sort(function foo() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.sort() expects a return value from function 'foo'.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.toSorted(function() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.toSorted() expects a return value from function.",
+     "line": 1,
+     "column": 14,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.toSorted(function foo() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.toSorted() expects a return value from function 'foo'.",
+     "line": 1,
+     "column": 14,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.bar.baz.every(function() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.every() expects a return value from function.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.bar.baz.every(function foo() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.every() expects a return value from function 'foo'.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo[\"every\"](function() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.every() expects a return value from function.",
+     "line": 1,
+     "column": 14,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo[\"every\"](function foo() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.every() expects a return value from function 'foo'.",
+     "line": 1,
+     "column": 14,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo[`every`](function() {})",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.every() expects a return value from function.",
+     "line": 1,
+     "column": 14,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo[`every`](function foo() {})",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.every() expects a return value from function 'foo'.",
+     "line": 1,
+     "column": 14,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.every(() => {})",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.every() expects a return value from arrow function.",
+     "line": 1,
+     "column": 14,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.every(function() { if (a) return true; })",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.every() expects a value to be returned at the end of function.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.every(function cb() { if (a) return true; })",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.every() expects a value to be returned at the end of function 'cb'.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.every(function() { switch (a) { case 0: break; default: return true; } })",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.every() expects a value to be returned at the end of function.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.every(function foo() { switch (a) { case 0: break; default: return true; } })",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.every() expects a value to be returned at the end of function 'foo'.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.every(function() { try { bar(); } catch (err) { return true; } })",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.every() expects a value to be returned at the end of function.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.every(function foo() { try { bar(); } catch (err) { return true; } })",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.every() expects a value to be returned at the end of function 'foo'.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.every(function() { return; })",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.every() expects a return value from function.",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.every(function foo() { return; })",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.every() expects a return value from function 'foo'.",
+     "line": 1,
+     "column": 28,
+     "endLine": 1,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.every(function() { if (a) return; })",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.every() expects a value to be returned at the end of function.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.every() expects a return value from function.",
+     "line": 1,
+     "column": 31,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.every(function foo() { if (a) return; })",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.every() expects a value to be returned at the end of function 'foo'.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.every() expects a return value from function 'foo'.",
+     "line": 1,
+     "column": 35,
+     "endLine": 1,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.every(function() { if (a) return; else return; })",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.every() expects a return value from function.",
+     "line": 1,
+     "column": 31,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.every() expects a return value from function.",
+     "line": 1,
+     "column": 44,
+     "endLine": 1,
+     "endColumn": 51,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.every(function foo() { if (a) return; else return; })",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.every() expects a return value from function 'foo'.",
+     "line": 1,
+     "column": 35,
+     "endLine": 1,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.every() expects a return value from function 'foo'.",
+     "line": 1,
+     "column": 48,
+     "endLine": 1,
+     "endColumn": 55,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.every(cb || function() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.every() expects a return value from function.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.every(cb || function foo() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.every() expects a return value from function 'foo'.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.every(a ? function() {} : function() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.every() expects a return value from function.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.every() expects a return value from function.",
+     "line": 1,
+     "column": 31,
+     "endLine": 1,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.every(a ? function foo() {} : function bar() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.every() expects a return value from function 'foo'.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.every() expects a return value from function 'bar'.",
+     "line": 1,
+     "column": 35,
+     "endLine": 1,
+     "endColumn": 47,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.every(function(){ return function() {}; }())",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.every() expects a return value from function.",
+     "line": 1,
+     "column": 30,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.every(function(){ return function foo() {}; }())",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.every() expects a return value from function 'foo'.",
+     "line": 1,
+     "column": 30,
+     "endLine": 1,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.every(() => {})",
+   "options": [
+    {
+     "allowImplicit": false
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.every() expects a return value from arrow function.",
+     "line": 1,
+     "column": 14,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.every(() => {})",
+   "options": [
+    {
+     "allowImplicit": true
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.every() expects a return value from arrow function.",
+     "line": 1,
+     "column": 14,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Array.from(x, function() {})",
+   "options": [
+    {
+     "allowImplicit": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.from() expects a return value from function.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.every(function() {})",
+   "options": [
+    {
+     "allowImplicit": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.every() expects a return value from function.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.filter(function foo() {})",
+   "options": [
+    {
+     "allowImplicit": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.filter() expects a return value from function 'foo'.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.find(function foo() {})",
+   "options": [
+    {
+     "allowImplicit": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.find() expects a return value from function 'foo'.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.map(function() {})",
+   "options": [
+    {
+     "allowImplicit": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.map() expects a return value from function.",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.reduce(function() {})",
+   "options": [
+    {
+     "allowImplicit": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.reduce() expects a return value from function.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.reduceRight(function() {})",
+   "options": [
+    {
+     "allowImplicit": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.reduceRight() expects a return value from function.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.bar.baz.every(function foo() {})",
+   "options": [
+    {
+     "allowImplicit": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.every() expects a return value from function 'foo'.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.every(cb || function() {})",
+   "options": [
+    {
+     "allowImplicit": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.every() expects a return value from function.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "[\"foo\",\"bar\"].sort(function foo() {})",
+   "options": [
+    {
+     "allowImplicit": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.sort() expects a return value from function 'foo'.",
+     "line": 1,
+     "column": 20,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "[\"foo\",\"bar\"].toSorted(function foo() {})",
+   "options": [
+    {
+     "allowImplicit": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.toSorted() expects a return value from function 'foo'.",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.forEach(x => x)",
+   "options": [
+    {
+     "allowImplicit": true,
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.forEach() expects no useless return value from arrow function.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Wrap the expression in `{}`.",
+       "fix": {
+        "range": [
+         17,
+         18
+        ],
+        "text": "{x}"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.forEach(function(x) { if (a == b) {return x;}})",
+   "options": [
+    {
+     "allowImplicit": true,
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.forEach() expects no useless return value from function.",
+     "line": 1,
+     "column": 40,
+     "endLine": 1,
+     "endColumn": 49,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.forEach(function bar(x) { return x;})",
+   "options": [
+    {
+     "allowImplicit": true,
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.forEach() expects no useless return value from function 'bar'.",
+     "line": 1,
+     "column": 31,
+     "endLine": 1,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.forEach(x => x)",
+   "options": [
+    {
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.forEach() expects no useless return value from arrow function.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Wrap the expression in `{}`.",
+       "fix": {
+        "range": [
+         17,
+         18
+        ],
+        "text": "{x}"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.forEach(x => (x))",
+   "options": [
+    {
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.forEach() expects no useless return value from arrow function.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Wrap the expression in `{}`.",
+       "fix": {
+        "range": [
+         17,
+         20
+        ],
+        "text": "{(x)}"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.forEach(val => y += val)",
+   "options": [
+    {
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.forEach() expects no useless return value from arrow function.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Wrap the expression in `{}`.",
+       "fix": {
+        "range": [
+         19,
+         27
+        ],
+        "text": "{y += val}"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "[\"foo\",\"bar\"].forEach(x => ++x)",
+   "options": [
+    {
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.forEach() expects no useless return value from arrow function.",
+     "line": 1,
+     "column": 25,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Wrap the expression in `{}`.",
+       "fix": {
+        "range": [
+         27,
+         30
+        ],
+        "text": "{++x}"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.bar().forEach(x => x === y)",
+   "options": [
+    {
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.forEach() expects no useless return value from arrow function.",
+     "line": 1,
+     "column": 21,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Wrap the expression in `{}`.",
+       "fix": {
+        "range": [
+         23,
+         30
+        ],
+        "text": "{x === y}"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.forEach(function() {return function() { if (a == b) { return a; }}}())",
+   "options": [
+    {
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.forEach() expects no useless return value from function.",
+     "line": 1,
+     "column": 59,
+     "endLine": 1,
+     "endColumn": 68,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.forEach(function(x) { if (a == b) {return x;}})",
+   "options": [
+    {
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.forEach() expects no useless return value from function.",
+     "line": 1,
+     "column": 40,
+     "endLine": 1,
+     "endColumn": 49,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.forEach(function(x) { if (a == b) {return undefined;}})",
+   "options": [
+    {
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.forEach() expects no useless return value from function.",
+     "line": 1,
+     "column": 40,
+     "endLine": 1,
+     "endColumn": 57,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.forEach(function bar(x) { return x;})",
+   "options": [
+    {
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.forEach() expects no useless return value from function 'bar'.",
+     "line": 1,
+     "column": 31,
+     "endLine": 1,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.bar().forEach(function bar(x) { return x;})",
+   "options": [
+    {
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.forEach() expects no useless return value from function 'bar'.",
+     "line": 1,
+     "column": 37,
+     "endLine": 1,
+     "endColumn": 46,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "[\"foo\",\"bar\"].forEach(function bar(x) { return x;})",
+   "options": [
+    {
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.forEach() expects no useless return value from function 'bar'.",
+     "line": 1,
+     "column": 41,
+     "endLine": 1,
+     "endColumn": 50,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.forEach((x) => { return x;})",
+   "options": [
+    {
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.forEach() expects no useless return value from arrow function.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Array.from(x, function() {})",
+   "options": [
+    {
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.from() expects a return value from function.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.every(function() {})",
+   "options": [
+    {
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.every() expects a return value from function.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.filter(function foo() {})",
+   "options": [
+    {
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.filter() expects a return value from function 'foo'.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.filter(function foo() { return; })",
+   "options": [
+    {
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.filter() expects a return value from function 'foo'.",
+     "line": 1,
+     "column": 29,
+     "endLine": 1,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.every(cb || function() {})",
+   "options": [
+    {
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.every() expects a return value from function.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.forEach((x) => void x)",
+   "options": [
+    {
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.forEach() expects no useless return value from arrow function.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Wrap the expression in `{}`.",
+       "fix": {
+        "range": [
+         19,
+         25
+        ],
+        "text": "{void x}"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.forEach((x) => void bar(x))",
+   "options": [
+    {
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.forEach() expects no useless return value from arrow function.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Wrap the expression in `{}`.",
+       "fix": {
+        "range": [
+         19,
+         30
+        ],
+        "text": "{void bar(x)}"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.forEach((x) => { return void bar(x); })",
+   "options": [
+    {
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.forEach() expects no useless return value from arrow function.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.forEach((x) => { if (a === b) { return void a; } bar(x) })",
+   "options": [
+    {
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.forEach() expects no useless return value from arrow function.",
+     "line": 1,
+     "column": 37,
+     "endLine": 1,
+     "endColumn": 51,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.forEach(x => x)",
+   "options": [
+    {
+     "checkForEach": true,
+     "allowVoid": true
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.forEach() expects no useless return value from arrow function.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Wrap the expression in `{}`.",
+       "fix": {
+        "range": [
+         17,
+         18
+        ],
+        "text": "{x}"
+       }
+      },
+      {
+       "desc": "Prepend `void` to the expression.",
+       "fix": {
+        "range": [
+         17,
+         18
+        ],
+        "text": "void x"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.forEach(x => !x)",
+   "options": [
+    {
+     "checkForEach": true,
+     "allowVoid": true
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.forEach() expects no useless return value from arrow function.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Wrap the expression in `{}`.",
+       "fix": {
+        "range": [
+         17,
+         19
+        ],
+        "text": "{!x}"
+       }
+      },
+      {
+       "desc": "Prepend `void` to the expression.",
+       "fix": {
+        "range": [
+         17,
+         19
+        ],
+        "text": "void !x"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.forEach(x => (x))",
+   "options": [
+    {
+     "checkForEach": true,
+     "allowVoid": true
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.forEach() expects no useless return value from arrow function.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Wrap the expression in `{}`.",
+       "fix": {
+        "range": [
+         17,
+         20
+        ],
+        "text": "{(x)}"
+       }
+      },
+      {
+       "desc": "Prepend `void` to the expression.",
+       "fix": {
+        "range": [
+         17,
+         19
+        ],
+        "text": "void (x"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.forEach((x) => { return x; })",
+   "options": [
+    {
+     "checkForEach": true,
+     "allowVoid": true
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.forEach() expects no useless return value from arrow function.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Prepend `void` to the expression.",
+       "fix": {
+        "range": [
+         28,
+         29
+        ],
+        "text": "void x"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.forEach((x) => { return !x; })",
+   "options": [
+    {
+     "checkForEach": true,
+     "allowVoid": true
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.forEach() expects no useless return value from arrow function.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Prepend `void` to the expression.",
+       "fix": {
+        "range": [
+         28,
+         30
+        ],
+        "text": "void !x"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.forEach((x) => { return(x); })",
+   "options": [
+    {
+     "checkForEach": true,
+     "allowVoid": true
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.forEach() expects no useless return value from arrow function.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Prepend `void` to the expression.",
+       "fix": {
+        "range": [
+         27,
+         29
+        ],
+        "text": " void (x"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.forEach((x) => { return (x + 1); })",
+   "options": [
+    {
+     "checkForEach": true,
+     "allowVoid": true
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.forEach() expects no useless return value from arrow function.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Prepend `void` to the expression.",
+       "fix": {
+        "range": [
+         28,
+         34
+        ],
+        "text": "void (x + 1"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.forEach((x) => { if (a === b) { return x; } })",
+   "options": [
+    {
+     "checkForEach": true,
+     "allowVoid": true
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.forEach() expects no useless return value from arrow function.",
+     "line": 1,
+     "column": 37,
+     "endLine": 1,
+     "endColumn": 46,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Prepend `void` to the expression.",
+       "fix": {
+        "range": [
+         43,
+         44
+        ],
+        "text": "void x"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.forEach((x) => { if (a === b) { return !x; } })",
+   "options": [
+    {
+     "checkForEach": true,
+     "allowVoid": true
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.forEach() expects no useless return value from arrow function.",
+     "line": 1,
+     "column": 37,
+     "endLine": 1,
+     "endColumn": 47,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Prepend `void` to the expression.",
+       "fix": {
+        "range": [
+         43,
+         45
+        ],
+        "text": "void !x"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.forEach((x) => { if (a === b) { return (x + a); } })",
+   "options": [
+    {
+     "checkForEach": true,
+     "allowVoid": true
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.forEach() expects no useless return value from arrow function.",
+     "line": 1,
+     "column": 37,
+     "endLine": 1,
+     "endColumn": 52,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Prepend `void` to the expression.",
+       "fix": {
+        "range": [
+         43,
+         49
+        ],
+        "text": "void (x + a"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.filter(bar => { baz(); } )",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.filter() expects a return value from arrow function.",
+     "line": 1,
+     "column": 16,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.filter(\n() => {} )",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.filter() expects a return value from arrow function.",
+     "line": 2,
+     "column": 4,
+     "endLine": 2,
+     "endColumn": 6,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.filter(bar || ((baz) => {}) )",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.filter() expects a return value from arrow function.",
+     "line": 1,
+     "column": 26,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.filter(bar => { return; })",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.filter() expects a return value from arrow function.",
+     "line": 1,
+     "column": 21,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Array.from(foo, bar => { bar })",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.from() expects a return value from arrow function.",
+     "line": 1,
+     "column": 21,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.forEach(bar => bar)",
+   "options": [
+    {
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.forEach() expects no useless return value from arrow function.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Wrap the expression in `{}`.",
+       "fix": {
+        "range": [
+         19,
+         22
+        ],
+        "text": "{bar}"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.forEach((function () { return (bar) => bar; })())",
+   "options": [
+    {
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.forEach() expects no useless return value from arrow function.",
+     "line": 1,
+     "column": 41,
+     "endLine": 1,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Wrap the expression in `{}`.",
+       "fix": {
+        "range": [
+         43,
+         46
+        ],
+        "text": "{bar}"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.forEach((() => {\n return bar => bar; })())",
+   "options": [
+    {
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.forEach() expects no useless return value from arrow function.",
+     "line": 2,
+     "column": 13,
+     "endLine": 2,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Wrap the expression in `{}`.",
+       "fix": {
+        "range": [
+         36,
+         39
+        ],
+        "text": "{bar}"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.forEach((bar) => { if (bar) { return; } else { return bar ; } })",
+   "options": [
+    {
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.forEach() expects no useless return value from arrow function.",
+     "line": 1,
+     "column": 52,
+     "endLine": 1,
+     "endColumn": 64,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.filter(function(){})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.filter() expects a return value from function.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.filter(function (){})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.filter() expects a return value from function.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.filter(function\n(){})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.filter() expects a return value from function.",
+     "line": 1,
+     "column": 12,
+     "endLine": 2,
+     "endColumn": 1,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.filter(function bar(){})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.filter() expects a return value from function 'bar'.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.filter(function bar  (){})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.filter() expects a return value from function 'bar'.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.filter(function\n bar() {})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.filter() expects a return value from function 'bar'.",
+     "line": 1,
+     "column": 12,
+     "endLine": 2,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Array.from(foo, function bar(){})",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.from() expects a return value from function 'bar'.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Array.from(foo, bar ? function (){} : baz)",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.from() expects a return value from function.",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.filter(function bar() { return \n })",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.filter() expects a return value from function 'bar'.",
+     "line": 1,
+     "column": 29,
+     "endLine": 1,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.forEach(function () { \nif (baz) return bar\nelse return\n })",
+   "options": [
+    {
+     "checkForEach": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.forEach() expects no useless return value from function.",
+     "line": 2,
+     "column": 10,
+     "endLine": 2,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo?.filter(() => { console.log('hello') })",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.filter() expects a return value from arrow function.",
+     "line": 1,
+     "column": 16,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "(foo?.filter)(() => { console.log('hello') })",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.filter() expects a return value from arrow function.",
+     "line": 1,
+     "column": 18,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Array?.from([], () => { console.log('hello') })",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.from() expects a return value from arrow function.",
+     "line": 1,
+     "column": 20,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "(Array?.from)([], () => { console.log('hello') })",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.from() expects a return value from arrow function.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo?.filter((function() { return () => { console.log('hello') } })?.())",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "array-callback-return",
+     "fatal": false,
+     "message": "Array.prototype.filter() expects a return value from arrow function.",
+     "line": 1,
+     "column": 37,
+     "endLine": 1,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

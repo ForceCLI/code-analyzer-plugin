@@ -1,0 +1,98 @@
+{
+ "rule": "@lwc/lwc/no-deprecated",
+ "skipped": 14,
+ "cases": [
+  {
+   "valid": true,
+   "code": "class Component {\n                    static observedAttributes = [];\n                }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class Component {\n                    static get observedAttributes() {\n                        return [];\n                    }\n                }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { LightningElement } from 'lwc';\n                export default class extends LightningElement {\n                    observedAttributes;\n                }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { LightningElement } from 'lwc';\n                export default class extends LightningElement {\n                    attributeChangedCallback;\n                }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { LightningElement } from 'lwc';\n                export default class extends LightningElement {\n                    static observedAttributes = [];\n                }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-deprecated",
+     "fatal": false,
+     "message": "\"observedAttributes\" has been deprecated. Use getter/setter on the global HTML attributes to observe attribute changes.",
+     "line": 2,
+     "column": 32,
+     "endLine": 4,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { LightningElement } from 'lwc';\n                export default class extends LightningElement {\n                    static get observedAttributes() {\n                        return [];\n                    }\n                }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-deprecated",
+     "fatal": false,
+     "message": "\"observedAttributes\" has been deprecated. Use getter/setter on the global HTML attributes to observe attribute changes.",
+     "line": 2,
+     "column": 32,
+     "endLine": 6,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { LightningElement } from 'lwc';\n                export default class extends LightningElement {\n                    attributeChangedCallback(name, prev, next) {}\n                }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-deprecated",
+     "fatal": false,
+     "message": "\"attributeChangedCallback\" has been deprecated. Use getter/setter on the global HTML attributes to observe attribute changes.",
+     "line": 2,
+     "column": 32,
+     "endLine": 4,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

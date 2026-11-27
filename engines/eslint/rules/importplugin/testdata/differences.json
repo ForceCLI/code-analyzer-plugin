@@ -1,0 +1,62 @@
+[
+ {
+  "file": "testdata/extra/export.json",
+  "code": "export * from './port-cases/a';",
+  "difference": "export * cycle: upstream exceeds the call stack (RangeError); the port treats a module already being visited as contributing no names",
+  "messages": []
+ },
+ {
+  "file": "testdata/extra/named.json",
+  "code": "import { zz } from './port-cases/a';",
+  "difference": "export * cycle: upstream exceeds the call stack (RangeError); the port treats a module already being visited as not exporting the name",
+  "messages": [
+   {
+    "ruleId": "import/named",
+    "fatal": false,
+    "message": "zz not found in './port-cases/a'",
+    "line": 1,
+    "column": 10,
+    "endLine": 1,
+    "endColumn": 12,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "testdata/extra/named.json",
+  "code": "const { a } = require();",
+  "difference": "require() without arguments: upstream reads the value of the missing argument and throws; the port ignores the call",
+  "messages": []
+ },
+ {
+  "file": "testdata/extra/namespace.json",
+  "code": "import * as ns from './port-cases/dyn'; import * as cycle from './port-cases/a';",
+  "difference": "export * cycle: upstream exceeds the call stack (RangeError); the port counts each module of the cycle once",
+  "messages": [
+   {
+    "ruleId": "import/namespace",
+    "fatal": false,
+    "message": "No exported names found in module './port-cases/dyn'.",
+    "line": 1,
+    "column": 8,
+    "endLine": 1,
+    "endColumn": 15,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "testdata/extra/namespace.json",
+  "code": "import * as ns from './port-cases/reexport-missing'; const { nope, x } = ns; ns.nope.y;",
+  "difference": "a namespace member that is re-exported but not exported by its source: upstream reads .namespace of undefined and throws; the port stops at that member without a report, as the rule's MemberExpression listener does",
+  "messages": []
+ },
+ {
+  "file": "testdata/extra/export.json",
+  "code": "export * from './b';\nexport const a = 1;\n",
+  "difference": "export * cycle through the linted module: upstream exceeds the call stack (RangeError); the port counts the linted module as visited, so its own exports do not come back as conflicts",
+  "messages": []
+ }
+]

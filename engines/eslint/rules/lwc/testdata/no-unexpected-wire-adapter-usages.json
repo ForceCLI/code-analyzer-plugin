@@ -1,0 +1,449 @@
+{
+ "rule": "@lwc/lwc/no-unexpected-wire-adapter-usages",
+ "skipped": 35,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import { wire } from 'lwc';\n            import { getFoo } from 'adapter';\n\n            class Test {\n                @wire(getFoo)\n                wiredProp;\n            }",
+   "options": [
+    {
+     "adapters": [
+      {
+       "module": "adapter",
+       "identifier": "getFoo"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { wire } from 'lwc';\n            import { getFoo as getBar } from 'adapter';\n\n            class Test {\n                @wire(getBar)\n                wiredProp;\n            }",
+   "options": [
+    {
+     "adapters": [
+      {
+       "module": "adapter",
+       "identifier": "getFoo"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { wire } from 'lwc';\n            import getFoo from 'adapter';\n\n            class Test {\n                @wire(getFoo)\n                wiredProp;\n            }",
+   "options": [
+    {
+     "adapters": [
+      {
+       "module": "adapter",
+       "identifier": "default"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { getBar } from 'adapter';\n            getBar();",
+   "options": [
+    {
+     "adapters": [
+      {
+       "module": "adapter",
+       "identifier": "getFoo"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as adapters from 'adapter';\n            adapters.getFoo();",
+   "options": [
+    {
+     "adapters": [
+      {
+       "module": "adapter",
+       "identifier": "getFoo"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { wire } from 'lwc';\n            import { apexMethod } from '@salesforce/apex/Namespace.Classname.apexMethodReference';\n\n            class Test {\n                @wire(apexMethod)\n                wiredProp;\n            }",
+   "options": [
+    {
+     "adapters": [
+      {
+       "module": "@salesforce/apex/*",
+       "identifier": "*"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { wire } from 'lwc';\n            import { apexMethod } from '@salesforce/apex/Namespace.Classname.apexMethodReference';\n\n            class Test {\n                @wire(apexMethod)\n                wiredProp;\n            }",
+   "options": [
+    {
+     "adapters": [
+      {
+       "module": "@salesforce/apex/*",
+       "identifier": "default"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { wire } from 'lwc';\n            import startRequest from '@salesforce/apex/Continuation/SampleContinuationClass.startRequest';\n            startRequest();\n\n            class Test {\n                @wire(startRequest) wiredProp;\n            }",
+   "options": [
+    {
+     "adapters": [
+      {
+       "module": "@salesforce/apex/*",
+       "identifier": "*"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { wire } from 'lwc';\n            import { getCartSummary } from '@salesforce/commerce/cartApiInternal';\n            getCartSummary();\n\n            class Test {\n                @wire(getCartSummary)\n                wiredProp;\n            }",
+   "options": [
+    {
+     "adapters": [
+      {
+       "module": "@salesforce/commerce/*Api!(Internal)",
+       "identifier": "*"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { getFoo } from 'adapter';\n            getFoo();",
+   "options": [
+    {
+     "adapters": [
+      {
+       "module": "adapter",
+       "identifier": "getFoo"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-unexpected-wire-adapter-usages",
+     "fatal": false,
+     "message": "\"getFoo\" is a wire adapter and can only be used via the @wire decorator.",
+     "line": 2,
+     "column": 13,
+     "endLine": 2,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { getFoo } from 'adapter';\n            const getBar = getFoo;",
+   "options": [
+    {
+     "adapters": [
+      {
+       "module": "adapter",
+       "identifier": "getFoo"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-unexpected-wire-adapter-usages",
+     "fatal": false,
+     "message": "\"getFoo\" is a wire adapter and can only be used via the @wire decorator.",
+     "line": 2,
+     "column": 28,
+     "endLine": 2,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { getFoo } from 'adapter';\n            wire(getFoo);",
+   "options": [
+    {
+     "adapters": [
+      {
+       "module": "adapter",
+       "identifier": "getFoo"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-unexpected-wire-adapter-usages",
+     "fatal": false,
+     "message": "\"getFoo\" is a wire adapter and can only be used via the @wire decorator.",
+     "line": 2,
+     "column": 18,
+     "endLine": 2,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { getFoo } from 'adapter';\n            new getFoo();",
+   "options": [
+    {
+     "adapters": [
+      {
+       "module": "adapter",
+       "identifier": "getFoo"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-unexpected-wire-adapter-usages",
+     "fatal": false,
+     "message": "\"getFoo\" is a wire adapter and can only be used via the @wire decorator.",
+     "line": 2,
+     "column": 17,
+     "endLine": 2,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { getFoo } from 'adapter';\n            getFoo.call();",
+   "options": [
+    {
+     "adapters": [
+      {
+       "module": "adapter",
+       "identifier": "getFoo"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-unexpected-wire-adapter-usages",
+     "fatal": false,
+     "message": "\"getFoo\" is a wire adapter and can only be used via the @wire decorator.",
+     "line": 2,
+     "column": 13,
+     "endLine": 2,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { wire } from 'lwc';\n            import { getFoo } from 'adapter';\n\n            class Test {\n                @wire({}, getFoo)\n                wiredProp;\n            }",
+   "options": [
+    {
+     "adapters": [
+      {
+       "module": "adapter",
+       "identifier": "getFoo"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-unexpected-wire-adapter-usages",
+     "fatal": false,
+     "message": "\"getFoo\" is a wire adapter and can only be used via the @wire decorator.",
+     "line": 5,
+     "column": 27,
+     "endLine": 5,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { wire } from 'lwc';\n            import { fooMethod } from '@salesforce/apex/Foo.Namespace';\n\n            class Test {\n                @wire(fooMethod)\n                wiredValue;\n\n                aMethod() {\n                    fooMethod();\n                }\n            }",
+   "options": [
+    {
+     "adapters": [
+      {
+       "module": "@salesforce/apex/Foo.Namespace",
+       "identifier": "*"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-unexpected-wire-adapter-usages",
+     "fatal": false,
+     "message": "\"fooMethod\" is a wire adapter and can only be used via the @wire decorator.",
+     "line": 9,
+     "column": 21,
+     "endLine": 9,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { wire } from 'lwc';\n            import startRequest from '@salesforce/apex/Continuation/SampleContinuationClass.startRequest';\n            startRequest();\n\n            class Test {\n                @wire(startRequest) wiredProp;\n            }",
+   "options": [
+    {
+     "adapters": [
+      {
+       "module": "@salesforce/apex/**",
+       "identifier": "*"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-unexpected-wire-adapter-usages",
+     "fatal": false,
+     "message": "\"startRequest\" is a wire adapter and can only be used via the @wire decorator.",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { wire } from 'lwc';\n            import startRequest from '@salesforce/apexContinuation/SampleContinuationClass.startRequest';\n            startRequest();\n\n            class Test {\n                @wire(startRequest) wiredProp;\n            }",
+   "options": [
+    {
+     "adapters": [
+      {
+       "module": "@salesforce/apex*/*",
+       "identifier": "*"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-unexpected-wire-adapter-usages",
+     "fatal": false,
+     "message": "\"startRequest\" is a wire adapter and can only be used via the @wire decorator.",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { wire } from 'lwc';\n            import { getCartSummary } from '@salesforce/commerce/cartApi';\n            getCartSummary();\n\n            class Test {\n                @wire(getCartSummary)\n                wiredProp;\n            }",
+   "options": [
+    {
+     "adapters": [
+      {
+       "module": "@salesforce/commerce/*Api!(Internal)",
+       "identifier": "*"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-unexpected-wire-adapter-usages",
+     "fatal": false,
+     "message": "\"getCartSummary\" is a wire adapter and can only be used via the @wire decorator.",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

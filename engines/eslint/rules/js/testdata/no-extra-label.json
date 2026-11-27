@@ -1,0 +1,698 @@
+{
+ "rule": "no-extra-label",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "A: break A;",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "A: { if (a) break A; }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "A: { while (b) { break A; } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "A: { switch (b) { case 0: break A; } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "A: while (a) { while (b) { break; } break; }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "A: while (a) { while (b) { break A; } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "A: while (a) { while (b) { continue A; } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "A: while (a) { switch (b) { case 0: break A; } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "A: while (a) { switch (b) { case 0: continue A; } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "A: switch (a) { case 0: while (b) { break A; } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "A: switch (a) { case 0: switch (b) { case 0: break A; } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "A: for (;;) { while (b) { break A; } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "A: do { switch (b) { case 0: break A; break; } } while (a);",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "A: for (a in obj) { while (b) { break A; } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "A: for (a of ary) { switch (b) { case 0: break A; } }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "A: while (a) break A;",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-label",
+     "fatal": false,
+     "message": "This label 'A' is unnecessary.",
+     "line": 1,
+     "column": 20,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": {
+      "range": [
+       18,
+       20
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: while (a) { B: { continue A; } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-label",
+     "fatal": false,
+     "message": "This label 'A' is unnecessary.",
+     "line": 1,
+     "column": 30,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       28,
+       30
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "X: while (x) { A: while (a) { B: { break A; break B; continue X; } } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-label",
+     "fatal": false,
+     "message": "This label 'A' is unnecessary.",
+     "line": 1,
+     "column": 42,
+     "endLine": 1,
+     "endColumn": 43,
+     "fix": {
+      "range": [
+       40,
+       42
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: do { break A; } while (a);",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-label",
+     "fatal": false,
+     "message": "This label 'A' is unnecessary.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": {
+      "range": [
+       13,
+       15
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: for (;;) { break A; }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-label",
+     "fatal": false,
+     "message": "This label 'A' is unnecessary.",
+     "line": 1,
+     "column": 21,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       19,
+       21
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: for (a in obj) { break A; }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-label",
+     "fatal": false,
+     "message": "This label 'A' is unnecessary.",
+     "line": 1,
+     "column": 27,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       25,
+       27
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: for (a of ary) { break A; }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-label",
+     "fatal": false,
+     "message": "This label 'A' is unnecessary.",
+     "line": 1,
+     "column": 27,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       25,
+       27
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: switch (a) { case 0: break A; }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-label",
+     "fatal": false,
+     "message": "This label 'A' is unnecessary.",
+     "line": 1,
+     "column": 31,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": {
+      "range": [
+       29,
+       31
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "X: while (x) { A: switch (a) { case 0: break A; } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-label",
+     "fatal": false,
+     "message": "This label 'A' is unnecessary.",
+     "line": 1,
+     "column": 46,
+     "endLine": 1,
+     "endColumn": 47,
+     "fix": {
+      "range": [
+       44,
+       46
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "X: switch (a) { case 0: A: while (b) break A; }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-label",
+     "fatal": false,
+     "message": "This label 'A' is unnecessary.",
+     "line": 1,
+     "column": 44,
+     "endLine": 1,
+     "endColumn": 45,
+     "fix": {
+      "range": [
+       42,
+       44
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "                A: while (true) {\n                    break A;\n                    while (true) {\n                        break A;\n                    }\n                }\n            ",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-label",
+     "fatal": false,
+     "message": "This label 'A' is unnecessary.",
+     "line": 2,
+     "column": 27,
+     "endLine": 2,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       59,
+       61
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: while(true) { /*comment*/break A; }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-label",
+     "fatal": false,
+     "message": "This label 'A' is unnecessary.",
+     "line": 1,
+     "column": 35,
+     "endLine": 1,
+     "endColumn": 36,
+     "fix": {
+      "range": [
+       33,
+       35
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: while(true) { break/**/ A; }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-label",
+     "fatal": false,
+     "message": "This label 'A' is unnecessary.",
+     "line": 1,
+     "column": 28,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: while(true) { continue /**/ A; }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-label",
+     "fatal": false,
+     "message": "This label 'A' is unnecessary.",
+     "line": 1,
+     "column": 32,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: while(true) { break /**/A; }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-label",
+     "fatal": false,
+     "message": "This label 'A' is unnecessary.",
+     "line": 1,
+     "column": 28,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: while(true) { continue/**/A; }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-label",
+     "fatal": false,
+     "message": "This label 'A' is unnecessary.",
+     "line": 1,
+     "column": 30,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: while(true) { continue A/*comment*/; }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-label",
+     "fatal": false,
+     "message": "This label 'A' is unnecessary.",
+     "line": 1,
+     "column": 27,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       25,
+       27
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: while(true) { break A//comment\n }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-label",
+     "fatal": false,
+     "message": "This label 'A' is unnecessary.",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": {
+      "range": [
+       22,
+       24
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: while(true) { break A/*comment*/\nfoo() }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-label",
+     "fatal": false,
+     "message": "This label 'A' is unnecessary.",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": {
+      "range": [
+       22,
+       24
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

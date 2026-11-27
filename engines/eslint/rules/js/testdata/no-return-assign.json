@@ -1,0 +1,550 @@
+{
+ "rule": "no-return-assign",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "module.exports = {'a': 1};",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var result = a * b;",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function x() { var result = a * b; return result; }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function x() { return (result = a * b); }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function x() { var result = a * b; return result; }",
+   "options": [
+    "except-parens"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function x() { return (result = a * b); }",
+   "options": [
+    "except-parens"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function x() { var result = a * b; return result; }",
+   "options": [
+    "always"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function x() { return function y() { result = a * b }; }",
+   "options": [
+    "always"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "() => { return (result = a * b); }",
+   "options": [
+    "except-parens"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "() => (result = a * b)",
+   "options": [
+    "except-parens"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const foo = (a,b,c) => ((a = b), c)",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function foo(){\n            return (a = b)\n        }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function bar(){\n            return function foo(){\n                return (a = b) && c\n            }\n        }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const foo = (a) => (b) => (a = b)",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "function x() { return result = a * b; };",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-assign",
+     "fatal": false,
+     "message": "Return statement should not contain assignment.",
+     "line": 1,
+     "column": 16,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function x() { return (result) = (a * b); };",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-assign",
+     "fatal": false,
+     "message": "Return statement should not contain assignment.",
+     "line": 1,
+     "column": 16,
+     "endLine": 1,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function x() { return result = a * b; };",
+   "options": [
+    "except-parens"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-assign",
+     "fatal": false,
+     "message": "Return statement should not contain assignment.",
+     "line": 1,
+     "column": 16,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function x() { return (result) = (a * b); };",
+   "options": [
+    "except-parens"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-assign",
+     "fatal": false,
+     "message": "Return statement should not contain assignment.",
+     "line": 1,
+     "column": 16,
+     "endLine": 1,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "() => { return result = a * b; }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-assign",
+     "fatal": false,
+     "message": "Return statement should not contain assignment.",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "() => result = a * b",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-assign",
+     "fatal": false,
+     "message": "Arrow function should not return assignment.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function x() { return result = a * b; };",
+   "options": [
+    "always"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-assign",
+     "fatal": false,
+     "message": "Return statement should not contain assignment.",
+     "line": 1,
+     "column": 16,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function x() { return (result = a * b); };",
+   "options": [
+    "always"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-assign",
+     "fatal": false,
+     "message": "Return statement should not contain assignment.",
+     "line": 1,
+     "column": 16,
+     "endLine": 1,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function x() { return result || (result = a * b); };",
+   "options": [
+    "always"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-assign",
+     "fatal": false,
+     "message": "Return statement should not contain assignment.",
+     "line": 1,
+     "column": 16,
+     "endLine": 1,
+     "endColumn": 50,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function foo(){\n                return a = b\n            }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-assign",
+     "fatal": false,
+     "message": "Return statement should not contain assignment.",
+     "line": 2,
+     "column": 17,
+     "endLine": 2,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function doSomething() {\n                return foo = bar && foo > 0;\n            }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-assign",
+     "fatal": false,
+     "message": "Return statement should not contain assignment.",
+     "line": 2,
+     "column": 17,
+     "endLine": 2,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function doSomething() {\n                return foo = function(){\n                    return (bar = bar1)\n                }\n            }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-assign",
+     "fatal": false,
+     "message": "Return statement should not contain assignment.",
+     "line": 2,
+     "column": 17,
+     "endLine": 4,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function doSomething() {\n                return foo = () => a\n            }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-assign",
+     "fatal": false,
+     "message": "Return statement should not contain assignment.",
+     "line": 2,
+     "column": 17,
+     "endLine": 2,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function doSomething() {\n                return () => a = () => b\n            }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-assign",
+     "fatal": false,
+     "message": "Arrow function should not return assignment.",
+     "line": 2,
+     "column": 24,
+     "endLine": 2,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function foo(a){\n                return function bar(b){\n                    return a = b\n                }\n            }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-assign",
+     "fatal": false,
+     "message": "Return statement should not contain assignment.",
+     "line": 3,
+     "column": 21,
+     "endLine": 3,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const foo = (a) => (b) => a = b",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-assign",
+     "fatal": false,
+     "message": "Arrow function should not return assignment.",
+     "line": 1,
+     "column": 20,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

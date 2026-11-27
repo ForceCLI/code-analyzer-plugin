@@ -1,0 +1,32 @@
+package js
+
+// variableRules are the rules that track variables.
+var variableRules = map[string]CreateFunc{
+	"one-var":                         oneVar,
+	"no-unused-private-class-members": noUnusedPrivateClassMembers,
+	"no-unused-expressions":           noUnusedExpressions,
+	"no-underscore-dangle":            noUnderscoreDangle,
+	"no-lone-blocks":                  noLoneBlocks,
+	"id-length":                       idLength,
+	"camelcase":                       camelcase,
+	"id-denylist":                     idDenylist,
+	"id-match":                        idMatch,
+	"init-declarations":               initDeclarations,
+	"vars-on-top":                     varsOnTop,
+	"consistent-this":                 consistentThis,
+	"no-param-reassign":               noParamReassign,
+	"no-loop-func":                    noLoopFunc,
+	"no-unassigned-vars":              noUnassignedVars,
+	"no-implicit-globals":             noImplicitGlobals,
+	"no-restricted-globals":           noRestrictedGlobals,
+	"block-scoped-var":                blockScopedVar,
+	"no-label-var":                    noLabelVar,
+	"no-redeclare":                    noRedeclare,
+	"no-shadow":                       noShadow,
+	"no-undef-init":                   noUndefInit,
+	"no-undefined":                    noUndefined,
+	"no-unused-vars":                  noUnusedVars,
+	"no-use-before-define":            noUseBeforeDefine,
+	"no-var":                          noVar,
+	"prefer-const":                    preferConst,
+}

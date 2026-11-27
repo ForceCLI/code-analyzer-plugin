@@ -1,0 +1,945 @@
+{
+ "rule": "jest/no-done-callback",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "test(\"something\", () => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test(\"something\", async () => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test(\"something\", function() {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test.each``(\"something\", ({ a, b }) => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test.each()(\"something\", ({ a, b }) => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it.each()(\"something\", ({ a, b }) => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it.each([])(\"something\", (a, b) => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it.each``(\"something\", ({ a, b }) => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it.each([])(\"something\", (a, b) => { a(); b(); })",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it.each``(\"something\", ({ a, b }) => { a(); b(); })",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test(\"something\", async function () {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test(\"something\", someArg)",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "beforeEach(() => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "beforeAll(async () => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "afterAll(() => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "afterAll(async function () {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "afterAll(async function () {}, 5)",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "test(\"something\", (...args) => {args[0]();})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-done-callback",
+     "fatal": false,
+     "message": "Return a Promise instead of relying on callback parameter",
+     "line": 1,
+     "column": 20,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test(\"something\", done => {done();})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-done-callback",
+     "fatal": false,
+     "message": "Return a Promise instead of relying on callback parameter",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Wrap in `new Promise(done => ...`",
+       "fix": {
+        "range": [
+         18,
+         35
+        ],
+        "text": "() => {return new Promise(done => {done();})}"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test(\"something\", (done,) => {done();})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-done-callback",
+     "fatal": false,
+     "message": "Return a Promise instead of relying on callback parameter",
+     "line": 1,
+     "column": 20,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Wrap in `new Promise(done => ...`",
+       "fix": {
+        "range": [
+         19,
+         38
+        ],
+        "text": ") => {return new Promise(done => {done();})}"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test(\"something\", finished => {finished();})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-done-callback",
+     "fatal": false,
+     "message": "Return a Promise instead of relying on callback parameter",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Wrap in `new Promise(finished => ...`",
+       "fix": {
+        "range": [
+         18,
+         43
+        ],
+        "text": "() => {return new Promise(finished => {finished();})}"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test(\"something\", (done) => {done();})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-done-callback",
+     "fatal": false,
+     "message": "Return a Promise instead of relying on callback parameter",
+     "line": 1,
+     "column": 20,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Wrap in `new Promise(done => ...`",
+       "fix": {
+        "range": [
+         19,
+         37
+        ],
+        "text": ") => {return new Promise(done => {done();})}"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test(\"something\", done => done())",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-done-callback",
+     "fatal": false,
+     "message": "Return a Promise instead of relying on callback parameter",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Wrap in `new Promise(done => ...`",
+       "fix": {
+        "range": [
+         18,
+         32
+        ],
+        "text": "() => new Promise(done => done())"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test(\"something\", (done) => done())",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-done-callback",
+     "fatal": false,
+     "message": "Return a Promise instead of relying on callback parameter",
+     "line": 1,
+     "column": 20,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Wrap in `new Promise(done => ...`",
+       "fix": {
+        "range": [
+         19,
+         34
+        ],
+        "text": ") => new Promise(done => done())"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test(\"something\", function(done) {done();})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-done-callback",
+     "fatal": false,
+     "message": "Return a Promise instead of relying on callback parameter",
+     "line": 1,
+     "column": 28,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Wrap in `new Promise(done => ...`",
+       "fix": {
+        "range": [
+         27,
+         42
+        ],
+        "text": ") {return new Promise(done => {done();})}"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test(\"something\", function (done) {done();})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-done-callback",
+     "fatal": false,
+     "message": "Return a Promise instead of relying on callback parameter",
+     "line": 1,
+     "column": 29,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Wrap in `new Promise(done => ...`",
+       "fix": {
+        "range": [
+         28,
+         43
+        ],
+        "text": ") {return new Promise(done => {done();})}"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test(\"something\", async done => {done();})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-done-callback",
+     "fatal": false,
+     "message": "Use await instead of callback in async functions",
+     "line": 1,
+     "column": 25,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test(\"something\", async done => done())",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-done-callback",
+     "fatal": false,
+     "message": "Use await instead of callback in async functions",
+     "line": 1,
+     "column": 25,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test(\"something\", async function (done) {done();})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-done-callback",
+     "fatal": false,
+     "message": "Use await instead of callback in async functions",
+     "line": 1,
+     "column": 35,
+     "endLine": 1,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('my test', async (done) => {\n  await myAsyncTask();\n  expect(true).toBe(false);\n  done();\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-done-callback",
+     "fatal": false,
+     "message": "Use await instead of callback in async functions",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('something', (done) => {\n  done();\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-done-callback",
+     "fatal": false,
+     "message": "Return a Promise instead of relying on callback parameter",
+     "line": 1,
+     "column": 20,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Wrap in `new Promise(done => ...`",
+       "fix": {
+        "range": [
+         19,
+         41
+        ],
+        "text": ") => {return new Promise(done => {\n  done();\n})}"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "afterEach((...args) => {args[0]();})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-done-callback",
+     "fatal": false,
+     "message": "Return a Promise instead of relying on callback parameter",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "beforeAll(done => {done();})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-done-callback",
+     "fatal": false,
+     "message": "Return a Promise instead of relying on callback parameter",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Wrap in `new Promise(done => ...`",
+       "fix": {
+        "range": [
+         10,
+         27
+        ],
+        "text": "() => {return new Promise(done => {done();})}"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "beforeAll(finished => {finished();})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-done-callback",
+     "fatal": false,
+     "message": "Return a Promise instead of relying on callback parameter",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Wrap in `new Promise(finished => ...`",
+       "fix": {
+        "range": [
+         10,
+         35
+        ],
+        "text": "() => {return new Promise(finished => {finished();})}"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "beforeEach((done) => {done();})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-done-callback",
+     "fatal": false,
+     "message": "Return a Promise instead of relying on callback parameter",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Wrap in `new Promise(done => ...`",
+       "fix": {
+        "range": [
+         12,
+         30
+        ],
+        "text": ") => {return new Promise(done => {done();})}"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "afterAll(done => done())",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-done-callback",
+     "fatal": false,
+     "message": "Return a Promise instead of relying on callback parameter",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Wrap in `new Promise(done => ...`",
+       "fix": {
+        "range": [
+         9,
+         23
+        ],
+        "text": "() => new Promise(done => done())"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "afterEach((done) => done())",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-done-callback",
+     "fatal": false,
+     "message": "Return a Promise instead of relying on callback parameter",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Wrap in `new Promise(done => ...`",
+       "fix": {
+        "range": [
+         11,
+         26
+        ],
+        "text": ") => new Promise(done => done())"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "beforeAll(function(done) {done();})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-done-callback",
+     "fatal": false,
+     "message": "Return a Promise instead of relying on callback parameter",
+     "line": 1,
+     "column": 20,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Wrap in `new Promise(done => ...`",
+       "fix": {
+        "range": [
+         19,
+         34
+        ],
+        "text": ") {return new Promise(done => {done();})}"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "afterEach(function (done) {done();})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-done-callback",
+     "fatal": false,
+     "message": "Return a Promise instead of relying on callback parameter",
+     "line": 1,
+     "column": 21,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Wrap in `new Promise(done => ...`",
+       "fix": {
+        "range": [
+         20,
+         35
+        ],
+        "text": ") {return new Promise(done => {done();})}"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "beforeAll(async done => {done();})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-done-callback",
+     "fatal": false,
+     "message": "Use await instead of callback in async functions",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "beforeAll(async done => done())",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-done-callback",
+     "fatal": false,
+     "message": "Use await instead of callback in async functions",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "beforeAll(async function (done) {done();})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-done-callback",
+     "fatal": false,
+     "message": "Use await instead of callback in async functions",
+     "line": 1,
+     "column": 27,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "afterAll(async (done) => {\n  await myAsyncTask();\n  done();\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-done-callback",
+     "fatal": false,
+     "message": "Use await instead of callback in async functions",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "beforeEach((done) => {\n  done();\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-done-callback",
+     "fatal": false,
+     "message": "Return a Promise instead of relying on callback parameter",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Wrap in `new Promise(done => ...`",
+       "fix": {
+        "range": [
+         12,
+         34
+        ],
+        "text": ") => {return new Promise(done => {\n  done();\n})}"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { beforeEach } from '@jest/globals';\n\nbeforeEach((done) => {\n  done();\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-done-callback",
+     "fatal": false,
+     "message": "Return a Promise instead of relying on callback parameter",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Wrap in `new Promise(done => ...`",
+       "fix": {
+        "range": [
+         57,
+         79
+        ],
+        "text": ") => {return new Promise(done => {\n  done();\n})}"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { beforeEach as atTheStartOfEachTest } from '@jest/globals';\n\natTheStartOfEachTest((done) => {\n  done();\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-done-callback",
+     "fatal": false,
+     "message": "Return a Promise instead of relying on callback parameter",
+     "line": 3,
+     "column": 23,
+     "endLine": 3,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Wrap in `new Promise(done => ...`",
+       "fix": {
+        "range": [
+         91,
+         113
+        ],
+        "text": ") => {return new Promise(done => {\n  done();\n})}"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test.each``(\"something\", ({ a, b }, done) => { done(); })",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-done-callback",
+     "fatal": false,
+     "message": "Return a Promise instead of relying on callback parameter",
+     "line": 1,
+     "column": 37,
+     "endLine": 1,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Wrap in `new Promise(done => ...`",
+       "fix": {
+        "range": [
+         26,
+         56
+        ],
+        "text": ") => {return new Promise(done => { done(); })}"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it.each``(\"something\", ({ a, b }, done) => { done(); })",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-done-callback",
+     "fatal": false,
+     "message": "Return a Promise instead of relying on callback parameter",
+     "line": 1,
+     "column": 35,
+     "endLine": 1,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Wrap in `new Promise(done => ...`",
+       "fix": {
+        "range": [
+         24,
+         54
+        ],
+        "text": ") => {return new Promise(done => { done(); })}"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

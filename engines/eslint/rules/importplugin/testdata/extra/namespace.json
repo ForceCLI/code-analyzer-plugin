@@ -1,0 +1,219 @@
+{
+ "rule": "import/namespace",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import * as ns from './port-cases/ns'; function f(ns) { ns.zz; }",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as ns from './port-cases/inner'; ns[x];",
+   "options": [
+    {
+     "allowComputed": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import * as ns from './port-cases/ns'; ns.inner.x; ns.inner.zz; ns.zz; ns['x']; ns.inner = 1; ns.star.q;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/namespace",
+     "fatal": false,
+     "message": "'zz' not found in deeply imported namespace 'ns.inner'.",
+     "line": 1,
+     "column": 61,
+     "endLine": 1,
+     "endColumn": 63,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/namespace",
+     "fatal": false,
+     "message": "'zz' not found in imported namespace 'ns'.",
+     "line": 1,
+     "column": 68,
+     "endLine": 1,
+     "endColumn": 70,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/namespace",
+     "fatal": false,
+     "message": "Unable to validate computed reference to imported namespace 'ns'.",
+     "line": 1,
+     "column": 75,
+     "endLine": 1,
+     "endColumn": 78,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/namespace",
+     "fatal": false,
+     "message": "Assignment to member of namespace 'ns'.",
+     "line": 1,
+     "column": 81,
+     "endLine": 1,
+     "endColumn": 93,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import * as ns from './port-cases/ns'; const { inner: { x, q }, [k]: v, ...rest } = ns; const { nope } = ns;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/namespace",
+     "fatal": false,
+     "message": "'q' not found in deeply imported namespace 'ns.inner'.",
+     "line": 1,
+     "column": 60,
+     "endLine": 1,
+     "endColumn": 61,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/namespace",
+     "fatal": false,
+     "message": "'k' not found in imported namespace 'ns'.",
+     "line": 1,
+     "column": 65,
+     "endLine": 1,
+     "endColumn": 71,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/namespace",
+     "fatal": false,
+     "message": "'nope' not found in imported namespace 'ns'.",
+     "line": 1,
+     "column": 97,
+     "endLine": 1,
+     "endColumn": 101,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import * as ns from './port-cases/ns'; const a = <ns.inner />; const b = <ns.nope />;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/namespace",
+     "fatal": false,
+     "message": "'nope' not found in imported namespace 'ns'.",
+     "line": 1,
+     "column": 78,
+     "endLine": 1,
+     "endColumn": 82,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { inner } from './port-cases/ns'; inner.x; inner.nope;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/namespace",
+     "fatal": false,
+     "message": "'nope' not found in imported namespace 'inner'.",
+     "line": 1,
+     "column": 57,
+     "endLine": 1,
+     "endColumn": 61,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import def from './port-cases/ns'; def.y; def.q;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/namespace",
+     "fatal": false,
+     "message": "'q' not found in imported namespace 'def'.",
+     "line": 1,
+     "column": 47,
+     "endLine": 1,
+     "endColumn": 48,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import * as ns from './port-cases/dyn'; import * as cycle from './port-cases/a';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "error": "Maximum call stack size exceeded",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import * as bad from './port-cases/syntax-error';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/namespace",
+     "fatal": false,
+     "message": "Parse errors in imported module './port-cases/syntax-error': Unexpected token (1:13) (1:13)",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 49,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import * as ns from './port-cases/reexport-missing'; const { nope, x } = ns; ns.nope.y;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "error": "Cannot read properties of undefined (reading 'namespace')",
+   "messages": []
+  }
+ ]
+}

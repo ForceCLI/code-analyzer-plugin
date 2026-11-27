@@ -1,0 +1,29 @@
+[
+ {
+  "file": "testdata/no-deprecated-module-import.json",
+  "code": "import a from 'old';",
+  "difference": "an options object without \"deprecated\", which the schema allows: upstream reads deprecated.some and throws; the port uses an empty list",
+  "messages": [],
+  "options": [
+   {}
+  ]
+ },
+ {
+  "file": "testdata/valid-dynamic-import-hint.json",
+  "code": "import('a' /* \"toString\": \"c\" */);",
+  "difference": "a hint key that names an Object.prototype property: upstream calls includes on the property and throws; the port treats the key as unknown",
+  "messages": [
+   {
+    "ruleId": "@lwc/lwc-platform/valid-dynamic-import-hint",
+    "fatal": false,
+    "message": "Invalid hint key 'toString' or hint value 'c'. Please refer to this eslint rule documentation for all supported values.",
+    "line": 1,
+    "column": 1,
+    "endLine": 1,
+    "endColumn": 34,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ }
+]

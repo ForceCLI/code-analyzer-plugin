@@ -1,0 +1,210 @@
+{
+ "rule": "guard-for-in",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "for (var x in o);",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "for (var x in o) {}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "for (var x in o) if (x) f();",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "for (var x in o) { if (x) { f(); } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "for (var x in o) { if (x) continue; f(); }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "for (var x in o) { if (x) { continue; } f(); }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "for (var x in o) { if (x) { f(); continue; } g(); }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "guard-for-in",
+     "fatal": false,
+     "message": "The body of a for-in should be wrapped in an if statement to filter unwanted properties from the prototype.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 52,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "for (var x in o) { if (x) { continue; f(); } g(); }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "guard-for-in",
+     "fatal": false,
+     "message": "The body of a for-in should be wrapped in an if statement to filter unwanted properties from the prototype.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 52,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "for (var x in o) { if (x) { f(); } g(); }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "guard-for-in",
+     "fatal": false,
+     "message": "The body of a for-in should be wrapped in an if statement to filter unwanted properties from the prototype.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "for (var x in o) { if (x) f(); g(); }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "guard-for-in",
+     "fatal": false,
+     "message": "The body of a for-in should be wrapped in an if statement to filter unwanted properties from the prototype.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "for (var x in o) { foo() }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "guard-for-in",
+     "fatal": false,
+     "message": "The body of a for-in should be wrapped in an if statement to filter unwanted properties from the prototype.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "for (var x in o) foo();",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "guard-for-in",
+     "fatal": false,
+     "message": "The body of a for-in should be wrapped in an if statement to filter unwanted properties from the prototype.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

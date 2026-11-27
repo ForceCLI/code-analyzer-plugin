@@ -1,0 +1,2762 @@
+{
+ "rule": "no-magic-numbers",
+ "skipped": 84,
+ "cases": [
+  {
+   "valid": true,
+   "code": "var x = parseInt(y, 10);",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var x = parseInt(y, -10);",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var x = Number.parseInt(y, 10);",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const MY_NUMBER = +42;",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const foo = 42;",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = 42;",
+   "options": [
+    {
+     "enforceConst": false
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = -42;",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = 0 + 1 - 2 + -2;",
+   "options": [
+    {
+     "ignore": [
+      0,
+      1,
+      2,
+      -2
+     ]
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = 0 + 1 + 2 + 3 + 4;",
+   "options": [
+    {
+     "ignore": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = { bar:10 }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "setTimeout(function() {return 1;}, 0);",
+   "options": [
+    {
+     "ignore": [
+      0,
+      1
+     ]
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var data = ['foo', 'bar', 'baz']; var third = data[3];",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo[0]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo[-0]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo[1]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo[100]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo[200.00]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo[3e4]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo[1.23e2]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo[230e-1]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo[0b110]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": 2015,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo[0o71]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": 2015,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo[0xABC]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo[0123]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo[5.0000000000000001]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo[4294967294]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo[0n]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo[-0n]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo[1n]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo[100n]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo[0xABn]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo[4294967294n]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var a = <input maxLength={10} />;",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var a = <div objectProp={{ test: 1}}></div>;",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "f(100n)",
+   "options": [
+    {
+     "ignore": [
+      "100n"
+     ]
+    }
+   ],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "f(-100n)",
+   "options": [
+    {
+     "ignore": [
+      "-100n"
+     ]
+    }
+   ],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const { param = 123 } = sourceObject;",
+   "options": [
+    {
+     "ignoreDefaultValues": true
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const func = (param = 123) => {}",
+   "options": [
+    {
+     "ignoreDefaultValues": true
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const func = ({ param = 123 }) => {}",
+   "options": [
+    {
+     "ignoreDefaultValues": true
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const [one = 1, two = 2] = []",
+   "options": [
+    {
+     "ignoreDefaultValues": true
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var one, two; [one = 1, two = 2] = []",
+   "options": [
+    {
+     "ignoreDefaultValues": true
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var x = parseInt?.(y, 10);",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var x = Number?.parseInt(y, 10);",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var x = (Number?.parseInt)(y, 10);",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo?.[777]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class C { foo = 2; }",
+   "options": [
+    {
+     "ignoreClassFieldInitialValues": true
+    }
+   ],
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class C { foo = -2; }",
+   "options": [
+    {
+     "ignoreClassFieldInitialValues": true
+    }
+   ],
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class C { static foo = 2; }",
+   "options": [
+    {
+     "ignoreClassFieldInitialValues": true
+    }
+   ],
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class C { #foo = 2; }",
+   "options": [
+    {
+     "ignoreClassFieldInitialValues": true
+    }
+   ],
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class C { static #foo = 2; }",
+   "options": [
+    {
+     "ignoreClassFieldInitialValues": true
+    }
+   ],
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo[+0]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo[+1]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo[+0n]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo[+1n]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "var foo = 42",
+   "options": [
+    {
+     "enforceConst": true
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "Number constants declarations must use 'const'.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = 0 + 1;",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 0.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 1.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = 42n",
+   "options": [
+    {
+     "enforceConst": true
+    }
+   ],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "Number constants declarations must use 'const'.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = 0n + 1n;",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 0n.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 1n.",
+     "line": 1,
+     "column": 16,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "a = a + 5;",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 5.",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "a += 5;",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 5.",
+     "line": 1,
+     "column": 6,
+     "endLine": 1,
+     "endColumn": 7,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = 0 + 1 + -2 + 2;",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 0.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 1.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: -2.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 2.",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = 0 + 1 + 2;",
+   "options": [
+    {
+     "ignore": [
+      0,
+      1
+     ]
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 2.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = { bar:10 }",
+   "options": [
+    {
+     "detectObjects": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 10.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "console.log(0x1A + 0x02); console.log(071);",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 0x1A.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 0x02.",
+     "line": 1,
+     "column": 20,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 071.",
+     "line": 1,
+     "column": 39,
+     "endLine": 1,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var stats = {avg: 42};",
+   "options": [
+    {
+     "detectObjects": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 42.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var colors = {}; colors.RED = 2; colors.YELLOW = 3; colors.BLUE = 4 + 5;",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 4.",
+     "line": 1,
+     "column": 67,
+     "endLine": 1,
+     "endColumn": 68,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 5.",
+     "line": 1,
+     "column": 71,
+     "endLine": 1,
+     "endColumn": 72,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function getSecondsInMinute() {return 60;}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 60.",
+     "line": 1,
+     "column": 39,
+     "endLine": 1,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function getNegativeSecondsInMinute() {return -60;}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: -60.",
+     "line": 1,
+     "column": 47,
+     "endLine": 1,
+     "endColumn": 50,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var Promise = require('bluebird');\nvar MINUTE = 60;\nvar HOUR = 3600;\nconst DAY = 86400;\nvar configObject = {\nkey: 90,\nanother: 10 * 10,\n10: 'an \"integer\" key'\n};\nfunction getSecondsInDay() {\n return 24 * HOUR;\n}\nfunction getMillisecondsInDay() {\nreturn (getSecondsInDay() *\n(1000)\n);\n}\nfunction callSetTimeoutZero(func) {\nsetTimeout(func, 0);\n}\nfunction invokeInTen(func) {\nsetTimeout(func, 10);\n}\n",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 10.",
+     "line": 7,
+     "column": 10,
+     "endLine": 7,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 10.",
+     "line": 7,
+     "column": 15,
+     "endLine": 7,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 24.",
+     "line": 11,
+     "column": 9,
+     "endLine": 11,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 1000.",
+     "line": 15,
+     "column": 2,
+     "endLine": 15,
+     "endColumn": 6,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 0.",
+     "line": 19,
+     "column": 18,
+     "endLine": 19,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 10.",
+     "line": 22,
+     "column": 18,
+     "endLine": 22,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var data = ['foo', 'bar', 'baz']; var third = data[3];",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 3.",
+     "line": 1,
+     "column": 52,
+     "endLine": 1,
+     "endColumn": 53,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var data = ['foo', 'bar', 'baz']; var third = data[3];",
+   "options": [
+    {}
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 3.",
+     "line": 1,
+     "column": 52,
+     "endLine": 1,
+     "endColumn": 53,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var data = ['foo', 'bar', 'baz']; var third = data[3];",
+   "options": [
+    {
+     "ignoreArrayIndexes": false
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 3.",
+     "line": 1,
+     "column": 52,
+     "endLine": 1,
+     "endColumn": 53,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo[-100]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: -100.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 9,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo[-1.5]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: -1.5.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 9,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo[-1]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: -1.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 7,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo[-0.1]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: -0.1.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 9,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo[-0b110]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": 2015,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: -0b110.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo[-0o71]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": 2015,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: -0o71.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo[-0x12]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: -0x12.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo[-012]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: -012.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 9,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo[0.1]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 0.1.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo[0.12e1]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 0.12e1.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo[1.5]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 1.5.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo[1.678e2]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 1.678e2.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo[56e-1]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 56e-1.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo[5.000000000000001]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 5.000000000000001.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo[100.9]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 100.9.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo[4294967295]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 4294967295.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo[1e300]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 1e300.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo[1e310]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 1e310.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo[-1e310]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: -1e310.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo[-1n]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: -1n.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo[-100n]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: -100n.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo[-0x12n]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: -0x12n.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo[4294967295n]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 4294967295n.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo[-(-1)]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: -1.",
+     "line": 1,
+     "column": 7,
+     "endLine": 1,
+     "endColumn": 9,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo[- -1n]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: -1n.",
+     "line": 1,
+     "column": 7,
+     "endLine": 1,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "100 .toString()",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 100.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "200[100]",
+   "options": [
+    {
+     "ignoreArrayIndexes": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 200.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = <div arrayProp={[1,2,3]}></div>;",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 1.",
+     "line": 1,
+     "column": 26,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 2.",
+     "line": 1,
+     "column": 28,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 3.",
+     "line": 1,
+     "column": 30,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var min, max, mean; min = 1; max = 10; mean = 4;",
+   "options": [
+    {}
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 1.",
+     "line": 1,
+     "column": 27,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 10.",
+     "line": 1,
+     "column": 36,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 4.",
+     "line": 1,
+     "column": 47,
+     "endLine": 1,
+     "endColumn": 48,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "f(100n)",
+   "options": [
+    {
+     "ignore": [
+      100
+     ]
+    }
+   ],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 100n.",
+     "line": 1,
+     "column": 3,
+     "endLine": 1,
+     "endColumn": 7,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "f(-100n)",
+   "options": [
+    {
+     "ignore": [
+      "100n"
+     ]
+    }
+   ],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: -100n.",
+     "line": 1,
+     "column": 3,
+     "endLine": 1,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "f(100n)",
+   "options": [
+    {
+     "ignore": [
+      "-100n"
+     ]
+    }
+   ],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 100n.",
+     "line": 1,
+     "column": 3,
+     "endLine": 1,
+     "endColumn": 7,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "f(100)",
+   "options": [
+    {
+     "ignore": [
+      "100n"
+     ]
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 100.",
+     "line": 1,
+     "column": 3,
+     "endLine": 1,
+     "endColumn": 6,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const func = (param = 123) => {}",
+   "options": [
+    {
+     "ignoreDefaultValues": false
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 123.",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const { param = 123 } = sourceObject;",
+   "options": [
+    {}
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 123.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const { param = 123 } = sourceObject;",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 123.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const { param = 123 } = sourceObject;",
+   "options": [
+    {
+     "ignoreDefaultValues": false
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 123.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const [one = 1, two = 2] = []",
+   "options": [
+    {
+     "ignoreDefaultValues": false
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 1.",
+     "line": 1,
+     "column": 14,
+     "endLine": 1,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 2.",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var one, two; [one = 1, two = 2] = []",
+   "options": [
+    {
+     "ignoreDefaultValues": false
+    }
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 1.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 2.",
+     "line": 1,
+     "column": 31,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class C { foo = 2; }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 2.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class C { foo = 2; }",
+   "options": [
+    {}
+   ],
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 2.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class C { foo = 2; }",
+   "options": [
+    {
+     "ignoreClassFieldInitialValues": false
+    }
+   ],
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 2.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class C { foo = -2; }",
+   "options": [
+    {
+     "ignoreClassFieldInitialValues": false
+    }
+   ],
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: -2.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class C { static foo = 2; }",
+   "options": [
+    {
+     "ignoreClassFieldInitialValues": false
+    }
+   ],
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 2.",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class C { #foo = 2; }",
+   "options": [
+    {
+     "ignoreClassFieldInitialValues": false
+    }
+   ],
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 2.",
+     "line": 1,
+     "column": 18,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class C { static #foo = 2; }",
+   "options": [
+    {
+     "ignoreClassFieldInitialValues": false
+    }
+   ],
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 2.",
+     "line": 1,
+     "column": 25,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class C { foo = 2 + 3; }",
+   "options": [
+    {
+     "ignoreClassFieldInitialValues": true
+    }
+   ],
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 2.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 3.",
+     "line": 1,
+     "column": 21,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class C { 2; }",
+   "options": [
+    {
+     "ignoreClassFieldInitialValues": true
+    }
+   ],
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 2.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class C { [2]; }",
+   "options": [
+    {
+     "ignoreClassFieldInitialValues": true
+    }
+   ],
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 2.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

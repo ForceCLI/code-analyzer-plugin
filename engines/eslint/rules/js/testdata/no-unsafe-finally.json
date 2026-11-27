@@ -1,0 +1,505 @@
+{
+ "rule": "no-unsafe-finally",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "var foo = function() {\n try { \n return 1; \n } catch(err) { \n return 2; \n } finally { \n console.log('hola!') \n } \n }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = function() { try { return 1 } catch(err) { return 2 } finally { console.log('hola!') } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = function() { try { return 1 } catch(err) { return 2 } finally { function a(x) { return x } } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = function() { try { return 1 } catch(err) { return 2 } finally { var a = function(x) { if(!x) { throw new Error() } } } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = function() { try { return 1 } catch(err) { return 2 } finally { var a = function(x) { while(true) { if(x) { break } else { continue } } } } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = function() { try { return 1 } catch(err) { return 2 } finally { var a = function(x) { label: while(true) { if(x) { break label; } else { continue } } } } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = function() { try {} finally { while (true) break; } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = function() { try {} finally { while (true) continue; } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = function() { try {} finally { switch (true) { case true: break; } } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = function() { try {} finally { do { break; } while (true) } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = function() { try { return 1; } catch(err) { return 2; } finally { var bar = () => { throw new Error(); }; } };",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = function() { try { return 1; } catch(err) { return 2 } finally { (x) => x } }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = function() { try { return 1; } finally { class bar { constructor() {} static ehm() { return 'Hola!'; } } } };",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "var foo = function() { \n try { \n return 1; \n } catch(err) { \n return 2; \n } finally { \n return 3; \n } \n }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-unsafe-finally",
+     "fatal": false,
+     "message": "Unsafe usage of ReturnStatement.",
+     "line": 7,
+     "column": 2,
+     "endLine": 7,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = function() { try { return 1 } catch(err) { return 2 } finally { if(true) { return 3 } else { return 2 } } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-unsafe-finally",
+     "fatal": false,
+     "message": "Unsafe usage of ReturnStatement.",
+     "line": 1,
+     "column": 86,
+     "endLine": 1,
+     "endColumn": 94,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-unsafe-finally",
+     "fatal": false,
+     "message": "Unsafe usage of ReturnStatement.",
+     "line": 1,
+     "column": 104,
+     "endLine": 1,
+     "endColumn": 112,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = function() { try { return 1 } catch(err) { return 2 } finally { return 3 } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-unsafe-finally",
+     "fatal": false,
+     "message": "Unsafe usage of ReturnStatement.",
+     "line": 1,
+     "column": 75,
+     "endLine": 1,
+     "endColumn": 83,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = function() { try { return 1 } catch(err) { return 2 } finally { return function(x) { return y } } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-unsafe-finally",
+     "fatal": false,
+     "message": "Unsafe usage of ReturnStatement.",
+     "line": 1,
+     "column": 75,
+     "endLine": 1,
+     "endColumn": 106,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = function() { try { return 1 } catch(err) { return 2 } finally { return { x: function(c) { return c } } } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-unsafe-finally",
+     "fatal": false,
+     "message": "Unsafe usage of ReturnStatement.",
+     "line": 1,
+     "column": 75,
+     "endLine": 1,
+     "endColumn": 113,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = function() { try { return 1 } catch(err) { return 2 } finally { throw new Error() } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-unsafe-finally",
+     "fatal": false,
+     "message": "Unsafe usage of ThrowStatement.",
+     "line": 1,
+     "column": 75,
+     "endLine": 1,
+     "endColumn": 92,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = function() { try { foo(); } finally { try { bar(); } finally { return; } } };",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-unsafe-finally",
+     "fatal": false,
+     "message": "Unsafe usage of ReturnStatement.",
+     "line": 1,
+     "column": 74,
+     "endLine": 1,
+     "endColumn": 81,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = function() { label: try { return 0; } finally { break label; } return 1; }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-unsafe-finally",
+     "fatal": false,
+     "message": "Unsafe usage of BreakStatement.",
+     "line": 1,
+     "column": 59,
+     "endLine": 1,
+     "endColumn": 71,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = function() { \n a: try { \n return 1; \n } catch(err) { \n return 2; \n } finally { \n break a; \n } \n }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-unsafe-finally",
+     "fatal": false,
+     "message": "Unsafe usage of BreakStatement.",
+     "line": 7,
+     "column": 2,
+     "endLine": 7,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = function() { while (true) try {} finally { break; } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-unsafe-finally",
+     "fatal": false,
+     "message": "Unsafe usage of BreakStatement.",
+     "line": 1,
+     "column": 54,
+     "endLine": 1,
+     "endColumn": 60,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = function() { while (true) try {} finally { continue; } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-unsafe-finally",
+     "fatal": false,
+     "message": "Unsafe usage of ContinueStatement.",
+     "line": 1,
+     "column": 54,
+     "endLine": 1,
+     "endColumn": 63,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = function() { switch (true) { case true: try {} finally { break; } } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-unsafe-finally",
+     "fatal": false,
+     "message": "Unsafe usage of BreakStatement.",
+     "line": 1,
+     "column": 68,
+     "endLine": 1,
+     "endColumn": 74,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = function() { a: while (true) try {} finally { switch (true) { case true: break a; } } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-unsafe-finally",
+     "fatal": false,
+     "message": "Unsafe usage of BreakStatement.",
+     "line": 1,
+     "column": 84,
+     "endLine": 1,
+     "endColumn": 92,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = function() { a: while (true) try {} finally { switch (true) { case true: continue; } } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-unsafe-finally",
+     "fatal": false,
+     "message": "Unsafe usage of ContinueStatement.",
+     "line": 1,
+     "column": 84,
+     "endLine": 1,
+     "endColumn": 93,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = function() { a: switch (true) { case true: try {} finally { switch (true) { case true: break a; } } } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-unsafe-finally",
+     "fatal": false,
+     "message": "Unsafe usage of BreakStatement.",
+     "line": 1,
+     "column": 98,
+     "endLine": 1,
+     "endColumn": 106,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

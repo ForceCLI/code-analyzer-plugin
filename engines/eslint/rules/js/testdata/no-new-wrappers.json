@@ -1,0 +1,191 @@
+{
+ "rule": "no-new-wrappers",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "var a = new Object();",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var a = String('test'), b = String.fromCharCode(32);",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function test(Number) {\n            return new Number;\n        }\n        ",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n            import String from \"./string\";\n            const str = new String(42);\n            ",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        if (foo) {\n            result = new Boolean(bar);\n        } else {\n            var Boolean = CustomBoolean;\n        }\n        ",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "new String()",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [
+    {
+     "name": "String",
+     "value": "off"
+    }
+   ],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        /* global Boolean:off */\n        assert(new Boolean);\n        ",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "var a = new String('hello');",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-new-wrappers",
+     "fatal": false,
+     "message": "Do not use String as a constructor.",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = new Number(10);",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-new-wrappers",
+     "fatal": false,
+     "message": "Do not use Number as a constructor.",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = new Boolean(false);",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-new-wrappers",
+     "fatal": false,
+     "message": "Do not use Boolean as a constructor.",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n            const a = new String('bar');\n            {\n                const String = CustomString;\n                const b = new String('foo');\n            }\n            ",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-new-wrappers",
+     "fatal": false,
+     "message": "Do not use String as a constructor.",
+     "line": 2,
+     "column": 23,
+     "endLine": 2,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

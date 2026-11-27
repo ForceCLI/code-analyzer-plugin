@@ -1,0 +1,193 @@
+{
+ "rule": "@lwc/lwc/valid-api",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "class Foo { @api #onfoo; static { } }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class Foo { @api 'onfoo' = true; @api [onbar] = 1 }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/valid-api",
+     "fatal": false,
+     "message": "Invalid public property \"onbar\". Properties starting with \"on\" are reserved for event handlers.",
+     "line": 1,
+     "column": 40,
+     "endLine": 1,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "@api class Foo {}",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "error": "Cannot read properties of undefined (reading 'type')",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "class Foo { @api static foo = true; @api(1) bar; @api get dataFoo() {} }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/valid-api",
+     "fatal": false,
+     "message": "\"@api\" decorators can only be applied to class fields and methods.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/valid-api",
+     "fatal": false,
+     "message": "Invalid public property initialization for \"foo\". Boolean public properties should not be initialized to \"true\", consider initializing the property to \"false\".",
+     "line": 1,
+     "column": 31,
+     "endLine": 1,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/valid-api",
+     "fatal": false,
+     "message": "\"@api\" decorators don't support argument.",
+     "line": 1,
+     "column": 37,
+     "endLine": 1,
+     "endColumn": 44,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/valid-api",
+     "fatal": false,
+     "message": "Invalid public property name \"dataFoo\". Properties starting with \"data\" correspond to data-* HTML attributes, which are not allowed.",
+     "line": 1,
+     "column": 59,
+     "endLine": 1,
+     "endColumn": 66,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class Foo { @api foo_Bar; @api ondata; @api tabindex; @api slot }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/valid-api",
+     "fatal": false,
+     "message": "Invalid public property \"ondata\". Properties starting with \"on\" are reserved for event handlers.",
+     "line": 1,
+     "column": 32,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/valid-api",
+     "fatal": false,
+     "message": "Ambiguous public property \"tabindex\". Consider renaming the property to it's camelCased version \"tabIndex\".",
+     "line": 1,
+     "column": 45,
+     "endLine": 1,
+     "endColumn": 53,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/valid-api",
+     "fatal": false,
+     "message": "Invalid public property \"slot\". This property name is a reserved property.",
+     "line": 1,
+     "column": 60,
+     "endLine": 1,
+     "endColumn": 64,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class Foo { @api foo_Bar; @api fooBar_ }",
+   "options": [
+    {
+     "disallowUnderscoreUppercaseMix": true
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/valid-api",
+     "fatal": false,
+     "message": "Avoid using both uppercase and underscores in property names: \"foo_Bar\"",
+     "line": 1,
+     "column": 18,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/valid-api",
+     "fatal": false,
+     "message": "Avoid using both uppercase and underscores in property names: \"fooBar_\"",
+     "line": 1,
+     "column": 32,
+     "endLine": 1,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class Foo { @api foo; @api foo() {} @api \"foo\"; @api #foo }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/valid-api",
+     "fatal": false,
+     "message": "\"foo\" has already been declared as a public property.",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

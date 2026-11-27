@@ -1,0 +1,286 @@
+{
+ "rule": "max-nested-callbacks",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "foo(function() { bar(thing, function(data) {}); });",
+   "options": [
+    3
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = function() {}; bar(function(){ baz(function() { qux(foo); }) });",
+   "options": [
+    2
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "fn(function(){}, function(){}, function(){});",
+   "options": [
+    2
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "fn(() => {}, function(){}, function(){});",
+   "options": [
+    2
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo(function() {foo(function() {foo(function() {foo(function() {foo(function() {foo(function() {foo(function() {foo(function() {foo(function() {foo(function() {});});});});});});});});});});",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo(function() { bar(thing, function(data) {}); });",
+   "options": [
+    {
+     "max": 3
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "foo(function() { bar(thing, function(data) { baz(function() {}); }); });",
+   "options": [
+    2
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "max-nested-callbacks",
+     "fatal": false,
+     "message": "Too many nested callbacks (3). Maximum allowed is 2.",
+     "line": 1,
+     "column": 50,
+     "endLine": 1,
+     "endColumn": 63,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo(function() { bar(thing, (data) => { baz(function() {}); }); });",
+   "options": [
+    2
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "max-nested-callbacks",
+     "fatal": false,
+     "message": "Too many nested callbacks (3). Maximum allowed is 2.",
+     "line": 1,
+     "column": 45,
+     "endLine": 1,
+     "endColumn": 58,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo(() => { bar(thing, (data) => { baz( () => {}); }); });",
+   "options": [
+    2
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "max-nested-callbacks",
+     "fatal": false,
+     "message": "Too many nested callbacks (3). Maximum allowed is 2.",
+     "line": 1,
+     "column": 41,
+     "endLine": 1,
+     "endColumn": 49,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo(function() { if (isTrue) { bar(function(data) { baz(function() {}); }); } });",
+   "options": [
+    2
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "max-nested-callbacks",
+     "fatal": false,
+     "message": "Too many nested callbacks (3). Maximum allowed is 2.",
+     "line": 1,
+     "column": 57,
+     "endLine": 1,
+     "endColumn": 70,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo(function() {foo(function() {foo(function() {foo(function() {foo(function() {foo(function() {foo(function() {foo(function() {foo(function() {foo(function() {foo(function() {});});});});});});});});});});});",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "max-nested-callbacks",
+     "fatal": false,
+     "message": "Too many nested callbacks (11). Maximum allowed is 10.",
+     "line": 1,
+     "column": 165,
+     "endLine": 1,
+     "endColumn": 178,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo(function() {foo(function() {foo(function() {foo(function() {foo(function() {foo(function() {foo(function() {foo(function() {foo(function() {foo(function() {foo(function() {});});});});});});});});});});});",
+   "options": [
+    {}
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "max-nested-callbacks",
+     "fatal": false,
+     "message": "Too many nested callbacks (11). Maximum allowed is 10.",
+     "line": 1,
+     "column": 165,
+     "endLine": 1,
+     "endColumn": 178,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo(function() {})",
+   "options": [
+    {
+     "max": 0
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "max-nested-callbacks",
+     "fatal": false,
+     "message": "Too many nested callbacks (1). Maximum allowed is 0.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo(function() { bar(thing, function(data) { baz(function() {}); }); });",
+   "options": [
+    {
+     "max": 2
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "max-nested-callbacks",
+     "fatal": false,
+     "message": "Too many nested callbacks (3). Maximum allowed is 2.",
+     "line": 1,
+     "column": 50,
+     "endLine": 1,
+     "endColumn": 63,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

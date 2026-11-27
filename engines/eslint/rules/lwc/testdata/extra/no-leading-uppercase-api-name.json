@@ -1,0 +1,65 @@
+{
+ "rule": "@lwc/lwc/no-leading-uppercase-api-name",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "class Foo { @api foo; @api \"Bar\"; @api #Baz }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "class Foo { @api _foo; @api $bar; @api Élan; @api ünder }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-leading-uppercase-api-name",
+     "fatal": false,
+     "message": "Invalid property name syntax in \"_foo\". Property name must start with a lowercase character.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 58,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/no-leading-uppercase-api-name",
+     "fatal": false,
+     "message": "Invalid property name syntax in \"$bar\". Property name must start with a lowercase character.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 58,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/no-leading-uppercase-api-name",
+     "fatal": false,
+     "message": "Invalid property name syntax in \"Élan\". Property name must start with a lowercase character.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 58,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class Foo { static {} @api Foo }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "error": "Cannot read properties of undefined (reading 'type')",
+   "messages": []
+  }
+ ]
+}

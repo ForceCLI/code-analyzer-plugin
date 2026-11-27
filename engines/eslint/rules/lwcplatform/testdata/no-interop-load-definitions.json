@@ -1,0 +1,94 @@
+{
+ "rule": "@lwc/lwc-platform/no-interop-load-definitions",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import { unstable_loadComponentDefs } from 'other';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import unstable_loadComponentDefs from 'aura';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as ns from 'aura'; ns.unstable_loadComponentDefs();",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { other } from 'aura';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { 'unstable_loadComponentDefs' as m } from 'aura';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export { unstable_loadComponentDefs } from 'aura';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { unstable_loadComponentDefs } from 'aura';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/no-interop-load-definitions",
+     "fatal": false,
+     "message": "Do not use 'unstable_loadComponentDefs' from 'aura'",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import def, { unstable_loadComponentDefs as m, other } from 'aura';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/no-interop-load-definitions",
+     "fatal": false,
+     "message": "Do not use 'unstable_loadComponentDefs' from 'aura'",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

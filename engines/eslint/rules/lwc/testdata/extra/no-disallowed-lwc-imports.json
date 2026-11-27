@@ -1,0 +1,97 @@
+{
+ "rule": "@lwc/lwc/no-disallowed-lwc-imports",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import 'lwc'; export * from 'lwc'; export {foo} from 'lwc';",
+   "options": [
+    {
+     "allowBareImports": true,
+     "allowExports": true
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { 'api' as a, foo } from 'lwc'; export { 'track' as t, bar } from 'lwc'; export {} from 'lwc';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-disallowed-lwc-imports",
+     "fatal": false,
+     "message": "Invalid import. \"undefined\" can't be imported from \"lwc\".",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/no-disallowed-lwc-imports",
+     "fatal": false,
+     "message": "Invalid import. \"foo\" can't be imported from \"lwc\".",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/no-disallowed-lwc-imports",
+     "fatal": false,
+     "message": "Invalid export. \"undefined\" can't be imported from \"lwc\".",
+     "line": 1,
+     "column": 49,
+     "endLine": 1,
+     "endColumn": 61,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/no-disallowed-lwc-imports",
+     "fatal": false,
+     "message": "Invalid export. \"bar\" can't be imported from \"lwc\".",
+     "line": 1,
+     "column": 63,
+     "endLine": 1,
+     "endColumn": 66,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/no-disallowed-lwc-imports",
+     "fatal": false,
+     "message": "Invalid export. Bare exports are not allowed on \"lwc\". Instead, use named exports: \"export { LightningElement } from 'lwc'\".",
+     "line": 1,
+     "column": 81,
+     "endLine": 1,
+     "endColumn": 102,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { undefined as u } from 'lwc';",
+   "options": [
+    {
+     "allowlist": [
+      "undefined"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  }
+ ]
+}

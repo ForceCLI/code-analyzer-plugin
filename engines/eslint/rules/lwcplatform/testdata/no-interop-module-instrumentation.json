@@ -1,0 +1,149 @@
+{
+ "rule": "@lwc/lwc-platform/no-interop-module-instrumentation",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import foo from 'aura-instrumentation/sub';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import foo from 'other'; const m = import('aura-instrumentation');",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export * from 'aura-instrumentation';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import 'aura-instrumentation';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/no-interop-module-instrumentation",
+     "fatal": false,
+     "message": "Do not import the entire 'aura-instrumentation' module",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import def from 'aura-instrumentation';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/no-interop-module-instrumentation",
+     "fatal": false,
+     "message": "Do not import the default export from 'aura-instrumentation'",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import * as ns from 'aura-instrumentation';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/no-interop-module-instrumentation",
+     "fatal": false,
+     "message": "Do not import the entire 'aura-instrumentation' module",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import def, * as ns from 'aura-instrumentation';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/no-interop-module-instrumentation",
+     "fatal": false,
+     "message": "Do not import the default export from 'aura-instrumentation'",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc-platform/no-interop-module-instrumentation",
+     "fatal": false,
+     "message": "Do not import the entire 'aura-instrumentation' module",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import def, { a, b } from 'aura-instrumentation';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/no-interop-module-instrumentation",
+     "fatal": false,
+     "message": "Do not import the default export from 'aura-instrumentation'",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { a } from 'aura-instrumentation';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  }
+ ]
+}

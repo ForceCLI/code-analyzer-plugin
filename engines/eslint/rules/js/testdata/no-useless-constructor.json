@@ -1,0 +1,522 @@
+{
+ "rule": "no-useless-constructor",
+ "skipped": 22,
+ "cases": [
+  {
+   "valid": true,
+   "code": "class A { }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { constructor(){ doSomething(); } }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A extends B { constructor(){} }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A extends B { constructor(){ super('foo'); } }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A extends B { constructor(foo, bar){ super(foo, bar, 1); } }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A extends B { constructor(){ super(); doSomething(); } }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A extends B { constructor(...args){ super(...args); doSomething(); } }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { dummyMethod(){ doSomething(); } }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A extends B.C { constructor() { super(foo); } }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A extends B.C { constructor([a, b, c]) { super(...arguments); } }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A extends B.C { constructor(a = f()) { super(...arguments); } }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A extends B { constructor(a, b, c) { super(a, b); } }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A extends B { constructor(foo, bar){ super(foo); } }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A extends B { constructor(test) { super(); } }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A extends B { constructor() { foo; } }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A extends B { constructor(foo, bar) { super(bar); } }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "class A { constructor(){} }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-useless-constructor",
+     "fatal": false,
+     "message": "Useless constructor.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the constructor.",
+       "fix": {
+        "range": [
+         10,
+         25
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { 'constructor'(){} }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-useless-constructor",
+     "fatal": false,
+     "message": "Useless constructor.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the constructor.",
+       "fix": {
+        "range": [
+         10,
+         27
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A extends B { constructor() { super(); } }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-useless-constructor",
+     "fatal": false,
+     "message": "Useless constructor.",
+     "line": 1,
+     "column": 21,
+     "endLine": 1,
+     "endColumn": 47,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the constructor.",
+       "fix": {
+        "range": [
+         20,
+         46
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A extends B { constructor(foo){ super(foo); } }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-useless-constructor",
+     "fatal": false,
+     "message": "Useless constructor.",
+     "line": 1,
+     "column": 21,
+     "endLine": 1,
+     "endColumn": 52,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the constructor.",
+       "fix": {
+        "range": [
+         20,
+         51
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A extends B { constructor(foo, bar){ super(foo, bar); } }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-useless-constructor",
+     "fatal": false,
+     "message": "Useless constructor.",
+     "line": 1,
+     "column": 21,
+     "endLine": 1,
+     "endColumn": 62,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the constructor.",
+       "fix": {
+        "range": [
+         20,
+         61
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A extends B { constructor(...args){ super(...args); } }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-useless-constructor",
+     "fatal": false,
+     "message": "Useless constructor.",
+     "line": 1,
+     "column": 21,
+     "endLine": 1,
+     "endColumn": 60,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the constructor.",
+       "fix": {
+        "range": [
+         20,
+         59
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A extends B.C { constructor() { super(...arguments); } }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-useless-constructor",
+     "fatal": false,
+     "message": "Useless constructor.",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 61,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the constructor.",
+       "fix": {
+        "range": [
+         22,
+         60
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A extends B { constructor(a, b, ...c) { super(...arguments); } }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-useless-constructor",
+     "fatal": false,
+     "message": "Useless constructor.",
+     "line": 1,
+     "column": 21,
+     "endLine": 1,
+     "endColumn": 69,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the constructor.",
+       "fix": {
+        "range": [
+         20,
+         68
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A extends B { constructor(a, b, ...c) { super(a, b, ...c); } }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-useless-constructor",
+     "fatal": false,
+     "message": "Useless constructor.",
+     "line": 1,
+     "column": 21,
+     "endLine": 1,
+     "endColumn": 67,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the constructor.",
+       "fix": {
+        "range": [
+         20,
+         66
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A {\n  foo = 'bar'\n  constructor() { }\n  [0]() { }\n}",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-useless-constructor",
+     "fatal": false,
+     "message": "Useless constructor.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the constructor.",
+       "fix": {
+        "range": [
+         26,
+         43
+        ],
+        "text": ";"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

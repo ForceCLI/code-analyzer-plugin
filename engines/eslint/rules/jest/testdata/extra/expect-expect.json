@@ -1,0 +1,58 @@
+{
+ "rule": "jest/expect-expect",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "it('a', () => { assert.ok(1); });",
+   "options": [
+    {
+     "assertFunctionNames": [
+      "assert.*"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "it('a', () => { assertSomething(); }); test.todo('b'); myTest('c', () => {});",
+   "options": [
+    {
+     "assertFunctionNames": [
+      "assert(?!S)*"
+     ],
+     "additionalTestBlockFunctions": [
+      "myTest"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/expect-expect",
+     "fatal": false,
+     "message": "Test has no assertions",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/expect-expect",
+     "fatal": false,
+     "message": "Test has no assertions",
+     "line": 1,
+     "column": 56,
+     "endLine": 1,
+     "endColumn": 62,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

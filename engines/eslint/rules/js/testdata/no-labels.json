@@ -1,0 +1,839 @@
+{
+ "rule": "no-labels",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "var f = { label: foo ()}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "while (true) {}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "while (true) { break; }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "while (true) { continue; }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "A: while (a) { break A; }",
+   "options": [
+    {
+     "allowLoop": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "A: do { if (b) { break A; } } while (a);",
+   "options": [
+    {
+     "allowLoop": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "A: for (var a in obj) { for (;;) { switch (a) { case 0: continue A; } } }",
+   "options": [
+    {
+     "allowLoop": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "A: switch (a) { case 0: break A; }",
+   "options": [
+    {
+     "allowSwitch": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "label: while(true) {}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-labels",
+     "fatal": false,
+     "message": "Unexpected labeled statement.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "label: while (true) { break label; }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-labels",
+     "fatal": false,
+     "message": "Unexpected labeled statement.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-labels",
+     "fatal": false,
+     "message": "Unexpected label in break statement.",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "label: while (true) { continue label; }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-labels",
+     "fatal": false,
+     "message": "Unexpected labeled statement.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-labels",
+     "fatal": false,
+     "message": "Unexpected label in continue statement.",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: var foo = 0;",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-labels",
+     "fatal": false,
+     "message": "Unexpected labeled statement.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: break A;",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-labels",
+     "fatal": false,
+     "message": "Unexpected labeled statement.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-labels",
+     "fatal": false,
+     "message": "Unexpected label in break statement.",
+     "line": 1,
+     "column": 4,
+     "endLine": 1,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: { if (foo()) { break A; } bar(); };",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-labels",
+     "fatal": false,
+     "message": "Unexpected labeled statement.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-labels",
+     "fatal": false,
+     "message": "Unexpected label in break statement.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: if (a) { if (foo()) { break A; } bar(); };",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-labels",
+     "fatal": false,
+     "message": "Unexpected labeled statement.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-labels",
+     "fatal": false,
+     "message": "Unexpected label in break statement.",
+     "line": 1,
+     "column": 26,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: switch (a) { case 0: break A; default: break; };",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-labels",
+     "fatal": false,
+     "message": "Unexpected labeled statement.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 51,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-labels",
+     "fatal": false,
+     "message": "Unexpected label in break statement.",
+     "line": 1,
+     "column": 25,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: switch (a) { case 0: B: { break A; } default: break; };",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-labels",
+     "fatal": false,
+     "message": "Unexpected labeled statement.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 58,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-labels",
+     "fatal": false,
+     "message": "Unexpected labeled statement.",
+     "line": 1,
+     "column": 25,
+     "endLine": 1,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-labels",
+     "fatal": false,
+     "message": "Unexpected label in break statement.",
+     "line": 1,
+     "column": 30,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: var foo = 0;",
+   "options": [
+    {
+     "allowLoop": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-labels",
+     "fatal": false,
+     "message": "Unexpected labeled statement.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: break A;",
+   "options": [
+    {
+     "allowLoop": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-labels",
+     "fatal": false,
+     "message": "Unexpected labeled statement.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-labels",
+     "fatal": false,
+     "message": "Unexpected label in break statement.",
+     "line": 1,
+     "column": 4,
+     "endLine": 1,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: { if (foo()) { break A; } bar(); };",
+   "options": [
+    {
+     "allowLoop": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-labels",
+     "fatal": false,
+     "message": "Unexpected labeled statement.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-labels",
+     "fatal": false,
+     "message": "Unexpected label in break statement.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: if (a) { if (foo()) { break A; } bar(); };",
+   "options": [
+    {
+     "allowLoop": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-labels",
+     "fatal": false,
+     "message": "Unexpected labeled statement.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-labels",
+     "fatal": false,
+     "message": "Unexpected label in break statement.",
+     "line": 1,
+     "column": 26,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: switch (a) { case 0: break A; default: break; };",
+   "options": [
+    {
+     "allowLoop": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-labels",
+     "fatal": false,
+     "message": "Unexpected labeled statement.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 51,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-labels",
+     "fatal": false,
+     "message": "Unexpected label in break statement.",
+     "line": 1,
+     "column": 25,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: var foo = 0;",
+   "options": [
+    {
+     "allowSwitch": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-labels",
+     "fatal": false,
+     "message": "Unexpected labeled statement.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: break A;",
+   "options": [
+    {
+     "allowSwitch": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-labels",
+     "fatal": false,
+     "message": "Unexpected labeled statement.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-labels",
+     "fatal": false,
+     "message": "Unexpected label in break statement.",
+     "line": 1,
+     "column": 4,
+     "endLine": 1,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: { if (foo()) { break A; } bar(); };",
+   "options": [
+    {
+     "allowSwitch": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-labels",
+     "fatal": false,
+     "message": "Unexpected labeled statement.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-labels",
+     "fatal": false,
+     "message": "Unexpected label in break statement.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: if (a) { if (foo()) { break A; } bar(); };",
+   "options": [
+    {
+     "allowSwitch": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-labels",
+     "fatal": false,
+     "message": "Unexpected labeled statement.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-labels",
+     "fatal": false,
+     "message": "Unexpected label in break statement.",
+     "line": 1,
+     "column": 26,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: while (a) { break A; }",
+   "options": [
+    {
+     "allowSwitch": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-labels",
+     "fatal": false,
+     "message": "Unexpected labeled statement.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-labels",
+     "fatal": false,
+     "message": "Unexpected label in break statement.",
+     "line": 1,
+     "column": 16,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: do { if (b) { break A; } } while (a);",
+   "options": [
+    {
+     "allowSwitch": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-labels",
+     "fatal": false,
+     "message": "Unexpected labeled statement.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-labels",
+     "fatal": false,
+     "message": "Unexpected label in break statement.",
+     "line": 1,
+     "column": 18,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: for (var a in obj) { for (;;) { switch (a) { case 0: break A; } } }",
+   "options": [
+    {
+     "allowSwitch": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-labels",
+     "fatal": false,
+     "message": "Unexpected labeled statement.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 71,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-labels",
+     "fatal": false,
+     "message": "Unexpected label in break statement.",
+     "line": 1,
+     "column": 57,
+     "endLine": 1,
+     "endColumn": 65,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

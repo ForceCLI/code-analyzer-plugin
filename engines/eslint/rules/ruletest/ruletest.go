@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"os"
 	"reflect"
+	"strings"
 	"testing"
 
 	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint"
@@ -26,16 +27,25 @@ type File struct {
 
 // Case is a valid or invalid case of a rule test.
 type Case struct {
-	Valid        bool      `json:"valid"`
-	Name         string    `json:"name"`
-	Code         string    `json:"code"`
-	Options      []any     `json:"options"`
-	EcmaVersion  any       `json:"ecmaVersion"`
-	SourceType   string    `json:"sourceType"`
-	JSX          bool      `json:"jsx"`
-	GlobalReturn bool      `json:"globalReturn"`
-	Globals      []Global  `json:"globals"`
-	Messages     []Message `json:"messages"`
+	Valid        bool   `json:"valid"`
+	Name         string `json:"name"`
+	Code         string `json:"code"`
+	Options      []any  `json:"options"`
+	EcmaVersion  any    `json:"ecmaVersion"`
+	SourceType   string `json:"sourceType"`
+	JSX          bool   `json:"jsx"`
+	GlobalReturn bool   `json:"globalReturn"`
+	// ImpliedStrict is parserOptions.ecmaFeatures.impliedStrict.
+	ImpliedStrict bool      `json:"impliedStrict"`
+	Globals       []Global  `json:"globals"`
+	Messages      []Message `json:"messages"`
+	// Parser "babel" parses the case as code analyzer's LWC configuration
+	// parses JavaScript (generate/extract-plugin-rule-cases.js).
+	Parser   string         `json:"parser"`
+	Filename string         `json:"filename"`
+	Settings map[string]any `json:"settings"`
+	// Error is the first line of the error ESLint throws for the case.
+	Error string `json:"error"`
 }
 
 // Global is a configured global of a case, with its value as a string.
@@ -104,21 +114,38 @@ func Verify(t *testing.T, ruleName string, c Case) ([]Message, error) {
 			EcmaVersion:   ecmaVersion,
 			SourceType:    sourceType,
 			Parser:        estree.Options{JSX: c.JSX, SourceType: sourceType, GlobalReturn: c.GlobalReturn && sourceType != "module", Flavor: estree.FlavorESTree},
-			ParserOptions: map[string]any{"ecmaFeatures": map[string]any{"jsx": c.JSX, "globalReturn": c.GlobalReturn}},
+			ParserOptions: map[string]any{"ecmaFeatures": map[string]any{"jsx": c.JSX, "globalReturn": c.GlobalReturn, "impliedStrict": c.ImpliedStrict}},
 		},
 		ReportUnusedDisableDirectives: "off",
 		RuleDefinition: func(id string) *linter.Rule {
 			if id == ruleName {
 				return rule
 			}
+			// ESLint's Linter has every core rule, which directive
+			// comments in a case can turn on.
+			if !strings.Contains(id, "/") {
+				if core, ok := eslint.LinterRule(id); ok && core.Create != nil {
+					return core
+				}
+			}
 			return nil
 		},
 	}
+	if c.Parser == "babel" {
+		config.LanguageOptions.SourceType = "module"
+		config.LanguageOptions.Parser = estree.Options{JSX: true, Flavor: estree.FlavorBabel, SourceType: "module"}
+		config.LanguageOptions.ParserName = "@babel/eslint-parser"
+	}
+	config.Settings = c.Settings
 	for _, g := range c.Globals {
 		config.LanguageOptions.Globals = append(config.LanguageOptions.Globals, scope.Global{Name: g.Name, Value: g.Value})
 	}
+	filename := "test.js"
+	if c.Filename != "" {
+		filename = c.Filename
+	}
 	l := &linter.Linter{}
-	result, err := l.Verify(c.Code, config, linter.VerifyOptions{Filename: "test.js"})
+	result, err := l.Verify(c.Code, config, linter.VerifyOptions{Filename: filename})
 	if err != nil {
 		return nil, err
 	}
@@ -146,7 +173,9 @@ func Verify(t *testing.T, ruleName string, c Case) ([]Message, error) {
 
 // Run checks every case of a file. Cases that ESLint could not parse are
 // checked only for a parsing error, since the parsers' messages differ.
-func Run(t *testing.T, path string) {
+// Cases with a documented difference from upstream are checked against
+// the difference (CheckDifference).
+func Run(t *testing.T, path string, differences ...Difference) {
 	f := Load(t, path)
 	for i, c := range f.Cases {
 		name := fmt.Sprintf("%d %s", i, c.Name)
@@ -155,6 +184,16 @@ func Run(t *testing.T, path string) {
 		}
 		t.Run(name, func(t *testing.T) {
 			got, err := Verify(t, f.Rule, c)
+			if d := FindDifference(differences, path, c); d != nil {
+				CheckDifference(t, c, d, got, err)
+				return
+			}
+			if c.Error != "" {
+				if err == nil || strings.SplitN(err.Error(), "\n", 2)[0] != c.Error {
+					t.Errorf("code %q: ESLint throws %q, got %v", c.Code, c.Error, err)
+				}
+				return
+			}
 			if err != nil {
 				t.Fatalf("Verify: %v", err)
 			}

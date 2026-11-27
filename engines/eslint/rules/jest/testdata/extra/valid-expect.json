@@ -1,0 +1,176 @@
+{
+ "rule": "jest/valid-expect",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": false,
+   "code": "test('a', () => { expect(a).resolves.toBe(1); expect().toBe(1); expect(a, b).toBe(1); expect(a).not; expect(a).foo.bar.toBe(1); });",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect",
+     "fatal": false,
+     "message": "Async assertions must be awaited or returned",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 45,
+     "fix": {
+      "range": [
+       10,
+       18
+      ],
+      "text": "async () => { await "
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/valid-expect",
+     "fatal": false,
+     "message": "Expect requires at least 1 argument",
+     "line": 1,
+     "column": 53,
+     "endLine": 1,
+     "endColumn": 54,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/valid-expect",
+     "fatal": false,
+     "message": "Expect takes at most 1 argument",
+     "line": 1,
+     "column": 75,
+     "endLine": 1,
+     "endColumn": 75,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/valid-expect",
+     "fatal": false,
+     "message": "Expect must have a corresponding matcher call",
+     "line": 1,
+     "column": 97,
+     "endLine": 1,
+     "endColumn": 100,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/valid-expect",
+     "fatal": false,
+     "message": "Expect has an unknown modifier",
+     "line": 1,
+     "column": 102,
+     "endLine": 1,
+     "endColumn": 127,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('a', async () => { expect(a).resolves.toBe(1); return expect(b).rejects.toBe(2); });",
+   "options": [
+    {
+     "alwaysAwait": true,
+     "minArgs": 2,
+     "maxArgs": 3
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect",
+     "fatal": false,
+     "message": "Async assertions must be awaited",
+     "line": 1,
+     "column": 25,
+     "endLine": 1,
+     "endColumn": 51,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/valid-expect",
+     "fatal": false,
+     "message": "Expect requires at least 2 arguments",
+     "line": 1,
+     "column": 31,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/valid-expect",
+     "fatal": false,
+     "message": "Async assertions must be awaited",
+     "line": 1,
+     "column": 60,
+     "endLine": 1,
+     "endColumn": 85,
+     "fix": {
+      "range": [
+       24,
+       85
+      ],
+      "text": "await expect(a).resolves.toBe(1); await expect(b).rejects.toBe(2);"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/valid-expect",
+     "fatal": false,
+     "message": "Expect requires at least 2 arguments",
+     "line": 1,
+     "column": 66,
+     "endLine": 1,
+     "endColumn": 67,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('a', () => { Promise.all([expect(a).resolves.toBe(1), expect(b).resolves.toBe(2)]); });",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect",
+     "fatal": false,
+     "message": "Promises which return async assertions must be awaited or returned",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 88,
+     "fix": {
+      "range": [
+       10,
+       18
+      ],
+      "text": "async () => { await "
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('a', () => { expect(a, b, c).toBe(1); expect(a, b).toBe(1); });",
+   "options": [
+    {
+     "maxArgs": 1.5
+    }
+   ],
+   "parser": "babel",
+   "error": "Cannot read properties of undefined (reading 'loc')",
+   "messages": []
+  }
+ ]
+}

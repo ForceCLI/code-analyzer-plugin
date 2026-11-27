@@ -1,0 +1,94 @@
+{
+ "rule": "@lwc/lwc-platform/no-interop-execute-privileged",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import { unstable_executeGlobalControllerPrivileged } from 'other';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import unstable_executeGlobalControllerPrivileged from 'aura';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as ns from 'aura'; ns.unstable_executeGlobalControllerPrivileged();",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { other } from 'aura';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { 'unstable_executeGlobalControllerPrivileged' as m } from 'aura';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export { unstable_executeGlobalControllerPrivileged } from 'aura';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { unstable_executeGlobalControllerPrivileged } from 'aura';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/no-interop-execute-privileged",
+     "fatal": false,
+     "message": "Do not use 'unstable_executeGlobalControllerPrivileged' from 'aura'",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 52,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import def, { unstable_executeGlobalControllerPrivileged as m, other } from 'aura';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/no-interop-execute-privileged",
+     "fatal": false,
+     "message": "Do not use 'unstable_executeGlobalControllerPrivileged' from 'aura'",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 57,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

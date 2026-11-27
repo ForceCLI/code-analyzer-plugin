@@ -1,0 +1,2624 @@
+{
+ "rule": "no-setter-return",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "function foo() { return 1; }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function set(val) { return 1; }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = function() { return 1; };",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = function set() { return 1; };",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var set = function() { return 1; };",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var set = function set(val) { return 1; };",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var set = val => { return 1; };",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var set = val => 1;",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "({ set a(val) { }}); function foo() { return 1; }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "({ set a(val) { }}); (function () { return 1; });",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "({ set a(val) { }}); (() => { return 1; });",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "({ set a(val) { }}); (() => 1);",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "return 1;",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "commonjs",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "return 1;",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": true,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "return 1; function foo(){ return 1; } return 1;",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "commonjs",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function foo(){} return 1; var bar = function*(){ return 1; }; return 1; var baz = () => {}; return 1;",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "commonjs",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "({ set foo(val) { return; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "({ set foo(val) { if (val) { return; } } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { set foo(val) { return; } }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "(class { set foo(val) { if (val) { return; } else { return; } return; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { set foo(val) { try {} catch(e) { return; } } }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "({ get foo() { return 1; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "({ get set() { return 1; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "({ set(val) { return 1; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "({ set: function(val) { return 1; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "({ foo: function set(val) { return 1; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "({ set: function set(val) { return 1; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "({ set: (val) => { return 1; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "({ set: (val) => 1 })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "set = { foo(val) { return 1; } };",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { constructor(val) { return 1; } }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class set { constructor(val) { return 1; } }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class set { foo(val) { return 1; } }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var set = class { foo(val) { return 1; } }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "(class set { foo(val) { return 1; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { get foo() { return val; } }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { get set() { return val; } }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { set(val) { return 1; } }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { static set(val) { return 1; } }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "({ set: set = function set(val) { return 1; } } = {})",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "({ set: set = (val) => 1 } = {})",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class C { set; foo() { return 1; } }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "({ set foo(val) { function foo(val) { return 1; } } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "({ set foo(val) { var foo = function(val) { return 1; } } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "({ set foo(val) { var foo = (val) => { return 1; } } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "({ set foo(val) { var foo = (val) => 1; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "({ set [function() { return 1; }](val) {} })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "({ set [() => { return 1; }](val) {} })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "({ set [() => 1](val) {} })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "({ set foo(val = function() { return 1; }) {} })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "({ set foo(val = v => 1) {} })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "(class { set foo(val) { function foo(val) { return 1; } } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "(class { set foo(val) { var foo = function(val) { return 1; } } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "(class { set foo(val) { var foo = (val) => { return 1; } } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "(class { set foo(val) { var foo = (val) => 1; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "(class { set [function() { return 1; }](val) {} })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "(class { set [() => { return 1; }](val) {} })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "(class { set [() => 1](val) {} })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "(class { set foo(val = function() { return 1; }) {} })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "(class { set foo(val = (v) => 1) {} })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Object.defineProperty(foo, 'bar', { set(val) { return; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Reflect.defineProperty(foo, 'bar', { set(val) { if (val) { return; } } })",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Object.defineProperties(foo, { bar: { set(val) { try { return; } catch(e){} } } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Object.create(foo, { bar: { set: function(val) { return; } } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "x = { set(val) { return 1; } }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "x = { foo: { set(val) { return 1; } } }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Object.defineProperty(foo, 'bar', { value(val) { return 1; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Reflect.defineProperty(foo, 'bar', { value: function set(val) { return 1; } })",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Object.defineProperties(foo, { bar: { [set](val) { return 1; } } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Object.create(foo, { bar: { 'set ': function(val) { return 1; } } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Object.defineProperty(foo, 'bar', { [`set `]: (val) => { return 1; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Reflect.defineProperty(foo, 'bar', { Set(val) { return 1; } })",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Object.defineProperties(foo, { bar: { value: (val) => 1 } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Object.create(foo, { set: { value: function(val) { return 1; } } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Object.defineProperty(foo, 'bar', { baz(val) { return 1; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Reflect.defineProperty(foo, 'bar', { get(val) { return 1; } })",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Object.create(foo, { set: function(val) { return 1; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Object.defineProperty(foo, { set: (val) => 1 })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Object.defineProperty(foo, 'bar', { set(val) { function foo() { return 1; } } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Reflect.defineProperty(foo, 'bar', { set(val) { var foo = function() { return 1; } } })",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Object.defineProperties(foo, { bar: { set(val) { () => { return 1 }; } } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Object.create(foo, { bar: { set: (val) => { (val) => 1; } } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Object.defineProperty(foo, 'bar', 'baz', { set(val) { return 1; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Object.defineProperty(foo, { set(val) { return 1; } }, 'bar')",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Object.defineProperty({ set(val) { return 1; } }, foo, 'bar')",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Reflect.defineProperty(foo, 'bar', 'baz', { set(val) { return 1; } })",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Reflect.defineProperty(foo, { set(val) { return 1; } }, 'bar')",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Reflect.defineProperty({ set(val) { return 1; } }, foo, 'bar')",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Object.defineProperties(foo, bar, { baz: { set(val) { return 1; } } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Object.defineProperties({ bar: { set(val) { return 1; } } }, foo)",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Object.create(foo, bar, { baz: { set(val) { return 1; } } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Object.create({ bar: { set(val) { return 1; } } }, foo)",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Object.DefineProperty(foo, 'bar', { set(val) { return 1; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Reflect.DefineProperty(foo, 'bar', { set(val) { if (val) { return 1; } } })",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Object.DefineProperties(foo, { bar: { set(val) { try { return 1; } catch(e){} } } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Object.Create(foo, { bar: { set: function(val) { return 1; } } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "object.defineProperty(foo, 'bar', { set(val) { return 1; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "reflect.defineProperty(foo, 'bar', { set(val) { if (val) { return 1; } } })",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Reflect.defineProperties(foo, { bar: { set(val) { try { return 1; } catch(e){} } } })",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "object.create(foo, { bar: { set: function(val) { return 1; } } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Reflect.defineProperty(foo, 'bar', { set(val) { if (val) { return 1; } } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [
+    {
+     "name": "Reflect",
+     "value": "off"
+    }
+   ],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "/* globals Object:off */ Object.defineProperty(foo, 'bar', { set(val) { return 1; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Object.defineProperties(foo, { bar: { set(val) { try { return 1; } catch(e){} } } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [
+    {
+     "name": "Object",
+     "value": "off"
+    }
+   ],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let Object; Object.defineProperty(foo, 'bar', { set(val) { return 1; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function f() { Reflect.defineProperty(foo, 'bar', { set(val) { if (val) { return 1; } } }); var Reflect;}",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function f(Object) { Object.defineProperties(foo, { bar: { set(val) { try { return 1; } catch(e){} } } }) }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "if (x) { const Object = getObject(); Object.create(foo, { bar: { set: function(val) { return 1; } } }) }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "x = function Object() { Object.defineProperty(foo, 'bar', { set(val) { return 1; } }) }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "({ set a(val){ return val + 1; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 16,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "({ set a(val) { return 1; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { set a(val) { return 1; } }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { static set a(val) { return 1; } }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 31,
+     "endLine": 1,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "(class { set a(val) { return 1; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "({ set a(val) { return val; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { set a(val) { return undefined; } }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "(class { set a(val) { return null; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "({ set a(val) { return x + y; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { set a(val) { return foo(); } }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "(class { set a(val) { return this._a; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "({ set a(val) { return this.a; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "({ set a(val) { if (foo) { return 1; }; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 28,
+     "endLine": 1,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { set a(val) { try { return 1; } catch(e) {} } }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 30,
+     "endLine": 1,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "(class { set a(val) { while (foo){ if (bar) break; else return 1; } } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 57,
+     "endLine": 1,
+     "endColumn": 66,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "({ set a(val) { return 1; }, set b(val) { return 1; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 43,
+     "endLine": 1,
+     "endColumn": 52,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { set a(val) { return 1; } set b(val) { return 1; } }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 49,
+     "endLine": 1,
+     "endColumn": 58,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "(class { set a(val) { return 1; } static set b(val) { return 1; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 55,
+     "endLine": 1,
+     "endColumn": 64,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "({ set a(val) { if(val) { return 1; } else { return 2 }; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 27,
+     "endLine": 1,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 46,
+     "endLine": 1,
+     "endColumn": 54,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { set a(val) { switch(val) { case 1: return x; case 2: return y; default: return z } } }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 46,
+     "endLine": 1,
+     "endColumn": 55,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 64,
+     "endLine": 1,
+     "endColumn": 73,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 83,
+     "endLine": 1,
+     "endColumn": 91,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "(class { static set a(val) { if (val > 0) { this._val = val; return val; } return false; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 62,
+     "endLine": 1,
+     "endColumn": 73,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 76,
+     "endLine": 1,
+     "endColumn": 89,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "({ set a(val) { if(val) { return 1; } else { return; }; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 27,
+     "endLine": 1,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { set a(val) { switch(val) { case 1: return x; case 2: return; default: return z } } }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 46,
+     "endLine": 1,
+     "endColumn": 55,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 81,
+     "endLine": 1,
+     "endColumn": 89,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "(class { static set a(val) { if (val > 0) { this._val = val; return; } return false; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 72,
+     "endLine": 1,
+     "endColumn": 85,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "({ set a(val) { function b(){} return b(); } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 32,
+     "endLine": 1,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { set a(val) { return () => {}; } }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "(class { set a(val) { function b(){ return 1; } return 2; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 49,
+     "endLine": 1,
+     "endColumn": 58,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "({ set a(val) { function b(){ return; } return 1; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 41,
+     "endLine": 1,
+     "endColumn": 50,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { set a(val) { var x = function() { return 1; }; return 2; } }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 58,
+     "endLine": 1,
+     "endColumn": 67,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "(class { set a(val) { var x = () => { return; }; return 2; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 50,
+     "endLine": 1,
+     "endColumn": 59,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function f(){}; ({ set a(val) { return 1; } });",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 33,
+     "endLine": 1,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "x = function f(){}; class A { set a(val) { return 1; } };",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 44,
+     "endLine": 1,
+     "endColumn": 53,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "x = () => {}; A = class { set a(val) { return 1; } };",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 40,
+     "endLine": 1,
+     "endColumn": 49,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "return; ({ set a(val) { return 1; } }); return 2;",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "commonjs",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 25,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Object.defineProperty(foo, 'bar', { set(val) { return 1; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 48,
+     "endLine": 1,
+     "endColumn": 57,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Reflect.defineProperty(foo, 'bar', { set(val) { return 1; } })",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 49,
+     "endLine": 1,
+     "endColumn": 58,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Object.defineProperties(foo, { baz: { set(val) { return 1; } } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 50,
+     "endLine": 1,
+     "endColumn": 59,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Object.create(null, { baz: { set(val) { return 1; } } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 41,
+     "endLine": 1,
+     "endColumn": 50,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Object.defineProperty(foo, 'bar', { set: val => val })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 49,
+     "endLine": 1,
+     "endColumn": 52,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Reflect.defineProperty(foo, 'bar', { set: val => f(val) })",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 50,
+     "endLine": 1,
+     "endColumn": 56,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Object.defineProperties(foo, { baz: { set: val => a + b } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 51,
+     "endLine": 1,
+     "endColumn": 56,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Object.create({}, { baz: { set: val => this._val } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 40,
+     "endLine": 1,
+     "endColumn": 49,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Object.defineProperty(foo, 'bar', { set(val) { if (val) { return; } return false; }, get(val) { return 1; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 69,
+     "endLine": 1,
+     "endColumn": 82,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Reflect.defineProperty(foo, 'bar', { set(val) { try { return f(val) } catch (e) { return e }; } })",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 55,
+     "endLine": 1,
+     "endColumn": 68,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 83,
+     "endLine": 1,
+     "endColumn": 91,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Object.defineProperties(foo, { bar: { get(){ return null; }, set(val) { return null; } } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 73,
+     "endLine": 1,
+     "endColumn": 85,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Object.create(null, { baz: { set(val) { return this._val; return; return undefined; } } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 41,
+     "endLine": 1,
+     "endColumn": 58,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 67,
+     "endLine": 1,
+     "endColumn": 84,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Object.defineProperties(foo, { baz: { set(val) { return 1; } }, bar: { set(val) { return 1; } } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 50,
+     "endLine": 1,
+     "endColumn": 59,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 83,
+     "endLine": 1,
+     "endColumn": 92,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Object.create({}, { baz: { set(val) { return 1; } }, bar: { set: (val) => 1 } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 39,
+     "endLine": 1,
+     "endColumn": 48,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 75,
+     "endLine": 1,
+     "endColumn": 76,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Object['defineProperty'](foo, 'bar', { set: function bar(val) { return 1; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 65,
+     "endLine": 1,
+     "endColumn": 74,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Reflect.defineProperty(foo, 'bar', { 'set'(val) { return 1; } })",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 51,
+     "endLine": 1,
+     "endColumn": 60,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Object[`defineProperties`](foo, { baz: { ['set'](val) { return 1; } } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 57,
+     "endLine": 1,
+     "endColumn": 66,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Object.create({}, { baz: { [`set`]: (val) => { return 1; } } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 48,
+     "endLine": 1,
+     "endColumn": 57,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Object.defineProperty(foo, 'bar', { set: function Object(val) { return 1; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 65,
+     "endLine": 1,
+     "endColumn": 74,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Object.defineProperty(foo, 'bar', { set: function(Object) { return 1; } })",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 61,
+     "endLine": 1,
+     "endColumn": 70,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Object?.defineProperty(foo, 'bar', { set(val) { return 1; } })",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 49,
+     "endLine": 1,
+     "endColumn": 58,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "(Object?.defineProperty)(foo, 'bar', { set(val) { return 1; } })",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-setter-return",
+     "fatal": false,
+     "message": "Setter cannot return a value.",
+     "line": 1,
+     "column": 51,
+     "endLine": 1,
+     "endColumn": 60,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

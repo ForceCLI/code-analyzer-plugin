@@ -1,0 +1,614 @@
+{
+ "rule": "no-undef-init",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "var a;",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const foo = undefined",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "using foo = undefined",
+   "options": [],
+   "ecmaVersion": 2026,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "await using foo = undefined",
+   "options": [],
+   "ecmaVersion": 2026,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var undefined = 5; var foo = undefined;",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class C { field = undefined; }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "using a = condition ? getDisposableResource() : undefined;",
+   "options": [],
+   "ecmaVersion": 2026,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "var a = undefined;",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-undef-init",
+     "fatal": false,
+     "message": "It's not necessary to initialize 'a' to undefined.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = undefined, b = 1;",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-undef-init",
+     "fatal": false,
+     "message": "It's not necessary to initialize 'a' to undefined.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = 1, b = undefined, c = 5;",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-undef-init",
+     "fatal": false,
+     "message": "It's not necessary to initialize 'b' to undefined.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var [a] = undefined;",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-undef-init",
+     "fatal": false,
+     "message": "It's not necessary to initialize '[a]' to undefined.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var {a} = undefined;",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-undef-init",
+     "fatal": false,
+     "message": "It's not necessary to initialize '{a}' to undefined.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "for(var i in [1,2,3]){var a = undefined; for(var j in [1,2,3]){}}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-undef-init",
+     "fatal": false,
+     "message": "It's not necessary to initialize 'a' to undefined.",
+     "line": 1,
+     "column": 27,
+     "endLine": 1,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let a = undefined;",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-undef-init",
+     "fatal": false,
+     "message": "It's not necessary to initialize 'a' to undefined.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": {
+      "range": [
+       5,
+       17
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let a = undefined, b = 1;",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-undef-init",
+     "fatal": false,
+     "message": "It's not necessary to initialize 'a' to undefined.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": {
+      "range": [
+       5,
+       17
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let a = 1, b = undefined, c = 5;",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-undef-init",
+     "fatal": false,
+     "message": "It's not necessary to initialize 'b' to undefined.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": {
+      "range": [
+       12,
+       24
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let [a] = undefined;",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-undef-init",
+     "fatal": false,
+     "message": "It's not necessary to initialize '[a]' to undefined.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let {a} = undefined;",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-undef-init",
+     "fatal": false,
+     "message": "It's not necessary to initialize '{a}' to undefined.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "for(var i in [1,2,3]){let a = undefined; for(var j in [1,2,3]){}}",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-undef-init",
+     "fatal": false,
+     "message": "It's not necessary to initialize 'a' to undefined.",
+     "line": 1,
+     "column": 27,
+     "endLine": 1,
+     "endColumn": 40,
+     "fix": {
+      "range": [
+       27,
+       39
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let /* comment */a = undefined;",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-undef-init",
+     "fatal": false,
+     "message": "It's not necessary to initialize 'a' to undefined.",
+     "line": 1,
+     "column": 18,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       18,
+       30
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let a/**/ = undefined;",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-undef-init",
+     "fatal": false,
+     "message": "It's not necessary to initialize 'a' to undefined.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let a /**/ = undefined;",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-undef-init",
+     "fatal": false,
+     "message": "It's not necessary to initialize 'a' to undefined.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let a//\n= undefined;",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-undef-init",
+     "fatal": false,
+     "message": "It's not necessary to initialize 'a' to undefined.",
+     "line": 1,
+     "column": 5,
+     "endLine": 2,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let a = /**/undefined;",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-undef-init",
+     "fatal": false,
+     "message": "It's not necessary to initialize 'a' to undefined.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let a = //\nundefined;",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-undef-init",
+     "fatal": false,
+     "message": "It's not necessary to initialize 'a' to undefined.",
+     "line": 1,
+     "column": 5,
+     "endLine": 2,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let a = undefined/* comment */;",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-undef-init",
+     "fatal": false,
+     "message": "It's not necessary to initialize 'a' to undefined.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": {
+      "range": [
+       5,
+       17
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let a = undefined/* comment */, b;",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-undef-init",
+     "fatal": false,
+     "message": "It's not necessary to initialize 'a' to undefined.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": {
+      "range": [
+       5,
+       17
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let a = undefined//comment\n, b;",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-undef-init",
+     "fatal": false,
+     "message": "It's not necessary to initialize 'a' to undefined.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": {
+      "range": [
+       5,
+       17
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

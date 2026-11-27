@@ -312,7 +312,7 @@ func (sc *SourceCode) IsSpaceBetweenTokens(first, second Ranged) bool {
 // the text.
 func (sc *SourceCode) GetLocFromIndex(index int) ast.Position {
 	if index < 0 || index > sc.index.length {
-		panic(rangeError(fmt.Sprintf("Index out of range (requested index %d, but source text has length %d).", index, sc.index.length)))
+		panic(RangeError(fmt.Sprintf("Index out of range (requested index %d, but source text has length %d).", index, sc.index.length)))
 	}
 	if index == sc.index.length {
 		last := sc.Lines[len(sc.Lines)-1]
@@ -355,13 +355,13 @@ func utf16Len(s string) int {
 // the text.
 func (sc *SourceCode) GetIndexFromLoc(loc ast.Position) int {
 	if loc.Line <= 0 {
-		panic(rangeError(fmt.Sprintf("Line number out of range (line %d requested). Line numbers should be 1-based.", loc.Line)))
+		panic(RangeError(fmt.Sprintf("Line number out of range (line %d requested). Line numbers should be 1-based.", loc.Line)))
 	}
 	if loc.Line > len(sc.LineStartIndices) {
-		panic(rangeError(fmt.Sprintf("Line number out of range (line %d requested, but only %d lines present).", loc.Line, len(sc.LineStartIndices))))
+		panic(RangeError(fmt.Sprintf("Line number out of range (line %d requested, but only %d lines present).", loc.Line, len(sc.LineStartIndices))))
 	}
 	if loc.Column < 0 {
-		panic(rangeError(fmt.Sprintf("Invalid column number (column %d requested).", loc.Column)))
+		panic(RangeError(fmt.Sprintf("Invalid column number (column %d requested).", loc.Column)))
 	}
 	lineStart := sc.LineStartIndices[loc.Line-1]
 	lineEnd := sc.index.length
@@ -370,7 +370,7 @@ func (sc *SourceCode) GetIndexFromLoc(loc ast.Position) int {
 	}
 	position := lineStart + loc.Column
 	if (loc.Line == len(sc.LineStartIndices) && position > lineEnd) || (loc.Line < len(sc.LineStartIndices) && position >= lineEnd) {
-		panic(rangeError(fmt.Sprintf("Column number out of range (column %d requested, but the length of line %d is %d).", loc.Column, loc.Line, lineEnd-lineStart)))
+		panic(RangeError(fmt.Sprintf("Column number out of range (column %d requested, but the length of line %d is %d).", loc.Column, loc.Line, lineEnd-lineStart)))
 	}
 	return position
 }
@@ -445,6 +445,14 @@ type TypeError string
 
 func (e TypeError) Error() string { return string(e) }
 
-type rangeError string
+// RangeError is a JavaScript RangeError that a rule throws, such as the one
+// JavaScript raises when a recursion exceeds the call stack.
+type RangeError string
 
-func (e rangeError) Error() string { return string(e) }
+func (e RangeError) Error() string { return string(e) }
+
+// SyntaxError is a JavaScript SyntaxError that a rule throws, such as the one
+// new RegExp throws for an invalid pattern in a rule's options.
+type SyntaxError string
+
+func (e SyntaxError) Error() string { return string(e) }

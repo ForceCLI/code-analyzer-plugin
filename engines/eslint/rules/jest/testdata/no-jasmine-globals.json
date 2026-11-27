@@ -1,0 +1,506 @@
+{
+ "rule": "jest/no-jasmine-globals",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "jest.spyOn()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.fn()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "expect.extend()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "expect.any()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it(\"foo\", function () {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test(\"foo\", function () {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require('foo')('bar')",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "(function(){})()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function callback(fail) { fail() }",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var spyOn = require(\"actions\"); spyOn(\"foo\")",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function callback(pending) { pending() }",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "spyOn(some, \"object\")",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-jasmine-globals",
+     "fatal": false,
+     "message": "Illegal usage of global `spyOn`, prefer `jest.spyOn`",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "spyOnProperty(some, \"object\")",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-jasmine-globals",
+     "fatal": false,
+     "message": "Illegal usage of global `spyOnProperty`, prefer `jest.spyOn`",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "fail()",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-jasmine-globals",
+     "fatal": false,
+     "message": "Illegal usage of `fail`, prefer throwing an error, or the `done.fail` callback",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 7,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "pending()",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-jasmine-globals",
+     "fatal": false,
+     "message": "Illegal usage of `pending`, prefer explicitly skipping a test using `test.skip`",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jasmine.DEFAULT_TIMEOUT_INTERVAL = 5000;",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-jasmine-globals",
+     "fatal": false,
+     "message": "Illegal usage of jasmine global",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": {
+      "range": [
+       0,
+       39
+      ],
+      "text": "jest.setTimeout(5000)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jasmine.DEFAULT_TIMEOUT_INTERVAL = function() {}",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-jasmine-globals",
+     "fatal": false,
+     "message": "Illegal usage of jasmine global",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jasmine.addMatchers(matchers)",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-jasmine-globals",
+     "fatal": false,
+     "message": "Illegal usage of `jasmine.addMatchers`, prefer `expect.extend`",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jasmine.createSpy()",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-jasmine-globals",
+     "fatal": false,
+     "message": "Illegal usage of `jasmine.createSpy`, prefer `jest.fn`",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jasmine.any()",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-jasmine-globals",
+     "fatal": false,
+     "message": "Illegal usage of `jasmine.any`, prefer `expect.any`",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 14,
+     "fix": {
+      "range": [
+       0,
+       7
+      ],
+      "text": "expect"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jasmine.anything()",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-jasmine-globals",
+     "fatal": false,
+     "message": "Illegal usage of `jasmine.anything`, prefer `expect.anything`",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": {
+      "range": [
+       0,
+       7
+      ],
+      "text": "expect"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jasmine.arrayContaining()",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-jasmine-globals",
+     "fatal": false,
+     "message": "Illegal usage of `jasmine.arrayContaining`, prefer `expect.arrayContaining`",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": {
+      "range": [
+       0,
+       7
+      ],
+      "text": "expect"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jasmine.objectContaining()",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-jasmine-globals",
+     "fatal": false,
+     "message": "Illegal usage of `jasmine.objectContaining`, prefer `expect.objectContaining`",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": {
+      "range": [
+       0,
+       7
+      ],
+      "text": "expect"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jasmine.stringMatching()",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-jasmine-globals",
+     "fatal": false,
+     "message": "Illegal usage of `jasmine.stringMatching`, prefer `expect.stringMatching`",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": {
+      "range": [
+       0,
+       7
+      ],
+      "text": "expect"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jasmine.getEnv()",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-jasmine-globals",
+     "fatal": false,
+     "message": "Illegal usage of jasmine global",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jasmine.empty()",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-jasmine-globals",
+     "fatal": false,
+     "message": "Illegal usage of jasmine global",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jasmine.falsy()",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-jasmine-globals",
+     "fatal": false,
+     "message": "Illegal usage of jasmine global",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jasmine.truthy()",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-jasmine-globals",
+     "fatal": false,
+     "message": "Illegal usage of jasmine global",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jasmine.arrayWithExactContents()",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-jasmine-globals",
+     "fatal": false,
+     "message": "Illegal usage of jasmine global",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jasmine.clock()",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-jasmine-globals",
+     "fatal": false,
+     "message": "Illegal usage of jasmine global",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jasmine.MAX_PRETTY_PRINT_ARRAY_LENGTH = 42",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-jasmine-globals",
+     "fatal": false,
+     "message": "Illegal usage of jasmine global",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "rule": "@lwc/lwc/no-template-children",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "const {foo} = this.template; const {template: t} = this; const {template: {bar}} = this;",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "const {...rest} = this.template;",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "error": "Cannot read properties of undefined (reading 'type')",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "const {...rest} = this;",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "error": "Cannot read properties of undefined (reading 'type')",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "const {template: {...rest}} = this;",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "error": "Cannot read properties of undefined (reading 'type')",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "const {foo, children, firstChild} = this.template;",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-template-children",
+     "fatal": false,
+     "message": "Accessing children on this.template is unsafe",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const {template: {foo, lastChild}} = this;",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-template-children",
+     "fatal": false,
+     "message": "Accessing lastChild on this.template is unsafe",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "this.template.childNodes; this.template[\"children\"]; this[\"template\"].children;",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-template-children",
+     "fatal": false,
+     "message": "Accessing childNodes on this.template is unsafe",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

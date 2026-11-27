@@ -1,0 +1,118 @@
+{
+ "rule": "@lwc/lwc/no-leading-uppercase-api-name",
+ "skipped": 16,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import { api } from 'lwc';\n        class Foo {\n            @api foo;\n        }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { api } from 'lwc';\n        class Foo {\n            _foo;\n            @api\n            get foo() { return this._foo; }\n            set foo(value) { this._foo = value; }\n        }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { api } from 'lwc';\n        class Foo {\n            @api foo() {}\n        }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { api } from 'lwc';\n        class Foo {\n            @api onChange() {}\n        }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { api } from 'lwc';\n        class Foo {\n            @api Foo;\n        }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-leading-uppercase-api-name",
+     "fatal": false,
+     "message": "Invalid property name syntax in \"Foo\". Property name must start with a lowercase character.",
+     "line": 2,
+     "column": 19,
+     "endLine": 4,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { api } from 'lwc';\n        class Foo {\n            _foo;\n            @api\n            get Foo() { return this._foo; }\n            set Foo(value) { this._foo = value; }\n        }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-leading-uppercase-api-name",
+     "fatal": false,
+     "message": "Invalid property name syntax in \"Foo\". Property name must start with a lowercase character.",
+     "line": 2,
+     "column": 19,
+     "endLine": 7,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { api } from 'lwc';\n        class Foo {\n            @api Foo() {}\n        }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-leading-uppercase-api-name",
+     "fatal": false,
+     "message": "Invalid property name syntax in \"Foo\". Property name must start with a lowercase character.",
+     "line": 2,
+     "column": 19,
+     "endLine": 4,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { api } from 'lwc';\n        class Foo {\n            @api OnChange() {}\n        }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-leading-uppercase-api-name",
+     "fatal": false,
+     "message": "Invalid property name syntax in \"OnChange\". Property name must start with a lowercase character.",
+     "line": 2,
+     "column": 19,
+     "endLine": 4,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

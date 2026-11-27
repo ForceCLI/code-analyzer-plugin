@@ -1,0 +1,617 @@
+{
+ "rule": "no-await-in-loop",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "async function foo() { await bar; }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "async function foo() { for (var bar in await baz) { } }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "async function foo() { for (var bar of await baz) { } }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "async function foo() { for await (var bar of await baz) { } }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "async function foo() { for (var bar = await baz in qux) {} }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "async function foo() { while (true) { async function foo() { await bar; } } }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "async function foo() { for (var i = await bar; i < n; i++) {  } }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "async function foo() { do { } while (bar); }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "async function foo() { while (true) { var y = async function() { await bar; } } }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "async function foo() { while (true) { var y = async () => await foo; } }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "async function foo() { while (true) { var y = async () => { await foo; } } }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "async function foo() { while (true) { class Foo { async foo() { await bar; } } } }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "async function foo() { for await (var x of xs) { await f(x) } }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "while (true) { const value = 0; }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "while (true) { let value = 0; }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "while (true) { var value = 0; }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "await using resource = getResource();",
+   "options": [],
+   "ecmaVersion": 2026,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "while (true) { using resource = getResource(); }",
+   "options": [],
+   "ecmaVersion": 2026,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "async function foo() { while (true) { async function foo() { await using resource = getResource(); } } }",
+   "options": [],
+   "ecmaVersion": 2026,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "for (await using resource = getResource(); ;) {}",
+   "options": [],
+   "ecmaVersion": 2026,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "async function foo() { while (baz) { await bar; } }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-await-in-loop",
+     "fatal": false,
+     "message": "Unexpected `await` inside a loop.",
+     "line": 1,
+     "column": 38,
+     "endLine": 1,
+     "endColumn": 47,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "async function foo() { while (await foo()) {  } }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-await-in-loop",
+     "fatal": false,
+     "message": "Unexpected `await` inside a loop.",
+     "line": 1,
+     "column": 31,
+     "endLine": 1,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "async function foo() { while (baz) { for await (x of xs); } }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-await-in-loop",
+     "fatal": false,
+     "message": "Unexpected `await` inside a loop.",
+     "line": 1,
+     "column": 38,
+     "endLine": 1,
+     "endColumn": 58,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "async function foo() { for (var bar of baz) { await bar; } }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-await-in-loop",
+     "fatal": false,
+     "message": "Unexpected `await` inside a loop.",
+     "line": 1,
+     "column": 47,
+     "endLine": 1,
+     "endColumn": 56,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "async function foo() { for (var bar of baz) await bar; }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-await-in-loop",
+     "fatal": false,
+     "message": "Unexpected `await` inside a loop.",
+     "line": 1,
+     "column": 45,
+     "endLine": 1,
+     "endColumn": 54,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "async function foo() { for (var bar in baz) { await bar; } }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-await-in-loop",
+     "fatal": false,
+     "message": "Unexpected `await` inside a loop.",
+     "line": 1,
+     "column": 47,
+     "endLine": 1,
+     "endColumn": 56,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "async function foo() { for (var i; i < n; i++) { await bar; } }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-await-in-loop",
+     "fatal": false,
+     "message": "Unexpected `await` inside a loop.",
+     "line": 1,
+     "column": 50,
+     "endLine": 1,
+     "endColumn": 59,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "async function foo() { for (var i; await foo(i); i++) {  } }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-await-in-loop",
+     "fatal": false,
+     "message": "Unexpected `await` inside a loop.",
+     "line": 1,
+     "column": 36,
+     "endLine": 1,
+     "endColumn": 48,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "async function foo() { for (var i; i < n; i = await bar) {  } }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-await-in-loop",
+     "fatal": false,
+     "message": "Unexpected `await` inside a loop.",
+     "line": 1,
+     "column": 47,
+     "endLine": 1,
+     "endColumn": 56,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "async function foo() { do { await bar; } while (baz); }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-await-in-loop",
+     "fatal": false,
+     "message": "Unexpected `await` inside a loop.",
+     "line": 1,
+     "column": 29,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "async function foo() { do { } while (await bar); }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-await-in-loop",
+     "fatal": false,
+     "message": "Unexpected `await` inside a loop.",
+     "line": 1,
+     "column": 38,
+     "endLine": 1,
+     "endColumn": 47,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "async function foo() { while (true) { if (bar) { foo(await bar); } } }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-await-in-loop",
+     "fatal": false,
+     "message": "Unexpected `await` inside a loop.",
+     "line": 1,
+     "column": 54,
+     "endLine": 1,
+     "endColumn": 63,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "async function foo() { while (xyz || 5 > await x) {  } }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-await-in-loop",
+     "fatal": false,
+     "message": "Unexpected `await` inside a loop.",
+     "line": 1,
+     "column": 42,
+     "endLine": 1,
+     "endColumn": 49,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "async function foo() { for await (var x of xs) { while (1) await f(x) } }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-await-in-loop",
+     "fatal": false,
+     "message": "Unexpected `await` inside a loop.",
+     "line": 1,
+     "column": 60,
+     "endLine": 1,
+     "endColumn": 70,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "while (true) { await using resource = getResource(); }",
+   "options": [],
+   "ecmaVersion": 2026,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-await-in-loop",
+     "fatal": false,
+     "message": "Unexpected `await` inside a loop.",
+     "line": 1,
+     "column": 16,
+     "endLine": 1,
+     "endColumn": 53,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "for (;;) { await using resource = getResource(); }",
+   "options": [],
+   "ecmaVersion": 2026,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-await-in-loop",
+     "fatal": false,
+     "message": "Unexpected `await` inside a loop.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 49,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "for (await using resource of resources) {}",
+   "options": [],
+   "ecmaVersion": 2026,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-await-in-loop",
+     "fatal": false,
+     "message": "Unexpected `await` inside a loop.",
+     "line": 1,
+     "column": 6,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

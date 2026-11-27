@@ -1,0 +1,161 @@
+{
+ "rule": "@lwc/lwc/no-unknown-wire-adapters",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import { getRecord } from 'lightning/uiRecordApi'; class Foo { @wire(getRecord) a; }",
+   "options": [
+    {
+     "adapters": [
+      {
+       "module": "lightning/**",
+       "identifier": "*"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { 'getRecord' as g } from 'lightning/uiRecordApi'; class Foo { @wire(g) a; }",
+   "options": [
+    {
+     "adapters": [
+      {
+       "module": "other",
+       "identifier": "*"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-unknown-wire-adapters",
+     "fatal": false,
+     "message": "\"g\" from \"lightning/uiRecordApi\" is not a known adapter.",
+     "line": 1,
+     "column": 77,
+     "endLine": 1,
+     "endColumn": 78,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const getFoo = 1; class Foo { @wire(getFoo) a; @wire(unknown) b; }",
+   "options": [
+    {
+     "adapters": []
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-unknown-wire-adapters",
+     "fatal": false,
+     "message": "\"getFoo\" is not a known adapter.",
+     "line": 1,
+     "column": 37,
+     "endLine": 1,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/no-unknown-wire-adapters",
+     "fatal": false,
+     "message": "\"unknown\" is not a known adapter.",
+     "line": 1,
+     "column": 54,
+     "endLine": 1,
+     "endColumn": 61,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import * as ns from 'adapter'; class Foo { @wire(ns) a; }",
+   "options": [
+    {
+     "adapters": [
+      {
+       "module": "adapter",
+       "identifier": "*"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-unknown-wire-adapters",
+     "fatal": false,
+     "message": "\"ns\" is not a known adapter.",
+     "line": 1,
+     "column": 50,
+     "endLine": 1,
+     "endColumn": 52,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class Foo { @wire(window) a; }",
+   "options": [
+    {
+     "adapters": []
+    }
+   ],
+   "parser": "babel",
+   "globals": [
+    {
+     "name": "window",
+     "value": "readonly"
+    }
+   ],
+   "error": "Cannot read properties of undefined (reading 'parent')",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import getFoo from 'adapter-foo'; @wire(getFoo) class Foo {} @wire(other) class Bar {}",
+   "options": [
+    {
+     "adapters": [
+      {
+       "module": "adapter-foo",
+       "identifier": "default"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "error": "Cannot read properties of undefined (reading 'resolved')",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { getFoo } from 'adapter'; class Foo { @wire(getFoo) a; }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "error": "Error while loading rule 'test/no-unknown-wire-adapters': Cannot read properties of undefined (reading 'adapters')",
+   "messages": []
+  }
+ ]
+}

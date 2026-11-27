@@ -1,0 +1,130 @@
+{
+ "rule": "@lwc/lwc-platform/no-dynamic-import-identifier",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import('a');",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import(`a`);",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import('a', { with: { type: 'json' } });",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import(a);",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/no-dynamic-import-identifier",
+     "fatal": false,
+     "message": "Dynamic import cannot be invoked with a dynamic value",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import('a' + b);",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/no-dynamic-import-identifier",
+     "fatal": false,
+     "message": "Dynamic import cannot be invoked with a dynamic value",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import(`a${b}`);",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/no-dynamic-import-identifier",
+     "fatal": false,
+     "message": "Dynamic import cannot be invoked with a dynamic value",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import(a.b);",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/no-dynamic-import-identifier",
+     "fatal": false,
+     "message": "Dynamic import cannot be invoked with a dynamic value",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import(f());",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/no-dynamic-import-identifier",
+     "fatal": false,
+     "message": "Dynamic import cannot be invoked with a dynamic value",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

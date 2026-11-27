@@ -38,7 +38,12 @@ ESLint itself, in `linter/`:
 | `lib/shared/deep-merge-arrays.js`, `option-utils.js`, `directives.js` | `linter/options.go`, `linter/inline_config.go` | Ported |
 | `@eslint/plugin-kit` 0.4.1 `ConfigCommentParser`, levn 0.4.1 | `linter/comment_parser.go` | Ported; levn only for the Object type |
 | esquery 1.7.0 | `linter/esquery/` | Ported: grammar and matcher, `match` |
-| `lib/rules/utils/ast-utils.js` | `rules/astutils/` | The helpers the ported rules use |
+| `lib/rules/utils/ast-utils.js` | `rules/astutils/astutils.go`, `rules/astutils/ast_utils.go` | Ported, except `canTokensBeAdjacent` tokenizes code fragments with skyfire's parser (inside parentheses) and a scanner of words, private names and punctuators for fragments that do not parse, in place of `espree.tokenize` |
+| `lib/rules/utils/fix-tracker.js`, `regular-expressions.js`, `char-source.js`, `unicode/` | `rules/astutils/fix_tracker.go`, `rules/astutils/regex_utils.go` | Ported; `isCombiningCharacter` uses Go's Unicode tables in place of Node's `\p{M}` |
+| `lib/rules/<rule>.js` of the 199 `eslint` plugin rules that upstream describes | `rules/js/` | Ported; see `rules/js/CHECKLIST.md` |
+| `@eslint-community/regexpp` 4.12.2 | `rules/astutils/regexpp/` | Ported: parser, validator with regexpp's messages, visitor |
+| `@eslint-community/eslint-utils` 4.10.1 | `rules/astutils/eslint_utils*.go` | Ported: `findVariable`, `getInnermostScope`, `getPropertyName`, `getStaticValue`, `getStringIfConstant`, `hasSideEffect`, `isParenthesized`, `ReferenceTracker`. `getStaticValue` does not evaluate `new` expressions, `Date`, `Map`, `Set`, `RegExp()`, `Symbol.for`, array methods that take a callback, `Math.random` and getters other than upstream's allowed `RegExp` getters (listed in `eslint_utils_static.go`); for these it gives no value. `PatternMatcher` is not ported |
+| esutils 2.0.3 `keyword.js` (`isIdentifierES5`, `isIdentifierES6`), `ast.js` (`trailingStatement`) | `rules/js/func_name_matching.go`, `rules/astutils/ast_utils.go` | Ported; identifier characters come from Go's Unicode tables |
 
 `DescribeRules` gives the same rules, severities, tags, descriptions and
 URLs as upstream, in the same order (`localeCompare`, with
@@ -128,10 +133,11 @@ rule raises stops the eslint engine with
 `ESLintThrewException`, as an exception from ESLint does upstream. Files are
 linted in parallel; violations keep file order.
 
-Ported rules (`rules/js`, `rules/lwc`): `no-compare-neg-zero`,
-`no-debugger`, `no-dupe-else-if`, `no-dupe-keys`, `no-empty`,
-`no-lonely-if`, `no-undef`, `use-isnan`, `@lwc/lwc/no-api-reassignments`,
-`@lwc/lwc/no-document-query`, `@lwc/lwc/no-inner-html`. Their metadata
+Ported rules (`rules/js`, `rules/lwc`): the 199 rules of the `eslint`
+plugin that upstream describes (`rules/js/CHECKLIST.md`), and the 70
+rules of the `lwc` rule mappings (`rules/lwc`, `rules/lwcplatform`,
+`rules/lightning`, `rules/importplugin`, `rules/jest`; see
+`rules/LWC_CHECKLIST.md` and LWC Configuration Rules below). Their metadata
 (messages, default options, `fixable`, `hasSuggestions`) comes from the
 catalog (`LinterRule`).
 
@@ -143,10 +149,90 @@ Parity with code analyzer 5.16.0 (`sf code-analyzer run
   (`TestRunRules_matches_code_analyzer_on_the_ported_rule_fixtures`).
 - An LWC and Aura project (845 JavaScript files): 1223 of 1223 violations
   of the 10 AST and token rules, and 985 of 985 of `no-undef`, equal.
+- The 199 `eslint` plugin rules, selected with `-r eslint:<rule>` and a
+  configuration with the base configuration only, on the JavaScript files
+  of lwc-recipes (286 files), dreamhouse-lwc (45), ebikes-lwc (44) and the
+  LWC and Aura folders of Nonprofit-Success-Pack (250): 84408, 14495, 577
+  and 13230 violations, all equal, with 13449 fixes and 1503 suggestions.
+  119 of the rules report at least one violation, 19 of them Recommended.
+- The 70 rules of the `lwc` rule mappings, selected with `-r eslint:LWC`:
+  lwc-recipes 128 of 128 violations equal, dreamhouse-lwc 59 of 59,
+  ebikes-lwc 35 of 35, sfdc-ui-lookup-lwc 3 of 3 (of `@lwc/lwc` and
+  `@lwc/lwc-platform` rules; these projects have no violations of the
+  jest and import rules). A workspace of the recorded test cases of the
+  70 rules without options and settings (1740 case files, with
+  eslint-plugin-import's fixtures): upstream's engine stops on 20 of the
+  files, each for an upstream rule error that the port does not
+  reproduce (see that section); on the other 1720 files, 1645 of 1652
+  violations are equal, fixes and suggestions included, and the other 7
+  are import rule reports of modules that do not parse, whose parser
+  messages differ. With the 20 files added, the port gives the same 1652
+  violations on the others and 14 on those 20.
+
+### LWC Configuration Rules
+
+The rules of the `lwc` rule mappings run on the files of the LWC
+configuration elements (JavaScript extensions other than `.jsx`), which
+upstream parses with @babel/eslint-parser; their tests are recorded with
+the same parser and options (`generate/extract-plugin-rule-cases.js`,
+`extract-import-rule-cases.js`, `extract-jest-rule-cases.js`), and the
+plugins' cases for other parsers (TypeScript) are left out. Where an
+upstream rule throws on valid code or on options its schema accepts (a
+class `static` block in `getPublicProperties`, a rest element in an
+object pattern, a default import before `LightningElement` in an import
+of `lwc`, a wire adapter that resolves to a configured global, a cycle of
+`export *`), the port does what the rule intends instead (see Upstream
+Rule Errors the Port Does Not Reproduce). Invalid regular expressions in
+options or settings, an options object without a property the schema
+requires, and file system errors still throw, which stops the engine as
+upstream's exception does.
+
+- `@lwc/lwc` 3.5.0 (`rules/lwc`): the wire adapter rules match the
+  `adapters` patterns with `rules/minimatch`, a port of minimatch 9's
+  matching (braces, `*`, `?`, `**`, classes, extglobs, the dot rules),
+  checked against minimatch on 4950 pattern and path pairs.
+- `@lwc/lwc-platform` 6.3.0 (`rules/lwcplatform`): its tests are not
+  published; `rules/lwcplatform/testdata/cases/cases.js` has cases for
+  each branch. `no-inline-disable` matches its `whitelist` option with
+  minimatch 9's semantics, where the plugin uses minimatch 5 (they differ
+  for POSIX classes and for `.` and `..`); the base configuration sets no
+  whitelist.
+- `@salesforce/lightning` 2.0.0 (`rules/lightning`).
+- eslint-plugin-import 2.32.0 (`rules/importplugin`): `ExportMap` and its
+  builder, eslint-module-utils 2.14.0's `resolve` and `ignore`, and
+  eslint-import-resolver-node 0.3.10 with resolve 2.0.0-next.7's
+  `resolveSync` (package `module` and `jsnext:main` entries, `main`,
+  `index` files, `node_modules` folders, `~/.node_modules`; no package
+  `exports`). Core modules are those of is-core-module 2.16.2 for Node.js
+  25.2.1. Imported modules are parsed with the importing file's parser
+  options and cached by path and modification time for the run. The
+  settings `import/core-modules`, `import/extensions`, `import/ignore`
+  and a `node` resolver configuration are read; another resolver gives
+  upstream's `Resolve error: unable to load resolver` report.
+  `esModuleInterop` comes from the `tsconfig.json` found from the working
+  directory, as upstream's tsconfig-paths lookup does, with `extends`
+  followed for relative paths and packages. The module doc comments that
+  upstream parses with doctrine are not read; none of the four rules uses
+  them.
+- eslint-plugin-jest 29.16.0 (`rules/jest`): `parseJestFnCall` and the
+  helpers the 18 rules use, with the `jest.globalAliases` and
+  `jest.globalPackage` settings. Regular expressions from options
+  (`assertFunctionNames`, `mustMatch`, `mustNotMatch`, `disallowedWords`)
+  and `import/ignore` are compiled with regexp2's ECMAScript mode.
 
 ### Remaining Work
 
-- [ ] The other rules (see the infrastructure table below)
+- [ ] The other rules (see the infrastructure table below); the `eslint`
+      plugin rules are done
+- [ ] skyfire ignores ecmaVersion, so 13 recorded cases of the `eslint`
+      plugin rules are skipped (`rules/js/*_rules_test.go`): it rejects
+      `function f(a = 0) { 'use strict' }`, which espree accepts with
+      ecmaVersion 6; with ecmaVersion 3, skyfire sets
+      `ExpressionStatement.directive`, which espree leaves out
+- [ ] `ruletest` turns off reports of unused disable directives, which
+      ESLint's `Linter` gives by default, and has no rules of other
+      plugins, so 10 recorded cases of `capitalized-comments` and
+      `no-inline-comments` are skipped
 - [ ] Parsing error messages: skyfire's follow esbuild, not Babel or
       TypeScript (`Unterminated string literal` for Babel's `Unterminated
       string constant. (2:4)`)
@@ -315,10 +401,40 @@ with the installed packages and recording each call and its result
   of the ported SourceCode methods.
 - ESLint's `tests/lib/linter/apply-disable-directives.js`: 88 cases.
 - esquery 1.7.0 `tests/`: 142 queries and 25 parses.
-- ESLint's `tests/lib/rules/<rule>.js` for the ported core rules: 540
-  cases with ESLint's messages, fixes and suggestions.
+- ESLint's `tests/lib/rules/<rule>.js` for the 199 ported `eslint` plugin
+  rules: 18367 cases with ESLint's messages, fixes and suggestions, of
+  which 18344 pass and 23 are skipped (see Remaining Work); 2981 cases
+  that use another parser (mostly `@typescript-eslint/parser`) are not
+  recorded. For the 62 Recommended rules: 5274 of 5274 pass, 42 use
+  another parser.
+- regexpp 4.12.2: 1969 patterns, flags and literals parsed and validated
+  by the installed regexpp (`rules/astutils/regexpp/testdata/cases.json`).
+- eslint-utils 4.10.1 `getStaticValue` and `getStringIfConstant`: 251
+  programs (`rules/astutils/testdata/static_values.json`).
+- Errors of the `eslint` plugin rules: neither ESLint nor the port throws
+  on the code snippets of ESLint's rule tests (47,904 pairs of snippet
+  and parser: each snippet with typescript-eslint, and the snippets of
+  espree cases also with espree) with all 199 rules at their default
+  options, or with each rule's option sets from its tests applied to each
+  snippet of its tests (212,396 runs). The rules that throw are those
+  given an invalid regular expression in their options, at the same
+  point as upstream (`TestRules_with_invalid_option_patterns_stop_the_run`).
 - `@eslint/plugin-kit`'s ConfigCommentParser on a table of directive,
   list, global and rule configuration comments.
+- The rules of the `lwc` rule mappings, with the messages, fixes and
+  suggestions the installed plugins report with code analyzer's Babel
+  options: @lwc/eslint-plugin-lwc 3.5.0's `test/lib/rules` (295 cases,
+  plus 60 in `rules/lwc/testdata/extra`), @salesforce/eslint-plugin-lightning
+  2.0.0's (24), eslint-plugin-import 2.32.0's `tests/src/rules` on its
+  fixtures (225, plus 43; 152 cases with other parsers or resolvers are
+  left out), eslint-plugin-jest 29.16.0's `src/rules/__tests__` (1077,
+  plus 24) and 246 cases written for @lwc/eslint-plugin-lwc-platform
+  6.3.0. All pass; for modules that do not parse, the import rule tests
+  compare the report without the parser message. 23 of the cases are
+  documented differences (`testdata/differences.json`: 13 lwc, 2
+  lwcplatform, 6 importplugin, 2 jest): upstream throws for them, and
+  the test checks the port's result (see Upstream Rule Errors the Port
+  Does Not Reproduce).
 
 Pending until more rules are ported:
 
@@ -335,6 +451,37 @@ Pending until more rules are ported:
 - The rule tests of each plugin (ESLint's `tests/lib/rules`, the plugins'
   `tests/`), which upstream does not run but which a port of each rule
   needs.
+
+## Upstream Rule Errors the Port Does Not Reproduce
+
+An exception that a rule throws stops the engine, as upstream's does. Where
+an upstream rule throws because of a bug in the rule, on valid code or on
+options its schema accepts, the port does what the rule intends instead.
+Invalid configuration (an invalid regular expression in options or
+settings) and environment errors (an unreadable file, a resolver that
+cannot be loaded) still throw. Each row has a test case that records
+upstream's error and checks the port's result (`testdata/differences.json`
+of the rule's package). Source locations are in the installed packages.
+
+| Rule | Trigger | Upstream cause | Port behavior |
+|---|---|---|---|
+| `@lwc/lwc/no-api-reassignments`, `@lwc/lwc/no-leading-uppercase-api-name` | a class with a `static` block | `lib/util/decorator.js:52` reads `key.type` of every class member | skips members without a key; the `@api` members are checked |
+| `@lwc/lwc/valid-api` | an `@api` decorator of a class (`@api class A {}`) | `lib/rules/valid-api.js:165` reads `parent.key.type` | checks names and values of class members only; no report for the class |
+| `@lwc/lwc/valid-graphql-wire-adapter-callback-parameters` | a rest element in the callback's object pattern | `lib/rules/valid-graphql-wire-adapter-callback-parameters.js:46` reads `property.value.name` | skips the rest element |
+| `@lwc/lwc/no-template-children` | a rest element in a destructuring of `this` or `this.template` | `lib/rules/no-template-children.js:38` and `:48` read `key.type` | treats the rest element as a property that is not disallowed |
+| `@lwc/lwc/no-deprecated`, `@lwc/lwc/no-attributes-during-construction` | a default or namespace import of `lwc` before the import of `LightningElement` | `lib/util/component.js:32` reads `imported.name` of every specifier | skips specifiers without an imported name |
+| `@lwc/lwc/newer-version-available` | an import path that names an `Object.prototype` property (`'toString'`) | `lib/rules/newer-version-available.js:76` looks the path up in a plain object; `:95` then reports without a message | treats the path as a module without a newer version |
+| `@lwc/lwc/no-unknown-wire-adapters`, `@lwc/lwc/no-unexpected-wire-adapter-usages` | the rule without options, which the schema allows | `lib/rules/no-unknown-wire-adapters.js:49`, `lib/rules/no-unexpected-wire-adapter-usages.js:61` read `options[0].adapters` | uses an empty list of adapters |
+| `@lwc/lwc/no-unknown-wire-adapters` | a `@wire` decorator of a class | `lib/rules/no-unknown-wire-adapters.js:83` looks for the adapter's reference in the class scope only | looks in the enclosing scopes too |
+| `@lwc/lwc/no-unknown-wire-adapters` | an adapter that is a configured global (`@wire(window)`) | `lib/rules/no-unknown-wire-adapters.js:94` reads the parent of the global's declaration, which it does not have | reports the adapter as not a known adapter |
+| `@lwc/lwc-platform/no-deprecated-module-import` | an options object without `deprecated`, which the schema allows (it spells `required` as `require`) | `lib/rules/no-deprecated-module-import.js:27`, `:34` call `deprecated.some` | uses an empty list |
+| `@lwc/lwc-platform/valid-dynamic-import-hint` | a hint key that names an `Object.prototype` property (`"toString"`) | `lib/rules/valid-dynamic-import-hint.js:11` calls `includes` on the property | treats the key as unknown (`invalidKeyOrValue`) |
+| `import/named` with `commonjs` | `const { a } = require()` | `lib/rules/named.js:98` reads the first argument's value before it checks the arguments | ignores the call |
+| `import/namespace` | destructuring a namespace member that its module re-exports from a module that does not export it | `lib/rules/namespace.js:198` reads `.namespace` of the undefined export | stops at that member without a report, as the rule's `MemberExpression` listener does when the export does not resolve; `import/named` reports the missing name in the re-exporting module |
+| `import/default`, `import/export`, `import/named`, `import/namespace` | a cycle of `export *` modules | `lib/exportMap/index.js:56`, `:100`, `:137`, `:159`, `:179` recurse without a visited check and exceed the call stack (`RangeError`) | a module that the lookup is already visiting contributes nothing; a module reached twice without a cycle still counts twice. When `import/export` lists the names of an `export *` module, the linted module counts as visited, so its own exports do not come back through the cycle as conflicts |
+| `jest/valid-expect` | `maxArgs` with a fraction (`1.5`), which the schema allows | `lib/rules/valid-expect.js:208` reads `expect.arguments[maxArgs]` | reports from the argument at index `floor(maxArgs)`, the first one the comparison rejects |
+| `jest/valid-expect-in-promise` | an assignment of a promise chain with `expect` in an arrow function's expression body (`it('x', () => p = promise.then(...))`) | `lib/rules/valid-expect-in-promise.js:181` throws when it finds no enclosing `BlockStatement` | no report: the promise is part of the function's return value |
+| `jest/no-done-callback` | a callback whose tokens around the parameter or the body are missing; no code shape is known to give this | `lib/rules/no-done-callback.js:97` throws | gives no suggestion; no test case |
 
 ## Differences From Upstream
 

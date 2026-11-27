@@ -1,0 +1,770 @@
+{
+ "rule": "require-await",
+ "skipped": 2,
+ "cases": [
+  {
+   "valid": true,
+   "code": "async function foo() { await doSomething() }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "(async function() { await doSomething() })",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "async () => { await doSomething() }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "async () => await doSomething()",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "({ async foo() { await doSomething() } })",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { async foo() { await doSomething() } }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "(class { async foo() { await doSomething() } })",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "async function foo() { await (async () => { await doSomething() }) }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "async function foo() {}",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "async () => {}",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function foo() { doSomething() }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "async function foo() { for await (x of xs); }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "async function* run() { yield * anotherAsyncGenerator() }",
+   "options": [],
+   "ecmaVersion": 9,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "async function* run() {\n                await new Promise(resolve => setTimeout(resolve, 100));\n                yield 'Hello';\n                console.log('World');\n            }\n            ",
+   "options": [],
+   "ecmaVersion": 9,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "async function* run() { }",
+   "options": [],
+   "ecmaVersion": 9,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const foo = async function *(){}",
+   "options": [],
+   "ecmaVersion": 9,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const foo = async function *(){ console.log(\"bar\") }",
+   "options": [],
+   "ecmaVersion": 9,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "async function* run() { console.log(\"bar\") }",
+   "options": [],
+   "ecmaVersion": 9,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "await using resource = getResource();",
+   "options": [],
+   "ecmaVersion": 2026,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "async function run() { await using resource = getResource(); }",
+   "options": [],
+   "ecmaVersion": 2026,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "async function foo() { doSomething() }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-await",
+     "fatal": false,
+     "message": "Async function 'foo' has no 'await' expression.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove 'async'.",
+       "fix": {
+        "range": [
+         0,
+         6
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "(async function() { doSomething() })",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-await",
+     "fatal": false,
+     "message": "Async function has no 'await' expression.",
+     "line": 1,
+     "column": 2,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove 'async'.",
+       "fix": {
+        "range": [
+         1,
+         7
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "async () => { doSomething() }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-await",
+     "fatal": false,
+     "message": "Async arrow function has no 'await' expression.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove 'async'.",
+       "fix": {
+        "range": [
+         0,
+         6
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "async () => doSomething()",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-await",
+     "fatal": false,
+     "message": "Async arrow function has no 'await' expression.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove 'async'.",
+       "fix": {
+        "range": [
+         0,
+         6
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "({ async foo() { doSomething() } })",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-await",
+     "fatal": false,
+     "message": "Async method 'foo' has no 'await' expression.",
+     "line": 1,
+     "column": 4,
+     "endLine": 1,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove 'async'.",
+       "fix": {
+        "range": [
+         3,
+         9
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { async foo() { doSomething() } }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-await",
+     "fatal": false,
+     "message": "Async method 'foo' has no 'await' expression.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove 'async'.",
+       "fix": {
+        "range": [
+         10,
+         16
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "(class { async foo() { doSomething() } })",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-await",
+     "fatal": false,
+     "message": "Async method 'foo' has no 'await' expression.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove 'async'.",
+       "fix": {
+        "range": [
+         9,
+         15
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "(class { async ''() { doSomething() } })",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-await",
+     "fatal": false,
+     "message": "Async method '' has no 'await' expression.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove 'async'.",
+       "fix": {
+        "range": [
+         9,
+         15
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "async function foo() { async () => { await doSomething() } }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-await",
+     "fatal": false,
+     "message": "Async function 'foo' has no 'await' expression.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove 'async'.",
+       "fix": {
+        "range": [
+         0,
+         6
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "async function foo() { await (async () => { doSomething() }) }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-await",
+     "fatal": false,
+     "message": "Async arrow function has no 'await' expression.",
+     "line": 1,
+     "column": 40,
+     "endLine": 1,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove 'async'.",
+       "fix": {
+        "range": [
+         30,
+         36
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const obj = { async: async function foo() { bar(); } }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-await",
+     "fatal": false,
+     "message": "Async method 'async' has no 'await' expression.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove 'async'.",
+       "fix": {
+        "range": [
+         21,
+         27
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "async    /* test */ function foo() { doSomething() }",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-await",
+     "fatal": false,
+     "message": "Async function 'foo' has no 'await' expression.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove 'async'.",
+       "fix": {
+        "range": [
+         0,
+         9
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A {\n                a = 0\n                async [b](){ return 0; }\n            }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-await",
+     "fatal": false,
+     "message": "Async method has no 'await' expression.",
+     "line": 3,
+     "column": 17,
+     "endLine": 3,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove 'async'.",
+       "fix": {
+        "range": [
+         48,
+         54
+        ],
+        "text": ";"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo\n                async () => { return 0; }\n            ",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-await",
+     "fatal": false,
+     "message": "Async arrow function has no 'await' expression.",
+     "line": 2,
+     "column": 26,
+     "endLine": 2,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove 'async'.",
+       "fix": {
+        "range": [
+         20,
+         26
+        ],
+        "text": ";"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A {\n                foo() {}\n                async [bar] () { baz; }\n            }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-await",
+     "fatal": false,
+     "message": "Async method has no 'await' expression.",
+     "line": 3,
+     "column": 17,
+     "endLine": 3,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove 'async'.",
+       "fix": {
+        "range": [
+         51,
+         57
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "async function run() { using resource = getResource(); }",
+   "options": [],
+   "ecmaVersion": 2026,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-await",
+     "fatal": false,
+     "message": "Async function 'run' has no 'await' expression.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove 'async'.",
+       "fix": {
+        "range": [
+         0,
+         6
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

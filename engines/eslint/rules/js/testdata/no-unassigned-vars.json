@@ -1,0 +1,266 @@
+{
+ "rule": "no-unassigned-vars",
+ "skipped": 8,
+ "cases": [
+  {
+   "valid": true,
+   "code": "let x;",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var x;",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const x = undefined; log(x);",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let y = undefined; log(y);",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var y = undefined; log(y);",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let a = x, b = y; log(a, b);",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var a = x, b = y; log(a, b);",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const foo = (two) => { let one; if (one !== two) one = two; }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "let x; let a = x, b; log(x, a, b);",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-unassigned-vars",
+     "fatal": false,
+     "message": "'x' is always 'undefined' because it's never assigned.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 6,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-unassigned-vars",
+     "fatal": false,
+     "message": "'b' is always 'undefined' because it's never assigned.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const foo = (two) => { let one; if (one === two) {} }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-unassigned-vars",
+     "fatal": false,
+     "message": "'one' is always 'undefined' because it's never assigned.",
+     "line": 1,
+     "column": 28,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let user; greet(user);",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-unassigned-vars",
+     "fatal": false,
+     "message": "'user' is always 'undefined' because it's never assigned.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 9,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function test() { let error; return error || 'Unknown error'; }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-unassigned-vars",
+     "fatal": false,
+     "message": "'error' is always 'undefined' because it's never assigned.",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let options; const { debug } = options || {};",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-unassigned-vars",
+     "fatal": false,
+     "message": "'options' is always 'undefined' because it's never assigned.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let flag; while (!flag) { }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-unassigned-vars",
+     "fatal": false,
+     "message": "'flag' is always 'undefined' because it's never assigned.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 9,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let config; function init() { return config?.enabled; }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-unassigned-vars",
+     "fatal": false,
+     "message": "'config' is always 'undefined' because it's never assigned.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

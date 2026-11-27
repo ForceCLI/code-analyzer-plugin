@@ -1,0 +1,166 @@
+{
+ "rule": "@lwc/lwc/no-attributes-during-construction",
+ "skipped": 28,
+ "cases": [
+  {
+   "valid": true,
+   "code": "\n                import { LightningElement } from 'lwc';\n                let tabIndex;\n                class Test extends LightningElement {\n                    tabIndex = '-1';\n                    constructor() {\n                        super();\n                        tabIndex = '0';\n                    }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                class LightningElement {}\n                class Test extends LightningElement {\n                    constructor() {\n                        super();\n                        this.tabIndex = '0';\n                    }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import { LightningElement } from 'lwc';\n                class Test extends LightningElement {\n                    tabIndex;\n                    constructor() {\n                        super();\n                        this.tabIndex = '0';\n                    }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import { LightningElement as Component } from 'lwc';\n                class Test extends Component {\n                    title;\n                    constructor() {\n                        super();\n                        this.title = 'test';\n                    }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import { LightningElement } from 'lwc';\n                class Test extends LightningElement {\n                    ariaDescribedBy = 'foo';\n                    constructor() {\n                        super();\n                        this.ariaDescribedBy = 'test';\n                    }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import { track, LightningElement } from 'lwc';\n                class Test extends LightningElement {\n                    @track role = [];\n                    constructor() {\n                        super();\n                        this.role = ['test'];\n                    }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import { LightningElement } from 'lwc';\n                class Test extends LightningElement {\n                    get role() {}\n                    constructor() {\n                        super();\n                        this.role = 'test';\n                    }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import { LightningElement } from 'lwc';\n                class Test extends LightningElement {\n                    set hidden(val) {}\n                    constructor() {\n                        super();\n                        this.hidden = 'test';\n                    }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import { LightningElement } from 'lwc';\n                const foo = {};\n                class Test extends LightningElement {\n                    constructor() {\n                        super();\n                        foo.hidden = 'test';\n                    }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import { api } from 'lwc';\n                import MyLightningElement from './my-lightning-element';\n                class Test extends MyLightningElement {\n                    constructor() {\n                        super();\n                        this.title = 'test';\n                    }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\n                import { LightningElement } from 'lwc';\n                class Test extends LightningElement {\n                    constructor() {\n                        super();\n                        this.tabIndex = '0';\n                    }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-attributes-during-construction",
+     "fatal": false,
+     "message": "Invariant violation: Setting \"tabIndex\" in the constructor results in a rendered attribute during construction. Change the name of this property, move this assignment to another lifecycle method, or override the default behavior by defining \"tabIndex\" as a property on the class.",
+     "line": 6,
+     "column": 25,
+     "endLine": 6,
+     "endColumn": 44,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                import { LightningElement as Component } from 'lwc';\n                class Test extends Component {\n                    constructor() {\n                        super();\n                        this.title = 'test';\n                    }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-attributes-during-construction",
+     "fatal": false,
+     "message": "Invariant violation: Setting \"title\" in the constructor results in a rendered attribute during construction. Change the name of this property, move this assignment to another lifecycle method, or override the default behavior by defining \"title\" as a property on the class.",
+     "line": 6,
+     "column": 25,
+     "endLine": 6,
+     "endColumn": 44,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                import { LightningElement } from 'lwc';\n                class Test extends LightningElement {\n                    constructor() {\n                        super();\n                        this.ariaDescribedBy = 'test';\n                    }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-attributes-during-construction",
+     "fatal": false,
+     "message": "Invariant violation: Setting \"ariaDescribedBy\" in the constructor results in a rendered attribute during construction. Change the name of this property, move this assignment to another lifecycle method, or override the default behavior by defining \"ariaDescribedBy\" as a property on the class.",
+     "line": 6,
+     "column": 25,
+     "endLine": 6,
+     "endColumn": 54,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                import { track, LightningElement } from 'lwc';\n                class Test extends LightningElement {\n                    constructor() {\n                        super();\n                        this.role = ['test'];\n                    }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-attributes-during-construction",
+     "fatal": false,
+     "message": "Invariant violation: Setting \"role\" in the constructor results in a rendered attribute during construction. Change the name of this property, move this assignment to another lifecycle method, or override the default behavior by defining \"role\" as a property on the class.",
+     "line": 6,
+     "column": 25,
+     "endLine": 6,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

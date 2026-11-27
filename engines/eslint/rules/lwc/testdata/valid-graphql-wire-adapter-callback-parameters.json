@@ -1,0 +1,78 @@
+{
+ "rule": "@lwc/lwc/valid-graphql-wire-adapter-callback-parameters",
+ "skipped": 12,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import { LightningElement, api } from 'lwc';\n            export default class Foo extends LightningElement {\n                @api bar_Foo() {}\n            }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { wire } from 'lwc';\n            import getFoo from 'adapter';\n            \n            class Test {\n                @wire(getFoo)\n                wiredMethod() {}\n            }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { wire } from 'lwc';\n            import { gql, graphql } from 'lightning/uiGraphQLApi';\n            \n            class Test {\n                @wire(graphql, {})\n                wiredMethod({errors, data}) {}\n            }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                class C {\n                    f({ error }) {\n                        return error;\n                    }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { wire } from 'lwc';\n            import { gql, graphql } from 'lightning/uiGraphQLApi';\n            \n            class Test {\n                @wire(graphql, {})\n                wiredMethod({error, data}) {}\n            }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/valid-graphql-wire-adapter-callback-parameters",
+     "fatal": false,
+     "message": "@wire graphql callback function object must use \"errors\" instead of \"error\"",
+     "line": 5,
+     "column": 17,
+     "endLine": 6,
+     "endColumn": 46,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { wire } from 'lwc';\n            import { gql, graphql } from 'lightning/uiGraphQLApi';\n            \n            class Test {\n                @wire(graphql, {})\n                wiredMethod({error, errors, data}) {}\n            }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/valid-graphql-wire-adapter-callback-parameters",
+     "fatal": false,
+     "message": "@wire graphql callback function object must use \"errors\" instead of \"error\"",
+     "line": 5,
+     "column": 17,
+     "endLine": 6,
+     "endColumn": 54,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,143 @@
+{
+ "rule": "jest/no-focused-tests",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "const { fit } = require('other'); fit('a', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "const { fit: f, describe } = require('@jest/globals'); f('a', () => {}); describe.only('b', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-focused-tests",
+     "fatal": false,
+     "message": "Unexpected focused test",
+     "line": 1,
+     "column": 56,
+     "endLine": 1,
+     "endColumn": 57,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-focused-tests",
+     "fatal": false,
+     "message": "Unexpected focused test",
+     "line": 1,
+     "column": 83,
+     "endLine": 1,
+     "endColumn": 87,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove focus from test",
+       "fix": {
+        "range": [
+         81,
+         86
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "async function g() { const { fdescribe } = await import('@jest/globals'); fdescribe('a', () => {}); }",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-focused-tests",
+     "fatal": false,
+     "message": "Unexpected focused test",
+     "line": 1,
+     "column": 75,
+     "endLine": 1,
+     "endColumn": 84,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove focus from test",
+       "fix": {
+        "range": [
+         74,
+         75
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { fit as focus } from 'vitest'; focus('a', () => {});",
+   "options": [],
+   "parser": "babel",
+   "settings": {
+    "jest": {
+     "globalPackage": "vitest"
+    }
+   },
+   "messages": [
+    {
+     "ruleId": "jest/no-focused-tests",
+     "fatal": false,
+     "message": "Unexpected focused test",
+     "line": 1,
+     "column": 40,
+     "endLine": 1,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { it } from 'vitest'; it.only('a', () => {});",
+   "options": [],
+   "parser": "babel",
+   "settings": {
+    "jest": {
+     "globalPackage": "vitest"
+    }
+   },
+   "messages": [
+    {
+     "ruleId": "jest/no-focused-tests",
+     "fatal": false,
+     "message": "Unexpected focused test",
+     "line": 1,
+     "column": 33,
+     "endLine": 1,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove focus from test",
+       "fix": {
+        "range": [
+         31,
+         36
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

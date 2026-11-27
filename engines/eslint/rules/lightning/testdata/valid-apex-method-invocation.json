@@ -1,0 +1,306 @@
+{
+ "rule": "@salesforce/lightning/valid-apex-method-invocation",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "\n                import findContacts from '@salesforce/apex/ContactController.findContacts';\n                findContacts();\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import findContacts from '@salesforce/apex/ContactController.findContacts';\n                findContacts({});\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import findContacts from '@salesforce/apex/ContactController.findContacts';\n                findContacts({ searchKey: 'Ted' });\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import findContacts from '@salesforce/apex/ContactController.findContacts';\n\n                class provider {\n                    getData() {\n                        findContacts({ searchKey: 'Ted' });\n                    }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import findContacts from '@salesforce/apexContinuation/ContactController.findContacts';\n                findContacts({ searchKey: 'Ted' });\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import findContacts from '@salesforce/apex/ContactController.findContacts';\n                const args = { searchKey: 'Ted' };\n                findContacts(args);\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import findContacts from '@salesforce/apex/ContactController.findContacts';\n                findContacts(getArgs());\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import findContacts from '@salesforce/apex/ContactController.findContacts';\n                findContacts(arg);\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import findContacts from '@salesforce/apex/ContactController.findContacts';\n                findContacts(...args);\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import findContacts from '@salesforce/apex/ContactController.findContacts';\n                let arg = 'Ted';\n                findContacts(arg);\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import findContacts from '@salesforce/apex/ContactController.findContacts';\n\n                function callApex(args) {\n                    findContacts(args);\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import { findContacts } from '@salesforce/apex/ContactController.findContacts';\n                findContacts('Ted');\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import findContacts from '@salesforce/something';\n                findContacts('Ted');\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                findContacts('Ted');\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import { LightningElement } from 'lwc';\n                import { NavigationMixin } from 'lightning/navigation';\n                \n                export default class extends NavigationMixin(LightningElement) {}\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\n                import findContacts from '@salesforce/apex/ContactController.findContacts';\n                findContacts('Ted');\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@salesforce/lightning/valid-apex-method-invocation",
+     "fatal": false,
+     "message": "Invalid apex method invocation. Apex methods expect an object as argument.",
+     "line": 3,
+     "column": 17,
+     "endLine": 3,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                import findContacts from '@salesforce/apex/ContactController.findContacts';\n\n                class provider {\n                    getData() {\n                        findContacts('Ted');\n                    }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@salesforce/lightning/valid-apex-method-invocation",
+     "fatal": false,
+     "message": "Invalid apex method invocation. Apex methods expect an object as argument.",
+     "line": 6,
+     "column": 25,
+     "endLine": 6,
+     "endColumn": 44,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                import findContacts from '@salesforce/apex/ContactController.findContacts';\n                findContacts(true);\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@salesforce/lightning/valid-apex-method-invocation",
+     "fatal": false,
+     "message": "Invalid apex method invocation. Apex methods expect an object as argument.",
+     "line": 3,
+     "column": 17,
+     "endLine": 3,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                import findContacts from '@salesforce/apex/ContactController.findContacts';\n                findContacts(42);\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@salesforce/lightning/valid-apex-method-invocation",
+     "fatal": false,
+     "message": "Invalid apex method invocation. Apex methods expect an object as argument.",
+     "line": 3,
+     "column": 17,
+     "endLine": 3,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                import findContacts from '@salesforce/apex/ContactController.findContacts';\n                findContacts([42]);\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@salesforce/lightning/valid-apex-method-invocation",
+     "fatal": false,
+     "message": "Invalid apex method invocation. Apex methods expect an object as argument.",
+     "line": 3,
+     "column": 17,
+     "endLine": 3,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                import findContacts from '@salesforce/apexContinuation/ContactController.findContacts';\n                findContacts('Ted');\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@salesforce/lightning/valid-apex-method-invocation",
+     "fatal": false,
+     "message": "Invalid apex method invocation. Apex methods expect an object as argument.",
+     "line": 3,
+     "column": 17,
+     "endLine": 3,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                import findContacts from '@salesforce/apex/ContactController.findContacts';\n                const args = 'Ted';\n                findContacts(args);\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@salesforce/lightning/valid-apex-method-invocation",
+     "fatal": false,
+     "message": "Invalid apex method invocation. Apex methods expect an object as argument.",
+     "line": 4,
+     "column": 17,
+     "endLine": 4,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                import findContacts from '@salesforce/apex/ContactController.findContacts';\n                findContacts(arg1, arg2);\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@salesforce/lightning/valid-apex-method-invocation",
+     "fatal": false,
+     "message": "Invalid apex method invocation. Apex methods only accept a single argument.",
+     "line": 3,
+     "column": 17,
+     "endLine": 3,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                import findContacts from '@salesforce/apex/ContactController.findContacts';\n\n                function callApex(arg1, arg2) {\n                findContacts(arg1, arg2);\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@salesforce/lightning/valid-apex-method-invocation",
+     "fatal": false,
+     "message": "Invalid apex method invocation. Apex methods only accept a single argument.",
+     "line": 5,
+     "column": 17,
+     "endLine": 5,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

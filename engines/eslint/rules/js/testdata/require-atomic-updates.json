@@ -1,0 +1,1174 @@
+{
+ "rule": "require-atomic-updates",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "let foo; async function x() { foo += bar; }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let foo; async function x() { foo = foo + bar; }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let foo; async function x() { foo = await bar + foo; }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "async function x() { let foo; foo += await bar; }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let foo; async function x() { foo = (await result)(foo); }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let foo; async function x() { foo = bar(await something, foo) }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function* x() { let foo; foo += yield bar; }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const foo = {}; async function x() { foo.bar = await baz; }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const foo = []; async function x() { foo[x] += 1;  }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let foo; function* x() { foo = bar + foo; }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "async function x() { let foo; bar(() => baz += 1); foo += await amount; }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let foo; async function x() { foo = condition ? foo : await bar; }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "async function x() { let foo; bar(() => { let foo; blah(foo); }); foo += await result; }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let foo; async function x() { foo = foo + 1; await bar; }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "async function x() { foo += await bar; }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n            async function foo() {\n                if (1);\n                if (2);\n                if (3);\n                if (4);\n                if (5);\n                if (6);\n                if (7);\n                if (8);\n                if (9);\n                if (10);\n                if (11);\n                if (12);\n                if (13);\n                if (14);\n                if (15);\n                if (16);\n                if (17);\n                if (18);\n                if (19);\n                if (20);\n            }\n        ",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n            async function foo() {\n                return [\n                    1 ? a : b,\n                    2 ? a : b,\n                    3 ? a : b,\n                    4 ? a : b,\n                    5 ? a : b,\n                    6 ? a : b,\n                    7 ? a : b,\n                    8 ? a : b,\n                    9 ? a : b,\n                    10 ? a : b,\n                    11 ? a : b,\n                    12 ? a : b,\n                    13 ? a : b,\n                    14 ? a : b,\n                    15 ? a : b,\n                    16 ? a : b,\n                    17 ? a : b,\n                    18 ? a : b,\n                    19 ? a : b,\n                    20 ? a : b\n                ];\n            }\n        ",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n            async function f() {\n                let records\n                records = await a.records\n                g(() => { records })\n            }\n        ",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n            async function f() {\n                try {\n                    this.foo = doSomething();\n                } catch (e) {\n                    this.foo = null;\n                    await doElse();\n                }\n            }\n        ",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n            async function f(foo) {\n                let bar = await get(foo.id);\n                bar.prop = foo.prop;\n            }\n        ",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n            async function f(foo) {\n                let bar = await get(foo.id);\n                foo = bar.prop;\n            }\n        ",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n            async function f() {\n                let foo = {}\n                let bar = await get(foo.id);\n                foo.prop = bar.prop;\n            }\n        ",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n            let count = 0\n            let queue = []\n            async function A(...args) {\n                count += 1\n                await new Promise(resolve=>resolve())\n                count -= 1\n                return\n            }\n        ",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n            async function foo(e) {\n            }\n\n            async function run() {\n              const input = [];\n              const props = [];\n\n              for(const entry of input) {\n                const prop = props.find(a => a.id === entry.id) || null;\n                await foo(entry);\n              }\n\n              for(const entry of input) {\n                const prop = props.find(a => a.id === entry.id) || null;\n              }\n\n              for(const entry2 of input) {\n                const prop = props.find(a => a.id === entry2.id) || null;\n              }\n            }\n        ",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n            async function run() {\n              {\n                let entry;\n                await entry;\n              }\n              {\n                let entry;\n                () => entry;\n\n                entry = 1;\n              }\n            }\n        ",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n            async function run() {\n                await a;\n                b = 1;\n            }\n        ",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                async function a(foo) {\n                    if (foo.bar) {\n                        foo.bar = await something;\n                    }\n                }\n            ",
+   "options": [
+    {
+     "allowProperties": true
+    }
+   ],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                function* g(foo) {\n                    baz = foo.bar;\n                    yield something;\n                    foo.bar = 1;\n                }\n            ",
+   "options": [
+    {
+     "allowProperties": true
+    }
+   ],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "let foo; async function x() { foo += await amount; }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-atomic-updates",
+     "fatal": false,
+     "message": "Possible race condition: `foo` might be reassigned based on an outdated value of `foo`.",
+     "line": 1,
+     "column": 31,
+     "endLine": 1,
+     "endColumn": 50,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "if (1); let foo; async function x() { foo += await amount; }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-atomic-updates",
+     "fatal": false,
+     "message": "Possible race condition: `foo` might be reassigned based on an outdated value of `foo`.",
+     "line": 1,
+     "column": 39,
+     "endLine": 1,
+     "endColumn": 58,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let foo; async function x() { while (condition) { foo += await amount; } }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-atomic-updates",
+     "fatal": false,
+     "message": "Possible race condition: `foo` might be reassigned based on an outdated value of `foo`.",
+     "line": 1,
+     "column": 51,
+     "endLine": 1,
+     "endColumn": 70,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let foo; async function x() { foo = foo + await amount; }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-atomic-updates",
+     "fatal": false,
+     "message": "Possible race condition: `foo` might be reassigned based on an outdated value of `foo`.",
+     "line": 1,
+     "column": 31,
+     "endLine": 1,
+     "endColumn": 55,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let foo; async function x() { foo = foo + (bar ? baz : await amount); }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-atomic-updates",
+     "fatal": false,
+     "message": "Possible race condition: `foo` might be reassigned based on an outdated value of `foo`.",
+     "line": 1,
+     "column": 31,
+     "endLine": 1,
+     "endColumn": 69,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let foo; async function x() { foo = foo + (bar ? await amount : baz); }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-atomic-updates",
+     "fatal": false,
+     "message": "Possible race condition: `foo` might be reassigned based on an outdated value of `foo`.",
+     "line": 1,
+     "column": 31,
+     "endLine": 1,
+     "endColumn": 69,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let foo; async function x() { foo = condition ? foo + await amount : somethingElse; }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-atomic-updates",
+     "fatal": false,
+     "message": "Possible race condition: `foo` might be reassigned based on an outdated value of `foo`.",
+     "line": 1,
+     "column": 31,
+     "endLine": 1,
+     "endColumn": 83,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let foo; async function x() { foo = (condition ? foo : await bar) + await bar; }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-atomic-updates",
+     "fatal": false,
+     "message": "Possible race condition: `foo` might be reassigned based on an outdated value of `foo`.",
+     "line": 1,
+     "column": 31,
+     "endLine": 1,
+     "endColumn": 78,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let foo; async function x() { foo += bar + await amount; }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-atomic-updates",
+     "fatal": false,
+     "message": "Possible race condition: `foo` might be reassigned based on an outdated value of `foo`.",
+     "line": 1,
+     "column": 31,
+     "endLine": 1,
+     "endColumn": 56,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "async function x() { let foo; bar(() => foo); foo += await amount; }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-atomic-updates",
+     "fatal": false,
+     "message": "Possible race condition: `foo` might be reassigned based on an outdated value of `foo`.",
+     "line": 1,
+     "column": 47,
+     "endLine": 1,
+     "endColumn": 66,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let foo; function* x() { foo += yield baz }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-atomic-updates",
+     "fatal": false,
+     "message": "Possible race condition: `foo` might be reassigned based on an outdated value of `foo`.",
+     "line": 1,
+     "column": 26,
+     "endLine": 1,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let foo; async function x() { foo = bar(foo, await something) }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-atomic-updates",
+     "fatal": false,
+     "message": "Possible race condition: `foo` might be reassigned based on an outdated value of `foo`.",
+     "line": 1,
+     "column": 31,
+     "endLine": 1,
+     "endColumn": 62,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const foo = {}; async function x() { foo.bar += await baz }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-atomic-updates",
+     "fatal": false,
+     "message": "Possible race condition: `foo.bar` might be assigned based on an outdated state of `foo`.",
+     "line": 1,
+     "column": 38,
+     "endLine": 1,
+     "endColumn": 58,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const foo = []; async function x() { foo[bar].baz += await result;  }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-atomic-updates",
+     "fatal": false,
+     "message": "Possible race condition: `foo[bar].baz` might be assigned based on an outdated state of `foo`.",
+     "line": 1,
+     "column": 38,
+     "endLine": 1,
+     "endColumn": 66,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const foo = {}; class C { #bar; async wrap() { foo.#bar += await baz } }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-atomic-updates",
+     "fatal": false,
+     "message": "Possible race condition: `foo.#bar` might be assigned based on an outdated state of `foo`.",
+     "line": 1,
+     "column": 48,
+     "endLine": 1,
+     "endColumn": 69,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let foo; async function* x() { foo = (yield foo) + await bar; }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-atomic-updates",
+     "fatal": false,
+     "message": "Possible race condition: `foo` might be reassigned based on an outdated value of `foo`.",
+     "line": 1,
+     "column": 32,
+     "endLine": 1,
+     "endColumn": 61,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let foo; async function x() { foo = foo + await result(foo); }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-atomic-updates",
+     "fatal": false,
+     "message": "Possible race condition: `foo` might be reassigned based on an outdated value of `foo`.",
+     "line": 1,
+     "column": 31,
+     "endLine": 1,
+     "endColumn": 60,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let foo; async function x() { foo = await result(foo, await somethingElse); }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-atomic-updates",
+     "fatal": false,
+     "message": "Possible race condition: `foo` might be reassigned based on an outdated value of `foo`.",
+     "line": 1,
+     "column": 31,
+     "endLine": 1,
+     "endColumn": 75,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function* x() { let foo; yield async function y() { foo += await bar; } }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-atomic-updates",
+     "fatal": false,
+     "message": "Possible race condition: `foo` might be reassigned based on an outdated value of `foo`.",
+     "line": 1,
+     "column": 53,
+     "endLine": 1,
+     "endColumn": 69,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let foo; async function* x() { foo = await foo + (yield bar); }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-atomic-updates",
+     "fatal": false,
+     "message": "Possible race condition: `foo` might be reassigned based on an outdated value of `foo`.",
+     "line": 1,
+     "column": 32,
+     "endLine": 1,
+     "endColumn": 61,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let foo; async function x() { foo = bar + await foo; }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-atomic-updates",
+     "fatal": false,
+     "message": "Possible race condition: `foo` might be reassigned based on an outdated value of `foo`.",
+     "line": 1,
+     "column": 31,
+     "endLine": 1,
+     "endColumn": 52,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let foo = {}; async function x() { foo[bar].baz = await (foo.bar += await foo[bar].baz) }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-atomic-updates",
+     "fatal": false,
+     "message": "Possible race condition: `foo[bar].baz` might be assigned based on an outdated state of `foo`.",
+     "line": 1,
+     "column": 36,
+     "endLine": 1,
+     "endColumn": 88,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "require-atomic-updates",
+     "fatal": false,
+     "message": "Possible race condition: `foo.bar` might be assigned based on an outdated state of `foo`.",
+     "line": 1,
+     "column": 58,
+     "endLine": 1,
+     "endColumn": 87,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let foo = ''; async function x() { foo += await bar; }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-atomic-updates",
+     "fatal": false,
+     "message": "Possible race condition: `foo` might be reassigned based on an outdated value of `foo`.",
+     "line": 1,
+     "column": 36,
+     "endLine": 1,
+     "endColumn": 52,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let foo = 0; async function x() { foo = (a ? b : foo) + await bar; if (baz); }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-atomic-updates",
+     "fatal": false,
+     "message": "Possible race condition: `foo` might be reassigned based on an outdated value of `foo`.",
+     "line": 1,
+     "column": 35,
+     "endLine": 1,
+     "endColumn": 66,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let foo = 0; async function x() { foo = (a ? b ? c ? d ? foo : e : f : g : h) + await bar; if (baz); }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-atomic-updates",
+     "fatal": false,
+     "message": "Possible race condition: `foo` might be reassigned based on an outdated value of `foo`.",
+     "line": 1,
+     "column": 35,
+     "endLine": 1,
+     "endColumn": 90,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                async function f(foo) {\n                    let buz = await get(foo.id);\n                    foo.bar = buz.bar;\n                }\n            ",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-atomic-updates",
+     "fatal": false,
+     "message": "Possible race condition: `foo.bar` might be assigned based on an outdated state of `foo`.",
+     "line": 4,
+     "column": 21,
+     "endLine": 4,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                async () => {\n                    opts.spec = process.stdin;\n                    try {\n                        const { exit_code } = await run(opts);\n                        process.exitCode = exit_code;\n                    } catch (e) {\n                        process.exitCode = 1;\n                    }\n              };\n            ",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "commonjs",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [
+    {
+     "name": "process",
+     "value": "readonly"
+    }
+   ],
+   "messages": [
+    {
+     "ruleId": "require-atomic-updates",
+     "fatal": false,
+     "message": "Possible race condition: `process.exitCode` might be assigned based on an outdated state of `process`.",
+     "line": 6,
+     "column": 25,
+     "endLine": 6,
+     "endColumn": 53,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "require-atomic-updates",
+     "fatal": false,
+     "message": "Possible race condition: `process.exitCode` might be assigned based on an outdated state of `process`.",
+     "line": 8,
+     "column": 25,
+     "endLine": 8,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                async function a(foo) {\n                    if (foo.bar) {\n                        foo.bar = await something;\n                    }\n                }\n            ",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-atomic-updates",
+     "fatal": false,
+     "message": "Possible race condition: `foo.bar` might be assigned based on an outdated state of `foo`.",
+     "line": 4,
+     "column": 25,
+     "endLine": 4,
+     "endColumn": 50,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                function* g(foo) {\n                    baz = foo.bar;\n                    yield something;\n                    foo.bar = 1;\n                }\n            ",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-atomic-updates",
+     "fatal": false,
+     "message": "Possible race condition: `foo.bar` might be assigned based on an outdated state of `foo`.",
+     "line": 5,
+     "column": 21,
+     "endLine": 5,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                async function a(foo) {\n                    if (foo.bar) {\n                        foo.bar = await something;\n                    }\n                }\n            ",
+   "options": [
+    {}
+   ],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-atomic-updates",
+     "fatal": false,
+     "message": "Possible race condition: `foo.bar` might be assigned based on an outdated state of `foo`.",
+     "line": 4,
+     "column": 25,
+     "endLine": 4,
+     "endColumn": 50,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                function* g(foo) {\n                    baz = foo.bar;\n                    yield something;\n                    foo.bar = 1;\n                }\n            ",
+   "options": [
+    {}
+   ],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-atomic-updates",
+     "fatal": false,
+     "message": "Possible race condition: `foo.bar` might be assigned based on an outdated state of `foo`.",
+     "line": 5,
+     "column": 21,
+     "endLine": 5,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                async function a(foo) {\n                    if (foo.bar) {\n                        foo.bar = await something;\n                    }\n                }\n            ",
+   "options": [
+    {
+     "allowProperties": false
+    }
+   ],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-atomic-updates",
+     "fatal": false,
+     "message": "Possible race condition: `foo.bar` might be assigned based on an outdated state of `foo`.",
+     "line": 4,
+     "column": 25,
+     "endLine": 4,
+     "endColumn": 50,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                function* g(foo) {\n                    baz = foo.bar;\n                    yield something;\n                    foo.bar = 1;\n                }\n            ",
+   "options": [
+    {
+     "allowProperties": false
+    }
+   ],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-atomic-updates",
+     "fatal": false,
+     "message": "Possible race condition: `foo.bar` might be assigned based on an outdated state of `foo`.",
+     "line": 5,
+     "column": 21,
+     "endLine": 5,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                let foo;\n                async function a() {\n                    if (foo) {\n                        foo = await something;\n                    }\n                }\n            ",
+   "options": [
+    {
+     "allowProperties": true
+    }
+   ],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-atomic-updates",
+     "fatal": false,
+     "message": "Possible race condition: `foo` might be reassigned based on an outdated value of `foo`.",
+     "line": 5,
+     "column": 25,
+     "endLine": 5,
+     "endColumn": 46,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                let foo;\n                function* g() {\n                    baz = foo;\n                    yield something;\n                    foo = 1;\n                }\n            ",
+   "options": [
+    {
+     "allowProperties": true
+    }
+   ],
+   "ecmaVersion": 2022,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "require-atomic-updates",
+     "fatal": false,
+     "message": "Possible race condition: `foo` might be reassigned based on an outdated value of `foo`.",
+     "line": 6,
+     "column": 21,
+     "endLine": 6,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

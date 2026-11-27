@@ -1,0 +1,193 @@
+{
+ "rule": "import/default",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import d from 'fs';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import d from './port-cases/ns';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import d from './port-cases/inner';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/ignore": [
+     "inner"
+    ]
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import d from './port-cases/inner';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/extensions": [
+     ".jsx"
+    ]
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import d from './port-cases/inner';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/core-modules": [
+     "./port-cases/inner"
+    ]
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import d from 'modpkg';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/pkg/bar.js",
+   "messages": [
+    {
+     "ruleId": "import/default",
+     "fatal": false,
+     "message": "No default export found in imported module \"modpkg\".",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 9,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import d from './port-cases/dyn';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/default",
+     "fatal": false,
+     "message": "No default export found in imported module \"./port-cases/dyn\".",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 9,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import d, { x } from './port-cases/inner';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/default",
+     "fatal": false,
+     "message": "No default export found in imported module \"./port-cases/inner\".",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 9,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import d from './port-cases/syntax-error';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/default",
+     "fatal": false,
+     "message": "Parse errors in imported module './port-cases/syntax-error': Unexpected token (1:13) (1:13)",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import d from './port-cases/inner'; import e from './port-cases/dyn';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/resolver": "webpack"
+   },
+   "messages": [
+    {
+     "ruleId": "import/default",
+     "fatal": false,
+     "message": "Resolve error: unable to load resolver \"webpack\".",
+     "line": 1,
+     "column": 1,
+     "endLine": null,
+     "endColumn": null,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import d from './port-cases/inner';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/resolver": {
+     "node": {
+      "extensions": [
+       ".js"
+      ]
+     }
+    }
+   },
+   "messages": [
+    {
+     "ruleId": "import/default",
+     "fatal": false,
+     "message": "No default export found in imported module \"./port-cases/inner\".",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 9,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

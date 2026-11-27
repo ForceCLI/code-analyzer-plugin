@@ -1,0 +1,72 @@
+{
+ "rule": "@lwc/lwc/no-unexpected-wire-adapter-usages",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import { 'getRecord' as g } from 'lightning/uiRecordApi'; g();",
+   "options": [
+    {
+     "adapters": [
+      {
+       "module": "lightning/uiRecordApi",
+       "identifier": "getRecord"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { getRecord } from 'lightning/uiRecordApi'; getRecord();",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "error": "Error while loading rule 'test/no-unexpected-wire-adapter-usages': Cannot read properties of undefined (reading 'adapters')",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import getRecord, * as ns from 'lightning/uiRecordApi'; getRecord(); class A { @wire(getRecord) a; @wire() b; @foo(getRecord) c; } const x = <getRecord />;",
+   "options": [
+    {
+     "adapters": [
+      {
+       "module": "lightning/uiRecordApi",
+       "identifier": "default"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-unexpected-wire-adapter-usages",
+     "fatal": false,
+     "message": "\"getRecord\" is a wire adapter and can only be used via the @wire decorator.",
+     "line": 1,
+     "column": 57,
+     "endLine": 1,
+     "endColumn": 66,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/no-unexpected-wire-adapter-usages",
+     "fatal": false,
+     "message": "\"getRecord\" is a wire adapter and can only be used via the @wire decorator.",
+     "line": 1,
+     "column": 116,
+     "endLine": 1,
+     "endColumn": 125,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

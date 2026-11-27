@@ -1,0 +1,736 @@
+{
+ "rule": "no-restricted-syntax",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "doSomething();",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = 42;",
+   "options": [
+    "ConditionalExpression"
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo += 42;",
+   "options": [
+    "VariableDeclaration",
+    "FunctionExpression"
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo;",
+   "options": [
+    "Identifier[name=\"bar\"]"
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "() => 5",
+   "options": [
+    "ArrowFunctionExpression > BlockStatement"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "({ foo: 1, bar: 2 })",
+   "options": [
+    "Property > Literal.key"
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "A: for (;;) break;",
+   "options": [
+    "BreakStatement[label]"
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function foo(bar, baz) {}",
+   "options": [
+    "FunctionDeclaration[params.length>2]"
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = 42;",
+   "options": [
+    {
+     "selector": "ConditionalExpression"
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "({ foo: 1, bar: 2 })",
+   "options": [
+    {
+     "selector": "Property > Literal.key"
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "({ foo: 1, bar: 2 })",
+   "options": [
+    {
+     "selector": "FunctionDeclaration[params.length>2]",
+     "message": "custom error message."
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "console.log(/a/);",
+   "options": [
+    "Literal[regex.flags=/./]"
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "var foo = 41;",
+   "options": [
+    "VariableDeclaration"
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-restricted-syntax",
+     "fatal": false,
+     "message": "Using 'VariableDeclaration' is not allowed.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": ";function lol(a) { return 42; }",
+   "options": [
+    "EmptyStatement"
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-restricted-syntax",
+     "fatal": false,
+     "message": "Using 'EmptyStatement' is not allowed.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 2,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "try { voila(); } catch (e) { oops(); }",
+   "options": [
+    "TryStatement",
+    "CallExpression",
+    "CatchClause"
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-restricted-syntax",
+     "fatal": false,
+     "message": "Using 'TryStatement' is not allowed.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-restricted-syntax",
+     "fatal": false,
+     "message": "Using 'CallExpression' is not allowed.",
+     "line": 1,
+     "column": 7,
+     "endLine": 1,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-restricted-syntax",
+     "fatal": false,
+     "message": "Using 'CatchClause' is not allowed.",
+     "line": 1,
+     "column": 18,
+     "endLine": 1,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-restricted-syntax",
+     "fatal": false,
+     "message": "Using 'CallExpression' is not allowed.",
+     "line": 1,
+     "column": 30,
+     "endLine": 1,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "bar;",
+   "options": [
+    "Identifier[name=\"bar\"]"
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-restricted-syntax",
+     "fatal": false,
+     "message": "Using 'Identifier[name=\"bar\"]' is not allowed.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "bar;",
+   "options": [
+    "Identifier",
+    "Identifier[name=\"bar\"]"
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-restricted-syntax",
+     "fatal": false,
+     "message": "Using 'Identifier' is not allowed.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-restricted-syntax",
+     "fatal": false,
+     "message": "Using 'Identifier[name=\"bar\"]' is not allowed.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "() => {}",
+   "options": [
+    "ArrowFunctionExpression > BlockStatement"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-restricted-syntax",
+     "fatal": false,
+     "message": "Using 'ArrowFunctionExpression > BlockStatement' is not allowed.",
+     "line": 1,
+     "column": 7,
+     "endLine": 1,
+     "endColumn": 9,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "({ foo: 1, 'bar': 2 })",
+   "options": [
+    "Property > Literal.key"
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-restricted-syntax",
+     "fatal": false,
+     "message": "Using 'Property > Literal.key' is not allowed.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: for (;;) break A;",
+   "options": [
+    "BreakStatement[label]"
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-restricted-syntax",
+     "fatal": false,
+     "message": "Using 'BreakStatement[label]' is not allowed.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function foo(bar, baz, qux) {}",
+   "options": [
+    "FunctionDeclaration[params.length>2]"
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-restricted-syntax",
+     "fatal": false,
+     "message": "Using 'FunctionDeclaration[params.length>2]' is not allowed.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = 41;",
+   "options": [
+    {
+     "selector": "VariableDeclaration"
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-restricted-syntax",
+     "fatal": false,
+     "message": "Using 'VariableDeclaration' is not allowed.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function foo(bar, baz, qux) {}",
+   "options": [
+    {
+     "selector": "FunctionDeclaration[params.length>2]"
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-restricted-syntax",
+     "fatal": false,
+     "message": "Using 'FunctionDeclaration[params.length>2]' is not allowed.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function foo(bar, baz, qux) {}",
+   "options": [
+    {
+     "selector": "FunctionDeclaration[params.length>2]",
+     "message": "custom error message."
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-restricted-syntax",
+     "fatal": false,
+     "message": "custom error message.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function foo(bar, baz, qux) {}",
+   "options": [
+    {
+     "selector": "FunctionDeclaration[params.length>2]",
+     "message": "custom message with {{selector}}"
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-restricted-syntax",
+     "fatal": false,
+     "message": "custom message with {{selector}}",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "console.log(/a/i);",
+   "options": [
+    "Literal[regex.flags=/./]"
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-restricted-syntax",
+     "fatal": false,
+     "message": "Using 'Literal[regex.flags=/./]' is not allowed.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = foo?.bar?.();",
+   "options": [
+    "ChainExpression"
+   ],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-restricted-syntax",
+     "fatal": false,
+     "message": "Using 'ChainExpression' is not allowed.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = foo?.bar?.();",
+   "options": [
+    "[optional=true]"
+   ],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-restricted-syntax",
+     "fatal": false,
+     "message": "Using '[optional=true]' is not allowed.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-restricted-syntax",
+     "fatal": false,
+     "message": "Using '[optional=true]' is not allowed.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "a?.b",
+   "options": [
+    ":nth-child(1)"
+   ],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-restricted-syntax",
+     "fatal": false,
+     "message": "Using ':nth-child(1)' is not allowed.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const foo = [<div/>, <div/>]",
+   "options": [
+    "* ~ *"
+   ],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-restricted-syntax",
+     "fatal": false,
+     "message": "Using '* ~ *' is not allowed.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "{ using x = foo(); }",
+   "options": [
+    "VariableDeclaration[kind='using']"
+   ],
+   "ecmaVersion": 2026,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-restricted-syntax",
+     "fatal": false,
+     "message": "Using 'VariableDeclaration[kind='using']' is not allowed.",
+     "line": 1,
+     "column": 3,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "async function f() { await using x = foo(); }",
+   "options": [
+    "VariableDeclaration[kind='await using']"
+   ],
+   "ecmaVersion": 17,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-restricted-syntax",
+     "fatal": false,
+     "message": "Using 'VariableDeclaration[kind='await using']' is not allowed.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 44,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "rule": "@lwc/lwc/no-document-query",
+ "skipped": 3,
+ "cases": [
+  {
+   "valid": true,
+   "code": "\n                this.querySelector('td');\n                this.querySelectorAll('td');\n                this.getElementsByTagName('td');\n                this.getElementsByTagNameNS('http://www.w3.org/1999/xhtml', 'td');\n                this.getElementsByClassName('foo');\n                this.getElementById('foo');\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                elm.querySelector('td');\n                elm.querySelectorAll('td');\n                elm.getElementsByTagName('td');\n                elm.getElementsByTagNameNS('http://www.w3.org/1999/xhtml', 'td');\n                elm.getElementsByClassName('foo');\n                elm.getElementById('foo');\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\n                document.querySelector('td');\n                document.querySelectorAll('td');\n                document.getElementsByTagName('td');\n                document.getElementsByTagNameNS('http://www.w3.org/1999/xhtml', 'td');\n                document.getElementsByClassName('foo');\n                document.getElementById('foo');\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-document-query",
+     "fatal": false,
+     "message": "Invalid usage of \"querySelector\". DOM query at the document level is forbidden.",
+     "line": 2,
+     "column": 17,
+     "endLine": 2,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/no-document-query",
+     "fatal": false,
+     "message": "Invalid usage of \"querySelectorAll\". DOM query at the document level is forbidden.",
+     "line": 3,
+     "column": 17,
+     "endLine": 3,
+     "endColumn": 48,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/no-document-query",
+     "fatal": false,
+     "message": "Invalid usage of \"getElementsByTagName\". DOM query at the document level is forbidden.",
+     "line": 4,
+     "column": 17,
+     "endLine": 4,
+     "endColumn": 52,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/no-document-query",
+     "fatal": false,
+     "message": "Invalid usage of \"getElementsByTagNameNS\". DOM query at the document level is forbidden.",
+     "line": 5,
+     "column": 17,
+     "endLine": 5,
+     "endColumn": 86,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/no-document-query",
+     "fatal": false,
+     "message": "Invalid usage of \"getElementsByClassName\". DOM query at the document level is forbidden.",
+     "line": 6,
+     "column": 17,
+     "endLine": 6,
+     "endColumn": 55,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/no-document-query",
+     "fatal": false,
+     "message": "Invalid usage of \"getElementById\". DOM query at the document level is forbidden.",
+     "line": 7,
+     "column": 17,
+     "endLine": 7,
+     "endColumn": 47,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

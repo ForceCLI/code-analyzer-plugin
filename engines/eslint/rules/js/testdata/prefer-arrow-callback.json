@@ -1,0 +1,1168 @@
+{
+ "rule": "prefer-arrow-callback",
+ "skipped": 56,
+ "cases": [
+  {
+   "valid": true,
+   "code": "foo(a => a);",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo(function*() {});",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo(function() { this; });",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo(function bar() {});",
+   "options": [
+    {
+     "allowNamedFunctions": true
+    }
+   ],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo(function() { (() => this); });",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo(function() { this; }.bind(obj));",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo(function() { this; }.call(this));",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo(a => { (function() {}); });",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = function foo() {};",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "(function foo() {})();",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo(function bar() { bar; });",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo(function bar() { arguments; });",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo(function bar() { arguments; }.bind(this));",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo(function bar() { new.target; });",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo(function bar() { new.target; }.bind(this));",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo(function bar() { this; }.bind(this, somethingElse));",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo((function() {}).bind.bar)",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo((function() { this.bar(); }).bind(obj).bind(this))",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "foo(function bar() {});",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "prefer-arrow-callback",
+     "fatal": false,
+     "message": "Unexpected function expression.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       4,
+       18
+      ],
+      "text": "() =>"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo(function() {});",
+   "options": [
+    {
+     "allowNamedFunctions": true
+    }
+   ],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "prefer-arrow-callback",
+     "fatal": false,
+     "message": "Unexpected function expression.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": {
+      "range": [
+       4,
+       14
+      ],
+      "text": "() =>"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo(function bar() {});",
+   "options": [
+    {
+     "allowNamedFunctions": false
+    }
+   ],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "prefer-arrow-callback",
+     "fatal": false,
+     "message": "Unexpected function expression.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       4,
+       18
+      ],
+      "text": "() =>"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo(function() {});",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "prefer-arrow-callback",
+     "fatal": false,
+     "message": "Unexpected function expression.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": {
+      "range": [
+       4,
+       14
+      ],
+      "text": "() =>"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo(nativeCb || function() {});",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "prefer-arrow-callback",
+     "fatal": false,
+     "message": "Unexpected function expression.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 30,
+     "fix": {
+      "range": [
+       16,
+       29
+      ],
+      "text": "(() => {})"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo(bar ? function() {} : function() {});",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "prefer-arrow-callback",
+     "fatal": false,
+     "message": "Unexpected function expression.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": {
+      "range": [
+       10,
+       20
+      ],
+      "text": "() =>"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "prefer-arrow-callback",
+     "fatal": false,
+     "message": "Unexpected function expression.",
+     "line": 1,
+     "column": 27,
+     "endLine": 1,
+     "endColumn": 40,
+     "fix": {
+      "range": [
+       26,
+       36
+      ],
+      "text": "() =>"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo(function() { (function() { this; }); });",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "prefer-arrow-callback",
+     "fatal": false,
+     "message": "Unexpected function expression.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 43,
+     "fix": {
+      "range": [
+       4,
+       14
+      ],
+      "text": "() =>"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo(function() { this; }.bind(this));",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "prefer-arrow-callback",
+     "fatal": false,
+     "message": "Unexpected function expression.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": {
+      "range": [
+       4,
+       35
+      ],
+      "text": "() => { this; }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo(bar || function() { this; }.bind(this));",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "prefer-arrow-callback",
+     "fatal": false,
+     "message": "Unexpected function expression.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": {
+      "range": [
+       11,
+       42
+      ],
+      "text": "(() => { this; })"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo(function() { (() => this); }.bind(this));",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "prefer-arrow-callback",
+     "fatal": false,
+     "message": "Unexpected function expression.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": {
+      "range": [
+       4,
+       43
+      ],
+      "text": "() => { (() => this); }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo(function bar(a) { a; });",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "prefer-arrow-callback",
+     "fatal": false,
+     "message": "Unexpected function expression.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": {
+      "range": [
+       4,
+       19
+      ],
+      "text": "(a) =>"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo(function(a) { a; });",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "prefer-arrow-callback",
+     "fatal": false,
+     "message": "Unexpected function expression.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": {
+      "range": [
+       4,
+       15
+      ],
+      "text": "(a) =>"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo(function(arguments) { arguments; });",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "prefer-arrow-callback",
+     "fatal": false,
+     "message": "Unexpected function expression.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 39,
+     "fix": {
+      "range": [
+       4,
+       23
+      ],
+      "text": "(arguments) =>"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo(function() { this; });",
+   "options": [
+    {
+     "allowUnboundThis": false
+    }
+   ],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "prefer-arrow-callback",
+     "fatal": false,
+     "message": "Unexpected function expression.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo(function() { (() => this); });",
+   "options": [
+    {
+     "allowUnboundThis": false
+    }
+   ],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "prefer-arrow-callback",
+     "fatal": false,
+     "message": "Unexpected function expression.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "qux(function(foo, bar, baz) { return foo * 2; })",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "prefer-arrow-callback",
+     "fatal": false,
+     "message": "Unexpected function expression.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 48,
+     "fix": {
+      "range": [
+       4,
+       27
+      ],
+      "text": "(foo, bar, baz) =>"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "qux(function(foo, bar, baz) { return foo * bar; }.bind(this))",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "prefer-arrow-callback",
+     "fatal": false,
+     "message": "Unexpected function expression.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 50,
+     "fix": {
+      "range": [
+       4,
+       60
+      ],
+      "text": "(foo, bar, baz) => { return foo * bar; }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "qux(function(foo, bar, baz) { return foo * this.qux; }.bind(this))",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "prefer-arrow-callback",
+     "fatal": false,
+     "message": "Unexpected function expression.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 55,
+     "fix": {
+      "range": [
+       4,
+       65
+      ],
+      "text": "(foo, bar, baz) => { return foo * this.qux; }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo(function() {}.bind(this, somethingElse))",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "prefer-arrow-callback",
+     "fatal": false,
+     "message": "Unexpected function expression.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": {
+      "range": [
+       4,
+       17
+      ],
+      "text": "(() => {})"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "qux(function(foo = 1, [bar = 2] = [], {qux: baz = 3} = {foo: 'bar'}) { return foo + bar; });",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "prefer-arrow-callback",
+     "fatal": false,
+     "message": "Unexpected function expression.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 91,
+     "fix": {
+      "range": [
+       4,
+       68
+      ],
+      "text": "(foo = 1, [bar = 2] = [], {qux: baz = 3} = {foo: 'bar'}) =>"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "qux(function(baz, baz) { })",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "prefer-arrow-callback",
+     "fatal": false,
+     "message": "Unexpected function expression.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "qux(function( /* no params */ ) { })",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "prefer-arrow-callback",
+     "fatal": false,
+     "message": "Unexpected function expression.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 36,
+     "fix": {
+      "range": [
+       4,
+       31
+      ],
+      "text": "( /* no params */ ) =>"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "qux(function( /* a */ foo /* b */ , /* c */ bar /* d */ , /* e */ baz /* f */ ) { return foo; })",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "prefer-arrow-callback",
+     "fatal": false,
+     "message": "Unexpected function expression.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 96,
+     "fix": {
+      "range": [
+       4,
+       79
+      ],
+      "text": "( /* a */ foo /* b */ , /* c */ bar /* d */ , /* e */ baz /* f */ ) =>"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "qux(async function (foo = 1, bar = 2, baz = 3) { return baz; })",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "prefer-arrow-callback",
+     "fatal": false,
+     "message": "Unexpected function expression.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 63,
+     "fix": {
+      "range": [
+       10,
+       46
+      ],
+      "text": "(foo = 1, bar = 2, baz = 3) =>"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "qux(async function (foo = 1, bar = 2, baz = 3) { return this; }.bind(this))",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "prefer-arrow-callback",
+     "fatal": false,
+     "message": "Unexpected function expression.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 64,
+     "fix": {
+      "range": [
+       10,
+       74
+      ],
+      "text": "(foo = 1, bar = 2, baz = 3) => { return this; }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo((bar || function() {}).bind(this))",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "prefer-arrow-callback",
+     "fatal": false,
+     "message": "Unexpected function expression.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo(function() {}.bind(this).bind(obj))",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "prefer-arrow-callback",
+     "fatal": false,
+     "message": "Unexpected function expression.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": {
+      "range": [
+       4,
+       28
+      ],
+      "text": "(() => {})"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo?.(function() {});",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "prefer-arrow-callback",
+     "fatal": false,
+     "message": "Unexpected function expression.",
+     "line": 1,
+     "column": 7,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": {
+      "range": [
+       6,
+       16
+      ],
+      "text": "() =>"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo?.(function() { return this; }.bind(this));",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "prefer-arrow-callback",
+     "fatal": false,
+     "message": "Unexpected function expression.",
+     "line": 1,
+     "column": 7,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": {
+      "range": [
+       6,
+       44
+      ],
+      "text": "() => { return this; }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo(function() { return this; }?.bind(this));",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "prefer-arrow-callback",
+     "fatal": false,
+     "message": "Unexpected function expression.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": {
+      "range": [
+       4,
+       43
+      ],
+      "text": "() => { return this; }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo((function() { return this; }?.bind)(this));",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "prefer-arrow-callback",
+     "fatal": false,
+     "message": "Unexpected function expression.",
+     "line": 1,
+     "column": 6,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n            test(\n                function ()\n                { }\n            );\n            ",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "prefer-arrow-callback",
+     "fatal": false,
+     "message": "Unexpected function expression.",
+     "line": 3,
+     "column": 17,
+     "endLine": 4,
+     "endColumn": 20,
+     "fix": {
+      "range": [
+       35,
+       46
+      ],
+      "text": "() =>"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n            test(\n                function (\n                    ...args\n                ) /* Lorem ipsum\n                dolor sit amet. */ {\n                    return args;\n                }\n            );\n            ",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "prefer-arrow-callback",
+     "fatal": false,
+     "message": "Unexpected function expression.",
+     "line": 3,
+     "column": 17,
+     "endLine": 8,
+     "endColumn": 18,
+     "fix": {
+      "range": [
+       35,
+       91
+      ],
+      "text": "(\n                    ...args\n                ) =>"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

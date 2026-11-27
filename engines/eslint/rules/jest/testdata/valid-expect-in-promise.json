@@ -1,0 +1,1645 @@
+{
+ "rule": "jest/valid-expect-in-promise",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "test('something', () => Promise.resolve().then(() => expect(1).toBe(2)));",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Promise.resolve().then(() => expect(1).toBe(2))",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const x = Promise.resolve().then(() => expect(1).toBe(2))",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it.todo(\"something\")",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('is valid', () => {\n  const promise = loadNumber().then(number => {\n    expect(typeof number).toBe('number');\n\n    return number + 1;\n  });\n\n  expect(promise).resolves.toBe(1);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('is valid', () => {\n  const promise = loadNumber().then(number => {\n    expect(typeof number).toBe('number');\n\n    return number + 1;\n  });\n\n  expect(promise).resolves.not.toBe(2);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('is valid', () => {\n  const promise = loadNumber().then(number => {\n    expect(typeof number).toBe('number');\n\n    return number + 1;\n  });\n\n  expect(promise).rejects.toBe(1);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('is valid', () => {\n  const promise = loadNumber().then(number => {\n    expect(typeof number).toBe('number');\n\n    return number + 1;\n  });\n\n  expect(promise).rejects.not.toBe(2);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('is valid', async () => {\n  const promise = loadNumber().then(number => {\n    expect(typeof number).toBe('number');\n\n    return number + 1;\n  });\n\n  expect(await promise).toBeGreaterThan(1);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('is valid', async () => {\n  const promise = loadNumber().then(number => {\n    expect(typeof number).toBe('number');\n\n    return number + 1;\n  });\n\n  expect(await promise).resolves.toBeGreaterThan(1);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('is valid', async () => {\n  const promise = loadNumber().then(number => {\n    expect(typeof number).toBe('number');\n\n    return number + 1;\n  });\n\n  expect(1).toBeGreaterThan(await promise);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('is valid', async () => {\n  const promise = loadNumber().then(number => {\n    expect(typeof number).toBe('number');\n\n    return number + 1;\n  });\n\n  expect.this.that.is(await promise);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('is valid', async () => {\n  expect(await loadNumber().then(number => {\n    expect(typeof number).toBe('number');\n\n    return number + 1;\n  })).toBeGreaterThan(1);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('is valid', async () => {\n  const promise = loadNumber().then(number => {\n    expect(typeof number).toBe('number');\n\n    return number + 1;\n  });\n\n  expect([await promise]).toHaveLength(1);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('is valid', async () => {\n  const promise = loadNumber().then(number => {\n    expect(typeof number).toBe('number');\n\n    return number + 1;\n  });\n\n  expect([,,await promise,,]).toHaveLength(1);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('is valid', async () => {\n  const promise = loadNumber().then(number => {\n    expect(typeof number).toBe('number');\n\n    return number + 1;\n  });\n\n  expect([[await promise]]).toHaveLength(1);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('is valid', async () => {\n  const promise = loadNumber().then(number => {\n    expect(typeof number).toBe('number');\n\n    return number + 1;\n  });\n\n  logValue(await promise);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('is valid', async () => {\n  const promise = loadNumber().then(number => {\n    expect(typeof number).toBe('number');\n\n    return 1;\n  });\n\n  expect.assertions(await promise);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('is valid', async () => {\n  await loadNumber().then(number => {\n    expect(typeof number).toBe('number');\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('it1', () => new Promise((done) => {\n  test()\n    .then(() => {\n      expect(someThing).toEqual(true);\n      done();\n    });\n}));",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('it1', () => {\n  return new Promise(done => {\n    test().then(() => {\n      expect(someThing).toEqual(true);\n      done();\n    });\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('passes', () => {\n  Promise.resolve().then(() => {\n    grabber.grabSomething();\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('passes', async () => {\n  const grabbing = Promise.resolve().then(() => {\n    grabber.grabSomething();\n  });\n\n  await grabbing;\n\n  expect(grabber.grabbedItems).toHaveLength(1);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const myFn = () => {\n  Promise.resolve().then(() => {\n    expect(true).toBe(false);\n  });\n};",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const myFn = () => {\n  Promise.resolve().then(() => {\n    subject.invokeMethod();\n  });\n};",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const myFn = () => {\n  Promise.resolve().then(() => {\n    expect(true).toBe(false);\n  });\n};\n\nit('it1', () => {\n  return somePromise.then(() => {\n    expect(someThing).toEqual(true);\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('it1', () => new Promise((done) => {\n  test()\n    .finally(() => {\n      expect(someThing).toEqual(true);\n      done();\n    });\n}));",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('it1', () => {\n  return somePromise.then(() => {\n    expect(someThing).toEqual(true);\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('it1', () => {\n  return somePromise.finally(() => {\n    expect(someThing).toEqual(true);\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('it1', function() {\n  return somePromise.catch(function() {\n    expect(someThing).toEqual(true);\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "xtest('it1', function() {\n  return somePromise.catch(function() {\n    expect(someThing).toEqual(true);\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('it1', function() {\n  return somePromise.then(function() {\n    doSomeThingButNotExpect();\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('it1', function() {\n  return getSomeThing().getPromise().then(function() {\n    expect(someThing).toEqual(true);\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('it1', function() {\n  return Promise.resolve().then(function() {\n    expect(someThing).toEqual(true);\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('it1', function () {\n  return Promise.resolve().then(function () {\n    /*fulfillment*/\n    expect(someThing).toEqual(true);\n  }, function () {\n    /*rejection*/\n    expect(someThing).toEqual(true);\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('it1', function () {\n  Promise.resolve().then(/*fulfillment*/ function () {\n  }, undefined, /*rejection*/ function () {\n    expect(someThing).toEqual(true)\n  })\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('it1', function () {\n  return Promise.resolve().then(function () {\n    /*fulfillment*/\n  }, function () {\n    /*rejection*/\n    expect(someThing).toEqual(true);\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('it1', function () {\n  return somePromise.then()\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('it1', async () => {\n  await Promise.resolve().then(function () {\n    expect(someThing).toEqual(true)\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('it1', async () => {\n  await somePromise.then(() => {\n    expect(someThing).toEqual(true)\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('it1', async () => {\n  await getSomeThing().getPromise().then(function () {\n    expect(someThing).toEqual(true)\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('it1', () => {\n  return somePromise.then(() => {\n    expect(someThing).toEqual(true);\n  })\n  .then(() => {\n    expect(someThing).toEqual(true);\n  })\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('it1', () => {\n  return somePromise.then(() => {\n    return value;\n  })\n  .then(value => {\n    expect(someThing).toEqual(value);\n  })\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('it1', () => {\n  return somePromise.then(() => {\n    expect(someThing).toEqual(true);\n  })\n  .then(() => {\n    console.log('this is silly');\n  })\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('it1', () => {\n  return somePromise.then(() => {\n    expect(someThing).toEqual(true);\n  })\n  .catch(() => {\n    expect(someThing).toEqual(false);\n  })\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('later return', () => {\n  const promise = something().then(value => {\n    expect(value).toBe('red');\n  });\n\n  return promise;\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('later return', async () => {\n  const promise = something().then(value => {\n    expect(value).toBe('red');\n  });\n\n  await promise;\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test.only('later return', () => {\n  const promise = something().then(value => {\n    expect(value).toBe('red');\n  });\n\n  return promise;\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('that we bailout if destructuring is used', () => {\n  const [promise] = something().then(value => {\n    expect(value).toBe('red');\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('that we bailout if destructuring is used', async () => {\n  const [promise] = await something().then(value => {\n    expect(value).toBe('red');\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('that we bailout if destructuring is used', () => {\n  const [promise] = [\n    something().then(value => {\n      expect(value).toBe('red');\n    })\n  ];\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('that we bailout if destructuring is used', () => {\n  const {promise} = {\n    promise: something().then(value => {\n      expect(value).toBe('red');\n    })\n  };\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('that we bailout in complex cases', () => {\n  promiseSomething({\n    timeout: 500,\n    promise: something().then(value => {\n      expect(value).toBe('red');\n    })\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('shorthand arrow', () =>\n  something().then(value => {\n    expect(() => {\n      value();\n    }).toThrow();\n  })\n);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('crawls for files based on patterns', () => {\n  const promise = nodeCrawl({}).then(data => {\n    expect(childProcess.spawn).lastCalledWith('find');\n  });\n  return promise;\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('is a test', async () => {\n  const value = await somePromise().then(response => {\n    expect(response).toHaveProperty('data');\n\n    return response.data;\n  });\n\n  expect(value).toBe('hello world');\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('is a test', async () => {\n  return await somePromise().then(response => {\n    expect(response).toHaveProperty('data');\n\n    return response.data;\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('is a test', async () => {\n  return somePromise().then(response => {\n    expect(response).toHaveProperty('data');\n\n    return response.data;\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('is a test', async () => {\n  await somePromise().then(response => {\n    expect(response).toHaveProperty('data');\n\n    return response.data;\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it(\n  'test function',\n  () => {\n    return Builder\n      .getPromiseBuilder()\n      .get().build()\n      .then((data) => {\n        expect(data).toEqual('Hi');\n      });\n  }\n);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "notATestFunction(\n  'not a test function',\n  () => {\n    Builder\n      .getPromiseBuilder()\n      .get()\n      .build()\n      .then((data) => {\n        expect(data).toEqual('Hi');\n      });\n  }\n);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('is valid', async () => {\n  const promiseOne = loadNumber().then(number => {\n    expect(typeof number).toBe('number');\n  });\n  const promiseTwo = loadNumber().then(number => {\n    expect(typeof number).toBe('number');\n  });\n\n  await promiseTwo;\n  await promiseOne;\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it(\"it1\", () => somePromise.then(() => {\n  expect(someThing).toEqual(true)\n}))",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it(\"it1\", () => somePromise.then(() => expect(someThing).toEqual(true)))",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('promise test with done', (done) => {\n  const promise = getPromise();\n  promise.then(() => expect(someThing).toEqual(true));\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('name of done param does not matter', (nameDoesNotMatter) => {\n  const promise = getPromise();\n  promise.then(() => expect(someThing).toEqual(true));\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it.each([])('name of done param does not matter', (nameDoesNotMatter) => {\n  const promise = getPromise();\n  promise.then(() => expect(someThing).toEqual(true));\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it.each``('name of done param does not matter', ({}, nameDoesNotMatter) => {\n  const promise = getPromise();\n  promise.then(() => expect(someThing).toEqual(true));\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('valid-expect-in-promise', async () => {\n  const text = await fetch('url')\n      .then(res => res.text())\n      .then(text => text);\n\n  expect(text).toBe('text');\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('promise test', async function () {\n  let somePromise = getPromise().then((data) => {\n    expect(data).toEqual('foo');\n  }), x = 1;\n\n  await somePromise;\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('promise test', async function () {\n  let x = 1, somePromise = getPromise().then((data) => {\n    expect(data).toEqual('foo');\n  });\n\n  await somePromise;\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('promise test', async function () {\n  let somePromise = getPromise().then((data) => {\n    expect(data).toEqual('foo');\n  });\n\n  await somePromise;\n\n  somePromise = getPromise().then((data) => {\n    expect(data).toEqual('foo');\n  });\n\n  await somePromise;\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('promise test', async function () {\n  let somePromise = getPromise().then((data) => {\n    expect(data).toEqual('foo');\n  });\n\n  await somePromise;\n\n  somePromise = getPromise().then((data) => {\n    expect(data).toEqual('foo');\n  });\n\n  return somePromise;\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('promise test', async function () {\n  let somePromise = getPromise().then((data) => {\n    expect(data).toEqual('foo');\n  });\n\n  {}\n\n  await somePromise;\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('promise test', async function () {\n  const somePromise = getPromise().then((data) => {\n    expect(data).toEqual('foo');\n  });\n\n  {\n    await somePromise;\n  }\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('promise test', async function () {\n  let somePromise = getPromise().then((data) => {\n    expect(data).toEqual('foo');\n  });\n\n  {\n    await somePromise;\n\n    somePromise = getPromise().then((data) => {\n      expect(data).toEqual('foo');\n    });\n\n    await somePromise;\n  }\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('promise test', async function () {\n  let somePromise = getPromise().then((data) => {\n    expect(data).toEqual('foo');\n  });\n\n  await somePromise;\n\n  {\n    somePromise = getPromise().then((data) => {\n      expect(data).toEqual('foo');\n    });\n\n    await somePromise;\n  }\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('promise test', async function () {\n  let somePromise = getPromise().then((data) => {\n    expect(data).toEqual('foo');\n  });\n\n  somePromise = somePromise.then((data) => {\n    expect(data).toEqual('foo');\n  });\n\n  await somePromise;\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('promise test', async function () {\n  let somePromise = getPromise().then((data) => {\n    expect(data).toEqual('foo');\n  });\n\n  somePromise = somePromise\n    .then((data) => data)\n    .then((data) => data)\n    .then((data) => {\n      expect(data).toEqual('foo');\n    });\n\n  await somePromise;\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('promise test', async function () {\n  let somePromise = getPromise().then((data) => {\n    expect(data).toEqual('foo');\n  });\n\n  somePromise = somePromise\n    .then((data) => data)\n    .then((data) => data)\n\n  await somePromise;\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('promise test', async function () {\n  let somePromise = getPromise().then((data) => {\n    expect(data).toEqual('foo');\n  });\n\n  await somePromise;\n\n  {\n    somePromise = getPromise().then((data) => {\n      expect(data).toEqual('foo');\n    });\n\n    {\n      await somePromise;\n    }\n  }\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('promise test', async function () {\n  const somePromise = getPromise().then((data) => {\n    expect(data).toEqual('foo');\n  });\n\n  await Promise.all([somePromise]);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('promise test', async function () {\n  const somePromise = getPromise().then((data) => {\n    expect(data).toEqual('foo');\n  });\n\n  return Promise.all([somePromise]);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('promise test', async function () {\n  const somePromise = getPromise().then((data) => {\n    expect(data).toEqual('foo');\n  });\n\n  return Promise.resolve(somePromise);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('promise test', async function () {\n  const somePromise = getPromise().then((data) => {\n    expect(data).toEqual('foo');\n  });\n\n  return Promise.reject(somePromise);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('promise test', async function () {\n  const somePromise = getPromise().then((data) => {\n    expect(data).toEqual('foo');\n  });\n\n  await Promise.resolve(somePromise);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('promise test', async function () {\n  const somePromise = getPromise().then((data) => {\n    expect(data).toEqual('foo');\n  });\n\n  await Promise.reject(somePromise);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('later return', async () => {\n  const onePromise = something().then(value => {\n    console.log(value);\n  });\n  const twoPromise = something().then(value => {\n    expect(value).toBe('red');\n  });\n\n  return Promise.all([onePromise, twoPromise]);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('later return', async () => {\n  const onePromise = something().then(value => {\n    console.log(value);\n  });\n  const twoPromise = something().then(value => {\n    expect(value).toBe('red');\n  });\n\n  return Promise.allSettled([onePromise, twoPromise]);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "const myFn = () => {\n  Promise.resolve().then(() => {\n    expect(true).toBe(false);\n  });\n};\n\nit('it1', () => {\n  somePromise.then(() => {\n    expect(someThing).toEqual(true);\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 8,
+     "column": 3,
+     "endLine": 10,
+     "endColumn": 6,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('it1', () => {\n  somePromise.then(() => {\n    expect(someThing).toEqual(true);\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 6,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('it1', () => {\n  somePromise.finally(() => {\n    expect(someThing).toEqual(true);\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 6,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n       it('it1', () => {\n         somePromise['then'](() => {\n           expect(someThing).toEqual(true);\n         });\n       });\n      ",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 3,
+     "column": 10,
+     "endLine": 5,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('it1', function() {\n  getSomeThing().getPromise().then(function() {\n    expect(someThing).toEqual(true);\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 6,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('it1', function() {\n  Promise.resolve().then(function() {\n    expect(someThing).toEqual(true);\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 6,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('it1', function() {\n  somePromise.catch(function() {\n    expect(someThing).toEqual(true)\n  })\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "xtest('it1', function() {\n  somePromise.catch(function() {\n    expect(someThing).toEqual(true)\n  })\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('it1', function() {\n  somePromise.then(function() {\n    expect(someThing).toEqual(true)\n  })\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('it1', function () {\n  Promise.resolve().then(/*fulfillment*/ function () {\n    expect(someThing).toEqual(true);\n  }, /*rejection*/ function () {\n    expect(someThing).toEqual(true);\n  })\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 3,
+     "endLine": 6,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('it1', function () {\n  Promise.resolve().then(/*fulfillment*/ function () {\n  }, /*rejection*/ function () {\n    expect(someThing).toEqual(true)\n  })\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 3,
+     "endLine": 5,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('test function', () => {\n  Builder.getPromiseBuilder()\n    .get()\n    .build()\n    .then(data => expect(data).toEqual('Hi'));\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 3,
+     "endLine": 5,
+     "endColumn": 47,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        it('test function', async () => {\n          Builder.getPromiseBuilder()\n            .get()\n            .build()\n            .then(data => expect(data).toEqual('Hi'));\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 3,
+     "column": 11,
+     "endLine": 6,
+     "endColumn": 55,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('it1', () => {\n  somePromise.then(() => {\n    doSomeOperation();\n    expect(someThing).toEqual(true);\n  })\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 3,
+     "endLine": 5,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('is a test', () => {\n  somePromise\n    .then(() => {})\n    .then(() => expect(someThing).toEqual(value))\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 50,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('is a test', () => {\n  somePromise\n    .then(() => expect(someThing).toEqual(value))\n    .then(() => {})\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('is a test', () => {\n  somePromise.then(() => {\n    return value;\n  })\n  .then(value => {\n    expect(someThing).toEqual(value);\n  })\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 3,
+     "endLine": 7,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('is a test', () => {\n  somePromise.then(() => {\n    expect(someThing).toEqual(true);\n  })\n  .then(() => {\n    console.log('this is silly');\n  })\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 3,
+     "endLine": 7,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('is a test', () => {\n  somePromise.then(() => {\n    // return value;\n  })\n  .then(value => {\n    expect(someThing).toEqual(value);\n  })\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 3,
+     "endLine": 7,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('is a test', () => {\n  somePromise.then(() => {\n    return value;\n  })\n  .then(value => {\n    expect(someThing).toEqual(value);\n  })\n\n  return anotherPromise.then(() => expect(x).toBe(y));\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 3,
+     "endLine": 7,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('is a test', () => {\n  somePromise\n    .then(() => 1)\n    .then(x => x + 1)\n    .catch(() => -1)\n    .then(v => expect(v).toBe(2));\n\n  return anotherPromise.then(() => expect(x).toBe(y));\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 3,
+     "endLine": 6,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('is a test', () => {\n  somePromise\n    .then(() => 1)\n    .then(v => expect(v).toBe(2))\n    .then(x => x + 1)\n    .catch(() => -1);\n\n  return anotherPromise.then(() => expect(x).toBe(y));\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 3,
+     "endLine": 6,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('it1', () => {\n  somePromise.finally(() => {\n    doSomeOperation();\n    expect(someThing).toEqual(true);\n  })\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 3,
+     "endLine": 5,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('invalid return', () => {\n  const promise = something().then(value => {\n    const foo = \"foo\";\n    return expect(value).toBe('red');\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 9,
+     "endLine": 5,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "fit('it1', () => {\n  somePromise.then(() => {\n    doSomeOperation();\n    expect(someThing).toEqual(true);\n  })\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 3,
+     "endLine": 5,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it.skip('it1', () => {\n  somePromise.then(() => {\n    doSomeOperation();\n    expect(someThing).toEqual(true);\n  })\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 3,
+     "endLine": 5,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('later return', async () => {\n  const promise = something().then(value => {\n    expect(value).toBe('red');\n  });\n\n  promise;\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 9,
+     "endLine": 4,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('later return', async () => {\n  const promise = something().then(value => {\n    expect(value).toBe('red');\n  });\n\n  return;\n\n  await promise;\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 9,
+     "endLine": 4,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('later return', async () => {\n  const promise = something().then(value => {\n    expect(value).toBe('red');\n  });\n\n  return 1;\n\n  await promise;\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 9,
+     "endLine": 4,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('later return', async () => {\n  const promise = something().then(value => {\n    expect(value).toBe('red');\n  });\n\n  return [];\n\n  await promise;\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 9,
+     "endLine": 4,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('later return', async () => {\n  const promise = something().then(value => {\n    expect(value).toBe('red');\n  });\n\n  return Promise.all([anotherPromise]);\n\n  await promise;\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 9,
+     "endLine": 4,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('later return', async () => {\n  const promise = something().then(value => {\n    expect(value).toBe('red');\n  });\n\n  return {};\n\n  await promise;\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 9,
+     "endLine": 4,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('later return', async () => {\n  const promise = something().then(value => {\n    expect(value).toBe('red');\n  });\n\n  return Promise.all([]);\n\n  await promise;\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 9,
+     "endLine": 4,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('later return', async () => {\n  const promise = something().then(value => {\n    expect(value).toBe('red');\n  });\n\n  await 1;\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 9,
+     "endLine": 4,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('later return', async () => {\n  const promise = something().then(value => {\n    expect(value).toBe('red');\n  });\n\n  await [];\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 9,
+     "endLine": 4,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('later return', async () => {\n  const promise = something().then(value => {\n    expect(value).toBe('red');\n  });\n\n  await Promise.all([anotherPromise]);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 9,
+     "endLine": 4,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('later return', async () => {\n  const promise = something().then(value => {\n    expect(value).toBe('red');\n  });\n\n  await {};\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 9,
+     "endLine": 4,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('later return', async () => {\n  const promise = something().then(value => {\n    expect(value).toBe('red');\n  });\n\n  await Promise.all([]);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 9,
+     "endLine": 4,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('later return', async () => {\n  const promise = something().then(value => {\n    expect(value).toBe('red');\n  }), x = 1;\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 9,
+     "endLine": 4,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('later return', async () => {\n  const x = 1, promise = something().then(value => {\n    expect(value).toBe('red');\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 16,
+     "endLine": 4,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { test } from '@jest/globals';\n\ntest('later return', async () => {\n  const x = 1, promise = something().then(value => {\n    expect(value).toBe('red');\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 4,
+     "column": 16,
+     "endLine": 6,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('promise test', () => {\n  const somePromise = getThatPromise();\n  somePromise.then((data) => {\n    expect(data).toEqual('foo');\n  });\n  expect(somePromise).toBeDefined();\n  return somePromise;\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 3,
+     "column": 3,
+     "endLine": 5,
+     "endColumn": 6,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('promise test', function () {\n  let somePromise = getThatPromise();\n  somePromise.then((data) => {\n    expect(data).toEqual('foo');\n  });\n  expect(somePromise).toBeDefined();\n  return somePromise;\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 3,
+     "column": 3,
+     "endLine": 5,
+     "endColumn": 6,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('promise test', async function () {\n  let somePromise = getPromise().then((data) => {\n    expect(data).toEqual('foo');\n  });\n\n  somePromise = null;\n\n  await somePromise;\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 7,
+     "endLine": 4,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('promise test', async function () {\n  let somePromise = getPromise().then((data) => {\n    expect(data).toEqual('foo');\n  });\n\n  somePromise = getPromise().then((data) => {\n    expect(data).toEqual('foo');\n  });\n\n  await somePromise;\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 7,
+     "endLine": 4,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('promise test', async function () {\n  let somePromise = getPromise().then((data) => {\n    expect(data).toEqual('foo');\n  });\n\n  ({ somePromise } = {})\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 7,
+     "endLine": 4,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('promise test', async function () {\n  let somePromise = getPromise().then((data) => {\n    expect(data).toEqual('foo');\n  });\n\n  {\n    somePromise = getPromise().then((data) => {\n      expect(data).toEqual('foo');\n    });\n\n    await somePromise;\n  }\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 7,
+     "endLine": 4,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('that we error on this destructuring', async () => {\n  [promise] = something().then(value => {\n    expect(value).toBe('red');\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('that we error on this', () => {\n  const promise = something().then(value => {\n    expect(value).toBe('red');\n  });\n\n  log(promise);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 9,
+     "endLine": 4,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('is valid', async () => {\n  const promise = loadNumber().then(number => {\n    expect(typeof number).toBe('number');\n\n    return number + 1;\n  });\n\n  expect(promise).toBeInstanceOf(Promise);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 9,
+     "endLine": 6,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('is valid', async () => {\n  const promise = loadNumber().then(number => {\n    expect(typeof number).toBe('number');\n\n    return number + 1;\n  });\n\n  expect(anotherPromise).resolves.toBe(1);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 9,
+     "endLine": 6,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { it as promiseThatThis } from '@jest/globals';\n\npromiseThatThis('is valid', async () => {\n  const promise = loadNumber().then(number => {\n    expect(typeof number).toBe('number');\n\n    return number + 1;\n  });\n\n  expect(anotherPromise).resolves.toBe(1);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 4,
+     "column": 9,
+     "endLine": 8,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "promiseThatThis('is valid', async () => {\n  const promise = loadNumber().then(number => {\n    expect(typeof number).toBe('number');\n\n    return number + 1;\n  });\n\n  expect(anotherPromise).resolves.toBe(1);\n});",
+   "options": [],
+   "parser": "babel",
+   "settings": {
+    "jest": {
+     "globalAliases": {
+      "xit": [
+       "promiseThatThis"
+      ]
+     }
+    }
+   },
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 2,
+     "column": 9,
+     "endLine": 6,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

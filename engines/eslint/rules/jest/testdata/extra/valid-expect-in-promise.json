@@ -1,0 +1,33 @@
+{
+ "rule": "jest/valid-expect-in-promise",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": false,
+   "code": "it('x', () => p = promise.then(() => { expect(1).toBe(1); }));",
+   "options": [],
+   "parser": "babel",
+   "error": "Could not find BlockStatement - please file a github issue at https://github.com/jest-community/eslint-plugin-jest",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "it('x', () => { p = promise.then(() => { expect(1).toBe(1); }); });",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-in-promise",
+     "fatal": false,
+     "message": "This promise should either be returned or awaited to ensure the expects in its chain are called",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 63,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

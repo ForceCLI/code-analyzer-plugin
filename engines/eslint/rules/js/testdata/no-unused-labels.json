@@ -1,0 +1,744 @@
+{
+ "rule": "no-unused-labels",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "A: break A;",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "A: { foo(); break A; bar(); }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "A: if (a) { foo(); if (b) break A; bar(); }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "A: for (var i = 0; i < 10; ++i) { foo(); if (a) break A; bar(); }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "A: for (var i = 0; i < 10; ++i) { foo(); if (a) continue A; bar(); }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "A: { B: break B; C: for (var i = 0; i < 10; ++i) { foo(); if (a) break A; if (c) continue C; bar(); } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "A: { var A = 0; console.log(A); break A; console.log(A); }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "A: var foo = 0;",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-unused-labels",
+     "fatal": false,
+     "message": "'A:' is defined but never used.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 2,
+     "fix": {
+      "range": [
+       0,
+       3
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: { foo(); bar(); }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-unused-labels",
+     "fatal": false,
+     "message": "'A:' is defined but never used.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 2,
+     "fix": {
+      "range": [
+       0,
+       3
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: if (a) { foo(); bar(); }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-unused-labels",
+     "fatal": false,
+     "message": "'A:' is defined but never used.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 2,
+     "fix": {
+      "range": [
+       0,
+       3
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: for (var i = 0; i < 10; ++i) { foo(); if (a) break; bar(); }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-unused-labels",
+     "fatal": false,
+     "message": "'A:' is defined but never used.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 2,
+     "fix": {
+      "range": [
+       0,
+       3
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: for (var i = 0; i < 10; ++i) { foo(); if (a) continue; bar(); }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-unused-labels",
+     "fatal": false,
+     "message": "'A:' is defined but never used.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 2,
+     "fix": {
+      "range": [
+       0,
+       3
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: for (var i = 0; i < 10; ++i) { B: break A; }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-unused-labels",
+     "fatal": false,
+     "message": "'B:' is defined but never used.",
+     "line": 1,
+     "column": 35,
+     "endLine": 1,
+     "endColumn": 36,
+     "fix": {
+      "range": [
+       34,
+       37
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: { var A = 0; console.log(A); }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-unused-labels",
+     "fatal": false,
+     "message": "'A:' is defined but never used.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 2,
+     "fix": {
+      "range": [
+       0,
+       3
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: /* comment */ foo",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-unused-labels",
+     "fatal": false,
+     "message": "'A:' is defined but never used.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 2,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A /* comment */: foo",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-unused-labels",
+     "fatal": false,
+     "message": "'A:' is defined but never used.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 2,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: \"use strict\"",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-unused-labels",
+     "fatal": false,
+     "message": "'A:' is defined but never used.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 2,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\"use strict\"; foo: \"bar\"",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-unused-labels",
+     "fatal": false,
+     "message": "'foo:' is defined but never used.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: (\"use strict\")",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-unused-labels",
+     "fatal": false,
+     "message": "'A:' is defined but never used.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 2,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: `use strict`",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-unused-labels",
+     "fatal": false,
+     "message": "'A:' is defined but never used.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 2,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "if (foo) { bar: 'baz' }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-unused-labels",
+     "fatal": false,
+     "message": "'bar:' is defined but never used.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 15,
+     "fix": {
+      "range": [
+       11,
+       16
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: B: 'foo'",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-unused-labels",
+     "fatal": false,
+     "message": "'A:' is defined but never used.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 2,
+     "fix": {
+      "range": [
+       0,
+       3
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-unused-labels",
+     "fatal": false,
+     "message": "'B:' is defined but never used.",
+     "line": 1,
+     "column": 4,
+     "endLine": 1,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: B: C: 'foo'",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-unused-labels",
+     "fatal": false,
+     "message": "'A:' is defined but never used.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 2,
+     "fix": {
+      "range": [
+       0,
+       3
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-unused-labels",
+     "fatal": false,
+     "message": "'B:' is defined but never used.",
+     "line": 1,
+     "column": 4,
+     "endLine": 1,
+     "endColumn": 5,
+     "fix": {
+      "range": [
+       3,
+       6
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-unused-labels",
+     "fatal": false,
+     "message": "'C:' is defined but never used.",
+     "line": 1,
+     "column": 7,
+     "endLine": 1,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: B: C: D: 'foo'",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-unused-labels",
+     "fatal": false,
+     "message": "'A:' is defined but never used.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 2,
+     "fix": {
+      "range": [
+       0,
+       3
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-unused-labels",
+     "fatal": false,
+     "message": "'B:' is defined but never used.",
+     "line": 1,
+     "column": 4,
+     "endLine": 1,
+     "endColumn": 5,
+     "fix": {
+      "range": [
+       3,
+       6
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-unused-labels",
+     "fatal": false,
+     "message": "'C:' is defined but never used.",
+     "line": 1,
+     "column": 7,
+     "endLine": 1,
+     "endColumn": 8,
+     "fix": {
+      "range": [
+       6,
+       9
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-unused-labels",
+     "fatal": false,
+     "message": "'D:' is defined but never used.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: B: C: D: E: 'foo'",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-unused-labels",
+     "fatal": false,
+     "message": "'A:' is defined but never used.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 2,
+     "fix": {
+      "range": [
+       0,
+       3
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-unused-labels",
+     "fatal": false,
+     "message": "'B:' is defined but never used.",
+     "line": 1,
+     "column": 4,
+     "endLine": 1,
+     "endColumn": 5,
+     "fix": {
+      "range": [
+       3,
+       6
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-unused-labels",
+     "fatal": false,
+     "message": "'C:' is defined but never used.",
+     "line": 1,
+     "column": 7,
+     "endLine": 1,
+     "endColumn": 8,
+     "fix": {
+      "range": [
+       6,
+       9
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-unused-labels",
+     "fatal": false,
+     "message": "'D:' is defined but never used.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 11,
+     "fix": {
+      "range": [
+       9,
+       12
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-unused-labels",
+     "fatal": false,
+     "message": "'E:' is defined but never used.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "A: 42",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-unused-labels",
+     "fatal": false,
+     "message": "'A:' is defined but never used.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 2,
+     "fix": {
+      "range": [
+       0,
+       3
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

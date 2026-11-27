@@ -1,0 +1,123 @@
+{
+ "rule": "@lwc/lwc-platform/no-deprecated-module-import",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import a from 'old';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import a from 'new'; export const x = 1;",
+   "options": [
+    {
+     "deprecated": [
+      "old"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const a = 1; export { a };",
+   "options": [
+    {
+     "deprecated": [
+      "old"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import a from 'old'; export * from 'old'; export { b } from 'old'; export * as c from 'old';",
+   "options": [
+    {
+     "deprecated": [
+      "old",
+      "other"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/no-deprecated-module-import",
+     "fatal": false,
+     "message": "\"old\" module is deprecated. Its usage is disallowed.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc-platform/no-deprecated-module-import",
+     "fatal": false,
+     "message": "\"old\" module is deprecated. Its usage is disallowed.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc-platform/no-deprecated-module-import",
+     "fatal": false,
+     "message": "\"old\" module is deprecated. Its usage is disallowed.",
+     "line": 1,
+     "column": 43,
+     "endLine": 1,
+     "endColumn": 67,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc-platform/no-deprecated-module-import",
+     "fatal": false,
+     "message": "\"old\" module is deprecated. Its usage is disallowed.",
+     "line": 1,
+     "column": 68,
+     "endLine": 1,
+     "endColumn": 93,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import a from 'old';",
+   "options": [
+    {}
+   ],
+   "parser": "babel",
+   "globals": [],
+   "error": "Cannot read properties of undefined (reading 'some')",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "const x = 1;",
+   "options": [
+    {}
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  }
+ ]
+}

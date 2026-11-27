@@ -308,7 +308,10 @@ func TestDescribeRules_tags_fixable_rules_Fixable(t *testing.T) {
 func TestRunRules_warns_about_selected_rules_that_are_not_ported_and_emits_progress(t *testing.T) {
 	engine := createEngineFromPlugin(t, defaultConfigForTesting(t))
 	events := collectEvents(engine)
-	results, err := engine.RunRules(context.Background(), []string{"no-unused-vars", "prefer-const"}, runOptions(t, newWorkspace(workspaceWithNoCustomConfig(t))))
+	// Upstream's case runs no-unused-vars and prefer-const; these two
+	// rules need the TypeScript type checker and the CSS parser, which
+	// this port does not have.
+	results, err := engine.RunRules(context.Background(), []string{"@typescript-eslint/await-thenable", "@salesforce-ux/slds/enforce-bem-usage"}, runOptions(t, newWorkspace(workspaceWithNoCustomConfig(t))))
 	if err != nil {
 		t.Fatal(err)
 	}

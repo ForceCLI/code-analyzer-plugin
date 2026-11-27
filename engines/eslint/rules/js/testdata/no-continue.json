@@ -1,0 +1,120 @@
+{
+ "rule": "no-continue",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "var sum = 0, i; for(i = 0; i < 10; i++){ if(i > 5) { sum += i; } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var sum = 0, i = 0; while(i < 10) { if(i > 5) { sum += i; } i++; }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "var sum = 0, i; for(i = 0; i < 10; i++){ if(i <= 5) { continue; } sum += i; }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-continue",
+     "fatal": false,
+     "message": "Unexpected use of continue statement.",
+     "line": 1,
+     "column": 55,
+     "endLine": 1,
+     "endColumn": 64,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var sum = 0, i; myLabel: for(i = 0; i < 10; i++){ if(i <= 5) { continue myLabel; } sum += i; }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-continue",
+     "fatal": false,
+     "message": "Unexpected use of continue statement.",
+     "line": 1,
+     "column": 64,
+     "endLine": 1,
+     "endColumn": 81,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var sum = 0, i = 0; while(i < 10) { if(i <= 5) { i++; continue; } sum += i; i++; }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-continue",
+     "fatal": false,
+     "message": "Unexpected use of continue statement.",
+     "line": 1,
+     "column": 55,
+     "endLine": 1,
+     "endColumn": 64,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var sum = 0, i = 0; myLabel: while(i < 10) { if(i <= 5) { i++; continue myLabel; } sum += i; i++; }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-continue",
+     "fatal": false,
+     "message": "Unexpected use of continue statement.",
+     "line": 1,
+     "column": 64,
+     "endLine": 1,
+     "endColumn": 81,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

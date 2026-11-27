@@ -1,0 +1,94 @@
+{
+ "rule": "@lwc/lwc-platform/no-interop-render",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import { renderComponent } from 'other';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import renderComponent from 'aura';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as ns from 'aura'; ns.renderComponent();",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { other } from 'aura';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { 'renderComponent' as m } from 'aura';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export { renderComponent } from 'aura';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { renderComponent } from 'aura';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/no-interop-render",
+     "fatal": false,
+     "message": "Do not use 'renderComponent' from 'aura'",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import def, { renderComponent as m, other } from 'aura';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/no-interop-render",
+     "fatal": false,
+     "message": "Do not use 'renderComponent' from 'aura'",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

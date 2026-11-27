@@ -1,0 +1,1283 @@
+{
+ "rule": "preserve-caught-error",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "try {\n        throw new Error(\"Original error\");\n    } catch (error) {\n        throw new Error(\"Failed to perform error prone operations\", { cause: error });\n    }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "try {\n\t\tdoSomething();\n\t} catch (error) {\n\t\tthrow new Error(\"Something failed\", { 'cause': error });\n\t}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "try {\n\t\tdoSomething();\n\t} catch (error) {\n\t\tthrow new Error(\"Something failed\", { \"cause\": error });\n\t}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "try {\n\t\tdoSomething();\n\t} catch (error) {\n\t\tthrow new Error(\"Something failed\", { ['cause']: error });\n\t}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "try {\n\t\tdoSomething();\n\t} catch (error) {\n\t\tthrow new Error(\"Something failed\", { [\"cause\"]: error });\n\t}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "try {\n\t\tdoSomething();\n\t} catch (error) {\n\t\tthrow new Error(\"Something failed\", { [`cause`]: error });\n\t}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "try {\n        doSomething();\n    } catch (e) {\n        console.error(e);\n    }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "try {\n        doSomething();\n    } catch (err) {\n        throw new Error(\"Failed\", { cause: err, extra: 42 });\n    }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "try {\n        doSomething();\n    } catch (error) {\n        switch (error.code) {\n            case \"A\":\n                throw new Error(\"Type A\", { cause: error });\n            case \"B\":\n                throw new Error(\"Type B\", { cause: error });\n            default:\n                throw new Error(\"Other\", { cause: error });\n        }\n    }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "try {\n\t\t// ...\n\t} catch (err) {\n\t\tconst opts = { cause: err }\n\t\tthrow new Error(\"msg\", { ...opts });\n\t}\n\t",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "try {\n\t} catch (error) {\n\t\tfoo = {\n\t\t\tbar() {\n\t\t\t\tthrow new Error();\n\t\t\t}\n\t\t};\n\t}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "try {\n\t\t\t\tdoSomething();\n\t\t\t} catch (error) {\n\t\t\t\tconst args = [];\n\t\t\t\tthrow new Error(...args);\n\t\t}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { Error } from \"./my-custom-error.js\";\n\t\t\ttry {\n\t\t\t\tdoSomething();\n\t\t\t} catch (error) {\n\t\t\t\tthrow Error(\"Failed to perform error prone operations\");\n\t\t\t}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "try {\n\t\tdoSomething();\n\t} catch {\n\t\tthrow new Error(\"Something went wrong\");\n\t}",
+   "options": [
+    {
+     "requireCatchParameter": false
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "try {\n\t\t\tdoSomething();\n\t\t} catch (error) {\n\t\t\tthrow new Error(\"Something failed\", { cause: anotherError, cause: error });\n\t\t}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "try {\n\t\t\tdoSomething();\n\t\t} catch (error) {\n\t\t\tthrow new Error(\"Something failed\", { \"cause\": anotherError, \"cause\": error });\n\t\t}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "try {\n\t\t\tdoSomething();\n\t\t} catch (error) {\n\t\t\tthrow new Error(\"Something failed\", { cause: anotherError, \"cause\": error });\n\t\t}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "try {\n            doSomething();\n        } catch (err) {\n            throw new Error(\"Something failed\");\n        }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "preserve-caught-error",
+     "fatal": false,
+     "message": "There is no `cause` attached to the symptom error being thrown.",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 49,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Include the original caught error as the `cause` of the symptom error.",
+       "fix": {
+        "range": [
+         103,
+         103
+        ],
+        "text": ", { cause: err }"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "try {\n            doSomething();\n        } catch (err) {\n            const unrelated = new Error(\"other\");\n            throw new Error(\"Something failed\", { cause: unrelated });\n        }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "preserve-caught-error",
+     "fatal": false,
+     "message": "The symptom error is being thrown with an incorrect `cause`.",
+     "line": 5,
+     "column": 58,
+     "endLine": 5,
+     "endColumn": 67,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Include the original caught error as the `cause` of the symptom error.",
+       "fix": {
+        "range": [
+         164,
+         173
+        ],
+        "text": "err"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "try {\n            doSomething();\n        } catch (err) {\n            const unrelated = new Error(\"other\");\n            throw new Error(\"Something failed\", { \"cause\": unrelated });\n        }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "preserve-caught-error",
+     "fatal": false,
+     "message": "The symptom error is being thrown with an incorrect `cause`.",
+     "line": 5,
+     "column": 60,
+     "endLine": 5,
+     "endColumn": 69,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Include the original caught error as the `cause` of the symptom error.",
+       "fix": {
+        "range": [
+         166,
+         175
+        ],
+        "text": "err"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "try {\n            doSomething();\n        } catch (err) {\n            const e = err;\n            throw new Error(\"Failed\", { cause: e });\n        }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "preserve-caught-error",
+     "fatal": false,
+     "message": "The symptom error is being thrown with an incorrect `cause`.",
+     "line": 5,
+     "column": 48,
+     "endLine": 5,
+     "endColumn": 49,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Include the original caught error as the `cause` of the symptom error.",
+       "fix": {
+        "range": [
+         131,
+         132
+        ],
+        "text": "err"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "try {\n            doSomething();\n        } catch (error) {\n            throw new Error(\"Failed\", { cause: error.message });\n        }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "preserve-caught-error",
+     "fatal": false,
+     "message": "The symptom error is being thrown with an incorrect `cause`.",
+     "line": 4,
+     "column": 48,
+     "endLine": 4,
+     "endColumn": 61,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Include the original caught error as the `cause` of the symptom error.",
+       "fix": {
+        "range": [
+         106,
+         119
+        ],
+        "text": "error"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "try {\n            doSomething();\n        } catch (error) {\n            if (shouldThrow) {\n                while (true) {\n                    if (Math.random() > 0.5) {\n                        throw new Error(\"Failed without cause\");\n                    }\n                }\n            }\n        }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "preserve-caught-error",
+     "fatal": false,
+     "message": "There is no `cause` attached to the symptom error being thrown.",
+     "line": 7,
+     "column": 25,
+     "endLine": 7,
+     "endColumn": 65,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Include the original caught error as the `cause` of the symptom error.",
+       "fix": {
+        "range": [
+         230,
+         230
+        ],
+        "text": ", { cause: error }"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "try {\n            doSomething();\n        } catch (error) {\n            switch (error.code) {\n                case \"A\":\n                    throw new Error(\"Type A\");\n                case \"B\":\n                    throw new Error(\"Type B\", { cause: error });\n                default:\n                    throw new Error(\"Other\", { cause: error });\n            }\n        }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "preserve-caught-error",
+     "fatal": false,
+     "message": "There is no `cause` attached to the symptom error being thrown.",
+     "line": 6,
+     "column": 21,
+     "endLine": 6,
+     "endColumn": 47,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Include the original caught error as the `cause` of the symptom error.",
+       "fix": {
+        "range": [
+         163,
+         163
+        ],
+        "text": ", { cause: error }"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "try {\n            doSomething();\n        } catch (error) {\n            throw new Error(`The certificate key \"${chalk.yellow(keyFile)}\" is invalid.\n${err.message}`);\n        }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "preserve-caught-error",
+     "fatal": false,
+     "message": "There is no `cause` attached to the symptom error being thrown.",
+     "line": 4,
+     "column": 13,
+     "endLine": 5,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Include the original caught error as the `cause` of the symptom error.",
+       "fix": {
+        "range": [
+         162,
+         162
+        ],
+        "text": ", { cause: error }"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "try {\n            doSomething();\n        } catch (error) {\n            const errorMessage = \"Operation failed\";\n            throw new Error(errorMessage);\n        }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "preserve-caught-error",
+     "fatal": false,
+     "message": "There is no `cause` attached to the symptom error being thrown.",
+     "line": 5,
+     "column": 13,
+     "endLine": 5,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Include the original caught error as the `cause` of the symptom error.",
+       "fix": {
+        "range": [
+         152,
+         152
+        ],
+        "text": ", { cause: error }"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "try {\n            doSomething();\n        } catch (error) {\n            const errorMessage = \"Operation failed\";\n            throw new Error(errorMessage, { existingOption: true, complexOption: { moreOptions: {} } });\n        }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "preserve-caught-error",
+     "fatal": false,
+     "message": "There is no `cause` attached to the symptom error being thrown.",
+     "line": 5,
+     "column": 13,
+     "endLine": 5,
+     "endColumn": 105,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Include the original caught error as the `cause` of the symptom error.",
+       "fix": {
+        "range": [
+         212,
+         212
+        ],
+        "text": ", cause: error"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "try {\n            doSomething();\n        } catch (err) {\n            if (err.code === \"A\") {\n                throw new Error(\"Type A\");\n            }\n            throw new TypeError(\"Fallback error\");\n        }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "preserve-caught-error",
+     "fatal": false,
+     "message": "There is no `cause` attached to the symptom error being thrown.",
+     "line": 5,
+     "column": 17,
+     "endLine": 5,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Include the original caught error as the `cause` of the symptom error.",
+       "fix": {
+        "range": [
+         133,
+         133
+        ],
+        "text": ", { cause: err }"
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "preserve-caught-error",
+     "fatal": false,
+     "message": "There is no `cause` attached to the symptom error being thrown.",
+     "line": 7,
+     "column": 13,
+     "endLine": 7,
+     "endColumn": 51,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Include the original caught error as the `cause` of the symptom error.",
+       "fix": {
+        "range": [
+         198,
+         198
+        ],
+        "text": ", { cause: err }"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "try {\n            doSomething();\n        } catch (err) {\n            throw Error(\"Something failed\");\n        }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "preserve-caught-error",
+     "fatal": false,
+     "message": "There is no `cause` attached to the symptom error being thrown.",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Include the original caught error as the `cause` of the symptom error.",
+       "fix": {
+        "range": [
+         99,
+         99
+        ],
+        "text": ", { cause: err }"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "try {\n        } catch (err) {\n            my_label:\n            throw new Error(\"Failed without cause\");\n        }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "preserve-caught-error",
+     "fatal": false,
+     "message": "There is no `cause` attached to the symptom error being thrown.",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 53,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Include the original caught error as the `cause` of the symptom error.",
+       "fix": {
+        "range": [
+         102,
+         102
+        ],
+        "text": ", { cause: err }"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "try {\n        } catch (err) {\n            {\n                throw new Error(\"Something went wrong\");\n            }\n        }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "preserve-caught-error",
+     "fatal": false,
+     "message": "There is no `cause` attached to the symptom error being thrown.",
+     "line": 4,
+     "column": 17,
+     "endLine": 4,
+     "endColumn": 57,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Include the original caught error as the `cause` of the symptom error.",
+       "fix": {
+        "range": [
+         98,
+         98
+        ],
+        "text": ", { cause: err }"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "try {\n        } catch (err) {\n            {\n                throw new Error();\n            }\n        }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "preserve-caught-error",
+     "fatal": false,
+     "message": "There is no `cause` attached to the symptom error being thrown.",
+     "line": 4,
+     "column": 17,
+     "endLine": 4,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Include the original caught error as the `cause` of the symptom error.",
+       "fix": {
+        "range": [
+         76,
+         76
+        ],
+        "text": "\"\", { cause: err }"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "try {\n        } catch (err) {\n            {\n                throw new AggregateError([], \"Lorem ipsum\");\n            }\n        }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "preserve-caught-error",
+     "fatal": false,
+     "message": "There is no `cause` attached to the symptom error being thrown.",
+     "line": 4,
+     "column": 17,
+     "endLine": 4,
+     "endColumn": 61,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Include the original caught error as the `cause` of the symptom error.",
+       "fix": {
+        "range": [
+         102,
+         102
+        ],
+        "text": ", { cause: err }"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "try {\n        } catch (err) {\n            {\n                throw new AggregateError();\n            }\n        }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "preserve-caught-error",
+     "fatal": false,
+     "message": "There is no `cause` attached to the symptom error being thrown.",
+     "line": 4,
+     "column": 17,
+     "endLine": 4,
+     "endColumn": 44,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Include the original caught error as the `cause` of the symptom error.",
+       "fix": {
+        "range": [
+         85,
+         85
+        ],
+        "text": "[], \"\", { cause: err }"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "try {\n        } catch (err) {\n            {\n                throw new AggregateError([]);\n            }\n        }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "preserve-caught-error",
+     "fatal": false,
+     "message": "There is no `cause` attached to the symptom error being thrown.",
+     "line": 4,
+     "column": 17,
+     "endLine": 4,
+     "endColumn": 46,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Include the original caught error as the `cause` of the symptom error.",
+       "fix": {
+        "range": [
+         87,
+         87
+        ],
+        "text": ", \"\", { cause: err }"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "try {\n\t\t\tdoSomething();\n\t\t} catch {\n\t\t\tthrow new Error(\"Something went wrong\");\n\t\t}",
+   "options": [
+    {
+     "requireCatchParameter": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "preserve-caught-error",
+     "fatal": false,
+     "message": "The caught error is not accessible because the catch clause lacks the error parameter. Start referencing the caught error using the catch parameter.",
+     "line": 4,
+     "column": 4,
+     "endLine": 4,
+     "endColumn": 44,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "try {\n            doSomething();\n        } catch (err) {\n            throw new Error(\"Something failed\", { cause });\n        }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "preserve-caught-error",
+     "fatal": false,
+     "message": "The symptom error is being thrown with an incorrect `cause`.",
+     "line": 4,
+     "column": 51,
+     "endLine": 4,
+     "endColumn": 56,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Include the original caught error as the `cause` of the symptom error.",
+       "fix": {
+        "range": [
+         107,
+         112
+        ],
+        "text": "cause: err"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "try {\n\t\t\t\tdoSomething();\n\t\t\t} catch ({ message }) {\n\t\t\t\tthrow new Error(message);\n\t\t\t}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "preserve-caught-error",
+     "fatal": false,
+     "message": "Re-throws cannot preserve the caught error as a part of it is being lost due to destructuring.",
+     "line": 3,
+     "column": 6,
+     "endLine": 5,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "try {\n\t\t\t\tdoSomethingElse();\n\t\t\t} catch ({ ...error }) {\n\t\t\t\tthrow new Error(error.message);\n\t\t\t}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "preserve-caught-error",
+     "fatal": false,
+     "message": "Re-throws cannot preserve the caught error as a part of it is being lost due to destructuring.",
+     "line": 3,
+     "column": 6,
+     "endLine": 5,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "try {\n\t\t\t\tdoSomething();\n\t\t\t} catch (error) {\n\t\t\t\tif (whatever) {\n\t\t\t\t\tconst error = anotherError;\n\t\t\t\t\tthrow new Error(\"Something went wrong\", { cause: error });\n\t\t\t\t}\n\t\t\t}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "preserve-caught-error",
+     "fatal": false,
+     "message": "The caught error is being attached as `cause`, but is shadowed by a closer scoped redeclaration.",
+     "line": 6,
+     "column": 6,
+     "endLine": 6,
+     "endColumn": 64,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "try {\n\t\t\t\tdoSomething();\n\t\t\t} catch (error) {\n\t\t\t\tthrow new Error(\n\t\t\t\t\t\"Something went wrong\" // some comments\n\t\t\t\t);\n\t\t\t}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "preserve-caught-error",
+     "fatal": false,
+     "message": "There is no `cause` attached to the symptom error being thrown.",
+     "line": 4,
+     "column": 5,
+     "endLine": 6,
+     "endColumn": 7,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Include the original caught error as the `cause` of the symptom error.",
+       "fix": {
+        "range": [
+         94,
+         94
+        ],
+        "text": ", { cause: error }"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "try {\n\t\t\t\tdoSomething();\n\t\t\t} catch (err) {\n\t\t\t\tthrow new Error(\"Something failed\", {});\n\t\t\t}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "preserve-caught-error",
+     "fatal": false,
+     "message": "There is no `cause` attached to the symptom error being thrown.",
+     "line": 4,
+     "column": 5,
+     "endLine": 4,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Include the original caught error as the `cause` of the symptom error.",
+       "fix": {
+        "range": [
+         85,
+         85
+        ],
+        "text": "cause: err"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "try {\n\t\t\tdoSomething();\n\t\t} catch (error) {\n\t\t\tconst cause = \"desc\";\n\t\t\tthrow new Error(\"Something failed\", { [cause]: \"Some error\" });\n\t\t}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "preserve-caught-error",
+     "fatal": false,
+     "message": "There is no `cause` attached to the symptom error being thrown.",
+     "line": 5,
+     "column": 4,
+     "endLine": 5,
+     "endColumn": 67,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Include the original caught error as the `cause` of the symptom error.",
+       "fix": {
+        "range": [
+         131,
+         131
+        ],
+        "text": ", cause: error"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "try {\n\t\t\tdoSomething();\n\t\t\t} catch (error) {\n\t\t\tthrow new Error(\"Something failed\", { cause() { /* do something */ }  });\n\t\t\t}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "preserve-caught-error",
+     "fatal": false,
+     "message": "The symptom error is being thrown with an incorrect `cause`.",
+     "line": 4,
+     "column": 47,
+     "endLine": 4,
+     "endColumn": 72,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Include the original caught error as the `cause` of the symptom error.",
+       "fix": {
+        "range": [
+         86,
+         116
+        ],
+        "text": "cause: error"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "try {} catch (error) {\n\t\t\t\tthrow new Error(\"Something failed\", { cause: error, cause: anotherError });\n\t\t\t}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "preserve-caught-error",
+     "fatal": false,
+     "message": "The symptom error is being thrown with an incorrect `cause`.",
+     "line": 2,
+     "column": 64,
+     "endLine": 2,
+     "endColumn": 76,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "try {} catch (error) {\n\t\t\t\tthrow new Error(\"Something failed\", { cause: error, \"cause\": anotherError });\n\t\t\t}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "preserve-caught-error",
+     "fatal": false,
+     "message": "The symptom error is being thrown with an incorrect `cause`.",
+     "line": 2,
+     "column": 66,
+     "endLine": 2,
+     "endColumn": 78,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "try {} catch (error) {\n\t\t\t\tthrow new Error(\"Something failed\", { get cause() { } });\n\t\t\t}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "preserve-caught-error",
+     "fatal": false,
+     "message": "The symptom error is being thrown with an incorrect `cause`.",
+     "line": 2,
+     "column": 52,
+     "endLine": 2,
+     "endColumn": 58,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Include the original caught error as the `cause` of the symptom error.",
+       "fix": {
+        "range": [
+         65,
+         80
+        ],
+        "text": "cause: error"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "try {} catch (error) {\n\t\t\t\tthrow new Error(\"Something failed\", { set cause(value) { } });\n\t\t\t}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "preserve-caught-error",
+     "fatal": false,
+     "message": "The symptom error is being thrown with an incorrect `cause`.",
+     "line": 2,
+     "column": 52,
+     "endLine": 2,
+     "endColumn": 63,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Include the original caught error as the `cause` of the symptom error.",
+       "fix": {
+        "range": [
+         65,
+         85
+        ],
+        "text": "cause: error"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "try {} catch (error) {\n\t\t\t\tthrow new Error(\"Something failed\", {\n\t\t\t\t\tget cause() { return error; },\n\t\t\t\t\tset cause(value) { error = value; },\n\t\t\t\t});\n\t\t\t}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "preserve-caught-error",
+     "fatal": false,
+     "message": "The symptom error is being thrown with an incorrect `cause`.",
+     "line": 4,
+     "column": 15,
+     "endLine": 4,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

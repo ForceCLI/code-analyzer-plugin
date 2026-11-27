@@ -1,0 +1,60 @@
+{
+ "rule": "no-div-regex",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "var f = function() { return /foo/ig.test('bar'); };",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var f = function() { return /\\=foo/; };",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "var f = function() { return /=foo/; };",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-div-regex",
+     "fatal": false,
+     "message": "A regular expression literal can be confused with '/='.",
+     "line": 1,
+     "column": 29,
+     "endLine": 1,
+     "endColumn": 35,
+     "fix": {
+      "range": [
+       29,
+       30
+      ],
+      "text": "[=]"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

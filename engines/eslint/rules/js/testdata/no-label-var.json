@@ -1,0 +1,97 @@
+{
+ "rule": "no-label-var",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "function bar() { q: for(;;) { break q; } } function foo () { var q = t; }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function bar() { var x = foo; q: for(;;) { break q; } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "var x = foo; function bar() { x: for(;;) { break x; } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-label-var",
+     "fatal": false,
+     "message": "Found identifier with same name as label.",
+     "line": 1,
+     "column": 31,
+     "endLine": 1,
+     "endColumn": 54,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function bar() { var x = foo; x: for(;;) { break x; } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-label-var",
+     "fatal": false,
+     "message": "Found identifier with same name as label.",
+     "line": 1,
+     "column": 31,
+     "endLine": 1,
+     "endColumn": 54,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function bar(x) { x: for(;;) { break x; } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-label-var",
+     "fatal": false,
+     "message": "Found identifier with same name as label.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "rule": "@lwc/lwc/no-attributes-during-construction",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import { LightningElement } from 'lwc'; class Foo extends LightningElement { #title; get role() {} constructor() { super(); this.role = 1; this['title'] = 2; } }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { LightningElement } from 'lwc'; class Foo extends LightningElement { #id; constructor() { super(); this.#id = 1; this.title = 2; this.ariaLabel = 3; [this.lang] = []; } }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-attributes-during-construction",
+     "fatal": false,
+     "message": "Invariant violation: Setting \"title\" in the constructor results in a rendered attribute during construction. Change the name of this property, move this assignment to another lifecycle method, or override the default behavior by defining \"title\" as a property on the class.",
+     "line": 1,
+     "column": 122,
+     "endLine": 1,
+     "endColumn": 136,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/no-attributes-during-construction",
+     "fatal": false,
+     "message": "Invariant violation: Setting \"ariaLabel\" in the constructor results in a rendered attribute during construction. Change the name of this property, move this assignment to another lifecycle method, or override the default behavior by defining \"ariaLabel\" as a property on the class.",
+     "line": 1,
+     "column": 138,
+     "endLine": 1,
+     "endColumn": 156,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { LightningElement } from 'lwc'; const Foo = class extends LightningElement { 'hidden' = 1; constructor() { this.hidden = true; } }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-attributes-during-construction",
+     "fatal": false,
+     "message": "Invariant violation: Setting \"hidden\" in the constructor results in a rendered attribute during construction. Change the name of this property, move this assignment to another lifecycle method, or override the default behavior by defining \"hidden\" as a property on the class.",
+     "line": 1,
+     "column": 116,
+     "endLine": 1,
+     "endColumn": 134,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

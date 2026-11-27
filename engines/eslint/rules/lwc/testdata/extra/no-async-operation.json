@@ -1,0 +1,78 @@
+{
+ "rule": "@lwc/lwc/no-async-operation",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "function f(setTimeout) { setTimeout(); } let window; window.setInterval();",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "setTimeout(); window[\"requestAnimationFrame\"](); window.setInterval?.(); window?.setTimeout(); { requestAnimationFrame(); }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-async-operation",
+     "fatal": false,
+     "message": "Restricted async operation \"setTimeout\"",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/no-async-operation",
+     "fatal": false,
+     "message": "Restricted async operation \"requestAnimationFrame\"",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 48,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/no-async-operation",
+     "fatal": false,
+     "message": "Restricted async operation \"setInterval\"",
+     "line": 1,
+     "column": 50,
+     "endLine": 1,
+     "endColumn": 72,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/no-async-operation",
+     "fatal": false,
+     "message": "Restricted async operation \"setTimeout\"",
+     "line": 1,
+     "column": 74,
+     "endLine": 1,
+     "endColumn": 94,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/no-async-operation",
+     "fatal": false,
+     "message": "Restricted async operation \"requestAnimationFrame\"",
+     "line": 1,
+     "column": 98,
+     "endLine": 1,
+     "endColumn": 121,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

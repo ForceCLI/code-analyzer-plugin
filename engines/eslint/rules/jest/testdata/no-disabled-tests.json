@@ -1,0 +1,668 @@
+{
+ "rule": "jest/no-disabled-tests",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "describe(\"foo\", function () {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it(\"foo\", function () {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe.only(\"foo\", function () {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it.only(\"foo\", function () {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it.each(\"foo\", () => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it.concurrent(\"foo\", function () {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test(\"foo\", function () {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test.only(\"foo\", function () {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test.concurrent(\"foo\", function () {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe[`${\"skip\"}`](\"foo\", function () {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it.todo(\"fill this later\")",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var appliedSkip = describe.skip; appliedSkip.apply(describe)",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var calledSkip = it.skip; calledSkip.call(it)",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "({ f: function () {} }).f()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "(a || b).f()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "itHappensToStartWithIt()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "testSomething()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "xitSomethingElse()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "xitiViewMap()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { pending } from \"actions\"\n\ntest(\"foo\", () => {\n  expect(pending()).toEqual({})\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const { pending } = require(\"actions\")\n\ntest(\"foo\", () => {\n  expect(pending()).toEqual({})\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test(\"foo\", () => {\n  const pending = getPending()\n  expect(pending()).toEqual({})\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test(\"foo\", () => {\n  expect(pending()).toEqual({})\n})\n\nfunction pending() {\n  return {}\n}",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { test } from './test-utils';\n\ntest('something');",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "describe.skip(\"foo\", function () {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-disabled-tests",
+     "fatal": false,
+     "message": "Tests should not be skipped",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe.skip.each([1, 2, 3])(\"%s\", (a, b) => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-disabled-tests",
+     "fatal": false,
+     "message": "Tests should not be skipped",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 50,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "xdescribe.each([1, 2, 3])(\"%s\", (a, b) => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-disabled-tests",
+     "fatal": false,
+     "message": "Tests should not be skipped",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 46,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe[`skip`](\"foo\", function () {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-disabled-tests",
+     "fatal": false,
+     "message": "Tests should not be skipped",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe[\"skip\"](\"foo\", function () {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-disabled-tests",
+     "fatal": false,
+     "message": "Tests should not be skipped",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it.skip(\"foo\", function () {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-disabled-tests",
+     "fatal": false,
+     "message": "Tests should not be skipped",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it[\"skip\"](\"foo\", function () {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-disabled-tests",
+     "fatal": false,
+     "message": "Tests should not be skipped",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test.skip(\"foo\", function () {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-disabled-tests",
+     "fatal": false,
+     "message": "Tests should not be skipped",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it.skip.each``(\"foo\", function () {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-disabled-tests",
+     "fatal": false,
+     "message": "Tests should not be skipped",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test.skip.each``(\"foo\", function () {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-disabled-tests",
+     "fatal": false,
+     "message": "Tests should not be skipped",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it.skip.each([])(\"foo\", function () {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-disabled-tests",
+     "fatal": false,
+     "message": "Tests should not be skipped",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test.skip.each([])(\"foo\", function () {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-disabled-tests",
+     "fatal": false,
+     "message": "Tests should not be skipped",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test[\"skip\"](\"foo\", function () {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-disabled-tests",
+     "fatal": false,
+     "message": "Tests should not be skipped",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "xdescribe(\"foo\", function () {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-disabled-tests",
+     "fatal": false,
+     "message": "Tests should not be skipped",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "xit(\"foo\", function () {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-disabled-tests",
+     "fatal": false,
+     "message": "Tests should not be skipped",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "xtest(\"foo\", function () {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-disabled-tests",
+     "fatal": false,
+     "message": "Tests should not be skipped",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "xit.each``(\"foo\", function () {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-disabled-tests",
+     "fatal": false,
+     "message": "Tests should not be skipped",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "xtest.each``(\"foo\", function () {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-disabled-tests",
+     "fatal": false,
+     "message": "Tests should not be skipped",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "xit.each([])(\"foo\", function () {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-disabled-tests",
+     "fatal": false,
+     "message": "Tests should not be skipped",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "xtest.each([])(\"foo\", function () {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-disabled-tests",
+     "fatal": false,
+     "message": "Tests should not be skipped",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it(\"has title but no callback\")",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-disabled-tests",
+     "fatal": false,
+     "message": "Test is missing function argument",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test(\"has title but no callback\")",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-disabled-tests",
+     "fatal": false,
+     "message": "Test is missing function argument",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it(\"contains a call to pending\", function () { pending() })",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-disabled-tests",
+     "fatal": false,
+     "message": "Tests should not be skipped",
+     "line": 1,
+     "column": 48,
+     "endLine": 1,
+     "endColumn": 57,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "pending();",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-disabled-tests",
+     "fatal": false,
+     "message": "Tests should not be skipped",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe(\"contains a call to pending\", function () { pending() })",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-disabled-tests",
+     "fatal": false,
+     "message": "Tests should not be skipped",
+     "line": 1,
+     "column": 54,
+     "endLine": 1,
+     "endColumn": 63,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { test } from '@jest/globals';\n\ntest('something');",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-disabled-tests",
+     "fatal": false,
+     "message": "Test is missing function argument",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

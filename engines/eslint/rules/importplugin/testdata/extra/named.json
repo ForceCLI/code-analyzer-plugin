@@ -1,0 +1,171 @@
+{
+ "rule": "import/named",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import { x, y, p, r, s } from './port-cases/inner';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { inner, star } from './port-cases/ns';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { something } from './port-cases/dyn';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { fromModule } from 'modpkg';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { fromModule } from 'modpkg';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/pkg/bar.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const { x } = require('./port-cases/inner');",
+   "options": [
+    {
+     "commonjs": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { a, b } from './port-cases/a';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { zz } from './port-cases/a';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "error": "Maximum call stack size exceeded",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { y } from './port-cases/syntax-error';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "export { nope, x as 'z' } from './port-cases/inner';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/named",
+     "fatal": false,
+     "message": "nope not found in './port-cases/inner'",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { fromMain } from 'modpkg';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/pkg/bar.js",
+   "messages": [
+    {
+     "ruleId": "import/named",
+     "fatal": false,
+     "message": "fromMain not found in 'modpkg'",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const { x, nope, ...rest } = require('./port-cases/inner'); const { q } = require('./port-cases/ns');",
+   "options": [
+    {
+     "commonjs": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/named",
+     "fatal": false,
+     "message": "nope not found in './port-cases/inner'",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/named",
+     "fatal": false,
+     "message": "q not found in './port-cases/ns'",
+     "line": 1,
+     "column": 69,
+     "endLine": 1,
+     "endColumn": 70,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const { a } = require();",
+   "options": [
+    {
+     "commonjs": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "error": "Cannot read properties of undefined (reading 'value')",
+   "messages": []
+  }
+ ]
+}

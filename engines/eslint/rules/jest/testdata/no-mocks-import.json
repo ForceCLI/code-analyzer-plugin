@@ -1,0 +1,209 @@
+{
+ "rule": "jest/no-mocks-import",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import something from \"something\"",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require(\"somethingElse\")",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require(\"./__mocks__.js\")",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require(\"./__mocks__x\")",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require(\"./__mocks__x/x\")",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require(\"./x__mocks__\")",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require(\"./x__mocks__/x\")",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var path = \"./__mocks__.js\"; require(path)",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "entirelyDifferent(fn)",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "require(\"./__mocks__\")",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-mocks-import",
+     "fatal": false,
+     "message": "Mocks should not be manually imported from a __mocks__ directory. Instead use `jest.mock` and import from the original module path",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(\"./__mocks__/\")",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-mocks-import",
+     "fatal": false,
+     "message": "Mocks should not be manually imported from a __mocks__ directory. Instead use `jest.mock` and import from the original module path",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(\"./__mocks__/index\")",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-mocks-import",
+     "fatal": false,
+     "message": "Mocks should not be manually imported from a __mocks__ directory. Instead use `jest.mock` and import from the original module path",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(\"__mocks__\")",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-mocks-import",
+     "fatal": false,
+     "message": "Mocks should not be manually imported from a __mocks__ directory. Instead use `jest.mock` and import from the original module path",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(\"__mocks__/\")",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-mocks-import",
+     "fatal": false,
+     "message": "Mocks should not be manually imported from a __mocks__ directory. Instead use `jest.mock` and import from the original module path",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(\"__mocks__/index\")",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-mocks-import",
+     "fatal": false,
+     "message": "Mocks should not be manually imported from a __mocks__ directory. Instead use `jest.mock` and import from the original module path",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import thing from \"./__mocks__/index\"",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-mocks-import",
+     "fatal": false,
+     "message": "Mocks should not be manually imported from a __mocks__ directory. Instead use `jest.mock` and import from the original module path",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

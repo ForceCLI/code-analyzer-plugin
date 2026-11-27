@@ -1,0 +1,94 @@
+{
+ "rule": "@lwc/lwc-platform/no-interop-get-event",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import { getEventDef } from 'other';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import getEventDef from 'aura';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as ns from 'aura'; ns.getEventDef();",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { other } from 'aura';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { 'getEventDef' as m } from 'aura';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export { getEventDef } from 'aura';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { getEventDef } from 'aura';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/no-interop-get-event",
+     "fatal": false,
+     "message": "Do not use 'getEventDef' from 'aura'",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import def, { getEventDef as m, other } from 'aura';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/no-interop-get-event",
+     "fatal": false,
+     "message": "Do not use 'getEventDef' from 'aura'",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

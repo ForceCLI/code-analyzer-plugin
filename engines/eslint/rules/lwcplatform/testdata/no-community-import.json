@@ -1,0 +1,62 @@
+{
+ "rule": "@lwc/lwc-platform/no-community-import",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import a from 'salesforce/community';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import a from '@salesforce/site/Id';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import a from '@salesforce/community/Id';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/no-community-import",
+     "fatal": false,
+     "message": "\"@salesforce/community/Id\" is supported only in Experience Builder sites (formerly known as Lightning communities). Using this makes the component unusable in other experiences.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import '@salesforce/communityX';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/no-community-import",
+     "fatal": false,
+     "message": "\"@salesforce/communityX\" is supported only in Experience Builder sites (formerly known as Lightning communities). Using this makes the component unusable in other experiences.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

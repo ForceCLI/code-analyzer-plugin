@@ -121,9 +121,10 @@ for (const ruleName of ruleNames) {
 			sourceType: languageOptions.sourceType ?? 'module',
 			jsx: Boolean(languageOptions.parserOptions?.ecmaFeatures?.jsx),
 			globalReturn: Boolean(languageOptions.parserOptions?.ecmaFeatures?.globalReturn),
+			impliedStrict: Boolean(languageOptions.parserOptions?.ecmaFeatures?.impliedStrict),
 			globals: Object.entries(languageOptions.globals || {}).map(([name, value]) => ({name, value: String(value)})),
 			messages: messages.map(m => ({
-				ruleId: m.ruleId ? m.ruleId.replace(/^test\//, '') : null,
+				ruleId: m.ruleId === 'test/' + ruleName ? ruleName : (m.ruleId ?? null),
 				fatal: Boolean(m.fatal),
 				message: m.message,
 				line: m.line,

@@ -1,0 +1,97 @@
+{
+ "rule": "jest/no-alias-methods",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "expect(a).toBe(1); expect(a)['toHaveBeenCalled']();",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "expect(a)['valueOf'](); expect(a)['__proto__']();",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-alias-methods",
+     "fatal": false,
+     "message": "Replace valueOf() with its canonical name of function valueOf() { [native code] }()",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": {
+      "range": [
+       10,
+       19
+      ],
+      "text": "'function valueOf() { [native code] }'"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-alias-methods",
+     "fatal": false,
+     "message": "Replace __proto__() with its canonical name of [object Object]()",
+     "line": 1,
+     "column": 35,
+     "endLine": 1,
+     "endColumn": 46,
+     "fix": {
+      "range": [
+       34,
+       45
+      ],
+      "text": "'[object Object]'"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "expect(a).not.toBeCalled(); expect(a).resolves['toThrowError']();",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-alias-methods",
+     "fatal": false,
+     "message": "Replace toBeCalled() with its canonical name of toHaveBeenCalled()",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": {
+      "range": [
+       14,
+       24
+      ],
+      "text": "toHaveBeenCalled"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-alias-methods",
+     "fatal": false,
+     "message": "Replace toThrowError() with its canonical name of toThrow()",
+     "line": 1,
+     "column": 48,
+     "endLine": 1,
+     "endColumn": 62,
+     "fix": {
+      "range": [
+       47,
+       61
+      ],
+      "text": "'toThrow'"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,233 @@
+{
+ "rule": "jest/no-export",
+ "skipped": 1,
+ "cases": [
+  {
+   "valid": true,
+   "code": "describe(\"a test\", () => { expect(1).toBe(1); })",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "window.location = \"valid\"",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "module.somethingElse = \"foo\";",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export const myThing = \"valid\"",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export default function () {}",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "module.exports = function(){}",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "module.exports.myThing = \"valid\";",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const module = {};\nmodule.exports = function () {};\ntest('a test', () => {\n  expect(1).toBe(1);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "export const myThing = \"invalid\"; test(\"a test\", () => { expect(1).toBe(1);});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-export",
+     "fatal": false,
+     "message": "Do not export from a test file",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export const myThing = 'invalid';\n\ntest.each()('my code', () => {\n  expect(1).toBe(1);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-export",
+     "fatal": false,
+     "message": "Do not export from a test file",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export const myThing = 'invalid';\n\ntest.each``('my code', () => {\n  expect(1).toBe(1);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-export",
+     "fatal": false,
+     "message": "Do not export from a test file",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export const myThing = 'invalid';\n\ntest.only.each``('my code', () => {\n  expect(1).toBe(1);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-export",
+     "fatal": false,
+     "message": "Do not export from a test file",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export default function() {};  test(\"a test\", () => { expect(1).toBe(1);});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-export",
+     "fatal": false,
+     "message": "Do not export from a test file",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "module.exports[\"invalid\"] = function() {};  test(\"a test\", () => { expect(1).toBe(1);});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-export",
+     "fatal": false,
+     "message": "Do not export from a test file",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "module.exports = function() {}; ;  test(\"a test\", () => { expect(1).toBe(1);});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-export",
+     "fatal": false,
+     "message": "Do not export from a test file",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "module.export.invalid = function() {}; ;  test(\"a test\", () => { expect(1).toBe(1);});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-export",
+     "fatal": false,
+     "message": "Do not export from a test file",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "module.exports = function () {};\n\ndescribe('a test', () => {\n  expect(1).toBe(1);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-export",
+     "fatal": false,
+     "message": "Do not export from a test file",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "rule": "@lwc/lwc/valid-graphql-wire-adapter-callback-parameters",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "class Foo { @wire(graphql) foo({errors}) {} @wire(other) bar({error}) {} }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class Foo { @wire(graphql) foo(a, {data}, {error}) {} }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "class Foo { @wire(graphql) foo(a, {error}) {} }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/valid-graphql-wire-adapter-callback-parameters",
+     "fatal": false,
+     "message": "@wire graphql callback function object must use \"errors\" instead of \"error\"",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 46,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class Foo { @wire(graphql) foo({...rest}) {} }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "error": "Cannot read properties of undefined (reading 'name')",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "class Foo { @dec(graphql, 1) foo({data, error: e}) {} }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "class Foo { @(new Wire(graphql)) foo({error}) {} }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/valid-graphql-wire-adapter-callback-parameters",
+     "fatal": false,
+     "message": "@wire graphql callback function object must use \"errors\" instead of \"error\"",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 49,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

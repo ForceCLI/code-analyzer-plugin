@@ -1,0 +1,389 @@
+{
+ "rule": "@lwc/lwc-platform/no-inline-disable",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "/* eslint-disable-line rule-a */",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "rule-a",
+     "fatal": false,
+     "message": "Definition for rule 'rule-a' was not found.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "// eslint-disable-line",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "// eslint-disable-next-line   ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "// eslint-disable rule-a",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "//eslint-enable-line rule-a",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo(); // eslint-disable-line rule-a",
+   "options": [
+    {
+     "whitelist": {
+      "rule-a": [
+       "src/**"
+      ]
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "src/a.js",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "rule-a",
+     "fatal": false,
+     "message": "Definition for rule 'rule-a' was not found.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "foo(); // eslint-disable-line rule-a",
+   "options": [
+    {
+     "whitelist": {
+      "rule-a": [
+       "src/**"
+      ]
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "src/.a/b.js",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "rule-a",
+     "fatal": false,
+     "message": "Definition for rule 'rule-a' was not found.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo(); // eslint-disable-line rule-a",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/no-inline-disable",
+     "fatal": false,
+     "message": "Inline rule disablement not allowed: rule-a",
+     "line": 1,
+     "column": 0,
+     "endLine": 1,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "rule-a",
+     "fatal": false,
+     "message": "Definition for rule 'rule-a' was not found.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "// eslint-disable-next-line rule-a, rule-b\nfoo();",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/no-inline-disable",
+     "fatal": false,
+     "message": "Inline rule disablement not allowed: rule-a",
+     "line": 1,
+     "column": 0,
+     "endLine": 1,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc-platform/no-inline-disable",
+     "fatal": false,
+     "message": "Inline rule disablement not allowed: rule-b",
+     "line": 1,
+     "column": 0,
+     "endLine": 1,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "rule-a",
+     "fatal": false,
+     "message": "Definition for rule 'rule-a' was not found.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "rule-b",
+     "fatal": false,
+     "message": "Definition for rule 'rule-b' was not found.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "  foo(); //   eslint-disable-line  a,,b ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/no-inline-disable",
+     "fatal": false,
+     "message": "Inline rule disablement not allowed: a",
+     "line": 1,
+     "column": 0,
+     "endLine": 1,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc-platform/no-inline-disable",
+     "fatal": false,
+     "message": "Inline rule disablement not allowed: ",
+     "line": 1,
+     "column": 0,
+     "endLine": 1,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc-platform/no-inline-disable",
+     "fatal": false,
+     "message": "Inline rule disablement not allowed: b",
+     "line": 1,
+     "column": 0,
+     "endLine": 1,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "a",
+     "fatal": false,
+     "message": "Definition for rule 'a' was not found.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "b",
+     "fatal": false,
+     "message": "Definition for rule 'b' was not found.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "// eslint-disable-lines foo",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/no-inline-disable",
+     "fatal": false,
+     "message": "Inline rule disablement not allowed: s foo",
+     "line": 1,
+     "column": 0,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "// eslint-disable-line -- reason",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/no-inline-disable",
+     "fatal": false,
+     "message": "Inline rule disablement not allowed: -- reason",
+     "line": 1,
+     "column": 0,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "// eslint-disable-line rule-a",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/no-inline-disable",
+     "fatal": false,
+     "message": "Inline rule disablement not allowed: rule-a",
+     "line": 1,
+     "column": 0,
+     "endLine": 1,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "rule-a",
+     "fatal": false,
+     "message": "Definition for rule 'rule-a' was not found.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo(); // eslint-disable-line rule-a, rule-b",
+   "options": [
+    {
+     "whitelist": {
+      "rule-a": [
+       "lib/**"
+      ],
+      "rule-b": [
+       "src/*.js"
+      ]
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "src/a.js",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/no-inline-disable",
+     "fatal": false,
+     "message": "Inline rule disablement not allowed: rule-a",
+     "line": 1,
+     "column": 0,
+     "endLine": 1,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "rule-a",
+     "fatal": false,
+     "message": "Definition for rule 'rule-a' was not found.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "rule-b",
+     "fatal": false,
+     "message": "Definition for rule 'rule-b' was not found.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

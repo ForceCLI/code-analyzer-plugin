@@ -1,0 +1,546 @@
+{
+ "rule": "@lwc/lwc/no-unknown-wire-adapters",
+ "skipped": 46,
+ "cases": [
+  {
+   "valid": true,
+   "code": "class Test {\n                @foo\n                foo;\n\n                @wire\n                wiredPropA;\n\n                @wire()\n                wiredPropB;\n\n                @wire({})\n                wiredPropC;\n            }",
+   "options": [
+    {
+     "adapters": []
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { wire } from 'lwc';\n            import { getFoo } from 'adapter';\n\n            class Test {\n                @wire(getFoo)\n                wiredProp;\n            }",
+   "options": [
+    {
+     "adapters": [
+      {
+       "module": "adapter",
+       "identifier": "getFoo"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { wire } from 'lwc';\n            import { getFoo as getBar } from 'adapter';\n\n            class Test {\n                @wire(getBar)\n                wiredProp;\n            }",
+   "options": [
+    {
+     "adapters": [
+      {
+       "module": "adapter",
+       "identifier": "getFoo"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { wire } from 'lwc';\n            import getFoo from 'adapter';\n\n            class Test {\n                @wire(getFoo)\n                wiredProp;\n            }",
+   "options": [
+    {
+     "adapters": [
+      {
+       "module": "adapter",
+       "identifier": "default"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { wire } from 'lwc';\n            import getFoo, { getBar } from 'adapter';\n\n            class Test {\n                @wire(getFoo)\n                wiredFoo;\n\n                @wire(getBar)\n                wiredBar;\n            }",
+   "options": [
+    {
+     "adapters": [
+      {
+       "module": "adapter",
+       "identifier": "default"
+      },
+      {
+       "module": "adapter",
+       "identifier": "getBar"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { wire } from 'lwc';\n            import { getFoo } from 'adapterFoo';\n            import { getBar } from 'adapterBar';\n\n            class Test {\n                @wire(getFoo)\n                wiredFoo;\n\n                @wire(getBar)\n                wiredBar;\n            }",
+   "options": [
+    {
+     "adapters": [
+      {
+       "module": "adapterFoo",
+       "identifier": "getFoo"
+      },
+      {
+       "module": "adapterBar",
+       "identifier": "getBar"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { wire } from 'lwc';\n            import { apexMethod } from '@salesforce/apex/Namespace.Classname.apexMethodReference';\n\n            class Test {\n                @wire(apexMethod)\n                wiredProp;\n            }",
+   "options": [
+    {
+     "adapters": [
+      {
+       "module": "@salesforce/apex/*",
+       "identifier": "*"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { wire } from 'lwc';\n            import { getFoo } from 'adapterFoo';\n            import { apexMethod } from '@salesforce/apex/Namespace.Classname.apexMethodReference';\n\n            class Test {\n                @wire(apexMethod)\n                wiredProp;\n                \n                @wire(getFoo)\n                wiredFoo;\n            }",
+   "options": [
+    {
+     "adapters": [
+      {
+       "module": "adapterFoo",
+       "identifier": "getFoo"
+      },
+      {
+       "module": "@salesforce/apex/*",
+       "identifier": "*"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { wire } from 'lwc';\n            import startRequest from '@salesforce/apexContinuation/SampleContinuationClass.startRequest';\n\n            class Test {\n                @wire(startRequest) wiredProp;\n            }",
+   "options": [
+    {
+     "adapters": [
+      {
+       "module": "@salesforce/**",
+       "identifier": "*"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { wire } from 'lwc';\n            import { getCartSummary } from '@salesforce/commerce/cartApi';\n\n            class Test {\n                @wire(getCartSummary)\n                wiredProp;\n            }",
+   "options": [
+    {
+     "adapters": [
+      {
+       "module": "@salesforce/commerce/*Api!(Internal)",
+       "identifier": "*"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { wire } from 'lwc';\n\n            class Test {\n                @wire(getFoo) wiredProp;\n            }",
+   "options": [
+    {
+     "adapters": []
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-unknown-wire-adapters",
+     "fatal": false,
+     "message": "\"getFoo\" is not a known adapter.",
+     "line": 4,
+     "column": 23,
+     "endLine": 4,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { wire } from 'lwc';\n\n            const getFoo = () => {};\n\n            class Test {\n                @wire(getFoo) wiredProp;\n            }",
+   "options": [
+    {
+     "adapters": []
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-unknown-wire-adapters",
+     "fatal": false,
+     "message": "\"getFoo\" is not a known adapter.",
+     "line": 6,
+     "column": 23,
+     "endLine": 6,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { wire } from 'lwc';\n            import * as getFoo from 'adapter';\n\n            class Test {\n                @wire(getFoo) wiredProp;\n            }",
+   "options": [
+    {
+     "adapters": []
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-unknown-wire-adapters",
+     "fatal": false,
+     "message": "\"getFoo\" is not a known adapter.",
+     "line": 5,
+     "column": 23,
+     "endLine": 5,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { wire } from 'lwc';\n            import { getFoo } from 'adapter';\n\n            class Test {\n                @wire(getFoo) wiredProp;\n            }",
+   "options": [
+    {
+     "adapters": []
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-unknown-wire-adapters",
+     "fatal": false,
+     "message": "\"getFoo\" from \"adapter\" is not a known adapter.",
+     "line": 5,
+     "column": 23,
+     "endLine": 5,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { wire } from 'lwc';\n            import { getFoo } from 'adapter';\n\n            class Test {\n                @wire(getFoo) wiredProp;\n                \n                @wire(getFoo)\n                wiredMethod() {}\n            }",
+   "options": [
+    {
+     "adapters": []
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-unknown-wire-adapters",
+     "fatal": false,
+     "message": "\"getFoo\" from \"adapter\" is not a known adapter.",
+     "line": 5,
+     "column": 23,
+     "endLine": 5,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/no-unknown-wire-adapters",
+     "fatal": false,
+     "message": "\"getFoo\" from \"adapter\" is not a known adapter.",
+     "line": 7,
+     "column": 23,
+     "endLine": 7,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { wire } from 'lwc';\n            import { getFoo } from 'adapter';\n\n            class Test {\n                @wire(getFoo) wiredProp;\n            }",
+   "options": [
+    {
+     "adapters": [
+      {
+       "module": "adapter",
+       "identifier": "getBar"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-unknown-wire-adapters",
+     "fatal": false,
+     "message": "\"getFoo\" from \"adapter\" is not a known adapter.",
+     "line": 5,
+     "column": 23,
+     "endLine": 5,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { wire } from 'lwc';\n            import { getPost } from 'adapter';\n\n            class Test {\n                @wire(getPost) wiredProp;\n            }",
+   "options": [
+    {
+     "adapters": [
+      {
+       "module": "adapter",
+       "identifier": "getPosts"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-unknown-wire-adapters",
+     "fatal": false,
+     "message": "\"getPost\" from \"adapter\" is not a known adapter.",
+     "line": 5,
+     "column": 23,
+     "endLine": 5,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { wire } from 'lwc';\n            import { getFoo } from 'adapter';\n\n            class Test {\n                @wire(getFoo) wiredProp;\n            }",
+   "options": [
+    {
+     "adapters": [
+      {
+       "module": "adapter",
+       "identifier": "getfoo"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-unknown-wire-adapters",
+     "fatal": false,
+     "message": "\"getFoo\" from \"adapter\" is not a known adapter.",
+     "line": 5,
+     "column": 23,
+     "endLine": 5,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { wire } from 'lwc';\n            import { apexMethod } from '@salesforce/apex/Namespace.Classname.apexMethodReference';\n\n            class Test {\n                @wire(apexMethod)\n                wiredProp;\n            }",
+   "options": [
+    {
+     "adapters": [
+      {
+       "module": "@salesforce/apex/*",
+       "identifier": "default"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-unknown-wire-adapters",
+     "fatal": false,
+     "message": "\"apexMethod\" from \"@salesforce/apex/Namespace.Classname.apexMethodReference\" is not a known adapter.",
+     "line": 5,
+     "column": 23,
+     "endLine": 5,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { wire } from 'lwc';\n            import { apexMethod } from '@salesforce/apex/Namespace.Classname.apexMethodReference';\n            import { fooMethod } from '@salesforce/apex/Foo.Namespace';\n\n            class Test {\n                @wire(apexMethod)\n                wiredProp;\n                \n                @wire(fooMethod)\n                wiredValue;\n            }",
+   "options": [
+    {
+     "adapters": [
+      {
+       "module": "@salesforce/apex/Foo.Namespace",
+       "identifier": "*"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-unknown-wire-adapters",
+     "fatal": false,
+     "message": "\"apexMethod\" from \"@salesforce/apex/Namespace.Classname.apexMethodReference\" is not a known adapter.",
+     "line": 6,
+     "column": 23,
+     "endLine": 6,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { wire } from 'lwc';\n            import startRequest from '@salesforce/apex/Continuation/SampleContinuationClass.startRequest';\n\n            class Test {\n                @wire(startRequest) wiredProp;\n            }",
+   "options": [
+    {
+     "adapters": [
+      {
+       "module": "@salesforce/apex/*",
+       "identifier": "*"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-unknown-wire-adapters",
+     "fatal": false,
+     "message": "\"startRequest\" from \"@salesforce/apex/Continuation/SampleContinuationClass.startRequest\" is not a known adapter.",
+     "line": 5,
+     "column": 23,
+     "endLine": 5,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { wire } from 'lwc';\n            import startRequest from '@salesforce/apexContinuation/SampleContinuationClass.startRequest';\n\n            class Test {\n                @wire(startRequest) wiredProp;\n            }",
+   "options": [
+    {
+     "adapters": [
+      {
+       "module": "@salesforce/apex*",
+       "identifier": "*"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-unknown-wire-adapters",
+     "fatal": false,
+     "message": "\"startRequest\" from \"@salesforce/apexContinuation/SampleContinuationClass.startRequest\" is not a known adapter.",
+     "line": 5,
+     "column": 23,
+     "endLine": 5,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { wire } from 'lwc';\n            import { getCartSummary } from '@salesforce/commerce/cartApiInternal';\n\n            class Test {\n                @wire(getCartSummary)\n                wiredProp;\n            }",
+   "options": [
+    {
+     "adapters": [
+      {
+       "module": "@salesforce/commerce/*Api!(Internal)",
+       "identifier": "*"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-unknown-wire-adapters",
+     "fatal": false,
+     "message": "\"getCartSummary\" from \"@salesforce/commerce/cartApiInternal\" is not a known adapter.",
+     "line": 5,
+     "column": 23,
+     "endLine": 5,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

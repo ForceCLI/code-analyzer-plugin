@@ -1,0 +1,918 @@
+{
+ "rule": "jest/no-conditional-expect",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "\n      it('foo', () => {\n        expect(1).toBe(2);\n      });\n    ",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n      it('foo', () => {\n        expect(!true).toBe(false);\n      });\n    ",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n      it('foo', () => {\n        process.env.FAIL && setNum(1);\n\n        expect(num).toBe(2);\n      });\n    ",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n      function getValue() {\n        let num = 2;\n\n        process.env.FAIL && setNum(1);\n\n        return num;\n      }\n\n      it('foo', () => {\n        expect(getValue()).toBe(2);\n      });\n    ",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n      it('foo', () => {\n        process.env.FAIL || setNum(1);\n\n        expect(num).toBe(2);\n      });\n    ",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n      function getValue() {\n        let num = 2;\n\n        process.env.FAIL || setNum(1);\n\n        return num;\n      }\n\n      it('foo', () => {\n        expect(getValue()).toBe(2);\n      });\n    ",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\n        it('foo', () => {\n          something && expect(something).toHaveBeenCalled();\n        })\n      ",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-expect",
+     "fatal": false,
+     "message": "Avoid calling `expect` conditionally`",
+     "line": 3,
+     "column": 24,
+     "endLine": 3,
+     "endColumn": 60,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        it('foo', () => {\n          a || b && expect(something).toHaveBeenCalled();\n        })\n      ",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-expect",
+     "fatal": false,
+     "message": "Avoid calling `expect` conditionally`",
+     "line": 3,
+     "column": 21,
+     "endLine": 3,
+     "endColumn": 57,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        it('foo', () => {\n          (a || b) && expect(something).toHaveBeenCalled();\n        })\n      ",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-expect",
+     "fatal": false,
+     "message": "Avoid calling `expect` conditionally`",
+     "line": 3,
+     "column": 23,
+     "endLine": 3,
+     "endColumn": 59,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        it('foo', () => {\n          a || (b && expect(something).toHaveBeenCalled());\n        })\n      ",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-expect",
+     "fatal": false,
+     "message": "Avoid calling `expect` conditionally`",
+     "line": 3,
+     "column": 22,
+     "endLine": 3,
+     "endColumn": 58,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        it('foo', () => {\n          a && b && expect(something).toHaveBeenCalled();\n        })\n      ",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-expect",
+     "fatal": false,
+     "message": "Avoid calling `expect` conditionally`",
+     "line": 3,
+     "column": 21,
+     "endLine": 3,
+     "endColumn": 57,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        it('foo', () => {\n          a && b || expect(something).toHaveBeenCalled();\n        })\n      ",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-expect",
+     "fatal": false,
+     "message": "Avoid calling `expect` conditionally`",
+     "line": 3,
+     "column": 21,
+     "endLine": 3,
+     "endColumn": 57,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        it('foo', () => {\n          (a && b) || expect(something).toHaveBeenCalled();\n        })\n      ",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-expect",
+     "fatal": false,
+     "message": "Avoid calling `expect` conditionally`",
+     "line": 3,
+     "column": 23,
+     "endLine": 3,
+     "endColumn": 59,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function getValue() {\n          something && expect(something).toHaveBeenCalled();\n        }\n\n        it('foo', getValue);\n      ",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-expect",
+     "fatal": false,
+     "message": "Avoid calling `expect` conditionally`",
+     "line": 3,
+     "column": 24,
+     "endLine": 3,
+     "endColumn": 60,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        it('foo', () => {\n          something || expect(something).toHaveBeenCalled();\n        })\n      ",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-expect",
+     "fatal": false,
+     "message": "Avoid calling `expect` conditionally`",
+     "line": 3,
+     "column": 24,
+     "endLine": 3,
+     "endColumn": 60,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        it.each``('foo', () => {\n          something || expect(something).toHaveBeenCalled();\n        })\n      ",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-expect",
+     "fatal": false,
+     "message": "Avoid calling `expect` conditionally`",
+     "line": 3,
+     "column": 24,
+     "endLine": 3,
+     "endColumn": 60,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        it.each()('foo', () => {\n          something || expect(something).toHaveBeenCalled();\n        })\n      ",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-expect",
+     "fatal": false,
+     "message": "Avoid calling `expect` conditionally`",
+     "line": 3,
+     "column": 24,
+     "endLine": 3,
+     "endColumn": 60,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function getValue() {\n          something || expect(something).toHaveBeenCalled();\n        }\n\n        it('foo', getValue);\n      ",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-expect",
+     "fatal": false,
+     "message": "Avoid calling `expect` conditionally`",
+     "line": 3,
+     "column": 24,
+     "endLine": 3,
+     "endColumn": 60,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "\n      it('foo', () => {\n        const num = process.env.FAIL ? 1 : 2;\n\n        expect(num).toBe(2);\n      });\n    ",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n      function getValue() {\n        return process.env.FAIL ? 1 : 2\n      }\n\n      it('foo', () => {\n        expect(getValue()).toBe(2);\n      });\n    ",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\n        it('foo', () => {\n          something ? expect(something).toHaveBeenCalled() : noop();\n        })\n      ",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-expect",
+     "fatal": false,
+     "message": "Avoid calling `expect` conditionally`",
+     "line": 3,
+     "column": 23,
+     "endLine": 3,
+     "endColumn": 59,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function getValue() {\n          something ? expect(something).toHaveBeenCalled() : noop();\n        }\n\n        it('foo', getValue);\n      ",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-expect",
+     "fatal": false,
+     "message": "Avoid calling `expect` conditionally`",
+     "line": 3,
+     "column": 23,
+     "endLine": 3,
+     "endColumn": 59,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        it('foo', () => {\n          something ? noop() : expect(something).toHaveBeenCalled();\n        })\n      ",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-expect",
+     "fatal": false,
+     "message": "Avoid calling `expect` conditionally`",
+     "line": 3,
+     "column": 32,
+     "endLine": 3,
+     "endColumn": 68,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        it.each``('foo', () => {\n          something ? noop() : expect(something).toHaveBeenCalled();\n        })\n      ",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-expect",
+     "fatal": false,
+     "message": "Avoid calling `expect` conditionally`",
+     "line": 3,
+     "column": 32,
+     "endLine": 3,
+     "endColumn": 68,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        it.each()('foo', () => {\n          something ? noop() : expect(something).toHaveBeenCalled();\n        })\n      ",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-expect",
+     "fatal": false,
+     "message": "Avoid calling `expect` conditionally`",
+     "line": 3,
+     "column": 32,
+     "endLine": 3,
+     "endColumn": 68,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function getValue() {\n          something ? noop() : expect(something).toHaveBeenCalled();\n        }\n\n        it('foo', getValue);\n      ",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-expect",
+     "fatal": false,
+     "message": "Avoid calling `expect` conditionally`",
+     "line": 3,
+     "column": 32,
+     "endLine": 3,
+     "endColumn": 68,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "\n      it('foo', () => {\n        let num;\n\n        switch(process.env.FAIL) {\n          case true:\n            num = 1;\n            break;\n          case false:\n            num = 2;\n            break;\n        }\n\n        expect(num).toBe(2);\n      });\n    ",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n      function getValue() {\n        switch(process.env.FAIL) {\n          case true:\n            return 1;\n          case false:\n            return 2;\n        }\n      }\n\n      it('foo', () => {\n        expect(getValue()).toBe(2);\n      });\n    ",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\n        it('foo', () => {\n          switch(something) {\n            case 'value':\n              break;\n            default:\n              expect(something).toHaveBeenCalled();\n          }\n        })\n      ",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-expect",
+     "fatal": false,
+     "message": "Avoid calling `expect` conditionally`",
+     "line": 7,
+     "column": 15,
+     "endLine": 7,
+     "endColumn": 51,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        it('foo', () => {\n          switch(something) {\n            case 'value':\n              expect(something).toHaveBeenCalled();\n            default:\n              break;\n          }\n        })\n      ",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-expect",
+     "fatal": false,
+     "message": "Avoid calling `expect` conditionally`",
+     "line": 5,
+     "column": 15,
+     "endLine": 5,
+     "endColumn": 51,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        it.each``('foo', () => {\n          switch(something) {\n            case 'value':\n              expect(something).toHaveBeenCalled();\n            default:\n              break;\n          }\n        })\n      ",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-expect",
+     "fatal": false,
+     "message": "Avoid calling `expect` conditionally`",
+     "line": 5,
+     "column": 15,
+     "endLine": 5,
+     "endColumn": 51,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        it.each()('foo', () => {\n          switch(something) {\n            case 'value':\n              expect(something).toHaveBeenCalled();\n            default:\n              break;\n          }\n        })\n      ",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-expect",
+     "fatal": false,
+     "message": "Avoid calling `expect` conditionally`",
+     "line": 5,
+     "column": 15,
+     "endLine": 5,
+     "endColumn": 51,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function getValue() {\n          switch(something) {\n            case 'value':\n              break;\n            default:\n              expect(something).toHaveBeenCalled();\n          }\n        }\n\n        it('foo', getValue);\n      ",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-expect",
+     "fatal": false,
+     "message": "Avoid calling `expect` conditionally`",
+     "line": 7,
+     "column": 15,
+     "endLine": 7,
+     "endColumn": 51,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "\n      it('foo', () => {\n        let num = 2;\n\n        if(process.env.FAIL) {\n          num = 1;\n        }\n\n        expect(num).toBe(2);\n      });\n    ",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n      function getValue() {\n        if(process.env.FAIL) {\n          return 1;\n        }\n\n        return 2;\n      }\n\n      it('foo', () => {\n        expect(getValue()).toBe(2);\n      });\n    ",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\n        it('foo', () => {\n          if(doSomething) {\n            expect(something).toHaveBeenCalled();\n          }\n        })\n      ",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-expect",
+     "fatal": false,
+     "message": "Avoid calling `expect` conditionally`",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 49,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        it('foo', () => {\n          if(!doSomething) {\n            // do nothing\n          } else {\n            expect(something).toHaveBeenCalled();\n          }\n        })\n      ",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-expect",
+     "fatal": false,
+     "message": "Avoid calling `expect` conditionally`",
+     "line": 6,
+     "column": 13,
+     "endLine": 6,
+     "endColumn": 49,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        it.each``('foo', () => {\n          if(!doSomething) {\n            // do nothing\n          } else {\n            expect(something).toHaveBeenCalled();\n          }\n        })\n      ",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-expect",
+     "fatal": false,
+     "message": "Avoid calling `expect` conditionally`",
+     "line": 6,
+     "column": 13,
+     "endLine": 6,
+     "endColumn": 49,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        it.each()('foo', () => {\n          if(!doSomething) {\n            // do nothing\n          } else {\n            expect(something).toHaveBeenCalled();\n          }\n        })\n      ",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-expect",
+     "fatal": false,
+     "message": "Avoid calling `expect` conditionally`",
+     "line": 6,
+     "column": 13,
+     "endLine": 6,
+     "endColumn": 49,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function getValue() {\n          if(doSomething) {\n            expect(something).toHaveBeenCalled();\n          }\n        }\n\n        it('foo', getValue);\n      ",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-expect",
+     "fatal": false,
+     "message": "Avoid calling `expect` conditionally`",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 49,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function getValue() {\n          if(!doSomething) {\n            // do nothing\n          } else {\n            expect(something).toHaveBeenCalled();\n          }\n        }\n\n        it('foo', getValue);\n      ",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-expect",
+     "fatal": false,
+     "message": "Avoid calling `expect` conditionally`",
+     "line": 6,
+     "column": 13,
+     "endLine": 6,
+     "endColumn": 49,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "\n      it('foo', () => {\n        try {\n          // do something\n        } catch {\n          // ignore errors\n        } finally {\n          expect(something).toHaveBeenCalled();\n        }\n      });\n    ",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n      it('foo', () => {\n        try {\n          // do something\n        } catch {\n          // ignore errors\n        }\n\n        expect(something).toHaveBeenCalled();\n      });\n    ",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n      function getValue() {\n        try {\n          // do something\n        } catch {\n          // ignore errors\n        } finally {\n          expect(something).toHaveBeenCalled();\n        }\n      }\n\n      it('foo', getValue);\n    ",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n      function getValue() {\n        try {\n          process.env.FAIL.toString();\n\n          return 1;\n        } catch {\n          return 2;\n        }\n      }\n\n      it('foo', () => {\n        expect(getValue()).toBe(2);\n      });\n    ",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\n        it('foo', () => {\n          try {\n\n          } catch (err) {\n            expect(err).toMatch('Error');\n          }\n        })\n      ",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-expect",
+     "fatal": false,
+     "message": "Avoid calling `expect` conditionally`",
+     "line": 6,
+     "column": 13,
+     "endLine": 6,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        it.each``('foo', () => {\n          try {\n\n          } catch (err) {\n            expect(err).toMatch('Error');\n          }\n        })\n      ",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-expect",
+     "fatal": false,
+     "message": "Avoid calling `expect` conditionally`",
+     "line": 6,
+     "column": 13,
+     "endLine": 6,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        it.each()('foo', () => {\n          try {\n\n          } catch (err) {\n            expect(err).toMatch('Error');\n          }\n        })\n      ",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-expect",
+     "fatal": false,
+     "message": "Avoid calling `expect` conditionally`",
+     "line": 6,
+     "column": 13,
+     "endLine": 6,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        it.skip.each``('foo', () => {\n          try {\n\n          } catch (err) {\n            expect(err).toMatch('Error');\n          }\n        })\n      ",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-expect",
+     "fatal": false,
+     "message": "Avoid calling `expect` conditionally`",
+     "line": 6,
+     "column": 13,
+     "endLine": 6,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        it.skip.each()('foo', () => {\n          try {\n\n          } catch (err) {\n            expect(err).toMatch('Error');\n          }\n        })\n      ",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-expect",
+     "fatal": false,
+     "message": "Avoid calling `expect` conditionally`",
+     "line": 6,
+     "column": 13,
+     "endLine": 6,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function getValue() {\n          try {\n            // do something\n          } catch {\n            expect(something).toHaveBeenCalled();\n          }\n        }\n\n        it('foo', getValue);\n      ",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-expect",
+     "fatal": false,
+     "message": "Avoid calling `expect` conditionally`",
+     "line": 6,
+     "column": 13,
+     "endLine": 6,
+     "endColumn": 49,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "\n      it('works', async () => {\n        try {\n          await Promise.resolve().then(() => {\n            throw new Error('oh noes!');\n          });\n        } catch {\n          // ignore errors\n        } finally {\n          expect(something).toHaveBeenCalled();\n        }\n      });\n    ",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n      it('works', async () => {\n        await doSomething().catch(error => error);\n\n        expect(error).toBeInstanceOf(Error);\n      });\n    ",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n      it('works', async () => {\n        try {\n          await Promise.resolve().then(() => {\n            throw new Error('oh noes!');\n          });\n        } catch {\n          // ignore errors\n        }\n\n        expect(something).toHaveBeenCalled();\n      });\n    ",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "it('works', async () => {\n  await Promise.resolve()\n    .then(() => { throw new Error('oh noes!'); })\n    .catch(error => expect(error).toBeInstanceOf(Error));\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-expect",
+     "fatal": false,
+     "message": "Avoid calling `expect` conditionally`",
+     "line": 4,
+     "column": 21,
+     "endLine": 4,
+     "endColumn": 56,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('works', async () => {\n  await Promise.resolve()\n    .then(() => { throw new Error('oh noes!'); })\n    .catch(error => expect(error).toBeInstanceOf(Error))\n    .then(() => { throw new Error('oh noes!'); })\n    .catch(error => expect(error).toBeInstanceOf(Error))\n    .then(() => { throw new Error('oh noes!'); })\n    .catch(error => expect(error).toBeInstanceOf(Error));\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-expect",
+     "fatal": false,
+     "message": "Avoid calling `expect` conditionally`",
+     "line": 4,
+     "column": 21,
+     "endLine": 4,
+     "endColumn": 56,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('works', async () => {\n  await Promise.resolve()\n    .catch(error => expect(error).toBeInstanceOf(Error))\n    .catch(error => expect(error).toBeInstanceOf(Error))\n    .catch(error => expect(error).toBeInstanceOf(Error));\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-expect",
+     "fatal": false,
+     "message": "Avoid calling `expect` conditionally`",
+     "line": 3,
+     "column": 21,
+     "endLine": 3,
+     "endColumn": 56,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('works', async () => {\n  await Promise.resolve()\n    .catch(error => expect(error).toBeInstanceOf(Error))\n    .then(() => { throw new Error('oh noes!'); })\n    .then(() => { throw new Error('oh noes!'); })\n    .then(() => { throw new Error('oh noes!'); });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-expect",
+     "fatal": false,
+     "message": "Avoid calling `expect` conditionally`",
+     "line": 3,
+     "column": 21,
+     "endLine": 3,
+     "endColumn": 56,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('works', async () => {\n  await somePromise\n    .then(() => { throw new Error('oh noes!'); })\n    .catch(error => expect(error).toBeInstanceOf(Error));\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-expect",
+     "fatal": false,
+     "message": "Avoid calling `expect` conditionally`",
+     "line": 4,
+     "column": 21,
+     "endLine": 4,
+     "endColumn": 56,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('works', async () => {\n  await somePromise.catch(error => expect(error).toBeInstanceOf(Error));\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-expect",
+     "fatal": false,
+     "message": "Avoid calling `expect` conditionally`",
+     "line": 2,
+     "column": 36,
+     "endLine": 2,
+     "endColumn": 71,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

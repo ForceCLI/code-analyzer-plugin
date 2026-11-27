@@ -1,5 +1,6 @@
-// Package lwc ports rules of @lwc/eslint-plugin-lwc 3.3.0. The rules
-// report literal messages, as upstream's do.
+// Package lwc ports the rules of @lwc/eslint-plugin-lwc 3.5.0 that code
+// analyzer's LWC configuration turns on. The rules report literal
+// messages, as upstream's do.
 package lwc
 
 import (
@@ -9,9 +10,23 @@ import (
 
 // Rules maps the names of the ported rules to their create functions.
 var Rules = map[string]func(*linter.RuleContext) linter.Listeners{
-	"@lwc/lwc/no-api-reassignments": noAPIReassignments,
-	"@lwc/lwc/no-document-query":    noDocumentQuery,
-	"@lwc/lwc/no-inner-html":        noInnerHTML,
+	"@lwc/lwc/newer-version-available":                        newerVersionAvailable,
+	"@lwc/lwc/no-api-reassignments":                           noAPIReassignments,
+	"@lwc/lwc/no-async-operation":                             noAsyncOperation,
+	"@lwc/lwc/no-attributes-during-construction":              noAttributesDuringConstruction,
+	"@lwc/lwc/no-deprecated":                                  noDeprecated,
+	"@lwc/lwc/no-disallowed-lwc-imports":                      noDisallowedLWCImports,
+	"@lwc/lwc/no-document-query":                              noDocumentQuery,
+	"@lwc/lwc/no-inner-html":                                  noInnerHTML,
+	"@lwc/lwc/no-leading-uppercase-api-name":                  noLeadingUppercaseAPIName,
+	"@lwc/lwc/no-template-children":                           noTemplateChildren,
+	"@lwc/lwc/no-unexpected-wire-adapter-usages":              noUnexpectedWireAdapterUsages,
+	"@lwc/lwc/no-unknown-wire-adapters":                       noUnknownWireAdapters,
+	"@lwc/lwc/prefer-custom-event":                            preferCustomEvent,
+	"@lwc/lwc/valid-api":                                      validAPI,
+	"@lwc/lwc/valid-graphql-wire-adapter-callback-parameters": validGraphQLWireAdapterCallbackParameters,
+	"@lwc/lwc/valid-track":                                    validTrack,
+	"@lwc/lwc/valid-wire":                                     validWire,
 }
 
 func isInnerHTMLForm(id any) bool {

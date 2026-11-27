@@ -1,0 +1,94 @@
+{
+ "rule": "@lwc/lwc-platform/no-create-context-provider",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import { createContextProvider } from 'other';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import createContextProvider from 'lwc';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as ns from 'lwc'; ns.createContextProvider();",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { other } from 'lwc';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { 'createContextProvider' as m } from 'lwc';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export { createContextProvider } from 'lwc';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { createContextProvider } from 'lwc';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/no-create-context-provider",
+     "fatal": false,
+     "message": "Do not use 'createContextProvider' from 'lwc'",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import def, { createContextProvider as m, other } from 'lwc';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/no-create-context-provider",
+     "fatal": false,
+     "message": "Do not use 'createContextProvider' from 'lwc'",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

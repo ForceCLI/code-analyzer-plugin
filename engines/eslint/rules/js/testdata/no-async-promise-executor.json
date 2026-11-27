@@ -1,0 +1,108 @@
+{
+ "rule": "no-async-promise-executor",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "new Promise((resolve, reject) => {})",
+   "options": [],
+   "ecmaVersion": 8,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "new Promise((resolve, reject) => {}, async function unrelated() {})",
+   "options": [],
+   "ecmaVersion": 8,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "new Foo(async (resolve, reject) => {})",
+   "options": [],
+   "ecmaVersion": 8,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "new Promise(async function foo(resolve, reject) {})",
+   "options": [],
+   "ecmaVersion": 8,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-async-promise-executor",
+     "fatal": false,
+     "message": "Promise executor functions should not be async.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "new Promise(async (resolve, reject) => {})",
+   "options": [],
+   "ecmaVersion": 8,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-async-promise-executor",
+     "fatal": false,
+     "message": "Promise executor functions should not be async.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "new Promise(((((async () => {})))))",
+   "options": [],
+   "ecmaVersion": 8,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-async-promise-executor",
+     "fatal": false,
+     "message": "Promise executor functions should not be async.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,496 @@
+{
+ "rule": "consistent-this",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "var foo = 42, that = this",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = 42, self = this",
+   "options": [
+    "self"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var self = 42",
+   "options": [
+    "that"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var self",
+   "options": [
+    "that"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var self; self = this",
+   "options": [
+    "self"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo, self; self = this",
+   "options": [
+    "self"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo, self; foo = 42; self = this",
+   "options": [
+    "self"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "self = 42",
+   "options": [
+    "that"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = {}; foo.bar = this",
+   "options": [
+    "self"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var self = this; var vm = this;",
+   "options": [
+    "self",
+    "vm"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var {foo, bar} = this",
+   "options": [
+    "self"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "({foo, bar} = this)",
+   "options": [
+    "self"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var [foo, bar] = this",
+   "options": [
+    "self"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "[foo, bar] = this",
+   "options": [
+    "self"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "var context = this",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "consistent-this",
+     "fatal": false,
+     "message": "Unexpected alias 'context' for 'this'.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var that = this",
+   "options": [
+    "self"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "consistent-this",
+     "fatal": false,
+     "message": "Unexpected alias 'that' for 'this'.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = 42, self = this",
+   "options": [
+    "that"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "consistent-this",
+     "fatal": false,
+     "message": "Unexpected alias 'self' for 'this'.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var self = 42",
+   "options": [
+    "self"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "consistent-this",
+     "fatal": false,
+     "message": "Designated alias 'self' is not assigned to 'this'.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var self",
+   "options": [
+    "self"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "consistent-this",
+     "fatal": false,
+     "message": "Designated alias 'self' is not assigned to 'this'.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 9,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var self; self = 42",
+   "options": [
+    "self"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "consistent-this",
+     "fatal": false,
+     "message": "Designated alias 'self' is not assigned to 'this'.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 9,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "consistent-this",
+     "fatal": false,
+     "message": "Designated alias 'self' is not assigned to 'this'.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "context = this",
+   "options": [
+    "that"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "consistent-this",
+     "fatal": false,
+     "message": "Unexpected alias 'context' for 'this'.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "that = this",
+   "options": [
+    "self"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "consistent-this",
+     "fatal": false,
+     "message": "Unexpected alias 'that' for 'this'.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "self = this",
+   "options": [
+    "that"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "consistent-this",
+     "fatal": false,
+     "message": "Unexpected alias 'self' for 'this'.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "self += this",
+   "options": [
+    "self"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "consistent-this",
+     "fatal": false,
+     "message": "Designated alias 'self' is not assigned to 'this'.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var self; (function() { self = this; }())",
+   "options": [
+    "self"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "consistent-this",
+     "fatal": false,
+     "message": "Designated alias 'self' is not assigned to 'this'.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 9,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var self; (function() { self = this; }())",
+   "options": [
+    "self"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "consistent-this",
+     "fatal": false,
+     "message": "Designated alias 'self' is not assigned to 'this'.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 9,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

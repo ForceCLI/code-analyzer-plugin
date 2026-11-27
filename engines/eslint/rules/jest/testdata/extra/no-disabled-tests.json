@@ -1,0 +1,83 @@
+{
+ "rule": "jest/no-disabled-tests",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "function pending() {} pending();",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { xit } from 'other'; xit('a', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "pending(); xtest('a', () => {}); test.skip('b'); describe['skip']('c', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-disabled-tests",
+     "fatal": false,
+     "message": "Tests should not be skipped",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-disabled-tests",
+     "fatal": false,
+     "message": "Tests should not be skipped",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-disabled-tests",
+     "fatal": false,
+     "message": "Test is missing function argument",
+     "line": 1,
+     "column": 34,
+     "endLine": 1,
+     "endColumn": 48,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-disabled-tests",
+     "fatal": false,
+     "message": "Tests should not be skipped",
+     "line": 1,
+     "column": 34,
+     "endLine": 1,
+     "endColumn": 48,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-disabled-tests",
+     "fatal": false,
+     "message": "Tests should not be skipped",
+     "line": 1,
+     "column": 50,
+     "endLine": 1,
+     "endColumn": 81,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

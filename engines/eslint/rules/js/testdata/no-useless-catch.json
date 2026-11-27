@@ -1,0 +1,242 @@
+{
+ "rule": "no-useless-catch",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "\n            try {\n                foo();\n            } catch (err) {\n                console.error(err);\n            }\n        ",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n            try {\n                foo();\n            } catch (err) {\n                console.error(err);\n            } finally {\n                bar();\n            }\n        ",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n            try {\n                foo();\n            } catch (err) {\n                doSomethingBeforeRethrow();\n                throw err;\n            }\n        ",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n            try {\n                foo();\n            } catch (err) {\n                throw err.msg;\n            }\n        ",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n            try {\n                foo();\n            } catch (err) {\n                throw new Error(\"whoops!\");\n            }\n        ",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n            try {\n                foo();\n            } catch (err) {\n                throw bar;\n            }\n        ",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n            try {\n                foo();\n            } catch (err) { }\n        ",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                try {\n                    foo();\n                } catch ({ err }) {\n                    throw err;\n                }\n            ",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                try {\n                    foo();\n                } catch ([ err ]) {\n                    throw err;\n                }\n            ",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                async () => {\n                    try {\n                        await doSomething();\n                    } catch (e) {\n                        doSomethingAfterCatch();\n                        throw e;\n                    }\n                }\n            ",
+   "options": [],
+   "ecmaVersion": 8,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                try {\n                    throw new Error('foo');\n                } catch {\n                    throw new Error('foo');\n                }\n            ",
+   "options": [],
+   "ecmaVersion": 2019,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\n                try {\n                    foo();\n                } catch (err) {\n                    throw err;\n                }\n            ",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-useless-catch",
+     "fatal": false,
+     "message": "Unnecessary try/catch wrapper.",
+     "line": 2,
+     "column": 17,
+     "endLine": 6,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                try {\n                    foo();\n                } catch (err) {\n                    throw err;\n                } finally {\n                    foo();\n                }\n            ",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-useless-catch",
+     "fatal": false,
+     "message": "Unnecessary catch clause.",
+     "line": 4,
+     "column": 19,
+     "endLine": 6,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                try {\n                    foo();\n                } catch (err) {\n                    /* some comment */\n                    throw err;\n                }\n            ",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-useless-catch",
+     "fatal": false,
+     "message": "Unnecessary try/catch wrapper.",
+     "line": 2,
+     "column": 17,
+     "endLine": 7,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                try {\n                    foo();\n                } catch (err) {\n                    /* some comment */\n                    throw err;\n                } finally {\n                    foo();\n                }\n            ",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-useless-catch",
+     "fatal": false,
+     "message": "Unnecessary catch clause.",
+     "line": 4,
+     "column": 19,
+     "endLine": 7,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                async () => {\n                    try {\n                        await doSomething();\n                    } catch (e) {\n                        throw e;\n                    }\n                }\n            ",
+   "options": [],
+   "ecmaVersion": 8,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-useless-catch",
+     "fatal": false,
+     "message": "Unnecessary try/catch wrapper.",
+     "line": 3,
+     "column": 21,
+     "endLine": 7,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

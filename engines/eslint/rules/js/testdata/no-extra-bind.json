@@ -1,0 +1,1032 @@
+{
+ "rule": "no-extra-bind",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "var a = function(b) { return b }.bind(c, d)",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var a = function(b) { return b }.bind(...c)",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var a = function() { this.b }()",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var a = function() { this.b }.foo()",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var a = f.bind(a)",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var a = function() { return this.b }.bind(c)",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var a = (() => { return b }).bind(c, d)",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "(function() { (function() { this.b }.bind(this)) }.bind(c))",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var a = function() { return 1; }[bind](b)",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var a = function() { return 1; }[`bi${n}d`](b)",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var a = function() { return () => this; }.bind(b)",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "var a = function() { return 1; }.bind(b)",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-bind",
+     "fatal": false,
+     "message": "The function binding is unnecessary.",
+     "line": 1,
+     "column": 34,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": {
+      "range": [
+       32,
+       40
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = function() { return 1; }['bind'](b)",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-bind",
+     "fatal": false,
+     "message": "The function binding is unnecessary.",
+     "line": 1,
+     "column": 34,
+     "endLine": 1,
+     "endColumn": 40,
+     "fix": {
+      "range": [
+       32,
+       43
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = function() { return 1; }[`bind`](b)",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-bind",
+     "fatal": false,
+     "message": "The function binding is unnecessary.",
+     "line": 1,
+     "column": 34,
+     "endLine": 1,
+     "endColumn": 40,
+     "fix": {
+      "range": [
+       32,
+       43
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = (() => { return 1; }).bind(b)",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-bind",
+     "fatal": false,
+     "message": "The function binding is unnecessary.",
+     "line": 1,
+     "column": 31,
+     "endLine": 1,
+     "endColumn": 35,
+     "fix": {
+      "range": [
+       29,
+       37
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = (() => { return this; }).bind(b)",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-bind",
+     "fatal": false,
+     "message": "The function binding is unnecessary.",
+     "line": 1,
+     "column": 34,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": {
+      "range": [
+       32,
+       40
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = function() { (function(){ this.c }) }.bind(b)",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-bind",
+     "fatal": false,
+     "message": "The function binding is unnecessary.",
+     "line": 1,
+     "column": 47,
+     "endLine": 1,
+     "endColumn": 51,
+     "fix": {
+      "range": [
+       45,
+       53
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = function() { function c(){ this.d } }.bind(b)",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-bind",
+     "fatal": false,
+     "message": "The function binding is unnecessary.",
+     "line": 1,
+     "column": 47,
+     "endLine": 1,
+     "endColumn": 51,
+     "fix": {
+      "range": [
+       45,
+       53
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = function() { return 1; }.bind(this)",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-bind",
+     "fatal": false,
+     "message": "The function binding is unnecessary.",
+     "line": 1,
+     "column": 34,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": {
+      "range": [
+       32,
+       43
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = function() { (function(){ (function(){ this.d }.bind(c)) }) }.bind(b)",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-bind",
+     "fatal": false,
+     "message": "The function binding is unnecessary.",
+     "line": 1,
+     "column": 71,
+     "endLine": 1,
+     "endColumn": 75,
+     "fix": {
+      "range": [
+       69,
+       77
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = (function() { return 1; }).bind(this)",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-bind",
+     "fatal": false,
+     "message": "The function binding is unnecessary.",
+     "line": 1,
+     "column": 36,
+     "endLine": 1,
+     "endColumn": 40,
+     "fix": {
+      "range": [
+       34,
+       45
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = (function() { return 1; }.bind)(this)",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-bind",
+     "fatal": false,
+     "message": "The function binding is unnecessary.",
+     "line": 1,
+     "column": 35,
+     "endLine": 1,
+     "endColumn": 39,
+     "fix": {
+      "range": [
+       33,
+       45
+      ],
+      "text": ")"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = function() {}.bind(b++)",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-bind",
+     "fatal": false,
+     "message": "The function binding is unnecessary.",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = function() {}.bind(b())",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-bind",
+     "fatal": false,
+     "message": "The function binding is unnecessary.",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = function() {}.bind(b.c)",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-bind",
+     "fatal": false,
+     "message": "The function binding is unnecessary.",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = function() {}/**/.bind(b)",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-bind",
+     "fatal": false,
+     "message": "The function binding is unnecessary.",
+     "line": 1,
+     "column": 27,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       25,
+       33
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = function() {}/**/['bind'](b)",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-bind",
+     "fatal": false,
+     "message": "The function binding is unnecessary.",
+     "line": 1,
+     "column": 27,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": {
+      "range": [
+       25,
+       36
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = function() {}//comment\n.bind(b)",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-bind",
+     "fatal": false,
+     "message": "The function binding is unnecessary.",
+     "line": 2,
+     "column": 2,
+     "endLine": 2,
+     "endColumn": 6,
+     "fix": {
+      "range": [
+       31,
+       39
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = function() {}./**/bind(b)",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-bind",
+     "fatal": false,
+     "message": "The function binding is unnecessary.",
+     "line": 1,
+     "column": 27,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = function() {}[/**/'bind'](b)",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-bind",
+     "fatal": false,
+     "message": "The function binding is unnecessary.",
+     "line": 1,
+     "column": 27,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = function() {}.//\nbind(b)",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-bind",
+     "fatal": false,
+     "message": "The function binding is unnecessary.",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = function() {}.bind/**/(b)",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-bind",
+     "fatal": false,
+     "message": "The function binding is unnecessary.",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = function() {}.bind(\n/**/b)",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-bind",
+     "fatal": false,
+     "message": "The function binding is unnecessary.",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = function() {}.bind(b/**/)",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-bind",
+     "fatal": false,
+     "message": "The function binding is unnecessary.",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = function() {}.bind(b//\n)",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-bind",
+     "fatal": false,
+     "message": "The function binding is unnecessary.",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = function() {}.bind(b\n/**/)",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-bind",
+     "fatal": false,
+     "message": "The function binding is unnecessary.",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = function() {}.bind(b)/**/",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-bind",
+     "fatal": false,
+     "message": "The function binding is unnecessary.",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": {
+      "range": [
+       21,
+       29
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = function() { return 1; }.bind?.(b)",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-bind",
+     "fatal": false,
+     "message": "The function binding is unnecessary.",
+     "line": 1,
+     "column": 34,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": {
+      "range": [
+       32,
+       42
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = function() { return 1; }?.bind(b)",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-bind",
+     "fatal": false,
+     "message": "The function binding is unnecessary.",
+     "line": 1,
+     "column": 35,
+     "endLine": 1,
+     "endColumn": 39,
+     "fix": {
+      "range": [
+       32,
+       41
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = (function() { return 1; }?.bind)(b)",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-bind",
+     "fatal": false,
+     "message": "The function binding is unnecessary.",
+     "line": 1,
+     "column": 36,
+     "endLine": 1,
+     "endColumn": 40,
+     "fix": {
+      "range": [
+       33,
+       43
+      ],
+      "text": ")"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = function() { return 1; }['bind']?.(b)",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-bind",
+     "fatal": false,
+     "message": "The function binding is unnecessary.",
+     "line": 1,
+     "column": 34,
+     "endLine": 1,
+     "endColumn": 40,
+     "fix": {
+      "range": [
+       32,
+       45
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = function() { return 1; }?.['bind'](b)",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-bind",
+     "fatal": false,
+     "message": "The function binding is unnecessary.",
+     "line": 1,
+     "column": 36,
+     "endLine": 1,
+     "endColumn": 42,
+     "fix": {
+      "range": [
+       32,
+       45
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = (function() { return 1; }?.['bind'])(b)",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extra-bind",
+     "fatal": false,
+     "message": "The function binding is unnecessary.",
+     "line": 1,
+     "column": 37,
+     "endLine": 1,
+     "endColumn": 43,
+     "fix": {
+      "range": [
+       33,
+       47
+      ],
+      "text": ")"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

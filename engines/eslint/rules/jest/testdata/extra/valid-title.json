@@ -1,0 +1,141 @@
+{
+ "rule": "jest/valid-title",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "describe('ok', () => {}); test(`x`, () => {});",
+   "options": [
+    {
+     "mustMatch": {
+      "describe": "^ok"
+     },
+     "mustNotMatch": "^bad"
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "describe('', () => {}); test(' a ', () => {}); it('it works', () => {}); test.each([])('%x', () => {}); describe(1, () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-title",
+     "fatal": false,
+     "message": "describe should not have an empty title",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/valid-title",
+     "fatal": false,
+     "message": "should not have leading or trailing spaces",
+     "line": 1,
+     "column": 30,
+     "endLine": 1,
+     "endColumn": 35,
+     "fix": {
+      "range": [
+       29,
+       34
+      ],
+      "text": "'a'"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/valid-title",
+     "fatal": false,
+     "message": "should not have duplicate prefix",
+     "line": 1,
+     "column": 51,
+     "endLine": 1,
+     "endColumn": 61,
+     "fix": {
+      "range": [
+       50,
+       60
+      ],
+      "text": "'works'"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/valid-title",
+     "fatal": false,
+     "message": "\"%x\" is not a valid format specifier",
+     "line": 1,
+     "column": 88,
+     "endLine": 1,
+     "endColumn": 92,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/valid-title",
+     "fatal": false,
+     "message": "Title must be a string",
+     "line": 1,
+     "column": 114,
+     "endLine": 1,
+     "endColumn": 115,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('bad title', () => {}); describe('other', () => {});",
+   "options": [
+    {
+     "mustNotMatch": [
+      "^bad",
+      "no bad"
+     ],
+     "mustMatch": {
+      "describe": [
+       "^ok",
+       "start with ok"
+      ]
+     },
+     "disallowedWords": [
+      "TITLE"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-title",
+     "fatal": false,
+     "message": "\"title\" is not allowed in test titles",
+     "line": 1,
+     "column": 6,
+     "endLine": 1,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/valid-title",
+     "fatal": false,
+     "message": "start with ok",
+     "line": 1,
+     "column": 39,
+     "endLine": 1,
+     "endColumn": 46,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

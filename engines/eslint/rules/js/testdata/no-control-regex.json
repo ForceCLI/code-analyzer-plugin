@@ -1,0 +1,642 @@
+{
+ "rule": "no-control-regex",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "var regex = /x1f/",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var regex = /\\\\x1f/",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var regex = new RegExp('x1f')",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var regex = RegExp('x1f')",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "new RegExp('[')",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "RegExp('[')",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "new (function foo(){})('\\x1f')",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "/\\u{20}/u",
+   "options": [],
+   "ecmaVersion": 2015,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "/\\u{1F}/",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "/\\u{1F}/g",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "new RegExp(\"\\\\u{20}\", \"u\")",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "new RegExp(\"\\\\u{1F}\")",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "new RegExp(\"\\\\u{1F}\", \"g\")",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "new RegExp(\"\\\\u{1F}\", flags)",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "new RegExp(\"[\\\\q{\\\\u{20}}]\", \"v\")",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "/[\\u{20}--B]/v",
+   "options": [],
+   "ecmaVersion": 2024,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "var regex = /\\x1f/",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-control-regex",
+     "fatal": false,
+     "message": "Unexpected control character(s) in regular expression: \\x1f.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var regex = /\\\\\\x1f\\\\x1e/",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-control-regex",
+     "fatal": false,
+     "message": "Unexpected control character(s) in regular expression: \\x1f.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var regex = /\\\\\\x1fFOO\\\\x00/",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-control-regex",
+     "fatal": false,
+     "message": "Unexpected control character(s) in regular expression: \\x1f.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var regex = /FOO\\\\\\x1fFOO\\\\x1f/",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-control-regex",
+     "fatal": false,
+     "message": "Unexpected control character(s) in regular expression: \\x1f.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var regex = new RegExp('\\x1f\\x1e')",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-control-regex",
+     "fatal": false,
+     "message": "Unexpected control character(s) in regular expression: \\x1f, \\x1e.",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var regex = new RegExp('\\x1fFOO\\x00')",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-control-regex",
+     "fatal": false,
+     "message": "Unexpected control character(s) in regular expression: \\x1f, \\x00.",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var regex = new RegExp('FOO\\x1fFOO\\x1f')",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-control-regex",
+     "fatal": false,
+     "message": "Unexpected control character(s) in regular expression: \\x1f, \\x1f.",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var regex = RegExp('\\x1f')",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-control-regex",
+     "fatal": false,
+     "message": "Unexpected control character(s) in regular expression: \\x1f.",
+     "line": 1,
+     "column": 20,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var regex = /(?<a>\\x1f)/",
+   "options": [],
+   "ecmaVersion": 2018,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-control-regex",
+     "fatal": false,
+     "message": "Unexpected control character(s) in regular expression: \\x1f.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var regex = /(?<\\u{1d49c}>.)\\x1f/",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-control-regex",
+     "fatal": false,
+     "message": "Unexpected control character(s) in regular expression: \\x1f.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "new RegExp(\"\\\\u001F\", flags)",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-control-regex",
+     "fatal": false,
+     "message": "Unexpected control character(s) in regular expression: \\x1f.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "/\\u{1111}*\\x1F/u",
+   "options": [],
+   "ecmaVersion": 2015,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-control-regex",
+     "fatal": false,
+     "message": "Unexpected control character(s) in regular expression: \\x1f.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "new RegExp(\"\\\\u{1111}*\\\\x1F\", \"u\")",
+   "options": [],
+   "ecmaVersion": 2015,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-control-regex",
+     "fatal": false,
+     "message": "Unexpected control character(s) in regular expression: \\x1f.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "/\\u{1F}/u",
+   "options": [],
+   "ecmaVersion": 2015,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-control-regex",
+     "fatal": false,
+     "message": "Unexpected control character(s) in regular expression: \\x1f.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "/\\u{1F}/gui",
+   "options": [],
+   "ecmaVersion": 2015,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-control-regex",
+     "fatal": false,
+     "message": "Unexpected control character(s) in regular expression: \\x1f.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "new RegExp(\"\\\\u{1F}\", \"u\")",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-control-regex",
+     "fatal": false,
+     "message": "Unexpected control character(s) in regular expression: \\x1f.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "new RegExp(\"\\\\u{1F}\", \"gui\")",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-control-regex",
+     "fatal": false,
+     "message": "Unexpected control character(s) in regular expression: \\x1f.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "new RegExp(\"[\\\\q{\\\\u{1F}}]\", \"v\")",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-control-regex",
+     "fatal": false,
+     "message": "Unexpected control character(s) in regular expression: \\x1f.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "/[\\u{1F}--B]/v",
+   "options": [],
+   "ecmaVersion": 2024,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-control-regex",
+     "fatal": false,
+     "message": "Unexpected control character(s) in regular expression: \\x1f.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "/\\x11/; RegExp(\"foo\", \"uv\");",
+   "options": [],
+   "ecmaVersion": 2024,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-control-regex",
+     "fatal": false,
+     "message": "Unexpected control character(s) in regular expression: \\x11.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 7,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

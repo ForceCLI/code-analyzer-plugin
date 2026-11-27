@@ -1,0 +1,37 @@
+[
+ {
+  "file": "testdata/extra/valid-expect-in-promise.json",
+  "code": "it('x', () => p = promise.then(() => { expect(1).toBe(1); }));",
+  "difference": "an assignment in an arrow function's expression body: upstream finds no BlockStatement and throws; the port does not report, since the value is the function's return value",
+  "messages": []
+ },
+ {
+  "file": "testdata/extra/valid-expect.json",
+  "code": "test('a', () => { expect(a, b, c).toBe(1); expect(a, b).toBe(1); });",
+  "difference": "maxArgs with a fraction (1.5): upstream reads arguments[1.5] and throws; the port reports from the first argument beyond floor(maxArgs)",
+  "messages": [
+   {
+    "ruleId": "jest/valid-expect",
+    "fatal": false,
+    "message": "Expect takes at most 1.5 arguments",
+    "line": 1,
+    "column": 29,
+    "endLine": 1,
+    "endColumn": 32,
+    "fix": null,
+    "suggestions": []
+   },
+   {
+    "ruleId": "jest/valid-expect",
+    "fatal": false,
+    "message": "Expect takes at most 1.5 arguments",
+    "line": 1,
+    "column": 54,
+    "endLine": 1,
+    "endColumn": 54,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ }
+]

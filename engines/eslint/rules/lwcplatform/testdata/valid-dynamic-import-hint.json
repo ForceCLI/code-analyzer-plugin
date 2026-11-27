@@ -1,0 +1,206 @@
+{
+ "rule": "@lwc/lwc-platform/valid-dynamic-import-hint",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import('a');",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import('a' /* \"@salesforce/client/formFactor\": \"SMALL\" */);",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import('a' /*\"@salesforce/client/formFactor\" : \"LARGE\"*/);",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import('a') /* comment */;",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import(/* before */ 'a');",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import('a' /* comment */);",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/valid-dynamic-import-hint",
+     "fatal": false,
+     "message": "Comment(s) immediately following the module-name argument of an import statement is reserved for dynamic import hints. Move the comment outside of the import expression. If the comment was intended to be a hint, read rule documentation to learn about supported syntax.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import('a' // comment\n);",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/valid-dynamic-import-hint",
+     "fatal": false,
+     "message": "Comment(s) immediately following the module-name argument of an import statement is reserved for dynamic import hints. Move the comment outside of the import expression. If the comment was intended to be a hint, read rule documentation to learn about supported syntax.",
+     "line": 1,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 2,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import('a' /* \"@salesforce/client/formFactor\": \"MEDIUM\" */);",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/valid-dynamic-import-hint",
+     "fatal": false,
+     "message": "Invalid hint key '@salesforce/client/formFactor' or hint value 'MEDIUM'. Please refer to this eslint rule documentation for all supported values.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 60,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import('a' /* \"key\": \"value\" */);",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/valid-dynamic-import-hint",
+     "fatal": false,
+     "message": "Invalid hint key 'key' or hint value 'value'. Please refer to this eslint rule documentation for all supported values.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import(a /* \"@salesforce/client/formFactor\": \"SMALL\" */);",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/valid-dynamic-import-hint",
+     "fatal": false,
+     "message": "Dynamic imports hints cannot be used when module name argument is not a string literal.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 57,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import(`a` /* \"x\": \"\" */ /* second */);",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/valid-dynamic-import-hint",
+     "fatal": false,
+     "message": "Dynamic imports hints cannot be used when module name argument is not a string literal.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc-platform/valid-dynamic-import-hint",
+     "fatal": false,
+     "message": "Invalid hint key 'x' or hint value ''. Please refer to this eslint rule documentation for all supported values.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import('a' /* \"a b\": \"c\" */);",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/valid-dynamic-import-hint",
+     "fatal": false,
+     "message": "Comment(s) immediately following the module-name argument of an import statement is reserved for dynamic import hints. Move the comment outside of the import expression. If the comment was intended to be a hint, read rule documentation to learn about supported syntax.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import('a' /* \"toString\": \"c\" */);",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "error": "VALID_KEY_VALUE[key].includes is not a function",
+   "messages": []
+  }
+ ]
+}

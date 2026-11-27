@@ -1,0 +1,1001 @@
+{
+ "rule": "vars-on-top",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "var first = 0;\nfunction foo() {\n    first = 2;\n}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function foo() {\n}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function foo() {\n   var first;\n   if (true) {\n       first = true;\n   } else {\n       first = 1;\n   }\n}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function foo() {\n   var first;\n   var second = 1;\n   var third;\n   var fourth = 1, fifth, sixth = third;\n   var seventh;\n   if (true) {\n       third = true;\n   }\n   first = second;\n}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function foo() {\n   var i;\n   for (i = 0; i < 10; i++) {\n       alert(i);\n   }\n}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function foo() {\n   var outer;\n   function inner() {\n       var inner = 1;\n       var outer = inner;\n   }\n   outer = 1;\n}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function foo() {\n   var first;\n   //Hello\n   var second = 1;\n   first = second;\n}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function foo() {\n   var first;\n   /*\n       Hello Clarice\n   */\n   var second = 1;\n   first = second;\n}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function foo() {\n   var first;\n   var second = 1;\n   function bar(){\n       var first;\n       first = 5;\n   }\n   first = second;\n}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function foo() {\n   var first;\n   var second = 1;\n   function bar(){\n       var third;\n       third = 5;\n   }\n   first = second;\n}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function foo() {\n   var first;\n   var bar = function(){\n       var third;\n       third = 5;\n   }\n   first = 5;\n}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function foo() {\n   var first;\n   first.onclick(function(){\n       var third;\n       third = 5;\n   });\n   first = 5;\n}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function foo() {\n   var i = 0;\n   for (let j = 0; j < 10; j++) {\n       alert(j);\n   }\n   i = i + 1;\n}",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "'use strict'; var x; f();",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "'use strict'; 'directive'; var x; var y; f();",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function f() { 'use strict'; var x; f(); }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function f() { 'use strict'; 'directive'; var x; var y; f(); }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import React from 'react'; var y; function f() { 'use strict'; var x; var y; f(); }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "'use strict'; import React from 'react'; var y; function f() { 'use strict'; var x; var y; f(); }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import React from 'react'; 'use strict'; var y; function f() { 'use strict'; var x; var y; f(); }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as foo from 'mod.js'; 'use strict'; var y; function f() { 'use strict'; var x; var y; f(); }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { square, diag } from 'lib'; 'use strict'; var y; function f() { 'use strict'; var x; var y; f(); }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { default as foo } from 'lib'; 'use strict'; var y; function f() { 'use strict'; var x; var y; f(); }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import 'src/mylib'; 'use strict'; var y; function f() { 'use strict'; var x; var y; f(); }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import theDefault, { named1, named2 } from 'src/mylib'; 'use strict'; var y; function f() { 'use strict'; var x; var y; f(); }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export var x;\nvar y;\nvar z;",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var x;\nexport var y;\nvar z;",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var x;\nvar y;\nexport var z;",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class C {\n    static {\n        var x;\n    }\n}",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class C {\n    static {\n        var x;\n        foo();\n    }\n}",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class C {\n    static {\n        var x;\n        var y;\n    }\n}",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class C {\n    static {\n        var x;\n        var y;\n        foo();\n    }\n}",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class C {\n    static {\n        let x;\n        var y;\n    }\n}",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class C {\n    static {\n        foo();\n        let x;\n    }\n}",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "var first = 0;\nfunction foo() {\n    first = 2;\n    second = 2;\n}\nvar second = 0;",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "vars-on-top",
+     "fatal": false,
+     "message": "All 'var' declarations must be at the top of the function scope.",
+     "line": 6,
+     "column": 1,
+     "endLine": 6,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function foo() {\n   var first;\n   first = 1;\n   first = 2;\n   first = 3;\n   first = 4;\n   var second = 1;\n   second = 2;\n   first = second;\n}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "vars-on-top",
+     "fatal": false,
+     "message": "All 'var' declarations must be at the top of the function scope.",
+     "line": 7,
+     "column": 4,
+     "endLine": 7,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function foo() {\n   var first;\n   if (true) {\n       var second = true;\n   }\n   first = second;\n}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "vars-on-top",
+     "fatal": false,
+     "message": "All 'var' declarations must be at the top of the function scope.",
+     "line": 4,
+     "column": 8,
+     "endLine": 4,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function foo() {\n   for (var i = 0; i < 10; i++) {\n       alert(i);\n   }\n}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "vars-on-top",
+     "fatal": false,
+     "message": "All 'var' declarations must be at the top of the function scope.",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function foo() {\n   var first = 10;\n   var i;\n   for (i = 0; i < first; i ++) {\n       var second = i;\n   }\n}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "vars-on-top",
+     "fatal": false,
+     "message": "All 'var' declarations must be at the top of the function scope.",
+     "line": 5,
+     "column": 8,
+     "endLine": 5,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function foo() {\n   var first = 10;\n   var i;\n   switch (first) {\n       case 10:\n           var hello = 1;\n           break;\n   }\n}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "vars-on-top",
+     "fatal": false,
+     "message": "All 'var' declarations must be at the top of the function scope.",
+     "line": 6,
+     "column": 12,
+     "endLine": 6,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function foo() {\n   var first = 10;\n   var i;\n   try {\n       var hello = 1;\n   } catch (e) {\n       alert('error');\n   }\n}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "vars-on-top",
+     "fatal": false,
+     "message": "All 'var' declarations must be at the top of the function scope.",
+     "line": 5,
+     "column": 8,
+     "endLine": 5,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function foo() {\n   var first = 10;\n   var i;\n   try {\n       asdf;\n   } catch (e) {\n       var hello = 1;\n   }\n}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "vars-on-top",
+     "fatal": false,
+     "message": "All 'var' declarations must be at the top of the function scope.",
+     "line": 7,
+     "column": 8,
+     "endLine": 7,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function foo() {\n   var first = 10;\n   while (first) {\n       var hello = 1;\n   }\n}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "vars-on-top",
+     "fatal": false,
+     "message": "All 'var' declarations must be at the top of the function scope.",
+     "line": 4,
+     "column": 8,
+     "endLine": 4,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function foo() {\n   var first = 10;\n   do {\n       var hello = 1;\n   } while (first == 10);\n}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "vars-on-top",
+     "fatal": false,
+     "message": "All 'var' declarations must be at the top of the function scope.",
+     "line": 4,
+     "column": 8,
+     "endLine": 4,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function foo() {\n   var first = [1,2,3];\n   for (var item in first) {\n       item++;\n   }\n}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "vars-on-top",
+     "fatal": false,
+     "message": "All 'var' declarations must be at the top of the function scope.",
+     "line": 3,
+     "column": 9,
+     "endLine": 3,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function foo() {\n   var first = [1,2,3];\n   var item;\n   for (item in first) {\n       var hello = item;\n   }\n}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "vars-on-top",
+     "fatal": false,
+     "message": "All 'var' declarations must be at the top of the function scope.",
+     "line": 5,
+     "column": 8,
+     "endLine": 5,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = () => {\n   var first = [1,2,3];\n   var item;\n   for (item in first) {\n       var hello = item;\n   }\n}",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "vars-on-top",
+     "fatal": false,
+     "message": "All 'var' declarations must be at the top of the function scope.",
+     "line": 5,
+     "column": 8,
+     "endLine": 5,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "'use strict'; 0; var x; f();",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "vars-on-top",
+     "fatal": false,
+     "message": "All 'var' declarations must be at the top of the function scope.",
+     "line": 1,
+     "column": 18,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "'use strict'; var x; 'directive'; var y; f();",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "vars-on-top",
+     "fatal": false,
+     "message": "All 'var' declarations must be at the top of the function scope.",
+     "line": 1,
+     "column": 35,
+     "endLine": 1,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function f() { 'use strict'; 0; var x; f(); }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "vars-on-top",
+     "fatal": false,
+     "message": "All 'var' declarations must be at the top of the function scope.",
+     "line": 1,
+     "column": 33,
+     "endLine": 1,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function f() { 'use strict'; var x; 'directive';  var y; f(); }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "vars-on-top",
+     "fatal": false,
+     "message": "All 'var' declarations must be at the top of the function scope.",
+     "line": 1,
+     "column": 51,
+     "endLine": 1,
+     "endColumn": 57,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export function f() {}\nvar x;",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "vars-on-top",
+     "fatal": false,
+     "message": "All 'var' declarations must be at the top of the function scope.",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 7,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var x;\nexport function f() {}\nvar y;",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "vars-on-top",
+     "fatal": false,
+     "message": "All 'var' declarations must be at the top of the function scope.",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 7,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import {foo} from 'foo';\nexport {foo};\nvar test = 1;",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "vars-on-top",
+     "fatal": false,
+     "message": "All 'var' declarations must be at the top of the function scope.",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export {foo} from 'foo';\nvar test = 1;",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "vars-on-top",
+     "fatal": false,
+     "message": "All 'var' declarations must be at the top of the function scope.",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export * from 'foo';\nvar test = 1;",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "vars-on-top",
+     "fatal": false,
+     "message": "All 'var' declarations must be at the top of the function scope.",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class C {\n    static {\n        foo();\n        var x;\n    }\n}",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "vars-on-top",
+     "fatal": false,
+     "message": "All 'var' declarations must be at the top of the function scope.",
+     "line": 4,
+     "column": 9,
+     "endLine": 4,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class C {\n    static {\n        'use strict';\n        var x;\n    }\n}",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "vars-on-top",
+     "fatal": false,
+     "message": "All 'var' declarations must be at the top of the function scope.",
+     "line": 4,
+     "column": 9,
+     "endLine": 4,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class C {\n    static {\n        var x;\n        foo();\n        var y;\n    }\n}",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "vars-on-top",
+     "fatal": false,
+     "message": "All 'var' declarations must be at the top of the function scope.",
+     "line": 5,
+     "column": 9,
+     "endLine": 5,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class C {\n    static {\n        if (foo) {\n            var x;\n        }\n    }\n}",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "vars-on-top",
+     "fatal": false,
+     "message": "All 'var' declarations must be at the top of the function scope.",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class C {\n    static {\n        if (foo)\n            var x;\n    }\n}",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "vars-on-top",
+     "fatal": false,
+     "message": "All 'var' declarations must be at the top of the function scope.",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

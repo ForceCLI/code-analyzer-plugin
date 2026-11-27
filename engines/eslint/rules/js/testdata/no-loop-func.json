@@ -1,0 +1,1374 @@
+{
+ "rule": "no-loop-func",
+ "skipped": 12,
+ "cases": [
+  {
+   "valid": true,
+   "code": "string = 'function a() {}';",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "for (var i=0; i<l; i++) { } var a = function() { i; };",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "for (var i=0, a=function() { i; }; i<l; i++) { }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "for (var x in xs.filter(function(x) { return x != upper; })) { }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "for (var x of xs.filter(function(x) { return x != upper; })) { }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "for (var i=0; i<l; i++) { (function() {}) }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "for (var i in {}) { (function() {}) }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "for (var i of {}) { (function() {}) }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "for (let i=0; i<l; i++) { (function() { i; }) }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "for (let i in {}) { i = 7; (function() { i; }) }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "for (const i of {}) { (function() { i; }) }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "for (using i of foo) { (function() { i; }) }",
+   "options": [],
+   "ecmaVersion": 2026,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "for (await using i of foo) { (function() { i; }) }",
+   "options": [],
+   "ecmaVersion": 2026,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "for (var i = 0; i < 10; ++i) { using foo = bar(i); (function() { foo; }) }",
+   "options": [],
+   "ecmaVersion": 2026,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "for (var i = 0; i < 10; ++i) { await using foo = bar(i); (function() { foo; }) }",
+   "options": [],
+   "ecmaVersion": 2026,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "for (let i = 0; i < 10; ++i) { for (let x in xs.filter(x => x != i)) {  } }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let a = 0; for (let i=0; i<l; i++) { (function() { a; }); }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let a = 0; for (let i in {}) { (function() { a; }); }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let a = 0; for (let i of {}) { (function() { a; }); }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let a = 0; for (let i=0; i<l; i++) { (function() { (function() { a; }); }); }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let a = 0; for (let i in {}) { function foo() { (function() { a; }); } }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let a = 0; for (let i of {}) { (() => { (function() { a; }); }); }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var a = 0; for (let i=0; i<l; i++) { (function() { a; }); }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var a = 0; for (let i in {}) { (function() { a; }); }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var a = 0; for (let i of {}) { (function() { a; }); }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let result = {};\nfor (const score in scores) {\n  const letters = scores[score];\n  letters.split('').forEach(letter => {\n    result[letter] = score;\n  });\n}\nresult.__default = 6;",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "while (true) {\n    (function() { a; });\n}\nlet a;",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "while(i) { (function() { i; }) }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "do { (function() { i; }) } while (i)",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var i; while(i) { (function() { i; }) }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var i; do { (function() { i; }) } while (i)",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "for (var i=0; i<l; i++) { (function() { undeclared; }) }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "for (let i=0; i<l; i++) { (function() { undeclared; }) }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "for (var i in {}) { i = 7; (function() { undeclared; }) }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "for (let i in {}) { i = 7; (function() { undeclared; }) }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "for (const i of {}) { (function() { undeclared; }) }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "for (let i = 0; i < 10; ++i) { for (let x in xs.filter(x => x != undeclared)) {  } }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n            let current = getStart();\n            while (current) {\n            (() => {\n                current;\n                current.a;\n                current.b;\n                current.c;\n                current.d;\n            })();\n\n            current = current.upper;\n            }\n            ",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "for (var i=0; (function() { i; })(), i<l; i++) { }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "for (var i=0; i<l; (function() { i; })(), i++) { }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "for (var i = 0; i < 10; ++i) { (()=>{ i;})() }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "for (var i = 0; i < 10; ++i) { (function a(){i;})() }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n            var arr = [];\n\n            for (var i = 0; i < 5; i++) {\n                arr.push((f => f)((() => i)()));\n            }\n            ",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n            var arr = [];\n\n            for (var i = 0; i < 5; i++) {\n                arr.push((() => {\n                    return (() => i)();\n                })());\n            }\n            ",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n            const foo = bar;\n\n            for (var i = 0; i < 5; i++) {\n                arr.push(() => foo);\n            }\n\n\t\t\tfoo = baz; // This is a runtime error, but not concern of this rule. For this rule, variable 'foo' is constant.\n            ",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n            using foo = bar;\n\n            for (var i = 0; i < 5; i++) {\n                arr.push(() => foo);\n            }\n\n\t\t\tfoo = baz; // This is a runtime error, but not concern of this rule. For this rule, variable 'foo' is constant.\n            ",
+   "options": [],
+   "ecmaVersion": 2026,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n            await using foo = bar;\n\n            for (var i = 0; i < 5; i++) {\n                arr.push(() => foo);\n            }\n\n\t\t\tfoo = baz; // This is a runtime error, but not concern of this rule. For this rule, variable 'foo' is constant.\n            ",
+   "options": [],
+   "ecmaVersion": 2026,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "for (var i=0; i<l; i++) { (function() { i; }) }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'i'.",
+     "line": 1,
+     "column": 28,
+     "endLine": 1,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "for (var i=0; i<l; i++) { for (var j=0; j<m; j++) { (function() { i+j; }) } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'i', 'j'.",
+     "line": 1,
+     "column": 54,
+     "endLine": 1,
+     "endColumn": 73,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "for (var i in {}) { (function() { i; }) }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'i'.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "for (var i of {}) { (function() { i; }) }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'i'.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "for (var i=0; i < l; i++) { (() => { i; }) }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'i'.",
+     "line": 1,
+     "column": 30,
+     "endLine": 1,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "for (var i=0; i < l; i++) { var a = function() { i; } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'i'.",
+     "line": 1,
+     "column": 37,
+     "endLine": 1,
+     "endColumn": 54,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "for (var i=0; i < l; i++) { function a() { i; }; a(); }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'i'.",
+     "line": 1,
+     "column": 29,
+     "endLine": 1,
+     "endColumn": 48,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let a; for (let i=0; i<l; i++) { a = 1; (function() { a; });}",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'a'.",
+     "line": 1,
+     "column": 42,
+     "endLine": 1,
+     "endColumn": 59,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let a; for (let i in {}) { (function() { a; }); a = 1; }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'a'.",
+     "line": 1,
+     "column": 29,
+     "endLine": 1,
+     "endColumn": 46,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let a; for (let i of {}) { (function() { a; }); } a = 1; ",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'a'.",
+     "line": 1,
+     "column": 29,
+     "endLine": 1,
+     "endColumn": 46,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let a; for (let i=0; i<l; i++) { (function() { (function() { a; }); }); a = 1; }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'a'.",
+     "line": 1,
+     "column": 35,
+     "endLine": 1,
+     "endColumn": 70,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let a; for (let i in {}) { a = 1; function foo() { (function() { a; }); } }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'a'.",
+     "line": 1,
+     "column": 35,
+     "endLine": 1,
+     "endColumn": 74,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let a; for (let i of {}) { (() => { (function() { a; }); }); } a = 1;",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'a'.",
+     "line": 1,
+     "column": 29,
+     "endLine": 1,
+     "endColumn": 59,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "for (var i = 0; i < 10; ++i) { for (let x in xs.filter(x => x != i)) {  } }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'i'.",
+     "line": 1,
+     "column": 56,
+     "endLine": 1,
+     "endColumn": 67,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "for (let x of xs) { let a; for (let y of ys) { a = 1; (function() { a; }); } }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'a'.",
+     "line": 1,
+     "column": 56,
+     "endLine": 1,
+     "endColumn": 73,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "for (var x of xs) { for (let y of ys) { (function() { x; }); } }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'x'.",
+     "line": 1,
+     "column": 42,
+     "endLine": 1,
+     "endColumn": 59,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "for (var x of xs) { (function() { x; }); }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'x'.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a; for (let x of xs) { a = 1; (function() { a; }); }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'a'.",
+     "line": 1,
+     "column": 36,
+     "endLine": 1,
+     "endColumn": 53,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a; for (let x of xs) { (function() { a; }); a = 1; }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'a'.",
+     "line": 1,
+     "column": 29,
+     "endLine": 1,
+     "endColumn": 46,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let a; function foo() { a = 10; } for (let x of xs) { (function() { a; }); } foo();",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'a'.",
+     "line": 1,
+     "column": 56,
+     "endLine": 1,
+     "endColumn": 73,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let a; function foo() { a = 10; for (let x of xs) { (function() { a; }); } } foo();",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'a'.",
+     "line": 1,
+     "column": 54,
+     "endLine": 1,
+     "endColumn": 71,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let a; for (var i=0; i<l; i++) { (function* (){i;})() }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'i'.",
+     "line": 1,
+     "column": 35,
+     "endLine": 1,
+     "endColumn": 51,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let a; for (var i=0; i<l; i++) { (async function (){i;})() }",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'i'.",
+     "line": 1,
+     "column": 35,
+     "endLine": 1,
+     "endColumn": 56,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n            let current = getStart();\n            const arr = [];\n            while (current) {\n                (function f() {\n                    current;\n                    arr.push(f);\n                })();\n\n                current = current.upper;\n            }\n            ",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'current'.",
+     "line": 5,
+     "column": 18,
+     "endLine": 8,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n            var arr = [];\n\n            for (var i = 0; i < 5; i++) {\n                (function fun () {\n                    if (arr.includes(fun)) return i;\n                    else arr.push(fun);\n                })();\n            }\n            ",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'i'.",
+     "line": 5,
+     "column": 18,
+     "endLine": 8,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n            let current = getStart();\n            const arr = [];\n            while (current) {\n                const p = (async () => {\n                    await someDelay();\n                    current;\n                })();\n\n                arr.push(p);\n                current = current.upper;\n            }\n            ",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'current'.",
+     "line": 5,
+     "column": 28,
+     "endLine": 8,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n            var arr = [];\n\n            for (var i = 0; i < 5; i++) {\n                arr.push((f => f)(\n                    () => i\n                ));\n            }\n            ",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'i'.",
+     "line": 6,
+     "column": 21,
+     "endLine": 6,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n            var arr = [];\n\n            for (var i = 0; i < 5; i++) {\n                arr.push((() => {\n                    return () => i;\n                })());\n            }\n            ",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'i'.",
+     "line": 6,
+     "column": 28,
+     "endLine": 6,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n            var arr = [];\n\n            for (var i = 0; i < 5; i++) {\n                arr.push((() => {\n                    return () => { return i };\n                })());\n            }\n            ",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'i'.",
+     "line": 6,
+     "column": 28,
+     "endLine": 6,
+     "endColumn": 46,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n            var arr = [];\n\n            for (var i = 0; i < 5; i++) {\n                arr.push((() => {\n                    return () => {\n                        return () => i\n                    };\n                })());\n            }\n            ",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'i'.",
+     "line": 6,
+     "column": 28,
+     "endLine": 8,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n            var arr = [];\n\n            for (var i = 0; i < 5; i++) {\n                arr.push((() => {\n                    return () =>\n                        (() => i)();\n                })());\n            }\n            ",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'i'.",
+     "line": 6,
+     "column": 28,
+     "endLine": 7,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n            var arr = [];\n\n            for (var i = 0; i < 5; i ++) {\n                (() => {\n                    arr.push((async () => {\n                        await 1;\n                        return i;\n                    })());\n                })();\n            }\n            ",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'i'.",
+     "line": 6,
+     "column": 31,
+     "endLine": 9,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n            var arr = [];\n\n            for (var i = 0; i < 5; i ++) {\n                (() => {\n                    (function f() {\n                        if (!arr.includes(f)) {\n                            arr.push(f);\n                        }\n                        return i;\n                    })();\n                })();\n\n            }\n            ",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'i'.",
+     "line": 6,
+     "column": 22,
+     "endLine": 11,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n            var arr1 = [], arr2 = [];\n\n            for (var [i, j] of [\"a\", \"b\", \"c\"].entries()) {\n                (() => {\n                    arr1.push((() => i)());\n                    arr2.push(() => j);\n                })();\n            }\n            ",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'j'.",
+     "line": 7,
+     "column": 31,
+     "endLine": 7,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n            var arr = [];\n\n            for (var i = 0; i < 5; i ++) {\n                ((f) => {\n                    arr.push(f);\n                })(() => {\n                    return (() => i)();\n                });\n\n            }\n            ",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'i'.",
+     "line": 7,
+     "column": 20,
+     "endLine": 9,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n            for (var i = 0; i < 5; i++) {\n                (async () => {\n                    () => i;\n                })();\n            }\n            ",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'i'.",
+     "line": 3,
+     "column": 18,
+     "endLine": 5,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n            for (var i = 0; i < 10; i++) {\n\t\t\t\titems.push({\n\t\t\t\t\tid: i,\n\t\t\t\t\tname: \"Item \" + i\n\t\t\t\t});\n\n\t\t\t\tconst process = function (callback){\n\t\t\t\t\tcallback({ id: i, name: \"Item \" + i });\n\t\t\t\t};\n\t\t\t}\n            ",
+   "options": [],
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'i'.",
+     "line": 8,
+     "column": 21,
+     "endLine": 10,
+     "endColumn": 6,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

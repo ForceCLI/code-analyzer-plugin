@@ -1,0 +1,184 @@
+{
+ "rule": "@lwc/lwc/no-async-operation",
+ "skipped": 14,
+ "cases": [
+  {
+   "valid": true,
+   "code": "obj.setTimeout();",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                const obj = {}; \n                obj.setTimeout();\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                const setTimeout = () => {}; \n                setTimeout();\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                const setTimeout = () => {}; \n\n                function foo() {\n                    setTimeout();\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\n                setTimeout();\n                setInterval();\n                requestAnimationFrame();\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-async-operation",
+     "fatal": false,
+     "message": "Restricted async operation \"setTimeout\"",
+     "line": 2,
+     "column": 17,
+     "endLine": 2,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/no-async-operation",
+     "fatal": false,
+     "message": "Restricted async operation \"setInterval\"",
+     "line": 3,
+     "column": 17,
+     "endLine": 3,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/no-async-operation",
+     "fatal": false,
+     "message": "Restricted async operation \"requestAnimationFrame\"",
+     "line": 4,
+     "column": 17,
+     "endLine": 4,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                window.setTimeout();\n                window.setInterval();\n                window.requestAnimationFrame();\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-async-operation",
+     "fatal": false,
+     "message": "Restricted async operation \"setTimeout\"",
+     "line": 2,
+     "column": 17,
+     "endLine": 2,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/no-async-operation",
+     "fatal": false,
+     "message": "Restricted async operation \"setInterval\"",
+     "line": 3,
+     "column": 17,
+     "endLine": 3,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/no-async-operation",
+     "fatal": false,
+     "message": "Restricted async operation \"requestAnimationFrame\"",
+     "line": 4,
+     "column": 17,
+     "endLine": 4,
+     "endColumn": 47,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                window[\"setTimeout\"]();\n                window[\"setInterval\"]();\n                window[\"requestAnimationFrame\"]();\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-async-operation",
+     "fatal": false,
+     "message": "Restricted async operation \"setTimeout\"",
+     "line": 2,
+     "column": 17,
+     "endLine": 2,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/no-async-operation",
+     "fatal": false,
+     "message": "Restricted async operation \"setInterval\"",
+     "line": 3,
+     "column": 17,
+     "endLine": 3,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/no-async-operation",
+     "fatal": false,
+     "message": "Restricted async operation \"requestAnimationFrame\"",
+     "line": 4,
+     "column": 17,
+     "endLine": 4,
+     "endColumn": 50,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                function foo() {\n                    setTimeout();\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-async-operation",
+     "fatal": false,
+     "message": "Restricted async operation \"setTimeout\"",
+     "line": 3,
+     "column": 21,
+     "endLine": 3,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

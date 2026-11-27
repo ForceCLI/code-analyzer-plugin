@@ -1,0 +1,762 @@
+{
+ "rule": "import/namespace",
+ "skipped": 37,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import \"./malformed.js\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as foo from './empty-folder';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as names from \"./named-exports\"; console.log((names.b).c); ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as names from \"./named-exports\"; console.log(names.a);",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as names from \"./re-export-names\"; console.log(names.foo);",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as elements from './jsx';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n      import * as foo from \"./jsx/re-export.js\";\n      console.log(foo.jsxFoo);\n    ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/extensions": [
+     ".js",
+     ".jsx"
+    ]
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n      import * as foo from \"./jsx/bar/index.js\";\n      console.log(foo.Baz1);\n      console.log(foo.Baz2);\n      console.log(foo.Qux1);\n      console.log(foo.Qux2);\n    ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/extensions": [
+     ".js",
+     ".jsx"
+    ]
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as foo from './common';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as names from \"./named-exports\"; const { a } = names",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as names from \"./named-exports\"; const { d: c } = names",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n      import * as names from \"./named-exports\";\n      const { c } = foo,\n        { length } = \"names\",\n        alt = names;\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as names from \"./named-exports\"; const { ExportedClass: { length } } = names",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as names from \"./named-exports\"; function b(names) { const { c } = names }",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as names from \"./named-exports\"; function b() { let names = null; const { c } = names }",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as names from \"./named-exports\"; const x = function names() { const { c } = names }",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function x() { console.log((names.b).c); } import * as names from \"./named-exports\"; ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as names from './default-export';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as names from './default-export'; console.log(names.default)",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as names from './named-exports'; console.log(names['a']);",
+   "options": [
+    {
+     "allowComputed": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as names from './named-exports'; const {a, b, ...rest} = names;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as ns from './re-export-common'; const {foo} = ns;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as Names from \"./named-exports\"; const Foo = <Names.a/>",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "for (let { foo, bar } of baz) {}",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "for (let [ foo, bar ] of baz) {}",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const { x, y } = bar",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let x; export { x }",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let x; export { x as y }",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export const x = null",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export var x = null",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export let x = null",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export default x",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export default class x {}",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import json from \"./data.json\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/extensions": [
+     ".js"
+    ]
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import foo from \"./foobar.json\";",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/extensions": [
+     ".js"
+    ]
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import foo from \"./foobar\";",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/extensions": [
+     ".js"
+    ]
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { foo } from \"./issue-370-commonjs-namespace/bar\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/ignore": [
+     "foo"
+    ]
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export * from \"./issue-370-commonjs-namespace/bar\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/ignore": [
+     "foo"
+    ]
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as a from \"./commonjs-namespace/a\"; a.b",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { foo } from \"./ignore.invalid.extension\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n    import * as color from './color';\n    export const getBackgroundFromColor = (color) => color.bg;\n    export const getExampleColor = () => color.example\n    ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n      import * as middle from './middle';\n\n      console.log(middle.myName);\n    ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/export-star-2/downstream.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as names from './default-export-string';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as names from './default-export-string'; console.log(names.default)",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as names from './default-export-namespace-string';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as names from './default-export-namespace-string'; console.log(names.default)",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { \"b\" as b } from \"./deep/a\"; console.log(b.c.d.e)",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { \"b\" as b } from \"./deep/a\"; var {c:{d:{e}}} = b",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import * as names from './named-exports'; console.log(names.c)",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/namespace",
+     "fatal": false,
+     "message": "'c' not found in imported namespace 'names'.",
+     "line": 1,
+     "column": 61,
+     "endLine": 1,
+     "endColumn": 62,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import * as names from './named-exports'; console.log(names['a']);",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/namespace",
+     "fatal": false,
+     "message": "Unable to validate computed reference to imported namespace 'names'.",
+     "line": 1,
+     "column": 61,
+     "endLine": 1,
+     "endColumn": 64,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import * as foo from './bar'; foo.foo = 'y';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/namespace",
+     "fatal": false,
+     "message": "Assignment to member of namespace 'foo'.",
+     "line": 1,
+     "column": 31,
+     "endLine": 1,
+     "endColumn": 44,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import * as foo from './bar'; foo.x = 'y';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/namespace",
+     "fatal": false,
+     "message": "Assignment to member of namespace 'foo'.",
+     "line": 1,
+     "column": 31,
+     "endLine": 1,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/namespace",
+     "fatal": false,
+     "message": "'x' not found in imported namespace 'foo'.",
+     "line": 1,
+     "column": 35,
+     "endLine": 1,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import * as names from \"./named-exports\"; const { c } = names",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/namespace",
+     "fatal": false,
+     "message": "'c' not found in imported namespace 'names'.",
+     "line": 1,
+     "column": 51,
+     "endLine": 1,
+     "endColumn": 52,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import * as names from \"./named-exports\"; function b() { const { c } = names }",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/namespace",
+     "fatal": false,
+     "message": "'c' not found in imported namespace 'names'.",
+     "line": 1,
+     "column": 66,
+     "endLine": 1,
+     "endColumn": 67,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import * as names from \"./named-exports\"; const { c: d } = names",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/namespace",
+     "fatal": false,
+     "message": "'c' not found in imported namespace 'names'.",
+     "line": 1,
+     "column": 51,
+     "endLine": 1,
+     "endColumn": 55,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import * as names from \"./named-exports\"; const { c: { d } } = names",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/namespace",
+     "fatal": false,
+     "message": "'c' not found in imported namespace 'names'.",
+     "line": 1,
+     "column": 51,
+     "endLine": 1,
+     "endColumn": 59,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import * as namespace from './malformed.js';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/namespace",
+     "fatal": false,
+     "message": "Parse errors in imported module './malformed.js': Missing semicolon. (1:10) (1:10)",
+     "line": 1,
+     "column": 28,
+     "endLine": 1,
+     "endColumn": 44,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import b from './deep/default'; console.log(b.e)",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/namespace",
+     "fatal": false,
+     "message": "'e' not found in imported namespace 'b'.",
+     "line": 1,
+     "column": 47,
+     "endLine": 1,
+     "endColumn": 48,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "console.log(names.c); import * as names from './named-exports';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/namespace",
+     "fatal": false,
+     "message": "'c' not found in imported namespace 'names'.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function x() { console.log(names.c) } import * as names from './named-exports';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/namespace",
+     "fatal": false,
+     "message": "'c' not found in imported namespace 'names'.",
+     "line": 1,
+     "column": 34,
+     "endLine": 1,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import * as ree from \"./re-export\"; console.log(ree.default)",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/namespace",
+     "fatal": false,
+     "message": "'default' not found in imported namespace 'ree'.",
+     "line": 1,
+     "column": 53,
+     "endLine": 1,
+     "endColumn": 60,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import * as Names from \"./named-exports\"; const Foo = <Names.e/>",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/namespace",
+     "fatal": false,
+     "message": "'e' not found in imported namespace 'Names'.",
+     "line": 1,
+     "column": 62,
+     "endLine": 1,
+     "endColumn": 63,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { \"b\" as b } from \"./deep/a\"; console.log(b.e)",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/namespace",
+     "fatal": false,
+     "message": "'e' not found in imported namespace 'b'.",
+     "line": 1,
+     "column": 52,
+     "endLine": 1,
+     "endColumn": 53,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { \"b\" as b } from \"./deep/a\"; console.log(b.c.e)",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/namespace",
+     "fatal": false,
+     "message": "'e' not found in deeply imported namespace 'b.c'.",
+     "line": 1,
+     "column": 54,
+     "endLine": 1,
+     "endColumn": 55,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

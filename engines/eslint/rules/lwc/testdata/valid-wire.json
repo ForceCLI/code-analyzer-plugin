@@ -1,0 +1,238 @@
+{
+ "rule": "@lwc/lwc/valid-wire",
+ "skipped": 33,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import { wire } from 'lwc';\n            import { getFoo } from 'adapter';\n\n            class Test {\n                @wire(getFoo)\n                wiredProp;\n            }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { wire } from 'lwc';\n            import { getFoo } from 'adapter';\n\n            class Test {\n                @wire(getFoo, {})\n                wiredProp;\n            }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { wire } from 'lwc';\n            import { getFoo } from 'adapter';\n\n            class Test {\n                @wire(getFoo, {\n                    key1: \"$propA\",\n                    key2: \"$propB\",\n                    key3: \"fixed\",\n                    key4: [\"fixed\"]\n                })\n                wiredProp;\n            }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { wire } from 'lwc';\n            import getFoo from 'adapter';\n\n            class Test {\n                @wire(getFoo)\n                wiredProp;\n            }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { wire } from 'lwc';\n            import getFoo from 'adapter';\n\n            class Test {\n                @wire(getFoo)\n                wiredA;\n                @wire(getFoo)\n                wiredB;\n            }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { wire } from 'lwc';\n            import getFoo from 'adapter';\n\n            class Test {\n                @wire(getFoo)\n                wiredMethod() {}\n            }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { wire } from 'lwc';\n            import getFoo from 'adapter';\n\n            decorate(class Test {\n                wiredMethod() {}\n            }, {\n                wiredMethod: wire(getFoo)\n            })",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { api, wire } from 'lwc';\n            import getFoo from 'adapter';\n\n            class Test {\n                @api foo;\n\n                @wire(getFoo)\n                wiredMethod() {}\n            }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { api, wire } from 'lwc';\n            import getFoo from 'adapter';\n\n            class Test {\n                @api\n                get foo() {};\n                set foo(value) {};\n\n                @wire(getFoo)\n                wiredMethod() {}\n            }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { wire } from 'lwc';\n            class Test {\n                @wire wiredProp;\n            }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/valid-wire",
+     "fatal": false,
+     "message": "\"@wire\" decorators need to be invoked with a wire adapter as first argument.",
+     "line": 3,
+     "column": 17,
+     "endLine": 3,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { wire } from 'lwc';\n            class Test {\n                @wire()\n                wiredProp;\n            }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/valid-wire",
+     "fatal": false,
+     "message": "\"@wire\" decorators expect the identifier of an adapter to be passed as first argument.",
+     "line": 3,
+     "column": 17,
+     "endLine": 3,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { wire } from 'lwc';\n\n            class Test {\n                @wire('get-foo-adapter')\n                wiredProp;\n            }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/valid-wire",
+     "fatal": false,
+     "message": "\"@wire\" decorators expect the identifier of an adapter to be passed as first argument.",
+     "line": 4,
+     "column": 23,
+     "endLine": 4,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { wire } from 'lwc';\n            import getFoo from 'adapter-foo';\n\n            @wire(getFoo)\n            class Test {}",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/valid-wire",
+     "fatal": false,
+     "message": "\"@wire\" decorators can only be applied to class field and methods.",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { wire } from 'lwc';\n            import getFoo from 'adapter-foo';\n\n            const config = {};\n            class Test {\n                @wire(getFoo, config)\n                wiredProp;\n            }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/valid-wire",
+     "fatal": false,
+     "message": "\"@wire\" decorators expect a configuration as an object expression as second argument.",
+     "line": 6,
+     "column": 31,
+     "endLine": 6,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { wire } from 'lwc';\n            import getFoo from 'adapter-foo';\n\n            class Test {\n                @wire(getFoo)\n                static wiredProp;\n            }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/valid-wire",
+     "fatal": false,
+     "message": "\"@wire\" decorators can't be applied to static properties.",
+     "line": 5,
+     "column": 17,
+     "endLine": 5,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { wire } from 'lwc';\n            import getFoo from 'adapter-foo';\n\n            class Test {\n                @wire(getFoo)\n                static wiredProp() {};\n            }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/valid-wire",
+     "fatal": false,
+     "message": "\"@wire\" decorators can't be applied to static properties.",
+     "line": 5,
+     "column": 17,
+     "endLine": 5,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { wire } from 'lwc';\n            import getFoo from 'adapter-foo';\n\n            class Test {\n                @wire(getFoo)\n                get wiredProp() {};\n            }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/valid-wire",
+     "fatal": false,
+     "message": "\"@wire\" decorators can only be applied to class field and methods.",
+     "line": 5,
+     "column": 17,
+     "endLine": 5,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

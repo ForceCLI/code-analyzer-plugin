@@ -1,0 +1,76 @@
+{
+ "rule": "@lwc/lwc/valid-track",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "class Foo { @track #x; @track.foo y }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "@track class Foo {}",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/valid-track",
+     "fatal": false,
+     "message": "\"@track\" decorators can only be applied to class fields",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 7,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class Foo { @track static x; @track get y() {} @track() w }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/valid-track",
+     "fatal": false,
+     "message": "\"@track\" decorators can only be applied to class fields",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/valid-track",
+     "fatal": false,
+     "message": "\"@track\" decorators can only be applied to class fields",
+     "line": 1,
+     "column": 30,
+     "endLine": 1,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/valid-track",
+     "fatal": false,
+     "message": "\"@track\" decorators don't support argument",
+     "line": 1,
+     "column": 48,
+     "endLine": 1,
+     "endColumn": 56,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

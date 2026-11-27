@@ -1,0 +1,1003 @@
+{
+ "rule": "no-inline-comments",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "// A valid comment before code\nvar a = 1;",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var a = 2;\n// A valid comment after code",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "// A solitary comment",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var a = 1; // eslint-disable-line no-debugger",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": null,
+     "fatal": false,
+     "message": "Unused eslint-disable directive (no problems were reported from 'no-debugger').",
+     "line": 1,
+     "column": 12,
+     "endLine": null,
+     "endColumn": null,
+     "fix": {
+      "range": [
+       11,
+       45
+      ],
+      "text": " "
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "var a = 1; /* eslint-disable-line no-debugger */",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": null,
+     "fatal": false,
+     "message": "Unused eslint-disable directive (no problems were reported from 'no-debugger').",
+     "line": 1,
+     "column": 12,
+     "endLine": null,
+     "endColumn": null,
+     "fix": {
+      "range": [
+       11,
+       48
+      ],
+      "text": " "
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "foo(); /* global foo */",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo(); /* globals foo */",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo; /* exported foo */",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var a = (\n            <div>\n            {/*comment*/}\n            </div>\n        )",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var a = (\n            <div>\n            { /* comment */ }\n            <h1>Some heading</h1>\n            </div>\n        )",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var a = (\n            <div>\n            {// comment\n            }\n            </div>\n        )",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var a = (\n            <div>\n            { // comment\n            }\n            </div>\n        )",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var a = (\n            <div>\n            {/* comment 1 */\n            /* comment 2 */}\n            </div>\n        )",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var a = (\n            <div>\n            {/*\n              * comment 1\n              */\n             /*\n              * comment 2\n              */}\n            </div>\n        )",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var a = (\n            <div>\n            {/*\n               multi\n               line\n               comment\n            */}\n            </div>\n        )",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import(/* webpackChunkName: \"my-chunk-name\" */ './locale/en');",
+   "options": [
+    {
+     "ignorePattern": "(?:webpackChunkName):\\s.+"
+    }
+   ],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = 2; // Note: This comment is legal.",
+   "options": [
+    {
+     "ignorePattern": "Note: "
+    }
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "var a = 1; /*A block comment inline after code*/",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-inline-comments",
+     "fatal": false,
+     "message": "Unexpected comment inline with code.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 49,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "/*A block comment inline before code*/ var a = 2;",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-inline-comments",
+     "fatal": false,
+     "message": "Unexpected comment inline with code.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "/* something */ var a = 2;",
+   "options": [
+    {
+     "ignorePattern": "otherthing"
+    }
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-inline-comments",
+     "fatal": false,
+     "message": "Unexpected comment inline with code.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = 3; //A comment inline with code",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-inline-comments",
+     "fatal": false,
+     "message": "Unexpected comment inline with code.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = 3; // someday use eslint-disable-line here",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-inline-comments",
+     "fatal": false,
+     "message": "Unexpected comment inline with code.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 51,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = 3; // other line comment",
+   "options": [
+    {
+     "ignorePattern": "something"
+    }
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-inline-comments",
+     "fatal": false,
+     "message": "Unexpected comment inline with code.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = 4;\n/**A\n * block\n * comment\n * inline\n * between\n * code*/ var foo = a;",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-inline-comments",
+     "fatal": false,
+     "message": "Unexpected comment inline with code.",
+     "line": 2,
+     "column": 1,
+     "endLine": 7,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = \n{/**/}",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-inline-comments",
+     "fatal": false,
+     "message": "Unexpected comment inline with code.",
+     "line": 2,
+     "column": 2,
+     "endLine": 2,
+     "endColumn": 6,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = (\n                <div>{/* comment */}</div>\n            )",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-inline-comments",
+     "fatal": false,
+     "message": "Unexpected comment inline with code.",
+     "line": 2,
+     "column": 23,
+     "endLine": 2,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = (\n                <div>{// comment\n                }\n                </div>\n            )",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-inline-comments",
+     "fatal": false,
+     "message": "Unexpected comment inline with code.",
+     "line": 2,
+     "column": 23,
+     "endLine": 2,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = (\n                <div>{/* comment */\n                }\n                </div>\n            )",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-inline-comments",
+     "fatal": false,
+     "message": "Unexpected comment inline with code.",
+     "line": 2,
+     "column": 23,
+     "endLine": 2,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = (\n                <div>{/*\n                       * comment\n                       */\n                }\n                </div>\n            )",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-inline-comments",
+     "fatal": false,
+     "message": "Unexpected comment inline with code.",
+     "line": 2,
+     "column": 23,
+     "endLine": 4,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = (\n                <div>{/*\n                       * comment\n                       */}\n                </div>\n            )",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-inline-comments",
+     "fatal": false,
+     "message": "Unexpected comment inline with code.",
+     "line": 2,
+     "column": 23,
+     "endLine": 4,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = (\n                <div>{/*\n                       * comment\n                       */}</div>\n            )",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-inline-comments",
+     "fatal": false,
+     "message": "Unexpected comment inline with code.",
+     "line": 2,
+     "column": 23,
+     "endLine": 4,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = (\n                <div>\n                {/*\n                  * comment\n                  */}</div>\n            )",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-inline-comments",
+     "fatal": false,
+     "message": "Unexpected comment inline with code.",
+     "line": 3,
+     "column": 18,
+     "endLine": 5,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = (\n                <div>\n                {\n                 /*\n                  * comment\n                  */}</div>\n            )",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-inline-comments",
+     "fatal": false,
+     "message": "Unexpected comment inline with code.",
+     "line": 4,
+     "column": 18,
+     "endLine": 6,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = (\n                <div>\n                {\n                /* comment */}</div>\n            )",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-inline-comments",
+     "fatal": false,
+     "message": "Unexpected comment inline with code.",
+     "line": 4,
+     "column": 17,
+     "endLine": 4,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = (\n                <div>\n                {b/* comment */}\n                </div>\n            )",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-inline-comments",
+     "fatal": false,
+     "message": "Unexpected comment inline with code.",
+     "line": 3,
+     "column": 19,
+     "endLine": 3,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = (\n                <div>\n                {/* comment */b}\n                </div>\n            )",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-inline-comments",
+     "fatal": false,
+     "message": "Unexpected comment inline with code.",
+     "line": 3,
+     "column": 18,
+     "endLine": 3,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = (\n                <div>\n                {// comment\n                    b\n                }\n                </div>\n            )",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-inline-comments",
+     "fatal": false,
+     "message": "Unexpected comment inline with code.",
+     "line": 3,
+     "column": 18,
+     "endLine": 3,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = (\n                <div>\n                {/* comment */\n                    b\n                }\n                </div>\n            )",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-inline-comments",
+     "fatal": false,
+     "message": "Unexpected comment inline with code.",
+     "line": 3,
+     "column": 18,
+     "endLine": 3,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = (\n                <div>\n                {/*\n                  * comment\n                  */\n                    b\n                }\n                </div>\n            )",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-inline-comments",
+     "fatal": false,
+     "message": "Unexpected comment inline with code.",
+     "line": 3,
+     "column": 18,
+     "endLine": 5,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = (\n                <div>\n                {\n                    b// comment\n                }\n                </div>\n            )",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-inline-comments",
+     "fatal": false,
+     "message": "Unexpected comment inline with code.",
+     "line": 4,
+     "column": 22,
+     "endLine": 4,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = (\n                <div>\n                {\n                    /* comment */b\n                }\n                </div>\n            )",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-inline-comments",
+     "fatal": false,
+     "message": "Unexpected comment inline with code.",
+     "line": 4,
+     "column": 21,
+     "endLine": 4,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = (\n                <div>\n                {\n                    b/* comment */\n                }\n                </div>\n            )",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-inline-comments",
+     "fatal": false,
+     "message": "Unexpected comment inline with code.",
+     "line": 4,
+     "column": 22,
+     "endLine": 4,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = (\n                <div>\n                {\n                    b\n                /*\n                 * comment\n                 */}\n                </div>\n            )",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-inline-comments",
+     "fatal": false,
+     "message": "Unexpected comment inline with code.",
+     "line": 5,
+     "column": 17,
+     "endLine": 7,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = (\n                <div>\n                {\n                    b\n                /* comment */}\n                </div>\n            )",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-inline-comments",
+     "fatal": false,
+     "message": "Unexpected comment inline with code.",
+     "line": 5,
+     "column": 17,
+     "endLine": 5,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = (\n                <div>\n                {\n                    { /* this is an empty object literal, not braces for js code! */ }\n                }\n                </div>\n            )",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-inline-comments",
+     "fatal": false,
+     "message": "Unexpected comment inline with code.",
+     "line": 4,
+     "column": 23,
+     "endLine": 4,
+     "endColumn": 85,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = (\n                <div>\n                {\n                    {// comment\n                    }\n                }\n                </div>\n            )",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-inline-comments",
+     "fatal": false,
+     "message": "Unexpected comment inline with code.",
+     "line": 4,
+     "column": 22,
+     "endLine": 4,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = (\n                <div>\n                {\n                    {\n                    /* comment */}\n                }\n                </div>\n            )",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-inline-comments",
+     "fatal": false,
+     "message": "Unexpected comment inline with code.",
+     "line": 5,
+     "column": 21,
+     "endLine": 5,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = (\n                <div>\n                { /* two comments on the same line... */ /* ...are not allowed, same as with a non-JSX code */}\n                </div>\n            )",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-inline-comments",
+     "fatal": false,
+     "message": "Unexpected comment inline with code.",
+     "line": 3,
+     "column": 19,
+     "endLine": 3,
+     "endColumn": 57,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-inline-comments",
+     "fatal": false,
+     "message": "Unexpected comment inline with code.",
+     "line": 3,
+     "column": 58,
+     "endLine": 3,
+     "endColumn": 111,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = (\n                <div>\n                {\n                    /* overlapping\n                    */ /*\n                       lines */\n                }\n                </div>\n            )",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": true,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-inline-comments",
+     "fatal": false,
+     "message": "Unexpected comment inline with code.",
+     "line": 4,
+     "column": 21,
+     "endLine": 5,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-inline-comments",
+     "fatal": false,
+     "message": "Unexpected comment inline with code.",
+     "line": 5,
+     "column": 24,
+     "endLine": 6,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "rule": "jest/no-jasmine-globals",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "const spyOn = 1; spyOn(a);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "jasmine.DEFAULT_TIMEOUT_INTERVAL = 1e21; jasmine.DEFAULT_TIMEOUT_INTERVAL = 'x'; jasmine.DEFAULT_TIMEOUT_INTERVAL = /a/g; jasmine.other = 1; jasmine.any(Object); jasmine.foo();",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-jasmine-globals",
+     "fatal": false,
+     "message": "Illegal usage of jasmine global",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": {
+      "range": [
+       0,
+       39
+      ],
+      "text": "jest.setTimeout(1e+21)"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-jasmine-globals",
+     "fatal": false,
+     "message": "Illegal usage of jasmine global",
+     "line": 1,
+     "column": 42,
+     "endLine": 1,
+     "endColumn": 74,
+     "fix": {
+      "range": [
+       41,
+       79
+      ],
+      "text": "jest.setTimeout(x)"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-jasmine-globals",
+     "fatal": false,
+     "message": "Illegal usage of jasmine global",
+     "line": 1,
+     "column": 82,
+     "endLine": 1,
+     "endColumn": 114,
+     "fix": {
+      "range": [
+       81,
+       120
+      ],
+      "text": "jest.setTimeout(/a/g)"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-jasmine-globals",
+     "fatal": false,
+     "message": "Illegal usage of jasmine global",
+     "line": 1,
+     "column": 123,
+     "endLine": 1,
+     "endColumn": 136,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-jasmine-globals",
+     "fatal": false,
+     "message": "Illegal usage of `jasmine.any`, prefer `expect.any`",
+     "line": 1,
+     "column": 142,
+     "endLine": 1,
+     "endColumn": 161,
+     "fix": {
+      "range": [
+       141,
+       148
+      ],
+      "text": "expect"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-jasmine-globals",
+     "fatal": false,
+     "message": "Illegal usage of jasmine global",
+     "line": 1,
+     "column": 163,
+     "endLine": 1,
+     "endColumn": 176,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

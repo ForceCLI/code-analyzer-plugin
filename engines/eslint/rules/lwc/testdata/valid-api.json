@@ -1,0 +1,494 @@
+{
+ "rule": "@lwc/lwc/valid-api",
+ "skipped": 59,
+ "cases": [
+  {
+   "valid": true,
+   "code": "api();",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { api } from 'lwc';\n        class Foo {\n            @api data\n        }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { api } from 'lwc';\n        class Foo {\n            @api foo\n        }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { api } from 'lwc';\n        class Foo {\n            @api foo = null;\n        }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { api } from 'lwc';\n        class Foo {\n            @api foo = 'bar';\n        }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { api } from 'lwc';\n        class Foo {\n            _foo;\n\n            @api\n            get foo() { return this._foo; }\n            set foo(value) { this._foo = value; }\n        }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { api } from 'lwc';\n        class Foo {\n            _foo;\n\n            get foo() { return this._foo; }\n            @api\n            set foo(value) { this._foo = value; }\n        }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { api } from 'lwc';\n        class Foo {\n            @api foo() {}\n        }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { api } from 'lwc';\n        class Foo {\n            @api onChange() {}\n        }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { api } from 'lwc';\n        class Foo {\n            @api bar_foo() {}\n        }",
+   "options": [
+    {
+     "disallowUnderscoreUppercaseMix": true
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { api } from 'lwc';\n        class Foo {\n            @api barFoo() {}\n        }",
+   "options": [
+    {
+     "disallowUnderscoreUppercaseMix": true
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { api } from 'lwc';\n        class Foo {\n            @api foobar() {}\n        }",
+   "options": [
+    {
+     "disallowUnderscoreUppercaseMix": true
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { api } from 'lwc';\n            class Foo {\n                @api({ param: true })\n                foo;\n            }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/valid-api",
+     "fatal": false,
+     "message": "\"@api\" decorators don't support argument.",
+     "line": 3,
+     "column": 17,
+     "endLine": 3,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { api } from 'lwc';\n            class Foo {\n                @api static foo;\n            }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/valid-api",
+     "fatal": false,
+     "message": "\"@api\" decorators can only be applied to class fields and methods.",
+     "line": 3,
+     "column": 17,
+     "endLine": 3,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { api } from 'lwc';\n            class Foo {\n                @api static foo() {};\n            }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/valid-api",
+     "fatal": false,
+     "message": "\"@api\" decorators can only be applied to class fields and methods.",
+     "line": 3,
+     "column": 17,
+     "endLine": 3,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { api } from 'lwc';\n            class Foo {\n                @api foo = true;\n            }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/valid-api",
+     "fatal": false,
+     "message": "Invalid public property initialization for \"foo\". Boolean public properties should not be initialized to \"true\", consider initializing the property to \"false\".",
+     "line": 3,
+     "column": 28,
+     "endLine": 3,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { api } from 'lwc';\n            class Foo {\n                @api dataFooBar;\n            }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/valid-api",
+     "fatal": false,
+     "message": "Invalid public property name \"dataFooBar\". Properties starting with \"data\" correspond to data-* HTML attributes, which are not allowed.",
+     "line": 3,
+     "column": 22,
+     "endLine": 3,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { api } from 'lwc';\n            class Foo {\n                @api tabindex;\n            }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/valid-api",
+     "fatal": false,
+     "message": "Ambiguous public property \"tabindex\". Consider renaming the property to it's camelCased version \"tabIndex\".",
+     "line": 3,
+     "column": 22,
+     "endLine": 3,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { api } from 'lwc';\n            class Foo {\n                @api maxlength;\n            }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/valid-api",
+     "fatal": false,
+     "message": "Ambiguous public property \"maxlength\". Consider renaming the property to it's camelCased version \"maxLength\".",
+     "line": 3,
+     "column": 22,
+     "endLine": 3,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { api } from 'lwc';\n            class Foo {\n                @api slot;\n            }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/valid-api",
+     "fatal": false,
+     "message": "Invalid public property \"slot\". This property name is a reserved property.",
+     "line": 3,
+     "column": 22,
+     "endLine": 3,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { api } from 'lwc';\n            class Foo {\n                @api part;\n            }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/valid-api",
+     "fatal": false,
+     "message": "Invalid public property \"part\". This property name is a reserved property.",
+     "line": 3,
+     "column": 22,
+     "endLine": 3,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { api } from 'lwc';\n            class Foo {\n                @api dataset;\n            }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/valid-api",
+     "fatal": false,
+     "message": "Invalid public property \"dataset\". This property name is a reserved property.",
+     "line": 3,
+     "column": 22,
+     "endLine": 3,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { api } from 'lwc';\n            class Foo {\n                @api foo = 1;\n                @api foo = 2;\n            }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/valid-api",
+     "fatal": false,
+     "message": "\"foo\" has already been declared as a public property.",
+     "line": 4,
+     "column": 17,
+     "endLine": 4,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { api } from 'lwc';\n            class Foo {\n                _foo;\n\n                @api foo = 1;\n\n                @api\n                get foo() { return this._foo; }\n                set foo(value) { this._foo = value; }\n            }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/valid-api",
+     "fatal": false,
+     "message": "\"foo\" has already been declared as a public property.",
+     "line": 7,
+     "column": 17,
+     "endLine": 8,
+     "endColumn": 48,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { api } from 'lwc';\n            class Foo {\n                @api foo = 1;\n                @api foo() {}\n            }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/valid-api",
+     "fatal": false,
+     "message": "\"foo\" has already been declared as a public property.",
+     "line": 4,
+     "column": 17,
+     "endLine": 4,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { api } from 'lwc';\n        class Foo {\n            @api bar_Foo() {};\n        }",
+   "options": [
+    {
+     "disallowUnderscoreUppercaseMix": true
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/valid-api",
+     "fatal": false,
+     "message": "Avoid using both uppercase and underscores in property names: \"bar_Foo\"",
+     "line": 3,
+     "column": 18,
+     "endLine": 3,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { api } from 'lwc';\n        class Foo {\n            @api _barFoo() {}\n        }",
+   "options": [
+    {
+     "disallowUnderscoreUppercaseMix": true
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/valid-api",
+     "fatal": false,
+     "message": "Avoid using both uppercase and underscores in property names: \"_barFoo\"",
+     "line": 3,
+     "column": 18,
+     "endLine": 3,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { api } from 'lwc';\n        class Foo {\n            @api _barfoO() {}\n        }",
+   "options": [
+    {
+     "disallowUnderscoreUppercaseMix": true
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/valid-api",
+     "fatal": false,
+     "message": "Avoid using both uppercase and underscores in property names: \"_barfoO\"",
+     "line": 3,
+     "column": 18,
+     "endLine": 3,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { api } from 'lwc';\n        class Foo {\n            @api Foo_bar() {}\n        }",
+   "options": [
+    {
+     "disallowUnderscoreUppercaseMix": true
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/valid-api",
+     "fatal": false,
+     "message": "Avoid using both uppercase and underscores in property names: \"Foo_bar\"",
+     "line": 3,
+     "column": 18,
+     "endLine": 3,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { api } from 'lwc';\n        class Foo {\n            @api Foobar_() {}\n        }",
+   "options": [
+    {
+     "disallowUnderscoreUppercaseMix": true
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/valid-api",
+     "fatal": false,
+     "message": "Avoid using both uppercase and underscores in property names: \"Foobar_\"",
+     "line": 3,
+     "column": 18,
+     "endLine": 3,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

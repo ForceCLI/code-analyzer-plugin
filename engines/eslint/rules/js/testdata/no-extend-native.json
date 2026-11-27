@@ -1,0 +1,721 @@
+{
+ "rule": "no-extend-native",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "x.prototype.p = 0",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "x.prototype['p'] = 0",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Object.p = 0",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Object.toString.bind = 0",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Object['toString'].bind = 0",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Object.defineProperty(x, 'p', {value: 0})",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Object.defineProperties(x, {p: {value: 0}})",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "global.Object.prototype.toString = 0",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "this.Object.prototype.toString = 0",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "with(Object) { prototype.p = 0; }",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "o = Object; o.prototype.toString = 0",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "eval('Object.prototype.toString = 0')",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "parseFloat.prototype.x = 1",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Object.prototype.g = 0",
+   "options": [
+    {
+     "exceptions": [
+      "Object"
+     ]
+    }
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "obj[Object.prototype] = 0",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Object.defineProperty()",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Object.defineProperties()",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function foo() { var Object = function() {}; Object.prototype.p = 0 }",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "{ let Object = function() {}; Object.prototype.p = 0 }",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "Object.prototype.p = 0",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extend-native",
+     "fatal": false,
+     "message": "Object prototype is read only, properties should not be added.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "BigInt.prototype.p = 0",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extend-native",
+     "fatal": false,
+     "message": "BigInt prototype is read only, properties should not be added.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "WeakRef.prototype.p = 0",
+   "options": [],
+   "ecmaVersion": 2021,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extend-native",
+     "fatal": false,
+     "message": "WeakRef prototype is read only, properties should not be added.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "FinalizationRegistry.prototype.p = 0",
+   "options": [],
+   "ecmaVersion": 2021,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extend-native",
+     "fatal": false,
+     "message": "FinalizationRegistry prototype is read only, properties should not be added.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "AggregateError.prototype.p = 0",
+   "options": [],
+   "ecmaVersion": 2021,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extend-native",
+     "fatal": false,
+     "message": "AggregateError prototype is read only, properties should not be added.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Function.prototype['p'] = 0",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extend-native",
+     "fatal": false,
+     "message": "Function prototype is read only, properties should not be added.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "String['prototype'].p = 0",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extend-native",
+     "fatal": false,
+     "message": "String prototype is read only, properties should not be added.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Number['prototype']['p'] = 0",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extend-native",
+     "fatal": false,
+     "message": "Number prototype is read only, properties should not be added.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Object.defineProperty(Array.prototype, 'p', {value: 0})",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extend-native",
+     "fatal": false,
+     "message": "Array prototype is read only, properties should not be added.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 56,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Object.defineProperties(Array.prototype, {p: {value: 0}})",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extend-native",
+     "fatal": false,
+     "message": "Array prototype is read only, properties should not be added.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 58,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Object.defineProperties(Array.prototype, {p: {value: 0}, q: {value: 0}})",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extend-native",
+     "fatal": false,
+     "message": "Array prototype is read only, properties should not be added.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 73,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Number['prototype']['p'] = 0",
+   "options": [
+    {
+     "exceptions": [
+      "Object"
+     ]
+    }
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extend-native",
+     "fatal": false,
+     "message": "Number prototype is read only, properties should not be added.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Object.prototype.p = 0; Object.prototype.q = 0",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extend-native",
+     "fatal": false,
+     "message": "Object prototype is read only, properties should not be added.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "no-extend-native",
+     "fatal": false,
+     "message": "Object prototype is read only, properties should not be added.",
+     "line": 1,
+     "column": 25,
+     "endLine": 1,
+     "endColumn": 47,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function foo() { Object.prototype.p = 0 }",
+   "options": [],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extend-native",
+     "fatal": false,
+     "message": "Object prototype is read only, properties should not be added.",
+     "line": 1,
+     "column": 18,
+     "endLine": 1,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "(Object?.prototype).p = 0",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extend-native",
+     "fatal": false,
+     "message": "Object prototype is read only, properties should not be added.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Object.defineProperty(Object?.prototype, 'p', { value: 0 })",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extend-native",
+     "fatal": false,
+     "message": "Object prototype is read only, properties should not be added.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 60,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Object?.defineProperty(Object.prototype, 'p', { value: 0 })",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extend-native",
+     "fatal": false,
+     "message": "Object prototype is read only, properties should not be added.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 60,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "(Object?.defineProperty)(Object.prototype, 'p', { value: 0 })",
+   "options": [],
+   "ecmaVersion": 2020,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extend-native",
+     "fatal": false,
+     "message": "Object prototype is read only, properties should not be added.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 62,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Array.prototype.p &&= 0",
+   "options": [],
+   "ecmaVersion": 2021,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extend-native",
+     "fatal": false,
+     "message": "Array prototype is read only, properties should not be added.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Array.prototype.p ||= 0",
+   "options": [],
+   "ecmaVersion": 2021,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extend-native",
+     "fatal": false,
+     "message": "Array prototype is read only, properties should not be added.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Array.prototype.p ??= 0",
+   "options": [],
+   "ecmaVersion": 2021,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-extend-native",
+     "fatal": false,
+     "message": "Array prototype is read only, properties should not be added.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

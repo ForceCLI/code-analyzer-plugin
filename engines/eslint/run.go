@@ -505,6 +505,10 @@ func ruleErrorMessage(err error) string {
 		switch re.Cause.(type) {
 		case linter.TypeError:
 			name = "TypeError"
+		case linter.RangeError:
+			name = "RangeError"
+		case linter.SyntaxError:
+			name = "SyntaxError"
 		}
 	}
 	return getMessage("ESLintThrewException", "ESLint.lintFiles", engineapi.Indent(fmt.Sprintf("%s: %s", name, text), "  | "))

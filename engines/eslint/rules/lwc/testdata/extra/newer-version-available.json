@@ -1,0 +1,147 @@
+{
+ "rule": "@lwc/lwc/newer-version-available",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import foo from 'lightning/graphql';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { 'refreshGraphQL' as r, gql } from 'lightning/uiGraphQLApi';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/newer-version-available",
+     "fatal": false,
+     "message": "A newer version is available: use \"lightning/graphql\" instead of \"lightning/uiGraphQLApi\" for non Mobile-Offline use cases.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 69,
+     "fix": {
+      "range": [
+       43,
+       67
+      ],
+      "text": "'lightning/graphql'"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import * as api from 'lightning/uiGraphQLApi';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/newer-version-available",
+     "fatal": false,
+     "message": "A newer version is available: use \"lightning/graphql\" instead of \"lightning/uiGraphQLApi\" for non Mobile-Offline use cases.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 47,
+     "fix": {
+      "range": [
+       21,
+       45
+      ],
+      "text": "'lightning/graphql'"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import x from 'toString';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "error": "Missing `message` property in report() call; add a message that describes the linting problem.",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { a, b } from 'old';",
+   "options": [
+    {
+     "modulesWithNewerVersions": {
+      "old": {
+       "replacement": "new",
+       "message": "Use new.",
+       "removedExports": [
+        "a"
+       ]
+      }
+     }
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/newer-version-available",
+     "fatal": false,
+     "message": "Use new.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/newer-version-available",
+     "fatal": false,
+     "message": "\"a\" is not available in new. This API has been removed.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { b } from 'old';",
+   "options": [
+    {
+     "modulesWithNewerVersions": {
+      "old": {
+       "replacement": "",
+       "message": "Use new."
+      }
+     }
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/newer-version-available",
+     "fatal": false,
+     "message": "Use new.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,188 @@
+{
+ "rule": "@lwc/lwc-platform/no-restricted-namespaces",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import a from 'c/foo';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import a from './forcegen/x';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import a from '../forcegen/x';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import a from 'forcegen';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import(`forcegen/${x}`);",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import(a);",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import a from 'forcegen/x';",
+   "options": [
+    {
+     "namespaces": [
+      "other"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import a from 'forcegen/x';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/no-restricted-namespaces",
+     "fatal": false,
+     "message": "Cannot import or export from the 'forcegen' namespace.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export * from 'forcegen/x'; export { a } from 'forcegen/a/b';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/no-restricted-namespaces",
+     "fatal": false,
+     "message": "Cannot import or export from the 'forcegen' namespace.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc-platform/no-restricted-namespaces",
+     "fatal": false,
+     "message": "Cannot import or export from the 'forcegen' namespace.",
+     "line": 1,
+     "column": 29,
+     "endLine": 1,
+     "endColumn": 62,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import('forcegen/x'); import(`forcegen/y`);",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/no-restricted-namespaces",
+     "fatal": false,
+     "message": "Cannot import or export from the 'forcegen' namespace.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc-platform/no-restricted-namespaces",
+     "fatal": false,
+     "message": "Cannot import or export from the 'forcegen' namespace.",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import a from '/x'; import b from 'ns/y';",
+   "options": [
+    {
+     "namespaces": [
+      "",
+      "ns"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/no-restricted-namespaces",
+     "fatal": false,
+     "message": "Cannot import or export from the '' namespace.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc-platform/no-restricted-namespaces",
+     "fatal": false,
+     "message": "Cannot import or export from the 'ns' namespace.",
+     "line": 1,
+     "column": 21,
+     "endLine": 1,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

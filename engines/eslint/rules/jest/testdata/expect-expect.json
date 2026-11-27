@@ -1,0 +1,705 @@
+{
+ "rule": "jest/expect-expect",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "it.todo(\"will test something eventually\")",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test.todo(\"will test something eventually\")",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "['x']();",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it(\"should pass\", () => expect(true).toBeDefined())",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test(\"should pass\", () => expect(true).toBeDefined())",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it(\"should pass\", () => somePromise().then(() => expect(true).toBeDefined()))",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it(\"should pass\", myTest); function myTest() { expect(true).toBeDefined() }",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('should pass', () => {\n  expect(true).toBeDefined();\n  foo(true).toBe(true);\n});",
+   "options": [
+    {
+     "assertFunctionNames": [
+      "expect",
+      "foo"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it(\"should return undefined\",() => expectSaga(mySaga).returns());",
+   "options": [
+    {
+     "assertFunctionNames": [
+      "expectSaga"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('verifies expect method call', () => expect$(123));",
+   "options": [
+    {
+     "assertFunctionNames": [
+      "expect\\$"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('verifies expect method call', () => new Foo().expect(123));",
+   "options": [
+    {
+     "assertFunctionNames": [
+      "Foo.expect"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('verifies deep expect method call', () => {\n  tester.foo().expect(123);\n});",
+   "options": [
+    {
+     "assertFunctionNames": [
+      "tester.foo.expect"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('verifies chained expect method call', () => {\n  tester\n    .foo()\n    .bar()\n    .expect(456);\n});",
+   "options": [
+    {
+     "assertFunctionNames": [
+      "tester.foo.bar.expect"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test(\"verifies the function call\", () => {\n  td.verify(someFunctionCall())\n})",
+   "options": [
+    {
+     "assertFunctionNames": [
+      "td.verify"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it(\"should pass\", () => expect(true).toBeDefined())",
+   "options": [
+    {}
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "theoretically('the number {input} is correctly translated to string', theories, theory => {\n  const output = NumberToLongString(theory.input);\n  expect(output).toBe(theory.expected);\n})",
+   "options": [
+    {
+     "additionalTestBlockFunctions": [
+      "theoretically"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "it(\"should fail\", () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/expect-expect",
+     "fatal": false,
+     "message": "Test has no assertions",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it(\"should fail\", myTest); function myTest() {}",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/expect-expect",
+     "fatal": false,
+     "message": "Test has no assertions",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test(\"should fail\", () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/expect-expect",
+     "fatal": false,
+     "message": "Test has no assertions",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test.skip(\"should fail\", () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/expect-expect",
+     "fatal": false,
+     "message": "Test has no assertions",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "afterEach(() => {});",
+   "options": [
+    {
+     "additionalTestBlockFunctions": [
+      "afterEach"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/expect-expect",
+     "fatal": false,
+     "message": "Test has no assertions",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "theoretically('the number {input} is correctly translated to string', theories, theory => {\n  const output = NumberToLongString(theory.input);\n})",
+   "options": [
+    {
+     "additionalTestBlockFunctions": [
+      "theoretically"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/expect-expect",
+     "fatal": false,
+     "message": "Test has no assertions",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it(\"should fail\", () => { somePromise.then(() => {}); });",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/expect-expect",
+     "fatal": false,
+     "message": "Test has no assertions",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test(\"should fail\", () => { foo(true).toBe(true); })",
+   "options": [
+    {
+     "assertFunctionNames": [
+      "expect"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/expect-expect",
+     "fatal": false,
+     "message": "Test has no assertions",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it(\"should also fail\",() => expectSaga(mySaga).returns());",
+   "options": [
+    {
+     "assertFunctionNames": [
+      "expect"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/expect-expect",
+     "fatal": false,
+     "message": "Test has no assertions",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "test('should pass *', () => expect404ToBeLoaded());",
+   "options": [
+    {
+     "assertFunctionNames": [
+      "expect*"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('should pass *', () => expect.toHaveStatus404());",
+   "options": [
+    {
+     "assertFunctionNames": [
+      "expect.**"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('should pass', () => tester.foo().expect(123));",
+   "options": [
+    {
+     "assertFunctionNames": [
+      "tester.*.expect"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('should pass **', () => tester.foo().expect(123));",
+   "options": [
+    {
+     "assertFunctionNames": [
+      "**"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('should pass *', () => tester.foo().expect(123));",
+   "options": [
+    {
+     "assertFunctionNames": [
+      "*"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('should pass', () => tester.foo().expect(123));",
+   "options": [
+    {
+     "assertFunctionNames": [
+      "tester.**"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('should pass', () => tester.foo().expect(123));",
+   "options": [
+    {
+     "assertFunctionNames": [
+      "tester.*"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('should pass', () => tester.foo().bar().expectIt(456));",
+   "options": [
+    {
+     "assertFunctionNames": [
+      "tester.**.expect*"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('should pass', () => request.get().foo().expect(456));",
+   "options": [
+    {
+     "assertFunctionNames": [
+      "request.**.expect"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('should pass', () => request.get().foo().expect(456));",
+   "options": [
+    {
+     "assertFunctionNames": [
+      "request.**.e*e*t"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "test('should fail', () => request.get().foo().expect(456));",
+   "options": [
+    {
+     "assertFunctionNames": [
+      "request.*.expect"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/expect-expect",
+     "fatal": false,
+     "message": "Test has no assertions",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('should fail', () => request.get().foo().bar().expect(456));",
+   "options": [
+    {
+     "assertFunctionNames": [
+      "request.foo**.expect"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/expect-expect",
+     "fatal": false,
+     "message": "Test has no assertions",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('should fail', () => tester.request(123));",
+   "options": [
+    {
+     "assertFunctionNames": [
+      "request.*"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/expect-expect",
+     "fatal": false,
+     "message": "Test has no assertions",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('should fail', () => request(123));",
+   "options": [
+    {
+     "assertFunctionNames": [
+      "request.*"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/expect-expect",
+     "fatal": false,
+     "message": "Test has no assertions",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('should fail', () => request(123));",
+   "options": [
+    {
+     "assertFunctionNames": [
+      "request.**"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/expect-expect",
+     "fatal": false,
+     "message": "Test has no assertions",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "import { test } from '@jest/globals';\n\ntest('should pass', () => {\n  expect(true).toBeDefined();\n  foo(true).toBe(true);\n});",
+   "options": [
+    {
+     "assertFunctionNames": [
+      "expect",
+      "foo"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { test as checkThat } from '@jest/globals';\n\ncheckThat('this passes', () => {\n  expect(true).toBeDefined();\n  foo(true).toBe(true);\n});",
+   "options": [
+    {
+     "assertFunctionNames": [
+      "expect",
+      "foo"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const { test } = require('@jest/globals');\n\ntest('verifies chained expect method call', () => {\n  tester\n    .foo()\n    .bar()\n    .expect(456);\n});",
+   "options": [
+    {
+     "assertFunctionNames": [
+      "tester.foo.bar.expect"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { test as checkThat } from '@jest/globals';\n\ncheckThat('this passes', () => {\n  // ...\n});",
+   "options": [
+    {
+     "assertFunctionNames": [
+      "expect",
+      "foo"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/expect-expect",
+     "fatal": false,
+     "message": "Test has no assertions",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { test as checkThat } from '@jest/globals';\n\ncheckThat.skip('this passes', () => {\n  // ...\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/expect-expect",
+     "fatal": false,
+     "message": "Test has no assertions",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}
