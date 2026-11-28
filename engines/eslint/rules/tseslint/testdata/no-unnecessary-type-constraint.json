@@ -1,0 +1,1113 @@
+{
+ "rule": "@typescript-eslint/no-unnecessary-type-constraint",
+ "skipped": 0,
+ "skippedReasons": {},
+ "cases": [
+  {
+   "valid": true,
+   "code": "function data() {}",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function data<T>() {}",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function data<T, U>() {}",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function data<T extends number>() {}",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function data<T extends number | string>() {}",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function data<T extends any | number>() {}",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype TODO = any;\nfunction data<T extends TODO>() {}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const data = () => {};",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const data = <T,>() => {};",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const data = <T, U>() => {};",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const data = <T extends number>() => {};",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const data = <T extends number | string>() => {};",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "function data<T extends any>() {}",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-constraint",
+     "fatal": false,
+     "message": "Constraining the generic type `T` to `any` does nothing and is unnecessary.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the unnecessary `any` constraint.",
+       "fix": {
+        "range": [
+         15,
+         27
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function data<T extends any, U>() {}",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-constraint",
+     "fatal": false,
+     "message": "Constraining the generic type `T` to `any` does nothing and is unnecessary.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the unnecessary `any` constraint.",
+       "fix": {
+        "range": [
+         15,
+         27
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function data<T, U extends any>() {}",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-constraint",
+     "fatal": false,
+     "message": "Constraining the generic type `U` to `any` does nothing and is unnecessary.",
+     "line": 1,
+     "column": 18,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the unnecessary `any` constraint.",
+       "fix": {
+        "range": [
+         18,
+         30
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function data<T extends any, U extends T>() {}",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-constraint",
+     "fatal": false,
+     "message": "Constraining the generic type `T` to `any` does nothing and is unnecessary.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the unnecessary `any` constraint.",
+       "fix": {
+        "range": [
+         15,
+         27
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const data = <T extends any>() => {};",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "react.tsx",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-constraint",
+     "fatal": false,
+     "message": "Constraining the generic type `T` to `any` does nothing and is unnecessary.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the unnecessary `any` constraint.",
+       "fix": {
+        "range": [
+         15,
+         27
+        ],
+        "text": ","
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const data = <T extends any>() => {};",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.mts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-constraint",
+     "fatal": false,
+     "message": "Constraining the generic type `T` to `any` does nothing and is unnecessary.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the unnecessary `any` constraint.",
+       "fix": {
+        "range": [
+         15,
+         27
+        ],
+        "text": ","
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const data = <T extends any>() => {};",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.cts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-constraint",
+     "fatal": false,
+     "message": "Constraining the generic type `T` to `any` does nothing and is unnecessary.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the unnecessary `any` constraint.",
+       "fix": {
+        "range": [
+         15,
+         27
+        ],
+        "text": ","
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const data = <T extends any,>() => {};",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "react.tsx",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-constraint",
+     "fatal": false,
+     "message": "Constraining the generic type `T` to `any` does nothing and is unnecessary.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the unnecessary `any` constraint.",
+       "fix": {
+        "range": [
+         15,
+         27
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const data = <T extends any, >() => {};",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "react.tsx",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-constraint",
+     "fatal": false,
+     "message": "Constraining the generic type `T` to `any` does nothing and is unnecessary.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the unnecessary `any` constraint.",
+       "fix": {
+        "range": [
+         15,
+         27
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const data = <T extends any ,>() => {};",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "react.tsx",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-constraint",
+     "fatal": false,
+     "message": "Constraining the generic type `T` to `any` does nothing and is unnecessary.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the unnecessary `any` constraint.",
+       "fix": {
+        "range": [
+         15,
+         27
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const data = <T extends any , >() => {};",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "react.tsx",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-constraint",
+     "fatal": false,
+     "message": "Constraining the generic type `T` to `any` does nothing and is unnecessary.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the unnecessary `any` constraint.",
+       "fix": {
+        "range": [
+         15,
+         27
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const data = <T extends any = unknown>() => {};",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "react.tsx",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-constraint",
+     "fatal": false,
+     "message": "Constraining the generic type `T` to `any` does nothing and is unnecessary.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the unnecessary `any` constraint.",
+       "fix": {
+        "range": [
+         15,
+         27
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const data = <T extends any, U extends any>() => {};",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "react.tsx",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-constraint",
+     "fatal": false,
+     "message": "Constraining the generic type `T` to `any` does nothing and is unnecessary.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the unnecessary `any` constraint.",
+       "fix": {
+        "range": [
+         15,
+         27
+        ],
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-constraint",
+     "fatal": false,
+     "message": "Constraining the generic type `U` to `any` does nothing and is unnecessary.",
+     "line": 1,
+     "column": 30,
+     "endLine": 1,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the unnecessary `any` constraint.",
+       "fix": {
+        "range": [
+         30,
+         42
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function data<T extends unknown>() {}",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-constraint",
+     "fatal": false,
+     "message": "Constraining the generic type `T` to `unknown` does nothing and is unnecessary.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the unnecessary `unknown` constraint.",
+       "fix": {
+        "range": [
+         15,
+         31
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const data = <T extends any>() => {};",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-constraint",
+     "fatal": false,
+     "message": "Constraining the generic type `T` to `any` does nothing and is unnecessary.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the unnecessary `any` constraint.",
+       "fix": {
+        "range": [
+         15,
+         27
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const data = <T extends unknown>() => {};",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-constraint",
+     "fatal": false,
+     "message": "Constraining the generic type `T` to `unknown` does nothing and is unnecessary.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the unnecessary `unknown` constraint.",
+       "fix": {
+        "range": [
+         15,
+         31
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class Data<T extends unknown> {}",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-constraint",
+     "fatal": false,
+     "message": "Constraining the generic type `T` to `unknown` does nothing and is unnecessary.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the unnecessary `unknown` constraint.",
+       "fix": {
+        "range": [
+         12,
+         28
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const Data = class<T extends unknown> {};",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-constraint",
+     "fatal": false,
+     "message": "Constraining the generic type `T` to `unknown` does nothing and is unnecessary.",
+     "line": 1,
+     "column": 20,
+     "endLine": 1,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the unnecessary `unknown` constraint.",
+       "fix": {
+        "range": [
+         20,
+         36
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Data {\n  member<T extends unknown>() {}\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-constraint",
+     "fatal": false,
+     "message": "Constraining the generic type `T` to `unknown` does nothing and is unnecessary.",
+     "line": 3,
+     "column": 10,
+     "endLine": 3,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the unnecessary `unknown` constraint.",
+       "fix": {
+        "range": [
+         24,
+         40
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst Data = class {\n  member<T extends unknown>() {}\n};\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-constraint",
+     "fatal": false,
+     "message": "Constraining the generic type `T` to `unknown` does nothing and is unnecessary.",
+     "line": 3,
+     "column": 10,
+     "endLine": 3,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the unnecessary `unknown` constraint.",
+       "fix": {
+        "range": [
+         32,
+         48
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "interface Data<T extends unknown> {}",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-constraint",
+     "fatal": false,
+     "message": "Constraining the generic type `T` to `unknown` does nothing and is unnecessary.",
+     "line": 1,
+     "column": 16,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the unnecessary `unknown` constraint.",
+       "fix": {
+        "range": [
+         16,
+         32
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "type Data<T extends unknown> = {};",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-constraint",
+     "fatal": false,
+     "message": "Constraining the generic type `T` to `unknown` does nothing and is unnecessary.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the unnecessary `unknown` constraint.",
+       "fix": {
+        "range": [
+         11,
+         27
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

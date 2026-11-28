@@ -1,0 +1,136 @@
+[
+ {
+  "file": "extra/rules-of-hooks.json",
+  "code": "throw x; useFoo();",
+  "difference": "upstream throws reading the reachable property of the missing current segment of a hook call in unreachable code at the top level; the port skips the hook, as it skips hooks of unreachable segments",
+  "messages": []
+ },
+ {
+  "file": "extra/rules-of-hooks.json",
+  "code": "function useA() { return; useFoo(); }\nthrow x;\nuseBar();",
+  "difference": "upstream throws reading the reachable property of the missing current segment of a hook call in unreachable code at the top level; the port skips the hook, as it skips hooks of unreachable segments",
+  "messages": []
+ },
+ {
+  "file": "extra/rules-of-hooks.json",
+  "code": "useFoo();\nthrow x;\nuseBar();",
+  "difference": "upstream throws reading the reachable property of the missing current segment of a hook call in unreachable code at the top level; the port skips that hook and reports the reachable one",
+  "messages": [
+   {
+    "ruleId": "react-hooks/rules-of-hooks",
+    "fatal": false,
+    "message": "React Hook \"useFoo\" cannot be called at the top level. React Hooks must be called in a React function component or a custom React Hook function.",
+    "line": 1,
+    "column": 1,
+    "endLine": 1,
+    "endColumn": 7,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "extra/exhaustive-deps.json",
+  "code": "function C({a}) { useEffect(() => { a?.b; }, [a?.b!]); }",
+  "difference": "upstream throws reading the type of the missing object of a non-null assertion in an optional chain in the dependency array; the port reports the element as a complex expression, as for other elements it cannot analyze, and reports the dependency it uses as missing",
+  "messages": [
+   {
+    "ruleId": "react-hooks/exhaustive-deps",
+    "fatal": false,
+    "message": "React Hook useEffect has a missing dependency: 'a?.b'. Either include it or remove the dependency array.",
+    "line": 1,
+    "column": 46,
+    "endLine": 1,
+    "endColumn": 53,
+    "fix": null,
+    "suggestions": [
+     {
+      "desc": "Update the dependencies array to be: [a?.b]",
+      "fix": {
+       "range": [
+        45,
+        52
+       ],
+       "text": "[a?.b]"
+      }
+     }
+    ]
+   },
+   {
+    "ruleId": "react-hooks/exhaustive-deps",
+    "fatal": false,
+    "message": "React Hook useEffect has a complex expression in the dependency array. Extract it to a separate variable so it can be statically checked.",
+    "line": 1,
+    "column": 47,
+    "endLine": 1,
+    "endColumn": 52,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "extra/exhaustive-deps.json",
+  "code": "class X { #b; m(a) { useEffect(() => { a.#b; }, [a]); } }",
+  "difference": "upstream throws on the PrivateIdentifier of a private member of a dependency (analyzePropertyChain); the port ends the dependency path at the private member's object, as it does at a computed member",
+  "messages": []
+ },
+ {
+  "file": "extra/exhaustive-deps.json",
+  "code": "class X { #b; m(a) { useEffect(() => { a.#b; }, []); } }",
+  "difference": "upstream throws on the PrivateIdentifier of a private member of a dependency (analyzePropertyChain); the port ends the dependency path at the private member's object, as it does at a computed member",
+  "messages": [
+   {
+    "ruleId": "react-hooks/exhaustive-deps",
+    "fatal": false,
+    "message": "React Hook useEffect has a missing dependency: 'a'. Either include it or remove the dependency array.",
+    "line": 1,
+    "column": 49,
+    "endLine": 1,
+    "endColumn": 51,
+    "fix": null,
+    "suggestions": [
+     {
+      "desc": "Update the dependencies array to be: [a]",
+      "fix": {
+       "range": [
+        48,
+        50
+       ],
+       "text": "[a]"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "file": "extra/exhaustive-deps.json",
+  "code": "class X { #b; m(a) { useEffect(() => { a.c.#b; }, []); } }",
+  "difference": "upstream throws on the PrivateIdentifier of a private member of a dependency (analyzePropertyChain); the port ends the dependency path at the private member's object, as it does at a computed member",
+  "messages": [
+   {
+    "ruleId": "react-hooks/exhaustive-deps",
+    "fatal": false,
+    "message": "React Hook useEffect has a missing dependency: 'a.c'. Either include it or remove the dependency array.",
+    "line": 1,
+    "column": 51,
+    "endLine": 1,
+    "endColumn": 53,
+    "fix": null,
+    "suggestions": [
+     {
+      "desc": "Update the dependencies array to be: [a.c]",
+      "fix": {
+       "range": [
+        50,
+        52
+       ],
+       "text": "[a.c]"
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

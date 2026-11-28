@@ -1,0 +1,230 @@
+{
+ "rule": "react/no-find-dom-node",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "\n        var Hello = function() {};\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = function() {};\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return <div>Hello</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return <div>Hello</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          componentDidMount: function() {\n            someNonMemberFunction(arg);\n            this.someFunc = React.findDOMNode;\n          },\n          render: function() {\n            return <div>Hello</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          componentDidMount: function() {\n            someNonMemberFunction(arg);\n            this.someFunc = React.findDOMNode;\n          },\n          render: function() {\n            return <div>Hello</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          componentDidMount: function() {\n            React.someFunc(this);\n          },\n          render: function() {\n            return <div>Hello</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          componentDidMount: function() {\n            React.someFunc(this);\n          },\n          render: function() {\n            return <div>Hello</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          componentDidMount: function() {\n            React.findDOMNode(this).scrollIntoView();\n          },\n          render: function() {\n            return <div>Hello</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-find-dom-node",
+     "fatal": false,
+     "message": "Do not use findDOMNode. It doesn’t work with function components and is deprecated in StrictMode. See https://reactjs.org/docs/react-dom.html#finddomnode",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          componentDidMount: function() {\n            React.findDOMNode(this).scrollIntoView();\n          },\n          render: function() {\n            return <div>Hello</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-find-dom-node",
+     "fatal": false,
+     "message": "Do not use findDOMNode. It doesn’t work with function components and is deprecated in StrictMode. See https://reactjs.org/docs/react-dom.html#finddomnode",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          componentDidMount: function() {\n            ReactDOM.findDOMNode(this).scrollIntoView();\n          },\n          render: function() {\n            return <div>Hello</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-find-dom-node",
+     "fatal": false,
+     "message": "Do not use findDOMNode. It doesn’t work with function components and is deprecated in StrictMode. See https://reactjs.org/docs/react-dom.html#finddomnode",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          componentDidMount: function() {\n            ReactDOM.findDOMNode(this).scrollIntoView();\n          },\n          render: function() {\n            return <div>Hello</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-find-dom-node",
+     "fatal": false,
+     "message": "Do not use findDOMNode. It doesn’t work with function components and is deprecated in StrictMode. See https://reactjs.org/docs/react-dom.html#finddomnode",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class Hello extends Component {\n          componentDidMount() {\n            findDOMNode(this).scrollIntoView();\n          }\n          render() {\n            return <div>Hello</div>;\n          }\n        };\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-find-dom-node",
+     "fatal": false,
+     "message": "Do not use findDOMNode. It doesn’t work with function components and is deprecated in StrictMode. See https://reactjs.org/docs/react-dom.html#finddomnode",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class Hello extends Component {\n          componentDidMount() {\n            findDOMNode(this).scrollIntoView();\n          }\n          render() {\n            return <div>Hello</div>;\n          }\n        };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-find-dom-node",
+     "fatal": false,
+     "message": "Do not use findDOMNode. It doesn’t work with function components and is deprecated in StrictMode. See https://reactjs.org/docs/react-dom.html#finddomnode",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class Hello extends Component {\n          componentDidMount() {\n            this.node = findDOMNode(this);\n          }\n          render() {\n            return <div>Hello</div>;\n          }\n        };\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-find-dom-node",
+     "fatal": false,
+     "message": "Do not use findDOMNode. It doesn’t work with function components and is deprecated in StrictMode. See https://reactjs.org/docs/react-dom.html#finddomnode",
+     "line": 4,
+     "column": 25,
+     "endLine": 4,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class Hello extends Component {\n          componentDidMount() {\n            this.node = findDOMNode(this);\n          }\n          render() {\n            return <div>Hello</div>;\n          }\n        };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-find-dom-node",
+     "fatal": false,
+     "message": "Do not use findDOMNode. It doesn’t work with function components and is deprecated in StrictMode. See https://reactjs.org/docs/react-dom.html#finddomnode",
+     "line": 4,
+     "column": 25,
+     "endLine": 4,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

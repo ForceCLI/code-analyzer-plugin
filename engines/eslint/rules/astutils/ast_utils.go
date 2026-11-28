@@ -100,6 +100,8 @@ func FunctionID(node ast.Node) ast.Node {
 		return n.ID
 	case *ast.ArrowFunctionExpression:
 		return n.ID
+	case *ast.TSDeclareFunction:
+		return n.ID
 	case *ast.ClassDeclaration:
 		return n.ID
 	case *ast.ClassExpression:

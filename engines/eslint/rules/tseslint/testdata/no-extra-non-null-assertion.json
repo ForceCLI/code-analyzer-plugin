@@ -1,0 +1,372 @@
+{
+ "rule": "@typescript-eslint/no-extra-non-null-assertion",
+ "skipped": 0,
+ "skippedReasons": {},
+ "cases": [
+  {
+   "valid": true,
+   "code": "\nconst foo: { bar: number } | null = null;\nconst bar = foo!.bar;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction foo(bar: number | undefined) {\n  const bar: number = bar!;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction foo(bar?: { n: number }) {\n  return bar?.n;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nchecksCounter?.textContent!.trim();\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction foo(key: string | null) {\n  const obj = {};\n  return obj?.[key!];\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\nconst foo: { bar: number } | null = null;\nconst bar = foo!!.bar;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-extra-non-null-assertion",
+     "fatal": false,
+     "message": "Forbidden extra non-null assertion.",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 17,
+     "fix": {
+      "range": [
+       58,
+       59
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo(bar: number | undefined) {\n  const bar: number = bar!!;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-extra-non-null-assertion",
+     "fatal": false,
+     "message": "Forbidden extra non-null assertion.",
+     "line": 3,
+     "column": 23,
+     "endLine": 3,
+     "endColumn": 27,
+     "fix": {
+      "range": [
+       66,
+       67
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo(bar?: { n: number }) {\n  return bar!?.n;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-extra-non-null-assertion",
+     "fatal": false,
+     "message": "Forbidden extra non-null assertion.",
+     "line": 3,
+     "column": 10,
+     "endLine": 3,
+     "endColumn": 14,
+     "fix": {
+      "range": [
+       49,
+       50
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo(bar?: { n: number }) {\n  return bar!?.();\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-extra-non-null-assertion",
+     "fatal": false,
+     "message": "Forbidden extra non-null assertion.",
+     "line": 3,
+     "column": 10,
+     "endLine": 3,
+     "endColumn": 14,
+     "fix": {
+      "range": [
+       49,
+       50
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst foo: { bar: number } | null = null;\nconst bar = (foo!)!.bar;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-extra-non-null-assertion",
+     "fatal": false,
+     "message": "Forbidden extra non-null assertion.",
+     "line": 3,
+     "column": 14,
+     "endLine": 3,
+     "endColumn": 18,
+     "fix": {
+      "range": [
+       59,
+       60
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo(bar?: { n: number }) {\n  return (bar!)?.n;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-extra-non-null-assertion",
+     "fatal": false,
+     "message": "Forbidden extra non-null assertion.",
+     "line": 3,
+     "column": 11,
+     "endLine": 3,
+     "endColumn": 15,
+     "fix": {
+      "range": [
+       50,
+       51
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo(bar?: { n: number }) {\n  return (bar)!?.n;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-extra-non-null-assertion",
+     "fatal": false,
+     "message": "Forbidden extra non-null assertion.",
+     "line": 3,
+     "column": 10,
+     "endLine": 3,
+     "endColumn": 16,
+     "fix": {
+      "range": [
+       51,
+       52
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo(bar?: { n: number }) {\n  return (bar!)?.();\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-extra-non-null-assertion",
+     "fatal": false,
+     "message": "Forbidden extra non-null assertion.",
+     "line": 3,
+     "column": 11,
+     "endLine": 3,
+     "endColumn": 15,
+     "fix": {
+      "range": [
+       50,
+       51
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,823 @@
+{
+ "rule": "react/no-unescaped-entities",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return (\n              <div/>\n            );\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return (\n              <div/>\n            );\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return <div>Here is some text!</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return <div>Here is some text!</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return <div>I&rsquo;ve escaped some entities: &gt; &lt; &amp;</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return <div>I&rsquo;ve escaped some entities: &gt; &lt; &amp;</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return <div>first line is ok\n            so is second\n            and here are some escaped entities: &gt; &lt; &amp;</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return <div>first line is ok\n            so is second\n            and here are some escaped entities: &gt; &lt; &amp;</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return <div>{\">\" + \"<\" + \"&\" + '\"'}</div>;\n          },\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return <div>{\">\" + \"<\" + \"&\" + '\"'}</div>;\n          },\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return <>Here is some text!</>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return <>Here is some text!</>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return <>I&rsquo;ve escaped some entities: &gt; &lt; &amp;</>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return <>I&rsquo;ve escaped some entities: &gt; &lt; &amp;</>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return <>{\">\" + \"<\" + \"&\" + '\"'}</>;\n          },\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return <>{\">\" + \"<\" + \"&\" + '\"'}</>;\n          },\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return <>> babel-eslint</>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unescaped-entities",
+     "fatal": false,
+     "message": "`>` can be escaped with `&gt;`.",
+     "line": 4,
+     "column": 22,
+     "endLine": null,
+     "endColumn": null,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Replace with `&gt;`.",
+       "fix": {
+        "range": [
+         92,
+         106
+        ],
+        "text": "&gt; babel-eslint"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return <>> babel-eslint</>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": null,
+     "fatal": true,
+     "message": "Parsing error: Unexpected token. Did you mean `{'>'}` or `&gt;`?",
+     "line": 4,
+     "column": 21,
+     "endLine": null,
+     "endColumn": null,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return <>first line is ok\n            so is second\n            and here are some bad entities: ></>\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unescaped-entities",
+     "fatal": false,
+     "message": "`>` can be escaped with `&gt;`.",
+     "line": 6,
+     "column": 45,
+     "endLine": null,
+     "endColumn": null,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Replace with `&gt;`.",
+       "fix": {
+        "range": [
+         92,
+         179
+        ],
+        "text": "first line is ok\n            so is second\n            and here are some bad entities: &gt;"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return <>first line is ok\n            so is second\n            and here are some bad entities: ></>\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": null,
+     "fatal": true,
+     "message": "Parsing error: Unexpected token. Did you mean `{'>'}` or `&gt;`?",
+     "line": 6,
+     "column": 44,
+     "endLine": null,
+     "endColumn": null,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return <div>'</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unescaped-entities",
+     "fatal": false,
+     "message": "`'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`.",
+     "line": 4,
+     "column": 25,
+     "endLine": null,
+     "endColumn": null,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Replace with `&apos;`.",
+       "fix": {
+        "range": [
+         95,
+         96
+        ],
+        "text": "&apos;"
+       }
+      },
+      {
+       "desc": "Replace with `&lsquo;`.",
+       "fix": {
+        "range": [
+         95,
+         96
+        ],
+        "text": "&lsquo;"
+       }
+      },
+      {
+       "desc": "Replace with `&#39;`.",
+       "fix": {
+        "range": [
+         95,
+         96
+        ],
+        "text": "&#39;"
+       }
+      },
+      {
+       "desc": "Replace with `&rsquo;`.",
+       "fix": {
+        "range": [
+         95,
+         96
+        ],
+        "text": "&rsquo;"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return <div>'</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unescaped-entities",
+     "fatal": false,
+     "message": "`'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`.",
+     "line": 4,
+     "column": 25,
+     "endLine": null,
+     "endColumn": null,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Replace with `&apos;`.",
+       "fix": {
+        "range": [
+         95,
+         96
+        ],
+        "text": "&apos;"
+       }
+      },
+      {
+       "desc": "Replace with `&lsquo;`.",
+       "fix": {
+        "range": [
+         95,
+         96
+        ],
+        "text": "&lsquo;"
+       }
+      },
+      {
+       "desc": "Replace with `&#39;`.",
+       "fix": {
+        "range": [
+         95,
+         96
+        ],
+        "text": "&#39;"
+       }
+      },
+      {
+       "desc": "Replace with `&rsquo;`.",
+       "fix": {
+        "range": [
+         95,
+         96
+        ],
+        "text": "&rsquo;"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return <>{\"Unbalanced braces - babel-eslint\"}}</>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unescaped-entities",
+     "fatal": false,
+     "message": "`}` can be escaped with `&#125;`.",
+     "line": 4,
+     "column": 58,
+     "endLine": null,
+     "endColumn": null,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Replace with `&#125;`.",
+       "fix": {
+        "range": [
+         128,
+         129
+        ],
+        "text": "&#125;"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return <>{\"Unbalanced braces - babel-eslint\"}}</>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": null,
+     "fatal": true,
+     "message": "Parsing error: Unexpected token. Did you mean `{'}'}` or `&rbrace;`?",
+     "line": 4,
+     "column": 57,
+     "endLine": null,
+     "endColumn": null,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return <>foo & bar</>;\n          }\n        });\n      ",
+   "options": [
+    {
+     "forbid": [
+      "&"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unescaped-entities",
+     "fatal": false,
+     "message": "HTML entity, `&` , must be escaped.",
+     "line": 4,
+     "column": 26,
+     "endLine": null,
+     "endColumn": null,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return <>foo & bar</>;\n          }\n        });\n      ",
+   "options": [
+    {
+     "forbid": [
+      "&"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unescaped-entities",
+     "fatal": false,
+     "message": "HTML entity, `&` , must be escaped.",
+     "line": 4,
+     "column": 26,
+     "endLine": null,
+     "endColumn": null,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return <span>foo & bar</span>;\n          }\n        });\n      ",
+   "options": [
+    {
+     "forbid": [
+      "&"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unescaped-entities",
+     "fatal": false,
+     "message": "HTML entity, `&` , must be escaped.",
+     "line": 4,
+     "column": 30,
+     "endLine": null,
+     "endColumn": null,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return <span>foo & bar</span>;\n          }\n        });\n      ",
+   "options": [
+    {
+     "forbid": [
+      "&"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unescaped-entities",
+     "fatal": false,
+     "message": "HTML entity, `&` , must be escaped.",
+     "line": 4,
+     "column": 30,
+     "endLine": null,
+     "endColumn": null,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return <span>foo & bar</span>;\n          }\n        });\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "char": "&",
+       "alternatives": [
+        "&amp;"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unescaped-entities",
+     "fatal": false,
+     "message": "`&` can be escaped with `&amp;`.",
+     "line": 4,
+     "column": 30,
+     "endLine": null,
+     "endColumn": null,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Replace with `&amp;`.",
+       "fix": {
+        "range": [
+         96,
+         105
+        ],
+        "text": "foo &amp; bar"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return <span>foo & bar</span>;\n          }\n        });\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "char": "&",
+       "alternatives": [
+        "&amp;"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unescaped-entities",
+     "fatal": false,
+     "message": "`&` can be escaped with `&amp;`.",
+     "line": 4,
+     "column": 30,
+     "endLine": null,
+     "endColumn": null,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Replace with `&amp;`.",
+       "fix": {
+        "range": [
+         96,
+         105
+        ],
+        "text": "foo &amp; bar"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        <script>window.foo = \"bar\"</script>\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unescaped-entities",
+     "fatal": false,
+     "message": "`\"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`.",
+     "line": 2,
+     "column": 30,
+     "endLine": null,
+     "endColumn": null,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Replace with `&quot;`.",
+       "fix": {
+        "range": [
+         17,
+         35
+        ],
+        "text": "window.foo = &quot;bar\""
+       }
+      },
+      {
+       "desc": "Replace with `&ldquo;`.",
+       "fix": {
+        "range": [
+         17,
+         35
+        ],
+        "text": "window.foo = &ldquo;bar\""
+       }
+      },
+      {
+       "desc": "Replace with `&#34;`.",
+       "fix": {
+        "range": [
+         17,
+         35
+        ],
+        "text": "window.foo = &#34;bar\""
+       }
+      },
+      {
+       "desc": "Replace with `&rdquo;`.",
+       "fix": {
+        "range": [
+         17,
+         35
+        ],
+        "text": "window.foo = &rdquo;bar\""
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "react/no-unescaped-entities",
+     "fatal": false,
+     "message": "`\"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`.",
+     "line": 2,
+     "column": 34,
+     "endLine": null,
+     "endColumn": null,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Replace with `&quot;`.",
+       "fix": {
+        "range": [
+         17,
+         35
+        ],
+        "text": "window.foo = \"bar&quot;"
+       }
+      },
+      {
+       "desc": "Replace with `&ldquo;`.",
+       "fix": {
+        "range": [
+         17,
+         35
+        ],
+        "text": "window.foo = \"bar&ldquo;"
+       }
+      },
+      {
+       "desc": "Replace with `&#34;`.",
+       "fix": {
+        "range": [
+         17,
+         35
+        ],
+        "text": "window.foo = \"bar&#34;"
+       }
+      },
+      {
+       "desc": "Replace with `&rdquo;`.",
+       "fix": {
+        "range": [
+         17,
+         35
+        ],
+        "text": "window.foo = \"bar&rdquo;"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        <script>window.foo = \"bar\"</script>\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unescaped-entities",
+     "fatal": false,
+     "message": "`\"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`.",
+     "line": 2,
+     "column": 30,
+     "endLine": null,
+     "endColumn": null,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Replace with `&quot;`.",
+       "fix": {
+        "range": [
+         17,
+         35
+        ],
+        "text": "window.foo = &quot;bar\""
+       }
+      },
+      {
+       "desc": "Replace with `&ldquo;`.",
+       "fix": {
+        "range": [
+         17,
+         35
+        ],
+        "text": "window.foo = &ldquo;bar\""
+       }
+      },
+      {
+       "desc": "Replace with `&#34;`.",
+       "fix": {
+        "range": [
+         17,
+         35
+        ],
+        "text": "window.foo = &#34;bar\""
+       }
+      },
+      {
+       "desc": "Replace with `&rdquo;`.",
+       "fix": {
+        "range": [
+         17,
+         35
+        ],
+        "text": "window.foo = &rdquo;bar\""
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "react/no-unescaped-entities",
+     "fatal": false,
+     "message": "`\"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`.",
+     "line": 2,
+     "column": 34,
+     "endLine": null,
+     "endColumn": null,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Replace with `&quot;`.",
+       "fix": {
+        "range": [
+         17,
+         35
+        ],
+        "text": "window.foo = \"bar&quot;"
+       }
+      },
+      {
+       "desc": "Replace with `&ldquo;`.",
+       "fix": {
+        "range": [
+         17,
+         35
+        ],
+        "text": "window.foo = \"bar&ldquo;"
+       }
+      },
+      {
+       "desc": "Replace with `&#34;`.",
+       "fix": {
+        "range": [
+         17,
+         35
+        ],
+        "text": "window.foo = \"bar&#34;"
+       }
+      },
+      {
+       "desc": "Replace with `&rdquo;`.",
+       "fix": {
+        "range": [
+         17,
+         35
+        ],
+        "text": "window.foo = \"bar&rdquo;"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,812 @@
+{
+ "rule": "react/forbid-dom-props",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "\n        var First = createReactClass({\n          render: function() {\n            return <Foo id=\"foo\" />;\n          }\n        });\n      ",
+   "options": [
+    {
+     "forbid": [
+      "id"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var First = createReactClass({\n          render: function() {\n            return <Foo id=\"foo\" />;\n          }\n        });\n      ",
+   "options": [
+    {
+     "forbid": [
+      "id"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var First = createReactClass({\n          propTypes: externalPropTypes,\n          render: function() {\n            return <Foo id=\"bar\" style={{color: \"red\"}} />;\n          }\n        });\n      ",
+   "options": [
+    {
+     "forbid": [
+      "style",
+      "id"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var First = createReactClass({\n          propTypes: externalPropTypes,\n          render: function() {\n            return <Foo id=\"bar\" style={{color: \"red\"}} />;\n          }\n        });\n      ",
+   "options": [
+    {
+     "forbid": [
+      "style",
+      "id"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var First = createReactClass({\n          propTypes: externalPropTypes,\n          render: function() {\n            return <this.Foo bar=\"baz\" />;\n          }\n        });\n      ",
+   "options": [
+    {
+     "forbid": [
+      "id"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var First = createReactClass({\n          propTypes: externalPropTypes,\n          render: function() {\n            return <this.Foo bar=\"baz\" />;\n          }\n        });\n      ",
+   "options": [
+    {
+     "forbid": [
+      "id"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        class First extends createReactClass {\n          render() {\n            return <this.foo id=\"bar\" />;\n          }\n        }\n      ",
+   "options": [
+    {
+     "forbid": [
+      "id"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        class First extends createReactClass {\n          render() {\n            return <this.foo id=\"bar\" />;\n          }\n        }\n      ",
+   "options": [
+    {
+     "forbid": [
+      "id"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const First = (props) => (\n          <this.Foo {...props} />\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      "id"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const First = (props) => (\n          <this.Foo {...props} />\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      "id"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const First = (props) => (\n          <fbt:param name=\"name\">{props.name}</fbt:param>\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      "id"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const First = (props) => (\n          <fbt:param name=\"name\">{props.name}</fbt:param>\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      "id"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const First = (props) => (\n          <div name=\"foo\" />\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      "id"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const First = (props) => (\n          <div name=\"foo\" />\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      "id"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const First = (props) => (\n          <div otherProp=\"bar\" />\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "otherProp",
+       "disallowedFor": [
+        "span"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const First = (props) => (\n          <div otherProp=\"bar\" />\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "otherProp",
+       "disallowedFor": [
+        "span"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\n        var First = createReactClass({\n          propTypes: externalPropTypes,\n          render: function() {\n            return <div id=\"bar\" />;\n          }\n        });\n      ",
+   "options": [
+    {
+     "forbid": [
+      "id"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-dom-props",
+     "fatal": false,
+     "message": "Prop \"id\" is forbidden on DOM Nodes",
+     "line": 5,
+     "column": 25,
+     "endLine": 5,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var First = createReactClass({\n          propTypes: externalPropTypes,\n          render: function() {\n            return <div id=\"bar\" />;\n          }\n        });\n      ",
+   "options": [
+    {
+     "forbid": [
+      "id"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-dom-props",
+     "fatal": false,
+     "message": "Prop \"id\" is forbidden on DOM Nodes",
+     "line": 5,
+     "column": 25,
+     "endLine": 5,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class First extends createReactClass {\n          render() {\n            return <div id=\"bar\" />;\n          }\n        }\n      ",
+   "options": [
+    {
+     "forbid": [
+      "id"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-dom-props",
+     "fatal": false,
+     "message": "Prop \"id\" is forbidden on DOM Nodes",
+     "line": 4,
+     "column": 25,
+     "endLine": 4,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class First extends createReactClass {\n          render() {\n            return <div id=\"bar\" />;\n          }\n        }\n      ",
+   "options": [
+    {
+     "forbid": [
+      "id"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-dom-props",
+     "fatal": false,
+     "message": "Prop \"id\" is forbidden on DOM Nodes",
+     "line": 4,
+     "column": 25,
+     "endLine": 4,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const First = (props) => (\n          <div id=\"foo\" />\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      "id"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-dom-props",
+     "fatal": false,
+     "message": "Prop \"id\" is forbidden on DOM Nodes",
+     "line": 3,
+     "column": 16,
+     "endLine": 3,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const First = (props) => (\n          <div id=\"foo\" />\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      "id"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-dom-props",
+     "fatal": false,
+     "message": "Prop \"id\" is forbidden on DOM Nodes",
+     "line": 3,
+     "column": 16,
+     "endLine": 3,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const First = (props) => (\n          <div className=\"foo\" />\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "message": "Please use class instead of ClassName"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-dom-props",
+     "fatal": false,
+     "message": "Please use class instead of ClassName",
+     "line": 3,
+     "column": 16,
+     "endLine": 3,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const First = (props) => (\n          <div className=\"foo\" />\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "message": "Please use class instead of ClassName"
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-dom-props",
+     "fatal": false,
+     "message": "Please use class instead of ClassName",
+     "line": 3,
+     "column": 16,
+     "endLine": 3,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const First = (props) => (\n          <div className=\"foo\">\n            <div otherProp=\"bar\" />\n          </div>\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "message": "Please use class instead of ClassName"
+      },
+      {
+       "propName": "otherProp",
+       "message": "Avoid using otherProp"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-dom-props",
+     "fatal": false,
+     "message": "Please use class instead of ClassName",
+     "line": 3,
+     "column": 16,
+     "endLine": 3,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "react/forbid-dom-props",
+     "fatal": false,
+     "message": "Avoid using otherProp",
+     "line": 4,
+     "column": 18,
+     "endLine": 4,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const First = (props) => (\n          <div className=\"foo\">\n            <div otherProp=\"bar\" />\n          </div>\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "message": "Please use class instead of ClassName"
+      },
+      {
+       "propName": "otherProp",
+       "message": "Avoid using otherProp"
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-dom-props",
+     "fatal": false,
+     "message": "Please use class instead of ClassName",
+     "line": 3,
+     "column": 16,
+     "endLine": 3,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "react/forbid-dom-props",
+     "fatal": false,
+     "message": "Avoid using otherProp",
+     "line": 4,
+     "column": 18,
+     "endLine": 4,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const First = (props) => (\n          <div className=\"foo\">\n            <div otherProp=\"bar\" />\n          </div>\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className"
+      },
+      {
+       "propName": "otherProp",
+       "message": "Avoid using otherProp"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-dom-props",
+     "fatal": false,
+     "message": "Prop \"className\" is forbidden on DOM Nodes",
+     "line": 3,
+     "column": 16,
+     "endLine": 3,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "react/forbid-dom-props",
+     "fatal": false,
+     "message": "Avoid using otherProp",
+     "line": 4,
+     "column": 18,
+     "endLine": 4,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const First = (props) => (\n          <div className=\"foo\">\n            <div otherProp=\"bar\" />\n          </div>\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className"
+      },
+      {
+       "propName": "otherProp",
+       "message": "Avoid using otherProp"
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-dom-props",
+     "fatal": false,
+     "message": "Prop \"className\" is forbidden on DOM Nodes",
+     "line": 3,
+     "column": 16,
+     "endLine": 3,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "react/forbid-dom-props",
+     "fatal": false,
+     "message": "Avoid using otherProp",
+     "line": 4,
+     "column": 18,
+     "endLine": 4,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const First = (props) => (\n          <form accept='file'>\n            <input type=\"file\" id=\"videoFile\" accept=\"video/*\" />\n            <input type=\"hidden\" name=\"fullname\" />\n          </form>\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "accept",
+       "disallowedFor": [
+        "form"
+       ],
+       "message": "Avoid using the accept attribute on <form>"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-dom-props",
+     "fatal": false,
+     "message": "Avoid using the accept attribute on <form>",
+     "line": 3,
+     "column": 17,
+     "endLine": 3,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const First = (props) => (\n          <form accept='file'>\n            <input type=\"file\" id=\"videoFile\" accept=\"video/*\" />\n            <input type=\"hidden\" name=\"fullname\" />\n          </form>\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "accept",
+       "disallowedFor": [
+        "form"
+       ],
+       "message": "Avoid using the accept attribute on <form>"
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-dom-props",
+     "fatal": false,
+     "message": "Avoid using the accept attribute on <form>",
+     "line": 3,
+     "column": 17,
+     "endLine": 3,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const First = (props) => (\n          <div className=\"foo\">\n            <input className=\"boo\" />\n            <span className=\"foobar\">Foobar</span>\n            <div otherProp=\"bar\" />\n          </div>\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "disallowedFor": [
+        "div",
+        "span"
+       ],
+       "message": "Please use class instead of ClassName"
+      },
+      {
+       "propName": "otherProp",
+       "message": "Avoid using otherProp"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-dom-props",
+     "fatal": false,
+     "message": "Please use class instead of ClassName",
+     "line": 3,
+     "column": 16,
+     "endLine": 3,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "react/forbid-dom-props",
+     "fatal": false,
+     "message": "Please use class instead of ClassName",
+     "line": 5,
+     "column": 19,
+     "endLine": 5,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "react/forbid-dom-props",
+     "fatal": false,
+     "message": "Avoid using otherProp",
+     "line": 6,
+     "column": 18,
+     "endLine": 6,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const First = (props) => (\n          <div className=\"foo\">\n            <input className=\"boo\" />\n            <span className=\"foobar\">Foobar</span>\n            <div otherProp=\"bar\" />\n          </div>\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "disallowedFor": [
+        "div",
+        "span"
+       ],
+       "message": "Please use class instead of ClassName"
+      },
+      {
+       "propName": "otherProp",
+       "message": "Avoid using otherProp"
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-dom-props",
+     "fatal": false,
+     "message": "Please use class instead of ClassName",
+     "line": 3,
+     "column": 16,
+     "endLine": 3,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "react/forbid-dom-props",
+     "fatal": false,
+     "message": "Please use class instead of ClassName",
+     "line": 5,
+     "column": 19,
+     "endLine": 5,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "react/forbid-dom-props",
+     "fatal": false,
+     "message": "Avoid using otherProp",
+     "line": 6,
+     "column": 18,
+     "endLine": 6,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,734 @@
+{
+ "rule": "react/no-this-in-sfc",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "\n        function Foo(props) {\n          const { foo } = props;\n          return <div bar={foo} />;\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function Foo(props) {\n          const { foo } = props;\n          return <div bar={foo} />;\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function Foo({ foo }) {\n          return <div bar={foo} />;\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function Foo({ foo }) {\n          return <div bar={foo} />;\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        class Foo extends React.Component {\n          render() {\n            const { foo } = this.props;\n            return <div bar={foo} />;\n          }\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        class Foo extends React.Component {\n          render() {\n            const { foo } = this.props;\n            return <div bar={foo} />;\n          }\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const Foo = createReactClass({\n          render: function() {\n            return <div>{this.props.foo}</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const Foo = createReactClass({\n          render: function() {\n            return <div>{this.props.foo}</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const Foo = React.createClass({\n          render: function() {\n            return <div>{this.props.foo}</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "settings": {
+    "react": {
+     "createClass": "createClass"
+    }
+   },
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const Foo = React.createClass({\n          render: function() {\n            return <div>{this.props.foo}</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "settings": {
+    "react": {
+     "createClass": "createClass"
+    }
+   },
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function foo(bar) {\n          this.bar = bar;\n          this.props = 'baz';\n          this.getFoo = function() {\n            return this.bar + this.props;\n          }\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function foo(bar) {\n          this.bar = bar;\n          this.props = 'baz';\n          this.getFoo = function() {\n            return this.bar + this.props;\n          }\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function Foo(props) {\n          return props.foo ? <span>{props.bar}</span> : null;\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function Foo(props) {\n          return props.foo ? <span>{props.bar}</span> : null;\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function Foo(props) {\n          if (props.foo) {\n            return <div>{props.bar}</div>;\n          }\n          return null;\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function Foo(props) {\n          if (props.foo) {\n            return <div>{props.bar}</div>;\n          }\n          return null;\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function Foo(props) {\n          if (props.foo) {\n            something();\n          }\n          return null;\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function Foo(props) {\n          if (props.foo) {\n            something();\n          }\n          return null;\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const Foo = (props) => <span>{props.foo}</span>",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const Foo = (props) => <span>{props.foo}</span>",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const Foo = ({ foo }) => <span>{foo}</span>",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const Foo = ({ foo }) => <span>{foo}</span>",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const Foo = (props) => props.foo ? <span>{props.bar}</span> : null;",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const Foo = (props) => props.foo ? <span>{props.bar}</span> : null;",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const Foo = ({ foo, bar }) => foo ? <span>{bar}</span> : null;",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const Foo = ({ foo, bar }) => foo ? <span>{bar}</span> : null;",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        class Foo {\n          bar() {\n            () => {\n              this.something();\n              return null;\n            };\n          }\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        class Foo {\n          bar() {\n            () => {\n              this.something();\n              return null;\n            };\n          }\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        class Foo {\n          bar = () => {\n            this.something();\n            return null;\n          };\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        class Foo {\n          bar = () => {\n            this.something();\n            return null;\n          };\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        export const Example = ({ prop }) => {\n          return {\n            handleClick: () => {},\n            renderNode() {\n              return <div onClick={this.handleClick} />;\n            },\n          };\n        };\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        export const Example = ({ prop }) => {\n          return {\n            handleClick: () => {},\n            renderNode() {\n              return <div onClick={this.handleClick} />;\n            },\n          };\n        };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        export const prepareLogin = new ValidatedMethod({\n          name: \"user.prepare\",\n          validate: new SimpleSchema({\n          }).validator(),\n          run({ remember }) {\n              if (Meteor.isServer) {\n                  const connectionId = this.connection.id; // react/no-this-in-sfc\n                  return Methods.prepareLogin(connectionId, remember);\n              }\n              return null;\n          },\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        export const prepareLogin = new ValidatedMethod({\n          name: \"user.prepare\",\n          validate: new SimpleSchema({\n          }).validator(),\n          run({ remember }) {\n              if (Meteor.isServer) {\n                  const connectionId = this.connection.id; // react/no-this-in-sfc\n                  return Methods.prepareLogin(connectionId, remember);\n              }\n              return null;\n          },\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        obj.notAComponent = function () {\n          return this.a || null;\n        };\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        obj.notAComponent = function () {\n          return this.a || null;\n        };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        $.fn.getValueAsStringWeak = function (): string | null {\n          const val = this.length === 1 ? this.val() : null;\n\n          return typeof val === 'string' ? val : null;\n        };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\n        function Foo(props) {\n          const { foo } = this.props;\n          return <div>{foo}</div>;\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-this-in-sfc",
+     "fatal": false,
+     "message": "Stateless functional components should not use `this`",
+     "line": 3,
+     "column": 27,
+     "endLine": 3,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function Foo(props) {\n          const { foo } = this.props;\n          return <div>{foo}</div>;\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-this-in-sfc",
+     "fatal": false,
+     "message": "Stateless functional components should not use `this`",
+     "line": 3,
+     "column": 27,
+     "endLine": 3,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function Foo(props) {\n          return <div>{this.props.foo}</div>;\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-this-in-sfc",
+     "fatal": false,
+     "message": "Stateless functional components should not use `this`",
+     "line": 3,
+     "column": 24,
+     "endLine": 3,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function Foo(props) {\n          return <div>{this.props.foo}</div>;\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-this-in-sfc",
+     "fatal": false,
+     "message": "Stateless functional components should not use `this`",
+     "line": 3,
+     "column": 24,
+     "endLine": 3,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function Foo(props) {\n          return <div>{this.state.foo}</div>;\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-this-in-sfc",
+     "fatal": false,
+     "message": "Stateless functional components should not use `this`",
+     "line": 3,
+     "column": 24,
+     "endLine": 3,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function Foo(props) {\n          return <div>{this.state.foo}</div>;\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-this-in-sfc",
+     "fatal": false,
+     "message": "Stateless functional components should not use `this`",
+     "line": 3,
+     "column": 24,
+     "endLine": 3,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function Foo(props) {\n          const { foo } = this.state;\n          return <div>{foo}</div>;\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-this-in-sfc",
+     "fatal": false,
+     "message": "Stateless functional components should not use `this`",
+     "line": 3,
+     "column": 27,
+     "endLine": 3,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function Foo(props) {\n          const { foo } = this.state;\n          return <div>{foo}</div>;\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-this-in-sfc",
+     "fatal": false,
+     "message": "Stateless functional components should not use `this`",
+     "line": 3,
+     "column": 27,
+     "endLine": 3,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function Foo(props) {\n          return props.foo ? <div>{this.props.bar}</div> : null;\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-this-in-sfc",
+     "fatal": false,
+     "message": "Stateless functional components should not use `this`",
+     "line": 3,
+     "column": 36,
+     "endLine": 3,
+     "endColumn": 46,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function Foo(props) {\n          return props.foo ? <div>{this.props.bar}</div> : null;\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-this-in-sfc",
+     "fatal": false,
+     "message": "Stateless functional components should not use `this`",
+     "line": 3,
+     "column": 36,
+     "endLine": 3,
+     "endColumn": 46,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function Foo(props) {\n          if (props.foo) {\n            return <div>{this.props.bar}</div>;\n          }\n          return null;\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-this-in-sfc",
+     "fatal": false,
+     "message": "Stateless functional components should not use `this`",
+     "line": 4,
+     "column": 26,
+     "endLine": 4,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function Foo(props) {\n          if (props.foo) {\n            return <div>{this.props.bar}</div>;\n          }\n          return null;\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-this-in-sfc",
+     "fatal": false,
+     "message": "Stateless functional components should not use `this`",
+     "line": 4,
+     "column": 26,
+     "endLine": 4,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function Foo(props) {\n          if (this.props.foo) {\n            something();\n          }\n          return null;\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-this-in-sfc",
+     "fatal": false,
+     "message": "Stateless functional components should not use `this`",
+     "line": 3,
+     "column": 15,
+     "endLine": 3,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function Foo(props) {\n          if (this.props.foo) {\n            something();\n          }\n          return null;\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-this-in-sfc",
+     "fatal": false,
+     "message": "Stateless functional components should not use `this`",
+     "line": 3,
+     "column": 15,
+     "endLine": 3,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const Foo = (props) => <span>{this.props.foo}</span>",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-this-in-sfc",
+     "fatal": false,
+     "message": "Stateless functional components should not use `this`",
+     "line": 1,
+     "column": 31,
+     "endLine": 1,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const Foo = (props) => <span>{this.props.foo}</span>",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-this-in-sfc",
+     "fatal": false,
+     "message": "Stateless functional components should not use `this`",
+     "line": 1,
+     "column": 31,
+     "endLine": 1,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const Foo = (props) => this.props.foo ? <span>{props.bar}</span> : null;",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-this-in-sfc",
+     "fatal": false,
+     "message": "Stateless functional components should not use `this`",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const Foo = (props) => this.props.foo ? <span>{props.bar}</span> : null;",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-this-in-sfc",
+     "fatal": false,
+     "message": "Stateless functional components should not use `this`",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function Foo(props) {\n          function onClick(bar) {\n            this.props.onClick();\n          }\n          return <div onClick={onClick}>{this.props.foo}</div>;\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-this-in-sfc",
+     "fatal": false,
+     "message": "Stateless functional components should not use `this`",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "react/no-this-in-sfc",
+     "fatal": false,
+     "message": "Stateless functional components should not use `this`",
+     "line": 6,
+     "column": 42,
+     "endLine": 6,
+     "endColumn": 52,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function Foo(props) {\n          function onClick(bar) {\n            this.props.onClick();\n          }\n          return <div onClick={onClick}>{this.props.foo}</div>;\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-this-in-sfc",
+     "fatal": false,
+     "message": "Stateless functional components should not use `this`",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "react/no-this-in-sfc",
+     "fatal": false,
+     "message": "Stateless functional components should not use `this`",
+     "line": 6,
+     "column": 42,
+     "endLine": 6,
+     "endColumn": 52,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

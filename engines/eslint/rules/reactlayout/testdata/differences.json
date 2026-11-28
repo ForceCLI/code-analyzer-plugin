@@ -1,0 +1,148 @@
+[
+ {
+  "file": "jsx-first-prop-new-line--upstream-errors.json",
+  "code": "<Foo\n/>",
+  "options": [
+   "multiprop"
+  ],
+  "difference": "upstream reads the location of the first attribute of a multiline opening element without attributes (option \"multiprop\") and throws; the port reports nothing",
+  "messages": []
+ },
+ {
+  "file": "jsx-first-prop-new-line--upstream-errors.json",
+  "code": "<div\n></div>",
+  "options": [
+   "multiprop"
+  ],
+  "difference": "upstream reads the location of the first attribute of a multiline opening element without attributes (option \"multiprop\") and throws; the port reports nothing",
+  "messages": []
+ },
+ {
+  "file": "jsx-indent--upstream-errors.json",
+  "code": "[] ? [] : <a />;",
+  "difference": "upstream looks for a token other than a punctuator before the : of the conditional, reaches the start of the file and throws; the port starts from the token before the :",
+  "messages": []
+ },
+ {
+  "file": "jsx-indent--upstream-errors.json",
+  "code": "[] ? [] :\n<a />;",
+  "difference": "upstream looks for a token other than a punctuator before the : of the conditional, reaches the start of the file and throws; the port starts from the token before the :",
+  "messages": []
+ },
+ {
+  "file": "jsx-max-props-per-line--upstream-errors.json",
+  "code": "<App foo bar baz />",
+  "options": [
+   {
+    "maximum": 1.5
+   }
+  ],
+  "difference": "upstream reads the prop at the fractional index maximum and throws; the port reports the prop at the index floor(maximum)",
+  "messages": [
+   {
+    "ruleId": "react/jsx-max-props-per-line",
+    "fatal": false,
+    "message": "Prop `bar` must be placed on a new line",
+    "line": 1,
+    "column": 10,
+    "endLine": 1,
+    "endColumn": 13,
+    "fix": {
+     "range": [
+      5,
+      16
+     ],
+     "text": "foo\nbar\nbaz"
+    },
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "jsx-max-props-per-line--upstream-errors.json",
+  "code": "<App\n  foo bar baz\n  qux\n/>",
+  "options": [
+   {
+    "maximum": 2.5
+   }
+  ],
+  "difference": "upstream reads the prop at the fractional index maximum and throws; the port reports the prop at the index floor(maximum)",
+  "messages": [
+   {
+    "ruleId": "react/jsx-max-props-per-line",
+    "fatal": false,
+    "message": "Prop `baz` must be placed on a new line",
+    "line": 2,
+    "column": 11,
+    "endLine": 2,
+    "endColumn": 14,
+    "fix": {
+     "range": [
+      7,
+      18
+     ],
+     "text": "foo bar\nbaz"
+    },
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "jsx-wrap-multilines--upstream-errors.json",
+  "code": "x =\n <div>\n </div>;",
+  "options": [
+   {
+    "assignment": "parens-new-line"
+   }
+  ],
+  "difference": "upstream repeats a space start.column - 2 times for the closing parenthesis and throws a RangeError for column 1; the port indents it by no spaces",
+  "messages": [
+   {
+    "ruleId": "react/jsx-wrap-multilines",
+    "fatal": false,
+    "message": "Missing parentheses around multilines JSX",
+    "line": 2,
+    "column": 2,
+    "endLine": 3,
+    "endColumn": 8,
+    "fix": {
+     "range": [
+      2,
+      18
+     ],
+     "text": "= (\n <div>\n </div>\n)"
+    },
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "jsx-wrap-multilines--upstream-errors.json",
+  "code": "const x =\n <div>\n </div>;",
+  "options": [
+   {
+    "declaration": "parens-new-line"
+   }
+  ],
+  "difference": "upstream repeats a space start.column - 2 times for the closing parenthesis and throws a RangeError for column 1; the port indents it by no spaces",
+  "messages": [
+   {
+    "ruleId": "react/jsx-wrap-multilines",
+    "fatal": false,
+    "message": "Missing parentheses around multilines JSX",
+    "line": 2,
+    "column": 2,
+    "endLine": 3,
+    "endColumn": 8,
+    "fix": {
+     "range": [
+      8,
+      24
+     ],
+     "text": "= (\n <div>\n </div>\n)"
+    },
+    "suggestions": []
+   }
+  ]
+ }
+]

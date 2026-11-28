@@ -1,0 +1,98 @@
+[
+ {
+  "file": "prop-types--upstream-errors.json",
+  "code": "\n  const nodesType = PropTypes.arrayOf(\n    PropTypes.shape({ children: nodesType }),\n  );\n\nclass ProjectNode extends React.Component {\n  static propTypes = { nodes: nodesType };\n  render() {\n    return <div>{this.props.nodes}</div>;\n  }\n}\n",
+  "difference": "a prop type that refers to itself, declared other than by an assignment to Component.propTypes: upstream recurses until it exceeds the call stack and throws a RangeError; the port declares the reference to itself without further analysis",
+  "messages": []
+ },
+ {
+  "file": "prop-types--upstream-errors.json",
+  "code": "\n  const nodesType = PropTypes.arrayOf(\n    PropTypes.shape({ children: nodesType }),\n  );\n\nclass ProjectNode extends React.Component {\n  static propTypes = { nodes: nodesType };\n  render() {\n    return <div>{this.props.nodes}{this.props.depth}</div>;\n  }\n}\n",
+  "difference": "a prop type that refers to itself, declared other than by an assignment to Component.propTypes: upstream recurses until it exceeds the call stack and throws a RangeError; the port declares the reference to itself without further analysis",
+  "messages": [
+   {
+    "ruleId": "react/prop-types",
+    "fatal": false,
+    "message": "'depth' is missing in props validation",
+    "line": 9,
+    "column": 47,
+    "endLine": 9,
+    "endColumn": 52,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "prop-types--upstream-errors.json",
+  "code": "\n  const nodesType = PropTypes.arrayOf(\n    PropTypes.shape({ children: nodesType }),\n  );\n\nconst ProjectNode = createReactClass({\n  propTypes: { nodes: nodesType },\n  render() {\n    return <div>{this.props.depth}</div>;\n  }\n});\n",
+  "difference": "a prop type that refers to itself, declared other than by an assignment to Component.propTypes: upstream recurses until it exceeds the call stack and throws a RangeError; the port declares the reference to itself without further analysis",
+  "messages": [
+   {
+    "ruleId": "react/prop-types",
+    "fatal": false,
+    "message": "'depth' is missing in props validation",
+    "line": 9,
+    "column": 29,
+    "endLine": 9,
+    "endColumn": 34,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "prefer-exact-props--upstream-errors.json",
+  "code": "\nclass Component extends React.Component {\n  render() { return <div />; }\n}\nComponent.propTypes = exact({ foo: PropTypes.string });\nconst types = Component.propTypes;\n",
+  "difference": "a read of Component.propTypes that is not assigned (const types = Component.propTypes), with an exact prop wrapper in settings.propWrapperFunctions: upstream reads the type of the missing right side of an assignment and throws a TypeError; the port checks only assignments",
+  "messages": []
+ },
+ {
+  "file": "prefer-exact-props--upstream-errors.json",
+  "code": "\nclass Component extends React.Component {\n  render() { return <div />; }\n}\nComponent.propTypes = { foo: PropTypes.string };\nconst types = Component.propTypes;\n",
+  "difference": "a read of Component.propTypes that is not assigned (const types = Component.propTypes), with an exact prop wrapper in settings.propWrapperFunctions: upstream reads the type of the missing right side of an assignment and throws a TypeError; the port checks only assignments",
+  "messages": [
+   {
+    "ruleId": "react/prefer-exact-props",
+    "fatal": false,
+    "message": "Component propTypes should be exact by using 'exact'.",
+    "line": 5,
+    "column": 1,
+    "endLine": 5,
+    "endColumn": 20,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "no-typos--upstream-errors.json",
+  "code": "\nclass Component extends React.Component {\n  1() {}\n  render() { return <div />; }\n}\n",
+  "difference": "a method or property of a component whose key is a number (1() {}): upstream calls toLowerCase on the number and throws a TypeError; the port skips the key, which names no lifecycle method",
+  "messages": []
+ },
+ {
+  "file": "no-typos--upstream-errors.json",
+  "code": "\nconst Component = createReactClass({\n  1: function () {},\n  render() { return <div />; }\n});\n",
+  "difference": "a method or property of a component whose key is a number (1() {}): upstream calls toLowerCase on the number and throws a TypeError; the port skips the key, which names no lifecycle method",
+  "messages": []
+ },
+ {
+  "file": "no-typos--upstream-errors.json",
+  "code": "\nclass Component extends React.Component {\n  1() {}\n  componentdidmount() {}\n  render() { return <div />; }\n}\n",
+  "difference": "a method or property of a component whose key is a number (1() {}): upstream calls toLowerCase on the number and throws a TypeError; the port skips the key, which names no lifecycle method",
+  "messages": [
+   {
+    "ruleId": "react/no-typos",
+    "fatal": false,
+    "message": "Typo in component lifecycle method declaration: componentdidmount should be componentDidMount",
+    "line": 4,
+    "column": 3,
+    "endLine": 4,
+    "endColumn": 25,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ }
+]

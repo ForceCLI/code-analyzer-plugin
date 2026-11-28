@@ -1,0 +1,79 @@
+[
+ {
+  "file": "no-adjacent-inline-elements--upstream-errors.json",
+  "code": "React.createElement('div', {}, [foo(), bar()]);",
+  "difference": "upstream reads the first argument's value of a call without arguments, or the type of a hole, among the children array of createElement and throws; the port treats them as not inline",
+  "messages": []
+ },
+ {
+  "file": "no-adjacent-inline-elements--upstream-errors.json",
+  "code": "React.createElement('div', {}, [, 'a']);",
+  "difference": "upstream reads the first argument's value of a call without arguments, or the type of a hole, among the children array of createElement and throws; the port treats them as not inline",
+  "messages": []
+ },
+ {
+  "file": "no-adjacent-inline-elements--upstream-errors.json",
+  "code": "React.createElement('div', {}, [foo(), React.createElement('a'), React.createElement('b')]);",
+  "difference": "upstream reads the first argument's value of a call without arguments, or the type of a hole, among the children array of createElement and throws; the port treats them as not inline",
+  "messages": [
+   {
+    "ruleId": "react/no-adjacent-inline-elements",
+    "fatal": false,
+    "message": "Child elements which render as inline HTML elements should be separated by a space or wrapped in block level elements.",
+    "line": 1,
+    "column": 1,
+    "endLine": 1,
+    "endColumn": 92,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "no-invalid-html-attribute--upstream-errors.json",
+  "code": "<link rel=<a /> />",
+  "difference": "upstream reads the expression of an element attribute value without braces (rel=<a />), or the type of a hole of a rel array of createElement, and throws; the port does not report the element value and skips the hole",
+  "messages": []
+ },
+ {
+  "file": "no-invalid-html-attribute--upstream-errors.json",
+  "code": "React.createElement('link', { rel: [, 'foo'] });",
+  "difference": "upstream reads the expression of an element attribute value without braces (rel=<a />), or the type of a hole of a rel array of createElement, and throws; the port does not report the element value and skips the hole",
+  "messages": [
+   {
+    "ruleId": "react/no-invalid-html-attribute",
+    "fatal": false,
+    "message": "“foo” is never a valid “rel” attribute value.",
+    "line": 1,
+    "column": 39,
+    "endLine": 1,
+    "endColumn": 44,
+    "fix": null,
+    "suggestions": [
+     {
+      "desc": "“remove invalid attribute foo”",
+      "fix": {
+       "range": [
+        38,
+        43
+       ],
+       "text": "''"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "file": "no-unused-state--upstream-errors.json",
+  "code": "const Foo = createReactClass({ getInitialState: function() {}, render() { return <div />; } });",
+  "difference": "upstream reads the type of the last statement of an empty getInitialState function, or the argument of a return without one, and throws; the port adds no state fields",
+  "messages": []
+ },
+ {
+  "file": "no-unused-state--upstream-errors.json",
+  "code": "const Foo = createReactClass({ getInitialState: function() { return; }, render() { return <div />; } });",
+  "difference": "upstream reads the type of the last statement of an empty getInitialState function, or the argument of a return without one, and throws; the port adds no state fields",
+  "messages": []
+ }
+]

@@ -1,0 +1,111 @@
+{
+ "rule": "react-hooks/exhaustive-deps",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": false,
+   "code": "function C({a}) { useEffect(() => { a?.b; }, [a?.b!]); }",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "error": "Cannot read properties of undefined (reading 'type')",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "function C({a}) { useMemo(() => a?.b!.c, [a?.b!.c]); }",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react-hooks/exhaustive-deps",
+     "fatal": false,
+     "message": "React Hook useMemo has a missing dependency: 'a?.b'. Either include it or remove the dependency array.",
+     "line": 1,
+     "column": 42,
+     "endLine": 1,
+     "endColumn": 51,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Update the dependencies array to be: [a?.b]",
+       "fix": {
+        "range": [
+         41,
+         50
+        ],
+        "text": "[a?.b]"
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "react-hooks/exhaustive-deps",
+     "fatal": false,
+     "message": "React Hook useMemo has a complex expression in the dependency array. Extract it to a separate variable so it can be statically checked.",
+     "line": 1,
+     "column": 43,
+     "endLine": 1,
+     "endColumn": 50,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "class X { #b; m(a) { useEffect(() => { a.#b; }, [a]); } }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "error": "Unsupported node type: PrivateIdentifier",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class X { #b; m(a) { useEffect(() => { a.#b; }, [a]); } }",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "error": "Unsupported node type: PrivateIdentifier",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "class X { #b; m(a) { useEffect(() => { a.#b; }, []); } }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "error": "Unsupported node type: PrivateIdentifier",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "class X { #b; m(a) { useEffect(() => { a.#b; }, []); } }",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "error": "Unsupported node type: PrivateIdentifier",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "class X { #b; m(a) { useEffect(() => { a.c.#b; }, []); } }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "error": "Unsupported node type: PrivateIdentifier",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "class X { #b; m(a) { useEffect(() => { a.c.#b; }, []); } }",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "error": "Unsupported node type: PrivateIdentifier",
+   "messages": []
+  }
+ ]
+}

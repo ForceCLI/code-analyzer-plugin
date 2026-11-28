@@ -1,0 +1,700 @@
+{
+ "rule": "react/no-direct-mutation-state",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return <div>Hello {this.props.name}</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return <div>Hello {this.props.name}</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            var obj = {state: {}};\n            obj.state.name = \"foo\";\n            return <div>Hello {obj.state.name}</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            var obj = {state: {}};\n            obj.state.name = \"foo\";\n            return <div>Hello {obj.state.name}</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = \"foo\";\n        module.exports = {};\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = \"foo\";\n        module.exports = {};\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        class Hello {\n          getFoo() {\n            this.state.foo = 'bar'\n            return this.state.foo;\n          }\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        class Hello {\n          getFoo() {\n            this.state.foo = 'bar'\n            return this.state.foo;\n          }\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        class Hello extends React.Component {\n          constructor() {\n            this.state.foo = \"bar\"\n          }\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        class Hello extends React.Component {\n          constructor() {\n            this.state.foo = \"bar\"\n          }\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        class Hello extends React.Component {\n          constructor() {\n            this.state.foo = 1;\n          }\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        class Hello extends React.Component {\n          constructor() {\n            this.state.foo = 1;\n          }\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        class OneComponent extends Component {\n          constructor() {\n            super();\n            class AnotherComponent extends Component {\n              constructor() {\n                super();\n              }\n            }\n            this.state = {};\n          }\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        class OneComponent extends Component {\n          constructor() {\n            super();\n            class AnotherComponent extends Component {\n              constructor() {\n                super();\n              }\n            }\n            this.state = {};\n          }\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            this.state.foo = \"bar\"\n            return <div>Hello {this.props.name}</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-direct-mutation-state",
+     "fatal": false,
+     "message": "Do not mutate state directly. Use setState().",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            this.state.foo = \"bar\"\n            return <div>Hello {this.props.name}</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-direct-mutation-state",
+     "fatal": false,
+     "message": "Do not mutate state directly. Use setState().",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            this.state.foo++;\n            return <div>Hello {this.props.name}</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-direct-mutation-state",
+     "fatal": false,
+     "message": "Do not mutate state directly. Use setState().",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            this.state.foo++;\n            return <div>Hello {this.props.name}</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-direct-mutation-state",
+     "fatal": false,
+     "message": "Do not mutate state directly. Use setState().",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            this.state.person.name= \"bar\"\n            return <div>Hello {this.props.name}</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-direct-mutation-state",
+     "fatal": false,
+     "message": "Do not mutate state directly. Use setState().",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            this.state.person.name= \"bar\"\n            return <div>Hello {this.props.name}</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-direct-mutation-state",
+     "fatal": false,
+     "message": "Do not mutate state directly. Use setState().",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            this.state.person.name.first = \"bar\"\n            return <div>Hello</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-direct-mutation-state",
+     "fatal": false,
+     "message": "Do not mutate state directly. Use setState().",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            this.state.person.name.first = \"bar\"\n            return <div>Hello</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-direct-mutation-state",
+     "fatal": false,
+     "message": "Do not mutate state directly. Use setState().",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            this.state.person.name.first = \"bar\"\n            this.state.person.name.last = \"baz\"\n            return <div>Hello</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-direct-mutation-state",
+     "fatal": false,
+     "message": "Do not mutate state directly. Use setState().",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "react/no-direct-mutation-state",
+     "fatal": false,
+     "message": "Do not mutate state directly. Use setState().",
+     "line": 5,
+     "column": 13,
+     "endLine": 5,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            this.state.person.name.first = \"bar\"\n            this.state.person.name.last = \"baz\"\n            return <div>Hello</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-direct-mutation-state",
+     "fatal": false,
+     "message": "Do not mutate state directly. Use setState().",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "react/no-direct-mutation-state",
+     "fatal": false,
+     "message": "Do not mutate state directly. Use setState().",
+     "line": 5,
+     "column": 13,
+     "endLine": 5,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class Hello extends React.Component {\n          constructor() {\n            someFn()\n          }\n          someFn() {\n            this.state.foo = \"bar\"\n          }\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-direct-mutation-state",
+     "fatal": false,
+     "message": "Do not mutate state directly. Use setState().",
+     "line": 7,
+     "column": 13,
+     "endLine": 7,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class Hello extends React.Component {\n          constructor() {\n            someFn()\n          }\n          someFn() {\n            this.state.foo = \"bar\"\n          }\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-direct-mutation-state",
+     "fatal": false,
+     "message": "Do not mutate state directly. Use setState().",
+     "line": 7,
+     "column": 13,
+     "endLine": 7,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class Hello extends React.Component {\n          constructor(props) {\n            super(props)\n            doSomethingAsync(() => {\n              this.state = \"bad\";\n            });\n          }\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-direct-mutation-state",
+     "fatal": false,
+     "message": "Do not mutate state directly. Use setState().",
+     "line": 6,
+     "column": 15,
+     "endLine": 6,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class Hello extends React.Component {\n          constructor(props) {\n            super(props)\n            doSomethingAsync(() => {\n              this.state = \"bad\";\n            });\n          }\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-direct-mutation-state",
+     "fatal": false,
+     "message": "Do not mutate state directly. Use setState().",
+     "line": 6,
+     "column": 15,
+     "endLine": 6,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class Hello extends React.Component {\n          componentWillMount() {\n            this.state.foo = \"bar\"\n          }\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-direct-mutation-state",
+     "fatal": false,
+     "message": "Do not mutate state directly. Use setState().",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class Hello extends React.Component {\n          componentWillMount() {\n            this.state.foo = \"bar\"\n          }\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-direct-mutation-state",
+     "fatal": false,
+     "message": "Do not mutate state directly. Use setState().",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class Hello extends React.Component {\n          componentDidMount() {\n            this.state.foo = \"bar\"\n          }\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-direct-mutation-state",
+     "fatal": false,
+     "message": "Do not mutate state directly. Use setState().",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class Hello extends React.Component {\n          componentDidMount() {\n            this.state.foo = \"bar\"\n          }\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-direct-mutation-state",
+     "fatal": false,
+     "message": "Do not mutate state directly. Use setState().",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class Hello extends React.Component {\n          componentWillReceiveProps() {\n            this.state.foo = \"bar\"\n          }\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-direct-mutation-state",
+     "fatal": false,
+     "message": "Do not mutate state directly. Use setState().",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class Hello extends React.Component {\n          componentWillReceiveProps() {\n            this.state.foo = \"bar\"\n          }\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-direct-mutation-state",
+     "fatal": false,
+     "message": "Do not mutate state directly. Use setState().",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class Hello extends React.Component {\n          shouldComponentUpdate() {\n            this.state.foo = \"bar\"\n          }\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-direct-mutation-state",
+     "fatal": false,
+     "message": "Do not mutate state directly. Use setState().",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class Hello extends React.Component {\n          shouldComponentUpdate() {\n            this.state.foo = \"bar\"\n          }\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-direct-mutation-state",
+     "fatal": false,
+     "message": "Do not mutate state directly. Use setState().",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class Hello extends React.Component {\n          componentWillUpdate() {\n            this.state.foo = \"bar\"\n          }\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-direct-mutation-state",
+     "fatal": false,
+     "message": "Do not mutate state directly. Use setState().",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class Hello extends React.Component {\n          componentWillUpdate() {\n            this.state.foo = \"bar\"\n          }\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-direct-mutation-state",
+     "fatal": false,
+     "message": "Do not mutate state directly. Use setState().",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class Hello extends React.Component {\n          componentDidUpdate() {\n            this.state.foo = \"bar\"\n          }\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-direct-mutation-state",
+     "fatal": false,
+     "message": "Do not mutate state directly. Use setState().",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class Hello extends React.Component {\n          componentDidUpdate() {\n            this.state.foo = \"bar\"\n          }\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-direct-mutation-state",
+     "fatal": false,
+     "message": "Do not mutate state directly. Use setState().",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class Hello extends React.Component {\n          componentWillUnmount() {\n            this.state.foo = \"bar\"\n          }\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-direct-mutation-state",
+     "fatal": false,
+     "message": "Do not mutate state directly. Use setState().",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class Hello extends React.Component {\n          componentWillUnmount() {\n            this.state.foo = \"bar\"\n          }\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-direct-mutation-state",
+     "fatal": false,
+     "message": "Do not mutate state directly. Use setState().",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

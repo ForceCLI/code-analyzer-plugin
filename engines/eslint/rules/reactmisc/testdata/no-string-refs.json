@@ -1,0 +1,520 @@
+{
+ "rule": "react/no-string-refs",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          componentDidMount: function() {\n            var component = this.hello;\n          },\n          render: function() {\n            return <div ref={c => this.hello = c}>Hello {this.props.name}</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          componentDidMount: function() {\n            var component = this.hello;\n          },\n          render: function() {\n            return <div ref={c => this.hello = c}>Hello {this.props.name}</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return <div ref={`hello`}>Hello {this.props.name}</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return <div ref={`hello`}>Hello {this.props.name}</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return <div ref={`hello${index}`}>Hello {this.props.name}</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return <div ref={`hello${index}`}>Hello {this.props.name}</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          componentDidMount: function() {\n            var component = this.refs.hello;\n          },\n          render: function() {\n            return <div>Hello {this.props.name}</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "settings": {
+    "react": {
+     "version": "18.3.0"
+    }
+   },
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          componentDidMount: function() {\n            var component = this.refs.hello;\n          },\n          render: function() {\n            return <div>Hello {this.props.name}</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "settings": {
+    "react": {
+     "version": "18.3.0"
+    }
+   },
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          componentDidMount: function() {\n            var component = this.refs.hello;\n          },\n          render: function() {\n            return <div>Hello {this.props.name}</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "settings": {
+    "react": {
+     "version": "18.2.0"
+    }
+   },
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-string-refs",
+     "fatal": false,
+     "message": "Using this.refs is deprecated.",
+     "line": 4,
+     "column": 29,
+     "endLine": 4,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          componentDidMount: function() {\n            var component = this.refs.hello;\n          },\n          render: function() {\n            return <div>Hello {this.props.name}</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "settings": {
+    "react": {
+     "version": "18.2.0"
+    }
+   },
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-string-refs",
+     "fatal": false,
+     "message": "Using this.refs is deprecated.",
+     "line": 4,
+     "column": 29,
+     "endLine": 4,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return <div ref=\"hello\">Hello {this.props.name}</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "settings": {
+    "react": {
+     "version": "18.2.0"
+    }
+   },
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-string-refs",
+     "fatal": false,
+     "message": "Using string literals in ref attributes is deprecated.",
+     "line": 4,
+     "column": 25,
+     "endLine": 4,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return <div ref=\"hello\">Hello {this.props.name}</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "settings": {
+    "react": {
+     "version": "18.2.0"
+    }
+   },
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-string-refs",
+     "fatal": false,
+     "message": "Using string literals in ref attributes is deprecated.",
+     "line": 4,
+     "column": 25,
+     "endLine": 4,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return <div ref={'hello'}>Hello {this.props.name}</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "settings": {
+    "react": {
+     "version": "18.2.0"
+    }
+   },
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-string-refs",
+     "fatal": false,
+     "message": "Using string literals in ref attributes is deprecated.",
+     "line": 4,
+     "column": 25,
+     "endLine": 4,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return <div ref={'hello'}>Hello {this.props.name}</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "settings": {
+    "react": {
+     "version": "18.2.0"
+    }
+   },
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-string-refs",
+     "fatal": false,
+     "message": "Using string literals in ref attributes is deprecated.",
+     "line": 4,
+     "column": 25,
+     "endLine": 4,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          componentDidMount: function() {\n            var component = this.refs.hello;\n          },\n          render: function() {\n            return <div ref=\"hello\">Hello {this.props.name}</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "settings": {
+    "react": {
+     "version": "18.2.0"
+    }
+   },
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-string-refs",
+     "fatal": false,
+     "message": "Using this.refs is deprecated.",
+     "line": 4,
+     "column": 29,
+     "endLine": 4,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "react/no-string-refs",
+     "fatal": false,
+     "message": "Using string literals in ref attributes is deprecated.",
+     "line": 7,
+     "column": 25,
+     "endLine": 7,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          componentDidMount: function() {\n            var component = this.refs.hello;\n          },\n          render: function() {\n            return <div ref=\"hello\">Hello {this.props.name}</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "settings": {
+    "react": {
+     "version": "18.2.0"
+    }
+   },
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-string-refs",
+     "fatal": false,
+     "message": "Using this.refs is deprecated.",
+     "line": 4,
+     "column": 29,
+     "endLine": 4,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "react/no-string-refs",
+     "fatal": false,
+     "message": "Using string literals in ref attributes is deprecated.",
+     "line": 7,
+     "column": 25,
+     "endLine": 7,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          componentDidMount: function() {\n          var component = this.refs.hello;\n          },\n          render: function() {\n            return <div ref={`hello`}>Hello {this.props.name}</div>;\n          }\n        });\n      ",
+   "options": [
+    {
+     "noTemplateLiterals": true
+    }
+   ],
+   "parser": "babel",
+   "settings": {
+    "react": {
+     "version": "18.2.0"
+    }
+   },
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-string-refs",
+     "fatal": false,
+     "message": "Using this.refs is deprecated.",
+     "line": 4,
+     "column": 27,
+     "endLine": 4,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "react/no-string-refs",
+     "fatal": false,
+     "message": "Using string literals in ref attributes is deprecated.",
+     "line": 7,
+     "column": 25,
+     "endLine": 7,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          componentDidMount: function() {\n          var component = this.refs.hello;\n          },\n          render: function() {\n            return <div ref={`hello`}>Hello {this.props.name}</div>;\n          }\n        });\n      ",
+   "options": [
+    {
+     "noTemplateLiterals": true
+    }
+   ],
+   "parser": "typescript",
+   "settings": {
+    "react": {
+     "version": "18.2.0"
+    }
+   },
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-string-refs",
+     "fatal": false,
+     "message": "Using this.refs is deprecated.",
+     "line": 4,
+     "column": 27,
+     "endLine": 4,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "react/no-string-refs",
+     "fatal": false,
+     "message": "Using string literals in ref attributes is deprecated.",
+     "line": 7,
+     "column": 25,
+     "endLine": 7,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          componentDidMount: function() {\n          var component = this.refs.hello;\n          },\n          render: function() {\n            return <div ref={`hello${index}`}>Hello {this.props.name}</div>;\n          }\n        });\n      ",
+   "options": [
+    {
+     "noTemplateLiterals": true
+    }
+   ],
+   "parser": "babel",
+   "settings": {
+    "react": {
+     "version": "18.2.0"
+    }
+   },
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-string-refs",
+     "fatal": false,
+     "message": "Using this.refs is deprecated.",
+     "line": 4,
+     "column": 27,
+     "endLine": 4,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "react/no-string-refs",
+     "fatal": false,
+     "message": "Using string literals in ref attributes is deprecated.",
+     "line": 7,
+     "column": 25,
+     "endLine": 7,
+     "endColumn": 46,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          componentDidMount: function() {\n          var component = this.refs.hello;\n          },\n          render: function() {\n            return <div ref={`hello${index}`}>Hello {this.props.name}</div>;\n          }\n        });\n      ",
+   "options": [
+    {
+     "noTemplateLiterals": true
+    }
+   ],
+   "parser": "typescript",
+   "settings": {
+    "react": {
+     "version": "18.2.0"
+    }
+   },
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-string-refs",
+     "fatal": false,
+     "message": "Using this.refs is deprecated.",
+     "line": 4,
+     "column": 27,
+     "endLine": 4,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "react/no-string-refs",
+     "fatal": false,
+     "message": "Using string literals in ref attributes is deprecated.",
+     "line": 7,
+     "column": 25,
+     "endLine": 7,
+     "endColumn": 46,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          componentDidMount: function() {\n          var component = this.refs.hello;\n          },\n          render: function() {\n            return <div ref={`hello${index}`}>Hello {this.props.name}</div>;\n          }\n        });\n      ",
+   "options": [
+    {
+     "noTemplateLiterals": true
+    }
+   ],
+   "parser": "babel",
+   "settings": {
+    "react": {
+     "version": "18.3.0"
+    }
+   },
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-string-refs",
+     "fatal": false,
+     "message": "Using string literals in ref attributes is deprecated.",
+     "line": 7,
+     "column": 25,
+     "endLine": 7,
+     "endColumn": 46,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          componentDidMount: function() {\n          var component = this.refs.hello;\n          },\n          render: function() {\n            return <div ref={`hello${index}`}>Hello {this.props.name}</div>;\n          }\n        });\n      ",
+   "options": [
+    {
+     "noTemplateLiterals": true
+    }
+   ],
+   "parser": "typescript",
+   "settings": {
+    "react": {
+     "version": "18.3.0"
+    }
+   },
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-string-refs",
+     "fatal": false,
+     "message": "Using string literals in ref attributes is deprecated.",
+     "line": 7,
+     "column": 25,
+     "endLine": 7,
+     "endColumn": 46,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

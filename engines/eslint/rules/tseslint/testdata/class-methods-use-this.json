@@ -1,0 +1,3251 @@
+{
+ "rule": "@typescript-eslint/class-methods-use-this",
+ "skipped": 0,
+ "skippedReasons": {},
+ "cases": [
+  {
+   "valid": true,
+   "code": "class A { constructor() {} }",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { foo() {this} }",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { foo() {this.bar = 'bar';} }",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { foo() {bar(this);} }",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A extends B { foo() {super.foo();} }",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { foo() { if(true) { return this; } } }",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { static foo() {} }",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "({ a(){} });",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { foo() { () => this; } }",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "({ a: function () {} });",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { foo() {this} bar() {} }",
+   "options": [
+    {
+     "exceptMethods": [
+      "bar"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { \"foo\"() { } }",
+   "options": [
+    {
+     "exceptMethods": [
+      "foo"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { 42() { } }",
+   "options": [
+    {
+     "exceptMethods": [
+      "42"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { foo = function() {this} }",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 2022,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { foo = () => {this} }",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 2022,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { foo = () => {super.toString} }",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 2022,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { static foo = function() {} }",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 2022,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { static foo = () => {} }",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 2022,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { #bar() {} }",
+   "options": [
+    {
+     "exceptMethods": [
+      "#bar"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 2022,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { foo = function () {} }",
+   "options": [
+    {
+     "enforceForClassFields": false
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 2022,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { foo = () => {} }",
+   "options": [
+    {
+     "enforceForClassFields": false
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 2022,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { foo() { return class { [this.foo] = 1 }; } }",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 2022,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { static {} }",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 2022,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "class A { foo() {} }",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class method 'foo'.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { foo() {/**this**/} }",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class method 'foo'.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { foo() {var a = function () {this};} }",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class method 'foo'.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { foo() {var a = function () {var b = function(){this}};} }",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class method 'foo'.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { foo() {window.this} }",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class method 'foo'.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { foo() {that.this = 'this';} }",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class method 'foo'.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { foo() { () => undefined; } }",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class method 'foo'.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { foo() {} bar() {} }",
+   "options": [
+    {
+     "exceptMethods": [
+      "bar"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class method 'foo'.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { foo() {} hasOwnProperty() {} }",
+   "options": [
+    {
+     "exceptMethods": [
+      "foo"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class method 'hasOwnProperty'.",
+     "line": 1,
+     "column": 20,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { [foo]() {} }",
+   "options": [
+    {
+     "exceptMethods": [
+      "foo"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class method.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { #foo() { } foo() {} #bar() {} }",
+   "options": [
+    {
+     "exceptMethods": [
+      "#foo"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 2022,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class method 'foo'.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class private method #bar.",
+     "line": 1,
+     "column": 31,
+     "endLine": 1,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { foo(){} 'bar'(){} 123(){} [`baz`](){} [a](){} [f(a)](){} get quux(){} set[a](b){} *quuux(){} }",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class method 'foo'.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class method 'bar'.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class method '123'.",
+     "line": 1,
+     "column": 29,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class method 'baz'.",
+     "line": 1,
+     "column": 37,
+     "endLine": 1,
+     "endColumn": 44,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class method.",
+     "line": 1,
+     "column": 49,
+     "endLine": 1,
+     "endColumn": 52,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class method.",
+     "line": 1,
+     "column": 57,
+     "endLine": 1,
+     "endColumn": 63,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class getter 'quux'.",
+     "line": 1,
+     "column": 68,
+     "endLine": 1,
+     "endColumn": 76,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class setter.",
+     "line": 1,
+     "column": 81,
+     "endLine": 1,
+     "endColumn": 87,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class generator method 'quuux'.",
+     "line": 1,
+     "column": 93,
+     "endLine": 1,
+     "endColumn": 99,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { foo = function() {} }",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 2022,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class method 'foo'.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { foo = () => {} }",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 2022,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class method 'foo'.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { #foo = function() {} }",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 2022,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class private method #foo.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { #foo = () => {} }",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 2022,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class private method #foo.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { #foo() {} }",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 2022,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class private method #foo.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { get #foo() {} }",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 2022,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class private getter #foo.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { set #foo(x) {} }",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 2022,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class private setter #foo.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { foo () { return class { foo = this }; } }",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 2022,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class method 'foo'.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { foo () { return function () { foo = this }; } }",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 2022,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class method 'foo'.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { foo () { return class { static { this; } } } }",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 2022,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 2022,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class method 'foo'.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo implements Bar {\n  method() {}\n}\n      ",
+   "options": [
+    {
+     "ignoreClassesThatImplementAnInterface": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo implements Bar {\n  accessor method = () => {};\n}\n      ",
+   "options": [
+    {
+     "ignoreClassesThatImplementAnInterface": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo implements Bar {\n  get getter() {}\n}\n      ",
+   "options": [
+    {
+     "ignoreClassesThatImplementAnInterface": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo implements Bar {\n  set setter() {}\n}\n      ",
+   "options": [
+    {
+     "ignoreClassesThatImplementAnInterface": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo {\n  override method() {}\n}\n      ",
+   "options": [
+    {
+     "ignoreOverrideMethods": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo {\n  private override method() {}\n}\n      ",
+   "options": [
+    {
+     "ignoreOverrideMethods": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo {\n  protected override method() {}\n}\n      ",
+   "options": [
+    {
+     "ignoreOverrideMethods": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo {\n  override accessor method = () => {};\n}\n      ",
+   "options": [
+    {
+     "ignoreOverrideMethods": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo {\n  override get getter(): number {}\n}\n      ",
+   "options": [
+    {
+     "ignoreOverrideMethods": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo {\n  private override get getter(): number {}\n}\n      ",
+   "options": [
+    {
+     "ignoreOverrideMethods": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo {\n  protected override get getter(): number {}\n}\n      ",
+   "options": [
+    {
+     "ignoreOverrideMethods": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo {\n  override set setter(v: number) {}\n}\n      ",
+   "options": [
+    {
+     "ignoreOverrideMethods": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo {\n  private override set setter(v: number) {}\n}\n      ",
+   "options": [
+    {
+     "ignoreOverrideMethods": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo {\n  protected override set setter(v: number) {}\n}\n      ",
+   "options": [
+    {
+     "ignoreOverrideMethods": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo implements Bar {\n  override method() {}\n}\n      ",
+   "options": [
+    {
+     "ignoreClassesThatImplementAnInterface": true,
+     "ignoreOverrideMethods": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo implements Bar {\n  private override method() {}\n}\n      ",
+   "options": [
+    {
+     "ignoreClassesThatImplementAnInterface": "public-fields",
+     "ignoreOverrideMethods": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo implements Bar {\n  protected override method() {}\n}\n      ",
+   "options": [
+    {
+     "ignoreClassesThatImplementAnInterface": "public-fields",
+     "ignoreOverrideMethods": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo implements Bar {\n  override get getter(): number {}\n}\n      ",
+   "options": [
+    {
+     "ignoreClassesThatImplementAnInterface": true,
+     "ignoreOverrideMethods": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo implements Bar {\n  private override get getter(): number {}\n}\n      ",
+   "options": [
+    {
+     "ignoreClassesThatImplementAnInterface": "public-fields",
+     "ignoreOverrideMethods": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo implements Bar {\n  protected override get getter(): number {}\n}\n      ",
+   "options": [
+    {
+     "ignoreClassesThatImplementAnInterface": "public-fields",
+     "ignoreOverrideMethods": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo implements Bar {\n  override set setter(v: number) {}\n}\n      ",
+   "options": [
+    {
+     "ignoreClassesThatImplementAnInterface": true,
+     "ignoreOverrideMethods": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo implements Bar {\n  private override set setter(v: number) {}\n}\n      ",
+   "options": [
+    {
+     "ignoreClassesThatImplementAnInterface": "public-fields",
+     "ignoreOverrideMethods": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo implements Bar {\n  protected override set setter(v: number) {}\n}\n      ",
+   "options": [
+    {
+     "ignoreClassesThatImplementAnInterface": "public-fields",
+     "ignoreOverrideMethods": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo implements Bar {\n  property = () => {};\n}\n      ",
+   "options": [
+    {
+     "ignoreClassesThatImplementAnInterface": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo {\n  override property = () => {};\n}\n      ",
+   "options": [
+    {
+     "ignoreOverrideMethods": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo {\n  private override property = () => {};\n}\n      ",
+   "options": [
+    {
+     "ignoreOverrideMethods": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo {\n  protected override property = () => {};\n}\n      ",
+   "options": [
+    {
+     "ignoreOverrideMethods": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo implements Bar {\n  override property = () => {};\n}\n      ",
+   "options": [
+    {
+     "ignoreClassesThatImplementAnInterface": true,
+     "ignoreOverrideMethods": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo implements Bar {\n  property = () => {};\n}\n      ",
+   "options": [
+    {
+     "enforceForClassFields": false,
+     "ignoreClassesThatImplementAnInterface": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo {\n  override property = () => {};\n}\n      ",
+   "options": [
+    {
+     "enforceForClassFields": false,
+     "ignoreOverrideMethods": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo implements Bar {\n  private override property = () => {};\n}\n      ",
+   "options": [
+    {
+     "ignoreClassesThatImplementAnInterface": "public-fields",
+     "ignoreOverrideMethods": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo implements Bar {\n  protected override property = () => {};\n}\n      ",
+   "options": [
+    {
+     "ignoreClassesThatImplementAnInterface": "public-fields",
+     "ignoreOverrideMethods": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo {\n  accessor method = () => {\n    this;\n  };\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo {\n  accessor method = function () {\n    this;\n  };\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  method() {}\n}\n      ",
+   "options": [
+    {}
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class method 'method'.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 9,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  private method() {}\n}\n      ",
+   "options": [
+    {}
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class method 'method'.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  protected method() {}\n}\n      ",
+   "options": [
+    {}
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class method 'method'.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  accessor method = () => {};\n}\n      ",
+   "options": [
+    {}
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class arrow function.",
+     "line": 3,
+     "column": 24,
+     "endLine": 3,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  private accessor method = () => {};\n}\n      ",
+   "options": [
+    {}
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class arrow function.",
+     "line": 3,
+     "column": 32,
+     "endLine": 3,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  protected accessor method = () => {};\n}\n      ",
+   "options": [
+    {}
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class arrow function.",
+     "line": 3,
+     "column": 34,
+     "endLine": 3,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  #method() {}\n}\n      ",
+   "options": [
+    {}
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class private method #method.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  get getter(): number {}\n}\n      ",
+   "options": [
+    {}
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class getter 'getter'.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  private get getter(): number {}\n}\n      ",
+   "options": [
+    {}
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class getter 'getter'.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  protected get getter(): number {}\n}\n      ",
+   "options": [
+    {}
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class getter 'getter'.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  get #getter(): number {}\n}\n      ",
+   "options": [
+    {}
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class private getter #getter.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  set setter(b: number) {}\n}\n      ",
+   "options": [
+    {
+     "ignoreClassesThatImplementAnInterface": false,
+     "ignoreOverrideMethods": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class setter 'setter'.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  private set setter(b: number) {}\n}\n      ",
+   "options": [
+    {}
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class setter 'setter'.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  protected set setter(b: number) {}\n}\n      ",
+   "options": [
+    {}
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class setter 'setter'.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  set #setter(b: number) {}\n}\n      ",
+   "options": [
+    {}
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class private setter #setter.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo implements Bar {\n  method() {}\n}\n      ",
+   "options": [
+    {
+     "ignoreClassesThatImplementAnInterface": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class method 'method'.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 9,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo implements Bar {\n  #method() {}\n}\n      ",
+   "options": [
+    {
+     "ignoreClassesThatImplementAnInterface": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class private method #method.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo implements Bar {\n  private method() {}\n}\n      ",
+   "options": [
+    {
+     "ignoreClassesThatImplementAnInterface": "public-fields"
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class method 'method'.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo implements Bar {\n  protected method() {}\n}\n      ",
+   "options": [
+    {
+     "ignoreClassesThatImplementAnInterface": "public-fields"
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class method 'method'.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo implements Bar {\n  get getter(): number {}\n}\n      ",
+   "options": [
+    {
+     "ignoreClassesThatImplementAnInterface": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class getter 'getter'.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo implements Bar {\n  get #getter(): number {}\n}\n      ",
+   "options": [
+    {
+     "ignoreClassesThatImplementAnInterface": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class private getter #getter.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo implements Bar {\n  private get getter(): number {}\n}\n      ",
+   "options": [
+    {
+     "ignoreClassesThatImplementAnInterface": "public-fields"
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class getter 'getter'.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo implements Bar {\n  protected get getter(): number {}\n}\n      ",
+   "options": [
+    {
+     "ignoreClassesThatImplementAnInterface": "public-fields"
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class getter 'getter'.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo implements Bar {\n  set setter(v: number) {}\n}\n      ",
+   "options": [
+    {
+     "ignoreClassesThatImplementAnInterface": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class setter 'setter'.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo implements Bar {\n  set #setter(v: number) {}\n}\n      ",
+   "options": [
+    {
+     "ignoreClassesThatImplementAnInterface": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class private setter #setter.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo implements Bar {\n  private set setter(v: number) {}\n}\n      ",
+   "options": [
+    {
+     "ignoreClassesThatImplementAnInterface": "public-fields",
+     "ignoreOverrideMethods": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class setter 'setter'.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo implements Bar {\n  protected set setter(v: number) {}\n}\n      ",
+   "options": [
+    {
+     "ignoreClassesThatImplementAnInterface": "public-fields",
+     "ignoreOverrideMethods": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class setter 'setter'.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  override method() {}\n}\n      ",
+   "options": [
+    {
+     "ignoreOverrideMethods": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class method 'method'.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  override get getter(): number {}\n}\n      ",
+   "options": [
+    {
+     "ignoreOverrideMethods": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class getter 'getter'.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  override set setter(v: number) {}\n}\n      ",
+   "options": [
+    {
+     "ignoreOverrideMethods": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class setter 'setter'.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo implements Bar {\n  override method() {}\n}\n      ",
+   "options": [
+    {
+     "ignoreClassesThatImplementAnInterface": false,
+     "ignoreOverrideMethods": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class method 'method'.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo implements Bar {\n  override get getter(): number {}\n}\n      ",
+   "options": [
+    {
+     "ignoreClassesThatImplementAnInterface": false,
+     "ignoreOverrideMethods": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class getter 'getter'.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo implements Bar {\n  override set setter(v: number) {}\n}\n      ",
+   "options": [
+    {
+     "ignoreClassesThatImplementAnInterface": false,
+     "ignoreOverrideMethods": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class setter 'setter'.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo implements Bar {\n  property = () => {};\n}\n      ",
+   "options": [
+    {
+     "ignoreClassesThatImplementAnInterface": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class method 'property'.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo implements Bar {\n  #property = () => {};\n}\n      ",
+   "options": [
+    {
+     "ignoreClassesThatImplementAnInterface": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class private method #property.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  override property = () => {};\n}\n      ",
+   "options": [
+    {
+     "ignoreOverrideMethods": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class method 'property'.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo implements Bar {\n  override property = () => {};\n}\n      ",
+   "options": [
+    {
+     "ignoreClassesThatImplementAnInterface": false,
+     "ignoreOverrideMethods": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class method 'property'.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo implements Bar {\n  private property = () => {};\n}\n      ",
+   "options": [
+    {
+     "ignoreClassesThatImplementAnInterface": "public-fields"
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class method 'property'.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo implements Bar {\n  protected property = () => {};\n}\n      ",
+   "options": [
+    {
+     "ignoreClassesThatImplementAnInterface": "public-fields"
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class method 'property'.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction fn() {\n  this.foo = 303;\n\n  class Foo {\n    method() {}\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/class-methods-use-this",
+     "fatal": false,
+     "message": "Expected 'this' to be used by class method 'method'.",
+     "line": 6,
+     "column": 5,
+     "endLine": 6,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

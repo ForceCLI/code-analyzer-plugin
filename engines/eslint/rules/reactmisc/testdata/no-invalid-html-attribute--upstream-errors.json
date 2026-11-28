@@ -1,0 +1,42 @@
+{
+ "rule": "react/no-invalid-html-attribute",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "<link rel=<a /> />",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "error": "Cannot read properties of undefined (reading 'type')",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "<link rel=<a /> />",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "error": "Cannot read properties of undefined (reading 'type')",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "React.createElement('link', { rel: [, 'foo'] });",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "error": "Cannot read properties of null (reading 'type')",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "React.createElement('link', { rel: [, 'foo'] });",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "error": "Cannot read properties of null (reading 'type')",
+   "messages": []
+  }
+ ]
+}

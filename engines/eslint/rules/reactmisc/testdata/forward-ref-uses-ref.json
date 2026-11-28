@@ -1,0 +1,576 @@
+{
+ "rule": "react/forward-ref-uses-ref",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "\n        import { forwardRef } from 'react'\n        forwardRef((props, ref) => {\n          return null;\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import { forwardRef } from 'react'\n        forwardRef((props, ref) => {\n          return null;\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import { forwardRef } from 'react'\n        forwardRef((props, ref) => null);\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import { forwardRef } from 'react'\n        forwardRef((props, ref) => null);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import { forwardRef } from 'react'\n        forwardRef(function (props, ref) {\n          return null;\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import { forwardRef } from 'react'\n        forwardRef(function (props, ref) {\n          return null;\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import { forwardRef } from 'react'\n        forwardRef(function Component(props, ref) {\n          return null;\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import { forwardRef } from 'react'\n        forwardRef(function Component(props, ref) {\n          return null;\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import * as React from 'react'\n        React.forwardRef((props, ref) => {\n          return null;\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import * as React from 'react'\n        React.forwardRef((props, ref) => {\n          return null;\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import * as React from 'react'\n        React.forwardRef((props, ref) => null);\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import * as React from 'react'\n        React.forwardRef((props, ref) => null);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import * as React from 'react'\n        React.forwardRef(function (props, ref) {\n          return null;\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import * as React from 'react'\n        React.forwardRef(function (props, ref) {\n          return null;\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import * as React from 'react'\n        React.forwardRef(function Component(props, ref) {\n          return null;\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import * as React from 'react'\n        React.forwardRef(function Component(props, ref) {\n          return null;\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import * as React from 'react'\n        function Component(props) {\n          return null;\n        };\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import * as React from 'react'\n        function Component(props) {\n          return null;\n        };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import * as React from 'react'\n        (props) => null;\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import * as React from 'react'\n        (props) => null;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\n        import { forwardRef } from 'react'\n        forwardRef((props) => {\n          return null;\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forward-ref-uses-ref",
+     "fatal": false,
+     "message": "forwardRef is used with this component but no ref parameter is set",
+     "line": 3,
+     "column": 20,
+     "endLine": 5,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add a ref parameter",
+       "fix": {
+        "range": [
+         69,
+         69
+        ],
+        "text": ", ref"
+       }
+      },
+      {
+       "desc": "Remove forwardRef wrapper",
+       "fix": {
+        "range": [
+         52,
+         109
+        ],
+        "text": "(props) => {\n          return null;\n        }"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import { forwardRef } from 'react'\n        forwardRef((props) => {\n          return null;\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forward-ref-uses-ref",
+     "fatal": false,
+     "message": "forwardRef is used with this component but no ref parameter is set",
+     "line": 3,
+     "column": 20,
+     "endLine": 5,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add a ref parameter",
+       "fix": {
+        "range": [
+         69,
+         69
+        ],
+        "text": ", ref"
+       }
+      },
+      {
+       "desc": "Remove forwardRef wrapper",
+       "fix": {
+        "range": [
+         52,
+         109
+        ],
+        "text": "(props) => {\n          return null;\n        }"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import { forwardRef } from 'react'\n        forwardRef(props => {\n          return null;\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forward-ref-uses-ref",
+     "fatal": false,
+     "message": "forwardRef is used with this component but no ref parameter is set",
+     "line": 3,
+     "column": 20,
+     "endLine": 5,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add a ref parameter",
+       "fix": {
+        "range": [
+         63,
+         68
+        ],
+        "text": "(props, ref)"
+       }
+      },
+      {
+       "desc": "Remove forwardRef wrapper",
+       "fix": {
+        "range": [
+         52,
+         107
+        ],
+        "text": "props => {\n          return null;\n        }"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import { forwardRef } from 'react'\n        forwardRef(props => {\n          return null;\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forward-ref-uses-ref",
+     "fatal": false,
+     "message": "forwardRef is used with this component but no ref parameter is set",
+     "line": 3,
+     "column": 20,
+     "endLine": 5,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add a ref parameter",
+       "fix": {
+        "range": [
+         63,
+         68
+        ],
+        "text": "(props, ref)"
+       }
+      },
+      {
+       "desc": "Remove forwardRef wrapper",
+       "fix": {
+        "range": [
+         52,
+         107
+        ],
+        "text": "props => {\n          return null;\n        }"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import * as React from 'react'\n        React.forwardRef((props) => null);\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forward-ref-uses-ref",
+     "fatal": false,
+     "message": "forwardRef is used with this component but no ref parameter is set",
+     "line": 3,
+     "column": 26,
+     "endLine": 3,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add a ref parameter",
+       "fix": {
+        "range": [
+         71,
+         71
+        ],
+        "text": ", ref"
+       }
+      },
+      {
+       "desc": "Remove forwardRef wrapper",
+       "fix": {
+        "range": [
+         48,
+         81
+        ],
+        "text": "(props) => null"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import * as React from 'react'\n        React.forwardRef((props) => null);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forward-ref-uses-ref",
+     "fatal": false,
+     "message": "forwardRef is used with this component but no ref parameter is set",
+     "line": 3,
+     "column": 26,
+     "endLine": 3,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add a ref parameter",
+       "fix": {
+        "range": [
+         71,
+         71
+        ],
+        "text": ", ref"
+       }
+      },
+      {
+       "desc": "Remove forwardRef wrapper",
+       "fix": {
+        "range": [
+         48,
+         81
+        ],
+        "text": "(props) => null"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import { forwardRef } from 'react'\n        const Component = forwardRef(function (props) {\n          return null;\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forward-ref-uses-ref",
+     "fatal": false,
+     "message": "forwardRef is used with this component but no ref parameter is set",
+     "line": 3,
+     "column": 38,
+     "endLine": 5,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add a ref parameter",
+       "fix": {
+        "range": [
+         96,
+         96
+        ],
+        "text": ", ref"
+       }
+      },
+      {
+       "desc": "Remove forwardRef wrapper",
+       "fix": {
+        "range": [
+         70,
+         133
+        ],
+        "text": "function (props) {\n          return null;\n        }"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import { forwardRef } from 'react'\n        const Component = forwardRef(function (props) {\n          return null;\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forward-ref-uses-ref",
+     "fatal": false,
+     "message": "forwardRef is used with this component but no ref parameter is set",
+     "line": 3,
+     "column": 38,
+     "endLine": 5,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add a ref parameter",
+       "fix": {
+        "range": [
+         96,
+         96
+        ],
+        "text": ", ref"
+       }
+      },
+      {
+       "desc": "Remove forwardRef wrapper",
+       "fix": {
+        "range": [
+         70,
+         133
+        ],
+        "text": "function (props) {\n          return null;\n        }"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import * as React from 'react'\n        React.forwardRef(function Component(props) {\n          return null;\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forward-ref-uses-ref",
+     "fatal": false,
+     "message": "forwardRef is used with this component but no ref parameter is set",
+     "line": 3,
+     "column": 26,
+     "endLine": 5,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add a ref parameter",
+       "fix": {
+        "range": [
+         89,
+         89
+        ],
+        "text": ", ref"
+       }
+      },
+      {
+       "desc": "Remove forwardRef wrapper",
+       "fix": {
+        "range": [
+         48,
+         126
+        ],
+        "text": "function Component(props) {\n          return null;\n        }"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import * as React from 'react'\n        React.forwardRef(function Component(props) {\n          return null;\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forward-ref-uses-ref",
+     "fatal": false,
+     "message": "forwardRef is used with this component but no ref parameter is set",
+     "line": 3,
+     "column": 26,
+     "endLine": 5,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add a ref parameter",
+       "fix": {
+        "range": [
+         89,
+         89
+        ],
+        "text": ", ref"
+       }
+      },
+      {
+       "desc": "Remove forwardRef wrapper",
+       "fix": {
+        "range": [
+         48,
+         126
+        ],
+        "text": "function Component(props) {\n          return null;\n        }"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

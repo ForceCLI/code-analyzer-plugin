@@ -1,0 +1,920 @@
+{
+ "rule": "react/jsx-props-no-spreading",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "\n        const {one_prop, two_prop} = props;\n        <App one_prop={one_prop} two_prop={two_prop}/>\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const {one_prop, two_prop} = props;\n        <App one_prop={one_prop} two_prop={two_prop}/>\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const {one_prop, two_prop} = props;\n        <div one_prop={one_prop} two_prop={two_prop}></div>\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const {one_prop, two_prop} = props;\n        <div one_prop={one_prop} two_prop={two_prop}></div>\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const newProps = {...props};\n        <App one_prop={newProps.one_prop} two_prop={newProps.two_prop} style={{...styles}}/>\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const newProps = {...props};\n        <App one_prop={newProps.one_prop} two_prop={newProps.two_prop} style={{...styles}}/>\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const props = {src: \"dummy.jpg\", alt: \"dummy\"};\n        <App>\n           <Image {...props}/>\n           <img {...props}/>\n        </App>\n      ",
+   "options": [
+    {
+     "exceptions": [
+      "Image",
+      "img"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const props = {src: \"dummy.jpg\", alt: \"dummy\"};\n        <App>\n           <Image {...props}/>\n           <img {...props}/>\n        </App>\n      ",
+   "options": [
+    {
+     "exceptions": [
+      "Image",
+      "img"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const props = {src: \"dummy.jpg\", alt: \"dummy\"};\n        const { src, alt } = props;\n        <App>\n           <Image {...props}/>\n           <img src={src} alt={alt}/>\n        </App>\n      ",
+   "options": [
+    {
+     "custom": "ignore"
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const props = {src: \"dummy.jpg\", alt: \"dummy\"};\n        const { src, alt } = props;\n        <App>\n           <Image {...props}/>\n           <img src={src} alt={alt}/>\n        </App>\n      ",
+   "options": [
+    {
+     "custom": "ignore"
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const props = {src: \"dummy.jpg\", alt: \"dummy\"};\n        const { src, alt } = props;\n        <App>\n           <Image {...props}/>\n           <img {...props}/>\n        </App>\n      ",
+   "options": [
+    {
+     "custom": "enforce",
+     "html": "ignore",
+     "exceptions": [
+      "Image"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const props = {src: \"dummy.jpg\", alt: \"dummy\"};\n        const { src, alt } = props;\n        <App>\n           <Image {...props}/>\n           <img {...props}/>\n        </App>\n      ",
+   "options": [
+    {
+     "custom": "enforce",
+     "html": "ignore",
+     "exceptions": [
+      "Image"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const props = {src: \"dummy.jpg\", alt: \"dummy\"};\n        const { src, alt } = props;\n        <App>\n           <img {...props}/>\n           <Image src={src} alt={alt}/>\n           <div {...someOtherProps}/>\n        </App>\n      ",
+   "options": [
+    {
+     "html": "ignore"
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const props = {src: \"dummy.jpg\", alt: \"dummy\"};\n        const { src, alt } = props;\n        <App>\n           <img {...props}/>\n           <Image src={src} alt={alt}/>\n           <div {...someOtherProps}/>\n        </App>\n      ",
+   "options": [
+    {
+     "html": "ignore"
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        <App>\n          <Foo {...{ prop1, prop2, prop3 }} />\n        </App>\n      ",
+   "options": [
+    {
+     "explicitSpread": "ignore"
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        <App>\n          <Foo {...{ prop1, prop2, prop3 }} />\n        </App>\n      ",
+   "options": [
+    {
+     "explicitSpread": "ignore"
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const props = {};\n        <App>\n           <components.Group {...props}/>\n           <Nav.Item {...props}/>\n        </App>\n      ",
+   "options": [
+    {
+     "exceptions": [
+      "components.Group",
+      "Nav.Item"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const props = {};\n        <App>\n           <components.Group {...props}/>\n           <Nav.Item {...props}/>\n        </App>\n      ",
+   "options": [
+    {
+     "exceptions": [
+      "components.Group",
+      "Nav.Item"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const props = {};\n        <App>\n           <components.Group {...props}/>\n           <Nav.Item {...props}/>\n        </App>\n      ",
+   "options": [
+    {
+     "custom": "ignore"
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const props = {};\n        <App>\n           <components.Group {...props}/>\n           <Nav.Item {...props}/>\n        </App>\n      ",
+   "options": [
+    {
+     "custom": "ignore"
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const props = {};\n        <App>\n           <components.Group {...props}/>\n           <Nav.Item {...props}/>\n        </App>\n      ",
+   "options": [
+    {
+     "custom": "enforce",
+     "html": "ignore",
+     "exceptions": [
+      "components.Group",
+      "Nav.Item"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const props = {};\n        <App>\n           <components.Group {...props}/>\n           <Nav.Item {...props}/>\n        </App>\n      ",
+   "options": [
+    {
+     "custom": "enforce",
+     "html": "ignore",
+     "exceptions": [
+      "components.Group",
+      "Nav.Item"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\n        <App {...props}/>\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-props-no-spreading",
+     "fatal": false,
+     "message": "Prop spreading is forbidden",
+     "line": 2,
+     "column": 14,
+     "endLine": 2,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        <App {...props}/>\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-props-no-spreading",
+     "fatal": false,
+     "message": "Prop spreading is forbidden",
+     "line": 2,
+     "column": 14,
+     "endLine": 2,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        <div {...props}></div>\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-props-no-spreading",
+     "fatal": false,
+     "message": "Prop spreading is forbidden",
+     "line": 2,
+     "column": 14,
+     "endLine": 2,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        <div {...props}></div>\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-props-no-spreading",
+     "fatal": false,
+     "message": "Prop spreading is forbidden",
+     "line": 2,
+     "column": 14,
+     "endLine": 2,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        <App {...props} some_other_prop={some_other_prop}/>\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-props-no-spreading",
+     "fatal": false,
+     "message": "Prop spreading is forbidden",
+     "line": 2,
+     "column": 14,
+     "endLine": 2,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        <App {...props} some_other_prop={some_other_prop}/>\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-props-no-spreading",
+     "fatal": false,
+     "message": "Prop spreading is forbidden",
+     "line": 2,
+     "column": 14,
+     "endLine": 2,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const props = {src: \"dummy.jpg\", alt: \"dummy\"};\n        <App>\n           <Image {...props}/>\n           <span {...props}/>\n        </App>\n      ",
+   "options": [
+    {
+     "exceptions": [
+      "Image",
+      "img"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-props-no-spreading",
+     "fatal": false,
+     "message": "Prop spreading is forbidden",
+     "line": 5,
+     "column": 18,
+     "endLine": 5,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const props = {src: \"dummy.jpg\", alt: \"dummy\"};\n        <App>\n           <Image {...props}/>\n           <span {...props}/>\n        </App>\n      ",
+   "options": [
+    {
+     "exceptions": [
+      "Image",
+      "img"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-props-no-spreading",
+     "fatal": false,
+     "message": "Prop spreading is forbidden",
+     "line": 5,
+     "column": 18,
+     "endLine": 5,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const props = {src: \"dummy.jpg\", alt: \"dummy\"};\n        const { src, alt } = props;\n        <App>\n           <Image {...props}/>\n           <img {...props}/>\n        </App>\n      ",
+   "options": [
+    {
+     "custom": "ignore"
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-props-no-spreading",
+     "fatal": false,
+     "message": "Prop spreading is forbidden",
+     "line": 6,
+     "column": 17,
+     "endLine": 6,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const props = {src: \"dummy.jpg\", alt: \"dummy\"};\n        const { src, alt } = props;\n        <App>\n           <Image {...props}/>\n           <img {...props}/>\n        </App>\n      ",
+   "options": [
+    {
+     "custom": "ignore"
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-props-no-spreading",
+     "fatal": false,
+     "message": "Prop spreading is forbidden",
+     "line": 6,
+     "column": 17,
+     "endLine": 6,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const props = {src: \"dummy.jpg\", alt: \"dummy\"};\n        const { src, alt } = props;\n        <App>\n           <Image {...props}/>\n           <img {...props}/>\n        </App>\n      ",
+   "options": [
+    {
+     "html": "ignore",
+     "exceptions": [
+      "Image",
+      "img"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-props-no-spreading",
+     "fatal": false,
+     "message": "Prop spreading is forbidden",
+     "line": 6,
+     "column": 17,
+     "endLine": 6,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const props = {src: \"dummy.jpg\", alt: \"dummy\"};\n        const { src, alt } = props;\n        <App>\n           <Image {...props}/>\n           <img {...props}/>\n        </App>\n      ",
+   "options": [
+    {
+     "html": "ignore",
+     "exceptions": [
+      "Image",
+      "img"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-props-no-spreading",
+     "fatal": false,
+     "message": "Prop spreading is forbidden",
+     "line": 6,
+     "column": 17,
+     "endLine": 6,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const props = {src: \"dummy.jpg\", alt: \"dummy\"};\n        const { src, alt } = props;\n        <App>\n           <Image {...props}/>\n           <img {...props}/>\n           <div {...props}/>\n        </App>\n      ",
+   "options": [
+    {
+     "custom": "ignore",
+     "html": "ignore",
+     "exceptions": [
+      "Image",
+      "img"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-props-no-spreading",
+     "fatal": false,
+     "message": "Prop spreading is forbidden",
+     "line": 5,
+     "column": 19,
+     "endLine": 5,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "react/jsx-props-no-spreading",
+     "fatal": false,
+     "message": "Prop spreading is forbidden",
+     "line": 6,
+     "column": 17,
+     "endLine": 6,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const props = {src: \"dummy.jpg\", alt: \"dummy\"};\n        const { src, alt } = props;\n        <App>\n           <Image {...props}/>\n           <img {...props}/>\n           <div {...props}/>\n        </App>\n      ",
+   "options": [
+    {
+     "custom": "ignore",
+     "html": "ignore",
+     "exceptions": [
+      "Image",
+      "img"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-props-no-spreading",
+     "fatal": false,
+     "message": "Prop spreading is forbidden",
+     "line": 5,
+     "column": 19,
+     "endLine": 5,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "react/jsx-props-no-spreading",
+     "fatal": false,
+     "message": "Prop spreading is forbidden",
+     "line": 6,
+     "column": 17,
+     "endLine": 6,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const props = {src: \"dummy.jpg\", alt: \"dummy\"};\n        const { src, alt } = props;\n        <App>\n           <img {...props}/>\n           <Image {...props}/>\n        </App>\n      ",
+   "options": [
+    {
+     "html": "ignore"
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-props-no-spreading",
+     "fatal": false,
+     "message": "Prop spreading is forbidden",
+     "line": 6,
+     "column": 19,
+     "endLine": 6,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const props = {src: \"dummy.jpg\", alt: \"dummy\"};\n        const { src, alt } = props;\n        <App>\n           <img {...props}/>\n           <Image {...props}/>\n        </App>\n      ",
+   "options": [
+    {
+     "html": "ignore"
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-props-no-spreading",
+     "fatal": false,
+     "message": "Prop spreading is forbidden",
+     "line": 6,
+     "column": 19,
+     "endLine": 6,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        <App>\n          <Foo {...{ prop1, prop2, prop3 }} />\n        </App>\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-props-no-spreading",
+     "fatal": false,
+     "message": "Prop spreading is forbidden",
+     "line": 3,
+     "column": 16,
+     "endLine": 3,
+     "endColumn": 44,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        <App>\n          <Foo {...{ prop1, prop2, prop3 }} />\n        </App>\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-props-no-spreading",
+     "fatal": false,
+     "message": "Prop spreading is forbidden",
+     "line": 3,
+     "column": 16,
+     "endLine": 3,
+     "endColumn": 44,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        <App>\n          <Foo {...{ prop1, ...rest }} />\n        </App>\n      ",
+   "options": [
+    {
+     "explicitSpread": "ignore"
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-props-no-spreading",
+     "fatal": false,
+     "message": "Prop spreading is forbidden",
+     "line": 3,
+     "column": 16,
+     "endLine": 3,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        <App>\n          <Foo {...{ prop1, ...rest }} />\n        </App>\n      ",
+   "options": [
+    {
+     "explicitSpread": "ignore"
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-props-no-spreading",
+     "fatal": false,
+     "message": "Prop spreading is forbidden",
+     "line": 3,
+     "column": 16,
+     "endLine": 3,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        <App>\n          <Foo {...{ ...props }} />\n        </App>\n      ",
+   "options": [
+    {
+     "explicitSpread": "ignore"
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-props-no-spreading",
+     "fatal": false,
+     "message": "Prop spreading is forbidden",
+     "line": 3,
+     "column": 16,
+     "endLine": 3,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        <App>\n          <Foo {...{ ...props }} />\n        </App>\n      ",
+   "options": [
+    {
+     "explicitSpread": "ignore"
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-props-no-spreading",
+     "fatal": false,
+     "message": "Prop spreading is forbidden",
+     "line": 3,
+     "column": 16,
+     "endLine": 3,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        <App>\n          <Foo {...props } />\n        </App>\n      ",
+   "options": [
+    {
+     "explicitSpread": "ignore"
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-props-no-spreading",
+     "fatal": false,
+     "message": "Prop spreading is forbidden",
+     "line": 3,
+     "column": 16,
+     "endLine": 3,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        <App>\n          <Foo {...props } />\n        </App>\n      ",
+   "options": [
+    {
+     "explicitSpread": "ignore"
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-props-no-spreading",
+     "fatal": false,
+     "message": "Prop spreading is forbidden",
+     "line": 3,
+     "column": 16,
+     "endLine": 3,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const props = {};\n        <App>\n           <components.Group {...props}/>\n           <Nav.Item {...props}/>\n        </App>\n      ",
+   "options": [
+    {
+     "exceptions": [
+      "components.DropdownIndicator",
+      "Nav.Item"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-props-no-spreading",
+     "fatal": false,
+     "message": "Prop spreading is forbidden",
+     "line": 4,
+     "column": 30,
+     "endLine": 4,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const props = {};\n        <App>\n           <components.Group {...props}/>\n           <Nav.Item {...props}/>\n        </App>\n      ",
+   "options": [
+    {
+     "exceptions": [
+      "components.DropdownIndicator",
+      "Nav.Item"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-props-no-spreading",
+     "fatal": false,
+     "message": "Prop spreading is forbidden",
+     "line": 4,
+     "column": 30,
+     "endLine": 4,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

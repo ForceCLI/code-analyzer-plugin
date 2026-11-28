@@ -1,0 +1,3817 @@
+{
+ "rule": "@typescript-eslint/explicit-function-return-type",
+ "skipped": 0,
+ "skippedReasons": {},
+ "cases": [
+  {
+   "valid": true,
+   "code": "return;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction test(): void {\n  return;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nvar fn = function (): number {\n  return 1;\n};\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nvar arrowFn = (): string => 'test';\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Test {\n  constructor() {}\n  get prop(): number {\n    return 1;\n  }\n  set prop() {}\n  method(): void {\n    return;\n  }\n  arrow = (): string => 'arrow';\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "fn(() => {});",
+   "options": [
+    {
+     "allowExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "fn(function () {});",
+   "options": [
+    {
+     "allowExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "[function () {}, () => {}];",
+   "options": [
+    {
+     "allowExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "(function () {});",
+   "options": [
+    {
+     "allowExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "(() => {})();",
+   "options": [
+    {
+     "allowExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export default (): void => {};",
+   "options": [
+    {
+     "allowExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nvar arrowFn: Foo = () => 'test';\n      ",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nvar funcExpr: Foo = function () {\n  return 'test';\n};\n      ",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const x = (() => {}) as Foo;",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const x = <Foo>(() => {});",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst x = {\n  foo: () => {},\n} as Foo;\n      ",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst x = <Foo>{\n  foo: () => {},\n};\n      ",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst x: Foo = {\n  foo: () => {},\n};\n      ",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst x = {\n  foo: { bar: () => {} },\n} as Foo;\n      ",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst x = <Foo>{\n  foo: { bar: () => {} },\n};\n      ",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst x: Foo = {\n  foo: { bar: () => {} },\n};\n      ",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype MethodType = () => void;\n\nclass App {\n  private method: MethodType = () => {};\n}\n      ",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const foo = <button onClick={() => {}} />;",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "react.tsx",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const foo = <button on={{ click: () => {} }} />;",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "react.tsx",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const foo = <Bar>{() => {}}</Bar>;",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "react.tsx",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const foo = <Bar>{{ on: () => {} }}</Bar>;",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "react.tsx",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const foo = <button {...{ onClick: () => {} }} />;",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "react.tsx",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst myObj = {\n  set myProp(val) {\n    this.myProp = val;\n  },\n};\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n() => (): void => {};\n      ",
+   "options": [
+    {
+     "allowHigherOrderFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n() => function (): void {};\n      ",
+   "options": [
+    {
+     "allowHigherOrderFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n() => {\n  return (): void => {};\n};\n      ",
+   "options": [
+    {
+     "allowHigherOrderFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n() => {\n  return function (): void {};\n};\n      ",
+   "options": [
+    {
+     "allowHigherOrderFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n() => {\n  const foo = 'foo';\n  return function (): string {\n    return foo;\n  };\n};\n      ",
+   "options": [
+    {
+     "allowHigherOrderFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction fn() {\n  return (): void => {};\n}\n      ",
+   "options": [
+    {
+     "allowHigherOrderFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction fn() {\n  return function (): void {};\n}\n      ",
+   "options": [
+    {
+     "allowHigherOrderFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction fn() {\n  const bar = () => (): number => 1;\n  return function (): void {};\n}\n      ",
+   "options": [
+    {
+     "allowHigherOrderFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction fn(arg: boolean) {\n  if (arg) {\n    return () => (): number => 1;\n  } else {\n    return function (): string {\n      return 'foo';\n    };\n  }\n\n  return function (): void {};\n}\n      ",
+   "options": [
+    {
+     "allowHigherOrderFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction FunctionDeclaration() {\n  return function FunctionExpression_Within_FunctionDeclaration() {\n    return function FunctionExpression_Within_FunctionExpression() {\n      return () => {\n        // ArrowFunctionExpression_Within_FunctionExpression\n        return () =>\n          // ArrowFunctionExpression_Within_ArrowFunctionExpression\n          (): number =>\n            1; // ArrowFunctionExpression_Within_ArrowFunctionExpression_WithNoBody\n      };\n    };\n  };\n}\n      ",
+   "options": [
+    {
+     "allowHigherOrderFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n() => () => {\n  return (): void => {\n    return;\n  };\n};\n      ",
+   "options": [
+    {
+     "allowHigherOrderFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare function foo(arg: () => void): void;\nfoo(() => 1);\nfoo(() => {});\nfoo(() => null);\nfoo(() => true);\nfoo(() => '');\n      ",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare function foo(arg: () => void): void;\nfoo?.(() => 1);\nfoo?.bar(() => {});\nfoo?.bar?.(() => null);\nfoo.bar?.(() => true);\nfoo?.(() => '');\n      ",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Accumulator {\n  private count: number = 0;\n\n  public accumulate(fn: () => number): void {\n    this.count += fn();\n  }\n}\n\nnew Accumulator().accumulate(() => 1);\n      ",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare function foo(arg: { meth: () => number }): void;\nfoo({\n  meth() {\n    return 1;\n  },\n});\nfoo({\n  meth: function () {\n    return 1;\n  },\n});\nfoo({\n  meth: () => {\n    return 1;\n  },\n});\n      ",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst func = (value: number) => ({ type: 'X', value }) as const;\nconst func = (value: number) => ({ type: 'X', value }) as const;\nconst func = (value: number) => x as const;\nconst func = (value: number) => x as const;\n      ",
+   "options": [
+    {
+     "allowDirectConstAssertionInArrowFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ninterface R {\n  type: string;\n  value: number;\n}\n\nconst func = (value: number) => ({ type: 'X', value }) as const satisfies R;\n      ",
+   "options": [
+    {
+     "allowDirectConstAssertionInArrowFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ninterface R {\n  type: string;\n  value: number;\n}\n\nconst func = (value: number) =>\n  ({ type: 'X', value }) as const satisfies R satisfies R;\n      ",
+   "options": [
+    {
+     "allowDirectConstAssertionInArrowFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ninterface R {\n  type: string;\n  value: number;\n}\n\nconst func = (value: number) =>\n  ({ type: 'X', value }) as const satisfies R satisfies R satisfies R;\n      ",
+   "options": [
+    {
+     "allowDirectConstAssertionInArrowFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nnew Promise(resolve => {});\nnew Foo(1, () => {});\n      ",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const log = (message: string) => void console.log(message);",
+   "options": [
+    {
+     "allowConciseArrowFunctionExpressionsStartingWithVoid": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const log = (a: string) => a;",
+   "options": [
+    {
+     "allowFunctionsWithoutTypeParameters": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const log = <A,>(a: A): A => a;",
+   "options": [
+    {
+     "allowFunctionsWithoutTypeParameters": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction log<A>(a: A): A {\n  return a;\n}\n      ",
+   "options": [
+    {
+     "allowFunctionsWithoutTypeParameters": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction log(a: string) {\n  return a;\n}\n      ",
+   "options": [
+    {
+     "allowFunctionsWithoutTypeParameters": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst log = function <A>(a: A): A {\n  return a;\n};\n      ",
+   "options": [
+    {
+     "allowFunctionsWithoutTypeParameters": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst log = function (a: A): string {\n  return a;\n};\n      ",
+   "options": [
+    {
+     "allowFunctionsWithoutTypeParameters": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction test1() {\n  return;\n}\n\nconst foo = function test2() {\n  return;\n};\n      ",
+   "options": [
+    {
+     "allowedNames": [
+      "test1",
+      "test2"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst test1 = function () {\n  return;\n};\nconst foo = function () {\n  return function test2() {};\n};\n      ",
+   "options": [
+    {
+     "allowedNames": [
+      "test1",
+      "test2"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst test1 = () => {\n  return;\n};\nexport const foo = {\n  test2() {\n    return 0;\n  },\n};\n      ",
+   "options": [
+    {
+     "allowedNames": [
+      "test1",
+      "test2"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Test {\n  constructor() {}\n  get prop() {\n    return 1;\n  }\n  set prop() {}\n  method() {\n    return;\n  }\n  arrow = () => 'arrow';\n  private method() {\n    return;\n  }\n}\n      ",
+   "options": [
+    {
+     "allowedNames": [
+      "prop",
+      "method",
+      "arrow"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst x = {\n  arrowFn: () => {\n    return;\n  },\n  fn: function () {\n    return;\n  },\n};\n      ",
+   "options": [
+    {
+     "allowedNames": [
+      "arrowFn",
+      "fn"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype HigherOrderType = () => (arg1: string) => (arg2: number) => string;\nconst x: HigherOrderType = () => arg1 => arg2 => 'foo';\n      ",
+   "options": [
+    {
+     "allowHigherOrderFunctions": true,
+     "allowTypedFunctionExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype HigherOrderType = () => (arg1: string) => (arg2: number) => string;\nconst x: HigherOrderType = () => arg1 => arg2 => 'foo';\n      ",
+   "options": [
+    {
+     "allowHigherOrderFunctions": false,
+     "allowTypedFunctionExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ninterface Foo {\n  foo: string;\n  arrowFn: () => string;\n}\n\nfunction foo(): Foo {\n  return {\n    foo: 'foo',\n    arrowFn: () => 'test',\n  };\n}\n      ",
+   "options": [
+    {
+     "allowHigherOrderFunctions": true,
+     "allowTypedFunctionExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype Foo = (arg1: string) => string;\ntype Bar<T> = (arg2: string) => T;\nconst x: Bar<Foo> = arg1 => arg2 => arg1 + arg2;\n      ",
+   "options": [
+    {
+     "allowHigherOrderFunctions": true,
+     "allowTypedFunctionExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nlet foo = function (): number {\n  return 1;\n};\n      ",
+   "options": [
+    {
+     "allowIIFEs": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst foo = (function () {\n  return 1;\n})();\n      ",
+   "options": [
+    {
+     "allowIIFEs": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst foo = (() => {\n  return 1;\n})();\n      ",
+   "options": [
+    {
+     "allowIIFEs": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst foo = ((arg: number): number => {\n  return arg;\n})(0);\n      ",
+   "options": [
+    {
+     "allowIIFEs": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst foo = (() => (() => 'foo')())();\n      ",
+   "options": [
+    {
+     "allowIIFEs": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nlet foo = (() => (): string => {\n  return 'foo';\n})()();\n      ",
+   "options": [
+    {
+     "allowIIFEs": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nlet foo = (() => (): string => {\n  return 'foo';\n})();\n      ",
+   "options": [
+    {
+     "allowHigherOrderFunctions": false,
+     "allowIIFEs": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nlet foo = (() => (): string => {\n  return 'foo';\n})()();\n      ",
+   "options": [
+    {
+     "allowHigherOrderFunctions": true,
+     "allowIIFEs": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nlet foo = (() => (): void => {})()();\n      ",
+   "options": [
+    {
+     "allowIIFEs": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nlet foo = (() => (() => {})())();\n      ",
+   "options": [
+    {
+     "allowIIFEs": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Bar {\n  bar: Foo = {\n    foo: x => x + 1,\n  };\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Bar {\n  bar: Foo[] = [\n    {\n      foo: x => x + 1,\n    },\n  ];\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype CallBack = () => void;\n\nfunction f(gotcha: CallBack = () => {}): void {}\n      ",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype CallBack = () => void;\n\nconst f = (gotcha: CallBack = () => {}): void => {};\n      ",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype ObjectWithCallback = { callback: () => void };\n\nconst f = (gotcha: ObjectWithCallback = { callback: () => {} }): void => {};\n      ",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\nfunction test(a: number, b: number) {\n  return;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction test() {\n  return;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nvar fn = function () {\n  return 1;\n};\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 2,
+     "column": 10,
+     "endLine": 2,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nvar arrowFn = () => 'test';\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 2,
+     "column": 18,
+     "endLine": 2,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Test {\n  constructor() {}\n  get prop() {\n    return 1;\n  }\n  set prop() {}\n  method() {\n    return;\n  }\n  arrow = () => 'arrow';\n  private method() {\n    return;\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 4,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 8,
+     "column": 3,
+     "endLine": 8,
+     "endColumn": 9,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 11,
+     "column": 3,
+     "endLine": 11,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 12,
+     "column": 3,
+     "endLine": 12,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction test() {\n  return;\n}\n      ",
+   "options": [
+    {
+     "allowExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const foo = () => {};",
+   "options": [
+    {
+     "allowExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 1,
+     "column": 16,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const foo = function () {};",
+   "options": [
+    {
+     "allowExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export default () => {};",
+   "options": [
+    {
+     "allowExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export default function () {}",
+   "options": [
+    {
+     "allowExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 1,
+     "column": 16,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  public a = () => {};\n  public b = function () {};\n  public c = function test() {};\n\n  static d = () => {};\n  static e = function () {};\n}\n      ",
+   "options": [
+    {
+     "allowExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 4,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 5,
+     "column": 3,
+     "endLine": 5,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 7,
+     "column": 3,
+     "endLine": 7,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 8,
+     "column": 3,
+     "endLine": 8,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var arrowFn = () => 'test';",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 1,
+     "column": 18,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo(): any {\n  const bar = () => () => console.log('aa');\n}\n      ",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 3,
+     "column": 24,
+     "endLine": 3,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nlet anyValue: any;\nfunction foo(): any {\n  anyValue = () => () => console.log('aa');\n}\n      ",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 4,
+     "column": 23,
+     "endLine": 4,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  foo(): any {\n    const bar = () => () => {\n      return console.log('foo');\n    };\n  }\n}\n      ",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 4,
+     "column": 26,
+     "endLine": 4,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nvar funcExpr = function () {\n  return 'test';\n};\n      ",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 2,
+     "column": 16,
+     "endLine": 2,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const x = (() => {}) as Foo;",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Foo {}\nconst x = {\n  foo: () => {},\n} as Foo;\n      ",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 4,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Foo {}\nconst x: Foo = {\n  foo: () => {},\n};\n      ",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 4,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const foo = <button onClick={() => {}} />;",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "react.tsx",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 1,
+     "column": 33,
+     "endLine": 1,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const foo = <button on={{ click: () => {} }} />;",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "react.tsx",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 1,
+     "column": 27,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const foo = <Bar>{() => {}}</Bar>;",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "react.tsx",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const foo = <Bar>{{ on: () => {} }}</Bar>;",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "react.tsx",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 1,
+     "column": 21,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const foo = <button {...{ onClick: () => {} }} />;",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "react.tsx",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 1,
+     "column": 27,
+     "endLine": 1,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo(): any {\n  class Foo {\n    foo = () => () => {\n      return console.log('foo');\n    };\n  }\n}\n      ",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 4,
+     "column": 20,
+     "endLine": 4,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "() => () => {};",
+   "options": [
+    {
+     "allowHigherOrderFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "() => function () {};",
+   "options": [
+    {
+     "allowHigherOrderFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 1,
+     "column": 7,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n() => {\n  return () => {};\n};\n      ",
+   "options": [
+    {
+     "allowHigherOrderFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n() => {\n  return function () {};\n};\n      ",
+   "options": [
+    {
+     "allowHigherOrderFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 3,
+     "column": 10,
+     "endLine": 3,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction fn() {\n  return () => {};\n}\n      ",
+   "options": [
+    {
+     "allowHigherOrderFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction fn() {\n  return function () {};\n}\n      ",
+   "options": [
+    {
+     "allowHigherOrderFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 3,
+     "column": 10,
+     "endLine": 3,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction fn() {\n  const bar = () => (): number => 1;\n  const baz = () => () => 'baz';\n  return function (): void {};\n}\n      ",
+   "options": [
+    {
+     "allowHigherOrderFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 4,
+     "column": 24,
+     "endLine": 4,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction fn(arg: boolean) {\n  if (arg) return 'string';\n  return function (): void {};\n}\n      ",
+   "options": [
+    {
+     "allowHigherOrderFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction FunctionDeclaration() {\n  return function FunctionExpression_Within_FunctionDeclaration() {\n    return function FunctionExpression_Within_FunctionExpression() {\n      return () => {\n        // ArrowFunctionExpression_Within_FunctionExpression\n        return () =>\n          // ArrowFunctionExpression_Within_ArrowFunctionExpression\n          () =>\n            1; // ArrowFunctionExpression_Within_ArrowFunctionExpression_WithNoBody\n      };\n    };\n  };\n}\n      ",
+   "options": [
+    {
+     "allowHigherOrderFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 9,
+     "column": 14,
+     "endLine": 9,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n() => () => {\n  return () => {\n    return;\n  };\n};\n      ",
+   "options": [
+    {
+     "allowHigherOrderFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare function foo(arg: () => void): void;\nfoo(() => 1);\nfoo(() => {});\nfoo(() => null);\nfoo(() => true);\nfoo(() => '');\n      ",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 3,
+     "column": 8,
+     "endLine": 3,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 4,
+     "column": 8,
+     "endLine": 4,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 5,
+     "column": 8,
+     "endLine": 5,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 6,
+     "column": 8,
+     "endLine": 6,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 7,
+     "column": 8,
+     "endLine": 7,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Accumulator {\n  private count: number = 0;\n\n  public accumulate(fn: () => number): void {\n    this.count += fn();\n  }\n}\n\nnew Accumulator().accumulate(() => 1);\n      ",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 10,
+     "column": 33,
+     "endLine": 10,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "(() => true)();",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 7,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare function foo(arg: { meth: () => number }): void;\nfoo({\n  meth() {\n    return 1;\n  },\n});\nfoo({\n  meth: function () {\n    return 1;\n  },\n});\nfoo({\n  meth: () => {\n    return 1;\n  },\n});\n      ",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 4,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 7,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 9,
+     "column": 3,
+     "endLine": 9,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 14,
+     "column": 3,
+     "endLine": 14,
+     "endColumn": 9,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype HigherOrderType = () => (arg1: string) => (arg2: number) => string;\nconst x: HigherOrderType = () => arg1 => arg2 => 'foo';\n      ",
+   "options": [
+    {
+     "allowHigherOrderFunctions": true,
+     "allowTypedFunctionExpressions": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 3,
+     "column": 47,
+     "endLine": 3,
+     "endColumn": 49,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype HigherOrderType = () => (arg1: string) => (arg2: number) => string;\nconst x: HigherOrderType = () => arg1 => arg2 => 'foo';\n      ",
+   "options": [
+    {
+     "allowHigherOrderFunctions": false,
+     "allowTypedFunctionExpressions": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 3,
+     "column": 31,
+     "endLine": 3,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 3,
+     "column": 39,
+     "endLine": 3,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 3,
+     "column": 47,
+     "endLine": 3,
+     "endColumn": 49,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst func = (value: number) => ({ type: 'X', value }) as any;\nconst func = (value: number) => ({ type: 'X', value }) as Action;\n      ",
+   "options": [
+    {
+     "allowDirectConstAssertionInArrowFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 2,
+     "column": 30,
+     "endLine": 2,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 3,
+     "column": 30,
+     "endLine": 3,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst func = (value: number) => ({ type: 'X', value }) as const;\n      ",
+   "options": [
+    {
+     "allowDirectConstAssertionInArrowFunctions": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 2,
+     "column": 30,
+     "endLine": 2,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface R {\n  type: string;\n  value: number;\n}\n\nconst func = (value: number) => ({ type: 'X', value }) as const satisfies R;\n      ",
+   "options": [
+    {
+     "allowDirectConstAssertionInArrowFunctions": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 7,
+     "column": 30,
+     "endLine": 7,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const log = (message: string) => void console.log(message);",
+   "options": [
+    {
+     "allowConciseArrowFunctionExpressionsStartingWithVoid": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 1,
+     "column": 31,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst log = (message: string) => {\n  void console.log(message);\n};\n      ",
+   "options": [
+    {
+     "allowConciseArrowFunctionExpressionsStartingWithVoid": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 2,
+     "column": 31,
+     "endLine": 2,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const log = <A,>(a: A) => a;",
+   "options": [
+    {
+     "allowFunctionsWithoutTypeParameters": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction log<A>(a: A) {\n  return a;\n}\n      ",
+   "options": [
+    {
+     "allowFunctionsWithoutTypeParameters": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst log = function <A>(a: A) {\n  return a;\n};\n      ",
+   "options": [
+    {
+     "allowFunctionsWithoutTypeParameters": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 2,
+     "column": 13,
+     "endLine": 2,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction hoge() {\n  return;\n}\nconst foo = () => {\n  return;\n};\nconst baz = function () {\n  return;\n};\nlet [test, test] = function () {\n  return;\n};\nclass X {\n  [test] = function () {\n    return;\n  };\n}\nconst x = {\n  1: function () {\n    reutrn;\n  },\n};\n      ",
+   "options": [
+    {
+     "allowedNames": [
+      "test",
+      "1"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 5,
+     "column": 16,
+     "endLine": 5,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 8,
+     "column": 13,
+     "endLine": 8,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 11,
+     "column": 20,
+     "endLine": 11,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 15,
+     "column": 3,
+     "endLine": 15,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 20,
+     "column": 3,
+     "endLine": 20,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst ignoredName = 'notIgnoredName';\nclass Foo {\n  [ignoredName]() {}\n}\n      ",
+   "options": [
+    {
+     "allowedNames": [
+      "ignoredName"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 4,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Bar {\n  bar = [\n    {\n      foo: x => x + 1,\n    },\n  ];\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 5,
+     "column": 7,
+     "endLine": 5,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst foo = (function () {\n  return 'foo';\n})();\n      ",
+   "options": [
+    {
+     "allowIIFEs": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 2,
+     "column": 14,
+     "endLine": 2,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst foo = (function () {\n  return () => {\n    return 1;\n  };\n})();\n      ",
+   "options": [
+    {
+     "allowIIFEs": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nlet foo = function () {\n  return 'foo';\n};\n      ",
+   "options": [
+    {
+     "allowIIFEs": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 2,
+     "column": 11,
+     "endLine": 2,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nlet foo = (() => () => {})()();\n      ",
+   "options": [
+    {
+     "allowIIFEs": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 2,
+     "column": 21,
+     "endLine": 2,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype CallBack = () => void;\n\nfunction f(gotcha: CallBack = () => {}): void {}\n      ",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 4,
+     "column": 34,
+     "endLine": 4,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype CallBack = () => void;\n\nconst f = (gotcha: CallBack = () => {}): void => {};\n      ",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 4,
+     "column": 34,
+     "endLine": 4,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype ObjectWithCallback = { callback: () => void };\n\nconst f = (gotcha: ObjectWithCallback = { callback: () => {} }): void => {};\n      ",
+   "options": [
+    {
+     "allowTypedFunctionExpressions": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/explicit-function-return-type",
+     "fatal": false,
+     "message": "Missing return type on function.",
+     "line": 4,
+     "column": 43,
+     "endLine": 4,
+     "endColumn": 53,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

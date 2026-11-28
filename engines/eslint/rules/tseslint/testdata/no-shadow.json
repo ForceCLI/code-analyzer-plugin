@@ -1,0 +1,6078 @@
+{
+ "rule": "@typescript-eslint/no-shadow",
+ "skipped": 0,
+ "skippedReasons": {},
+ "cases": [
+  {
+   "valid": true,
+   "code": "\nvar a = 3;\nfunction b(x) {\n  a++;\n  return x + a;\n}\nsetTimeout(function () {\n  b(a);\n}, 0);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n(function () {\n  var doSomething = function doSomething() {};\n  doSomething();\n})();\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nvar a = foo || function a() {};\n      ",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nvar a = foo ? function a() {} : bar;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction foo(a = function a() {}) {}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nvar arguments;\nfunction bar() {}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nvar a = 3;\nvar b = x => {\n  a++;\n  return x + a;\n};\nsetTimeout(() => {\n  b(a);\n}, 0);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A {}",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass A {\n  constructor() {\n    var a;\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n(function () {\n  var A = class A {};\n})();\n      ",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n{\n  var a;\n}\nvar a;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n{\n  let a;\n}\nlet a;\n      ",
+   "options": [
+    {
+     "hoist": "never"
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n{\n  let a;\n}\nvar a;\n      ",
+   "options": [
+    {
+     "hoist": "never"
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n{\n  let a;\n}\nfunction a() {}\n      ",
+   "options": [
+    {
+     "hoist": "never"
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n{\n  const a = 0;\n}\nconst a = 1;\n      ",
+   "options": [
+    {
+     "hoist": "never"
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n{\n  const a = 0;\n}\nvar a;\n      ",
+   "options": [
+    {
+     "hoist": "never"
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n{\n  const a = 0;\n}\nfunction a() {}\n      ",
+   "options": [
+    {
+     "hoist": "never"
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction foo() {\n  let a;\n}\nlet a;\n      ",
+   "options": [
+    {
+     "hoist": "never"
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction foo() {\n  let a;\n}\nvar a;\n      ",
+   "options": [
+    {
+     "hoist": "never"
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction foo() {\n  let a;\n}\nfunction a() {}\n      ",
+   "options": [
+    {
+     "hoist": "never"
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction foo() {\n  var a;\n}\nlet a;\n      ",
+   "options": [
+    {
+     "hoist": "never"
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction foo() {\n  var a;\n}\nvar a;\n      ",
+   "options": [
+    {
+     "hoist": "never"
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction foo() {\n  var a;\n}\nfunction a() {}\n      ",
+   "options": [
+    {
+     "hoist": "never"
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction foo(a) {}\nlet a;\n      ",
+   "options": [
+    {
+     "hoist": "never"
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction foo(a) {}\nvar a;\n      ",
+   "options": [
+    {
+     "hoist": "never"
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction foo(a) {}\nfunction a() {}\n      ",
+   "options": [
+    {
+     "hoist": "never"
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n{\n  let a;\n}\nlet a;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n{\n  let a;\n}\nvar a;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n{\n  const a = 0;\n}\nconst a = 1;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n{\n  const a = 0;\n}\nvar a;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction foo() {\n  let a;\n}\nlet a;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction foo() {\n  let a;\n}\nvar a;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction foo() {\n  var a;\n}\nlet a;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction foo() {\n  var a;\n}\nvar a;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction foo(a) {}\nlet a;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction foo(a) {}\nvar a;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction foo() {\n  var Object = 0;\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction foo() {\n  var top = 0;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var top = 0;",
+   "options": [
+    {
+     "builtinGlobals": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction foo(cb) {\n  (function (cb) {\n    cb(42);\n  })(cb);\n}\n      ",
+   "options": [
+    {
+     "allow": [
+      "cb"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\nfunction a(x) {\n  var b = function c() {\n    var x = 'foo';\n  };\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'x' is already declared in the upper scope on line 2 column 12.",
+     "line": 4,
+     "column": 9,
+     "endLine": 4,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nvar a = x => {\n  var b = () => {\n    var x = 'foo';\n  };\n};\n      ",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'x' is already declared in the upper scope on line 2 column 9.",
+     "line": 4,
+     "column": 9,
+     "endLine": 4,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction a(x) {\n  var b = function () {\n    var x = 'foo';\n  };\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'x' is already declared in the upper scope on line 2 column 12.",
+     "line": 4,
+     "column": 9,
+     "endLine": 4,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nvar x = 1;\nfunction a(x) {\n  return ++x;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'x' is already declared in the upper scope on line 2 column 5.",
+     "line": 3,
+     "column": 12,
+     "endLine": 3,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nvar a = 3;\nfunction b() {\n  var a = 10;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'a' is already declared in the upper scope on line 2 column 5.",
+     "line": 4,
+     "column": 7,
+     "endLine": 4,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nvar a = 3;\nfunction b() {\n  var a = 10;\n}\nsetTimeout(function () {\n  b();\n}, 0);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'a' is already declared in the upper scope on line 2 column 5.",
+     "line": 4,
+     "column": 7,
+     "endLine": 4,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nvar a = 3;\nfunction b() {\n  var a = 10;\n  var b = 0;\n}\nsetTimeout(function () {\n  b();\n}, 0);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'a' is already declared in the upper scope on line 2 column 5.",
+     "line": 4,
+     "column": 7,
+     "endLine": 4,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'b' is already declared in the upper scope on line 3 column 10.",
+     "line": 5,
+     "column": 7,
+     "endLine": 5,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nvar x = 1;\n{\n  let x = 2;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'x' is already declared in the upper scope on line 2 column 5.",
+     "line": 4,
+     "column": 7,
+     "endLine": 4,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nlet x = 1;\n{\n  const x = 2;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'x' is already declared in the upper scope on line 2 column 5.",
+     "line": 4,
+     "column": 9,
+     "endLine": 4,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n{\n  let a;\n}\nfunction a() {}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'a' is already declared in the upper scope on line 5 column 10.",
+     "line": 3,
+     "column": 7,
+     "endLine": 3,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n{\n  const a = 0;\n}\nfunction a() {}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'a' is already declared in the upper scope on line 5 column 10.",
+     "line": 3,
+     "column": 9,
+     "endLine": 3,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo() {\n  let a;\n}\nfunction a() {}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'a' is already declared in the upper scope on line 5 column 10.",
+     "line": 3,
+     "column": 7,
+     "endLine": 3,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo() {\n  var a;\n}\nfunction a() {}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'a' is already declared in the upper scope on line 5 column 10.",
+     "line": 3,
+     "column": 7,
+     "endLine": 3,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo(a) {}\nfunction a() {}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'a' is already declared in the upper scope on line 3 column 10.",
+     "line": 2,
+     "column": 14,
+     "endLine": 2,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n{\n  let a;\n}\nlet a;\n      ",
+   "options": [
+    {
+     "hoist": "all"
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'a' is already declared in the upper scope on line 5 column 5.",
+     "line": 3,
+     "column": 7,
+     "endLine": 3,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n{\n  let a;\n}\nvar a;\n      ",
+   "options": [
+    {
+     "hoist": "all"
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'a' is already declared in the upper scope on line 5 column 5.",
+     "line": 3,
+     "column": 7,
+     "endLine": 3,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n{\n  let a;\n}\nfunction a() {}\n      ",
+   "options": [
+    {
+     "hoist": "all"
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'a' is already declared in the upper scope on line 5 column 10.",
+     "line": 3,
+     "column": 7,
+     "endLine": 3,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n{\n  const a = 0;\n}\nconst a = 1;\n      ",
+   "options": [
+    {
+     "hoist": "all"
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'a' is already declared in the upper scope on line 5 column 7.",
+     "line": 3,
+     "column": 9,
+     "endLine": 3,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n{\n  const a = 0;\n}\nvar a;\n      ",
+   "options": [
+    {
+     "hoist": "all"
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'a' is already declared in the upper scope on line 5 column 5.",
+     "line": 3,
+     "column": 9,
+     "endLine": 3,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n{\n  const a = 0;\n}\nfunction a() {}\n      ",
+   "options": [
+    {
+     "hoist": "all"
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'a' is already declared in the upper scope on line 5 column 10.",
+     "line": 3,
+     "column": 9,
+     "endLine": 3,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo() {\n  let a;\n}\nlet a;\n      ",
+   "options": [
+    {
+     "hoist": "all"
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'a' is already declared in the upper scope on line 5 column 5.",
+     "line": 3,
+     "column": 7,
+     "endLine": 3,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo() {\n  let a;\n}\nvar a;\n      ",
+   "options": [
+    {
+     "hoist": "all"
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'a' is already declared in the upper scope on line 5 column 5.",
+     "line": 3,
+     "column": 7,
+     "endLine": 3,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo() {\n  let a;\n}\nfunction a() {}\n      ",
+   "options": [
+    {
+     "hoist": "all"
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'a' is already declared in the upper scope on line 5 column 10.",
+     "line": 3,
+     "column": 7,
+     "endLine": 3,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo() {\n  var a;\n}\nlet a;\n      ",
+   "options": [
+    {
+     "hoist": "all"
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'a' is already declared in the upper scope on line 5 column 5.",
+     "line": 3,
+     "column": 7,
+     "endLine": 3,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo() {\n  var a;\n}\nvar a;\n      ",
+   "options": [
+    {
+     "hoist": "all"
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'a' is already declared in the upper scope on line 5 column 5.",
+     "line": 3,
+     "column": 7,
+     "endLine": 3,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo() {\n  var a;\n}\nfunction a() {}\n      ",
+   "options": [
+    {
+     "hoist": "all"
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'a' is already declared in the upper scope on line 5 column 10.",
+     "line": 3,
+     "column": 7,
+     "endLine": 3,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo(a) {}\nlet a;\n      ",
+   "options": [
+    {
+     "hoist": "all"
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'a' is already declared in the upper scope on line 3 column 5.",
+     "line": 2,
+     "column": 14,
+     "endLine": 2,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo(a) {}\nvar a;\n      ",
+   "options": [
+    {
+     "hoist": "all"
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'a' is already declared in the upper scope on line 3 column 5.",
+     "line": 2,
+     "column": 14,
+     "endLine": 2,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo(a) {}\nfunction a() {}\n      ",
+   "options": [
+    {
+     "hoist": "all"
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'a' is already declared in the upper scope on line 3 column 10.",
+     "line": 2,
+     "column": 14,
+     "endLine": 2,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n(function a() {\n  function a() {}\n})();\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'a' is already declared in the upper scope on line 2 column 11.",
+     "line": 3,
+     "column": 12,
+     "endLine": 3,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n(function a() {\n  class a {}\n})();\n      ",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'a' is already declared in the upper scope on line 2 column 11.",
+     "line": 3,
+     "column": 9,
+     "endLine": 3,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n(function a() {\n  (function a() {});\n})();\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'a' is already declared in the upper scope on line 2 column 11.",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n(function a() {\n  (class a {});\n})();\n      ",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'a' is already declared in the upper scope on line 2 column 11.",
+     "line": 3,
+     "column": 10,
+     "endLine": 3,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n(function () {\n  var a = function (a) {};\n})();\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'a' is already declared in the upper scope on line 3 column 7.",
+     "line": 3,
+     "column": 21,
+     "endLine": 3,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n(function () {\n  var a = function () {\n    function a() {}\n  };\n})();\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'a' is already declared in the upper scope on line 3 column 7.",
+     "line": 4,
+     "column": 14,
+     "endLine": 4,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n(function () {\n  var a = function () {\n    class a {}\n  };\n})();\n      ",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'a' is already declared in the upper scope on line 3 column 7.",
+     "line": 4,
+     "column": 11,
+     "endLine": 4,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n(function () {\n  var a = function () {\n    (function a() {});\n  };\n})();\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'a' is already declared in the upper scope on line 3 column 7.",
+     "line": 4,
+     "column": 15,
+     "endLine": 4,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n(function () {\n  var a = function () {\n    (class a {});\n  };\n})();\n      ",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'a' is already declared in the upper scope on line 3 column 7.",
+     "line": 4,
+     "column": 12,
+     "endLine": 4,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n(function () {\n  var a = class {\n    constructor() {\n      class a {}\n    }\n  };\n})();\n      ",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'a' is already declared in the upper scope on line 3 column 7.",
+     "line": 5,
+     "column": 13,
+     "endLine": 5,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass A {\n  constructor() {\n    var A;\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'A' is already declared in the upper scope on line 2 column 7.",
+     "line": 4,
+     "column": 9,
+     "endLine": 4,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n(function a() {\n  function a() {\n    function a() {}\n  }\n})();\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'a' is already declared in the upper scope on line 2 column 11.",
+     "line": 3,
+     "column": 12,
+     "endLine": 3,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'a' is already declared in the upper scope on line 3 column 12.",
+     "line": 4,
+     "column": 14,
+     "endLine": 4,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo() {\n  var Object = 0;\n}\n      ",
+   "options": [
+    {
+     "builtinGlobals": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'Object' is already a global variable.",
+     "line": 3,
+     "column": 7,
+     "endLine": 3,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo() {\n  var top = 0;\n}\n      ",
+   "options": [
+    {
+     "builtinGlobals": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "globals": [
+    {
+     "name": "top",
+     "value": "readonly"
+    }
+   ],
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'top' is already a global variable.",
+     "line": 3,
+     "column": 7,
+     "endLine": 3,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var Object = 0;",
+   "options": [
+    {
+     "builtinGlobals": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'Object' is already a global variable.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var top = 0;",
+   "options": [
+    {
+     "builtinGlobals": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "globals": [
+    {
+     "name": "top",
+     "value": "readonly"
+    }
+   ],
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'top' is already a global variable.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var Object = 0;",
+   "options": [
+    {
+     "builtinGlobals": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true,
+     "globalReturn": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'Object' is already a global variable.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var top = 0;",
+   "options": [
+    {
+     "builtinGlobals": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true,
+     "globalReturn": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "globals": [
+    {
+     "name": "top",
+     "value": "readonly"
+    }
+   ],
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'top' is already a global variable.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo(cb) {\n  (function (cb) {\n    cb(42);\n  })(cb);\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'cb' is already declared in the upper scope on line 2 column 14.",
+     "line": 3,
+     "column": 14,
+     "endLine": 3,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst FooBarComponent = memo(function FooBarComponent() {});\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'FooBarComponent' is already declared in the upper scope on line 2 column 7.",
+     "line": 2,
+     "column": 39,
+     "endLine": 2,
+     "endColumn": 54,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst FooBarComponent = memo(class FooBarComponent {});\n      ",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'FooBarComponent' is already declared in the upper scope on line 2 column 7.",
+     "line": 2,
+     "column": 36,
+     "endLine": 2,
+     "endColumn": 51,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst FooBarComponent = memo(function FooBarComponent() {});\n      ",
+   "options": [
+    {
+     "ignoreOnInitialization": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'FooBarComponent' is already declared in the upper scope on line 2 column 7.",
+     "line": 2,
+     "column": 39,
+     "endLine": 2,
+     "endColumn": 54,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo(a = wrap(function a() {})) {}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'a' is already declared in the upper scope on line 2 column 14.",
+     "line": 2,
+     "column": 32,
+     "endLine": 2,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nvar a = 1;\nvar b = function a() {};\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'a' is already declared in the upper scope on line 2 column 5.",
+     "line": 3,
+     "column": 18,
+     "endLine": 3,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "function foo<T = (arg: any) => any>(arg: T) {}",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function foo<T = ([arg]: [any]) => any>(arg: T) {}",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function foo<T = ({ args }: { args: any }) => any>(arg: T) {}",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function foo<T = (...args: any[]) => any>(fn: T, args: any[]) {}",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function foo<T extends (...args: any[]) => any>(fn: T, args: any[]) {}",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function foo<T extends (...args: any[]) => any>(fn: T, ...args: any[]) {}",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function foo<T extends ([args]: any[]) => any>(fn: T, args: any[]) {}",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function foo<T extends ([...args]: any[]) => any>(fn: T, args: any[]) {}",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function foo<T extends ({ args }: { args: any }) => any>(fn: T, args: any) {}",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction foo<T extends (id: string, ...args: any[]) => any>(\n  fn: T,\n  ...args: any[]\n) {}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype Args = 1;\nfunction foo<T extends (Args: any) => void>(arg: T) {}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nexport type ArrayInput<Func> = Func extends (arg0: Array<infer T>) => any\n  ? T[]\n  : Func extends (...args: infer T) => any\n    ? T\n    : never;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction foo() {\n  var Object = 0;\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction test(this: Foo) {\n  function test2(this: Bar) {}\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo {\n  prop = 1;\n}\nnamespace Foo {\n  export const v = 2;\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction Foo() {}\nnamespace Foo {\n  export const v = 2;\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo {\n  prop = 1;\n}\ninterface Foo {\n  prop2: string;\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nimport type { Foo } from 'bar';\n\ndeclare module 'bar' {\n  export interface Foo {\n    x: string;\n  }\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst x = 1;\ntype x = string;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst x = 1;\n{\n  type x = string;\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype Foo = 1;\n      ",
+   "options": [
+    {
+     "ignoreTypeValueShadow": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "globals": [
+    {
+     "name": "Foo",
+     "value": "writable"
+    }
+   ],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype Foo = 1;\n      ",
+   "options": [
+    {
+     "builtinGlobals": false,
+     "ignoreTypeValueShadow": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "globals": [
+    {
+     "name": "Foo",
+     "value": "writable"
+    }
+   ],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nenum Direction {\n  left = 'left',\n  right = 'right',\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nenum A {\n  B,\n  C,\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nenum A {\n  B,\n  C = A.B,\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst test = 1;\ntype Fn = (test: string) => typeof test;\n      ",
+   "options": [
+    {
+     "ignoreFunctionTypeParameterNameValueShadow": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype Fn = (Foo: string) => typeof Foo;\n      ",
+   "options": [
+    {
+     "builtinGlobals": false,
+     "ignoreFunctionTypeParameterNameValueShadow": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "globals": [
+    {
+     "name": "Foo",
+     "value": "writable"
+    }
+   ],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst arg = 0;\n\ninterface Test {\n  (arg: string): typeof arg;\n}\n      ",
+   "options": [
+    {
+     "ignoreFunctionTypeParameterNameValueShadow": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst arg = 0;\n\ninterface Test {\n  p1(arg: string): typeof arg;\n}\n      ",
+   "options": [
+    {
+     "ignoreFunctionTypeParameterNameValueShadow": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst arg = 0;\n\ndeclare function test(arg: string): typeof arg;\n      ",
+   "options": [
+    {
+     "ignoreFunctionTypeParameterNameValueShadow": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst arg = 0;\n\ndeclare const test: (arg: string) => typeof arg;\n      ",
+   "options": [
+    {
+     "ignoreFunctionTypeParameterNameValueShadow": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst arg = 0;\n\ndeclare class Test {\n  p1(arg: string): typeof arg;\n}\n      ",
+   "options": [
+    {
+     "ignoreFunctionTypeParameterNameValueShadow": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst arg = 0;\n\ndeclare const Test: {\n  new (arg: string): typeof arg;\n};\n      ",
+   "options": [
+    {
+     "ignoreFunctionTypeParameterNameValueShadow": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst arg = 0;\n\ntype Bar = new (arg: number) => typeof arg;\n      ",
+   "options": [
+    {
+     "ignoreFunctionTypeParameterNameValueShadow": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst arg = 0;\n\ndeclare namespace Lib {\n  function test(arg: string): typeof arg;\n}\n      ",
+   "options": [
+    {
+     "ignoreFunctionTypeParameterNameValueShadow": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare global {\n  interface ArrayConstructor {}\n}\nexport {};\n      ",
+   "options": [
+    {
+     "builtinGlobals": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare global {\n  const a: string;\n\n  namespace Foo {\n    const a: number;\n  }\n}\nexport {};\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare global {\n  type A = 'foo';\n\n  namespace Foo {\n    type A = 'bar';\n  }\n}\nexport {};\n      ",
+   "options": [
+    {
+     "ignoreTypeValueShadow": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare global {\n  const foo: string;\n  type Fn = (foo: number) => void;\n}\nexport {};\n      ",
+   "options": [
+    {
+     "ignoreFunctionTypeParameterNameValueShadow": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nexport class Wrapper<Wrapped> {\n  private constructor(private readonly wrapped: Wrapped) {}\n\n  unwrap(): Wrapped {\n    return this.wrapped;\n  }\n\n  static create<Wrapped>(wrapped: Wrapped) {\n    return new Wrapper<Wrapped>(wrapped);\n  }\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction makeA() {\n  return class A<T> {\n    constructor(public value: T) {}\n\n    static make<T>(value: T) {\n      return new A<T>(value);\n    }\n  };\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nimport type { foo } from './foo';\ntype bar = number;\n\n// 'foo' is already declared in the upper scope\n// 'bar' is fine\nfunction doThing(foo: number, bar: number) {}\n      ",
+   "options": [
+    {
+     "ignoreTypeValueShadow": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nimport { type foo } from './foo';\n\n// 'foo' is already declared in the upper scope\nfunction doThing(foo: number) {}\n      ",
+   "options": [
+    {
+     "ignoreTypeValueShadow": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const a = [].find(a => a);",
+   "options": [
+    {
+     "ignoreOnInitialization": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst a = [].find(function (a) {\n  return a;\n});\n      ",
+   "options": [
+    {
+     "ignoreOnInitialization": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const [a = [].find(a => true)] = dummy;",
+   "options": [
+    {
+     "ignoreOnInitialization": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const { a = [].find(a => true) } = dummy;",
+   "options": [
+    {
+     "ignoreOnInitialization": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function func(a = [].find(a => true)) {}",
+   "options": [
+    {
+     "ignoreOnInitialization": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfor (const a in [].find(a => true)) {\n}\n      ",
+   "options": [
+    {
+     "ignoreOnInitialization": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfor (const a of [].find(a => true)) {\n}\n      ",
+   "options": [
+    {
+     "ignoreOnInitialization": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const a = [].map(a => true).filter(a => a === 'b');",
+   "options": [
+    {
+     "ignoreOnInitialization": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst a = []\n  .map(a => true)\n  .filter(a => a === 'b')\n  .find(a => a === 'c');\n      ",
+   "options": [
+    {
+     "ignoreOnInitialization": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const { a } = (({ a }) => ({ a }))();",
+   "options": [
+    {
+     "ignoreOnInitialization": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst person = people.find(item => {\n  const person = item.name;\n  return person === 'foo';\n});\n      ",
+   "options": [
+    {
+     "ignoreOnInitialization": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var y = bar || foo(y => y);",
+   "options": [
+    {
+     "ignoreOnInitialization": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var y = bar && foo(y => y);",
+   "options": [
+    {
+     "ignoreOnInitialization": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var z = bar(foo(z => z));",
+   "options": [
+    {
+     "ignoreOnInitialization": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var z = boo(bar(foo(z => z)));",
+   "options": [
+    {
+     "ignoreOnInitialization": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nvar match = function (person) {\n  return person.name === 'foo';\n};\nconst person = [].find(match);\n      ",
+   "options": [
+    {
+     "ignoreOnInitialization": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const a = foo(x || (a => {}));",
+   "options": [
+    {
+     "ignoreOnInitialization": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const { a = 1 } = foo(a => {});",
+   "options": [
+    {
+     "ignoreOnInitialization": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const person = { ...people.find(person => person.firstName.startsWith('s')) };",
+   "options": [
+    {
+     "ignoreOnInitialization": true
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 2021,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 2021,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst person = {\n  firstName: people\n    .filter(person => person.firstName.startsWith('s'))\n    .map(person => person.firstName)[0],\n};\n      ",
+   "options": [
+    {
+     "ignoreOnInitialization": true
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 2021,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 2021,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n() => {\n  const y = foo(y => y);\n};\n      ",
+   "options": [
+    {
+     "ignoreOnInitialization": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const x = (x => x)();",
+   "options": [
+    {
+     "ignoreOnInitialization": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var y = bar || (y => y)();",
+   "options": [
+    {
+     "ignoreOnInitialization": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var y = bar && (y => y)();",
+   "options": [
+    {
+     "ignoreOnInitialization": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var x = (x => x)((y => y)());",
+   "options": [
+    {
+     "ignoreOnInitialization": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const { a = 1 } = (a => {})();",
+   "options": [
+    {
+     "ignoreOnInitialization": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n() => {\n  const y = (y => y)();\n};\n      ",
+   "options": [
+    {
+     "ignoreOnInitialization": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const [x = y => y] = [].map(y => y);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype Foo<A> = 1;\ntype A = 1;\n      ",
+   "options": [
+    {
+     "hoist": "never"
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ninterface Foo<A> {}\ntype A = 1;\n      ",
+   "options": [
+    {
+     "hoist": "never"
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ninterface Foo<A> {}\ninterface A {}\n      ",
+   "options": [
+    {
+     "hoist": "never"
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype Foo<A> = 1;\ninterface A {}\n      ",
+   "options": [
+    {
+     "hoist": "never"
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n{\n  type A = 1;\n}\ntype A = 1;\n      ",
+   "options": [
+    {
+     "hoist": "never"
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n{\n  interface Foo<A> {}\n}\ntype A = 1;\n      ",
+   "options": [
+    {
+     "hoist": "never"
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype Foo<A> = 1;\ntype A = 1;\n      ",
+   "options": [
+    {
+     "hoist": "functions"
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ninterface Foo<A> {}\ntype A = 1;\n      ",
+   "options": [
+    {
+     "hoist": "functions"
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ninterface Foo<A> {}\ninterface A {}\n      ",
+   "options": [
+    {
+     "hoist": "functions"
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype Foo<A> = 1;\ninterface A {}\n      ",
+   "options": [
+    {
+     "hoist": "functions"
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n{\n  type A = 1;\n}\ntype A = 1;\n      ",
+   "options": [
+    {
+     "hoist": "functions"
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n{\n  interface Foo<A> {}\n}\ntype A = 1;\n      ",
+   "options": [
+    {
+     "hoist": "functions"
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nimport type { Foo } from 'bar';\n\ndeclare module 'bar' {\n  export type Foo = string;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nimport type { Foo } from 'bar';\n\ndeclare module 'bar' {\n  interface Foo {\n    x: string;\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nimport { type Foo } from 'bar';\n\ndeclare module 'bar' {\n  export type Foo = string;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nimport { type Foo } from 'bar';\n\ndeclare module 'bar' {\n  export interface Foo {\n    x: string;\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nimport { type Foo } from 'bar';\n\ndeclare module 'bar' {\n  type Foo = string;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nimport { type Foo } from 'bar';\n\ndeclare module 'bar' {\n  interface Foo {\n    x: string;\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const foo1: boolean;\n      ",
+   "options": [
+    {
+     "builtinGlobals": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "baz.d.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "globals": [
+    {
+     "name": "foo1",
+     "value": "false"
+    }
+   ],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare let foo2: boolean;\n      ",
+   "options": [
+    {
+     "builtinGlobals": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "baz.d.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "globals": [
+    {
+     "name": "foo2",
+     "value": "false"
+    }
+   ],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare var foo3: boolean;\n      ",
+   "options": [
+    {
+     "builtinGlobals": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "baz.d.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "globals": [
+    {
+     "name": "foo3",
+     "value": "false"
+    }
+   ],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction foo4(name: string): void;\n      ",
+   "options": [
+    {
+     "builtinGlobals": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "baz.d.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "globals": [
+    {
+     "name": "foo4",
+     "value": "false"
+    }
+   ],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare class Foopy1 {\n  name: string;\n}\n      ",
+   "options": [
+    {
+     "builtinGlobals": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "baz.d.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "globals": [
+    {
+     "name": "Foopy1",
+     "value": "false"
+    }
+   ],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare interface Foopy2 {\n  name: string;\n}\n      ",
+   "options": [
+    {
+     "builtinGlobals": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "baz.d.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "globals": [
+    {
+     "name": "Foopy2",
+     "value": "false"
+    }
+   ],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare type Foopy3 = {\n  x: number;\n};\n      ",
+   "options": [
+    {
+     "builtinGlobals": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "baz.d.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "globals": [
+    {
+     "name": "Foopy3",
+     "value": "false"
+    }
+   ],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare enum Foopy4 {\n  x,\n}\n      ",
+   "options": [
+    {
+     "builtinGlobals": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "baz.d.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "globals": [
+    {
+     "name": "Foopy4",
+     "value": "false"
+    }
+   ],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare namespace Foopy5 {}\n      ",
+   "options": [
+    {
+     "builtinGlobals": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "baz.d.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "globals": [
+    {
+     "name": "Foopy5",
+     "value": "false"
+    }
+   ],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare;\nfoo5: boolean;\n      ",
+   "options": [
+    {
+     "builtinGlobals": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "baz.d.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "globals": [
+    {
+     "name": "foo5",
+     "value": "false"
+    }
+   ],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\ntype T = 1;\n{\n  type T = 2;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'T' is already declared in the upper scope on line 2 column 6.",
+     "line": 4,
+     "column": 8,
+     "endLine": 4,
+     "endColumn": 9,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype T = 1;\nfunction foo<T>(arg: T) {}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'T' is already declared in the upper scope on line 2 column 6.",
+     "line": 3,
+     "column": 14,
+     "endLine": 3,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo<T>() {\n  return function <T>() {};\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'T' is already declared in the upper scope on line 2 column 14.",
+     "line": 3,
+     "column": 20,
+     "endLine": 3,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype T = string;\nfunction foo<T extends (arg: any) => void>(arg: T) {}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'T' is already declared in the upper scope on line 2 column 6.",
+     "line": 3,
+     "column": 14,
+     "endLine": 3,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nenum A {\n  A,\n  B,\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "Enum members are added to the enum scope, so references to 'A' in enum member initializers resolve to this member instead of the declaration in the upper scope on line 2 column 6.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nenum A {\n  B = 2,\n}\n\nenum A {\n  A = 1,\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "Enum members are added to the enum scope, so references to 'A' in enum member initializers resolve to this member instead of the declaration in the upper scope on line 2 column 6.",
+     "line": 7,
+     "column": 3,
+     "endLine": 7,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst x = 1;\n{\n  type x = string;\n}\n      ",
+   "options": [
+    {
+     "ignoreTypeValueShadow": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'x' is already declared in the upper scope on line 2 column 7.",
+     "line": 4,
+     "column": 8,
+     "endLine": 4,
+     "endColumn": 9,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype Foo = 1;\n      ",
+   "options": [
+    {
+     "builtinGlobals": true,
+     "ignoreTypeValueShadow": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "globals": [
+    {
+     "name": "Foo",
+     "value": "writable"
+    }
+   ],
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'Foo' is already a global variable.",
+     "line": 2,
+     "column": 6,
+     "endLine": 2,
+     "endColumn": 9,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst test = 1;\ntype Fn = (test: string) => typeof test;\n      ",
+   "options": [
+    {
+     "ignoreFunctionTypeParameterNameValueShadow": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'test' is already declared in the upper scope on line 2 column 7.",
+     "line": 3,
+     "column": 12,
+     "endLine": 3,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype Fn = (Foo: string) => typeof Foo;\n      ",
+   "options": [
+    {
+     "builtinGlobals": true,
+     "ignoreFunctionTypeParameterNameValueShadow": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "globals": [
+    {
+     "name": "Foo",
+     "value": "writable"
+    }
+   ],
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'Foo' is already a global variable.",
+     "line": 2,
+     "column": 12,
+     "endLine": 2,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst arg = 0;\n\ninterface Test {\n  (arg: string): typeof arg;\n}\n      ",
+   "options": [
+    {
+     "ignoreFunctionTypeParameterNameValueShadow": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'arg' is already declared in the upper scope on line 2 column 7.",
+     "line": 5,
+     "column": 4,
+     "endLine": 5,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst arg = 0;\n\ninterface Test {\n  p1(arg: string): typeof arg;\n}\n      ",
+   "options": [
+    {
+     "ignoreFunctionTypeParameterNameValueShadow": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'arg' is already declared in the upper scope on line 2 column 7.",
+     "line": 5,
+     "column": 6,
+     "endLine": 5,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst arg = 0;\n\ndeclare function test(arg: string): typeof arg;\n      ",
+   "options": [
+    {
+     "ignoreFunctionTypeParameterNameValueShadow": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'arg' is already declared in the upper scope on line 2 column 7.",
+     "line": 4,
+     "column": 23,
+     "endLine": 4,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst arg = 0;\n\ndeclare const test: (arg: string) => typeof arg;\n      ",
+   "options": [
+    {
+     "ignoreFunctionTypeParameterNameValueShadow": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'arg' is already declared in the upper scope on line 2 column 7.",
+     "line": 4,
+     "column": 22,
+     "endLine": 4,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst arg = 0;\n\ndeclare class Test {\n  p1(arg: string): typeof arg;\n}\n      ",
+   "options": [
+    {
+     "ignoreFunctionTypeParameterNameValueShadow": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'arg' is already declared in the upper scope on line 2 column 7.",
+     "line": 5,
+     "column": 6,
+     "endLine": 5,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst arg = 0;\n\ndeclare const Test: {\n  new (arg: string): typeof arg;\n};\n      ",
+   "options": [
+    {
+     "ignoreFunctionTypeParameterNameValueShadow": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'arg' is already declared in the upper scope on line 2 column 7.",
+     "line": 5,
+     "column": 8,
+     "endLine": 5,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst arg = 0;\n\ntype Bar = new (arg: number) => typeof arg;\n      ",
+   "options": [
+    {
+     "ignoreFunctionTypeParameterNameValueShadow": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'arg' is already declared in the upper scope on line 2 column 7.",
+     "line": 4,
+     "column": 17,
+     "endLine": 4,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst arg = 0;\n\ndeclare namespace Lib {\n  function test(arg: string): typeof arg;\n}\n      ",
+   "options": [
+    {
+     "ignoreFunctionTypeParameterNameValueShadow": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'arg' is already declared in the upper scope on line 2 column 7.",
+     "line": 5,
+     "column": 17,
+     "endLine": 5,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nimport type { foo } from './foo';\nfunction doThing(foo: number) {}\n      ",
+   "options": [
+    {
+     "ignoreTypeValueShadow": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'foo' is already declared in the upper scope on line 2 column 15.",
+     "line": 3,
+     "column": 18,
+     "endLine": 3,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nimport { type foo } from './foo';\nfunction doThing(foo: number) {}\n      ",
+   "options": [
+    {
+     "ignoreTypeValueShadow": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'foo' is already declared in the upper scope on line 2 column 15.",
+     "line": 3,
+     "column": 18,
+     "endLine": 3,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nimport { foo } from './foo';\nfunction doThing(foo: number, bar: number) {}\n      ",
+   "options": [
+    {
+     "ignoreTypeValueShadow": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'foo' is already declared in the upper scope on line 2 column 10.",
+     "line": 3,
+     "column": 18,
+     "endLine": 3,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Foo {}\n\ndeclare module 'bar' {\n  export interface Foo {\n    x: string;\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'Foo' is already declared in the upper scope on line 2 column 11.",
+     "line": 5,
+     "column": 20,
+     "endLine": 5,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nimport type { Foo } from 'bar';\n\ndeclare module 'baz' {\n  export interface Foo {\n    x: string;\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'Foo' is already declared in the upper scope on line 2 column 15.",
+     "line": 5,
+     "column": 20,
+     "endLine": 5,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nimport { type Foo } from 'bar';\n\ndeclare module 'baz' {\n  export interface Foo {\n    x: string;\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'Foo' is already declared in the upper scope on line 2 column 15.",
+     "line": 5,
+     "column": 20,
+     "endLine": 5,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nlet x = foo((x, y) => {});\nlet y;\n      ",
+   "options": [
+    {
+     "hoist": "all"
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'x' is already declared in the upper scope on line 2 column 5.",
+     "line": 2,
+     "column": 14,
+     "endLine": 2,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'y' is already declared in the upper scope on line 3 column 5.",
+     "line": 2,
+     "column": 17,
+     "endLine": 2,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nlet x = foo((x, y) => {});\nlet y;\n      ",
+   "options": [
+    {
+     "hoist": "functions"
+    }
+   ],
+   "parser": "typescript",
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'x' is already declared in the upper scope on line 2 column 5.",
+     "line": 2,
+     "column": 14,
+     "endLine": 2,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype Foo<A> = 1;\ntype A = 1;\n      ",
+   "options": [
+    {
+     "hoist": "types"
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'A' is already declared in the upper scope on line 3 column 6.",
+     "line": 2,
+     "column": 10,
+     "endLine": 2,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Foo<A> {}\ntype A = 1;\n      ",
+   "options": [
+    {
+     "hoist": "types"
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'A' is already declared in the upper scope on line 3 column 6.",
+     "line": 2,
+     "column": 15,
+     "endLine": 2,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Foo<A> {}\ninterface A {}\n      ",
+   "options": [
+    {
+     "hoist": "types"
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'A' is already declared in the upper scope on line 3 column 11.",
+     "line": 2,
+     "column": 15,
+     "endLine": 2,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype Foo<A> = 1;\ninterface A {}\n      ",
+   "options": [
+    {
+     "hoist": "types"
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'A' is already declared in the upper scope on line 3 column 11.",
+     "line": 2,
+     "column": 10,
+     "endLine": 2,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n{\n  type A = 1;\n}\ntype A = 1;\n      ",
+   "options": [
+    {
+     "hoist": "types"
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'A' is already declared in the upper scope on line 5 column 6.",
+     "line": 3,
+     "column": 8,
+     "endLine": 3,
+     "endColumn": 9,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n{\n  interface A {}\n}\ntype A = 1;\n      ",
+   "options": [
+    {
+     "hoist": "types"
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'A' is already declared in the upper scope on line 5 column 6.",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype Foo<A> = 1;\ntype A = 1;\n      ",
+   "options": [
+    {
+     "hoist": "all"
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'A' is already declared in the upper scope on line 3 column 6.",
+     "line": 2,
+     "column": 10,
+     "endLine": 2,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Foo<A> {}\ntype A = 1;\n      ",
+   "options": [
+    {
+     "hoist": "all"
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'A' is already declared in the upper scope on line 3 column 6.",
+     "line": 2,
+     "column": 15,
+     "endLine": 2,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Foo<A> {}\ninterface A {}\n      ",
+   "options": [
+    {
+     "hoist": "all"
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'A' is already declared in the upper scope on line 3 column 11.",
+     "line": 2,
+     "column": 15,
+     "endLine": 2,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype Foo<A> = 1;\ninterface A {}\n      ",
+   "options": [
+    {
+     "hoist": "all"
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'A' is already declared in the upper scope on line 3 column 11.",
+     "line": 2,
+     "column": 10,
+     "endLine": 2,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n{\n  type A = 1;\n}\ntype A = 1;\n      ",
+   "options": [
+    {
+     "hoist": "all"
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'A' is already declared in the upper scope on line 5 column 6.",
+     "line": 3,
+     "column": 8,
+     "endLine": 3,
+     "endColumn": 9,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n{\n  interface A {}\n}\ntype A = 1;\n      ",
+   "options": [
+    {
+     "hoist": "all"
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'A' is already declared in the upper scope on line 5 column 6.",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype Foo<A> = 1;\ntype A = 1;\n      ",
+   "options": [
+    {
+     "hoist": "functions-and-types"
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'A' is already declared in the upper scope on line 3 column 6.",
+     "line": 2,
+     "column": 10,
+     "endLine": 2,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Foo<A> {}\ntype A = 1;\n      ",
+   "options": [
+    {
+     "hoist": "functions-and-types"
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'A' is already declared in the upper scope on line 3 column 6.",
+     "line": 2,
+     "column": 15,
+     "endLine": 2,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Foo<A> {}\ninterface A {}\n      ",
+   "options": [
+    {
+     "hoist": "functions-and-types"
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'A' is already declared in the upper scope on line 3 column 11.",
+     "line": 2,
+     "column": 15,
+     "endLine": 2,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype Foo<A> = 1;\ninterface A {}\n      ",
+   "options": [
+    {
+     "hoist": "functions-and-types"
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'A' is already declared in the upper scope on line 3 column 11.",
+     "line": 2,
+     "column": 10,
+     "endLine": 2,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n{\n  type A = 1;\n}\ntype A = 1;\n      ",
+   "options": [
+    {
+     "hoist": "functions-and-types"
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'A' is already declared in the upper scope on line 5 column 6.",
+     "line": 3,
+     "column": 8,
+     "endLine": 3,
+     "endColumn": 9,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n{\n  interface A {}\n}\ntype A = 1;\n      ",
+   "options": [
+    {
+     "hoist": "functions-and-types"
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'A' is already declared in the upper scope on line 5 column 6.",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo<T extends (...args: any[]) => any>(fn: T, args: any[]) {}\n      ",
+   "options": [
+    {
+     "builtinGlobals": true,
+     "ignoreTypeValueShadow": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "globals": [
+    {
+     "name": "args",
+     "value": "writable"
+    }
+   ],
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'args' is already a global variable.",
+     "line": 2,
+     "column": 56,
+     "endLine": 2,
+     "endColumn": 67,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const has = (environment: 'dev' | 'prod' | 'test') => boolean;\n      ",
+   "options": [
+    {
+     "builtinGlobals": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "globals": [
+    {
+     "name": "has",
+     "value": "false"
+    }
+   ],
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'has' is already a global variable.",
+     "line": 2,
+     "column": 15,
+     "endLine": 2,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const has: (environment: 'dev' | 'prod' | 'test') => boolean;\nconst fn = (has: string) => {};\n      ",
+   "options": [
+    {
+     "builtinGlobals": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "foo.d.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "globals": [
+    {
+     "name": "has",
+     "value": "false"
+    }
+   ],
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-shadow",
+     "fatal": false,
+     "message": "'has' is already declared in the upper scope on line 2 column 15.",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

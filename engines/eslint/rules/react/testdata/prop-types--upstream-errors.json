@@ -1,0 +1,60 @@
+{
+ "rule": "react/prop-types",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "\n  const nodesType = PropTypes.arrayOf(\n    PropTypes.shape({ children: nodesType }),\n  );\n\nclass ProjectNode extends React.Component {\n  static propTypes = { nodes: nodesType };\n  render() {\n    return <div>{this.props.nodes}</div>;\n  }\n}\n",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "error": "Maximum call stack size exceeded",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n  const nodesType = PropTypes.arrayOf(\n    PropTypes.shape({ children: nodesType }),\n  );\n\nclass ProjectNode extends React.Component {\n  static propTypes = { nodes: nodesType };\n  render() {\n    return <div>{this.props.nodes}</div>;\n  }\n}\n",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "error": "Maximum call stack size exceeded",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\n  const nodesType = PropTypes.arrayOf(\n    PropTypes.shape({ children: nodesType }),\n  );\n\nclass ProjectNode extends React.Component {\n  static propTypes = { nodes: nodesType };\n  render() {\n    return <div>{this.props.nodes}{this.props.depth}</div>;\n  }\n}\n",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "error": "Maximum call stack size exceeded",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\n  const nodesType = PropTypes.arrayOf(\n    PropTypes.shape({ children: nodesType }),\n  );\n\nclass ProjectNode extends React.Component {\n  static propTypes = { nodes: nodesType };\n  render() {\n    return <div>{this.props.nodes}{this.props.depth}</div>;\n  }\n}\n",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "error": "Maximum call stack size exceeded",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\n  const nodesType = PropTypes.arrayOf(\n    PropTypes.shape({ children: nodesType }),\n  );\n\nconst ProjectNode = createReactClass({\n  propTypes: { nodes: nodesType },\n  render() {\n    return <div>{this.props.depth}</div>;\n  }\n});\n",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "error": "Maximum call stack size exceeded",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\n  const nodesType = PropTypes.arrayOf(\n    PropTypes.shape({ children: nodesType }),\n  );\n\nconst ProjectNode = createReactClass({\n  propTypes: { nodes: nodesType },\n  render() {\n    return <div>{this.props.depth}</div>;\n  }\n});\n",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "error": "Maximum call stack size exceeded",
+   "messages": []
+  }
+ ]
+}

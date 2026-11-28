@@ -1,0 +1,636 @@
+{
+ "rule": "react/no-will-update-set-state",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return <div>Hello {this.props.name}</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          render: function() {\n            return <div>Hello {this.props.name}</div>;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          componentWillUpdate: function() {}\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          componentWillUpdate: function() {}\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          componentWillUpdate: function() {\n            someNonMemberFunction(arg);\n            this.someHandler = this.setState;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          componentWillUpdate: function() {\n            someNonMemberFunction(arg);\n            this.someHandler = this.setState;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          componentWillUpdate: function() {\n            someClass.onSomeEvent(function(data) {\n              this.setState({\n                data: data\n              });\n            })\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          componentWillUpdate: function() {\n            someClass.onSomeEvent(function(data) {\n              this.setState({\n                data: data\n              });\n            })\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          componentWillUpdate: function() {\n            function handleEvent(data) {\n              this.setState({\n                data: data\n              });\n            }\n            someClass.onSomeEvent(handleEvent)\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var Hello = createReactClass({\n          componentWillUpdate: function() {\n            function handleEvent(data) {\n              this.setState({\n                data: data\n              });\n            }\n            someClass.onSomeEvent(handleEvent)\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        class Hello extends React.Component {\n          UNSAFE_componentWillUpdate() {\n            this.setState({\n              data: data\n            });\n          }\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "settings": {
+    "react": {
+     "version": "16.2.0"
+    }
+   },
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        class Hello extends React.Component {\n          UNSAFE_componentWillUpdate() {\n            this.setState({\n              data: data\n            });\n          }\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "settings": {
+    "react": {
+     "version": "16.2.0"
+    }
+   },
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          componentWillUpdate: function() {\n            this.setState({\n              data: data\n            });\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-will-update-set-state",
+     "fatal": false,
+     "message": "Do not use setState in componentWillUpdate",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          componentWillUpdate: function() {\n            this.setState({\n              data: data\n            });\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-will-update-set-state",
+     "fatal": false,
+     "message": "Do not use setState in componentWillUpdate",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class Hello extends React.Component {\n          componentWillUpdate() {\n            this.setState({\n              data: data\n            });\n          }\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-will-update-set-state",
+     "fatal": false,
+     "message": "Do not use setState in componentWillUpdate",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class Hello extends React.Component {\n          componentWillUpdate() {\n            this.setState({\n              data: data\n            });\n          }\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-will-update-set-state",
+     "fatal": false,
+     "message": "Do not use setState in componentWillUpdate",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          componentWillUpdate: function() {\n            this.setState({\n              data: data\n            });\n          }\n        });\n      ",
+   "options": [
+    "disallow-in-func"
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-will-update-set-state",
+     "fatal": false,
+     "message": "Do not use setState in componentWillUpdate",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          componentWillUpdate: function() {\n            this.setState({\n              data: data\n            });\n          }\n        });\n      ",
+   "options": [
+    "disallow-in-func"
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-will-update-set-state",
+     "fatal": false,
+     "message": "Do not use setState in componentWillUpdate",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class Hello extends React.Component {\n          componentWillUpdate() {\n            this.setState({\n              data: data\n            });\n          }\n        }\n      ",
+   "options": [
+    "disallow-in-func"
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-will-update-set-state",
+     "fatal": false,
+     "message": "Do not use setState in componentWillUpdate",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class Hello extends React.Component {\n          componentWillUpdate() {\n            this.setState({\n              data: data\n            });\n          }\n        }\n      ",
+   "options": [
+    "disallow-in-func"
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-will-update-set-state",
+     "fatal": false,
+     "message": "Do not use setState in componentWillUpdate",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          componentWillUpdate: function() {\n            someClass.onSomeEvent(function(data) {\n              this.setState({\n                data: data\n              });\n            })\n          }\n        });\n      ",
+   "options": [
+    "disallow-in-func"
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-will-update-set-state",
+     "fatal": false,
+     "message": "Do not use setState in componentWillUpdate",
+     "line": 5,
+     "column": 15,
+     "endLine": 5,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          componentWillUpdate: function() {\n            someClass.onSomeEvent(function(data) {\n              this.setState({\n                data: data\n              });\n            })\n          }\n        });\n      ",
+   "options": [
+    "disallow-in-func"
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-will-update-set-state",
+     "fatal": false,
+     "message": "Do not use setState in componentWillUpdate",
+     "line": 5,
+     "column": 15,
+     "endLine": 5,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class Hello extends React.Component {\n          componentWillUpdate() {\n            someClass.onSomeEvent(function(data) {\n              this.setState({\n                data: data\n              });\n            })\n          }\n        }\n      ",
+   "options": [
+    "disallow-in-func"
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-will-update-set-state",
+     "fatal": false,
+     "message": "Do not use setState in componentWillUpdate",
+     "line": 5,
+     "column": 15,
+     "endLine": 5,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class Hello extends React.Component {\n          componentWillUpdate() {\n            someClass.onSomeEvent(function(data) {\n              this.setState({\n                data: data\n              });\n            })\n          }\n        }\n      ",
+   "options": [
+    "disallow-in-func"
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-will-update-set-state",
+     "fatal": false,
+     "message": "Do not use setState in componentWillUpdate",
+     "line": 5,
+     "column": 15,
+     "endLine": 5,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          componentWillUpdate: function() {\n            if (true) {\n              this.setState({\n                data: data\n              });\n            }\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-will-update-set-state",
+     "fatal": false,
+     "message": "Do not use setState in componentWillUpdate",
+     "line": 5,
+     "column": 15,
+     "endLine": 5,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          componentWillUpdate: function() {\n            if (true) {\n              this.setState({\n                data: data\n              });\n            }\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-will-update-set-state",
+     "fatal": false,
+     "message": "Do not use setState in componentWillUpdate",
+     "line": 5,
+     "column": 15,
+     "endLine": 5,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class Hello extends React.Component {\n          componentWillUpdate() {\n            if (true) {\n              this.setState({\n                data: data\n              });\n            }\n          }\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-will-update-set-state",
+     "fatal": false,
+     "message": "Do not use setState in componentWillUpdate",
+     "line": 5,
+     "column": 15,
+     "endLine": 5,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class Hello extends React.Component {\n          componentWillUpdate() {\n            if (true) {\n              this.setState({\n                data: data\n              });\n            }\n          }\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-will-update-set-state",
+     "fatal": false,
+     "message": "Do not use setState in componentWillUpdate",
+     "line": 5,
+     "column": 15,
+     "endLine": 5,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          componentWillUpdate: function() {\n            someClass.onSomeEvent((data) => this.setState({data: data}));\n          }\n        });\n      ",
+   "options": [
+    "disallow-in-func"
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-will-update-set-state",
+     "fatal": false,
+     "message": "Do not use setState in componentWillUpdate",
+     "line": 4,
+     "column": 45,
+     "endLine": 4,
+     "endColumn": 58,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          componentWillUpdate: function() {\n            someClass.onSomeEvent((data) => this.setState({data: data}));\n          }\n        });\n      ",
+   "options": [
+    "disallow-in-func"
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-will-update-set-state",
+     "fatal": false,
+     "message": "Do not use setState in componentWillUpdate",
+     "line": 4,
+     "column": 45,
+     "endLine": 4,
+     "endColumn": 58,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class Hello extends React.Component {\n          componentWillUpdate() {\n            someClass.onSomeEvent((data) => this.setState({data: data}));\n          }\n        }\n      ",
+   "options": [
+    "disallow-in-func"
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-will-update-set-state",
+     "fatal": false,
+     "message": "Do not use setState in componentWillUpdate",
+     "line": 4,
+     "column": 45,
+     "endLine": 4,
+     "endColumn": 58,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class Hello extends React.Component {\n          componentWillUpdate() {\n            someClass.onSomeEvent((data) => this.setState({data: data}));\n          }\n        }\n      ",
+   "options": [
+    "disallow-in-func"
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-will-update-set-state",
+     "fatal": false,
+     "message": "Do not use setState in componentWillUpdate",
+     "line": 4,
+     "column": 45,
+     "endLine": 4,
+     "endColumn": 58,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class Hello extends React.Component {\n          UNSAFE_componentWillUpdate() {\n            this.setState({\n              data: data\n            });\n          }\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "settings": {
+    "react": {
+     "version": "16.3.0"
+    }
+   },
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-will-update-set-state",
+     "fatal": false,
+     "message": "Do not use setState in UNSAFE_componentWillUpdate",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class Hello extends React.Component {\n          UNSAFE_componentWillUpdate() {\n            this.setState({\n              data: data\n            });\n          }\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "settings": {
+    "react": {
+     "version": "16.3.0"
+    }
+   },
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-will-update-set-state",
+     "fatal": false,
+     "message": "Do not use setState in UNSAFE_componentWillUpdate",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          UNSAFE_componentWillUpdate: function() {\n            this.setState({\n              data: data\n            });\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "settings": {
+    "react": {
+     "version": "16.3.0"
+    }
+   },
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-will-update-set-state",
+     "fatal": false,
+     "message": "Do not use setState in UNSAFE_componentWillUpdate",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var Hello = createReactClass({\n          UNSAFE_componentWillUpdate: function() {\n            this.setState({\n              data: data\n            });\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "settings": {
+    "react": {
+     "version": "16.3.0"
+    }
+   },
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-will-update-set-state",
+     "fatal": false,
+     "message": "Do not use setState in UNSAFE_componentWillUpdate",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

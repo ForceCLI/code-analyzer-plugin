@@ -1,0 +1,1214 @@
+{
+ "rule": "react/jsx-no-constructed-context-values",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "const Component = () => <Context.Provider value={props}></Context.Provider>",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const Component = () => <Context.Provider value={props}></Context.Provider>",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const Component = () => <Context.Provider value={100}></Context.Provider>",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const Component = () => <Context.Provider value={100}></Context.Provider>",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const Component = () => <Context.Provider value=\"Some string\"></Context.Provider>",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const Component = () => <Context.Provider value=\"Some string\"></Context.Provider>",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function Component() { const foo = useMemo(() => { return {} }, []); return (<Context.Provider value={foo}></Context.Provider>)}",
+   "options": [
+    {
+     "allowArrowFunctions": true
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function Component() { const foo = useMemo(() => { return {} }, []); return (<Context.Provider value={foo}></Context.Provider>)}",
+   "options": [
+    {
+     "allowArrowFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function Component({oneProp, twoProp, redProp, blueProp,}) {\n          return (\n            <NewContext.Provider value={twoProp}></NewContext.Provider>\n          );\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function Component({oneProp, twoProp, redProp, blueProp,}) {\n          return (\n            <NewContext.Provider value={twoProp}></NewContext.Provider>\n          );\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function Foo(section) {\n          const foo = section.section_components?.edges;\n\n          return (\n            <Context.Provider value={foo}></Context.Provider>\n          )\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function Foo(section) {\n          const foo = section.section_components?.edges;\n\n          return (\n            <Context.Provider value={foo}></Context.Provider>\n          )\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import foo from 'foo';\n        function innerContext() {\n          return (\n            <Context.Provider value={foo.something}></Context.Provider>\n          )\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import foo from 'foo';\n        function innerContext() {\n          return (\n            <Context.Provider value={foo.something}></Context.Provider>\n          )\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        // Passes because the lint rule doesn't handle JSX spread attributes\n        function innerContext() {\n          const foo = {value: 'something'}\n          return (\n            <Context.Provider {...foo}></Context.Provider>\n          )\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        // Passes because the lint rule doesn't handle JSX spread attributes\n        function innerContext() {\n          const foo = {value: 'something'}\n          return (\n            <Context.Provider {...foo}></Context.Provider>\n          )\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        // Passes because the lint rule doesn't handle JSX spread attributes\n        function innerContext() {\n          const foo = useMemo(() => {\n            return bar;\n          })\n          return (\n            <Context.Provider value={foo}></Context.Provider>\n          )\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        // Passes because the lint rule doesn't handle JSX spread attributes\n        function innerContext() {\n          const foo = useMemo(() => {\n            return bar;\n          })\n          return (\n            <Context.Provider value={foo}></Context.Provider>\n          )\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        // Passes because we can't statically check if it's using the default value\n        function Component({ a = {} }) {\n          return (<Context.Provider value={a}></Context.Provider>);\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        // Passes because we can't statically check if it's using the default value\n        function Component({ a = {} }) {\n          return (<Context.Provider value={a}></Context.Provider>);\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n          import React from 'react';\n          import MyContext from './MyContext';\n\n          const value = '';\n\n          function ContextProvider(props) {\n              return (\n                  <MyContext.Provider value={value as any}>\n                      {props.children}\n                  </MyContext.Provider>\n              )\n          }\n        ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import React from 'react';\n        import BooleanContext from './BooleanContext';\n\n        function ContextProvider(props) {\n            return (\n                <BooleanContext.Provider value>\n                    {props.children}\n                </BooleanContext.Provider>\n            )\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import React from 'react';\n        import BooleanContext from './BooleanContext';\n\n        function ContextProvider(props) {\n            return (\n                <BooleanContext.Provider value>\n                    {props.children}\n                </BooleanContext.Provider>\n            )\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const root = ReactDOM.createRoot(document.getElementById('root'));\n        root.render(\n          <AppContext.Provider value={{}}>\n            <AppView />\n          </AppContext.Provider>\n        );\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const root = ReactDOM.createRoot(document.getElementById('root'));\n        root.render(\n          <AppContext.Provider value={{}}>\n            <AppView />\n          </AppContext.Provider>\n        );\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        // Passes because the context is not a provider\n        function Component() {\n          return <MyContext.Consumer value={{ foo: 'bar' }} />;\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        // Passes because the context is not a provider\n        function Component() {\n          return <MyContext.Consumer value={{ foo: 'bar' }} />;\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import React from 'react';\n\n        const MyContext = React.createContext();\n        const Component = () => <MyContext value={props}></MyContext>;\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import React from 'react';\n\n        const MyContext = React.createContext();\n        const Component = () => <MyContext value={props}></MyContext>;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import React from 'react';\n\n        const MyContext = React.createContext();\n        const Component = () => <MyContext value={100}></MyContext>;\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import React from 'react';\n\n        const MyContext = React.createContext();\n        const Component = () => <MyContext value={100}></MyContext>;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const SomeContext = createContext();\n        const Component = () => <SomeContext value=\"Some string\"></SomeContext>;\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const SomeContext = createContext();\n        const Component = () => <SomeContext value=\"Some string\"></SomeContext>;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        // Passes because MyContext is not a variable declarator\n        function Component({ MyContext }) {\n          return <MyContext value={{ foo: \"bar\" }} />;\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        // Passes because MyContext is not a variable declarator\n        function Component({ MyContext }) {\n          return <MyContext value={{ foo: \"bar\" }} />;\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "function Component() { const foo = {}; return (<Context.Provider value={foo}></Context.Provider>) }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The 'foo' object (at line 1) passed as the value prop to the Context provider (at line 1) changes every render. To fix this consider wrapping it in a useMemo hook.",
+     "line": 1,
+     "column": 36,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function Component() { const foo = {}; return (<Context.Provider value={foo}></Context.Provider>) }",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The 'foo' object (at line 1) passed as the value prop to the Context provider (at line 1) changes every render. To fix this consider wrapping it in a useMemo hook.",
+     "line": 1,
+     "column": 36,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function Component() { const foo = []; return (<Context.Provider value={foo}></Context.Provider>) }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The 'foo' array (at line 1) passed as the value prop to the Context provider (at line 1) changes every render. To fix this consider wrapping it in a useMemo hook.",
+     "line": 1,
+     "column": 36,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function Component() { const foo = []; return (<Context.Provider value={foo}></Context.Provider>) }",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The 'foo' array (at line 1) passed as the value prop to the Context provider (at line 1) changes every render. To fix this consider wrapping it in a useMemo hook.",
+     "line": 1,
+     "column": 36,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function Component() { const foo = () => {}; return (<Context.Provider value={foo}></Context.Provider>)}",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The 'foo' function expression (at line 1) passed as the value prop to the Context provider (at line 1) changes every render. To fix this consider wrapping it in a useCallback hook.",
+     "line": 1,
+     "column": 36,
+     "endLine": 1,
+     "endColumn": 44,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function Component() { const foo = () => {}; return (<Context.Provider value={foo}></Context.Provider>)}",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The 'foo' function expression (at line 1) passed as the value prop to the Context provider (at line 1) changes every render. To fix this consider wrapping it in a useCallback hook.",
+     "line": 1,
+     "column": 36,
+     "endLine": 1,
+     "endColumn": 44,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function Component() { const foo = function bar(){}; return (<Context.Provider value={foo}></Context.Provider>)}",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The 'foo' function expression (at line 1) passed as the value prop to the Context provider (at line 1) changes every render. To fix this consider wrapping it in a useCallback hook.",
+     "line": 1,
+     "column": 36,
+     "endLine": 1,
+     "endColumn": 52,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function Component() { const foo = function bar(){}; return (<Context.Provider value={foo}></Context.Provider>)}",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The 'foo' function expression (at line 1) passed as the value prop to the Context provider (at line 1) changes every render. To fix this consider wrapping it in a useCallback hook.",
+     "line": 1,
+     "column": 36,
+     "endLine": 1,
+     "endColumn": 52,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function Component() { const foo = class SomeClass{}; return (<Context.Provider value={foo}></Context.Provider>)}",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The 'foo' class expression (at line 1) passed as the value prop to the Context provider (at line 1) changes every render. To fix this consider wrapping it in a useMemo hook.",
+     "line": 1,
+     "column": 36,
+     "endLine": 1,
+     "endColumn": 53,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function Component() { const foo = class SomeClass{}; return (<Context.Provider value={foo}></Context.Provider>)}",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The 'foo' class expression (at line 1) passed as the value prop to the Context provider (at line 1) changes every render. To fix this consider wrapping it in a useMemo hook.",
+     "line": 1,
+     "column": 36,
+     "endLine": 1,
+     "endColumn": 53,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function Component() { const foo = new SomeClass(); return (<Context.Provider value={foo}></Context.Provider>)}",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The 'foo' new expression (at line 1) passed as the value prop to the Context provider (at line 1) changes every render. To fix this consider wrapping it in a useMemo hook.",
+     "line": 1,
+     "column": 36,
+     "endLine": 1,
+     "endColumn": 51,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function Component() { const foo = new SomeClass(); return (<Context.Provider value={foo}></Context.Provider>)}",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The 'foo' new expression (at line 1) passed as the value prop to the Context provider (at line 1) changes every render. To fix this consider wrapping it in a useMemo hook.",
+     "line": 1,
+     "column": 36,
+     "endLine": 1,
+     "endColumn": 51,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function Component() { function foo() {}; return (<Context.Provider value={foo}></Context.Provider>)}",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The 'foo' function declaration (at line 1) passed as the value prop to the Context provider (at line 1) changes every render. To fix this consider wrapping it in a useCallback hook.",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function Component() { function foo() {}; return (<Context.Provider value={foo}></Context.Provider>)}",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The 'foo' function declaration (at line 1) passed as the value prop to the Context provider (at line 1) changes every render. To fix this consider wrapping it in a useCallback hook.",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function Component() { const foo = true ? {} : \"fine\"; return (<Context.Provider value={foo}></Context.Provider>)}",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The 'foo' object (at line 1) passed as the value prop to the Context provider (at line 1) changes every render. To fix this consider wrapping it in a useMemo hook.",
+     "line": 1,
+     "column": 43,
+     "endLine": 1,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function Component() { const foo = true ? {} : \"fine\"; return (<Context.Provider value={foo}></Context.Provider>)}",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The 'foo' object (at line 1) passed as the value prop to the Context provider (at line 1) changes every render. To fix this consider wrapping it in a useMemo hook.",
+     "line": 1,
+     "column": 43,
+     "endLine": 1,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function Component() { const foo = bar || {}; return (<Context.Provider value={foo}></Context.Provider>)}",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The 'foo' object (at line 1) passed as the value prop to the Context provider (at line 1) changes every render. To fix this consider wrapping it in a useMemo hook.",
+     "line": 1,
+     "column": 43,
+     "endLine": 1,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function Component() { const foo = bar || {}; return (<Context.Provider value={foo}></Context.Provider>)}",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The 'foo' object (at line 1) passed as the value prop to the Context provider (at line 1) changes every render. To fix this consider wrapping it in a useMemo hook.",
+     "line": 1,
+     "column": 43,
+     "endLine": 1,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function Component() { const foo = bar && {}; return (<Context.Provider value={foo}></Context.Provider>)}",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The 'foo' object (at line 1) passed as the value prop to the Context provider (at line 1) changes every render. To fix this consider wrapping it in a useMemo hook.",
+     "line": 1,
+     "column": 43,
+     "endLine": 1,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function Component() { const foo = bar && {}; return (<Context.Provider value={foo}></Context.Provider>)}",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The 'foo' object (at line 1) passed as the value prop to the Context provider (at line 1) changes every render. To fix this consider wrapping it in a useMemo hook.",
+     "line": 1,
+     "column": 43,
+     "endLine": 1,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function Component() { const foo = bar ? baz ? {} : null : null; return (<Context.Provider value={foo}></Context.Provider>)}",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The 'foo' object (at line 1) passed as the value prop to the Context provider (at line 1) changes every render. To fix this consider wrapping it in a useMemo hook.",
+     "line": 1,
+     "column": 48,
+     "endLine": 1,
+     "endColumn": 50,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function Component() { const foo = bar ? baz ? {} : null : null; return (<Context.Provider value={foo}></Context.Provider>)}",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The 'foo' object (at line 1) passed as the value prop to the Context provider (at line 1) changes every render. To fix this consider wrapping it in a useMemo hook.",
+     "line": 1,
+     "column": 48,
+     "endLine": 1,
+     "endColumn": 50,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function Component() { let foo = {}; return (<Context.Provider value={foo}></Context.Provider>) }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The 'foo' object (at line 1) passed as the value prop to the Context provider (at line 1) changes every render. To fix this consider wrapping it in a useMemo hook.",
+     "line": 1,
+     "column": 34,
+     "endLine": 1,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function Component() { let foo = {}; return (<Context.Provider value={foo}></Context.Provider>) }",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The 'foo' object (at line 1) passed as the value prop to the Context provider (at line 1) changes every render. To fix this consider wrapping it in a useMemo hook.",
+     "line": 1,
+     "column": 34,
+     "endLine": 1,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function Component() { var foo = {}; return (<Context.Provider value={foo}></Context.Provider>)}",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The 'foo' object (at line 1) passed as the value prop to the Context provider (at line 1) changes every render. To fix this consider wrapping it in a useMemo hook.",
+     "line": 1,
+     "column": 34,
+     "endLine": 1,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function Component() { var foo = {}; return (<Context.Provider value={foo}></Context.Provider>)}",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The 'foo' object (at line 1) passed as the value prop to the Context provider (at line 1) changes every render. To fix this consider wrapping it in a useMemo hook.",
+     "line": 1,
+     "column": 34,
+     "endLine": 1,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function Component() {\n          let a = {};\n          a = 10;\n          return (<Context.Provider value={a}></Context.Provider>);\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The 'a' object (at line 3) passed as the value prop to the Context provider (at line 5) changes every render. To fix this consider wrapping it in a useMemo hook.",
+     "line": 3,
+     "column": 19,
+     "endLine": 3,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function Component() {\n          let a = {};\n          a = 10;\n          return (<Context.Provider value={a}></Context.Provider>);\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The 'a' object (at line 3) passed as the value prop to the Context provider (at line 5) changes every render. To fix this consider wrapping it in a useMemo hook.",
+     "line": 3,
+     "column": 19,
+     "endLine": 3,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function Component() {\n          const foo = {};\n          const bar = foo;\n          return (<Context.Provider value={bar}></Context.Provider>);\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The 'bar' object (at line 3) passed as the value prop to the Context provider (at line 5) changes every render. To fix this consider wrapping it in a useMemo hook.",
+     "line": 3,
+     "column": 23,
+     "endLine": 3,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function Component() {\n          const foo = {};\n          const bar = foo;\n          return (<Context.Provider value={bar}></Context.Provider>);\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The 'bar' object (at line 3) passed as the value prop to the Context provider (at line 5) changes every render. To fix this consider wrapping it in a useMemo hook.",
+     "line": 3,
+     "column": 23,
+     "endLine": 3,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function Component(foo) {\n          let bar = true ? foo : {};\n          return (<Context.Provider value={bar}></Context.Provider>);\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The 'bar' object (at line 3) passed as the value prop to the Context provider (at line 4) changes every render. To fix this consider wrapping it in a useMemo hook.",
+     "line": 3,
+     "column": 34,
+     "endLine": 3,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function Component(foo) {\n          let bar = true ? foo : {};\n          return (<Context.Provider value={bar}></Context.Provider>);\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The 'bar' object (at line 3) passed as the value prop to the Context provider (at line 4) changes every render. To fix this consider wrapping it in a useMemo hook.",
+     "line": 3,
+     "column": 34,
+     "endLine": 3,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function Component() { return (<Context.Provider value={{foo: \"bar\"}}></Context.Provider>);}",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The object passed as the value prop to the Context provider (at line 1) changes every render. To fix this consider wrapping it in a useMemo hook.",
+     "line": 1,
+     "column": 57,
+     "endLine": 1,
+     "endColumn": 69,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function Component() { return (<Context.Provider value={{foo: \"bar\"}}></Context.Provider>);}",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The object passed as the value prop to the Context provider (at line 1) changes every render. To fix this consider wrapping it in a useMemo hook.",
+     "line": 1,
+     "column": 57,
+     "endLine": 1,
+     "endColumn": 69,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function Component() { const Wrapper = (<SomeComp />); return (<Context.Provider value={Wrapper}></Context.Provider>);}",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The 'Wrapper' JSX element (at line 1) passed as the value prop to the Context provider (at line 1) changes every render. To fix this consider wrapping it in a useMemo hook.",
+     "line": 1,
+     "column": 41,
+     "endLine": 1,
+     "endColumn": 53,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function Component() { const Wrapper = (<SomeComp />); return (<Context.Provider value={Wrapper}></Context.Provider>);}",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The 'Wrapper' JSX element (at line 1) passed as the value prop to the Context provider (at line 1) changes every render. To fix this consider wrapping it in a useMemo hook.",
+     "line": 1,
+     "column": 41,
+     "endLine": 1,
+     "endColumn": 53,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function Component() { const someRegex = /HelloWorld/; return (<Context.Provider value={someRegex}></Context.Provider>);}",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The 'someRegex' regular expression (at line 1) passed as the value prop to the Context provider (at line 1) changes every render. To fix this consider wrapping it in a useMemo hook.",
+     "line": 1,
+     "column": 42,
+     "endLine": 1,
+     "endColumn": 54,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function Component() { const someRegex = /HelloWorld/; return (<Context.Provider value={someRegex}></Context.Provider>);}",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The 'someRegex' regular expression (at line 1) passed as the value prop to the Context provider (at line 1) changes every render. To fix this consider wrapping it in a useMemo hook.",
+     "line": 1,
+     "column": 42,
+     "endLine": 1,
+     "endColumn": 54,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function Component() {\n          let foo = null;\n          let bar = x = () => {};\n          return (<Context.Provider value={bar}></Context.Provider>);\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The 'bar' assignment expression (at line 4) passed as the value prop to the Context provider (at line 5) changes every render. To fix this consider wrapping it in a useMemo hook.",
+     "line": 4,
+     "column": 25,
+     "endLine": 4,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function Component() {\n          let foo = null;\n          let bar = x = () => {};\n          return (<Context.Provider value={bar}></Context.Provider>);\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The 'bar' assignment expression (at line 4) passed as the value prop to the Context provider (at line 5) changes every render. To fix this consider wrapping it in a useMemo hook.",
+     "line": 4,
+     "column": 25,
+     "endLine": 4,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import React from 'react';\n\n        const Context = React.createContext();\n        function Component() {\n          function foo() {};\n          return (<Context value={foo}></Context>)\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The 'foo' function declaration (at line 6) passed as the value prop to the Context provider (at line 7) changes every render. To fix this consider wrapping it in a useCallback hook.",
+     "line": 6,
+     "column": 11,
+     "endLine": 6,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import React from 'react';\n\n        const Context = React.createContext();\n        function Component() {\n          function foo() {};\n          return (<Context value={foo}></Context>)\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The 'foo' function declaration (at line 6) passed as the value prop to the Context provider (at line 7) changes every render. To fix this consider wrapping it in a useCallback hook.",
+     "line": 6,
+     "column": 11,
+     "endLine": 6,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const MyContext = createContext();\n        function Component() { const foo = {}; return (<MyContext value={foo}></MyContext>) }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The 'foo' object (at line 3) passed as the value prop to the Context provider (at line 3) changes every render. To fix this consider wrapping it in a useMemo hook.",
+     "line": 3,
+     "column": 44,
+     "endLine": 3,
+     "endColumn": 46,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const MyContext = createContext();\n        function Component() { const foo = {}; return (<MyContext value={foo}></MyContext>) }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The 'foo' object (at line 3) passed as the value prop to the Context provider (at line 3) changes every render. To fix this consider wrapping it in a useMemo hook.",
+     "line": 3,
+     "column": 44,
+     "endLine": 3,
+     "endColumn": 46,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const MyContext = createContext();\n        function Component() { return (<MyContext value={{foo: \"bar\"}}></MyContext>); }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The object passed as the value prop to the Context provider (at line 3) changes every render. To fix this consider wrapping it in a useMemo hook.",
+     "line": 3,
+     "column": 58,
+     "endLine": 3,
+     "endColumn": 70,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const MyContext = createContext();\n        function Component() { return (<MyContext value={{foo: \"bar\"}}></MyContext>); }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/jsx-no-constructed-context-values",
+     "fatal": false,
+     "message": "The object passed as the value prop to the Context provider (at line 3) changes every render. To fix this consider wrapping it in a useMemo hook.",
+     "line": 3,
+     "column": 58,
+     "endLine": 3,
+     "endColumn": 70,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

@@ -137,7 +137,9 @@ Ported rules (`rules/js`, `rules/lwc`): the 199 rules of the `eslint`
 plugin that upstream describes (`rules/js/CHECKLIST.md`), and the 70
 rules of the `lwc` rule mappings (`rules/lwc`, `rules/lwcplatform`,
 `rules/lightning`, `rules/importplugin`, `rules/jest`; see
-`rules/LWC_CHECKLIST.md` and LWC Configuration Rules below). Their metadata
+`rules/LWC_CHECKLIST.md` and LWC Configuration Rules below). The 132
+rules of the `react` and `react-jsx-a11y` rule mappings are ported too
+(`rules/REACT_CHECKLIST.md`, React Configuration Rules below). Their metadata
 (messages, default options, `fixable`, `hasSuggestions`) comes from the
 catalog (`LinterRule`).
 
@@ -168,6 +170,25 @@ Parity with code analyzer 5.16.0 (`sf code-analyzer run
   are import rule reports of modules that do not parse, whose parser
   messages differ. With the 20 files added, the port gives the same 1652
   violations on the others and 14 on those 20.
+- The 64 typescript-eslint rules without type information, selected with
+  `-r eslint:@typescript-eslint/<rule>`, on the `src` folders of
+  sfdx-core, source-deploy-retrieve, sfdx-git-delta, graph-explorer
+  (`.ts` and `.tsx`) and git-bug's `webui` (`.tsx`), each with a
+  `tsconfig.json` that includes its files: 825, 1116, 860, 3349 and 452
+  violations in 353 files, all equal, with 1091 fixes and 2321
+  suggestions; 38 of the rules report at least one violation. A workspace
+  of the 2370 distinct snippets of the recorded test cases without options
+  or special parser options, with a `tsconfig.json` that includes them:
+  8028 of 8028 violations of 62 rules equal.
+- The 132 rules of the `react` and `react-jsx-a11y` rule mappings,
+  selected with `-r eslint:React`, on the JavaScript and JSX files of
+  design-system-react (1863 files), react-select (22) and
+  react-autosuggest (47), the TypeScript files of graph-explorer (92, with
+  its `tsconfig.json`) and a file of element and fragment attribute values
+  in `.jsx` and `.tsx` form: 29433, 1046, 794, 3862 and 209 violations,
+  all equal, with 22828 fixes and 2 suggestions; 83 of the rules report at
+  least one violation, 25 of them Recommended. No workspace has a `react`
+  package, so both detect React version 999.999.999.
 
 ### LWC Configuration Rules
 
@@ -220,6 +241,105 @@ upstream's exception does.
   (`assertFunctionNames`, `mustMatch`, `mustNotMatch`, `disallowedWords`)
   and `import/ignore` are compiled with regexp2's ECMAScript mode.
 
+### typescript-eslint Rules
+
+`rules/tseslint` ports the 64 rules of the `typescript-eslint` rule
+mappings that do not require type information
+(`rules/TSESLINT_CHECKLIST.md`) from @typescript-eslint/eslint-plugin
+8.68.0, with the plugin's `dist/util` helpers and the ast-utils of
+@typescript-eslint/utils 8.68.0 (`rules/tseslint/tsutil`). The 61 rules
+with `requiresTypeChecking` are not ported: they need the TypeScript type
+checker. The rules run on the TypeScript files with the scope analysis of
+the `@typescript-eslint/scope-manager` port (`scope/`).
+
+- The rules that typescript-eslint builds on an ESLint core rule
+  (`max-params`, `no-dupe-class-members`, `no-empty-function`,
+  `no-invalid-this`, `no-magic-numbers`, `no-unused-expressions`,
+  `no-useless-constructor`) call the Go core rule of `rules/js` and wrap
+  its listeners as upstream does. `init-declarations` replaces the core
+  rule's `context.report`, which a Go `RuleContext` does not allow, so the
+  core rule's `VariableDeclaration:exit` logic is ported into the rule.
+- `consistent-type-imports` reads `emitDecoratorMetadata` and
+  `experimentalDecorators` from the compiler options of the file's
+  program when the parser options set `projectService`, as code analyzer
+  does: the nearest `tsconfig.json`, with `extends` followed for relative
+  paths and packages. Otherwise (the rule tests) they come from the parser
+  options, as @typescript-eslint/parser gives them.
+- `consistent-type-assertions` takes the operator precedence of the
+  TypeScript parent node, which its `as` fix needs, from the ESTree
+  parent.
+- `getStaticMemberAccessValue` gives no value for symbol keys, since
+  `astutils.GetStaticValue` does not evaluate symbols, where upstream
+  compares the symbol. This applies to class members with a
+  `Symbol.for(...)` or well-known symbol key in
+  `class-literal-property-style` and in the `allowedNames` check of
+  `explicit-module-boundary-types`; no recorded case has one.
+- Regular expressions of options and comment patterns use JavaScript's
+  semantics (`engines/regex/jsregex`). `ban-ts-comment` counts the length
+  of a description in grapheme clusters with uniseg in place of
+  `Intl.Segmenter`. `member-ordering`'s natural order ports
+  natural-compare 1.4.0.
+
+### React Configuration Rules
+
+The base configuration's React elements (eslint-plugin-react `all` and
+`jsx-runtime`, the two classic React hooks rules, jsx-a11y `strict`) apply
+to every JavaScript and TypeScript extension; `.js` and `.jsx` files are
+parsed with @babel/eslint-parser's options and `.ts`/`.tsx` files with
+typescript-eslint's. The settings are `react: {version: "detect",
+pragma: "React"}`. Packages (`rules/REACT_CHECKLIST.md`):
+
+- `rules/jsxastutils`: jsx-ast-utils 3.3.5 (`elementType`, `propName`,
+  `getProp`, `hasProp`, `getPropValue`, `getLiteralPropValue`, the event
+  handler lists), with JavaScript values (`values.go`: objects, arrays,
+  the function values of function expressions, the global objects that
+  identifiers such as `Math` give, and JavaScript's `+`, `==`, `<`, `in`
+  and `instanceof` on them). Checked against the installed package on
+  the 133 snippets of its tests and 34 more, each parsed as `.jsx` and
+  `.tsx` (`testdata/cases.json`, `generate/extract-jsx-ast-utils-cases.js`).
+- `rules/reactutil`: eslint-plugin-react 7.37.5's `lib/util` other than
+  component and prop type detection: `traverse` with estraverse 5.3.0's
+  visitor keys, pragma and version settings, `componentUtil` (the JSDoc
+  `@extends React.Component` check ports doctrine 2.1.0's comment
+  unwrapping and `@extends`/`@augments` name parsing; other tags are not
+  parsed, so a malformed earlier tag, which stops doctrine, does not stop
+  the port), `makeNoMethodSetStateRule` and the others. Semver ranges are
+  checked with a port of semver's `coerce` and `satisfies` for versions
+  without prerelease tags (`version_test.go` compares it with node-semver).
+- `rules/react` (component and prop type detection: `Components.js`,
+  `propTypes.js`, `usedPropTypes.js`, `defaultProps.js`, `propTypesSort.js`,
+  and the 28 rules that use them), `rules/reactjsx` (21 jsx-* rules),
+  `rules/reactlayout` (15 jsx-* layout rules), `rules/reactmisc` (35 other
+  rules): the 99 eslint-plugin-react rules.
+- `rules/reacthooks`: eslint-plugin-react-hooks 7.1.1's rules-of-hooks
+  and exhaustive-deps (the React Compiler rules of the package are not in
+  the base configuration).
+- `rules/jsxa11y`: the 31 eslint-plugin-jsx-a11y 6.10.2 rules, with the
+  data of aria-query 5.3.2 and axobject-query 4.1.0
+  (`aria_data_gen.go`, written by `generate/extract-aria-data.js` in the
+  packages' iteration order), damerau-levenshtein 1.0.8 (the suggestions
+  of aria-props) and the part of axe-core 4.12.1 that autocomplete-valid
+  runs (`axe_autocomplete.go`, which is under axe-core's license, the
+  MPL-2.0).
+
+React version detection: with `version: "detect"`, eslint-plugin-react
+resolves the `react` package from the linted file's folder and caches the
+first version it finds for the rest of the process, or assumes
+999.999.999 when there is none. The port reads the `version` of the
+nearest `node_modules/react/package.json` that has a main file and caches
+it per folder, so files under different folders can get different
+versions where upstream gives every file the first one.
+
+Other approximations: jsx-sort-props compares with
+`golang.org/x/text/collate` in place of ICU's `localeCompare`; no-danger
+and no-unstable-nested-components match their glob options with
+`rules/minimatch` (minimatch 9), where eslint-plugin-react uses minimatch
+3.1.5; the Flow branches of the prop type rules are left out, since no
+parser of code analyzer gives Flow type annotations. `react/jsx-uses-react`
+and `react/react-in-jsx-scope`, which the catalog has but upstream does
+not describe (the `jsx-runtime` configuration turns them off), are not
+ported.
+
 ### Remaining Work
 
 - [ ] The other rules (see the infrastructure table below); the `eslint`
@@ -245,6 +365,10 @@ upstream's exception does.
       debug message that upstream does not give
 - [ ] TypeScript scope analysis uses the `esnext` lib; upstream takes it
       from the project's compiler options
+- [ ] `astutils.FunctionID` gives no id for a `TSDeclareFunction`, so the
+      core `max-params` rule leaves the function's name out of its message
+      for `declare function f(...)`; `@typescript-eslint/max-params` passes
+      the core rule a FunctionDeclaration with the declaration's fields
 
 ## The Rule Catalog
 
@@ -435,13 +559,44 @@ with the installed packages and recording each call and its result
   lwcplatform, 6 importplugin, 2 jest): upstream throws for them, and
   the test checks the port's result (see Upstream Rule Errors the Port
   Does Not Reproduce).
+- typescript-eslint 8.68.0's `packages/eslint-plugin/tests/rules` for the
+  64 rules without type information
+  (`generate/extract-tseslint-rule-cases.js`: the TypeScript tests are
+  transpiled with the installed typescript, and each case is run in the
+  installed ESLint with @typescript-eslint/parser and code analyzer's
+  TypeScript parser options without `projectService`, overridden by the
+  test's; `ruletest.RunTS` parses with skyfire's typescript-estree
+  flavor): 5031 cases, all of which pass; 1 case with another parser is
+  not recorded. For the 20 Recommended rules: 1322 of 1322 pass.
+  Plus 4 cases written for this port (`rules/tseslint/testdata/cases`), 3
+  of them documented differences (`rules/tseslint/testdata/differences`).
+- The rules of the `react` and `react-jsx-a11y` rule mappings
+  (`generate/extract-react-rule-cases.js`): eslint-plugin-react 7.37.5's
+  `tests/lib/rules`, eslint-plugin-jsx-a11y 6.10.2's `__tests__/src/rules`
+  (ES modules with Flow annotations, compiled with the installed Babel)
+  and eslint-plugin-react-hooks 7.1.1's `__tests__` (facebook/react at
+  tag `eslint-plugin-react-hooks@7.1.1`). Each case is run in the
+  installed ESLint with @babel/eslint-parser and code analyzer's options
+  for `.js`/`.jsx` files, and with @typescript-eslint/parser and the
+  options of `.tsx` files without `projectService`; cases of the tests'
+  `ts` and `types` features only with the TypeScript parser, and the 198
+  cases that the tests run only with a Flow parser not at all. 40,420
+  recorded cases, plus 78 cases written for this port
+  (`testdata/cases` of the packages): 40,494 pass and 4 are skipped, the
+  jsx-filename-extension cases with the filename `<text>`, for which the
+  recording gives only ESLint's "No matching configuration" message. For
+  the 52 Recommended rules: 31,266 of 31,266 pass.
+  50 of the cases are documented differences (`testdata/differences.json`
+  of `rules/react` 8, `rules/reactlayout` 8, `rules/reactmisc` 7,
+  `rules/reacthooks` 7, `rules/jsxa11y` 20).
+- `react-a11y.test.ts`: both cases (`react_a11y_test.go`).
 
 Pending until more rules are ported:
 
 - `engine.test.ts`: the `runRules` cases with rules that are not ported
   (`no-invalid-regexp`, the TypeScript, HTML, SLDS, React and custom
   plugin rules).
-- `end-to-end.test.ts`, `parser-selection.test.ts`, `react-a11y.test.ts`,
+- `end-to-end.test.ts`, `parser-selection.test.ts`,
   `generate-react-a11y-goldfile.test.ts`.
 - `perf-eslint.test.ts`, `perf-eslint-run.test.ts` (upstream's performance
   checks of ESLint).
@@ -482,6 +637,26 @@ of the rule's package). Source locations are in the installed packages.
 | `jest/valid-expect` | `maxArgs` with a fraction (`1.5`), which the schema allows | `lib/rules/valid-expect.js:208` reads `expect.arguments[maxArgs]` | reports from the argument at index `floor(maxArgs)`, the first one the comparison rejects |
 | `jest/valid-expect-in-promise` | an assignment of a promise chain with `expect` in an arrow function's expression body (`it('x', () => p = promise.then(...))`) | `lib/rules/valid-expect-in-promise.js:181` throws when it finds no enclosing `BlockStatement` | no report: the promise is part of the function's return value |
 | `jest/no-done-callback` | a callback whose tokens around the parameter or the body are missing; no code shape is known to give this | `lib/rules/no-done-callback.js:97` throws | gives no suggestion; no test case |
+| `@typescript-eslint/consistent-type-imports` | an import from a source named like an `Object.prototype` property (`'toString'`, `'__proto__'`, `'constructor'`) | `dist/rules/consistent-type-imports.js:100` keeps the imports of each source in a plain object (`sourceImportsMap[source] ??=` finds the inherited property), and `:207` calls `push` on its undefined `reportValueImports` | treats the source like any other module |
+| `react/prop-types` and the other rules that detect components | a prop type that refers to itself (`const t = PropTypes.arrayOf(PropTypes.shape({c: t}))`) in a `propTypes` declaration other than an assignment to `Component.propTypes` (a class property, a createReactClass property) | `lib/util/propTypes.js:403` `buildReactDeclarationTypes` resolves the identifier again on each level until the call stack is exceeded (RangeError); only the `MemberExpression` listener (`:1245`) catches it | declares the reference to itself without further analysis; for an assignment to `Component.propTypes` the port leaves the declaration unfinished, as upstream does |
+| `react/prefer-exact-props` | a read of `Component.propTypes` that is not an assignment (`const types = Component.propTypes`), with an exact prop wrapper in `settings.propWrapperFunctions` | `lib/rules/prefer-exact-props.js:145` reads `type` of the missing `node.parent.right` | checks assignments only; no report for the read |
+| `react/no-typos` | a method or property of a component whose key is a number (`1() {}`, `{1: function () {}}`) | `lib/rules/no-typos.js:158` and `:169` call `toLowerCase` on the number | skips the key, which names no lifecycle method |
+| `react/no-adjacent-inline-elements` | a call without arguments, or a hole, in the children array of `createElement` (`[foo(), bar()]`, `[, 'a']`) | `lib/rules/no-adjacent-inline-elements.js:66` reads `node.arguments[0].value` and `node.type` | treats them as not inline |
+| `react/no-invalid-html-attribute` | an element as an attribute value without braces (`<link rel=<a /> />`), or a hole in a `rel` array of `createElement` (`{rel: [, 'foo']}`) | `lib/rules/no-invalid-html-attribute.js:439` reads `node.value.expression.type`; `:485` reads `value.type` | no report for the element value; skips the hole and checks the other elements |
+| `react/no-unused-state` | a `getInitialState` function of a createReactClass component whose body is empty or ends with `return;` | `lib/rules/no-unused-state.js:444` reads `lastBodyNode.type` and `lastBodyNode.argument.type` | adds no state fields |
+| `react/jsx-first-prop-new-line` | option `multiprop` on a multiline opening element without attributes (`<Foo\n/>`) | `lib/rules/jsx-first-prop-new-line.js:69` reads `loc` of the missing first attribute | no report |
+| `react/jsx-max-props-per-line` | `maximum` with a fraction (`{maximum: 1.5}`), which the schema allows | `lib/rules/jsx-max-props-per-line.js:136` reads `propsInLine[maximum]` at a fractional index | reports the prop at index `floor(maximum)`; the fix puts `floor(maximum)` props on each line |
+| `react/jsx-wrap-multilines` | `parens-new-line` with multiline JSX that starts at column 1 on a line after the preceding token | `lib/rules/jsx-wrap-multilines.js:160` calls `' '.repeat(start.column - 2)` (RangeError) | the closing parenthesis gets no indentation |
+| `react/jsx-indent` | an element after the `:` of a conditional when every token before the `:` is a punctuator other than `/` (`[] ? [] : <a />`) | `lib/rules/jsx-indent.js:342` reads `type` of the missing token before the first token | starts from the token before the `:` |
+| `react-hooks/rules-of-hooks` | a hook call in unreachable code at the top level of a module (`throw x; useFoo();`) | `cjs/eslint-plugin-react-hooks.development.js:55301` takes the current segment from an empty stack and reads its `reachable` | skips the hook, as it skips hooks in unreachable segments |
+| `react-hooks/exhaustive-deps` | a non-null assertion in an optional chain in the dependency array (`[a?.b!.c]`) | `cjs/eslint-plugin-react-hooks.development.js:1329` (`analyzePropertyChain`) reads `type` of the missing `object` of the TSNonNullExpression | reports the element as a complex expression, as for other elements it cannot analyze |
+| `react-hooks/exhaustive-deps` | a private member in a dependency of the effect (`a.#b` in the callback) | `cjs/eslint-plugin-react-hooks.development.js:1337` (`analyzePropertyChain`) throws `Unsupported node type: PrivateIdentifier` | ends the dependency path at the member's object, as at a computed member |
+| `jsx-a11y/alt-text` | an entry of the `elements` option other than `img`, `object`, `area` and `input[type="image"]`, which the schema allows | `lib/rules/alt-text.js:213` calls the missing `ruleByElement[DOMElement]` | checks nothing for that element |
+| `jsx-a11y/autocomplete-valid` | an `<input>` whose `type` has a literal value that is not a string (`type={1}`) | axe-core 4.12.1 `axe.js:20575` calls `toLowerCase` on the type | converts the value to a string |
+| `jsx-a11y/click-events-have-key-events`, `heading-has-content`, `img-redundant-alt`, `interactive-supports-focus`, `no-static-element-interactions` | an `<input>` whose `type` has a literal value that is not a string | `lib/util/isHiddenFromScreenReader.js:18` calls `toUpperCase` on it | treats the input as not hidden |
+| `jsx-a11y/media-has-caption` | a `<track>` whose `kind` has a literal value that is not a string | `lib/rules/media-has-caption.js:84` calls `toLowerCase` on it | treats it as not `captions` |
+| `jsx-a11y/no-redundant-roles`, `role-supports-aria-props` | a `<menu>` whose `type` has a literal value that is not a string | `lib/util/implicitRoles/menu.js:15` calls `toUpperCase` on it | gives no implicit role |
+| `jsx-a11y/no-redundant-roles`, `role-supports-aria-props` | an `<img>` whose `src` has a literal value that is neither a string nor an array (`src={1}`) | `lib/util/implicitRoles/img.js:26` calls `includes` on it | treats the value as not containing `.svg` |
 
 ## Differences From Upstream
 

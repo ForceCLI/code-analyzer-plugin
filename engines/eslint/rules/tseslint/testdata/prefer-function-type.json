@@ -1,0 +1,704 @@
+{
+ "rule": "@typescript-eslint/prefer-function-type",
+ "skipped": 0,
+ "skippedReasons": {},
+ "cases": [
+  {
+   "valid": true,
+   "code": "\ninterface Foo {\n  (): void;\n  bar: number;\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype Foo = {\n  (): void;\n  bar: number;\n};\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction foo(bar: { (): string; baz: number }): string {\n  return bar();\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ninterface Foo {\n  bar: string;\n}\ninterface Bar extends Foo {\n  (): void;\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ninterface Foo {\n  bar: string;\n}\ninterface Bar extends Function, Foo {\n  (): void;\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Foo {\n  (): string;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-function-type",
+     "fatal": false,
+     "message": "Interface only has a call signature, you should use a function type instead.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 14,
+     "fix": {
+      "range": [
+       1,
+       32
+      ],
+      "text": "type Foo = () => string;"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nexport default interface Foo {\n  /** comment */\n  (): string;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-function-type",
+     "fatal": false,
+     "message": "Interface only has a call signature, you should use a function type instead.",
+     "line": 4,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Foo {\n  // comment\n  (): string;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-function-type",
+     "fatal": false,
+     "message": "Interface only has a call signature, you should use a function type instead.",
+     "line": 4,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 14,
+     "fix": {
+      "range": [
+       1,
+       45
+      ],
+      "text": "// comment\ntype Foo = () => string;"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nexport interface Foo {\n  /** comment */\n  (): string;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-function-type",
+     "fatal": false,
+     "message": "Interface only has a call signature, you should use a function type instead.",
+     "line": 4,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 14,
+     "fix": {
+      "range": [
+       1,
+       56
+      ],
+      "text": "/** comment */\nexport type Foo = () => string;"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nexport interface Foo {\n  // comment\n  (): string;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-function-type",
+     "fatal": false,
+     "message": "Interface only has a call signature, you should use a function type instead.",
+     "line": 4,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 14,
+     "fix": {
+      "range": [
+       1,
+       52
+      ],
+      "text": "// comment\nexport type Foo = () => string;"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo(bar: { /* comment */ (s: string): number } | undefined): number {\n  return bar('hello');\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-function-type",
+     "fatal": false,
+     "message": "Type literal only has a call signature, you should use a function type instead.",
+     "line": 2,
+     "column": 35,
+     "endLine": 2,
+     "endColumn": 54,
+     "fix": {
+      "range": [
+       19,
+       56
+      ],
+      "text": "/* comment */ ((s: string) => number)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype Foo = {\n  (): string;\n};\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-function-type",
+     "fatal": false,
+     "message": "Type literal only has a call signature, you should use a function type instead.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 14,
+     "fix": {
+      "range": [
+       12,
+       29
+      ],
+      "text": "() => string"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo(bar: { (s: string): number }): number {\n  return bar('hello');\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-function-type",
+     "fatal": false,
+     "message": "Type literal only has a call signature, you should use a function type instead.",
+     "line": 2,
+     "column": 21,
+     "endLine": 2,
+     "endColumn": 40,
+     "fix": {
+      "range": [
+       19,
+       42
+      ],
+      "text": "(s: string) => number"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo(bar: { (s: string): number } | undefined): number {\n  return bar('hello');\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-function-type",
+     "fatal": false,
+     "message": "Type literal only has a call signature, you should use a function type instead.",
+     "line": 2,
+     "column": 21,
+     "endLine": 2,
+     "endColumn": 40,
+     "fix": {
+      "range": [
+       19,
+       42
+      ],
+      "text": "((s: string) => number)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Foo extends Function {\n  (): void;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-function-type",
+     "fatal": false,
+     "message": "Interface only has a call signature, you should use a function type instead.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 12,
+     "fix": {
+      "range": [
+       1,
+       47
+      ],
+      "text": "type Foo = () => void;"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Foo<T> {\n  (bar: T): string;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-function-type",
+     "fatal": false,
+     "message": "Interface only has a call signature, you should use a function type instead.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 20,
+     "fix": {
+      "range": [
+       1,
+       41
+      ],
+      "text": "type Foo<T> = (bar: T) => string;"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Foo<T> {\n  (this: T): void;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-function-type",
+     "fatal": false,
+     "message": "Interface only has a call signature, you should use a function type instead.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 19,
+     "fix": {
+      "range": [
+       1,
+       40
+      ],
+      "text": "type Foo<T> = (this: T) => void;"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype Foo<T> = { (this: string): T };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-function-type",
+     "fatal": false,
+     "message": "Type literal only has a call signature, you should use a function type instead.",
+     "line": 2,
+     "column": 17,
+     "endLine": 2,
+     "endColumn": 34,
+     "fix": {
+      "range": [
+       15,
+       36
+      ],
+      "text": "(this: string) => T"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Foo {\n  (arg: this): void;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-function-type",
+     "fatal": false,
+     "message": "`this` refers to the function type 'Foo', did you intend to use a generic `this` parameter like `<Self>(this: Self, ...) => Self` instead?",
+     "line": 3,
+     "column": 9,
+     "endLine": 3,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Foo {\n  (arg: number): this | undefined;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-function-type",
+     "fatal": false,
+     "message": "`this` refers to the function type 'Foo', did you intend to use a generic `this` parameter like `<Self>(this: Self, ...) => Self` instead?",
+     "line": 3,
+     "column": 18,
+     "endLine": 3,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n// isn't actually valid ts but want to not give message saying it refers to Foo.\ninterface Foo {\n  (): {\n    a: {\n      nested: this;\n    };\n    between: this;\n    b: {\n      nested: string;\n    };\n  };\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-function-type",
+     "fatal": false,
+     "message": "Interface only has a call signature, you should use a function type instead.",
+     "line": 4,
+     "column": 3,
+     "endLine": 12,
+     "endColumn": 5,
+     "fix": {
+      "range": [
+       82,
+       205
+      ],
+      "text": "type Foo = () => {\n    a: {\n      nested: this;\n    };\n    between: this;\n    b: {\n      nested: string;\n    };\n  };"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype X = {} | { (): void; }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-function-type",
+     "fatal": false,
+     "message": "Type literal only has a call signature, you should use a function type instead.",
+     "line": 2,
+     "column": 17,
+     "endLine": 2,
+     "endColumn": 26,
+     "fix": {
+      "range": [
+       15,
+       28
+      ],
+      "text": "(() => void)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype X = {} & { (): void; };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-function-type",
+     "fatal": false,
+     "message": "Type literal only has a call signature, you should use a function type instead.",
+     "line": 2,
+     "column": 17,
+     "endLine": 2,
+     "endColumn": 26,
+     "fix": {
+      "range": [
+       15,
+       28
+      ],
+      "text": "(() => void)"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

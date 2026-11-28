@@ -1,0 +1,2000 @@
+{
+ "rule": "react/forbid-component-props",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "\n        var First = createReactClass({\n          render: function() {\n            return <div className=\"foo\" />;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var First = createReactClass({\n          render: function() {\n            return <div className=\"foo\" />;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var First = createReactClass({\n          render: function() {\n            return <div style={{color: \"red\"}} />;\n          }\n        });\n      ",
+   "options": [
+    {
+     "forbid": [
+      "style"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var First = createReactClass({\n          render: function() {\n            return <div style={{color: \"red\"}} />;\n          }\n        });\n      ",
+   "options": [
+    {
+     "forbid": [
+      "style"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var First = createReactClass({\n          propTypes: externalPropTypes,\n          render: function() {\n            return <Foo bar=\"baz\" />;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var First = createReactClass({\n          propTypes: externalPropTypes,\n          render: function() {\n            return <Foo bar=\"baz\" />;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var First = createReactClass({\n          propTypes: externalPropTypes,\n          render: function() {\n            return <Foo className=\"bar\" />;\n          }\n        });\n      ",
+   "options": [
+    {
+     "forbid": [
+      "style"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var First = createReactClass({\n          propTypes: externalPropTypes,\n          render: function() {\n            return <Foo className=\"bar\" />;\n          }\n        });\n      ",
+   "options": [
+    {
+     "forbid": [
+      "style"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var First = createReactClass({\n          propTypes: externalPropTypes,\n          render: function() {\n            return <Foo className=\"bar\" />;\n          }\n        });\n      ",
+   "options": [
+    {
+     "forbid": [
+      "style",
+      "foo"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var First = createReactClass({\n          propTypes: externalPropTypes,\n          render: function() {\n            return <Foo className=\"bar\" />;\n          }\n        });\n      ",
+   "options": [
+    {
+     "forbid": [
+      "style",
+      "foo"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var First = createReactClass({\n          propTypes: externalPropTypes,\n          render: function() {\n            return <this.Foo bar=\"baz\" />;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var First = createReactClass({\n          propTypes: externalPropTypes,\n          render: function() {\n            return <this.Foo bar=\"baz\" />;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        class First extends createReactClass {\n          render() {\n            return <this.foo className=\"bar\" />;\n          }\n        }\n      ",
+   "options": [
+    {
+     "forbid": [
+      "style"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        class First extends createReactClass {\n          render() {\n            return <this.foo className=\"bar\" />;\n          }\n        }\n      ",
+   "options": [
+    {
+     "forbid": [
+      "style"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const First = (props) => (\n          <this.Foo {...props} />\n        );\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const First = (props) => (\n          <this.Foo {...props} />\n        );\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const item = (<ReactModal className=\"foo\" />);\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "allowedFor": [
+        "ReactModal"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const item = (<ReactModal className=\"foo\" />);\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "allowedFor": [
+        "ReactModal"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const item = (<AntdLayout.Content className=\"antdFoo\" />);\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "allowedFor": [
+        "AntdLayout.Content"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const item = (<AntdLayout.Content className=\"antdFoo\" />);\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "allowedFor": [
+        "AntdLayout.Content"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const item = (<this.ReactModal className=\"foo\" />);\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "allowedFor": [
+        "this.ReactModal"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const item = (<this.ReactModal className=\"foo\" />);\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "allowedFor": [
+        "this.ReactModal"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const item = (<Foo className=\"foo\" />);\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "disallowedFor": [
+        "ReactModal"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const item = (<Foo className=\"foo\" />);\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "disallowedFor": [
+        "ReactModal"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        <fbt:param name=\"Total number of files\" number={true} />\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        <fbt:param name=\"Total number of files\" number={true} />\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const item = (\n          <Foo className=\"bar\">\n            <ReactModal style={{color: \"red\"}} />\n          </Foo>\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "disallowedFor": [
+        "OtherModal",
+        "ReactModal"
+       ]
+      },
+      {
+       "propName": "style",
+       "disallowedFor": [
+        "Foo"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const item = (\n          <Foo className=\"bar\">\n            <ReactModal style={{color: \"red\"}} />\n          </Foo>\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "disallowedFor": [
+        "OtherModal",
+        "ReactModal"
+       ]
+      },
+      {
+       "propName": "style",
+       "disallowedFor": [
+        "Foo"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const item = (\n          <Foo className=\"bar\">\n            <ReactModal style={{color: \"red\"}} />\n          </Foo>\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "disallowedFor": [
+        "OtherModal",
+        "ReactModal"
+       ]
+      },
+      {
+       "propName": "style",
+       "allowedFor": [
+        "ReactModal"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const item = (\n          <Foo className=\"bar\">\n            <ReactModal style={{color: \"red\"}} />\n          </Foo>\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "disallowedFor": [
+        "OtherModal",
+        "ReactModal"
+       ]
+      },
+      {
+       "propName": "style",
+       "allowedFor": [
+        "ReactModal"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const item = (<this.ReactModal className=\"foo\" />);\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "disallowedFor": [
+        "ReactModal"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const item = (<this.ReactModal className=\"foo\" />);\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "disallowedFor": [
+        "ReactModal"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const MyComponent = () => (\n          <div aria-label=\"welcome\" />\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propNamePattern": "**-**",
+       "allowedFor": [
+        "div"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const MyComponent = () => (\n          <div aria-label=\"welcome\" />\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propNamePattern": "**-**",
+       "allowedFor": [
+        "div"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const rootElement = (\n          <Root>\n            <SomeIcon className=\"size-lg\" />\n            <AnotherIcon className=\"size-lg\" />\n            <SomeSvg className=\"size-lg\" />\n            <UICard className=\"size-lg\" />\n            <UIButton className=\"size-lg\" />\n          </Root>\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "allowedForPatterns": [
+        "*Icon",
+        "*Svg",
+        "UI*"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const rootElement = (\n          <Root>\n            <SomeIcon className=\"size-lg\" />\n            <AnotherIcon className=\"size-lg\" />\n            <SomeSvg className=\"size-lg\" />\n            <UICard className=\"size-lg\" />\n            <UIButton className=\"size-lg\" />\n          </Root>\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "allowedForPatterns": [
+        "*Icon",
+        "*Svg",
+        "UI*"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const rootElement = (\n          <Root>\n            <SomeIcon className=\"size-lg\" />\n            <AnotherIcon className=\"size-lg\" />\n            <SomeSvg className=\"size-lg\" />\n            <UICard className=\"size-lg\" />\n            <UIButton className=\"size-lg\" />\n            <ButtonLegacy className=\"size-lg\" />\n          </Root>\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "allowedFor": [
+        "ButtonLegacy"
+       ],
+       "allowedForPatterns": [
+        "*Icon",
+        "*Svg",
+        "UI*"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const rootElement = (\n          <Root>\n            <SomeIcon className=\"size-lg\" />\n            <AnotherIcon className=\"size-lg\" />\n            <SomeSvg className=\"size-lg\" />\n            <UICard className=\"size-lg\" />\n            <UIButton className=\"size-lg\" />\n            <ButtonLegacy className=\"size-lg\" />\n          </Root>\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "allowedFor": [
+        "ButtonLegacy"
+       ],
+       "allowedForPatterns": [
+        "*Icon",
+        "*Svg",
+        "UI*"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const rootElement = (\n          <Root>\n            <SomeIcon className=\"size-lg\" />\n            <AnotherIcon className=\"size-lg\" />\n            <SomeSvg className=\"size-lg\" />\n            <UICard className=\"size-lg\" />\n            <UIButton className=\"size-lg\" />\n          </Root>\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "disallowedFor": [
+        "Modal"
+       ],
+       "disallowedForPatterns": [
+        "*Legacy",
+        "Shared*"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const rootElement = (\n          <Root>\n            <SomeIcon className=\"size-lg\" />\n            <AnotherIcon className=\"size-lg\" />\n            <SomeSvg className=\"size-lg\" />\n            <UICard className=\"size-lg\" />\n            <UIButton className=\"size-lg\" />\n          </Root>\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "disallowedFor": [
+        "Modal"
+       ],
+       "disallowedForPatterns": [
+        "*Legacy",
+        "Shared*"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\n        var First = createReactClass({\n          propTypes: externalPropTypes,\n          render: function() {\n            return <Foo className=\"bar\" />;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Prop \"className\" is forbidden on Components",
+     "line": 5,
+     "column": 25,
+     "endLine": 5,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var First = createReactClass({\n          propTypes: externalPropTypes,\n          render: function() {\n            return <Foo className=\"bar\" />;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Prop \"className\" is forbidden on Components",
+     "line": 5,
+     "column": 25,
+     "endLine": 5,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var First = createReactClass({\n          propTypes: externalPropTypes,\n          render: function() {\n            return <Foo style={{color: \"red\"}} />;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Prop \"style\" is forbidden on Components",
+     "line": 5,
+     "column": 25,
+     "endLine": 5,
+     "endColumn": 47,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var First = createReactClass({\n          propTypes: externalPropTypes,\n          render: function() {\n            return <Foo style={{color: \"red\"}} />;\n          }\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Prop \"style\" is forbidden on Components",
+     "line": 5,
+     "column": 25,
+     "endLine": 5,
+     "endColumn": 47,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var First = createReactClass({\n          propTypes: externalPropTypes,\n          render: function() {\n            return <Foo className=\"bar\" />;\n          }\n        });\n      ",
+   "options": [
+    {
+     "forbid": [
+      "className",
+      "style"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Prop \"className\" is forbidden on Components",
+     "line": 5,
+     "column": 25,
+     "endLine": 5,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var First = createReactClass({\n          propTypes: externalPropTypes,\n          render: function() {\n            return <Foo className=\"bar\" />;\n          }\n        });\n      ",
+   "options": [
+    {
+     "forbid": [
+      "className",
+      "style"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Prop \"className\" is forbidden on Components",
+     "line": 5,
+     "column": 25,
+     "endLine": 5,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var First = createReactClass({\n          propTypes: externalPropTypes,\n          render: function() {\n            return <Foo style={{color: \"red\"}} />;\n          }\n        });\n      ",
+   "options": [
+    {
+     "forbid": [
+      "className",
+      "style"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Prop \"style\" is forbidden on Components",
+     "line": 5,
+     "column": 25,
+     "endLine": 5,
+     "endColumn": 47,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var First = createReactClass({\n          propTypes: externalPropTypes,\n          render: function() {\n            return <Foo style={{color: \"red\"}} />;\n          }\n        });\n      ",
+   "options": [
+    {
+     "forbid": [
+      "className",
+      "style"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Prop \"style\" is forbidden on Components",
+     "line": 5,
+     "column": 25,
+     "endLine": 5,
+     "endColumn": 47,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var First = createReactClass({\n          propTypes: externalPropTypes,\n          render: function() {\n            return <Foo style={{color: \"red\"}} />;\n          }\n        });\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "style",
+       "disallowedFor": [
+        "Foo"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Prop \"style\" is forbidden on Components",
+     "line": 5,
+     "column": 25,
+     "endLine": 5,
+     "endColumn": 47,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var First = createReactClass({\n          propTypes: externalPropTypes,\n          render: function() {\n            return <Foo style={{color: \"red\"}} />;\n          }\n        });\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "style",
+       "disallowedFor": [
+        "Foo"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Prop \"style\" is forbidden on Components",
+     "line": 5,
+     "column": 25,
+     "endLine": 5,
+     "endColumn": 47,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const item = (<Foo className=\"foo\" />);\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "allowedFor": [
+        "ReactModal"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Prop \"className\" is forbidden on Components",
+     "line": 2,
+     "column": 28,
+     "endLine": 2,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const item = (<Foo className=\"foo\" />);\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "allowedFor": [
+        "ReactModal"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Prop \"className\" is forbidden on Components",
+     "line": 2,
+     "column": 28,
+     "endLine": 2,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const item = (<this.ReactModal className=\"foo\" />);\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "allowedFor": [
+        "ReactModal"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Prop \"className\" is forbidden on Components",
+     "line": 2,
+     "column": 40,
+     "endLine": 2,
+     "endColumn": 55,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const item = (<this.ReactModal className=\"foo\" />);\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "allowedFor": [
+        "ReactModal"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Prop \"className\" is forbidden on Components",
+     "line": 2,
+     "column": 40,
+     "endLine": 2,
+     "endColumn": 55,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const item = (<this.ReactModal className=\"foo\" />);\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "disallowedFor": [
+        "this.ReactModal"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Prop \"className\" is forbidden on Components",
+     "line": 2,
+     "column": 40,
+     "endLine": 2,
+     "endColumn": 55,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const item = (<this.ReactModal className=\"foo\" />);\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "disallowedFor": [
+        "this.ReactModal"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Prop \"className\" is forbidden on Components",
+     "line": 2,
+     "column": 40,
+     "endLine": 2,
+     "endColumn": 55,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const item = (<ReactModal className=\"foo\" />);\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "disallowedFor": [
+        "ReactModal"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Prop \"className\" is forbidden on Components",
+     "line": 2,
+     "column": 35,
+     "endLine": 2,
+     "endColumn": 50,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const item = (<ReactModal className=\"foo\" />);\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "disallowedFor": [
+        "ReactModal"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Prop \"className\" is forbidden on Components",
+     "line": 2,
+     "column": 35,
+     "endLine": 2,
+     "endColumn": 50,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const item = (<AntdLayout.Content className=\"antdFoo\" />);\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "disallowedFor": [
+        "AntdLayout.Content"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Prop \"className\" is forbidden on Components",
+     "line": 2,
+     "column": 43,
+     "endLine": 2,
+     "endColumn": 62,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const item = (<AntdLayout.Content className=\"antdFoo\" />);\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "disallowedFor": [
+        "AntdLayout.Content"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Prop \"className\" is forbidden on Components",
+     "line": 2,
+     "column": 43,
+     "endLine": 2,
+     "endColumn": 62,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const item = (<Foo className=\"foo\" />);\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "message": "Please use ourCoolClassName instead of ClassName"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Please use ourCoolClassName instead of ClassName",
+     "line": 2,
+     "column": 28,
+     "endLine": 2,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const item = (<Foo className=\"foo\" />);\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "message": "Please use ourCoolClassName instead of ClassName"
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Please use ourCoolClassName instead of ClassName",
+     "line": 2,
+     "column": 28,
+     "endLine": 2,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const item = () => (\n          <Foo className=\"foo\">\n            <Bar option=\"high\" />\n          </Foo>\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "message": "Please use ourCoolClassName instead of ClassName"
+      },
+      {
+       "propName": "option",
+       "message": "Avoid using option"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Please use ourCoolClassName instead of ClassName",
+     "line": 3,
+     "column": 16,
+     "endLine": 3,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Avoid using option",
+     "line": 4,
+     "column": 18,
+     "endLine": 4,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const item = () => (\n          <Foo className=\"foo\">\n            <Bar option=\"high\" />\n          </Foo>\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "message": "Please use ourCoolClassName instead of ClassName"
+      },
+      {
+       "propName": "option",
+       "message": "Avoid using option"
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Please use ourCoolClassName instead of ClassName",
+     "line": 3,
+     "column": 16,
+     "endLine": 3,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Avoid using option",
+     "line": 4,
+     "column": 18,
+     "endLine": 4,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const item = () => (\n          <Foo className=\"foo\">\n            <Bar option=\"high\" />\n          </Foo>\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className"
+      },
+      {
+       "propName": "option",
+       "message": "Avoid using option"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Prop \"className\" is forbidden on Components",
+     "line": 3,
+     "column": 16,
+     "endLine": 3,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Avoid using option",
+     "line": 4,
+     "column": 18,
+     "endLine": 4,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const item = () => (\n          <Foo className=\"foo\">\n            <Bar option=\"high\" />\n          </Foo>\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className"
+      },
+      {
+       "propName": "option",
+       "message": "Avoid using option"
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Prop \"className\" is forbidden on Components",
+     "line": 3,
+     "column": 16,
+     "endLine": 3,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Avoid using option",
+     "line": 4,
+     "column": 18,
+     "endLine": 4,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const MyComponent = () => (\n          <Foo kebab-case-prop={123} />\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propNamePattern": "**-**"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Prop \"kebab-case-prop\" is forbidden on Components",
+     "line": 3,
+     "column": 16,
+     "endLine": 3,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const MyComponent = () => (\n          <Foo kebab-case-prop={123} />\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propNamePattern": "**-**"
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Prop \"kebab-case-prop\" is forbidden on Components",
+     "line": 3,
+     "column": 16,
+     "endLine": 3,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const MyComponent = () => (\n          <Foo kebab-case-prop={123} />\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propNamePattern": "**-**",
+       "message": "Avoid using kebab-case"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Avoid using kebab-case",
+     "line": 3,
+     "column": 16,
+     "endLine": 3,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const MyComponent = () => (\n          <Foo kebab-case-prop={123} />\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propNamePattern": "**-**",
+       "message": "Avoid using kebab-case"
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Avoid using kebab-case",
+     "line": 3,
+     "column": 16,
+     "endLine": 3,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const MyComponent = () => (\n          <div>\n            <div aria-label=\"Hello Akul\" />\n            <Foo kebab-case-prop={123} />\n          </div>\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propNamePattern": "**-**",
+       "allowedFor": [
+        "div"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Prop \"kebab-case-prop\" is forbidden on Components",
+     "line": 5,
+     "column": 18,
+     "endLine": 5,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const MyComponent = () => (\n          <div>\n            <div aria-label=\"Hello Akul\" />\n            <Foo kebab-case-prop={123} />\n          </div>\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propNamePattern": "**-**",
+       "allowedFor": [
+        "div"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Prop \"kebab-case-prop\" is forbidden on Components",
+     "line": 5,
+     "column": 18,
+     "endLine": 5,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const MyComponent = () => (\n          <div>\n            <div aria-label=\"Hello Akul\" />\n            <h1 data-id=\"my-heading\" />\n            <Foo kebab-case-prop={123} />\n          </div>\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propNamePattern": "**-**",
+       "disallowedFor": [
+        "Foo"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Prop \"kebab-case-prop\" is forbidden on Components",
+     "line": 6,
+     "column": 18,
+     "endLine": 6,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const MyComponent = () => (\n          <div>\n            <div aria-label=\"Hello Akul\" />\n            <h1 data-id=\"my-heading\" />\n            <Foo kebab-case-prop={123} />\n          </div>\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propNamePattern": "**-**",
+       "disallowedFor": [
+        "Foo"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Prop \"kebab-case-prop\" is forbidden on Components",
+     "line": 6,
+     "column": 18,
+     "endLine": 6,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const rootElement = () => (\n          <Root>\n            <SomeIcon className=\"size-lg\" />\n            <SomeSvg className=\"size-lg\" />\n          </Root>\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "message": "className available only for icons",
+       "allowedForPatterns": [
+        "*Icon"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "className available only for icons",
+     "line": 5,
+     "column": 22,
+     "endLine": 5,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const rootElement = () => (\n          <Root>\n            <SomeIcon className=\"size-lg\" />\n            <SomeSvg className=\"size-lg\" />\n          </Root>\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "message": "className available only for icons",
+       "allowedForPatterns": [
+        "*Icon"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "className available only for icons",
+     "line": 5,
+     "column": 22,
+     "endLine": 5,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const rootElement = () => (\n          <Root>\n            <UICard style={{backgroundColor: black}}/>\n            <SomeIcon className=\"size-lg\" />\n            <SomeSvg className=\"size-lg\" style={{fill: currentColor}} />\n          </Root>\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "message": "className available only for icons",
+       "allowedForPatterns": [
+        "*Icon"
+       ]
+      },
+      {
+       "propName": "style",
+       "message": "style available only for SVGs",
+       "allowedForPatterns": [
+        "*Svg"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "style available only for SVGs",
+     "line": 4,
+     "column": 21,
+     "endLine": 4,
+     "endColumn": 53,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "className available only for icons",
+     "line": 6,
+     "column": 22,
+     "endLine": 6,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const rootElement = () => (\n          <Root>\n            <UICard style={{backgroundColor: black}}/>\n            <SomeIcon className=\"size-lg\" />\n            <SomeSvg className=\"size-lg\" style={{fill: currentColor}} />\n          </Root>\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "message": "className available only for icons",
+       "allowedForPatterns": [
+        "*Icon"
+       ]
+      },
+      {
+       "propName": "style",
+       "message": "style available only for SVGs",
+       "allowedForPatterns": [
+        "*Svg"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "style available only for SVGs",
+     "line": 4,
+     "column": 21,
+     "endLine": 4,
+     "endColumn": 53,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "className available only for icons",
+     "line": 6,
+     "column": 22,
+     "endLine": 6,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const rootElement = (\n          <Root>\n            <SomeIcon className=\"size-lg\" />\n            <AnotherIcon className=\"size-lg\" />\n            <SomeSvg className=\"size-lg\" />\n            <UICard className=\"size-lg\" />\n            <ButtonLegacy className=\"size-lg\" />\n          </Root>\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "disallowedFor": [
+        "SomeSvg"
+       ],
+       "disallowedForPatterns": [
+        "UI*",
+        "*Icon"
+       ],
+       "message": "Avoid using className for SomeSvg and components that match the `UI*` and `*Icon` patterns"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Avoid using className for SomeSvg and components that match the `UI*` and `*Icon` patterns",
+     "line": 4,
+     "column": 23,
+     "endLine": 4,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Avoid using className for SomeSvg and components that match the `UI*` and `*Icon` patterns",
+     "line": 5,
+     "column": 26,
+     "endLine": 5,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Avoid using className for SomeSvg and components that match the `UI*` and `*Icon` patterns",
+     "line": 6,
+     "column": 22,
+     "endLine": 6,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Avoid using className for SomeSvg and components that match the `UI*` and `*Icon` patterns",
+     "line": 7,
+     "column": 21,
+     "endLine": 7,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const rootElement = (\n          <Root>\n            <SomeIcon className=\"size-lg\" />\n            <AnotherIcon className=\"size-lg\" />\n            <SomeSvg className=\"size-lg\" />\n            <UICard className=\"size-lg\" />\n            <ButtonLegacy className=\"size-lg\" />\n          </Root>\n        );\n      ",
+   "options": [
+    {
+     "forbid": [
+      {
+       "propName": "className",
+       "disallowedFor": [
+        "SomeSvg"
+       ],
+       "disallowedForPatterns": [
+        "UI*",
+        "*Icon"
+       ],
+       "message": "Avoid using className for SomeSvg and components that match the `UI*` and `*Icon` patterns"
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Avoid using className for SomeSvg and components that match the `UI*` and `*Icon` patterns",
+     "line": 4,
+     "column": 23,
+     "endLine": 4,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Avoid using className for SomeSvg and components that match the `UI*` and `*Icon` patterns",
+     "line": 5,
+     "column": 26,
+     "endLine": 5,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Avoid using className for SomeSvg and components that match the `UI*` and `*Icon` patterns",
+     "line": 6,
+     "column": 22,
+     "endLine": 6,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "react/forbid-component-props",
+     "fatal": false,
+     "message": "Avoid using className for SomeSvg and components that match the `UI*` and `*Icon` patterns",
+     "line": 7,
+     "column": 21,
+     "endLine": 7,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

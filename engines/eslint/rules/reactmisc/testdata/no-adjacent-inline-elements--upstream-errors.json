@@ -1,0 +1,60 @@
+{
+ "rule": "react/no-adjacent-inline-elements",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "React.createElement('div', {}, [foo(), bar()]);",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "error": "Cannot read properties of undefined (reading 'value')",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "React.createElement('div', {}, [foo(), bar()]);",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "error": "Cannot read properties of undefined (reading 'value')",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "React.createElement('div', {}, [, 'a']);",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "error": "Cannot read properties of null (reading 'type')",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "React.createElement('div', {}, [, 'a']);",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "error": "Cannot read properties of null (reading 'type')",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "React.createElement('div', {}, [foo(), React.createElement('a'), React.createElement('b')]);",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "error": "Cannot read properties of undefined (reading 'value')",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "React.createElement('div', {}, [foo(), React.createElement('a'), React.createElement('b')]);",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "error": "Cannot read properties of undefined (reading 'value')",
+   "messages": []
+  }
+ ]
+}

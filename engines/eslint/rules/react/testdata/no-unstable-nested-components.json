@@ -1,0 +1,2270 @@
+{
+ "rule": "react/no-unstable-nested-components",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          return (\n            <div>\n              <OutsideDefinedFunctionComponent />\n            </div>\n          );\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          return (\n            <div>\n              <OutsideDefinedFunctionComponent />\n            </div>\n          );\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          return React.createElement(\n            \"div\",\n            null,\n            React.createElement(OutsideDefinedFunctionComponent, null)\n          );\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          return React.createElement(\n            \"div\",\n            null,\n            React.createElement(OutsideDefinedFunctionComponent, null)\n          );\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          return (\n            <SomeComponent\n              footer={<OutsideDefinedComponent />}\n              header={<div />}\n              />\n          );\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          return (\n            <SomeComponent\n              footer={<OutsideDefinedComponent />}\n              header={<div />}\n              />\n          );\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          return React.createElement(SomeComponent, {\n            footer: React.createElement(OutsideDefinedComponent, null),\n            header: React.createElement(\"div\", null)\n          });\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          return React.createElement(SomeComponent, {\n            footer: React.createElement(OutsideDefinedComponent, null),\n            header: React.createElement(\"div\", null)\n          });\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          const MemoizedNestedComponent = React.useCallback(() => <div />, []);\n\n          return (\n            <div>\n              <MemoizedNestedComponent />\n            </div>\n          );\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          const MemoizedNestedComponent = React.useCallback(() => <div />, []);\n\n          return (\n            <div>\n              <MemoizedNestedComponent />\n            </div>\n          );\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          const MemoizedNestedComponent = React.useCallback(\n            () => React.createElement(\"div\", null),\n            []\n          );\n\n          return React.createElement(\n            \"div\",\n            null,\n            React.createElement(MemoizedNestedComponent, null)\n          );\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          const MemoizedNestedComponent = React.useCallback(\n            () => React.createElement(\"div\", null),\n            []\n          );\n\n          return React.createElement(\n            \"div\",\n            null,\n            React.createElement(MemoizedNestedComponent, null)\n          );\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          const MemoizedNestedFunctionComponent = React.useCallback(\n            function () {\n              return <div />;\n            },\n            []\n          );\n\n          return (\n            <div>\n              <MemoizedNestedFunctionComponent />\n            </div>\n          );\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          const MemoizedNestedFunctionComponent = React.useCallback(\n            function () {\n              return <div />;\n            },\n            []\n          );\n\n          return (\n            <div>\n              <MemoizedNestedFunctionComponent />\n            </div>\n          );\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          const MemoizedNestedFunctionComponent = React.useCallback(\n            function () {\n              return React.createElement(\"div\", null);\n            },\n            []\n          );\n\n          return React.createElement(\n            \"div\",\n            null,\n            React.createElement(MemoizedNestedFunctionComponent, null)\n          );\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          const MemoizedNestedFunctionComponent = React.useCallback(\n            function () {\n              return React.createElement(\"div\", null);\n            },\n            []\n          );\n\n          return React.createElement(\n            \"div\",\n            null,\n            React.createElement(MemoizedNestedFunctionComponent, null)\n          );\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent(props) {\n          // Should not interfere handler declarations\n          function onClick(event) {\n            props.onClick(event.target.value);\n          }\n\n          const onKeyPress = () => null;\n\n          function getOnHover() {\n            return function onHover(event) {\n              props.onHover(event.target);\n            }\n          }\n\n          return (\n            <div>\n              <button\n                onClick={onClick}\n                onKeyPress={onKeyPress}\n                onHover={getOnHover()}\n\n                // These should not be considered as components\n                maybeComponentOrHandlerNull={() => null}\n                maybeComponentOrHandlerUndefined={() => undefined}\n                maybeComponentOrHandlerBlank={() => ''}\n                maybeComponentOrHandlerString={() => 'hello-world'}\n                maybeComponentOrHandlerNumber={() => 42}\n                maybeComponentOrHandlerArray={() => []}\n                maybeComponentOrHandlerObject={() => {}} />\n            </div>\n          );\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent(props) {\n          // Should not interfere handler declarations\n          function onClick(event) {\n            props.onClick(event.target.value);\n          }\n\n          const onKeyPress = () => null;\n\n          function getOnHover() {\n            return function onHover(event) {\n              props.onHover(event.target);\n            }\n          }\n\n          return (\n            <div>\n              <button\n                onClick={onClick}\n                onKeyPress={onKeyPress}\n                onHover={getOnHover()}\n\n                // These should not be considered as components\n                maybeComponentOrHandlerNull={() => null}\n                maybeComponentOrHandlerUndefined={() => undefined}\n                maybeComponentOrHandlerBlank={() => ''}\n                maybeComponentOrHandlerString={() => 'hello-world'}\n                maybeComponentOrHandlerNumber={() => 42}\n                maybeComponentOrHandlerArray={() => []}\n                maybeComponentOrHandlerObject={() => {}} />\n            </div>\n          );\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          function getComponent() {\n            return <div />;\n          }\n\n          return (\n            <div>\n              {getComponent()}\n            </div>\n          );\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          function getComponent() {\n            return <div />;\n          }\n\n          return (\n            <div>\n              {getComponent()}\n            </div>\n          );\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          function getComponent() {\n            return React.createElement(\"div\", null);\n          }\n\n          return React.createElement(\"div\", null, getComponent());\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          function getComponent() {\n            return React.createElement(\"div\", null);\n          }\n\n          return React.createElement(\"div\", null, getComponent());\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n            return (\n              <RenderPropComponent>\n                {() => <div />}\n              </RenderPropComponent>\n            );\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n            return (\n              <RenderPropComponent>\n                {() => <div />}\n              </RenderPropComponent>\n            );\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n            return (\n              <RenderPropComponent children={() => <div />} />\n            );\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n            return (\n              <RenderPropComponent children={() => <div />} />\n            );\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          return (\n            <ComplexRenderPropComponent\n              listRenderer={data.map((items, index) => (\n                <ul>\n                  {items[index].map((item) =>\n                    <li>\n                      {item}\n                    </li>\n                  )}\n                </ul>\n              ))\n              }\n            />\n          );\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          return (\n            <ComplexRenderPropComponent\n              listRenderer={data.map((items, index) => (\n                <ul>\n                  {items[index].map((item) =>\n                    <li>\n                      {item}\n                    </li>\n                  )}\n                </ul>\n              ))\n              }\n            />\n          );\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          return React.createElement(\n              RenderPropComponent,\n              null,\n              () => React.createElement(\"div\", null)\n          );\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          return React.createElement(\n              RenderPropComponent,\n              null,\n              () => React.createElement(\"div\", null)\n          );\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent(props) {\n          return (\n            <ul>\n              {props.items.map(item => (\n                <li key={item.id}>\n                  {item.name}\n                </li>\n              ))}\n            </ul>\n          );\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent(props) {\n          return (\n            <ul>\n              {props.items.map(item => (\n                <li key={item.id}>\n                  {item.name}\n                </li>\n              ))}\n            </ul>\n          );\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent(props) {\n          return (\n            <List items={props.items.map(item => {\n              return (\n                <li key={item.id}>\n                  {item.name}\n                </li>\n              );\n            })}\n            />\n          );\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent(props) {\n          return (\n            <List items={props.items.map(item => {\n              return (\n                <li key={item.id}>\n                  {item.name}\n                </li>\n              );\n            })}\n            />\n          );\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent(props) {\n          return React.createElement(\n            \"ul\",\n            null,\n            props.items.map(() =>\n              React.createElement(\n                \"li\",\n                { key: item.id },\n                item.name\n              )\n            )\n          )\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent(props) {\n          return React.createElement(\n            \"ul\",\n            null,\n            props.items.map(() =>\n              React.createElement(\n                \"li\",\n                { key: item.id },\n                item.name\n              )\n            )\n          )\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent(props) {\n          return (\n            <ul>\n              {props.items.map(function Item(item) {\n                return (\n                  <li key={item.id}>\n                    {item.name}\n                  </li>\n                );\n              })}\n            </ul>\n          );\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent(props) {\n          return (\n            <ul>\n              {props.items.map(function Item(item) {\n                return (\n                  <li key={item.id}>\n                    {item.name}\n                  </li>\n                );\n              })}\n            </ul>\n          );\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent(props) {\n          return React.createElement(\n            \"ul\",\n            null,\n            props.items.map(function Item() {\n              return React.createElement(\n                \"li\",\n                { key: item.id },\n                item.name\n              );\n            })\n          );\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent(props) {\n          return React.createElement(\n            \"ul\",\n            null,\n            props.items.map(function Item() {\n              return React.createElement(\n                \"li\",\n                { key: item.id },\n                item.name\n              );\n            })\n          );\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function createTestComponent(props) {\n          return (\n            <div />\n          );\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function createTestComponent(props) {\n          return (\n            <div />\n          );\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function createTestComponent(props) {\n          return React.createElement(\"div\", null);\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function createTestComponent(props) {\n          return React.createElement(\"div\", null);\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          return (\n            <ComponentWithProps footer={() => <div />} />\n          );\n        }\n      ",
+   "options": [
+    {
+     "allowAsProps": true
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          return (\n            <ComponentWithProps footer={() => <div />} />\n          );\n        }\n      ",
+   "options": [
+    {
+     "allowAsProps": true
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          return React.createElement(ComponentWithProps, {\n            footer: () => React.createElement(\"div\", null)\n          });\n        }\n      ",
+   "options": [
+    {
+     "allowAsProps": true
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          return React.createElement(ComponentWithProps, {\n            footer: () => React.createElement(\"div\", null)\n          });\n        }\n      ",
+   "options": [
+    {
+     "allowAsProps": true
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          return (\n            <SomeComponent item={{ children: () => <div /> }} />\n          )\n        }\n      ",
+   "options": [
+    {
+     "allowAsProps": true
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          return (\n            <SomeComponent item={{ children: () => <div /> }} />\n          )\n        }\n      ",
+   "options": [
+    {
+     "allowAsProps": true
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n      function ParentComponent() {\n        return (\n          <SomeComponent>\n            {\n              thing.match({\n                renderLoading: () => <div />,\n                renderSuccess: () => <div />,\n                renderFailure: () => <div />,\n              })\n            }\n          </SomeComponent>\n        )\n      }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n      function ParentComponent() {\n        return (\n          <SomeComponent>\n            {\n              thing.match({\n                renderLoading: () => <div />,\n                renderSuccess: () => <div />,\n                renderFailure: () => <div />,\n              })\n            }\n          </SomeComponent>\n        )\n      }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n      function ParentComponent() {\n        const thingElement = thing.match({\n          renderLoading: () => <div />,\n          renderSuccess: () => <div />,\n          renderFailure: () => <div />,\n        });\n        return (\n          <SomeComponent>\n            {thingElement}\n          </SomeComponent>\n        )\n      }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n      function ParentComponent() {\n        const thingElement = thing.match({\n          renderLoading: () => <div />,\n          renderSuccess: () => <div />,\n          renderFailure: () => <div />,\n        });\n        return (\n          <SomeComponent>\n            {thingElement}\n          </SomeComponent>\n        )\n      }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n      function ParentComponent() {\n        return (\n          <SomeComponent>\n            {\n              thing.match({\n                loading: () => <div />,\n                success: () => <div />,\n                failure: () => <div />,\n              })\n            }\n          </SomeComponent>\n        )\n      }\n      ",
+   "options": [
+    {
+     "allowAsProps": true
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n      function ParentComponent() {\n        return (\n          <SomeComponent>\n            {\n              thing.match({\n                loading: () => <div />,\n                success: () => <div />,\n                failure: () => <div />,\n              })\n            }\n          </SomeComponent>\n        )\n      }\n      ",
+   "options": [
+    {
+     "allowAsProps": true
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n      function ParentComponent() {\n        const thingElement = thing.match({\n          loading: () => <div />,\n          success: () => <div />,\n          failure: () => <div />,\n        });\n        return (\n          <SomeComponent>\n            {thingElement}\n          </SomeComponent>\n        )\n      }\n      ",
+   "options": [
+    {
+     "allowAsProps": true
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n      function ParentComponent() {\n        const thingElement = thing.match({\n          loading: () => <div />,\n          success: () => <div />,\n          failure: () => <div />,\n        });\n        return (\n          <SomeComponent>\n            {thingElement}\n          </SomeComponent>\n        )\n      }\n      ",
+   "options": [
+    {
+     "allowAsProps": true
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          return (\n            <ComponentForProps renderFooter={() => <div />} />\n          );\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          return (\n            <ComponentForProps renderFooter={() => <div />} />\n          );\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          return React.createElement(ComponentForProps, {\n            renderFooter: () => React.createElement(\"div\", null)\n          });\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          return React.createElement(ComponentForProps, {\n            renderFooter: () => React.createElement(\"div\", null)\n          });\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          useEffect(() => {\n            return () => null;\n          });\n\n          return <div />;\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          useEffect(() => {\n            return () => null;\n          });\n\n          return <div />;\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          return (\n            <SomeComponent renderers={{ Header: () => <div /> }} />\n          )\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          return (\n            <SomeComponent renderers={{ Header: () => <div /> }} />\n          )\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          return (\n            <SomeComponent renderMenu={() => (\n              <RenderPropComponent>\n                {items.map(item => (\n                  <li key={item}>{item}</li>\n                ))}\n              </RenderPropComponent>\n            )} />\n          )\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          return (\n            <SomeComponent renderMenu={() => (\n              <RenderPropComponent>\n                {items.map(item => (\n                  <li key={item}>{item}</li>\n                ))}\n              </RenderPropComponent>\n            )} />\n          )\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const ParentComponent = () => (\n          <SomeComponent\n            components={[\n              <ul>\n                {list.map(item => (\n                  <li key={item}>{item}</li>\n                ))}\n              </ul>,\n            ]}\n          />\n        );\n     ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const ParentComponent = () => (\n          <SomeComponent\n            components={[\n              <ul>\n                {list.map(item => (\n                  <li key={item}>{item}</li>\n                ))}\n              </ul>,\n            ]}\n          />\n        );\n     ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          const rows = [\n            {\n              name: 'A',\n              render: (props) => <Row {...props} />\n            },\n          ];\n\n          return <Table rows={rows} />;\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          const rows = [\n            {\n              name: 'A',\n              render: (props) => <Row {...props} />\n            },\n          ];\n\n          return <Table rows={rows} />;\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          return <SomeComponent renderers={{ notComponent: () => null }} />;\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          return <SomeComponent renderers={{ notComponent: () => null }} />;\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const ParentComponent = createReactClass({\n          displayName: \"ParentComponent\",\n          statics: {\n            getSnapshotBeforeUpdate: function () {\n              return null;\n            },\n          },\n          render() {\n            return <div />;\n          },\n        });\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const ParentComponent = createReactClass({\n          displayName: \"ParentComponent\",\n          statics: {\n            getSnapshotBeforeUpdate: function () {\n              return null;\n            },\n          },\n          render() {\n            return <div />;\n          },\n        });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          const rows = [\n            {\n              name: 'A',\n              notPrefixedWithRender: (props) => <Row {...props} />\n            },\n          ];\n\n          return <Table rows={rows} />;\n        }\n      ",
+   "options": [
+    {
+     "allowAsProps": true
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          const rows = [\n            {\n              name: 'A',\n              notPrefixedWithRender: (props) => <Row {...props} />\n            },\n          ];\n\n          return <Table rows={rows} />;\n        }\n      ",
+   "options": [
+    {
+     "allowAsProps": true
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          return <Table\n            rowRenderer={(rowData) => <Row data={data} />}\n          />\n        }\n      ",
+   "options": [
+    {
+     "propNamePattern": "*Renderer"
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function ParentComponent() {\n          return <Table\n            rowRenderer={(rowData) => <Row data={data} />}\n          />\n        }\n      ",
+   "options": [
+    {
+     "propNamePattern": "*Renderer"
+    }
+   ],
+   "parser": "typescript",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\n        function ParentComponent() {\n          function UnstableNestedFunctionComponent() {\n            return <div />;\n          }\n\n          return (\n            <div>\n              <UnstableNestedFunctionComponent />\n            </div>\n          );\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 3,
+     "column": 11,
+     "endLine": 5,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function ParentComponent() {\n          function UnstableNestedFunctionComponent() {\n            return <div />;\n          }\n\n          return (\n            <div>\n              <UnstableNestedFunctionComponent />\n            </div>\n          );\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 3,
+     "column": 11,
+     "endLine": 5,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function ParentComponent() {\n          function UnstableNestedFunctionComponent() {\n            return React.createElement(\"div\", null);\n          }\n\n          return React.createElement(\n            \"div\",\n            null,\n            React.createElement(UnstableNestedFunctionComponent, null)\n          );\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 3,
+     "column": 11,
+     "endLine": 5,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function ParentComponent() {\n          function UnstableNestedFunctionComponent() {\n            return React.createElement(\"div\", null);\n          }\n\n          return React.createElement(\n            \"div\",\n            null,\n            React.createElement(UnstableNestedFunctionComponent, null)\n          );\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 3,
+     "column": 11,
+     "endLine": 5,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function ParentComponent() {\n          const UnstableNestedVariableComponent = () => {\n            return <div />;\n          }\n\n          return (\n            <div>\n              <UnstableNestedVariableComponent />\n            </div>\n          );\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 3,
+     "column": 51,
+     "endLine": 5,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function ParentComponent() {\n          const UnstableNestedVariableComponent = () => {\n            return <div />;\n          }\n\n          return (\n            <div>\n              <UnstableNestedVariableComponent />\n            </div>\n          );\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 3,
+     "column": 51,
+     "endLine": 5,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function ParentComponent() {\n          const UnstableNestedVariableComponent = () => {\n            return React.createElement(\"div\", null);\n          }\n\n          return React.createElement(\n            \"div\",\n            null,\n            React.createElement(UnstableNestedVariableComponent, null)\n          );\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 3,
+     "column": 51,
+     "endLine": 5,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function ParentComponent() {\n          const UnstableNestedVariableComponent = () => {\n            return React.createElement(\"div\", null);\n          }\n\n          return React.createElement(\n            \"div\",\n            null,\n            React.createElement(UnstableNestedVariableComponent, null)\n          );\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 3,
+     "column": 51,
+     "endLine": 5,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const ParentComponent = () => {\n          function UnstableNestedFunctionComponent() {\n            return <div />;\n          }\n\n          return (\n            <div>\n              <UnstableNestedFunctionComponent />\n            </div>\n          );\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 3,
+     "column": 11,
+     "endLine": 5,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const ParentComponent = () => {\n          function UnstableNestedFunctionComponent() {\n            return <div />;\n          }\n\n          return (\n            <div>\n              <UnstableNestedFunctionComponent />\n            </div>\n          );\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 3,
+     "column": 11,
+     "endLine": 5,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const ParentComponent = () => {\n          function UnstableNestedFunctionComponent() {\n            return React.createElement(\"div\", null);\n          }\n\n          return React.createElement(\n            \"div\",\n            null,\n            React.createElement(UnstableNestedFunctionComponent, null)\n          );\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 3,
+     "column": 11,
+     "endLine": 5,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const ParentComponent = () => {\n          function UnstableNestedFunctionComponent() {\n            return React.createElement(\"div\", null);\n          }\n\n          return React.createElement(\n            \"div\",\n            null,\n            React.createElement(UnstableNestedFunctionComponent, null)\n          );\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 3,
+     "column": 11,
+     "endLine": 5,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        export default () => {\n          function UnstableNestedFunctionComponent() {\n            return <div />;\n          }\n\n          return (\n            <div>\n              <UnstableNestedFunctionComponent />\n            </div>\n          );\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component and pass data as props.",
+     "line": 3,
+     "column": 11,
+     "endLine": 5,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        export default () => {\n          function UnstableNestedFunctionComponent() {\n            return <div />;\n          }\n\n          return (\n            <div>\n              <UnstableNestedFunctionComponent />\n            </div>\n          );\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component and pass data as props.",
+     "line": 3,
+     "column": 11,
+     "endLine": 5,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        export default () => {\n          function UnstableNestedFunctionComponent() {\n            return React.createElement(\"div\", null);\n          }\n\n          return React.createElement(\n            \"div\",\n            null,\n            React.createElement(UnstableNestedFunctionComponent, null)\n          );\n        };\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component and pass data as props.",
+     "line": 3,
+     "column": 11,
+     "endLine": 5,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        export default () => {\n          function UnstableNestedFunctionComponent() {\n            return React.createElement(\"div\", null);\n          }\n\n          return React.createElement(\n            \"div\",\n            null,\n            React.createElement(UnstableNestedFunctionComponent, null)\n          );\n        };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component and pass data as props.",
+     "line": 3,
+     "column": 11,
+     "endLine": 5,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const ParentComponent = () => {\n          const UnstableNestedVariableComponent = () => {\n            return <div />;\n          }\n\n          return (\n            <div>\n              <UnstableNestedVariableComponent />\n            </div>\n          );\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 3,
+     "column": 51,
+     "endLine": 5,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const ParentComponent = () => {\n          const UnstableNestedVariableComponent = () => {\n            return <div />;\n          }\n\n          return (\n            <div>\n              <UnstableNestedVariableComponent />\n            </div>\n          );\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 3,
+     "column": 51,
+     "endLine": 5,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const ParentComponent = () => {\n          const UnstableNestedVariableComponent = () => {\n            return React.createElement(\"div\", null);\n          }\n\n          return React.createElement(\n            \"div\",\n            null,\n            React.createElement(UnstableNestedVariableComponent, null)\n          );\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 3,
+     "column": 51,
+     "endLine": 5,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const ParentComponent = () => {\n          const UnstableNestedVariableComponent = () => {\n            return React.createElement(\"div\", null);\n          }\n\n          return React.createElement(\n            \"div\",\n            null,\n            React.createElement(UnstableNestedVariableComponent, null)\n          );\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 3,
+     "column": 51,
+     "endLine": 5,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function ParentComponent() {\n          class UnstableNestedClassComponent extends React.Component {\n            render() {\n              return <div />;\n            }\n          };\n\n          return (\n            <div>\n              <UnstableNestedClassComponent />\n            </div>\n          );\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 3,
+     "column": 11,
+     "endLine": 7,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function ParentComponent() {\n          class UnstableNestedClassComponent extends React.Component {\n            render() {\n              return <div />;\n            }\n          };\n\n          return (\n            <div>\n              <UnstableNestedClassComponent />\n            </div>\n          );\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 3,
+     "column": 11,
+     "endLine": 7,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function ParentComponent() {\n          class UnstableNestedClassComponent extends React.Component {\n            render() {\n              return React.createElement(\"div\", null);\n            }\n          }\n\n          return React.createElement(\n            \"div\",\n            null,\n            React.createElement(UnstableNestedClassComponent, null)\n          );\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 3,
+     "column": 11,
+     "endLine": 7,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function ParentComponent() {\n          class UnstableNestedClassComponent extends React.Component {\n            render() {\n              return React.createElement(\"div\", null);\n            }\n          }\n\n          return React.createElement(\n            \"div\",\n            null,\n            React.createElement(UnstableNestedClassComponent, null)\n          );\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 3,
+     "column": 11,
+     "endLine": 7,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class ParentComponent extends React.Component {\n          render() {\n            class UnstableNestedClassComponent extends React.Component {\n              render() {\n                return <div />;\n              }\n            };\n\n            return (\n              <div>\n                <UnstableNestedClassComponent />\n              </div>\n            );\n          }\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 4,
+     "column": 13,
+     "endLine": 8,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class ParentComponent extends React.Component {\n          render() {\n            class UnstableNestedClassComponent extends React.Component {\n              render() {\n                return <div />;\n              }\n            };\n\n            return (\n              <div>\n                <UnstableNestedClassComponent />\n              </div>\n            );\n          }\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 4,
+     "column": 13,
+     "endLine": 8,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class ParentComponent extends React.Component {\n          render() {\n            class UnstableNestedClassComponent extends React.Component {\n              render() {\n                return React.createElement(\"div\", null);\n              }\n            }\n\n            return React.createElement(\n              \"div\",\n              null,\n              React.createElement(UnstableNestedClassComponent, null)\n            );\n          }\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 4,
+     "column": 13,
+     "endLine": 8,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class ParentComponent extends React.Component {\n          render() {\n            class UnstableNestedClassComponent extends React.Component {\n              render() {\n                return React.createElement(\"div\", null);\n              }\n            }\n\n            return React.createElement(\n              \"div\",\n              null,\n              React.createElement(UnstableNestedClassComponent, null)\n            );\n          }\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 4,
+     "column": 13,
+     "endLine": 8,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class ParentComponent extends React.Component {\n          render() {\n            function UnstableNestedFunctionComponent() {\n              return <div />;\n            }\n\n            return (\n              <div>\n                <UnstableNestedFunctionComponent />\n              </div>\n            );\n          }\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 4,
+     "column": 13,
+     "endLine": 6,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class ParentComponent extends React.Component {\n          render() {\n            function UnstableNestedFunctionComponent() {\n              return <div />;\n            }\n\n            return (\n              <div>\n                <UnstableNestedFunctionComponent />\n              </div>\n            );\n          }\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 4,
+     "column": 13,
+     "endLine": 6,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class ParentComponent extends React.Component {\n          render() {\n            function UnstableNestedClassComponent() {\n              return React.createElement(\"div\", null);\n            }\n\n            return React.createElement(\n              \"div\",\n              null,\n              React.createElement(UnstableNestedClassComponent, null)\n            );\n          }\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 4,
+     "column": 13,
+     "endLine": 6,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class ParentComponent extends React.Component {\n          render() {\n            function UnstableNestedClassComponent() {\n              return React.createElement(\"div\", null);\n            }\n\n            return React.createElement(\n              \"div\",\n              null,\n              React.createElement(UnstableNestedClassComponent, null)\n            );\n          }\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 4,
+     "column": 13,
+     "endLine": 6,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class ParentComponent extends React.Component {\n          render() {\n            const UnstableNestedVariableComponent = () => {\n              return <div />;\n            }\n\n            return (\n              <div>\n                <UnstableNestedVariableComponent />\n              </div>\n            );\n          }\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 4,
+     "column": 53,
+     "endLine": 6,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class ParentComponent extends React.Component {\n          render() {\n            const UnstableNestedVariableComponent = () => {\n              return <div />;\n            }\n\n            return (\n              <div>\n                <UnstableNestedVariableComponent />\n              </div>\n            );\n          }\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 4,
+     "column": 53,
+     "endLine": 6,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class ParentComponent extends React.Component {\n          render() {\n            const UnstableNestedClassComponent = () => {\n              return React.createElement(\"div\", null);\n            }\n\n            return React.createElement(\n              \"div\",\n              null,\n              React.createElement(UnstableNestedClassComponent, null)\n            );\n          }\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 4,
+     "column": 50,
+     "endLine": 6,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class ParentComponent extends React.Component {\n          render() {\n            const UnstableNestedClassComponent = () => {\n              return React.createElement(\"div\", null);\n            }\n\n            return React.createElement(\n              \"div\",\n              null,\n              React.createElement(UnstableNestedClassComponent, null)\n            );\n          }\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 4,
+     "column": 50,
+     "endLine": 6,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function ParentComponent() {\n          function getComponent() {\n            function NestedUnstableFunctionComponent() {\n              return <div />;\n            };\n\n            return <NestedUnstableFunctionComponent />;\n          }\n\n          return (\n            <div>\n              {getComponent()}\n            </div>\n          );\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 4,
+     "column": 13,
+     "endLine": 6,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function ParentComponent() {\n          function getComponent() {\n            function NestedUnstableFunctionComponent() {\n              return <div />;\n            };\n\n            return <NestedUnstableFunctionComponent />;\n          }\n\n          return (\n            <div>\n              {getComponent()}\n            </div>\n          );\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 4,
+     "column": 13,
+     "endLine": 6,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function ParentComponent() {\n          function getComponent() {\n            function NestedUnstableFunctionComponent() {\n              return React.createElement(\"div\", null);\n            }\n\n            return React.createElement(NestedUnstableFunctionComponent, null);\n          }\n\n          return React.createElement(\"div\", null, getComponent());\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 4,
+     "column": 13,
+     "endLine": 6,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function ParentComponent() {\n          function getComponent() {\n            function NestedUnstableFunctionComponent() {\n              return React.createElement(\"div\", null);\n            }\n\n            return React.createElement(NestedUnstableFunctionComponent, null);\n          }\n\n          return React.createElement(\"div\", null, getComponent());\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 4,
+     "column": 13,
+     "endLine": 6,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function ComponentWithProps(props) {\n          return <div />;\n        }\n\n        function ParentComponent() {\n          return (\n            <ComponentWithProps\n              footer={\n                function SomeFooter() {\n                  return <div />;\n                }\n              } />\n          );\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props. If you want to allow component creation in props, set allowAsProps option to true.",
+     "line": 10,
+     "column": 17,
+     "endLine": 12,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function ComponentWithProps(props) {\n          return <div />;\n        }\n\n        function ParentComponent() {\n          return (\n            <ComponentWithProps\n              footer={\n                function SomeFooter() {\n                  return <div />;\n                }\n              } />\n          );\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props. If you want to allow component creation in props, set allowAsProps option to true.",
+     "line": 10,
+     "column": 17,
+     "endLine": 12,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function ComponentWithProps(props) {\n          return React.createElement(\"div\", null);\n        }\n\n        function ParentComponent() {\n          return React.createElement(ComponentWithProps, {\n            footer: function SomeFooter() {\n              return React.createElement(\"div\", null);\n            }\n          });\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props. If you want to allow component creation in props, set allowAsProps option to true.",
+     "line": 8,
+     "column": 21,
+     "endLine": 10,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function ComponentWithProps(props) {\n          return React.createElement(\"div\", null);\n        }\n\n        function ParentComponent() {\n          return React.createElement(ComponentWithProps, {\n            footer: function SomeFooter() {\n              return React.createElement(\"div\", null);\n            }\n          });\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props. If you want to allow component creation in props, set allowAsProps option to true.",
+     "line": 8,
+     "column": 21,
+     "endLine": 10,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function ComponentWithProps(props) {\n          return <div />;\n        }\n\n        function ParentComponent() {\n            return (\n              <ComponentWithProps footer={() => <div />} />\n            );\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props. If you want to allow component creation in props, set allowAsProps option to true.",
+     "line": 8,
+     "column": 43,
+     "endLine": 8,
+     "endColumn": 56,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function ComponentWithProps(props) {\n          return <div />;\n        }\n\n        function ParentComponent() {\n            return (\n              <ComponentWithProps footer={() => <div />} />\n            );\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props. If you want to allow component creation in props, set allowAsProps option to true.",
+     "line": 8,
+     "column": 43,
+     "endLine": 8,
+     "endColumn": 56,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function ComponentWithProps(props) {\n          return React.createElement(\"div\", null);\n        }\n\n        function ParentComponent() {\n          return React.createElement(ComponentWithProps, {\n            footer: () => React.createElement(\"div\", null)\n          });\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props. If you want to allow component creation in props, set allowAsProps option to true.",
+     "line": 8,
+     "column": 21,
+     "endLine": 8,
+     "endColumn": 59,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function ComponentWithProps(props) {\n          return React.createElement(\"div\", null);\n        }\n\n        function ParentComponent() {\n          return React.createElement(ComponentWithProps, {\n            footer: () => React.createElement(\"div\", null)\n          });\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props. If you want to allow component creation in props, set allowAsProps option to true.",
+     "line": 8,
+     "column": 21,
+     "endLine": 8,
+     "endColumn": 59,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function ParentComponent() {\n            return (\n              <RenderPropComponent>\n                {() => {\n                  function UnstableNestedComponent() {\n                    return <div />;\n                  }\n\n                  return (\n                    <div>\n                      <UnstableNestedComponent />\n                    </div>\n                  );\n                }}\n              </RenderPropComponent>\n            );\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 6,
+     "column": 19,
+     "endLine": 8,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function ParentComponent() {\n            return (\n              <RenderPropComponent>\n                {() => {\n                  function UnstableNestedComponent() {\n                    return <div />;\n                  }\n\n                  return (\n                    <div>\n                      <UnstableNestedComponent />\n                    </div>\n                  );\n                }}\n              </RenderPropComponent>\n            );\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 6,
+     "column": 19,
+     "endLine": 8,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function RenderPropComponent(props) {\n          return props.render({});\n        }\n\n        function ParentComponent() {\n          return React.createElement(\n            RenderPropComponent,\n            null,\n            () => {\n              function UnstableNestedComponent() {\n                return React.createElement(\"div\", null);\n              }\n\n              return React.createElement(\n                \"div\",\n                null,\n                React.createElement(UnstableNestedComponent, null)\n              );\n            }\n          );\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 11,
+     "column": 15,
+     "endLine": 13,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function RenderPropComponent(props) {\n          return props.render({});\n        }\n\n        function ParentComponent() {\n          return React.createElement(\n            RenderPropComponent,\n            null,\n            () => {\n              function UnstableNestedComponent() {\n                return React.createElement(\"div\", null);\n              }\n\n              return React.createElement(\n                \"div\",\n                null,\n                React.createElement(UnstableNestedComponent, null)\n              );\n            }\n          );\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 11,
+     "column": 15,
+     "endLine": 13,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function ComponentForProps(props) {\n          return <div />;\n        }\n\n        function ParentComponent() {\n          return (\n            <ComponentForProps notPrefixedWithRender={() => <div />} />\n          );\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props. If you want to allow component creation in props, set allowAsProps option to true.",
+     "line": 8,
+     "column": 55,
+     "endLine": 8,
+     "endColumn": 68,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function ComponentForProps(props) {\n          return <div />;\n        }\n\n        function ParentComponent() {\n          return (\n            <ComponentForProps notPrefixedWithRender={() => <div />} />\n          );\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props. If you want to allow component creation in props, set allowAsProps option to true.",
+     "line": 8,
+     "column": 55,
+     "endLine": 8,
+     "endColumn": 68,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function ComponentForProps(props) {\n          return React.createElement(\"div\", null);\n        }\n\n        function ParentComponent() {\n          return React.createElement(ComponentForProps, {\n            notPrefixedWithRender: () => React.createElement(\"div\", null)\n          });\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props. If you want to allow component creation in props, set allowAsProps option to true.",
+     "line": 8,
+     "column": 36,
+     "endLine": 8,
+     "endColumn": 74,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function ComponentForProps(props) {\n          return React.createElement(\"div\", null);\n        }\n\n        function ParentComponent() {\n          return React.createElement(ComponentForProps, {\n            notPrefixedWithRender: () => React.createElement(\"div\", null)\n          });\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props. If you want to allow component creation in props, set allowAsProps option to true.",
+     "line": 8,
+     "column": 36,
+     "endLine": 8,
+     "endColumn": 74,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function ParentComponent() {\n          return (\n            <ComponentForProps someMap={{ Header: () => <div /> }} />\n          );\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props. If you want to allow component creation in props, set allowAsProps option to true.",
+     "line": 4,
+     "column": 51,
+     "endLine": 4,
+     "endColumn": 64,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function ParentComponent() {\n          return (\n            <ComponentForProps someMap={{ Header: () => <div /> }} />\n          );\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props. If you want to allow component creation in props, set allowAsProps option to true.",
+     "line": 4,
+     "column": 51,
+     "endLine": 4,
+     "endColumn": 64,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class ParentComponent extends React.Component {\n          render() {\n            const List = (props) => {\n              const items = props.items\n                .map((item) => (\n                  <li key={item.key}>\n                    <span>{item.name}</span>\n                  </li>\n                ));\n\n              return <ul>{items}</ul>;\n            };\n\n            return <List {...this.props} />;\n          }\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 4,
+     "column": 26,
+     "endLine": 13,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        class ParentComponent extends React.Component {\n          render() {\n            const List = (props) => {\n              const items = props.items\n                .map((item) => (\n                  <li key={item.key}>\n                    <span>{item.name}</span>\n                  </li>\n                ));\n\n              return <ul>{items}</ul>;\n            };\n\n            return <List {...this.props} />;\n          }\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 4,
+     "column": 26,
+     "endLine": 13,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n      function ParentComponent() {\n        return (\n          <SomeComponent>\n            {\n              thing.match({\n                loading: () => <div />,\n                success: () => <div />,\n                failure: () => <div />,\n              })\n            }\n          </SomeComponent>\n        )\n      }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props. If you want to allow component creation in props, set allowAsProps option to true.",
+     "line": 7,
+     "column": 26,
+     "endLine": 7,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props. If you want to allow component creation in props, set allowAsProps option to true.",
+     "line": 8,
+     "column": 26,
+     "endLine": 8,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props. If you want to allow component creation in props, set allowAsProps option to true.",
+     "line": 9,
+     "column": 26,
+     "endLine": 9,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n      function ParentComponent() {\n        return (\n          <SomeComponent>\n            {\n              thing.match({\n                loading: () => <div />,\n                success: () => <div />,\n                failure: () => <div />,\n              })\n            }\n          </SomeComponent>\n        )\n      }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props. If you want to allow component creation in props, set allowAsProps option to true.",
+     "line": 7,
+     "column": 26,
+     "endLine": 7,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props. If you want to allow component creation in props, set allowAsProps option to true.",
+     "line": 8,
+     "column": 26,
+     "endLine": 8,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props. If you want to allow component creation in props, set allowAsProps option to true.",
+     "line": 9,
+     "column": 26,
+     "endLine": 9,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n      function ParentComponent() {\n        const thingElement = thing.match({\n          loading: () => <div />,\n          success: () => <div />,\n          failure: () => <div />,\n        });\n        return (\n          <SomeComponent>\n            {thingElement}\n          </SomeComponent>\n        )\n      }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props. If you want to allow component creation in props, set allowAsProps option to true.",
+     "line": 4,
+     "column": 20,
+     "endLine": 4,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props. If you want to allow component creation in props, set allowAsProps option to true.",
+     "line": 5,
+     "column": 20,
+     "endLine": 5,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props. If you want to allow component creation in props, set allowAsProps option to true.",
+     "line": 6,
+     "column": 20,
+     "endLine": 6,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n      function ParentComponent() {\n        const thingElement = thing.match({\n          loading: () => <div />,\n          success: () => <div />,\n          failure: () => <div />,\n        });\n        return (\n          <SomeComponent>\n            {thingElement}\n          </SomeComponent>\n        )\n      }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props. If you want to allow component creation in props, set allowAsProps option to true.",
+     "line": 4,
+     "column": 20,
+     "endLine": 4,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props. If you want to allow component creation in props, set allowAsProps option to true.",
+     "line": 5,
+     "column": 20,
+     "endLine": 5,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props. If you want to allow component creation in props, set allowAsProps option to true.",
+     "line": 6,
+     "column": 20,
+     "endLine": 6,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n      function ParentComponent() {\n        const rows = [\n          {\n            name: 'A',\n            notPrefixedWithRender: (props) => <Row {...props} />\n          },\n        ];\n\n        return <Table rows={rows} />;\n      }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props. If you want to allow component creation in props, set allowAsProps option to true.",
+     "line": 6,
+     "column": 36,
+     "endLine": 6,
+     "endColumn": 65,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n      function ParentComponent() {\n        const rows = [\n          {\n            name: 'A',\n            notPrefixedWithRender: (props) => <Row {...props} />\n          },\n        ];\n\n        return <Table rows={rows} />;\n      }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props. If you want to allow component creation in props, set allowAsProps option to true.",
+     "line": 6,
+     "column": 36,
+     "endLine": 6,
+     "endColumn": 65,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function ParentComponent() {\n          const UnstableNestedComponent = React.memo(() => {\n            return <div />;\n          });\n\n          return (\n            <div>\n              <UnstableNestedComponent />\n            </div>\n          );\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 3,
+     "column": 43,
+     "endLine": 5,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function ParentComponent() {\n          const UnstableNestedComponent = React.memo(() => {\n            return <div />;\n          });\n\n          return (\n            <div>\n              <UnstableNestedComponent />\n            </div>\n          );\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 3,
+     "column": 43,
+     "endLine": 5,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function ParentComponent() {\n          const UnstableNestedComponent = React.memo(\n            () => React.createElement(\"div\", null),\n          );\n\n          return React.createElement(\n            \"div\",\n            null,\n            React.createElement(UnstableNestedComponent, null)\n          );\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 3,
+     "column": 43,
+     "endLine": 5,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function ParentComponent() {\n          const UnstableNestedComponent = React.memo(\n            () => React.createElement(\"div\", null),\n          );\n\n          return React.createElement(\n            \"div\",\n            null,\n            React.createElement(UnstableNestedComponent, null)\n          );\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 3,
+     "column": 43,
+     "endLine": 5,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function ParentComponent() {\n          const UnstableNestedComponent = React.memo(\n            function () {\n              return <div />;\n            }\n          );\n\n          return (\n            <div>\n              <UnstableNestedComponent />\n            </div>\n          );\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 3,
+     "column": 43,
+     "endLine": 7,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function ParentComponent() {\n          const UnstableNestedComponent = React.memo(\n            function () {\n              return <div />;\n            }\n          );\n\n          return (\n            <div>\n              <UnstableNestedComponent />\n            </div>\n          );\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 3,
+     "column": 43,
+     "endLine": 7,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function ParentComponent() {\n          const UnstableNestedComponent = React.memo(\n            function () {\n              return React.createElement(\"div\", null);\n            }\n          );\n\n          return React.createElement(\n            \"div\",\n            null,\n            React.createElement(UnstableNestedComponent, null)\n          );\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 3,
+     "column": 43,
+     "endLine": 7,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        function ParentComponent() {\n          const UnstableNestedComponent = React.memo(\n            function () {\n              return React.createElement(\"div\", null);\n            }\n          );\n\n          return React.createElement(\n            \"div\",\n            null,\n            React.createElement(UnstableNestedComponent, null)\n          );\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "react/no-unstable-nested-components",
+     "fatal": false,
+     "message": "Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ParentComponent” and pass data as props.",
+     "line": 3,
+     "column": 43,
+     "endLine": 7,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}
