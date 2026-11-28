@@ -20,7 +20,7 @@ import (
 // Engine is the pmd engine.  It describes the rules of PMD 7.26.0 and of
 // the AppExchange rulesets for the languages of the workspace, as
 // code-analyzer-pmd-engine 0.46.0 does, and runs the rules that are ported
-// to Go: the XPath rules of Apex and the rules of XML.
+// to Go: the rules of Apex and the rules of XML.
 type Engine struct {
 	engineapi.EventEmitter
 	config        Config

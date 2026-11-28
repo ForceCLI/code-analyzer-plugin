@@ -142,7 +142,7 @@ func TestRunRules_reports_the_quotes_of_rule_messages(t *testing.T) {
 func TestRunRules_with_only_rules_that_are_not_ported_warns_and_reports_nothing(t *testing.T) {
 	engine := NewEngine(DefaultConfig())
 	events := collectEvents(engine)
-	got := run(t, engine, []string{"ApexDoc", "OperationWithLimitsInLoop", "VfUnescapeEl", "AvoidDebugStatements-javascript"},
+	got := run(t, engine, []string{"ConsistentReturn", "WhileLoopsMustUseBraces-javascript", "VfUnescapeEl", "AvoidDebugStatements-javascript"},
 		newWorkspace(testDataPath("samplePmdWorkspace", "sampleViolations")))
 	if len(got) != 0 {
 		t.Errorf("got %s", formatViolations(got))
@@ -153,13 +153,36 @@ func TestRunRules_with_only_rules_that_are_not_ported_warns_and_reports_nothing(
 		t.Errorf("warnings = %v", warnings)
 	}
 	debug := events.logEvents(engineapi.LogLevelDebug)
-	if len(debug) != 1 || debug[0].Message != getMessage("RulesNotPortedList", "ApexDoc, OperationWithLimitsInLoop, VfUnescapeEl") {
+	if len(debug) != 1 || debug[0].Message != getMessage("RulesNotPortedList", "ConsistentReturn, WhileLoopsMustUseBraces-javascript, VfUnescapeEl") {
 		t.Errorf("debug = %v", debug)
 	}
 	if len(events.logEvents(engineapi.LogLevelError)) != 0 {
 		t.Errorf("errors = %v", events.logEvents(engineapi.LogLevelError))
 	}
 }
+
+// portedApexJavaRules are the Java rules of Apex that package
+// apex/rules ports.
+var portedApexJavaRules = slices.Concat([]string{"AvoidGlobalModifier", "AvoidLogicInTrigger", "ApexCRUDViolation"},
+	[]string{"ApexAssertionsShouldIncludeMessage", "ApexUnitTestClassShouldHaveAsserts",
+		"ApexUnitTestClassShouldHaveRunAs", "ApexUnitTestShouldNotUseSeeAllDataTrue", "QueueableWithoutFinalizer",
+		"UnusedLocalVariable", "AnnotationsNamingConventions", "ClassNamingConventions",
+		"FieldDeclarationsShouldBeAtStart", "FieldNamingConventions", "FormalParameterNamingConventions",
+		"LocalVariableNamingConventions", "MethodNamingConventions", "PropertyNamingConventions"},
+	[]string{"ApexBadCrypto", "ApexDangerousMethods", "ApexInsecureEndpoint", "ApexOpenRedirect", "ApexSharingViolations",
+		"ApexSOQLInjection", "ApexSuggestUsingNamedCred", "ApexXSSFromEscapeFalse", "ApexXSSFromURLParam"},
+	[]string{"ApexCSRF", "AvoidHardcodingId", "AvoidInterfaceAsMapKey", "AvoidNonExistentAnnotations", "AvoidStatefulDatabaseResult",
+		"InaccessibleAuraEnabledGetter", "InvocableClassNoArgConstructor", "MethodWithSameNameAsEnclosingClass",
+		"OverrideBothEqualsAndHashcode", "TypeShadowsBuiltInNamespace", "AvoidNonRestrictiveQueries", "OperationWithHighCostInLoop",
+		"OperationWithLimitsInLoop"},
+	[]string{"AvoidBooleanMethodParameters", "AvoidDeeplyNestedIfStmts", "CognitiveComplexity", "CyclomaticComplexity",
+		"ExcessiveClassLength", "ExcessiveParameterList", "ExcessivePublicCount", "NcssConstructorCount", "NcssCount",
+		"NcssMethodCount", "NcssTypeCount", "StdCyclomaticComplexity", "TooManyFields", "UnusedMethod", "ApexDoc"},
+	[]string{"AvoidChangeProtectionUnprotected", "AvoidGetInstanceWithTaint", "AvoidGlobalInstallUninstallHandlers",
+		"AvoidHardcodedCredentialsInFieldDecls", "AvoidHardcodedCredentialsInHttpHeader", "AvoidHardcodedCredentialsInSetPassword",
+		"AvoidHardcodedCredentialsInVarAssign", "AvoidHardcodedCredentialsInVarDecls", "AvoidInvalidCrudContentDistribution",
+		"AvoidSecurityEnforcedOldApiVersion", "AvoidUnauthorizedApiSessionIdInApex", "AvoidUnauthorizedGetSessionIdInApex",
+		"AvoidUnsafePasswordManagementUse"})
 
 func TestRunRules_runs_the_ported_rules(t *testing.T) {
 	infos, err := describeRulesFor(sfcaRulesetsToMakeAvailable, []string{"apex", "ecmascript", "html", "visualforce", "xml"})
@@ -181,6 +204,7 @@ func TestRunRules_runs_the_ported_rules(t *testing.T) {
 		"EmptyIfStmt", "EmptyStatementBlock", "EmptyTryOrFinallyBlock", "EmptyWhileStmt", "ForLoopsMustUseBraces",
 		"IfElseStmtsMustUseBraces", "IfStmtsMustUseBraces", "OneDeclarationPerLine", "TestMethodsMustBeInTestClasses",
 		"WhileLoopsMustUseBraces"}
+	want = append(want, portedApexJavaRules...)
 	want = append(want, xmlRules...)
 	slices.Sort(want)
 	if !slices.Equal(ported, want) {

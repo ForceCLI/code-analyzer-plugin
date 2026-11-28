@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	"github.com/ForceCLI/code-analyzer-plugin/engines/pmd/apex"
+	"github.com/ForceCLI/code-analyzer-plugin/engines/pmd/apex/rules"
 	"github.com/ForceCLI/code-analyzer-plugin/engines/pmd/apex/summit"
 	"github.com/ForceCLI/code-analyzer-plugin/engines/pmd/xpath"
 )
@@ -38,19 +39,21 @@ type rule struct {
 	// query is the compiled expression of an XPath rule, nil for a Java
 	// rule.
 	query *xpath.Query
+	// apexRule is the Go port of a Java rule of Apex, nil for other rules.
+	apexRule rules.Rule
 	// propertyStrings are the rule's property values as String.valueOf
 	// gives them, for "${name}" in messages.
 	propertyStrings map[string]string
 }
 
 // isPortedRule reports whether the port runs the rule: the XPath rules of
-// Apex, which run on the tree of engines/pmd/apex, and the XPath rules and
-// the Java rule ProtectSensitiveData of XML, which run on the tree of
-// engines/pmd/xml.
+// Apex and the Java rules of Apex that package rules ports, which run on
+// the tree of engines/pmd/apex, and the XPath rules and the Java rule
+// ProtectSensitiveData of XML, which run on the tree of engines/pmd/xml.
 func isPortedRule(info *ruleInfo) bool {
 	switch info.LanguageID {
 	case LanguageApex:
-		return info.Def.IsXPath()
+		return info.Def.IsXPath() || rules.Lookup(info.Def.Class) != nil
 	case LanguageXML:
 		return info.Def.IsXPath() || info.Def.Class == detectSecretsInCustomObjectsClass
 	}
@@ -61,6 +64,9 @@ func isPortedRule(info *ruleInfo) bool {
 // compiled with the rule's properties as variables, converted as PMD's
 // DomainConversion converts them.
 func compileRule(info *ruleInfo) (*rule, error) {
+	if info.LanguageID == LanguageApex && !info.Def.IsXPath() {
+		return compileApexRule(info)
+	}
 	vars := map[string]any{}
 	strs := map[string]string{}
 	for _, p := range info.Def.Properties {
@@ -80,6 +86,25 @@ func compileRule(info *ruleInfo) (*rule, error) {
 		return nil, fmt.Errorf("rule %s: %w", info.Name, err)
 	}
 	return &rule{info: info, query: q, propertyStrings: strs}, nil
+}
+
+// compileApexRule creates the Go port of a Java rule of Apex with the
+// properties the ruleset sets and the class's defaults for the others.
+func compileApexRule(info *ruleInfo) (*rule, error) {
+	def := rules.Lookup(info.Def.Class)
+	values := map[string]string{}
+	for _, p := range info.Def.Properties {
+		values[p.Name] = p.Value
+	}
+	props, strs, err := def.ResolveProperties(values)
+	if err != nil {
+		return nil, fmt.Errorf("rule %s: %w", info.Name, err)
+	}
+	r, err := def.New(props)
+	if err != nil {
+		return nil, fmt.Errorf("rule %s: %w", info.Name, err)
+	}
+	return &rule{info: info, apexRule: r, propertyStrings: strs}, nil
 }
 
 // propertyValue converts the value of a property of a ruleset to its Go
@@ -118,7 +143,7 @@ func propertyValue(p ruleProperty) (any, string, error) {
 
 // runApexFile runs the rules on one Apex file and returns the violations
 // that are not suppressed, or the processing error PMD would report.
-func runApexFile(file string, rules []*rule) (violations []pmdViolation, perr *processingError) {
+func runApexFile(file string, apexRules []*rule) (violations []pmdViolation, perr *processingError) {
 	defer func() {
 		if r := recover(); r != nil {
 			violations = nil
@@ -133,18 +158,45 @@ func runApexFile(file string, rules []*rule) (violations []pmdViolation, perr *p
 	if err != nil {
 		return nil, &processingError{File: file, Message: "ParseException: " + apexParseErrorMessage(err)}
 	}
-	nopmdLines := map[int]bool{}
-	for _, c := range root.SuppressionComments() {
-		nopmdLines[c.Line] = true
-	}
-	doc := apex.NewXPathDocument(root, filepath.Base(file))
-	for _, r := range rules {
+	nopmdLines := rules.NOPMDLines(root)
+	var doc *xpath.Document[*apex.Node]
+	for _, r := range apexRules {
+		if r.apexRule != nil {
+			ctx := rules.NewContext(file, r.info.Name)
+			r.apexRule.Apply(root, ctx)
+			for _, v := range ctx.Violations() {
+				if rules.Suppressed(v.Node, v.BeginLine, nopmdLines, r.info.Name) {
+					continue
+				}
+				pattern := v.Message
+				if pattern == "" {
+					pattern = r.info.Def.Message
+				}
+				message, err := r.format(pattern, v.Args)
+				if err != nil {
+					return nil, &processingError{File: file, Message: err.Error()}
+				}
+				violations = append(violations, pmdViolation{
+					Rule:        r.info.Name,
+					Message:     message,
+					File:        file,
+					BeginLine:   v.BeginLine,
+					BeginColumn: v.BeginColumn,
+					EndLine:     v.EndLine,
+					EndColumn:   v.EndColumn,
+				})
+			}
+			continue
+		}
+		if doc == nil {
+			doc = apex.NewXPathDocument(root, filepath.Base(file))
+		}
 		nodes, err := xpath.Select(r.query, doc)
 		if err != nil {
 			return nil, &processingError{File: file, Message: fmt.Sprintf("PmdXPathException: rule %s: %v", r.info.Name, err)}
 		}
 		for _, n := range nodes {
-			if nopmdLines[n.BeginLine] || suppressedByAnnotation(n, r.info.Name) {
+			if rules.Suppressed(n, n.BeginLine, nopmdLines, r.info.Name) {
 				continue
 			}
 			message, err := r.message([]string{messageArg(n)})
@@ -205,56 +257,4 @@ func messageArg(n *apex.Node) string {
 		}
 	}
 	return "null"
-}
-
-// suppressedByAnnotation is ApexAnnotationSuppressor: a @SuppressWarnings
-// annotation on the node or an enclosing declaration, with a value that
-// lists "PMD", "PMD.<rule name>" or "all", suppresses the violation.  For
-// the root node, the annotations of its children count too.
-func suppressedByAnnotation(n *apex.Node, ruleName string) bool {
-	if suppressesRule(n, ruleName) {
-		return true
-	}
-	if n.Parent == nil {
-		for _, c := range n.Children {
-			if suppressesRule(c, ruleName) {
-				return true
-			}
-		}
-	}
-	for p := n.Parent; p != nil; p = p.Parent {
-		if suppressesRule(p, ruleName) {
-			return true
-		}
-	}
-	return false
-}
-
-func suppressesRule(n *apex.Node, ruleName string) bool {
-	for _, modifiers := range n.Children {
-		if modifiers.Kind != "ModifierNode" {
-			continue
-		}
-		for _, annotation := range modifiers.Children {
-			if annotation.Kind != "Annotation" {
-				continue
-			}
-			if name, _ := annotation.Attribute("Name"); !strings.EqualFold(name, "SuppressWarnings") {
-				continue
-			}
-			for _, param := range annotation.Children {
-				if param.Kind != "AnnotationParameter" {
-					continue
-				}
-				value, _ := param.Attribute("Value")
-				for _, part := range strings.Split(value, ",") {
-					part = javaTrim(part)
-					if part == "PMD" || part == "PMD."+ruleName || part == "all" {
-						return true
-					}
-				}
-			}
-		}
-	}
-	return false
 }

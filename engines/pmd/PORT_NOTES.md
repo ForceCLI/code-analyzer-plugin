@@ -18,7 +18,8 @@ XPath attributes and coordinates. It is the base for porting PMD's Apex rules.
 - [x] Parity runs against PMD on the corpora
 - [x] Testdata with reference dumps
 - [x] Run the 17 Apex XPath rules in the engine (see "Engine" below)
-- [ ] Port the Java rules of Apex and the AppExchange rules of Apex
+- [x] Port the Java rules of Apex and the AppExchange rules of Apex (see
+      "Apex Java rules")
 
 ### API
 
@@ -477,6 +478,155 @@ attributes) of each file, or the error.
 | declarative-lookup-rollup-summaries and sf-plugin-use-example (all `.xml`) | 430 | 428 | 2: texts PMD does not locate (bug 3) |
 | `xml/testdata/trees`, `testdata/xmlWorkspace` and PMD's XML test resources | 212 | 201 | 11: the 9 files of `portDifferences`, and 2 texts of bug 3 in `testdata/xmlWorkspace` |
 
+## Apex Java rules (`engines/pmd/apex/rules`)
+
+The package ports the 54 Java rules of PMD 7.26.0's Apex category
+rulesets and the 13 Java rules of `AppExchange_apex.xml` of
+`sfca-pmd-rules` 1.0.0 (code-analyzer-core `e2ac4f9`,
+`packages/code-analyzer-pmd-engine/pmd-rules/src/main/java/com/salesforce/security/pmd/apex`).
+Each rule class is one Go file named after the rule
+(`apexcrudviolation.go`); the shared Java classes are ported once:
+
+| Java | Go |
+|---|---|
+| `RuleContext.addViolation`, `addViolationWithMessage`, `addViolationWithPosition`; `MessageFormat`'s argument formatting | `rules.go` (`Context`, `FormatArg`) |
+| `ApexAnnotationSuppressor`, `NOPMD_COMMENT_SUPPRESSOR` | `suppress.go`, also used by the XPath rules |
+| `rule/internal/Helper` | `helper.go` |
+| `AbstractNamingConventionsRule` | `naming.go` |
+| `AbstractApexUnitTestRule` | `unittest.go` |
+| `AbstractAvoidNodeInLoopsRule` | `avoidnodeinloops.go` |
+| `metrics/**` (`ApexMetrics`, `StandardCycloVisitor`, `CognitiveComplexityVisitor`, `NcssVisitor`, `ApexMetricsHelper`), `AbstractCounterCheckRule`, `AbstractNcssCountRule` | `metrics.go`, `complexityvisit.go` |
+| `PMDApexUtils`, `DetectHardcodedCredentialsBase`, the parts of `SecretsInPackageUtils` the Apex rules use | `appexchange.go` |
+| the getters of PMD's node classes and `Node`'s navigation | `apex/ruleapi.go` |
+
+```go
+def := rules.Lookup(class)                         // nil when the class is not ported
+props, strs, err := def.ResolveProperties(values)  // class defaults, then ruleset values
+r, err := def.New(props)
+ctx := rules.NewContext(file, ruleName)
+r.Apply(root, ctx)                                 // once per file, on the ApexFile node
+ctx.Violations()                                   // node, message pattern ("" = rule's), arguments, location
+rules.Suppressed(v.Node, v.BeginLine, rules.NOPMDLines(root), ruleName)
+```
+
+What is reproduced from PMD:
+
+- The properties each class declares, with their defaults, overridden by
+  the ruleset (only ApexCRUDViolation's ruleset sets properties) and by
+  rule tests. Regex properties are compiled with regexp2, whose syntax
+  agrees with `java.util.regex` for the patterns used; `Matches` is
+  `Matcher.matches`, `Find` is `Matcher.find`.
+- The traversal of each class: a rule without a target selector walks the
+  tree from the root and stops where a visit method does not visit the
+  children; `RuleTargetSelector.forTypes` visits every node of the types,
+  nested classes included; `descendants()` does not enter a nested class,
+  interface, enum or trigger (`isFindBoundary`) unless the Java calls
+  `crossFindBoundaries()`.
+- Message arguments have the Java types: an `Integer` is formatted with
+  grouping separators ("a NCSS line count of 9,209"), a `String` as it is.
+- Violations are suppressed as those of the XPath rules: a `NOPMD`
+  comment on the begin line of the reported location, or
+  `@SuppressWarnings` on the reported node or an enclosing declaration.
+- The patterns the rules compile with `java.util.regex` are written for
+  Go's `regexp` or regexp2 with Java's meaning (`javaregex.go`): `\s` is
+  `[ \t\n\x0B\f\r]`, `CASE_INSENSITIVE` without `UNICODE_CASE` folds ASCII
+  letters only, `.` does not match a line terminator, `$` also matches
+  before a final line terminator, `\b` counts non-ASCII letters as word
+  characters.
+
+Differences from PMD:
+
+- Rules keep no state between files. PMD gives each thread one instance
+  of each rule for all its files; two rules keep variables across files
+  there (upstream bug 6 under "Engine").
+- A property value that does not convert, such as an invalid pattern in
+  ApexCRUDViolation's `*AuthMethodPattern` or ApexUnitTestClassShouldHaveAsserts's
+  `additionalAssertMethodPattern`, fails the run when the rule is
+  created. PMD compiles these patterns when a rule first needs them and
+  reports an exception for each file then. The vendored rulesets set
+  valid values; only custom rulesets, which the port cannot load yet,
+  could set others.
+- regexp2 folds non-ASCII letters for `(?i)`, where Java folds ASCII
+  letters only, in the two configurable patterns above.
+- FieldNamingConventions skips a field without a field declaration,
+  where PMD throws a `NullPointerException`; valid Apex always has one.
+- Go's `strings.ToUpper`, which the AppExchange credential rules use,
+  does not expand `ß` to `SS` as Java's `toUpperCase` does.
+- The upstream bugs 6 to 16 under "Engine" are not reproduced.
+
+Rules whose behavior needs a note:
+
+- **UnusedMethod** and **AvoidInterfaceAsMapKey** take their violations
+  from ApexLink (`ApexMultifileAnalysis`), which PMD starts only when the
+  Apex language property `rootDirectory` (environment variable
+  `PMD_APEX_ROOT_DIRECTORY`) names an SFDX project. Code Analyzer does
+  not set it. sf reported nothing for an unused private method and for an
+  interface implemented by an abstract class with `equals` and
+  `hashCode` used as a Map key, without and with the variable set
+  (checked on a small SFDX project). The port has no ApexLink, and both
+  rules report nothing.
+- **TypeShadowsBuiltInNamespace** compares a type's defining type, in lower
+  case, with the 177 class names of `com.nawforce.runforce.System` and the
+  23 of `com.nawforce.runforce.Schema`. PMD lists these from its class
+  path at run time; the port embeds the names listed in code-analyzer
+  5.16.0's `standard-types-65.0.0.jar` (the jar's file listing). A nested
+  type's defining type is `Outer.Inner`, so only top-level types are
+  reported, as in PMD.
+- **AvoidSecurityEnforcedOldApiVersion** reads `<file>-meta.xml` with the
+  port's XML parser (`engines/pmd/xml`, without namespaces) and reports
+  when exactly one `/ApexClass/apiVersion` has a `Double.valueOf` value
+  below 48 after truncation to an int. Unreadable or malformed files,
+  values that are not numbers and trigger metadata give no violation, as
+  upstream. The file is read once per Apex file; upstream reads it for
+  each match. It does not look into a query's bind expressions, as
+  upstream.
+- **CyclomaticComplexity** and **CognitiveComplexity** name a method in a
+  trigger "trigger", a method whose image equals the innermost class name
+  "constructor" and others "method". **StdCyclomaticComplexity** does not
+  visit interfaces, enums or boolean expressions and counts a ternary in
+  a field initializer for the class. **ApexDoc** does not report a class
+  or interface with an `@IsTest` member, since PMD searches all
+  annotations below the node. These are PMD's behaviors.
+- The deprecated **NcssConstructorCount**, **NcssMethodCount** and
+  **NcssTypeCount** count with the visitor nested in
+  `AbstractNcssCountRule`; **NcssCount** with `metrics.internal.NcssVisitor`.
+- **ApexAssertionsShouldIncludeMessage** does not visit the arguments of a
+  method call, and the unit test rules do not enter classes that are not
+  tests, including a nested class of a test class, as in PMD.
+- **ApexDangerousMethods** reports a `System.debug` call once for each
+  variable with a secret-looking name in it; **InaccessibleAuraEnabledGetter**
+  reports a property once for each private or protected getter, as PMD.
+- ApexCRUDViolation keeps the calls and methods it collects in insertion
+  order where PMD uses a `HashSet` or `HashMap`; the result is the same
+  except for upstream bug 10.
+
+### Tests
+
+- `rules_test.go` runs every ported rule on its rule tests
+  (`testdata/<rule>.xml`): PMD 7.26.0's for the 54 PMD rules (UnusedMethod
+  has none), `pmd-rules`'s for 12 AppExchange rules. 718 test cases (one
+  disabled case of ApexCRUDViolation is skipped); counts, lines (`begin`
+  or `begin-end`) and messages are compared. All pass; `knownDifferences`
+  is empty.
+- `design_test.go` runs PMD's metric tests (`testdata/metrics`, the XML
+  files of `AllMetricsTest`: cyclomatic, cognitive, NCSS and WMC; 39
+  cases) on the ported metrics.
+- `security_test.go` ports `ApexSharingViolationsNestedClassTest` (400
+  combinations); `appexchange_test.go` tests AvoidSecurityEnforcedOldApiVersion,
+  which has no upstream test, with 15 metadata files.
+- Each upstream bug has a test (see "Upstream bugs not reproduced"), and
+  each group of rules has tests of edge cases (`*_test.go`).
+- `engines/pmd/apexjava_test.go` runs all 84 Apex rules on
+  `testdata/apexJavaRulesWorkspace` and compares with sf's results
+  (`testdata/sf_run_apexJavaRulesWorkspace.json`, see "Parity" under
+  "Engine").
+
+Files copied: `testdata/*.xml` from PMD 7.26.0
+`pmd-apex/src/test/resources/net/sourceforge/pmd/lang/apex/rule/*/xml/`
+(BSD-style) and from `pmd-rules/src/test/resources/sfca/rulesets/appexchange_apex/xml`
+of code-analyzer-core `e2ac4f9` (BSD-3-Clause); `testdata/metrics/*.xml`
+from PMD's `pmd-apex/src/test/resources/net/sourceforge/pmd/lang/apex/metrics/internal/xml/`.
+
 ## AST dump (`astdump.go`)
 
 `GenerateAST(language, file)` is `PmdEngine.generateAst` of
@@ -607,9 +757,10 @@ the rules that run are evaluated in Go.
       `RULE_MAPPINGS` generated into `rule_mappings.go`
 - [x] `describeRules`: the 134 rules of `sf code-analyzer rules -r pmd`,
       by workspace languages and `rule_languages`, cached per workspace
-- [x] `runRules`: the 17 Apex XPath rules on the Apex tree and the 15 XML
-      rules on the XML tree; the other selected rules are not run and a
-      warning gives their number
+- [x] `runRules`: the 84 Apex rules (17 XPath, 54 PMD Java, 13
+      AppExchange Java) on the Apex tree and the 15 XML rules on the XML
+      tree; the other selected rules are not run and a warning gives their
+      number
 - [x] Violations: rule names, PMD's message formatting with rule
       properties, locations, PMD's order
 - [x] Suppression: `NOPMD` comments and `@SuppressWarnings` annotations
@@ -619,7 +770,8 @@ the rules that run are evaluated in Go.
 - [x] XML rules (2 PMD XPath, 12 AppExchange XPath, 1 AppExchange Java):
       XPath over PMD's XML tree (`engines/pmd/xml`), ProtectSensitiveData
       in Go (`secrets.go`); processing errors with Xerces's messages
-- [ ] Java rules of Apex (54 PMD rules) and the 13 AppExchange Apex rules (Java)
+- [x] Java rules of Apex (54 PMD rules) and the 13 AppExchange Apex rules
+      (Java), in Go in `apex/rules`
 - [ ] JavaScript rules (17 PMD XPath, 1 PMD Java, 1 AppExchange XPath):
       skyfire's tree mapped to PMD's Rhino node names
 - [ ] HTML rules (1 PMD XPath, 2 PMD Java, 2 AppExchange Java); the
@@ -650,6 +802,8 @@ the rules that run are evaluated in Go.
 | PMD `XPathRule.apply`, `RuleContext.makeMessage`, `ApexAnnotationSuppressor`, `AbstractAnnotationSuppressor`, `ViolationSuppressor.NOPMD_COMMENT_SUPPRESSOR`, `RuleViolation.DEFAULT_COMPARATOR` | `apexrules.go`, `xmlrules.go`, `messageformat.go`, `engine.go` (`sortPMDViolations`) |
 | PMD `pmd-xml` (`XmlParserImpl`, `XmlNodeWrapper`, `DOMLineNumbers`) | `xml/` (see "XML tree") |
 | `pmd-rules/.../xml/DetectSecretsInCustomObjects.java`, `.../utils/SecretsInPackageUtils.java` | `secrets.go` |
+| PMD `pmd-apex/.../rule/**/*Rule.java`, `rule/internal/Helper.java`, `AbstractCounterCheckRule`, `metrics/**` | `apex/rules/` (see "Apex Java rules") |
+| `pmd-rules/.../apex/*.java`, `.../apex/utils/PMDApexUtils.java` | `apex/rules/` (see "Apex Java rules") |
 
 ### Rule definitions
 
@@ -708,9 +862,10 @@ wrapper's steps give upstream.
 2. Each rule name is resolved as `fetchRuleInfoByRuleName` does; the
    languages run in the order of their first selected rule, and only those
    with files.
-3. The XPath rules of Apex (17 rules) and the rules of XML (14 XPath
-   rules and ProtectSensitiveData) run; every other selected rule of a
-   language with files is not run. When there are any, a warning
+3. The rules of Apex (17 XPath rules and the 67 Java rules of package
+   `apex/rules`) and the rules of XML (14 XPath rules and
+   ProtectSensitiveData) run; every other selected rule of a language
+   with files is not run. When there are any, a warning
    "N of the M selected pmd rules are not ported to this version of the
    pmd engine and were not run, so their violations are not reported." is
    logged (M counts every selected rule) and a Debug log lists them.
@@ -737,7 +892,10 @@ wrapper's steps give upstream.
    for personal data (`SSN`, `PASSPORT`, ...) is reported unless
    `/CustomField/type` is `EncryptedText` (see bug 4 below). XPath's text
    nodes join adjacent text and CDATA nodes, as in `javax.xml.xpath`.
-6. For each node an expression selects, `XPathRule.apply` passes the
+6. A Java rule of Apex runs once per file on the root node, as described
+   under "Apex Java rules", and reports its violations with its message
+   pattern and arguments.
+   For each node an expression selects, `XPathRule.apply` passes the
    node's image (or else its `Name`, `SimpleName`, `MethodName` or `Value`
    attribute) as argument 0 of the rule's message, and
    `RuleContext.makeMessage` formats the message (see `messageformat.go`
@@ -871,6 +1029,121 @@ upstream maps the wrapper's `[Progress]` lines), and 93.35, 98 and 100.
    `TestParse_builds_the_trees_of_pmd` (`doctypeInContent`,
    `emptyPrefixedNs`).
 
+6. **ApexInsecureEndpoint and ApexXSSFromURLParam keep variables from
+   earlier files.** A variable assigned an `http://` literal or a URL
+   parameter in one file counts in later files analyzed on the same
+   thread when the defining type and the variable name are the same (two
+   files that both declare `class Leak`). With 2 such files that assign
+   and 399 that only use the variable, sf reported 23 false violations of
+   each rule in one run and 21 in another; the number depends on the
+   scheduling of PMD's threads. Cause:
+   `ApexInsecureEndpointRule.httpEndpointStrings` and
+   `ApexXSSFromURLParamRule.urlParameterStrings`
+   (`pmd-apex/.../rule/security/`) are instance fields that are never
+   cleared; the rules have no target selector, and
+   `MultiThreadProcessor.processFiles` gives each thread one copy of the
+   rules for all its files. The port keeps the variables of one file.
+   Tests: `TestApexInsecureEndpoint_does_not_carry_variables_to_the_next_file`,
+   `TestApexXSSFromURLParam_does_not_carry_variables_to_the_next_file`.
+7. **ApexCSRF reports a constructor with DML twice when the class is named
+   `Init`.** Cause: `ApexCSRFRule.checkForCSRF`
+   (`pmd-apex/.../rule/errorprone/ApexCSRFRule.java`) adds a violation
+   because the method is a constructor and another because its image, the
+   class name, equals "init" in any case. The port reports it once. Test:
+   `TestApexCSRF_reports_the_constructor_of_a_class_named_init_once`.
+8. **AvoidNonRestrictiveQueries reads `SeeAllData` from the class's first
+   annotation, whatever its name.** For `@SuppressWarnings('x') @IsTest(SeeAllData=true)`
+   on a class, sf reports the class's queries as if SeeAllData were
+   false. Cause: `AvoidNonRestrictiveQueriesRule.visitSoqlOrSosl`
+   (`pmd-apex/.../rule/performance/AvoidNonRestrictiveQueriesRule.java`)
+   takes the class's annotations with `NodeStream::first` without the
+   `isTest` filter it applies to the method's annotations. The port reads
+   the class's `@IsTest` annotation. Whether this is a bug is a judgment
+   call: the method-level lookup filters, PMD has no test for the class
+   case. Test:
+   `TestAvoidNonRestrictiveQueries_reads_see_all_data_from_the_isTest_annotation_of_the_class`.
+9. **ApexCRUDViolation fails on a call on `Schema.sObjectType` without an
+   object name** (`Schema.sObjectType.isAccessible()`): sf logs the
+   processing error `ContextedRuntimeException: java.lang.IndexOutOfBoundsException: Index 2 out of bounds for length 2`
+   and reports no ApexCRUDViolation for the file. Cause:
+   `ApexCRUDViolationRule.extractObjectAndFields` reads
+   `listIdentifiers.get(flsIndex + RESERVED_KEYS_FLS.length)` without
+   checking the size. The port treats the call as naming no object.
+   Test: `TestApexCRUDViolation_goes_on_after_a_call_on_schema_sobjecttype_without_an_object`.
+10. **ApexCRUDViolation gives different results from run to run for a
+    `Database` DML call in a constructor or static initializer.** sf
+    reported the call of `crud/CrudConstructorDml.cls` in 6 of 8 runs.
+    Cause: `ApexCRUDViolationRule.getPreviousMethodCalls` passes a
+    `HashSet` of nodes, ordered by identity hash code, to
+    `mapCallToMethodDecl`, which stops (`break`) at the DML call itself,
+    so which of the other calls are resolved depends on that order. The
+    port resolves every call but the DML call; a check in a method
+    called from another constructor then counts. A judgment call: the
+    result PMD gives most often is the other one. Test:
+    `TestApexCRUDViolation_maps_every_constructor_call_for_a_dml_call_in_a_constructor`.
+    (The rule also keeps the methods of a class in a `WeakHashMap` whose
+    keys nothing else references, so the JVM may drop them during a
+    garbage collection; this was not observed. The port uses a map.)
+11. **CognitiveComplexity and NcssCount report "highest -2147483648"** for
+    a class without methods of its own (members only in nested classes or
+    properties): "The class 'MetadataService' has a NCSS line count of
+    9,209 (limit: 500, highest: -2147483648)." Cause:
+    `CognitiveComplexityRule.visit(ASTUserClass)`,
+    `CyclomaticComplexityRule.visit(ASTUserClass)` and
+    `NcssCountRule.visitTypeDecl` cast
+    `MetricsUtil.computeStatistics(...).getMax()`, negative infinity for no
+    methods, to `int`. The port reports 0 ("highest 0", "highest: 0").
+    CyclomaticComplexity cannot reach it, since its class value is 0
+    without methods. A judgment call on the wording. Test:
+    `TestComplexityRules_report_highest_0_for_a_class_without_methods`.
+12. **CyclomaticComplexity counts the wrong condition for a `for` loop.**
+    `StandardCycloVisitor.visit(ASTForLoopStatement)` passes
+    `node.descendants(ASTStandardCondition.class).first()` to
+    `ApexMetricsHelper.booleanExpressionComplexity`: a ternary expression
+    in the initializer is counted for the loop and again for itself; a
+    loop without a condition gets the condition of a statement in its
+    body; a loop and body without any condition throw a
+    `NullPointerException`, which sf reports as the processing error
+    `ContextedRuntimeException: java.lang.NullPointerException`, losing
+    the file's CyclomaticComplexity violations. The port counts the
+    loop's own condition, or nothing. The double counting is a judgment
+    call. Test: `TestCyclomaticComplexity_counts_the_condition_of_the_for_loop_itself`.
+13. **Several AppExchange rules do not check calls and assignments nested
+    in another call or assignment.** `foo(UserInfo.getSessionId())`,
+    `req.setHeader('Authorization', 'Bearer ' + UserInfo.getSessionId())`
+    (Nonprofit-Success-Pack's `CMT_MetadataAPI.cls`, line 140) and `a = secretToken = 'x'` are not
+    reported. Cause: the `visit(ASTMethodCallExpression)` methods of
+    `UnauthorizedUseOfGetSessionId`, `DetectInvalidCRUDContentDistribution`,
+    `CustomSettingsGetInstanceMisuse` and `DetectHardcodedCredentialsInHttpRequests`
+    and `DetectHardcodedCredentialsInVarAssign.visit(ASTAssignmentExpression)`
+    (`pmd-rules/.../security/pmd/apex/`) return without visiting the
+    node's children, in rules that walk the tree from the root. The port
+    checks every call and assignment. A judgment call: the rules may mean
+    to look at outer calls only, but their messages are about any use.
+    Tests: `TestAppExchange_checks_calls_inside_other_calls`,
+    `TestAvoidHardcodedCredentialsInVarAssign_checks_nested_assignments`.
+14. **AvoidChangeProtectionUnprotected and AvoidUnsafePasswordManagementUse
+    report a call in a nested class once per enclosing class.** Cause:
+    `DangerousChangeProtectionMethods` and `DangerousPasswordMethods` visit
+    every class (`RuleTargetSelector.forTypes(ASTUserClass.class)`) and
+    their visit calls `super.visit`, which visits the nested classes
+    again. The port reports each call once. Test:
+    `TestAppExchange_reports_calls_in_nested_classes_once`.
+15. **AvoidUnsafePasswordManagementUse fails on `System.setPassword` with
+    no variable among its arguments** (`System.setPassword('005...', 'x')`):
+    sf logs `ContextedRuntimeException: java.lang.NullPointerException` and
+    loses the rule's violations in the class. Cause:
+    `DangerousPasswordMethods.handleSetPassword` dereferences
+    `node.descendants(ASTVariableExpression.class).first()`, which is null.
+    The port reports nothing for the call, since no argument can be
+    tainted, and keeps the other violations. Test:
+    `TestAvoidUnsafePasswordManagementUse_handles_set_password_without_variables`.
+16. **AppExchange rules fail on trigger code in a file whose name does not
+    end in `.trigger`** (`T.TRIGGER`). Cause: `PMDApexUtils.isTestBlock`
+    calls `getInterfaceNames()` on the enclosing class, which is null for
+    trigger code. The port treats the code as not test code. Test:
+    `TestIsTestBlock_follows_pmd_apex_utils`.
+
 ### Other differences
 
 - Java is not run. `java_command` must be a command name or an absolute
@@ -931,6 +1204,16 @@ upstream maps the wrapper's `[Progress]` lines), and 93.35, 98 and 100.
   for it: its `ProtectSensitiveDataTest` is empty) and a malformed field
   file.
 - `xml/tree_test.go`, `xml/rules_test.go`: see "XML tree".
+- `apexjava_test.go`: a run of all 84 Apex rules on
+  `testdata/apexJavaRulesWorkspace` compared with sf's violations
+  (`testdata/sf_run_apexJavaRulesWorkspace.json`, captured with
+  code-analyzer 5.16.0 by `sf code-analyzer run -w apexJavaRulesWorkspace -r pmd:Apex`):
+  self-written files for each Java rule of Apex and its edge cases, in
+  the folders `bestpractices_codestyle`, `design`, `errorprone_performance`,
+  `crud`, `security` and `appexchange`, with the differences of the
+  upstream bugs listed in the test. `engine_test.go` runs
+  OperationWithLimitsInLoop as upstream's test does.
+- `apex/rules/*_test.go`: see "Apex Java rules".
 
 `testdata/samplePmdWorkspace`, `samplePmdWorkspaceFor_W-18808343`,
 `pmdGoldfiles` and `custom rules` are copied from
@@ -960,6 +1243,10 @@ XML rule tests of `pmd-rules` at `e2ac4f9` (BSD-3-Clause);
 | as above on Nonprofit-Success-Pack (`--workspace .`, 9766 XML files) | identical, 37 violations |
 | as above on `testdata/xmlWorkspace` | 37 violations where sf reports 33 and 23 processing errors where sf reports 22: bug 3 (one violation instead of a processing error, two end columns) and bug 4 (three violations); every other field and the order identical. The processing errors are the same 22 messages; their order on standard error differs (see "Other differences") |
 | `run -r pmd:XML` on 95 of the documents of `xml/testdata/trees` | violations identical except for bug 3 (4 files) and `version11ctrl.xml` (XML 1.1, see "XML tree"); processing errors as described under "XML tree" |
+| `compare_all.sh` with `-r pmd:Apex` (all 84 Apex rules) on sf-plugin-use-example (`--workspace force-app`): `rules`, `rules --view detail`, `config`, `run` (table, detail, threshold), JSON, CSV and SARIF results | 39 violations; identical except the message of AvoidHardcodingId (bug 1); `config` and the result folder names differ as above |
+| as above on declarative-lookup-rollup-summaries (`--workspace .`) | 13,729 violations; every field equal and in sf's order, except bug 1 (messages, and the order of violations at one location, also in the SARIF rule list) and bug 11 (two messages: "highest 0" for "highest -2147483648"); sf's standard error also has Node.js's `ESLintIgnoreWarning` |
+| as above on Nonprofit-Success-Pack (`--workspace .`) | 30,735 violations in sf, 30,736 in the port: bug 13 (one call nested in another, `CMT_MetadataAPI.cls` line 140), bug 11 (one message), bug 1; everything else equal and in order. sf 8.4 s, port 3.9 s |
+| as above on `testdata/apexJavaRulesWorkspace` (the files the projects do not cover, one folder per category) | 2,133 violations in sf, 2,139 in the port; the 6 violations only sf reports and the 12 only the port reports are bugs 7, 8, 9, 10, 11, 12, 13, 14 and 15 (listed in `apexjava_test.go`); the 2,125 others are equal and in sf's order. sf also reports three processing errors (bugs 9, 12, 15); the port reports none |
 
 The runs took 8.2 s and 10.1 s with sf and 3.3 s and 3.6 s with the port
 (i7-14700HX). The run of the XML rules on Nonprofit-Success-Pack took

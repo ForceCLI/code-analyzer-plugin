@@ -47,6 +47,8 @@ type Node struct {
 	containsComment    bool
 	commentText        string
 	suppressions       []SuppressionComment
+	// doc is the document of the file; only the root has it.
+	doc *document
 }
 
 type wrapKind int

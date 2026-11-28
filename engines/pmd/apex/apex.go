@@ -60,6 +60,7 @@ func ParseWithOptions(source, fileName string, opts ParseOptions) (*Node, error)
 	}
 	computeAttributes(root)
 	root.suppressions = b.comments.suppressionComments
+	root.doc = doc
 	return root, nil
 }
 

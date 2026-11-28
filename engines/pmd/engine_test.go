@@ -207,19 +207,18 @@ func TestRunRules_with_rules_not_relevant_to_the_workspace_returns_zero_violatio
 	}
 }
 
-// Upstream selects OperationWithLimitsInLoop and VfUnescapeEl, which are
-// not ported; the port's version selects AvoidDebugStatements with
-// VfUnescapeEl and checks the warning about the rule that is not ported.
+// Upstream also expects the two violations of VfUnescapeEl, which is not
+// ported; the port's version checks the warning about it instead.
 func TestRunRules_with_relevant_files_containing_violations_returns_the_violations(t *testing.T) {
 	engine := NewEngine(DefaultConfig())
 	events := collectEvents(engine)
 	workspace := newWorkspace(testDataPath("samplePmdWorkspace"))
-	got := run(t, engine, []string{"AvoidDebugStatements", "VfUnescapeEl"}, workspace)
+	got := run(t, engine, []string{"OperationWithLimitsInLoop", "VfUnescapeEl"}, workspace)
 	if len(got) != 1 {
 		t.Errorf("got %s", formatViolations(got))
 	}
-	expectContainsViolation(t, got, sampleViolation("AvoidDebugStatements", "Avoid debug statements since they impact on performance",
-		"AvoidDebugStatements.cls", 4, 9, 4, 27))
+	expectContainsViolation(t, got, sampleViolation("OperationWithLimitsInLoop", "Avoid operations in loops that may hit governor limits",
+		"OperationWithLimitsInLoop.cls", 4, 38, 4, 62))
 
 	// PMD cannot parse the empty Apex files.
 	errorLogs := events.logEvents(engineapi.LogLevelError)
