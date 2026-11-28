@@ -1,0 +1,213 @@
+{
+ "rule": "@salesforce-ux/slds/no-sldshook-fallback-for-lwctoken",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": ".example { color: var(--myapp-color-background-1, var(--slds-g-color-border-1)); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ".example { color: var(--lwc-color-background-1, var(--myapp-color-border-1)); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ".example { color: var(--slds-g-color-border-1); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ".example { color: var(--lwc-color-background-1); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ".example { color: var(--lwc-color-background-1, #333); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ".example { color: red; background: #fff; }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ".example { color: var(--lwc-color-background-1, var(--slds-unknown-token)); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": ".example { color: var(--lwc-color-background-1, var(--slds-g-color-border-1)); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-sldshook-fallback-for-lwctoken",
+     "fatal": false,
+     "message": "Remove the --slds-g-color-border-1 styling hook that is used as a fallback value for --lwc-color-background-1.",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 47,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": ".container .example:hover { background: var(--lwc-color-background-1, var(--slds-g-color-border-1)); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-sldshook-fallback-for-lwctoken",
+     "fatal": false,
+     "message": "Remove the --slds-g-color-border-1 styling hook that is used as a fallback value for --lwc-color-background-1.",
+     "line": 1,
+     "column": 45,
+     "endLine": 1,
+     "endColumn": 69,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": ".example { \n        color: var(--lwc-color-background-1, var(--slds-g-color-border-1));\n        background: var(--lwc-color-background-2, var(--slds-g-color-border-2));\n      }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-sldshook-fallback-for-lwctoken",
+     "fatal": false,
+     "message": "Remove the --slds-g-color-border-1 styling hook that is used as a fallback value for --lwc-color-background-1.",
+     "line": 2,
+     "column": 20,
+     "endLine": 2,
+     "endColumn": 44,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@salesforce-ux/slds/no-sldshook-fallback-for-lwctoken",
+     "fatal": false,
+     "message": "Remove the --slds-g-color-border-2 styling hook that is used as a fallback value for --lwc-color-background-2.",
+     "line": 3,
+     "column": 25,
+     "endLine": 3,
+     "endColumn": 49,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": ".example { color: var(--lwc-color-background-1, var(--slds-g-color-border-1, var(--lwc-color-background-2))); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-sldshook-fallback-for-lwctoken",
+     "fatal": false,
+     "message": "Remove the --slds-g-color-border-1 styling hook that is used as a fallback value for --lwc-color-background-1.",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 47,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": ".example { \n        color: var(--custom-color);\n        background: var(--lwc-color-background-1, var(--slds-g-color-border-1));\n        border: var(--lwc-color-background-2, #static-value);\n      }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-sldshook-fallback-for-lwctoken",
+     "fatal": false,
+     "message": "Remove the --slds-g-color-border-1 styling hook that is used as a fallback value for --lwc-color-background-1.",
+     "line": 3,
+     "column": 25,
+     "endLine": 3,
+     "endColumn": 49,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": ".example { color: var(--lwc-color-background-1, var(--sds-g-color-border-1)); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-sldshook-fallback-for-lwctoken",
+     "fatal": false,
+     "message": "Remove the --sds-g-color-border-1 styling hook that is used as a fallback value for --lwc-color-background-1.",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 47,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": ".example { width: calc(100% - var(--lwc-spacing-4, var(--slds-g-spacing-4))); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-sldshook-fallback-for-lwctoken",
+     "fatal": false,
+     "message": "Remove the --slds-g-spacing-4 styling hook that is used as a fallback value for --lwc-spacing-4.",
+     "line": 1,
+     "column": 35,
+     "endLine": 1,
+     "endColumn": 50,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

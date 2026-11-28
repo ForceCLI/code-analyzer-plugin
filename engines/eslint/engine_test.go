@@ -4,8 +4,7 @@ package eslint
 // tests of getName, describeRules, getEngineVersion, the events of
 // describeRules and the Fixable tag.  Upstream tests that apply a user
 // ESLint configuration file expect here the error this port reports for
-// those files.  The tests of runRules are pending until rules run; see
-// PORT_NOTES.md.
+// those files.  The tests of runRules are in engine_run_test.go.
 
 import (
 	"context"
@@ -308,10 +307,9 @@ func TestDescribeRules_tags_fixable_rules_Fixable(t *testing.T) {
 func TestRunRules_warns_about_selected_rules_that_are_not_ported_and_emits_progress(t *testing.T) {
 	engine := createEngineFromPlugin(t, defaultConfigForTesting(t))
 	events := collectEvents(engine)
-	// Upstream's case runs no-unused-vars and prefer-const; these two
-	// rules need the TypeScript type checker and the CSS parser, which
-	// this port does not have.
-	results, err := engine.RunRules(context.Background(), []string{"@typescript-eslint/await-thenable", "@salesforce-ux/slds/enforce-bem-usage"}, runOptions(t, newWorkspace(workspaceWithNoCustomConfig(t))))
+	// These two rules need the TypeScript type checker, which this port
+	// does not have.
+	results, err := engine.RunRules(context.Background(), []string{"@typescript-eslint/await-thenable", "@typescript-eslint/no-floating-promises"}, runOptions(t, newWorkspace(workspaceWithNoCustomConfig(t))))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -327,9 +325,10 @@ func TestRunRules_warns_about_selected_rules_that_are_not_ported_and_emits_progr
 			progress = append(progress, p.PercentComplete)
 		}
 	}
-	// From upstream's "When runRules is called, then it emits correct
-	// progress events": dummy1.css, dummy1.html, dummy1.js and dummy2.ts
-	// are scanned.
+	// The progress of upstream's "When runRules is called, then it emits
+	// correct progress events" (TestRunRules_emits_progress_events) does
+	// not depend on the rules: dummy1.css, dummy1.html, dummy1.js and
+	// dummy2.ts are scanned.
 	want := []float64{0, 1.5, 3, 8.63, 14.25, 19.88, 25.5, 27, 28.5, 30, 46.25, 62.5, 78.75, 95, 100}
 	if !slices.Equal(progress, want) {
 		t.Errorf("progress %v\nwant %v", progress, want)

@@ -20,6 +20,7 @@ var messageFiles embed.FS
 // Bundle names, the file names of messages/*.md.
 const (
 	bundleActionSummaryViewer   = "action-summary-viewer"
+	bundleAstDumpCommand        = "ast-dump-command"
 	bundleConfigCommand         = "config-command"
 	bundleConfigModel           = "config-model"
 	bundleConfigWriter          = "config-writer"

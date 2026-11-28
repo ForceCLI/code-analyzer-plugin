@@ -1,0 +1,189 @@
+{
+ "rule": "@salesforce-ux/slds/reduce-annotations",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "\n        .valid-class {\n          color: green;\n        }\n      ",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        /* Regular comment */\n        .my-other-class {\n          background: orange;\n        }\n      ",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        /* stylelint-disable */\n        .example-class {\n          color: red;\n        }\n      ",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        /* Some other comment */\n        /* Not an annotation */\n        .another-class {\n          margin: 10px;\n        }\n      ",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\n        /* @sldsValidatorAllow */\n        .my-class {\n          color: red;\n        }\n      ",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/reduce-annotations",
+     "fatal": false,
+     "message": "Remove this annotation and update the code to SLDS best practices. For help, file an issue at https://github.com/salesforce-ux/slds-linter/",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        /* @sldsValidatorIgnore */\n        .another-class {\n          background: blue;\n        }\n      ",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/reduce-annotations",
+     "fatal": false,
+     "message": "Remove this annotation and update the code to SLDS best practices. For help, file an issue at https://github.com/salesforce-ux/slds-linter/",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        /* @sldsValidatorIgnoreNextLine */\n        .another-class {\n          background: blue;\n        }\n      ",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/reduce-annotations",
+     "fatal": false,
+     "message": "Remove this annotation and update the code to SLDS best practices. For help, file an issue at https://github.com/salesforce-ux/slds-linter/",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        /* @sldsValidatorAllow */\n        /* @sldsValidatorIgnore */\n        .valid-class {\n          color: yellow;\n        }\n      ",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/reduce-annotations",
+     "fatal": false,
+     "message": "Remove this annotation and update the code to SLDS best practices. For help, file an issue at https://github.com/salesforce-ux/slds-linter/",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@salesforce-ux/slds/reduce-annotations",
+     "fatal": false,
+     "message": "Remove this annotation and update the code to SLDS best practices. For help, file an issue at https://github.com/salesforce-ux/slds-linter/",
+     "line": 3,
+     "column": 9,
+     "endLine": 3,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        /* @sldsValidatorAllow some extra text */\n        .test-class {\n          padding: 5px;\n        }\n      ",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/reduce-annotations",
+     "fatal": false,
+     "message": "Remove this annotation and update the code to SLDS best practices. For help, file an issue at https://github.com/salesforce-ux/slds-linter/",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 50,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        /* Regular comment */\n        /* @sldsValidatorIgnoreNextLine */\n        .mixed-example {\n          border: 1px solid red;\n        }\n      ",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/reduce-annotations",
+     "fatal": false,
+     "message": "Remove this annotation and update the code to SLDS best practices. For help, file an issue at https://github.com/salesforce-ux/slds-linter/",
+     "line": 3,
+     "column": 9,
+     "endLine": 3,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        /* @sldsValidatorIgnore */\n        .single-line-annotation {\n          width: 100%;\n        }\n      ",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/reduce-annotations",
+     "fatal": false,
+     "message": "Remove this annotation and update the code to SLDS best practices. For help, file an issue at https://github.com/salesforce-ux/slds-linter/",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

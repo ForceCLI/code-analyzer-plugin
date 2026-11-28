@@ -316,3 +316,46 @@ files in `apex/testdata/xpath/` from
   `FILE`.
 - The other sources in `apex/testdata/ast/` are self-written.
 - `apex/internal/astdump/RefDump.java` is self-written; it calls PMD.
+
+## AST dump (`astdump.go`)
+
+`GenerateAST(language, file)` is `PmdEngine.generateAst` of
+code-analyzer-pmd-engine 0.46.0, which `sf code-analyzer ast-dump` calls.
+Upstream runs the `ast-dump` command of the PMD wrapper jar
+(`PmdAstDumper.java`): it looks the language up in PMD's registry and runs
+PMD's `TreeExporter` with the XML renderer. What that produces in 5.16.0,
+and what the port returns:
+
+| Language | PMD 7.26.0 in code-analyzer 5.16.0 | Port |
+|---|---|---|
+| `apex` | the tree | `*apex.Node`; `apex.DumpXML` writes PMD's text |
+| `visualforce` | the tree | `*UnsupportedLanguageError`: the port has no parser that builds PMD's Visualforce tree |
+| `javascript` | `Language not supported: javascript`: PMD's id for the language is `ecmascript` | the same error |
+| `html` | `#document is not a valid XML name`: `XmlTreeRenderer` rejects the name of the root node, whatever the file holds | the same error |
+| `xml` | `XmlEncoding is not a valid XML name`: the renderer rejects names that start with `xml`, and the root node has the attribute `XmlEncoding`. A file that is not well-formed fails before, with `Parse exception: org.xml.sax.SAXParseException; ...` | the same error for well-formed files; for the others `Parse exception: XML syntax error ...` with the port's wording |
+
+The file is read as Java's UTF-8 decoder reads it (`decodeUTF8`): each
+ill-formed byte sequence becomes one U+FFFD, where Go's conversion to runes
+gives one U+FFFD for each byte. An encoded surrogate (`ED A0 80`) is one
+sequence of three bytes for Java. The cases were checked against
+`sf code-analyzer ast-dump`. The engine's run, once ported, needs the
+same decoding.
+
+For an Apex file that does not parse, the error is PMD's
+`Parse exception: com.google.summit.SummitAST$ParseException: Failed to
+parse <file>:` followed by one `Syntax error at <line>:<column>: ...` line
+for each syntax error. The line, column and offending token match PMD;
+the lists of expected tokens come from apexfmt's grammar, whose token
+names and token order differ from apex-parser's.
+
+The XML well-formedness check (`checkWellFormedXML`) uses `encoding/xml`
+plus the checks it does not make: one root element, no text after it,
+bound namespace prefixes (the JDK parser is namespace aware), no repeated
+attribute, the XML declaration first, and the general entities of the
+internal DTD subset. Seventeen files that the JDK parser accepts or rejects
+were checked against `sf code-analyzer ast-dump`; the port classifies them
+the same way.
+
+### Parity
+
+PARITY_PLACEHOLDER

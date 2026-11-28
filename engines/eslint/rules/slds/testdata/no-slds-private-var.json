@@ -1,0 +1,235 @@
+{
+ "rule": "@salesforce-ux/slds/no-slds-private-var",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": ".example { --slds-valid-var: #fff; }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ".example { color: red; }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ".example { background: #123456; }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ".example { --my-custom-var: blue; }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ".example { --slds-regular-hook: var(--lwc-brand-primary); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ".container .example:hover { --slds-button-color: #0176d3; }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ".example { margin: 0; padding: 8px; }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": ".example { --_slds-deprecated-var: #fff; }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-slds-private-var",
+     "fatal": false,
+     "message": "This styling hook is reserved for internal Salesforce use. Remove the --_slds- or --slds-s private variable within selector --_slds-deprecated-var. For more information, look up private CSS in lightningdesignsystem.com.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 40,
+     "fix": {
+      "range": [
+       11,
+       39
+      ],
+      "text": "--slds-deprecated-var: #fff"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": ".container .example { --_slds-private-hook: #123456; }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-slds-private-var",
+     "fatal": false,
+     "message": "This styling hook is reserved for internal Salesforce use. Remove the --_slds- or --slds-s private variable within selector --_slds-private-hook. For more information, look up private CSS in lightningdesignsystem.com.",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 52,
+     "fix": {
+      "range": [
+       22,
+       51
+      ],
+      "text": "--slds-private-hook: #123456"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        .example1 { \n          --_slds-deprecated-var: #fff; \n        }\n        .example2 { \n          --_slds-another-private: #000; \n        }\n      ",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-slds-private-var",
+     "fatal": false,
+     "message": "This styling hook is reserved for internal Salesforce use. Remove the --_slds- or --slds-s private variable within selector --_slds-deprecated-var. For more information, look up private CSS in lightningdesignsystem.com.",
+     "line": 3,
+     "column": 11,
+     "endLine": 3,
+     "endColumn": 39,
+     "fix": {
+      "range": [
+       32,
+       60
+      ],
+      "text": "--slds-deprecated-var: #fff"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "@salesforce-ux/slds/no-slds-private-var",
+     "fatal": false,
+     "message": "This styling hook is reserved for internal Salesforce use. Remove the --_slds- or --slds-s private variable within selector --_slds-another-private. For more information, look up private CSS in lightningdesignsystem.com.",
+     "line": 6,
+     "column": 11,
+     "endLine": 6,
+     "endColumn": 40,
+     "fix": {
+      "range": [
+       104,
+       133
+      ],
+      "text": "--slds-another-private: #000"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": ".example:hover { --_slds-hover-state: #0176d3; }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-slds-private-var",
+     "fatal": false,
+     "message": "This styling hook is reserved for internal Salesforce use. Remove the --_slds- or --slds-s private variable within selector --_slds-hover-state. For more information, look up private CSS in lightningdesignsystem.com.",
+     "line": 1,
+     "column": 18,
+     "endLine": 1,
+     "endColumn": 46,
+     "fix": {
+      "range": [
+       17,
+       45
+      ],
+      "text": "--slds-hover-state: #0176d3"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        @media (min-width: 768px) {\n          .example { --_slds-responsive-var: 20px; }\n        }\n      ",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-slds-private-var",
+     "fatal": false,
+     "message": "This styling hook is reserved for internal Salesforce use. Remove the --_slds- or --slds-s private variable within selector --_slds-responsive-var. For more information, look up private CSS in lightningdesignsystem.com.",
+     "line": 3,
+     "column": 22,
+     "endLine": 3,
+     "endColumn": 50,
+     "fix": {
+      "range": [
+       58,
+       86
+      ],
+      "text": "--slds-responsive-var: 20px"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": ".example { --_slds-complex-var: var(--lwc-brand-primary, #0176d3); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-slds-private-var",
+     "fatal": false,
+     "message": "This styling hook is reserved for internal Salesforce use. Remove the --_slds- or --slds-s private variable within selector --_slds-complex-var. For more information, look up private CSS in lightningdesignsystem.com.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 66,
+     "fix": {
+      "range": [
+       11,
+       65
+      ],
+      "text": "--slds-complex-var: var(--lwc-brand-primary, #0176d3)"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

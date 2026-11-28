@@ -36,6 +36,8 @@ ESLint itself, in `linter/`:
 | `lib/languages/js/source-code/token-store/*` | `linter/token_store.go` | Ported |
 | `lib/languages/js/index.js` (`parse`, `matchesSelectorClass`) | `linter/linter.go`, `linter/language.go` | Ported for skyfire |
 | `lib/shared/deep-merge-arrays.js`, `option-utils.js`, `directives.js` | `linter/options.go`, `linter/inline_config.go` | Ported |
+| `lib/config/config.js` (`getRuleOptionsSchema`, `getOrCreateValidator`, the merging of `meta.defaultOptions`, `validateRulesConfig` and its messages), `lib/shared/ajv.js` | `linter/rule_options.go` | Ported (see Rule Option Validation) |
+| ajv 6.15.0 (the keywords the rules' option schemas use, with ESLint's options), fast-deep-equal 3.1.3 | `linter/ajv/` | Ported (see Rule Option Validation) |
 | `@eslint/plugin-kit` 0.4.1 `ConfigCommentParser`, levn 0.4.1 | `linter/comment_parser.go` | Ported; levn only for the Object type |
 | esquery 1.7.0 | `linter/esquery/` | Ported: grammar and matcher, `match` |
 | `lib/rules/utils/ast-utils.js` | `rules/astutils/astutils.go`, `rules/astutils/ast_utils.go` | Ported, except `canTokensBeAdjacent` tokenizes code fragments with skyfire's parser (inside parentheses) and a scanner of words, private names and punctuators for fragments that do not parse, in place of `espree.tokenize` |
@@ -97,10 +99,10 @@ file will run. This port never runs it.
 `RunRules` runs the selected rules that have a Go implementation
 (`rules.Lookup`) on the files to scan, with the severities and options of
 the base configuration (`calculateRulesForFile`) merged with each rule's
-default options. Selected rules without a Go implementation are not run:
-one warning (`RulesNotPorted`) gives their number, and a debug message
-names them. HTML and CSS files are not parsed; none of their rules is
-ported.
+default options and validated against the rule's schema, which assigns
+the schema's defaults (see Rule Option Validation). Selected rules
+without a Go implementation are not run: one warning (`RulesNotPorted`)
+gives their number, and a debug message names them.
 
 Parsing, per file, as upstream's base configuration does:
 
@@ -115,6 +117,17 @@ Parsing, per file, as upstream's base configuration does:
   to parse with typescript-eslint's message; this port reads the nearest
   `tsconfig.json` (`files`, `include`, `exclude`; `extends` is not
   followed).
+- CSS files (the `css` extensions, `.css` and `.scss` by default):
+  skyfire's `csstree` package, which gives the tree of `@eslint/css` 0.9.0
+  (CSSTree 3.6.9) with the SLDS element's `tolerant: true`, so a parse
+  never fails (see SLDS Configuration Rules).
+- HTML files (the `html` extensions, `.html`, `.htm` and `.cmp` by
+  default): skyfire's `eshtml` package, a port of `@html-eslint/parser`
+  0.34.0 and es-html-parser 1.0.0-alpha.8, in ESLint's JavaScript language,
+  as the SLDS HTML element configures it. Without the SLDS elements
+  (`disable_slds_base_config`) no configuration element applies to these
+  files, and they are not scanned, as ESLint's `isPathIgnored` leaves them
+  out.
 - Language options (ecmaVersion 2026, sourceType "commonjs" for `.cjs`,
   parser options, settings) come from `language_options.json`, written by
   `generate/extract-language-options.js` with ESLint's
@@ -139,7 +152,9 @@ rules of the `lwc` rule mappings (`rules/lwc`, `rules/lwcplatform`,
 `rules/lightning`, `rules/importplugin`, `rules/jest`; see
 `rules/LWC_CHECKLIST.md` and LWC Configuration Rules below). The 132
 rules of the `react` and `react-jsx-a11y` rule mappings are ported too
-(`rules/REACT_CHECKLIST.md`, React Configuration Rules below). Their metadata
+(`rules/REACT_CHECKLIST.md`, React Configuration Rules below), and the 14
+rules of the `slds-html` and `slds-css` rule mappings (`rules/slds`,
+`rules/SLDS_CHECKLIST.md`, SLDS Configuration Rules below). Their metadata
 (messages, default options, `fixable`, `hasSuggestions`) comes from the
 catalog (`LinterRule`).
 
@@ -340,6 +355,160 @@ and `react/react-in-jsx-scope`, which the catalog has but upstream does
 not describe (the `jsx-runtime` configuration turns them off), are not
 ported.
 
+### SLDS Configuration Rules
+
+`rules/slds` ports the 14 rules of @salesforce-ux/eslint-plugin-slds 1.2.1
+that the SLDS elements turn on, with the helpers of the plugin's
+`build/utils`, the metadata files of @salesforce-ux/sds-metadata 1.2.1
+(`rules/slds/metadata`, embedded; objects whose entries a rule iterates
+keep JavaScript's `Object.entries` order) and the part of chroma-js 3.2.0
+that the rules use (`valid`, `hex`, Lab conversion, `deltaE`, the named
+colors; `rules/slds/chroma.go`).
+
+- CSS (12 rules): the linter's CSS language is that of @eslint/css:
+  `columnStart` 1 (rules report CSSTree locations; `linter.CSSReportLoc`
+  makes them 0-based for the reports, which add 1), `getText` and
+  `getRange` from the offsets of a node's location, `getParent` and
+  `getAncestors` from the traversal, the comments for `context.sourceCode.
+  comments` and for directives, and the directive labels of
+  `CSSSourceCode` (the `eslint` labels; `/* global */`, `/* exported */`
+  and `/* eslint-env */` are not directives in CSS). Selectors are matched
+  with the linter's esquery on csstree nodes (`Prop`) with @eslint/css's
+  visitor keys. The rules that parse a declaration value themselves call
+  `csstree.ParseValue` and `csstree.Generate`, which are CSSTree's
+  `parse(text, {context: "value", positions: true})` and `generate`.
+  skyfire's `csstree` gives Raw nodes for the preludes of `@media`,
+  `@container`, `@layer` and `@nest`, which no SLDS rule reads.
+- HTML (3 rules, `no-deprecated-classes-slds2` also in CSS): ESLint's
+  JavaScript language with the tree of `eshtml`: its tokens and
+  `CommentContent` comments (directives such as `<!-- eslint-disable-line
+  -->` work as in upstream), `columnStart` 0 and parents along the visitor
+  keys. The rules that have an HTML and a CSS visitor choose by the file
+  name, as upstream does (`.css` and `.scss` give the CSS visitor).
+- Settings: the CSS element's `sldsRules`; the 14 rules do not read them.
+- `no-hardcoded-values-slds2`'s `customMapping` option is read in sorted
+  key order, since the linter gives option objects as Go maps; the base
+  configuration sets no options, and the order only matters when two
+  entries map the same property and value.
+- chroma's `deltaE` differs from the installed chroma-js by up to 1e-7 for
+  grays, whose Lab a and b are near 0 (the last bits of `Math.pow` differ
+  between V8 and Go); the rules compare distances with the threshold 10
+  and with each other, and no corpus result differs.
+
+Tests (`rules/slds/rules_test.go`): the RuleTester cases of the plugin's
+tests (salesforce-ux/slds-linter at tag 1.2.1,
+`packages/eslint-plugin-slds/test/rules`) for the 14 rules, recorded with
+the installed packages and code analyzer's SLDS language options
+(`rules/generate/extract-slds-rule-cases.js`): 305 cases, with the cases of
+the deprecated `no-deprecated-slds-classes` recorded with
+`no-deprecated-classes-slds2`, whose CSS visitor they test; the tests of
+`enforce-bem-usage`'s CSS visitor, which code analyzer does not configure,
+and of the two rules code analyzer does not configure are not recorded.
+Plus 19 cases written for this port (`rules/slds/testdata/cases`). 309
+pass as recorded; 15 are upstream bugs the port does not reproduce
+(`rules/slds/testdata/differences.json`; see Upstream Rule Bugs the Port
+Does Not Reproduce). chroma: 387 strings and 1936 pairs recorded with the
+installed chroma-js (`rules/generate/extract-chroma-cases.js`,
+`rules/slds/chroma_test.go`).
+
+Parity with code analyzer 5.16.0 (the 14 rules, with the messages,
+locations and fixes of ESLint with the SLDS elements, which equal those of
+`sf code-analyzer run -r eslint:SLDS --include-fixes` on dreamhouse-lwc,
+193 of 193): lwc-recipes 331 of 332, dreamhouse-lwc 193 of 193, ebikes-lwc
+72 of 72, design-system-react 6 of 6, NebulaLogger 115 of 115,
+Nonprofit-Success-Pack 18200 of 18201, sldsx 24461 of 24462 and the aura
+framework (forcedotcom/aura, without vendored ckeditor files, generated
+docs and files over 200 KB: 1181 files) 2296 of 2299 equal. The 6 other
+violations end on the line where the declaration value ends, the next line
+for a last declaration without a semicolon, and the port ends them on the
+line of the value (an upstream bug, below); Nonprofit-Success-Pack has 10
+more violations of `modal-close-button-issue` in Aura
+`lightning:buttonIcon` components, which upstream never checks (an
+upstream bug, below). With the Recommended eslint rules (`-r
+eslint:Recommended`, which includes the 14): dreamhouse-lwc 824 of 824,
+ebikes-lwc 118 of 118 and lwc-recipes 3640 of 3641 violations equal, fixes
+included; the other is the end line above.
+
+### Rule Option Validation
+
+ESLint validates the options of each rule that is on, in the
+configuration and in /* eslint */ comments, with ajv 6.15.0 and the
+options of `lib/shared/ajv.js` (`useDefaults`, `verbose`, `missingRefs:
+"ignore"`, the draft-04 meta schema, schema validation off). The port
+(`linter/rule_options.go`, `linter/ajv/`):
+
+- `ruleOptionsSchema` is `getRuleOptionsSchema`: no schema (`null` in the
+  catalog) and `[]` allow no options, an array becomes
+  `{type: "array", items, minItems: 0, maxItems}`, `false` turns
+  validation off, an object is used as it is, and another value is
+  ESLint's `InvalidRuleOptionsSchemaError` (`RuleSchemaError`), which
+  ESLint throws and the engine returns as its error.
+- `NormalizeRuleOptions` merges `meta.defaultOptions` (`deepMergeArrays`,
+  with the key order of the catalog's JSON) and validates. ajv assigns the
+  `default` of properties and of items in an items list; as ESLint
+  validates `ruleOptions.slice(1)`, defaults assigned to the elements of
+  the list itself are lost and those assigned inside its objects are
+  kept. Invalid options give `RuleOptionsError`, whose message is
+  validateRulesConfig's (`Key "rules": Key "<rule>":` and a
+  `\tValue <JSON> <ajv message>.` line per ajv error, with the
+  `Unexpected property ... Expected properties: ...` line for
+  `additionalProperties`).
+- Inline configuration: as in `linter.js`, the severity is checked, the
+  options are merged with `meta.defaultOptions` (a comment with only a
+  severity keeps the configured options and validates them only when
+  the configured rule was off), the unused inline configuration check
+  runs, and then the options are validated. Invalid options are a problem
+  of the rule at the comment's location:
+  `Inline configuration for rule "<rule>" is invalid:\n\t<the validation
+  message after its "Key ...:" prefix>\n`.
+- The rules made with typescript-eslint's `RuleCreator` (the
+  typescript-eslint and jest rules; `defaultOptionsInMeta` false in the
+  catalog) have `defaultOptions` that ESLint does not merge: it validates
+  the options without them, and the rule's create function merges them.
+  `Rule.DefaultOptions` holds them, and the linter merges them into the
+  rule context's options.
+- The engine validates the options of the rules that run, once per
+  configuration entry (`Engine.normalizedOptions`). ESLint validates every
+  rule that is on; the base configuration's options are valid for every
+  combination of the `disable_*_base_config` fields
+  (`TestBaseConfig_rule_options_match_the_rule_schemas`).
+- `linter/ajv` interprets a schema with the control flow of the code that
+  ajv's templates generate (`lib/dot/*.jst`), so that it gives ajv's
+  errors in ajv's order and assigns ajv's defaults: without `allErrors`,
+  the first error outside anyOf, oneOf, not, if and propertyNames ends
+  the validation with that error alone, and inside them errors
+  accumulate; the keywords run in ajv's type groups (number, string,
+  array, object, then the others), each group only while there is no
+  error, except the first group after a failed `type` check; a `$ref`
+  whose target has no `$ref` is inlined, and another target is validated
+  as a function of its own, which is not composite and returns its first
+  error; defaults are assigned only outside composite rules; `then` and
+  `else` are validated in the composite state of their schema; a `$ref`
+  with other keywords ignores them, except a `type` check that comes
+  first; `required` gives `'.name'` or `['name-with-dash']` for
+  properties without a schema of their own and `'name'` for the others;
+  uniqueItems reports `items ## j and i` with the indices of the hash or
+  of the nested loop, as ajv's two code paths do. Enum, const and
+  uniqueItems compare with fast-deep-equal 3.1.3, patterns use
+  `engines/regex/jsregex`, string lengths count code points (ajv's
+  `ucs2length`) and data is printed with `JSON.stringify`'s key order and
+  escapes (`ajv.Stringify`).
+- The keywords are those of the catalog's 557 schemas: `type` (and type
+  lists), `enum`, `const`, `properties`, `additionalProperties`,
+  `patternProperties`, `required`, `propertyNames`, `items` (schema and
+  list), `additionalItems`, `minItems`, `maxItems`, `uniqueItems`,
+  `minLength`, `maxLength`, `pattern`, `minimum`, `maximum`,
+  `exclusiveMinimum`, `exclusiveMaximum`, `minProperties`,
+  `maxProperties`, `anyOf`, `oneOf`, `allOf`, `not`, `if`/`then`/`else`,
+  `$ref` to JSON pointers in the root (`#/definitions/`, `#/$defs/`,
+  `#/items/0/$defs/`) and boolean schemas. `Compile` rejects `format`,
+  `dependencies`, `contains`, `multipleOf` and `$data`, which ajv
+  implements and no schema uses.
+
+No JSON Schema library is used: ESLint's messages are ajv 6's messages,
+error order and `data` values, which a library for another validator does
+not give.
+
 ### Remaining Work
 
 - [ ] The other rules (see the infrastructure table below); the `eslint`
@@ -356,8 +525,10 @@ ported.
 - [ ] Parsing error messages: skyfire's follow esbuild, not Babel or
       TypeScript (`Unterminated string literal` for Babel's `Unterminated
       string constant. (2:4)`)
-- [ ] Rule option schemas are not validated, so an /* eslint */ comment
-      with invalid options is not reported
+- [x] Rule option schemas are validated as ESLint validates them with
+      ajv, for the base configuration and for /* eslint */ comments, whose
+      invalid options are reported at the comment with ESLint's message
+      (see Rule Option Validation)
 - [ ] `/* eslint-env */` comments only produce a process warning in ESLint
       9; this port gives none
 - [ ] A directive comment that names a rule of a loaded plugin that is not
@@ -365,10 +536,6 @@ ported.
       debug message that upstream does not give
 - [ ] TypeScript scope analysis uses the `esnext` lib; upstream takes it
       from the project's compiler options
-- [ ] `astutils.FunctionID` gives no id for a `TSDeclareFunction`, so the
-      core `max-params` rule leaves the function's name out of its message
-      for `declare function f(...)`; `@typescript-eslint/max-params` passes
-      the core rule a FunctionDeclaration with the declaration's fields
 
 ## The Rule Catalog
 
@@ -395,7 +562,9 @@ It holds:
   its rule mapping (severity, tags, mapping file), `meta.type`,
   `meta.docs.description` and `url`, `deprecated`, `fixable`,
   `hasSuggestions`, `docs.requiresTypeChecking`, `messages`, `schema`,
-  default options, and its infrastructure needs.
+  default options (`meta.defaultOptions`, or the `defaultOptions` of a
+  rule made with typescript-eslint's `RuleCreator`, which
+  `defaultOptionsInMeta` tells apart), and its infrastructure needs.
 
 `generate/capture-upstream.js` writes `testdata/upstream_describe_cases.json`
 by running upstream's `describeRules`. Both scripts take the node_modules
@@ -509,11 +678,68 @@ Parity tests:
   rules of the same command with `-w ws -c code-analyzer.yml` in
   `testdata/sfProject`.
 
-`runRules` cases of `engine.test.ts` transcribed with ported rules
-(`engine_test.go`, `run_test.go`): the run progress events, unparsable
-files and their error event, directives for unknown rules, fixes and
-suggestions with their line and column conversion (as a comparison with
-code analyzer's output), and leaving fixes and suggestions out.
+The `runRules` tests are in `engine_run_test.go`, `end_to_end_test.go`
+and `parser_selection_test.go`, with upstream's `test/test-data`
+workspaces in `testdata`. Cases whose assertions need behavior the port does not have
+are skipped as pending (`pending`), with upstream's assertions in place,
+so that they run once the behavior is ported; cases that apply a user
+ESLint configuration file expect this port's error:
+
+- `engine.test.ts`, the 28 cases of "Typical tests for the runRules
+  method", the run events and "Tests for fixes and suggestions in
+  runRules": 27 pass (4 of them expect the user configuration error:
+  custom plugin rules, custom rules for other extensions, a
+  configuration with ignores, a legacy ignore file), including the
+  defaults case, with its dummy1.html violation, and the HTML-only case;
+  the case of a workspace
+  whose configuration installs other versions of the base plugins is not
+  transcribed: it unzips a 20 MB workspace with node_modules and applies
+  its eslint.config.mjs, which gives the user configuration error. The
+  unparsable file case passes except for Babel's message, whose
+  assertion is a pending test of its own (skyfire's parsing error
+  messages differ). The two includeFixes false cases are one test, since
+  Go has no unset option.
+- `end-to-end.test.ts`, 4 cases: the typical workflow passes, with its
+  .html and .css violations of the SLDS rules and no warning; its
+  JavaScript and TypeScript assertions are also a test of their own. The legacy
+  configuration case expects the user configuration error. The
+  auto-discovered malicious configuration is not executed, with
+  upstream's warning; the explicit one is not executed either and gives
+  the user configuration error, where upstream executes it.
+- `parser-selection.test.ts`, 33 cases: all pass. Upstream looks for
+  "Parsing error" in violation messages, which never holds one; the tests
+  also check that no error event is emitted.
+
+Not transcribed: `generate-react-a11y-goldfile.test.ts` writes the
+jsx-a11y goldfile, which the describeRules tests compare;
+`perf-eslint.test.ts` and `perf-eslint-run.test.ts` measure time and
+memory of ESLint and are skipped unless enabled; `misc.test.ts`'s check
+of the size of the stringified ESLint options and `utils.test.ts`'s
+`makeUnique` and `makeStringifiable` have no counterpart in the port,
+which passes no options to a worker thread.
+
+Rule option validation (see Rule Option Validation), with the results of
+the installed ajv and ESLint recorded by
+`linter/generate/record-rule-option-validation.js`:
+
+- `linter/ajv`: 4915 option lists for the schemas of the 557 rules of the
+  catalog (3264 rejected), generated from each schema (its types, enums,
+  properties, items and limits, one-change variants of the accepted
+  lists, and lists written by hand for 23 rules with large schemas),
+  compared with ajv's errors (keyword, message, params, data) and the
+  lists after validation with ajv's defaults; 143 cases of the schema
+  constructs (`testdata/construct_cases.json`), one test per construct.
+- `testdata/inline_rule_option_cases.json`: 2017 /* eslint */ comments
+  linted by the installed ESLint with the catalog's schemas and default
+  options, compared with the port's messages, locations and the options
+  the rule receives (1261 comments are rejected).
+- ESLint's linter tests of invalid inline configurations and invalid
+  schemas (`linter/rule_options_test.go`), the validity of the base
+  configuration's options, and a run of the engine with an invalid inline
+  configuration.
+- The rule test harnesses (`rules/ruletest`) validate each case's options
+  as ESLint's RuleTester does, so the rule tests run with the schemas'
+  defaults assigned.
 
 Tests of the linter, extracted from the upstream tests by running them
 with the installed packages and recording each call and its result
@@ -593,16 +819,7 @@ with the installed packages and recording each call and its result
 
 Pending until more rules are ported:
 
-- `engine.test.ts`: the `runRules` cases with rules that are not ported
-  (`no-invalid-regexp`, the TypeScript, HTML, SLDS, React and custom
-  plugin rules).
-- `end-to-end.test.ts`, `parser-selection.test.ts`,
-  `generate-react-a11y-goldfile.test.ts`.
-- `perf-eslint.test.ts`, `perf-eslint-run.test.ts` (upstream's performance
-  checks of ESLint).
-- `misc.test.ts`: the size of the stringified ESLint options.
-- `utils.test.ts`: `makeUnique` and `makeStringifiable`, which are not
-  ported as functions of their own.
+- The pending case above (Babel's parsing error messages).
 - The rule tests of each plugin (ESLint's `tests/lib/rules`, the plugins'
   `tests/`), which upstream does not run but which a port of each rule
   needs.
@@ -658,6 +875,27 @@ of the rule's package). Source locations are in the installed packages.
 | `jsx-a11y/no-redundant-roles`, `role-supports-aria-props` | a `<menu>` whose `type` has a literal value that is not a string | `lib/util/implicitRoles/menu.js:15` calls `toUpperCase` on it | gives no implicit role |
 | `jsx-a11y/no-redundant-roles`, `role-supports-aria-props` | an `<img>` whose `src` has a literal value that is neither a string nor an array (`src={1}`) | `lib/util/implicitRoles/img.js:26` calls `includes` on it | treats the value as not containing `.svg` |
 
+## Upstream Rule Bugs the Port Does Not Reproduce
+
+Where an upstream SLDS rule reports a wrong location, fix or message
+because of a bug in the rule, the port reports what the rule intends. Each
+row has a case in `rules/slds/testdata/differences.json` that records
+upstream's result and checks the port's. Source locations are in the
+installed `@salesforce-ux/eslint-plugin-slds` 1.2.1 (`build/`).
+
+| Rule | Trigger | Upstream cause | Port behavior |
+|---|---|---|---|
+| `enforce-bem-usage` | a class name that is an `Object.prototype` property (`class="toString"`) | `rules/enforce-bem-usage.js:46` tests `className in bemMapping`, which is true for inherited properties, and reports the function's text as the new name; the fix writes `[object Undefined]` | looks up the mapping's own entries; no report |
+| `enforce-bem-usage`, `no-deprecated-classes-slds2` (HTML) | white space around the `=` of the class attribute (`class = "..."`) | `rules/enforce-bem-usage.js:47`, `rules/no-deprecated-classes-slds2.js:43` compute the column as the attribute's column plus the index of the class plus 7, the length of `class="` | reports the class at its offset in the attribute value |
+| `enforce-bem-usage`, `no-deprecated-classes-slds2` (HTML) | a class on a later line of the attribute value | the same lines report every class on the line where the attribute starts | reports the class at its line and column |
+| `enforce-bem-usage`, `no-deprecated-classes-slds2` (HTML) | a class name that is part of an earlier class (`class="slds-box--small-x slds-box--small"`) | the index comes from `indexOf`, and `enforce-bem-usage.js:68` fixes with `String.replace`, which replaces the first occurrence | reports and fixes the class at its own position |
+| `enforce-bem-usage` | a class that occurs twice in the attribute | both reports get the location of the first occurrence | reports each occurrence at its position |
+| `modal-close-button-issue` | an Aura `lightning:buttonIcon` component | `rules/modal-close-button-issue.js:72` compares the tag name with `lightning:buttonIcon`, but es-html-parser lowercases tag names, so the branch never runs | compares with `lightning:buttonicon` and checks the component |
+| `modal-close-button-issue` | a `lightning-button-icon` whose class contains `slds-modal__close` as part of another class (`slds-modal__close-x`) | `rules/modal-close-button-issue.js:76` tests the attribute text with `includes` | tests the class names |
+| `modal-close-button-issue` | a `lightning-button-icon` with both a `class` and an `icon-class` attribute and `variant="bare-inverse"` | the variant is checked inside the check of each of the two attributes (`rules/modal-close-button-issue.js:117`), so it is reported twice | reports it once |
+| `lwc-token-to-slds-hook`, `no-slds-namespace-for-custom-hooks` | a token on a later line of a declaration value | `rules/v9/lwc-token-to-slds-hook.js:155`, `rules/v9/no-slds-namespace-for-custom-hooks.js:88` add the column of the value's start to the token's column on every line | gives the token's column on its line |
+| `no-hardcoded-values-slds2` | a value of a declaration whose value ends on a later line (a last declaration without a semicolon before the line break), or a value on a later line of the declaration value | `utils/hardcoded-shared-utils.js:78` (`handleShorthandAutoFix`) puts the start on the value's first line and the end on the value's last line, with columns counted from the value's start | gives the line and column of the start and end of the reported value |
+
 ## Differences From Upstream
 
 - User configuration files and legacy ignore files give an error (see
@@ -665,4 +903,5 @@ of the rule's package). Source locations are in the installed packages.
 - Errors that ESLint throws are reproduced without the stack trace and the
   dump of the ESLint options.
 - Only ported rules run (see Running Rules).
+- The SLDS rules do not reproduce the upstream bugs above.
 - Parsing error messages differ (see Remaining Work).

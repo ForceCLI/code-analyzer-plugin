@@ -2,11 +2,11 @@ package linter
 
 import (
 	"fmt"
+	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/linter/esquery"
 	"strings"
 
 	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/scope"
 	"github.com/octoberswimmer/skyfire/estree"
-	"github.com/octoberswimmer/skyfire/estree/ast"
 )
 
 // LatestEcmaVersion is ESLint's LATEST_ECMA_VERSION, the ecmaVersion of
@@ -28,12 +28,16 @@ type LanguageOptions struct {
 	ParserName string
 	// ParserOptions are languageOptions.parserOptions.
 	ParserOptions map[string]any
+	// Language is the language of the file: JavaScript (with skyfire's
+	// parser), CSS (@eslint/css with tolerant parsing) or HTML (the
+	// JavaScript language with @html-eslint/parser).
+	Language Language
 }
 
 // MatchesSelectorClass decides the class selectors of ESLint's JavaScript
 // language (":statement", ":expression", and so on). It panics for other
 // names, as ESLint throws.
-func MatchesSelectorClass(className string, node ast.Node, ancestry []ast.Node) bool {
+func MatchesSelectorClass(className string, node esquery.Node, ancestry []esquery.Node) bool {
 	typ := node.Type()
 	switch strings.ToLower(className) {
 	case "statement":
@@ -56,7 +60,7 @@ func MatchesSelectorClass(className string, node ast.Node, ancestry []ast.Node) 
 	panic(fmt.Errorf("Unknown class name: %s", className))
 }
 
-func isExpressionType(typ string, ancestry []ast.Node) bool {
+func isExpressionType(typ string, ancestry []esquery.Node) bool {
 	return strings.HasSuffix(typ, "Expression") ||
 		strings.HasSuffix(typ, "Literal") ||
 		(typ == "Identifier" && (len(ancestry) == 0 || ancestry[0].Type() != "MetaProperty")) ||

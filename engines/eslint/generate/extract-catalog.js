@@ -649,6 +649,10 @@ async function main() {
 			messages: jsonSafe(meta.messages) || {},
 			schema: jsonSafe(meta.schema === undefined ? null : meta.schema),
 			defaultOptions: jsonSafe(meta.defaultOptions || rule.defaultOptions || null),
+			// ESLint merges meta.defaultOptions with the options before it
+			// validates them; the defaultOptions of rules made with
+			// typescript-eslint's RuleCreator are merged by the rule.
+			defaultOptionsInMeta: meta.defaultOptions !== undefined,
 		});
 	}
 

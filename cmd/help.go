@@ -52,7 +52,7 @@ func commandHelp(c *command, flags []*flagDef, maxWidth int, short bool) string 
 		return a.name < b.name
 	})
 	var sections []string
-	sections = append(sections, h.section("USAGE", h.usage(orderForUsage(flags))))
+	sections = append(sections, h.section("USAGE", h.usage(requiredFirst(orderForUsage(flags)))))
 	var mainFlags []*flagDef
 	groups := map[string][]*flagDef{}
 	var groupNames []string
@@ -104,6 +104,23 @@ func orderForUsage(flags []*flagDef) []*flagDef {
 	return ordered
 }
 
+// requiredFirst moves the required flags to the front, as oclif's DocOpts
+// does for the usage line.
+func requiredFirst(flags []*flagDef) []*flagDef {
+	var ordered []*flagDef
+	for _, flag := range flags {
+		if flag.required {
+			ordered = append(ordered, flag)
+		}
+	}
+	for _, flag := range flags {
+		if !flag.required {
+			ordered = append(ordered, flag)
+		}
+	}
+	return ordered
+}
+
 func formatUsageType(flag *flagDef, showOptions bool) string {
 	if flag.kind != optionFlag {
 		return ""
@@ -132,7 +149,11 @@ func (h *helpFormatter) usage(flags []*flagDef) string {
 		if flag.kind == optionFlag {
 			name += " " + formatUsageType(flag, true)
 		}
-		elements = append(elements, "["+name+"]")
+		if flag.required {
+			elements = append(elements, name)
+		} else {
+			elements = append(elements, "["+name+"]")
+		}
 	}
 	description := strings.TrimSpace(strings.Replace(strings.Join(elements, " "), "<%= command.id %>", "", 1))
 	line := strings.TrimSpace("$ " + h.bin + " <%= command.id %> " + description)
@@ -179,6 +200,9 @@ func (h *helpFormatter) flagRows(flags []*flagDef) [][2]string {
 		}
 		if flag.kind == optionFlag && flag.defaultValue != nil {
 			right = "[default: " + strings.Join(flag.defaultValue, ",") + "] " + right
+		}
+		if flag.required {
+			right = "(required) " + right
 		}
 		if flag.kind == optionFlag && flag.options != nil {
 			right += "\n<options: " + strings.Join(flag.options, "|") + ">"

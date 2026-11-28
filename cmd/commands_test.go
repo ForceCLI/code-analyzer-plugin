@@ -22,7 +22,7 @@ package cmd
 //   - config.test.ts "Testing default arguments" is ported as the config
 //     case of TestE2E in e2e_test.go, with -r regex, since it needs the
 //     real engines.
-//   - ast-dump.test.ts: the ast-dump command is not ported (it uses PMD).
+//   - ast-dump.test.ts is transcribed in astdump_test.go.
 
 import (
 	"bytes"
@@ -922,6 +922,7 @@ func TestManifest(t *testing.T) {
 		t.Errorf("Topics = %+v", m.Topics)
 	}
 	want := []sfplugin.Command{
+		{ID: "code-analyzer ast-dump", Summary: "Dump the Abstract Syntax Tree (AST) for a given source file.", Org: sfplugin.OrgNone},
 		{ID: "code-analyzer config", Summary: "Output the current state of configuration for Code Analyzer.", Org: sfplugin.OrgNone},
 		{ID: "code-analyzer rules", Summary: "List the rules that are available to analyze your code.", Org: sfplugin.OrgNone},
 		{ID: "code-analyzer run", Summary: "Analyze your code with a selection of rules to ensure good coding practices.", Org: sfplugin.OrgOptional},

@@ -18,6 +18,7 @@ import (
 	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/rules/reactjsx"
 	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/rules/reactlayout"
 	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/rules/reactmisc"
+	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/rules/slds"
 	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/rules/tseslint"
 )
 
@@ -34,7 +35,7 @@ var registry = func() map[string]CreateFunc {
 	for name, create := range tseslint.Rules {
 		all[name] = create
 	}
-	for _, plugin := range []map[string]CreateFunc{react.Rules, reactjsx.Rules, reactlayout.Rules, reactmisc.Rules, reacthooks.Rules, jsxa11y.Rules} {
+	for _, plugin := range []map[string]CreateFunc{react.Rules, reactjsx.Rules, reactlayout.Rules, reactmisc.Rules, reacthooks.Rules, jsxa11y.Rules, slds.Rules} {
 		for name, create := range plugin {
 			all[name] = create
 		}

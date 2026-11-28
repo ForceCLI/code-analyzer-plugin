@@ -1,0 +1,63 @@
+Dump the Abstract Syntax Tree (AST) for a given source file.
+
+USAGE
+  $ sf code-analyzer ast-dump --file <value> [--json] [--flags-dir <value>] [-l apex|visualforce|html|xml|javascript]
+    [--format json|xml] [--output-file <value>]
+
+FLAGS
+  -l, --language=<option>    [default: apex] Language of the source file.
+                             <options: apex|visualforce|html|xml|javascript>
+      --file=<value>         (required) Path to the source file to parse.
+      --format=<option>      [default: xml] Output format for the AST.
+                             <options: json|xml>
+      --output-file=<value>  Path to the file where the AST output is written.
+
+GLOBAL FLAGS
+  --flags-dir=<value>  Import flag values from a directory.
+  --json               Format output as json.
+
+DESCRIPTION
+  Dump the Abstract Syntax Tree (AST) for a given source file.
+
+  Generate and display the AST that PMD produces when parsing a source file. This is useful for understanding how PMD
+  interprets your code and for developing custom PMD rules. The command supports Apex, Visualforce, HTML, XML, and
+  JavaScript files.
+
+EXAMPLES
+  Dump the AST for an Apex class file in JSON format (default):
+
+    $ sf code-analyzer ast-dump --file ./force-app/main/default/classes/MyClass.cls
+
+  Dump the AST in XML format:
+
+    $ sf code-analyzer ast-dump --file ./force-app/main/default/classes/MyClass.cls --format xml
+
+  Dump the AST and write the output to a file:
+
+    $ sf code-analyzer ast-dump --file ./force-app/main/default/classes/MyClass.cls --output-file ast-output.json
+
+  Explicitly specify the language when the file extension is ambiguous:
+
+    $ sf code-analyzer ast-dump --file ./src/myfile.html --language html
+
+FLAG DESCRIPTIONS
+  -l, --language=apex|visualforce|html|xml|javascript  Language of the source file.
+
+    Explicitly specify the language of the source file. Defaults to `apex`. Supported languages are: apex, visualforce,
+    html, xml, and javascript.
+
+  --file=<value>  Path to the source file to parse.
+
+    The file whose AST you want to generate. The file must exist and be a regular file (not a directory). If you don't
+    specify the `--language` flag, the language is auto-detected from the file extension.
+
+  --format=json|xml  Output format for the AST.
+
+    Choose between `xml` (default) or `json`. The XML format outputs the raw PMD AST XML, preserving the full tree
+    structure. The JSON format provides a flat array of nodes with names, attributes, parent, and ancestor information.
+
+  --output-file=<value>  Path to the file where the AST output is written.
+
+    If specified, the AST output is written to this file instead of being displayed in the terminal. The content format
+    depends on the `--format` flag.
+

@@ -17,18 +17,54 @@ type Options struct {
 	VisitorKeys map[string][]string
 	// MatchClass decides class selectors such as ":statement". Without it
 	// the classes of esquery are used.
-	MatchClass func(name string, node ast.Node, ancestry []ast.Node) bool
+	MatchClass func(name string, node Node, ancestry []Node) bool
 	// Property returns the value of a property of a node or of another
 	// value, or jsvalue.Undefined. Without it Property of this package is
 	// used.
 	Property func(value any, key string) any
+	// NodeList returns the nodes of a property value that is a list of
+	// nodes. Without it lists of ESTree nodes are recognized.
+	NodeList func(value any) ([]Node, bool)
 }
 
-type matcher func(node ast.Node, ancestry []ast.Node, opts *Options) bool
+// Node is a node of a syntax tree: an ESTree node of skyfire's estree/ast
+// or a node of another language, whose properties and children Options
+// give.
+type Node interface {
+	Type() string
+}
+
+func (o *Options) nodeList(value any) ([]Node, bool) {
+	if o.NodeList != nil {
+		return o.NodeList(value)
+	}
+	if list, ok := value.([]ast.Node); ok {
+		nodes := make([]Node, len(list))
+		for i, n := range list {
+			if n != nil {
+				nodes[i] = n
+			}
+		}
+		return nodes, true
+	}
+	return nil, false
+}
+
+func isNilNode(n any) bool {
+	if n == nil {
+		return true
+	}
+	if a, ok := n.(ast.Node); ok {
+		return a == nil || jsvalue.IsNullish(a)
+	}
+	return jsvalue.IsNullish(n)
+}
+
+type matcher func(node Node, ancestry []Node, opts *Options) bool
 
 // Matches reports whether node matches selector. ancestry lists the
 // ancestors of node from its parent to the root.
-func Matches(node ast.Node, selector *Selector, ancestry []ast.Node, opts *Options) bool {
+func Matches(node Node, selector *Selector, ancestry []Node, opts *Options) bool {
 	if selector == nil {
 		return true
 	}
@@ -52,7 +88,7 @@ func Compile(selector *Selector) {
 
 func getMatcher(selector *Selector) matcher {
 	if selector == nil {
-		return func(ast.Node, []ast.Node, *Options) bool { return true }
+		return func(Node, []Node, *Options) bool { return true }
 	}
 	if selector.matcher == nil {
 		selector.matcher = generateMatcher(selector)
@@ -75,7 +111,7 @@ func (o *Options) property(value any, key string) any {
 	return Property(value, key)
 }
 
-func (o *Options) visitorKeys(node ast.Node) []string {
+func (o *Options) visitorKeys(node Node) []string {
 	if keys, ok := o.VisitorKeys[node.Type()]; ok {
 		return keys
 	}
@@ -92,14 +128,14 @@ func getPath(obj any, keys []string, opts *Options) any {
 	return obj
 }
 
-func inPath(node ast.Node, ancestor any, path []string, from int, opts *Options) bool {
+func inPath(node Node, ancestor any, path []string, from int, opts *Options) bool {
 	current := ancestor
 	for i := from; i < len(path); i++ {
 		if jsvalue.IsNullish(current) {
 			return false
 		}
 		field := opts.property(current, path[i])
-		if list, ok := field.([]ast.Node); ok {
+		if list, ok := opts.nodeList(field); ok {
 			for _, element := range list {
 				if element != nil && inPath(node, element, path, i+1, opts) {
 					return true
@@ -109,29 +145,29 @@ func inPath(node ast.Node, ancestor any, path []string, from int, opts *Options)
 		}
 		current = field
 	}
-	n, ok := current.(ast.Node)
+	n, ok := current.(Node)
 	return ok && n == node
 }
 
 func generateMatcher(selector *Selector) matcher {
 	switch selector.Type {
 	case TypeWildcard:
-		return func(ast.Node, []ast.Node, *Options) bool { return true }
+		return func(Node, []Node, *Options) bool { return true }
 
 	case TypeIdentifier:
 		value := strings.ToLower(selector.Value)
-		return func(node ast.Node, _ []ast.Node, _ *Options) bool {
+		return func(node Node, _ []Node, _ *Options) bool {
 			return value == strings.ToLower(node.Type())
 		}
 
 	case TypeExactNode:
-		return func(_ ast.Node, ancestry []ast.Node, _ *Options) bool {
+		return func(_ Node, ancestry []Node, _ *Options) bool {
 			return len(ancestry) == 0
 		}
 
 	case TypeField:
 		path := strings.Split(selector.Name, ".")
-		return func(node ast.Node, ancestry []ast.Node, opts *Options) bool {
+		return func(node Node, ancestry []Node, opts *Options) bool {
 			if len(path)-1 >= len(ancestry) {
 				return false
 			}
@@ -140,7 +176,7 @@ func generateMatcher(selector *Selector) matcher {
 
 	case TypeMatches:
 		matchers := getMatchers(selector.Selectors)
-		return func(node ast.Node, ancestry []ast.Node, opts *Options) bool {
+		return func(node Node, ancestry []Node, opts *Options) bool {
 			for _, m := range matchers {
 				if m(node, ancestry, opts) {
 					return true
@@ -151,7 +187,7 @@ func generateMatcher(selector *Selector) matcher {
 
 	case TypeCompound:
 		matchers := getMatchers(selector.Selectors)
-		return func(node ast.Node, ancestry []ast.Node, opts *Options) bool {
+		return func(node Node, ancestry []Node, opts *Options) bool {
 			for _, m := range matchers {
 				if !m(node, ancestry, opts) {
 					return false
@@ -162,7 +198,7 @@ func generateMatcher(selector *Selector) matcher {
 
 	case TypeNot:
 		matchers := getMatchers(selector.Selectors)
-		return func(node ast.Node, ancestry []ast.Node, opts *Options) bool {
+		return func(node Node, ancestry []Node, opts *Options) bool {
 			for _, m := range matchers {
 				if m(node, ancestry, opts) {
 					return false
@@ -173,18 +209,18 @@ func generateMatcher(selector *Selector) matcher {
 
 	case TypeHas:
 		matchers := getMatchers(selector.Selectors)
-		return func(node ast.Node, _ []ast.Node, opts *Options) bool {
+		return func(node Node, _ []Node, opts *Options) bool {
 			// esquery walks the subtree of node with estraverse, node
 			// included, with the ancestors below node as ancestry.
-			var a []ast.Node
-			var visit func(n ast.Node) bool
-			visit = func(n ast.Node) bool {
+			var a []Node
+			var visit func(n Node) bool
+			visit = func(n Node) bool {
 				for _, m := range matchers {
 					if m(n, a, opts) {
 						return true
 					}
 				}
-				a = append([]ast.Node{n}, a...)
+				a = append([]Node{n}, a...)
 				found := false
 				for _, child := range children(n, opts) {
 					if visit(child) {
@@ -200,7 +236,7 @@ func generateMatcher(selector *Selector) matcher {
 
 	case TypeChild:
 		left, right := getMatcher(selector.Left), getMatcher(selector.Right)
-		return func(node ast.Node, ancestry []ast.Node, opts *Options) bool {
+		return func(node Node, ancestry []Node, opts *Options) bool {
 			if len(ancestry) > 0 && right(node, ancestry, opts) {
 				return left(ancestry[0], ancestry[1:], opts)
 			}
@@ -209,7 +245,7 @@ func generateMatcher(selector *Selector) matcher {
 
 	case TypeDescendant:
 		left, right := getMatcher(selector.Left), getMatcher(selector.Right)
-		return func(node ast.Node, ancestry []ast.Node, opts *Options) bool {
+		return func(node Node, ancestry []Node, opts *Options) bool {
 			if right(node, ancestry, opts) {
 				for i := range ancestry {
 					if left(ancestry[i], ancestry[i+1:], opts) {
@@ -225,14 +261,14 @@ func generateMatcher(selector *Selector) matcher {
 
 	case TypeSibling:
 		left, right := getMatcher(selector.Left), getMatcher(selector.Right)
-		return func(node ast.Node, ancestry []ast.Node, opts *Options) bool {
+		return func(node Node, ancestry []Node, opts *Options) bool {
 			return right(node, ancestry, opts) && sibling(node, left, ancestry, true, opts) ||
 				selector.Left.Subject && left(node, ancestry, opts) && sibling(node, right, ancestry, false, opts)
 		}
 
 	case TypeAdjacent:
 		left, right := getMatcher(selector.Left), getMatcher(selector.Right)
-		return func(node ast.Node, ancestry []ast.Node, opts *Options) bool {
+		return func(node Node, ancestry []Node, opts *Options) bool {
 			return right(node, ancestry, opts) && adjacent(node, left, ancestry, true, opts) ||
 				selector.Right.Subject && left(node, ancestry, opts) && adjacent(node, right, ancestry, false, opts)
 		}
@@ -240,20 +276,20 @@ func generateMatcher(selector *Selector) matcher {
 	case TypeNthChild:
 		nth := selector.Index
 		right := getMatcher(selector.Right)
-		return func(node ast.Node, ancestry []ast.Node, opts *Options) bool {
+		return func(node Node, ancestry []Node, opts *Options) bool {
 			return right(node, ancestry, opts) && nthChild(node, ancestry, nth, opts)
 		}
 
 	case TypeNthLastChild:
 		nth := -selector.Index
 		right := getMatcher(selector.Right)
-		return func(node ast.Node, ancestry []ast.Node, opts *Options) bool {
+		return func(node Node, ancestry []Node, opts *Options) bool {
 			return right(node, ancestry, opts) && nthChild(node, ancestry, nth, opts)
 		}
 
 	case TypeClass:
 		name := strings.ToLower(selector.Name)
-		return func(node ast.Node, ancestry []ast.Node, opts *Options) bool {
+		return func(node Node, ancestry []Node, opts *Options) bool {
 			if opts.MatchClass != nil {
 				return opts.MatchClass(selector.Name, node, ancestry)
 			}
@@ -266,7 +302,7 @@ func generateMatcher(selector *Selector) matcher {
 // MatchClass decides the class selectors of esquery: statement,
 // declaration, pattern, expression and function. It panics for other
 // names, as esquery throws.
-func MatchClass(name string, node ast.Node, ancestry []ast.Node) bool {
+func MatchClass(name string, node Node, ancestry []Node) bool {
 	typ := node.Type()
 	switch strings.ToLower(name) {
 	case "statement":
@@ -289,7 +325,7 @@ func MatchClass(name string, node ast.Node, ancestry []ast.Node) bool {
 	panic(fmt.Errorf("Unknown class name: %s", name))
 }
 
-func isExpressionClass(typ string, ancestry []ast.Node) bool {
+func isExpressionClass(typ string, ancestry []Node) bool {
 	return strings.HasSuffix(typ, "Expression") ||
 		strings.HasSuffix(typ, "Literal") ||
 		(typ == "Identifier" && (len(ancestry) == 0 || ancestry[0].Type() != "MetaProperty")) ||
@@ -301,14 +337,14 @@ func attributeMatcher(selector *Selector) matcher {
 	value := selector.AttrValue
 	switch selector.Operator {
 	case "":
-		return func(node ast.Node, _ []ast.Node, opts *Options) bool {
+		return func(node Node, _ []Node, opts *Options) bool {
 			return !jsvalue.IsNullish(getPath(node, path, opts))
 		}
 	case "=", "!=":
 		negate := selector.Operator == "!="
 		switch value.Type {
 		case "regexp":
-			return func(node ast.Node, _ []ast.Node, opts *Options) bool {
+			return func(node Node, _ []Node, opts *Options) bool {
 				p := getPath(node, path, opts)
 				if negate {
 					return !regexpTest(value.Regexp, jsvalue.ToString(p))
@@ -318,29 +354,29 @@ func attributeMatcher(selector *Selector) matcher {
 			}
 		case "literal":
 			literal := jsvalue.ToString(value.Literal)
-			return func(node ast.Node, _ []ast.Node, opts *Options) bool {
+			return func(node Node, _ []Node, opts *Options) bool {
 				return (literal == jsvalue.ToString(getPath(node, path, opts))) != negate
 			}
 		case "type":
-			return func(node ast.Node, _ []ast.Node, opts *Options) bool {
+			return func(node Node, _ []Node, opts *Options) bool {
 				return (value.TypeName == jsvalue.TypeOf(getPath(node, path, opts))) != negate
 			}
 		}
 		panic(fmt.Errorf("Unknown selector value type: %s", value.Type))
 	case "<=":
-		return func(node ast.Node, _ []ast.Node, opts *Options) bool {
+		return func(node Node, _ []Node, opts *Options) bool {
 			return jsvalue.LessOrEqual(getPath(node, path, opts), value.Literal)
 		}
 	case "<":
-		return func(node ast.Node, _ []ast.Node, opts *Options) bool {
+		return func(node Node, _ []Node, opts *Options) bool {
 			return jsvalue.LessThan(getPath(node, path, opts), value.Literal)
 		}
 	case ">":
-		return func(node ast.Node, _ []ast.Node, opts *Options) bool {
+		return func(node Node, _ []Node, opts *Options) bool {
 			return jsvalue.GreaterThan(getPath(node, path, opts), value.Literal)
 		}
 	case ">=":
-		return func(node ast.Node, _ []ast.Node, opts *Options) bool {
+		return func(node Node, _ []Node, opts *Options) bool {
 			return jsvalue.GreaterOrEqual(getPath(node, path, opts), value.Literal)
 		}
 	}
@@ -354,40 +390,42 @@ func regexpTest(re *jsregex.RegExp, s string) bool {
 	return err == nil && ok
 }
 
-func children(node ast.Node, opts *Options) []ast.Node {
-	var result []ast.Node
+func children(node Node, opts *Options) []Node {
+	var result []Node
 	if _, ok := opts.VisitorKeys[node.Type()]; !ok {
-		node.EachChild(func(c ast.Node) { result = append(result, c) })
+		if n, ok := node.(ast.Node); ok {
+			n.EachChild(func(c ast.Node) { result = append(result, c) })
+		}
 		return result
 	}
 	for _, key := range opts.visitorKeys(node) {
-		switch v := opts.property(node, key).(type) {
-		case ast.Node:
-			if v != nil && !jsvalue.IsNullish(v) {
-				result = append(result, v)
-			}
-		case []ast.Node:
-			for _, c := range v {
+		v := opts.property(node, key)
+		if list, ok := opts.nodeList(v); ok {
+			for _, c := range list {
 				if c != nil {
 					result = append(result, c)
 				}
 			}
+			continue
+		}
+		if n, ok := v.(Node); ok && !isNilNode(n) {
+			result = append(result, n)
 		}
 	}
 	return result
 }
 
-func listProps(parent ast.Node, opts *Options) [][]ast.Node {
-	var lists [][]ast.Node
+func listProps(parent Node, opts *Options) [][]Node {
+	var lists [][]Node
 	for _, key := range opts.visitorKeys(parent) {
-		if list, ok := opts.property(parent, key).([]ast.Node); ok {
+		if list, ok := opts.nodeList(opts.property(parent, key)); ok {
 			lists = append(lists, list)
 		}
 	}
 	return lists
 }
 
-func indexOf(list []ast.Node, node ast.Node) int {
+func indexOf(list []Node, node Node) int {
 	for i, n := range list {
 		if n == node {
 			return i
@@ -396,7 +434,7 @@ func indexOf(list []ast.Node, node ast.Node) int {
 	return -1
 }
 
-func sibling(node ast.Node, m matcher, ancestry []ast.Node, leftSide bool, opts *Options) bool {
+func sibling(node Node, m matcher, ancestry []Node, leftSide bool, opts *Options) bool {
 	if len(ancestry) == 0 {
 		return false
 	}
@@ -418,7 +456,7 @@ func sibling(node ast.Node, m matcher, ancestry []ast.Node, leftSide bool, opts 
 	return false
 }
 
-func adjacent(node ast.Node, m matcher, ancestry []ast.Node, leftSide bool, opts *Options) bool {
+func adjacent(node Node, m matcher, ancestry []Node, leftSide bool, opts *Options) bool {
 	if len(ancestry) == 0 {
 		return false
 	}
@@ -437,7 +475,7 @@ func adjacent(node ast.Node, m matcher, ancestry []ast.Node, leftSide bool, opts
 	return false
 }
 
-func nthChild(node ast.Node, ancestry []ast.Node, nth int, opts *Options) bool {
+func nthChild(node Node, ancestry []Node, nth int, opts *Options) bool {
 	if nth == 0 || len(ancestry) == 0 {
 		return false
 	}
@@ -613,7 +651,7 @@ func Match(root ast.Node, selector *Selector, opts *Options) []ast.Node {
 	for _, s := range subjects(selector, nil) {
 		altSubjects = append(altSubjects, getMatcher(s))
 	}
-	var ancestry []ast.Node
+	var ancestry []Node
 	var visit func(n ast.Node)
 	visit = func(n ast.Node) {
 		if m(n, ancestry, opts) {
@@ -624,7 +662,7 @@ func Match(root ast.Node, selector *Selector, opts *Options) []ast.Node {
 					}
 					for k := range ancestry {
 						if alt(ancestry[k], ancestry[k+1:], opts) {
-							results = append(results, ancestry[k])
+							results = append(results, ancestry[k].(ast.Node))
 						}
 					}
 				}
@@ -632,9 +670,9 @@ func Match(root ast.Node, selector *Selector, opts *Options) []ast.Node {
 				results = append(results, n)
 			}
 		}
-		ancestry = append([]ast.Node{n}, ancestry...)
+		ancestry = append([]Node{n}, ancestry...)
 		for _, c := range children(n, opts) {
-			visit(c)
+			visit(c.(ast.Node))
 		}
 		ancestry = ancestry[1:]
 	}

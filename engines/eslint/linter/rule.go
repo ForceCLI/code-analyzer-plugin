@@ -3,6 +3,8 @@ package linter
 import (
 	"encoding/json"
 	"fmt"
+	"github.com/octoberswimmer/skyfire/csstree"
+	"github.com/octoberswimmer/skyfire/eshtml"
 
 	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/linter/jsvalue"
 	"github.com/octoberswimmer/skyfire/estree/ast"
@@ -13,6 +15,11 @@ import (
 type Rule struct {
 	Meta   RuleMeta
 	Create func(ctx *RuleContext) Listeners
+	// DefaultOptions are the defaultOptions of a rule made with
+	// typescript-eslint's RuleCreator, whose create function merges them
+	// with the validated options. The rule's context has the merged
+	// options.
+	DefaultOptions []any
 }
 
 // RuleMeta is the part of a rule's meta that the linter uses.
@@ -26,7 +33,13 @@ type RuleMeta struct {
 	// DefaultOptions are merged with the configured options, as ESLint
 	// does with meta.defaultOptions.
 	DefaultOptions []any
-	Schema         json.RawMessage
+	// DefaultOptionsJSON is the JSON of meta.defaultOptions. When it is
+	// set, the merging of the options with their defaults keeps the order
+	// of its object keys, which validation error messages show.
+	DefaultOptionsJSON json.RawMessage
+	// Schema is the JSON of meta.schema; empty or null when the rule has
+	// none, which allows no options.
+	Schema json.RawMessage
 }
 
 // Listeners maps selectors (and selectors with ":exit") to handlers of
@@ -205,7 +218,7 @@ func validateListener(ruleID, name string, listener any) error {
 		return nil
 	}
 	switch listener.(type) {
-	case func(ast.Node), func():
+	case func(ast.Node), func(), func(csstree.Node), func(eshtml.Node):
 		return nil
 	}
 	return fmt.Errorf("the listener of rule '%s' for '%s' has type %T; selectors take func(ast.Node)", ruleID, name, listener)

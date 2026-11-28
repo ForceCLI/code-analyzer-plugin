@@ -35,6 +35,9 @@ type Engine struct {
 	mu              sync.Mutex
 	userConfigInfos map[string]*userConfigInfo
 	contexts        map[string]*eslintContext
+	// normalized caches the validated options of base configuration
+	// entries (normalizedOptions).
+	normalized sync.Map
 }
 
 // NewEngine creates the eslint engine with a resolved configuration.

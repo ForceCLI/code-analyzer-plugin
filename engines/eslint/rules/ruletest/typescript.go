@@ -123,8 +123,14 @@ func VerifyTS(t *testing.T, ruleName string, create CreateFunc, c TSCase) ([]Mes
 	if !ok || rule.Create == nil {
 		t.Fatalf("rule %s is not ported", ruleName)
 	}
+	// ESLint validates the options against the rule's schema, which
+	// assigns the schema's defaults.
+	options, err := linter.NormalizeRuleOptions(ruleName, rule, c.Options)
+	if err != nil {
+		return nil, err
+	}
 	config := &linter.Config{
-		Rules:                         []linter.ConfiguredRule{{ID: ruleName, Severity: 2, Options: linter.DeepMergeArrays(rule.Meta.DefaultOptions, c.Options)}},
+		Rules:                         []linter.ConfiguredRule{{ID: ruleName, Severity: 2, Options: options}},
 		LanguageOptions:               TSLanguageOptions(c),
 		ReportUnusedDisableDirectives: "off",
 		Settings:                      c.Settings,

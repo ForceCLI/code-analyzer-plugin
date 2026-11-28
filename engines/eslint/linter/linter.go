@@ -12,6 +12,9 @@ package linter
 import (
 	"errors"
 	"fmt"
+	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/linter/esquery"
+	"github.com/octoberswimmer/skyfire/csstree"
+	"github.com/octoberswimmer/skyfire/eshtml"
 	"runtime/debug"
 	"sort"
 	"strings"
@@ -133,34 +136,53 @@ func (l *Linter) Verify(text string, config *Config, options VerifyOptions) (res
 		physicalFilename = filename
 	}
 
-	program, perr := Parse(text, config.LanguageOptions.Parser)
-	if perr != nil {
-		return &Result{Messages: []Message{{
-			Fatal:    true,
-			Severity: 2,
-			Message:  "Parsing error: " + strings.TrimSpace(perr.Message),
-			Line:     perr.Line,
-			Column:   perr.Column16,
-		}}}, nil
-	}
-
-	flavor := config.LanguageOptions.Parser.Flavor
-	if flavor == estree.FlavorDefault {
-		flavor = estree.FlavorESTree
-		if config.LanguageOptions.Parser.TypeScript {
-			flavor = estree.FlavorTSESTree
+	var sc *SourceCode
+	switch config.LanguageOptions.Language {
+	case LanguageCSS:
+		// @eslint/css parses in tolerant mode, where parse errors are
+		// dropped and a parse does not fail.
+		sheet, comments := csstree.Parse(text, csstree.Options{})
+		sc = newCSSSourceCode(text, hasBOM, sheet, comments)
+	case LanguageHTML:
+		program, herr := eshtml.Parse(text)
+		if herr != nil {
+			return &Result{Messages: []Message{{
+				Fatal:    true,
+				Severity: 2,
+				Message:  "Parsing error: " + strings.TrimSpace(herr.Error()),
+			}}}, nil
 		}
+		sc = newHTMLSourceCode(text, hasBOM, program)
+	default:
+		program, perr := Parse(text, config.LanguageOptions.Parser)
+		if perr != nil {
+			return &Result{Messages: []Message{{
+				Fatal:    true,
+				Severity: 2,
+				Message:  "Parsing error: " + strings.TrimSpace(perr.Message),
+				Line:     perr.Line,
+				Column:   perr.Column16,
+			}}}, nil
+		}
+
+		flavor := config.LanguageOptions.Parser.Flavor
+		if flavor == estree.FlavorDefault {
+			flavor = estree.FlavorESTree
+			if config.LanguageOptions.Parser.TypeScript {
+				flavor = estree.FlavorTSESTree
+			}
+		}
+		sc = NewSourceCode(text, program, SourceCodeOptions{HasBOM: hasBOM, Steps: l.TraversalSteps, Flavor: flavor})
+		analyze := l.AnalyzeScope
+		if analyze == nil {
+			analyze = AnalyzeScope
+		}
+		manager, err := analyze(program, &config.LanguageOptions)
+		if err != nil {
+			return nil, err
+		}
+		sc.scopeManager = manager
 	}
-	sc := NewSourceCode(text, program, SourceCodeOptions{HasBOM: hasBOM, Steps: l.TraversalSteps, Flavor: flavor})
-	analyze := l.AnalyzeScope
-	if analyze == nil {
-		analyze = AnalyzeScope
-	}
-	manager, err := analyze(program, &config.LanguageOptions)
-	if err != nil {
-		return nil, err
-	}
-	sc.scopeManager = manager
 
 	defer func() {
 		if r := recover(); r != nil {
@@ -211,13 +233,27 @@ func (l *Linter) Verify(text string, config *Config, options VerifyOptions) (res
 						})
 						continue
 					}
-					configured, problem := inlineRuleConfig(config, rule, ruleID, entry.Value)
+					configured, validate, problem := inlineRuleConfig(config, rule, ruleID, entry.Value)
 					if problem != "" {
 						report.addError(lintingProblem{ruleID: ruleID, message: problem, loc: &loc})
 						continue
 					}
 					if config.ReportUnusedInlineConfigs != "" && config.ReportUnusedInlineConfigs != "off" {
 						addProblemIfSameSeverityAndOptions(config, &loc, report, ruleID, configured, entry.Value, config.ReportUnusedInlineConfigs)
+					}
+					if validate != nil {
+						options, err := validate()
+						var schemaErr *RuleSchemaError
+						if errors.As(err, &schemaErr) {
+							// An invalid meta.schema is an error of the rule, not of
+							// the comment.
+							return nil, err
+						}
+						if err != nil {
+							report.addError(lintingProblem{ruleID: ruleID, message: InlineConfigProblem(ruleID, err), loc: &loc})
+							continue
+						}
+						configured.Options = options
 					}
 					inlineRules[ruleID] = configured
 					inlineOrder = append(inlineOrder, ruleID)
@@ -294,25 +330,38 @@ func (l *Linter) Verify(text string, config *Config, options VerifyOptions) (res
 }
 
 // inlineRuleConfig computes the configuration of a rule that an /* eslint
-// */ comment configures, or returns the problem of the comment.
-func inlineRuleConfig(config *Config, rule *Rule, ruleID string, value any) (ConfiguredRule, string) {
+// */ comment configures, before the validation of its options, or returns
+// the problem of the comment. validate, when it is not nil, validates the
+// options against the rule's schema and returns them as the rule gets
+// them.
+func inlineRuleConfig(config *Config, rule *Rule, ruleID string, value any) (ConfiguredRule, func() ([]any, error), string) {
 	inline, ok := value.([]any)
 	if !ok {
 		inline = []any{value}
 	}
 	if len(inline) == 0 || !IsValidSeverity(inline[0]) {
-		return ConfiguredRule{}, "Inline configuration for rule \"" + ruleID + "\" is invalid:\n\tExpected severity of \"off\", 0, \"warn\", 1, \"error\", or 2. You passed \"" + jsString(value) + "\".\n"
+		return ConfiguredRule{}, nil, "Inline configuration for rule \"" + ruleID + "\" is invalid:\n\tExpected severity of \"off\", 0, \"warn\", 1, \"error\", or 2. You passed \"" + jsString(value) + "\".\n"
 	}
 	severity := severityNumber(inline[0])
-	var options []any
 	existing, configured := configuredRule(config, ruleID)
 	if len(inline) == 1 && configured {
-		// A comment with only a severity keeps the configured options.
-		options = existing.Options
-	} else {
-		options = DeepMergeArrays(rule.Meta.DefaultOptions, toOptionValues(inline[1:]))
+		// A comment with only a severity keeps the configured options,
+		// which were validated if the rule was on.
+		result := ConfiguredRule{ID: ruleID, Severity: severity, Options: existing.Options}
+		if existing.Severity > 0 {
+			return result, nil, ""
+		}
+		return result, func() ([]any, error) { return NormalizeRuleOptions(ruleID, rule, existing.Options) }, ""
 	}
-	return ConfiguredRule{ID: ruleID, Severity: severity, Options: options}, ""
+	v := optionsValidatorOf(ruleID, rule)
+	merged := mergeDefaultOptions(v.defaults, toOrderedValues(inline[1:]))
+	validate := func() ([]any, error) {
+		if v.err != nil {
+			return nil, v.err
+		}
+		return validateMergedOptions(ruleID, v, merged)
+	}
+	return ConfiguredRule{ID: ruleID, Severity: severity, Options: toOptionValues(merged)}, validate, ""
 }
 
 func configuredRule(config *Config, ruleID string) (ConfiguredRule, bool) {
@@ -425,6 +474,13 @@ func (l *Linter) runRules(sc *SourceCode, configuredRules []ConfiguredRule, rule
 			Cwd:              l.Cwd,
 			SourceCode:       sc,
 		}
+		if rule.DefaultOptions != nil {
+			// A RuleCreator rule's create gets applyDefault(defaultOptions,
+			// context.options) and the core rules some of them wrap read
+			// context.options; the merge keeps both the defaults and the
+			// options beyond them.
+			ctx.Options = DeepMergeArrays(rule.DefaultOptions, ctx.Options)
+		}
 		if ctx.Options == nil {
 			ctx.Options = []any{}
 		}
@@ -509,7 +565,7 @@ func panicMessage(r any) string {
 // linting: the message, "Occurred while linting <file>:<line>" and the
 // rule.
 func toRuleError(r any, filename string, sc *SourceCode) *RuleError {
-	var currentNode ast.Node
+	var currentNode esquery.Node
 	if te, ok := r.(traversalError); ok {
 		currentNode = te.currentNode
 		r = te.err
@@ -521,7 +577,7 @@ func toRuleError(r any, filename string, sc *SourceCode) *RuleError {
 	}
 	message := panicMessage(r) + "\nOccurred while linting " + filename
 	if currentNode != nil {
-		message += fmt.Sprintf(":%d", currentNode.GetLoc().Start.Line)
+		message += fmt.Sprintf(":%d", startLine(currentNode))
 	}
 	if ruleID != "" {
 		message += "\nRule: \"" + ruleID + "\""

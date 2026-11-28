@@ -2,6 +2,8 @@ package linter
 
 import (
 	"fmt"
+	"github.com/octoberswimmer/skyfire/csstree"
+	"github.com/octoberswimmer/skyfire/eshtml"
 	"regexp"
 	"strings"
 	"unicode/utf8"
@@ -37,6 +39,14 @@ type SourceCode struct {
 	// Flavor is the ESTree flavor of the tree, which decides which
 	// properties selectors see.
 	Flavor ast.Flavor
+	// Language is the language of the file. For CSS, AST is nil and CSS
+	// holds the tree; for HTML, AST is nil and HTML holds the tree.
+	Language Language
+	CSS      *csstree.StyleSheet
+	HTML     *eshtml.Program
+
+	cssComments []*csstree.Comment
+	cssParents  map[csstree.Node]csstree.Node
 
 	tokens       []*Token
 	comments     []*Token

@@ -16,8 +16,9 @@ import (
 // are produced by testdata/cli/helpgen.mjs, which renders the help with the
 // help classes of the sf CLI (SfHelp, SfCommandHelp and @oclif/core's
 // CommandHelp) from the 5.16.0 message files and flag definitions.  The
-// generator reproduces the captures of the real "sf code-analyzer rules -h"
-// and "sf code-analyzer config --help" byte for byte.
+// generator reproduces the captures of the real "sf code-analyzer rules -h",
+// "sf code-analyzer config --help" and the four "sf code-analyzer ast-dump"
+// help outputs byte for byte.
 //
 // The goldens have no colors.  sf prints help without colors when stdout is
 // not a terminal; on a terminal it colors the help with its theme, which
@@ -78,7 +79,7 @@ func cliHelpDiff(want, got string) string {
 }
 
 func TestHelpMatchesOclif(t *testing.T) {
-	for _, command := range []string{"run", "rules", "config"} {
+	for _, command := range []string{"run", "rules", "config", "ast-dump"} {
 		for _, mode := range []struct {
 			name string
 			flag string

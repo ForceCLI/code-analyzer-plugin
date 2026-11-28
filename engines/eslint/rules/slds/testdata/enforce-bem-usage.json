@@ -1,0 +1,394 @@
+{
+ "rule": "@salesforce-ux/slds/enforce-bem-usage",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "<div class=\"block__element_modifier\"></div>",
+   "options": [],
+   "parser": "html",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "<div class=\"block block__element block__element_modifier\"></div>",
+   "options": [],
+   "parser": "html",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "<div class=\"header__logo header__logo_small\"></div>",
+   "options": [],
+   "parser": "html",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "<div></div>",
+   "options": [],
+   "parser": "html",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "<div class=\"Block--modifier\"></div>",
+   "options": [],
+   "parser": "html",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "<div class=\"block__element--\"></div>",
+   "options": [],
+   "parser": "html",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "<div class=\"slds-action-overflow--touch\"></div>",
+   "options": [],
+   "parser": "html",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "<div class=\"slds-app-launcher__tile--small\"></div>",
+   "options": [],
+   "parser": "html",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "<div class=\"slds-action-overflow_touch\"></div>",
+   "options": [],
+   "parser": "html",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "<div class=\"slds-container--medium\"></div>",
+   "options": [],
+   "parser": "html",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/enforce-bem-usage",
+     "fatal": false,
+     "message": "slds-container--medium has been retired. Update it to the new name slds-container_medium.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 35,
+     "fix": {
+      "range": [
+       12,
+       34
+      ],
+      "text": "slds-container_medium"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "<div class=\"block block_element slds-border--left\"></div>",
+   "options": [],
+   "parser": "html",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/enforce-bem-usage",
+     "fatal": false,
+     "message": "slds-border--left has been retired. Update it to the new name slds-border_left.",
+     "line": 1,
+     "column": 33,
+     "endLine": 1,
+     "endColumn": 50,
+     "fix": {
+      "range": [
+       12,
+       49
+      ],
+      "text": "block block_element slds-border_left"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "<div class=\"slds-p-right--xxx-small\"></div>",
+   "options": [],
+   "parser": "html",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/enforce-bem-usage",
+     "fatal": false,
+     "message": "slds-p-right--xxx-small has been retired. Update it to the new name slds-p-right_xxx-small.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 36,
+     "fix": {
+      "range": [
+       12,
+       35
+      ],
+      "text": "slds-p-right_xxx-small"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "one class",
+   "code": "<div class=\"slds-box--small\"></div>",
+   "options": [],
+   "parser": "html",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/enforce-bem-usage",
+     "fatal": false,
+     "message": "slds-box--small has been retired. Update it to the new name slds-box_small.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       12,
+       27
+      ],
+      "text": "slds-box_small"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "several classes",
+   "code": "<template>\n  <div class=\"slds-text-longform slds-box--small slds-p-right--xxx-small\"></div>\n</template>",
+   "options": [],
+   "parser": "html",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/enforce-bem-usage",
+     "fatal": false,
+     "message": "slds-box--small has been retired. Update it to the new name slds-box_small.",
+     "line": 2,
+     "column": 34,
+     "endLine": 2,
+     "endColumn": 49,
+     "fix": {
+      "range": [
+       25,
+       83
+      ],
+      "text": "slds-text-longform slds-box_small slds-p-right--xxx-small"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "@salesforce-ux/slds/enforce-bem-usage",
+     "fatal": false,
+     "message": "slds-p-right--xxx-small has been retired. Update it to the new name slds-p-right_xxx-small.",
+     "line": 2,
+     "column": 50,
+     "endLine": 2,
+     "endColumn": 73,
+     "fix": {
+      "range": [
+       25,
+       83
+      ],
+      "text": "slds-text-longform slds-box--small slds-p-right_xxx-small"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "bug: class names that are Object.prototype properties",
+   "code": "<div class=\"toString constructor slds-box--small\"></div>",
+   "options": [],
+   "parser": "html",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/enforce-bem-usage",
+     "fatal": false,
+     "message": "toString has been retired. Update it to the new name function toString() { [native code] }.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": {
+      "range": [
+       12,
+       48
+      ],
+      "text": "[object Undefined] constructor slds-box--small"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "@salesforce-ux/slds/enforce-bem-usage",
+     "fatal": false,
+     "message": "constructor has been retired. Update it to the new name function Object() { [native code] }.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": {
+      "range": [
+       12,
+       48
+      ],
+      "text": "toString constructor slds-box--small"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "@salesforce-ux/slds/enforce-bem-usage",
+     "fatal": false,
+     "message": "slds-box--small has been retired. Update it to the new name slds-box_small.",
+     "line": 1,
+     "column": 34,
+     "endLine": 1,
+     "endColumn": 49,
+     "fix": {
+      "range": [
+       12,
+       48
+      ],
+      "text": "toString constructor slds-box_small"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "bug: white space around the equals sign",
+   "code": "<div class = \"slds-box--small\"></div>",
+   "options": [],
+   "parser": "html",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/enforce-bem-usage",
+     "fatal": false,
+     "message": "slds-box--small has been retired. Update it to the new name slds-box_small.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       14,
+       29
+      ],
+      "text": "slds-box_small"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "bug: a class on a later line of the value",
+   "code": "<div class=\"slds-text-longform\n    slds-box--small\"></div>",
+   "options": [],
+   "parser": "html",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/enforce-bem-usage",
+     "fatal": false,
+     "message": "slds-box--small has been retired. Update it to the new name slds-box_small.",
+     "line": 1,
+     "column": 36,
+     "endLine": 1,
+     "endColumn": 51,
+     "fix": {
+      "range": [
+       12,
+       50
+      ],
+      "text": "slds-text-longform\n    slds-box_small"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "bug: a class that is part of an earlier class",
+   "code": "<div class=\"slds-box--small-x slds-box--small\"></div>",
+   "options": [],
+   "parser": "html",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/enforce-bem-usage",
+     "fatal": false,
+     "message": "slds-box--small has been retired. Update it to the new name slds-box_small.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       12,
+       45
+      ],
+      "text": "slds-box_small-x slds-box--small"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "bug: a class that occurs twice",
+   "code": "<div class=\"slds-box--small slds-box--small\"></div>",
+   "options": [],
+   "parser": "html",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/enforce-bem-usage",
+     "fatal": false,
+     "message": "slds-box--small has been retired. Update it to the new name slds-box_small.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       12,
+       43
+      ],
+      "text": "slds-box_small slds-box--small"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "@salesforce-ux/slds/enforce-bem-usage",
+     "fatal": false,
+     "message": "slds-box--small has been retired. Update it to the new name slds-box_small.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       12,
+       43
+      ],
+      "text": "slds-box_small slds-box--small"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

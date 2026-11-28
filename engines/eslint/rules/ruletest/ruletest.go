@@ -108,8 +108,14 @@ func Verify(t *testing.T, ruleName string, c Case) ([]Message, error) {
 			ecmaVersion += 2009
 		}
 	}
+	// ESLint validates the options against the rule's schema, which
+	// assigns the schema's defaults.
+	options, err := linter.NormalizeRuleOptions(ruleName, rule, c.Options)
+	if err != nil {
+		return nil, err
+	}
 	config := &linter.Config{
-		Rules: []linter.ConfiguredRule{{ID: ruleName, Severity: 2, Options: linter.DeepMergeArrays(rule.Meta.DefaultOptions, c.Options)}},
+		Rules: []linter.ConfiguredRule{{ID: ruleName, Severity: 2, Options: options}},
 		LanguageOptions: linter.LanguageOptions{
 			EcmaVersion:   ecmaVersion,
 			SourceType:    sourceType,
@@ -131,6 +137,15 @@ func Verify(t *testing.T, ruleName string, c Case) ([]Message, error) {
 			return nil
 		},
 	}
+	switch c.Parser {
+	case "css":
+		// code analyzer's SLDS CSS element: @eslint/css with tolerant
+		// parsing (generate/extract-slds-rule-cases.js).
+		config.LanguageOptions = linter.LanguageOptions{Language: linter.LanguageCSS}
+	case "html":
+		// code analyzer's SLDS HTML element: @html-eslint/parser.
+		config.LanguageOptions = linter.LanguageOptions{Language: linter.LanguageHTML, EcmaVersion: 2021, SourceType: "module", ParserName: "@html-eslint/parser"}
+	}
 	if c.Parser == "babel" {
 		config.LanguageOptions.SourceType = "module"
 		config.LanguageOptions.Parser = estree.Options{JSX: true, Flavor: estree.FlavorBabel, SourceType: "module"}
@@ -141,6 +156,12 @@ func Verify(t *testing.T, ruleName string, c Case) ([]Message, error) {
 		config.LanguageOptions.Globals = append(config.LanguageOptions.Globals, scope.Global{Name: g.Name, Value: g.Value})
 	}
 	filename := "test.js"
+	switch c.Parser {
+	case "css":
+		filename = "test.css"
+	case "html":
+		filename = "test.html"
+	}
 	if c.Filename != "" {
 		filename = c.Filename
 	}

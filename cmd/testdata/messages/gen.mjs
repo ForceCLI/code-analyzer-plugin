@@ -47,6 +47,10 @@ const calls = [
 	['workspace-util', 'error.negative-globs-unsupported', ['Workspace', '!foo']],
 	['run-command', 'command.examples', ['ignored']],
 	['shared', 'log.give-us-feedback', []],
+	['ast-dump-command', 'error.fileNotFound', ['/a/b.cls']],
+	['ast-dump-command', 'error.unsupportedLanguage', ['/a/b.py']],
+	['ast-dump-command', 'error.parseFailed', ['Language not supported: javascript']],
+	['ast-dump-command', 'command.examples', []],
 ];
 const formatted = calls.map(([bundle, key, tokens]) => ({
 	bundle, key, tokens,

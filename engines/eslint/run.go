@@ -59,8 +59,13 @@ func linterRule(info RuleInfo) *linter.Rule {
 	}}
 	if len(info.DefaultOptions) > 0 {
 		var defaults []any
-		if err := json.Unmarshal(info.DefaultOptions, &defaults); err == nil {
-			rule.Meta.DefaultOptions = defaults
+		if err := json.Unmarshal(info.DefaultOptions, &defaults); err == nil && defaults != nil {
+			if info.DefaultOptionsInMeta {
+				rule.Meta.DefaultOptions = defaults
+				rule.Meta.DefaultOptionsJSON = info.DefaultOptions
+			} else {
+				rule.DefaultOptions = defaults
+			}
 		}
 	}
 	if create, ok := rules.Lookup(info.Name); ok {
@@ -102,6 +107,8 @@ const (
 	kindOther fileKind = iota
 	kindJavaScript
 	kindTypeScript
+	kindHTML
+	kindCSS
 )
 
 func (e *Engine) fileKind(file string) fileKind {
@@ -116,6 +123,16 @@ func (e *Engine) fileKind(file string) fileKind {
 			return kindTypeScript
 		}
 	}
+	for _, candidate := range e.config.FileExtensions.HTML {
+		if strings.HasSuffix(filepath.Base(file), candidate) || strings.ToLower(candidate) == ext {
+			return kindHTML
+		}
+	}
+	for _, candidate := range e.config.FileExtensions.CSS {
+		if strings.HasSuffix(filepath.Base(file), candidate) || strings.ToLower(candidate) == ext {
+			return kindCSS
+		}
+	}
 	return kindOther
 }
 
@@ -128,6 +145,21 @@ func (e *Engine) fileKind(file string) fileKind {
 // files the LWC elements apply to, those of the LWC, Jest and Lightning
 // elements.
 func (e *Engine) languageOptionsFor(file string, kind fileKind) linter.LanguageOptions {
+	switch kind {
+	case kindCSS:
+		// The SLDS CSS element: language "css/css" with tolerant parsing.
+		return linter.LanguageOptions{Language: linter.LanguageCSS, Globals: scope.EngineBaseConfigGlobals}
+	case kindHTML:
+		// The SLDS HTML element: the JavaScript language with
+		// @html-eslint/parser, ecmaVersion 2021 and sourceType "module".
+		return linter.LanguageOptions{
+			Language:    linter.LanguageHTML,
+			EcmaVersion: 2021,
+			SourceType:  "module",
+			Globals:     scope.EngineBaseConfigGlobals,
+			ParserName:  "@html-eslint/parser",
+		}
+	}
 	data := loadLanguageOptions()
 	ext := filepath.Ext(file)
 	entry, known := data[ext]
@@ -194,11 +226,15 @@ func (e *Engine) languageOptionsFor(file string, kind fileKind) linter.LanguageO
 
 // fileConfig returns the linter configuration of a file: the rules the
 // base configuration turns on for it, with their options merged with the
-// rules' default options, in rule name order.
-func (e *Engine) fileConfig(elements []configElement, file string, kind fileKind) (*linter.Config, bool) {
+// rules' default options, in rule name order. The options of the rules
+// that run are validated against the rules' schemas, as ESLint validates
+// those of every rule that is on, which assigns the schemas' defaults;
+// the base configuration's options of the other rules are valid
+// (TestBaseConfig_rule_options_match_the_rule_schemas).
+func (e *Engine) fileConfig(elements []configElement, file string, kind fileKind, runs func(ruleID string, severity int) bool) (*linter.Config, bool, error) {
 	ruleEntries, configured := calculateRulesForFile(elements, file)
 	if !configured {
-		return nil, false
+		return nil, false, nil
 	}
 	names := make([]string, 0, len(ruleEntries))
 	for name := range ruleEntries {
@@ -211,7 +247,14 @@ func (e *Engine) fileConfig(elements []configElement, file string, kind fileKind
 		ReportUnusedInlineConfigs:     "off",
 		RuleDefinition:                ruleDefinition,
 	}
-	config.Settings = loadLanguageOptions()[".js"].Settings
+	switch kind {
+	case kindCSS:
+		config.Settings = sldsCSSSettings()
+	case kindHTML:
+		config.Settings = map[string]any{}
+	default:
+		config.Settings = loadLanguageOptions()[".js"].Settings
+	}
 	for _, name := range names {
 		entry := ruleEntries[name]
 		var options []any
@@ -222,11 +265,60 @@ func (e *Engine) fileConfig(elements []configElement, file string, kind fileKind
 			}
 		}
 		if rule := ruleDefinition(name); rule != nil {
-			options = linter.DeepMergeArrays(rule.Meta.DefaultOptions, options)
+			if entry.Severity > 0 && runs(name, entry.Severity) {
+				var err error
+				if options, err = e.normalizedOptions(name, rule, entry, options); err != nil {
+					return nil, true, err
+				}
+			} else {
+				options = linter.DeepMergeArrays(rule.Meta.DefaultOptions, options)
+			}
 		}
 		config.Rules = append(config.Rules, linter.ConfiguredRule{ID: name, Severity: entry.Severity, Options: options})
 	}
-	return config, true
+	return config, true, nil
+}
+
+type normalizedOptions struct {
+	options []any
+	err     error
+}
+
+// normalizedOptions returns linter.NormalizeRuleOptions of a base
+// configuration entry. The result depends only on the rule and the entry,
+// so it is computed once per engine; each file gets a copy.
+func (e *Engine) normalizedOptions(name string, rule *linter.Rule, entry ruleEntry, options []any) ([]any, error) {
+	var key strings.Builder
+	key.WriteString(name)
+	for _, raw := range entry.Options {
+		key.WriteByte(0)
+		key.Write(raw)
+	}
+	cached, ok := e.normalized.Load(key.String())
+	if !ok {
+		normalized, err := linter.NormalizeRuleOptions(name, rule, options)
+		cached, _ = e.normalized.LoadOrStore(key.String(), normalizedOptions{normalized, err})
+	}
+	n := cached.(normalizedOptions)
+	return copyOptionValue(n.options).([]any), n.err
+}
+
+func copyOptionValue(v any) any {
+	switch x := v.(type) {
+	case map[string]any:
+		m := make(map[string]any, len(x))
+		for k, e := range x {
+			m[k] = copyOptionValue(e)
+		}
+		return m
+	case []any:
+		list := make([]any, len(x))
+		for i, e := range x {
+			list[i] = copyOptionValue(e)
+		}
+		return list
+	}
+	return v
 }
 
 // lintResult is ESLint's LintResult for a file: its messages and its text.
@@ -284,8 +376,6 @@ func (e *Engine) lintFile(l *linter.Linter, elements []configElement, file strin
 	result := lintResult{file: file}
 	kind := e.fileKind(file)
 	if kind == kindOther {
-		// HTML and CSS files need parsers this port does not have; none of
-		// their rules is ported.
 		fileScanned()
 		return result
 	}
@@ -295,7 +385,18 @@ func (e *Engine) lintFile(l *linter.Linter, elements []configElement, file strin
 		return result
 	}
 	result.source = string(content)
-	config, ok := e.fileConfig(elements, file, kind)
+	config, ok, err := e.fileConfig(elements, file, kind, ruleFilter)
+	if err != nil {
+		result.err = err
+		return result
+	}
+	if !ok && (kind == kindHTML || kind == kindCSS) {
+		// Only the SLDS elements configure HTML and CSS files; without
+		// them, ESLint's isPathIgnored leaves the files out of the files
+		// to scan.
+		fileScanned()
+		return result
+	}
 	if !ok {
 		// ESLint warns about a file that no configuration element with
 		// file patterns matches.
@@ -521,3 +622,25 @@ func globalReturn(parserOptions map[string]any) bool {
 	value, _ := ecmaFeatures["globalReturn"].(bool)
 	return value
 }
+
+// sldsCSSSettings are the settings of the SLDS CSS element: sldsRules, the
+// rules of the element with their severities, which rules read through
+// isRuleEnabled.
+var sldsCSSSettings = sync.OnceValue(func() map[string]any {
+	rules := map[string]any{}
+	for _, block := range loadCatalog().Configs.SLDSCSS {
+		for name, entry := range block.Rules {
+			// The plugin's eslint.rules.json writes the severities as
+			// "warn" and "error".
+			switch entry.Severity {
+			case 1:
+				rules[name] = "warn"
+			case 2:
+				rules[name] = "error"
+			default:
+				rules[name] = "off"
+			}
+		}
+	}
+	return map[string]any{"sldsRules": rules}
+})

@@ -29,7 +29,9 @@ type flagDef struct {
 	options      []string
 	// fileExists makes the value name an existing file, as Flags.file
 	// with exists: true does.
-	fileExists  bool
+	fileExists bool
+	// required makes the flag mandatory, as required: true does.
+	required    bool
 	summary     string
 	description string
 	helpGroup   string
@@ -93,8 +95,9 @@ func findFlag(flags []*flagDef, arg string) (*flagDef, bool) {
 // parseFlags parses arguments the way oclif 4's parser does for a command
 // that takes no arguments: values of a multiple flag continue until the
 // next flag, a single-valued flag may be given once, delimited values are
-// split, options and file existence are checked, and nonexistent flags and
-// unexpected arguments are reported after the values are checked.
+// split, options and file existence are checked, and nonexistent flags,
+// unexpected arguments and missing required flags are reported after the
+// values are checked, in that order.
 func parseFlags(flags []*flagDef, args []string) (*parsedFlags, error) {
 	result := &parsedFlags{values: map[string][]string{}, booleans: map[string]bool{}, given: map[string]bool{}}
 	argv := append([]string{}, args...)
@@ -249,6 +252,19 @@ func parseFlags(flags []*flagDef, args []string) (*parsedFlags, error) {
 		err := newParseError(fmt.Sprintf("Unexpected argument%s: %s\nSee more help with --help", plural, strings.Join(unexpected, ", ")), 2)
 		err.actions = argumentSuggestions(result.raw)
 		return nil, err
+	}
+	var missing []string
+	for _, flag := range flags {
+		if flag.required && !result.given[flag.name] {
+			missing = append(missing, "Missing required flag "+flag.name)
+		}
+	}
+	if len(missing) > 0 {
+		noun := "error"
+		if len(missing) > 1 {
+			noun = "errors"
+		}
+		return nil, newParseError(fmt.Sprintf("The following %s occurred:\n  %s\nSee more help with --help", noun, strings.Join(missing, "\n  ")), 2)
 	}
 	return result, nil
 }

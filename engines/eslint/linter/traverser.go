@@ -2,6 +2,8 @@ package linter
 
 import (
 	"fmt"
+	"github.com/octoberswimmer/skyfire/csstree"
+	"github.com/octoberswimmer/skyfire/eshtml"
 	"reflect"
 	"regexp"
 	"sort"
@@ -35,8 +37,10 @@ const (
 // of @eslint/plugin-kit).
 type Step struct {
 	Kind StepKind
-	// Target and Phase are those of a visit step.
-	Target ast.Node
+	// Target and Phase are those of a visit step. Target is an ESTree node
+	// (ast.Node) for JavaScript and a csstree or eshtml node for CSS and
+	// HTML.
+	Target esquery.Node
 	Phase  Phase
 	// Method and Args are those of a call step: the code path event name
 	// and its arguments.
@@ -249,6 +253,20 @@ func (v *visitor) call(name string, args []any) {
 
 func callListener(f any, args []any) {
 	switch fn := f.(type) {
+	case func(csstree.Node):
+		var node csstree.Node
+		if len(args) > 0 {
+			node, _ = args[0].(csstree.Node)
+		}
+		fn(node)
+		return
+	case func(eshtml.Node):
+		var node eshtml.Node
+		if len(args) > 0 {
+			node, _ = args[0].(eshtml.Node)
+		}
+		fn(node)
+		return
 	case func(ast.Node):
 		var node ast.Node
 		if len(args) > 0 {
@@ -334,7 +352,7 @@ func newESQueryHelper(v *visitor, options *esquery.Options) (*esqueryHelper, err
 
 // calculateSelectors returns the selectors that match node, merging the
 // selectors of its type and those of any type in order of specificity.
-func (h *esqueryHelper) calculateSelectors(node ast.Node, ancestry []ast.Node, isExit bool) []string {
+func (h *esqueryHelper) calculateSelectors(node esquery.Node, ancestry []esquery.Node, isExit bool) []string {
 	var byType, anyType []*ParsedSelector
 	if isExit {
 		byType, anyType = h.exitByNodeType[node.Type()], h.anyTypeExitSelector
@@ -365,22 +383,18 @@ func (h *esqueryHelper) calculateSelectors(node ast.Node, ancestry []ast.Node, i
 // traversalError is a panic in a listener, with the node being visited.
 type traversalError struct {
 	err         any
-	currentNode ast.Node
+	currentNode esquery.Node
 }
 
 // traverse runs the steps, calling the listeners of v: the matching
 // selectors for visit steps and the listeners of the method for call
 // steps.
 func traverse(sc *SourceCode, v *visitor, steps []Step) error {
-	helper, err := newESQueryHelper(v, &esquery.Options{
-		VisitorKeys: sc.VisitorKeys,
-		MatchClass:  MatchesSelectorClass,
-		Property:    sc.Property,
-	})
+	helper, err := newESQueryHelper(v, sc.esqueryOptions())
 	if err != nil {
 		return err
 	}
-	var ancestry []ast.Node
+	var ancestry []esquery.Node
 	for _, step := range steps {
 		switch step.Kind {
 		case StepVisit:
@@ -401,7 +415,7 @@ func traverse(sc *SourceCode, v *visitor, steps []Step) error {
 					for _, selector := range helper.calculateSelectors(step.Target, ancestry, false) {
 						v.call(selector, args)
 					}
-					ancestry = append([]ast.Node{step.Target}, ancestry...)
+					ancestry = append([]esquery.Node{step.Target}, ancestry...)
 				} else {
 					ancestry = ancestry[1:]
 					for _, selector := range helper.calculateSelectors(step.Target, ancestry, true) {

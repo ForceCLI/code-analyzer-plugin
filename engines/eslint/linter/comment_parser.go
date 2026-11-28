@@ -24,43 +24,11 @@ type DirectiveComment struct {
 }
 
 // Entry is a key and value of an object, kept in insertion order.
-type Entry struct {
-	Key   string
-	Value any
-}
+type Entry = jsvalue.Entry
 
 // OrderedObject is a JavaScript object whose keys keep their insertion
 // order.
-type OrderedObject []Entry
-
-// Get returns the value of key.
-func (o OrderedObject) Get(key string) (any, bool) {
-	for _, e := range o {
-		if e.Key == key {
-			return e.Value, true
-		}
-	}
-	return nil, false
-}
-
-func (o *OrderedObject) set(key string, value any) {
-	for i, e := range *o {
-		if e.Key == key {
-			(*o)[i].Value = value
-			return
-		}
-	}
-	*o = append(*o, Entry{Key: key, Value: value})
-}
-
-// Keys returns the keys in order.
-func (o OrderedObject) Keys() []string {
-	keys := make([]string, len(o))
-	for i, e := range o {
-		keys[i] = e.Key
-	}
-	return keys
-}
+type OrderedObject = jsvalue.Object
 
 var directiveLabelPattern = regexp.MustCompile(`^([a-z]+(?:-[a-z]+)*)`)
 
@@ -314,7 +282,7 @@ func decodeOrdered(dec *json.Decoder) (any, error) {
 				if err != nil {
 					return nil, err
 				}
-				obj.set(key, value)
+				obj.Set(key, value)
 			}
 			if _, err := dec.Token(); err != nil {
 				return nil, err
@@ -431,7 +399,7 @@ func (p *levnParser) consumeFields(hasDelimiters bool) (OrderedObject, error) {
 		if err != nil {
 			return nil, err
 		}
-		result.set(key, value)
+		result.Set(key, value)
 		p.maybeConsumeOp(",")
 	}
 	if hasDelimiters {
@@ -492,7 +460,7 @@ func castFields(fields OrderedObject) (OrderedObject, error) {
 		if err != nil {
 			return nil, err
 		}
-		result.set(castString(e.Key), value)
+		result.Set(castString(e.Key), value)
 	}
 	return result, nil
 }

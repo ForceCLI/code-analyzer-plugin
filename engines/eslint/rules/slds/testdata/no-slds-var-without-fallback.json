@@ -1,0 +1,389 @@
+{
+ "rule": "@salesforce-ux/slds/no-slds-var-without-fallback",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": ".example { color: var(--custom-color); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ".example { color: var(--lwc-brandHeader); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ".example { color: var(--slds-g-color-border-base-1, #333); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ".example { color: var(--slds-g-color-border-base-1, var(--fallback-color)); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ".example { color: red; background: #fff; }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ".example { color: var(--slds-unknown-token); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ".example { color: var(--slds-custom-token); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": ".example { color: var(--slds-g-color-border-base-1); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-slds-var-without-fallback",
+     "fatal": false,
+     "message": "Your code uses the --slds-g-color-border-base-1 styling hook without a fallback value. Styling hooks are unavailable in some Salesforce environments. To render your component correctly in all environments, add this fallback value: var(--slds-g-color-border-base-1, #c9c9c9). To make this fallback value brand-aware, use a branded design token instead of a static value. See Design Tokens on v1.lightningdesignsystem.com.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 52,
+     "fix": {
+      "range": [
+       18,
+       51
+      ],
+      "text": "var(--slds-g-color-border-base-1, #c9c9c9)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": ".example { \n        color: var(--slds-g-color-border-base-1);\n        background-color: var(--slds-g-color-border-base-2);\n        border-color: var(--slds-g-color-border-base-3);\n        padding: var(--slds-g-spacing-4);\n        font-size: var(--slds-g-font-scale-2);\n      }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-slds-var-without-fallback",
+     "fatal": false,
+     "message": "Your code uses the --slds-g-color-border-base-1 styling hook without a fallback value. Styling hooks are unavailable in some Salesforce environments. To render your component correctly in all environments, add this fallback value: var(--slds-g-color-border-base-1, #c9c9c9). To make this fallback value brand-aware, use a branded design token instead of a static value. See Design Tokens on v1.lightningdesignsystem.com.",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 49,
+     "fix": {
+      "range": [
+       27,
+       60
+      ],
+      "text": "var(--slds-g-color-border-base-1, #c9c9c9)"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "@salesforce-ux/slds/no-slds-var-without-fallback",
+     "fatal": false,
+     "message": "Your code uses the --slds-g-color-border-base-2 styling hook without a fallback value. Styling hooks are unavailable in some Salesforce environments. To render your component correctly in all environments, add this fallback value: var(--slds-g-color-border-base-2, #aeaeae). To make this fallback value brand-aware, use a branded design token instead of a static value. See Design Tokens on v1.lightningdesignsystem.com.",
+     "line": 3,
+     "column": 9,
+     "endLine": 3,
+     "endColumn": 60,
+     "fix": {
+      "range": [
+       88,
+       121
+      ],
+      "text": "var(--slds-g-color-border-base-2, #aeaeae)"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "@salesforce-ux/slds/no-slds-var-without-fallback",
+     "fatal": false,
+     "message": "Your code uses the --slds-g-color-border-base-3 styling hook without a fallback value. Styling hooks are unavailable in some Salesforce environments. To render your component correctly in all environments, add this fallback value: var(--slds-g-color-border-base-3, #939393). To make this fallback value brand-aware, use a branded design token instead of a static value. See Design Tokens on v1.lightningdesignsystem.com.",
+     "line": 4,
+     "column": 9,
+     "endLine": 4,
+     "endColumn": 56,
+     "fix": {
+      "range": [
+       145,
+       178
+      ],
+      "text": "var(--slds-g-color-border-base-3, #939393)"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "@salesforce-ux/slds/no-slds-var-without-fallback",
+     "fatal": false,
+     "message": "Your code uses the --slds-g-spacing-4 styling hook without a fallback value. Styling hooks are unavailable in some Salesforce environments. To render your component correctly in all environments, add this fallback value: var(--slds-g-spacing-4, 1rem). To make this fallback value brand-aware, use a branded design token instead of a static value. See Design Tokens on v1.lightningdesignsystem.com.",
+     "line": 5,
+     "column": 9,
+     "endLine": 5,
+     "endColumn": 41,
+     "fix": {
+      "range": [
+       197,
+       220
+      ],
+      "text": "var(--slds-g-spacing-4, 1rem)"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "@salesforce-ux/slds/no-slds-var-without-fallback",
+     "fatal": false,
+     "message": "Your code uses the --slds-g-font-scale-2 styling hook without a fallback value. Styling hooks are unavailable in some Salesforce environments. To render your component correctly in all environments, add this fallback value: var(--slds-g-font-scale-2, 1rem). To make this fallback value brand-aware, use a branded design token instead of a static value. See Design Tokens on v1.lightningdesignsystem.com.",
+     "line": 6,
+     "column": 9,
+     "endLine": 6,
+     "endColumn": 46,
+     "fix": {
+      "range": [
+       241,
+       267
+      ],
+      "text": "var(--slds-g-font-scale-2, 1rem)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": ".container .example:hover { background: var(--slds-g-color-border-base-1); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-slds-var-without-fallback",
+     "fatal": false,
+     "message": "Your code uses the --slds-g-color-border-base-1 styling hook without a fallback value. Styling hooks are unavailable in some Salesforce environments. To render your component correctly in all environments, add this fallback value: var(--slds-g-color-border-base-1, #c9c9c9). To make this fallback value brand-aware, use a branded design token instead of a static value. See Design Tokens on v1.lightningdesignsystem.com.",
+     "line": 1,
+     "column": 29,
+     "endLine": 1,
+     "endColumn": 74,
+     "fix": {
+      "range": [
+       40,
+       73
+      ],
+      "text": "var(--slds-g-color-border-base-1, #c9c9c9)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": ".example { width: calc(100% - var(--slds-g-spacing-4)); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-slds-var-without-fallback",
+     "fatal": false,
+     "message": "Your code uses the --slds-g-spacing-4 styling hook without a fallback value. Styling hooks are unavailable in some Salesforce environments. To render your component correctly in all environments, add this fallback value: var(--slds-g-spacing-4, 1rem). To make this fallback value brand-aware, use a branded design token instead of a static value. See Design Tokens on v1.lightningdesignsystem.com.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 55,
+     "fix": {
+      "range": [
+       18,
+       54
+      ],
+      "text": "calc(100% - var(--slds-g-spacing-4, 1rem))"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": ".example { \n        box-shadow: var(--slds-g-spacing-4) var(--slds-g-spacing-4) var(--slds-g-color-border-base-1);\n      }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-slds-var-without-fallback",
+     "fatal": false,
+     "message": "Your code uses the --slds-g-color-border-base-1 styling hook without a fallback value. Styling hooks are unavailable in some Salesforce environments. To render your component correctly in all environments, add this fallback value: var(--slds-g-color-border-base-1, #c9c9c9). To make this fallback value brand-aware, use a branded design token instead of a static value. See Design Tokens on v1.lightningdesignsystem.com.",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 102,
+     "fix": {
+      "range": [
+       32,
+       113
+      ],
+      "text": "var(--slds-g-spacing-4, 1rem) var(--slds-g-spacing-4, 1rem) var(--slds-g-color-border-base-1, #c9c9c9)"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "@salesforce-ux/slds/no-slds-var-without-fallback",
+     "fatal": false,
+     "message": "Your code uses the --slds-g-spacing-4 styling hook without a fallback value. Styling hooks are unavailable in some Salesforce environments. To render your component correctly in all environments, add this fallback value: var(--slds-g-spacing-4, 1rem). To make this fallback value brand-aware, use a branded design token instead of a static value. See Design Tokens on v1.lightningdesignsystem.com.",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 102,
+     "fix": {
+      "range": [
+       32,
+       113
+      ],
+      "text": "var(--slds-g-spacing-4, 1rem) var(--slds-g-spacing-4, 1rem) var(--slds-g-color-border-base-1, #c9c9c9)"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "@salesforce-ux/slds/no-slds-var-without-fallback",
+     "fatal": false,
+     "message": "Your code uses the --slds-g-spacing-4 styling hook without a fallback value. Styling hooks are unavailable in some Salesforce environments. To render your component correctly in all environments, add this fallback value: var(--slds-g-spacing-4, 1rem). To make this fallback value brand-aware, use a branded design token instead of a static value. See Design Tokens on v1.lightningdesignsystem.com.",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 102,
+     "fix": {
+      "range": [
+       32,
+       113
+      ],
+      "text": "var(--slds-g-spacing-4, 1rem) var(--slds-g-spacing-4, 1rem) var(--slds-g-color-border-base-1, #c9c9c9)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": ".example { \n        color: var(--custom-color);\n        background: var(--slds-g-color-border-base-1);\n        border: 1px solid var(--slds-g-color-border-base-2, #existing-fallback);\n      }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-slds-var-without-fallback",
+     "fatal": false,
+     "message": "Your code uses the --slds-g-color-border-base-1 styling hook without a fallback value. Styling hooks are unavailable in some Salesforce environments. To render your component correctly in all environments, add this fallback value: var(--slds-g-color-border-base-1, #c9c9c9). To make this fallback value brand-aware, use a branded design token instead of a static value. See Design Tokens on v1.lightningdesignsystem.com.",
+     "line": 3,
+     "column": 9,
+     "endLine": 3,
+     "endColumn": 54,
+     "fix": {
+      "range": [
+       68,
+       101
+      ],
+      "text": "var(--slds-g-color-border-base-1, #c9c9c9)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": ".wrapper {\n        --my-shadow: 0 0 0 2px var(--slds-g-color-border-base-1);\n      }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-slds-var-without-fallback",
+     "fatal": false,
+     "message": "Your code uses the --slds-g-color-border-base-1 styling hook without a fallback value. Styling hooks are unavailable in some Salesforce environments. To render your component correctly in all environments, add this fallback value: var(--slds-g-color-border-base-1, #c9c9c9). To make this fallback value brand-aware, use a branded design token instead of a static value. See Design Tokens on v1.lightningdesignsystem.com.",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 65,
+     "fix": {
+      "range": [
+       31,
+       75
+      ],
+      "text": " 0 0 0 2px var(--slds-g-color-border-base-1, #c9c9c9)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": ".wrapper {\n        --complex-shadow: 0 0 0 2px var(--slds-g-color-surface-1), 0 0 0 3px var(--slds-g-color-border-base-1);\n      }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-slds-var-without-fallback",
+     "fatal": false,
+     "message": "Your code uses the --slds-g-color-border-base-1 styling hook without a fallback value. Styling hooks are unavailable in some Salesforce environments. To render your component correctly in all environments, add this fallback value: var(--slds-g-color-border-base-1, #c9c9c9). To make this fallback value brand-aware, use a branded design token instead of a static value. See Design Tokens on v1.lightningdesignsystem.com.",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 111,
+     "fix": {
+      "range": [
+       36,
+       121
+      ],
+      "text": " 0 0 0 2px var(--slds-g-color-surface-1, #ffffff), 0 0 0 3px var(--slds-g-color-border-base-1, #c9c9c9)"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "@salesforce-ux/slds/no-slds-var-without-fallback",
+     "fatal": false,
+     "message": "Your code uses the --slds-g-color-surface-1 styling hook without a fallback value. Styling hooks are unavailable in some Salesforce environments. To render your component correctly in all environments, add this fallback value: var(--slds-g-color-surface-1, #ffffff). To make this fallback value brand-aware, use a branded design token instead of a static value. See Design Tokens on v1.lightningdesignsystem.com.",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 111,
+     "fix": {
+      "range": [
+       36,
+       121
+      ],
+      "text": " 0 0 0 2px var(--slds-g-color-surface-1, #ffffff), 0 0 0 3px var(--slds-g-color-border-base-1, #c9c9c9)"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

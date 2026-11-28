@@ -12,8 +12,8 @@ Port of the command layer of `sf code-analyzer` 5.16.0 (`src/commands`, `src/lib
 - [x] oclif table (headers-only-with-underline, plain table for CI)
 - [x] oclif action spinner (simple and TTY), output buffering while it runs
 - [x] Display: error/warn/info/log/table/confirm
-- [x] oclif flag parser (multiple, delimiter, options, file exists, once-only, greedy values)
-- [x] sf error output and exit codes; unknown command (127)
+- [x] oclif flag parser (multiple, delimiter, options, file exists, once-only, greedy values, required)
+- [x] sf error output and exit codes; unknown command (127); `--json` error envelope and `SF_CONTENT_TYPE` for commands with `enableJsonFlag`
 - [x] flags-dir and the comma warning of the sf preparse hook
 - [x] Help (oclif CommandHelp/SfCommandHelp layout, `-h` short help)
 
@@ -25,13 +25,14 @@ Port of the command layer of `sf code-analyzer` 5.16.0 (`src/commands`, `src/lib
 - [x] writers: results, rules, config, log
 - [x] viewers: results, rules, config, action summaries
 - [x] models: ConfigModel (annotated YAML)
-- [x] actions: run, rules, config
+- [x] actions: run, rules, config, ast-dump (`AstDumpAction`, with the PMD engine's `generateAst` in `engines/pmd`)
 
 ## Commands
 
 - [x] `code-analyzer run`
 - [x] `code-analyzer rules`
 - [x] `code-analyzer config`
+- [x] `code-analyzer ast-dump`: Apex trees; Visualforce reported as not ported; the errors upstream reports for HTML, XML and JavaScript
 - [x] Manifest, `main.go`, engine wiring, ApexGuru org provider
 
 ## Tests
@@ -45,4 +46,5 @@ Port of the command layer of `sf code-analyzer` 5.16.0 (`src/commands`, `src/lib
 - [x] Help golden output (testdata/cli/helpgen.mjs)
 - [x] Action spinner (simple and animated)
 - [x] Message loader and util.format (testdata/messages)
-- [x] End-to-end build and run with the regex engine
+- [x] End-to-end build and run with the regex engine, and ast-dump
+- [x] ast-dump: `ast-dump.test.ts` and `AstDumpAction.test.ts` transcribed (`astdump_test.go`), golden tests against 37 sf captures (`testdata/astdump`), help goldens

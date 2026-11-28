@@ -14,6 +14,28 @@
 		"run-action.outfiles-total": "Results written to:",
 		"run-action.apexguru-analysis-mode": "ApexGuru analysis mode: %s"
 	},
+	"ast-dump-command": {
+		"command.summary": "Dump the Abstract Syntax Tree (AST) for a given source file.",
+		"command.description": "Generate and display the AST that PMD produces when parsing a source file. This is useful for understanding how PMD interprets your code and for developing custom PMD rules. The command supports Apex, Visualforce, HTML, XML, and JavaScript files.",
+		"command.examples": [
+			"Dump the AST for an Apex class file in JSON format (default):\n<%= config.bin %> <%= command.id %> --file ./force-app/main/default/classes/MyClass.cls",
+			"Dump the AST in XML format:\n<%= config.bin %> <%= command.id %> --file ./force-app/main/default/classes/MyClass.cls --format xml",
+			"Dump the AST and write the output to a file:\n<%= config.bin %> <%= command.id %> --file ./force-app/main/default/classes/MyClass.cls --output-file ast-output.json",
+			"Explicitly specify the language when the file extension is ambiguous:\n<%= config.bin %> <%= command.id %> --file ./src/myfile.html --language html"
+		],
+		"flags.file.summary": "Path to the source file to parse.",
+		"flags.file.description": "The file whose AST you want to generate. The file must exist and be a regular file (not a directory). If you don't specify the `--language` flag, the language is auto-detected from the file extension.",
+		"flags.language.summary": "Language of the source file.",
+		"flags.language.description": "Explicitly specify the language of the source file. Defaults to `apex`. Supported languages are: apex, visualforce, html, xml, and javascript.",
+		"flags.format.summary": "Output format for the AST.",
+		"flags.format.description": "Choose between `xml` (default) or `json`. The XML format outputs the raw PMD AST XML, preserving the full tree structure. The JSON format provides a flat array of nodes with names, attributes, parent, and ancestor information.",
+		"flags.output-file.summary": "Path to the file where the AST output is written.",
+		"flags.output-file.description": "If specified, the AST output is written to this file instead of being displayed in the terminal. The content format depends on the `--format` flag.",
+		"error.fileNotFound": "File not found: %s",
+		"error.notRegularFile": "Path is not a regular file: %s",
+		"error.unsupportedLanguage": "Unable to determine language for file: %s. Use the --language flag to specify one of: apex, visualforce, html, xml, javascript.",
+		"error.parseFailed": "Failed to parse AST: %s"
+	},
 	"config-command": {
 		"command.summary": "Output the current state of configuration for Code Analyzer.",
 		"command.description": "Code Analyzer gives you the ability to configure settings that modify Code Analyzer's behavior, to override the tags and severity levels of rules, and to configure the engine specific settings. Use this command to see the current state of this configuration. You can also save this state to a YAML-formatted file that you can modify for your needs.\n\nTo apply a custom configuration with Code Analyzer, either keep your custom configuration settings in a `code-analyzer.yml` file located in the current folder from which you are executing commands, or specify the location of your custom configuration file to the Code Analyzer commands with the --config-file flag.\n\nWe're continually improving Salesforce Code Analyzer. Tell us what you think! Give feedback at https://sfdc.co/CodeAnalyzerFeedback.",

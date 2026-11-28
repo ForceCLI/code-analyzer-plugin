@@ -1,0 +1,3117 @@
+[
+	{
+		"name": "type string",
+		"schema": {
+			"type": "string"
+		},
+		"data": "a",
+		"valid": true,
+		"errors": [],
+		"result": "\"a\""
+	},
+	{
+		"name": "type string",
+		"schema": {
+			"type": "string"
+		},
+		"data": 1,
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "type",
+				"message": "should be string",
+				"params": {
+					"type": "string"
+				},
+				"data": "1"
+			}
+		],
+		"result": "1"
+	},
+	{
+		"name": "type integer",
+		"schema": {
+			"type": "integer"
+		},
+		"data": 1,
+		"valid": true,
+		"errors": [],
+		"result": "1"
+	},
+	{
+		"name": "type integer",
+		"schema": {
+			"type": "integer"
+		},
+		"data": 1.5,
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "type",
+				"message": "should be integer",
+				"params": {
+					"type": "integer"
+				},
+				"data": "1.5"
+			}
+		],
+		"result": "1.5"
+	},
+	{
+		"name": "type integer",
+		"schema": {
+			"type": "integer"
+		},
+		"data": "1",
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "type",
+				"message": "should be integer",
+				"params": {
+					"type": "integer"
+				},
+				"data": "\"1\""
+			}
+		],
+		"result": "\"1\""
+	},
+	{
+		"name": "type number",
+		"schema": {
+			"type": "number"
+		},
+		"data": 1.5,
+		"valid": true,
+		"errors": [],
+		"result": "1.5"
+	},
+	{
+		"name": "type number",
+		"schema": {
+			"type": "number"
+		},
+		"data": "x",
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "type",
+				"message": "should be number",
+				"params": {
+					"type": "number"
+				},
+				"data": "\"x\""
+			}
+		],
+		"result": "\"x\""
+	},
+	{
+		"name": "type number",
+		"schema": {
+			"type": "number"
+		},
+		"data": null,
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "type",
+				"message": "should be number",
+				"params": {
+					"type": "number"
+				},
+				"data": "null"
+			}
+		],
+		"result": "null"
+	},
+	{
+		"name": "type boolean",
+		"schema": {
+			"type": "boolean"
+		},
+		"data": true,
+		"valid": true,
+		"errors": [],
+		"result": "true"
+	},
+	{
+		"name": "type boolean",
+		"schema": {
+			"type": "boolean"
+		},
+		"data": 0,
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "type",
+				"message": "should be boolean",
+				"params": {
+					"type": "boolean"
+				},
+				"data": "0"
+			}
+		],
+		"result": "0"
+	},
+	{
+		"name": "type null",
+		"schema": {
+			"type": "null"
+		},
+		"data": null,
+		"valid": true,
+		"errors": [],
+		"result": "null"
+	},
+	{
+		"name": "type null",
+		"schema": {
+			"type": "null"
+		},
+		"data": 0,
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "type",
+				"message": "should be null",
+				"params": {
+					"type": "null"
+				},
+				"data": "0"
+			}
+		],
+		"result": "0"
+	},
+	{
+		"name": "type array of types",
+		"schema": {
+			"type": [
+				"array",
+				"boolean"
+			]
+		},
+		"data": [],
+		"valid": true,
+		"errors": [],
+		"result": "[]"
+	},
+	{
+		"name": "type array of types",
+		"schema": {
+			"type": [
+				"array",
+				"boolean"
+			]
+		},
+		"data": true,
+		"valid": true,
+		"errors": [],
+		"result": "true"
+	},
+	{
+		"name": "type array of types",
+		"schema": {
+			"type": [
+				"array",
+				"boolean"
+			]
+		},
+		"data": "x",
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "type",
+				"message": "should be array,boolean",
+				"params": {
+					"type": "array,boolean"
+				},
+				"data": "\"x\""
+			}
+		],
+		"result": "\"x\""
+	},
+	{
+		"name": "type with a keyword of another type",
+		"schema": {
+			"type": "string",
+			"minItems": 1
+		},
+		"data": "a",
+		"valid": true,
+		"errors": [],
+		"result": "\"a\""
+	},
+	{
+		"name": "type with a keyword of another type",
+		"schema": {
+			"type": "string",
+			"minItems": 1
+		},
+		"data": [],
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "type",
+				"message": "should be string",
+				"params": {
+					"type": "string"
+				},
+				"data": "[]"
+			}
+		],
+		"result": "[]"
+	},
+	{
+		"name": "type object without object keywords",
+		"schema": {
+			"type": "object",
+			"minLength": 1
+		},
+		"data": {},
+		"valid": true,
+		"errors": [],
+		"result": "{}"
+	},
+	{
+		"name": "type object without object keywords",
+		"schema": {
+			"type": "object",
+			"minLength": 1
+		},
+		"data": "abc",
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "type",
+				"message": "should be object",
+				"params": {
+					"type": "object"
+				},
+				"data": "\"abc\""
+			}
+		],
+		"result": "\"abc\""
+	},
+	{
+		"name": "type object without object keywords",
+		"schema": {
+			"type": "object",
+			"minLength": 1
+		},
+		"data": [],
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "type",
+				"message": "should be object",
+				"params": {
+					"type": "object"
+				},
+				"data": "[]"
+			}
+		],
+		"result": "[]"
+	},
+	{
+		"name": "enum",
+		"schema": {
+			"enum": [
+				"a",
+				1,
+				null,
+				{
+					"b": [
+						1
+					]
+				}
+			]
+		},
+		"data": "a",
+		"valid": true,
+		"errors": [],
+		"result": "\"a\""
+	},
+	{
+		"name": "enum",
+		"schema": {
+			"enum": [
+				"a",
+				1,
+				null,
+				{
+					"b": [
+						1
+					]
+				}
+			]
+		},
+		"data": {
+			"b": [
+				1
+			]
+		},
+		"valid": true,
+		"errors": [],
+		"result": "{\"b\":[1]}"
+	},
+	{
+		"name": "enum",
+		"schema": {
+			"enum": [
+				"a",
+				1,
+				null,
+				{
+					"b": [
+						1
+					]
+				}
+			]
+		},
+		"data": {
+			"b": [
+				2
+			]
+		},
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "enum",
+				"message": "should be equal to one of the allowed values",
+				"params": {
+					"allowedValues": [
+						"a",
+						1,
+						null,
+						{
+							"b": [
+								1
+							]
+						}
+					]
+				},
+				"data": "{\"b\":[2]}"
+			}
+		],
+		"result": "{\"b\":[2]}"
+	},
+	{
+		"name": "enum",
+		"schema": {
+			"enum": [
+				"a",
+				1,
+				null,
+				{
+					"b": [
+						1
+					]
+				}
+			]
+		},
+		"data": "c",
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "enum",
+				"message": "should be equal to one of the allowed values",
+				"params": {
+					"allowedValues": [
+						"a",
+						1,
+						null,
+						{
+							"b": [
+								1
+							]
+						}
+					]
+				},
+				"data": "\"c\""
+			}
+		],
+		"result": "\"c\""
+	},
+	{
+		"name": "const",
+		"schema": {
+			"const": {
+				"a": 1
+			}
+		},
+		"data": {
+			"a": 1
+		},
+		"valid": true,
+		"errors": [],
+		"result": "{\"a\":1}"
+	},
+	{
+		"name": "const",
+		"schema": {
+			"const": {
+				"a": 1
+			}
+		},
+		"data": {
+			"a": 2
+		},
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "const",
+				"message": "should be equal to constant",
+				"params": {
+					"allowedValue": {
+						"a": 1
+					}
+				},
+				"data": "{\"a\":2}"
+			}
+		],
+		"result": "{\"a\":2}"
+	},
+	{
+		"name": "properties",
+		"schema": {
+			"type": "object",
+			"properties": {
+				"a": {
+					"type": "string"
+				},
+				"b": {
+					"type": "number"
+				}
+			}
+		},
+		"data": {
+			"a": "x"
+		},
+		"valid": true,
+		"errors": [],
+		"result": "{\"a\":\"x\"}"
+	},
+	{
+		"name": "properties",
+		"schema": {
+			"type": "object",
+			"properties": {
+				"a": {
+					"type": "string"
+				},
+				"b": {
+					"type": "number"
+				}
+			}
+		},
+		"data": {
+			"a": 1
+		},
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "type",
+				"message": "should be string",
+				"params": {
+					"type": "string"
+				},
+				"data": "1"
+			}
+		],
+		"result": "{\"a\":1}"
+	},
+	{
+		"name": "properties",
+		"schema": {
+			"type": "object",
+			"properties": {
+				"a": {
+					"type": "string"
+				},
+				"b": {
+					"type": "number"
+				}
+			}
+		},
+		"data": {
+			"a": "x",
+			"b": "y"
+		},
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "type",
+				"message": "should be number",
+				"params": {
+					"type": "number"
+				},
+				"data": "\"y\""
+			}
+		],
+		"result": "{\"a\":\"x\",\"b\":\"y\"}"
+	},
+	{
+		"name": "properties",
+		"schema": {
+			"type": "object",
+			"properties": {
+				"a": {
+					"type": "string"
+				},
+				"b": {
+					"type": "number"
+				}
+			}
+		},
+		"data": {
+			"c": 1
+		},
+		"valid": true,
+		"errors": [],
+		"result": "{\"c\":1}"
+	},
+	{
+		"name": "additionalProperties false with properties",
+		"schema": {
+			"type": "object",
+			"properties": {
+				"a": {},
+				"b": {}
+			},
+			"additionalProperties": false
+		},
+		"data": {
+			"a": 1
+		},
+		"valid": true,
+		"errors": [],
+		"result": "{\"a\":1}"
+	},
+	{
+		"name": "additionalProperties false with properties",
+		"schema": {
+			"type": "object",
+			"properties": {
+				"a": {},
+				"b": {}
+			},
+			"additionalProperties": false
+		},
+		"data": {
+			"a": 1,
+			"c": 2,
+			"d": 3
+		},
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "additionalProperties",
+				"message": "should NOT have additional properties",
+				"params": {
+					"additionalProperty": "c"
+				},
+				"data": "{\"a\":1,\"c\":2,\"d\":3}"
+			}
+		],
+		"result": "{\"a\":1,\"c\":2,\"d\":3}"
+	},
+	{
+		"name": "additionalProperties false without properties",
+		"schema": {
+			"type": "object",
+			"additionalProperties": false
+		},
+		"data": {},
+		"valid": true,
+		"errors": [],
+		"result": "{}"
+	},
+	{
+		"name": "additionalProperties false without properties",
+		"schema": {
+			"type": "object",
+			"additionalProperties": false
+		},
+		"data": {
+			"x": 1
+		},
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "additionalProperties",
+				"message": "should NOT have additional properties",
+				"params": {
+					"additionalProperty": "x"
+				},
+				"data": "{\"x\":1}"
+			}
+		],
+		"result": "{\"x\":1}"
+	},
+	{
+		"name": "additionalProperties schema",
+		"schema": {
+			"type": "object",
+			"properties": {
+				"a": {}
+			},
+			"additionalProperties": {
+				"type": "string"
+			}
+		},
+		"data": {
+			"a": 1,
+			"b": "x"
+		},
+		"valid": true,
+		"errors": [],
+		"result": "{\"a\":1,\"b\":\"x\"}"
+	},
+	{
+		"name": "additionalProperties schema",
+		"schema": {
+			"type": "object",
+			"properties": {
+				"a": {}
+			},
+			"additionalProperties": {
+				"type": "string"
+			}
+		},
+		"data": {
+			"a": 1,
+			"b": 2
+		},
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "type",
+				"message": "should be string",
+				"params": {
+					"type": "string"
+				},
+				"data": "2"
+			}
+		],
+		"result": "{\"a\":1,\"b\":2}"
+	},
+	{
+		"name": "additionalProperties false with integer keys",
+		"schema": {
+			"type": "object",
+			"properties": {
+				"1": {},
+				"2": {},
+				"b": {}
+			},
+			"additionalProperties": false
+		},
+		"data": {
+			"3": 2,
+			"10": 1,
+			"b": 1
+		},
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "additionalProperties",
+				"message": "should NOT have additional properties",
+				"params": {
+					"additionalProperty": "3"
+				},
+				"data": "{\"3\":2,\"10\":1,\"b\":1}"
+			}
+		],
+		"result": "{\"3\":2,\"10\":1,\"b\":1}"
+	},
+	{
+		"name": "patternProperties",
+		"schema": {
+			"type": "object",
+			"patternProperties": {
+				"^x-": {
+					"type": "number"
+				}
+			},
+			"additionalProperties": false
+		},
+		"data": {
+			"x-a": 1
+		},
+		"valid": true,
+		"errors": [],
+		"result": "{\"x-a\":1}"
+	},
+	{
+		"name": "patternProperties",
+		"schema": {
+			"type": "object",
+			"patternProperties": {
+				"^x-": {
+					"type": "number"
+				}
+			},
+			"additionalProperties": false
+		},
+		"data": {
+			"x-a": "no"
+		},
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "type",
+				"message": "should be number",
+				"params": {
+					"type": "number"
+				},
+				"data": "\"no\""
+			}
+		],
+		"result": "{\"x-a\":\"no\"}"
+	},
+	{
+		"name": "patternProperties",
+		"schema": {
+			"type": "object",
+			"patternProperties": {
+				"^x-": {
+					"type": "number"
+				}
+			},
+			"additionalProperties": false
+		},
+		"data": {
+			"y": 1
+		},
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "additionalProperties",
+				"message": "should NOT have additional properties",
+				"params": {
+					"additionalProperty": "y"
+				},
+				"data": "{\"y\":1}"
+			}
+		],
+		"result": "{\"y\":1}"
+	},
+	{
+		"name": "required with empty property schemas",
+		"schema": {
+			"type": "object",
+			"properties": {
+				"a": {}
+			},
+			"required": [
+				"a",
+				"b-c"
+			]
+		},
+		"data": {
+			"a": 1,
+			"b-c": 2
+		},
+		"valid": true,
+		"errors": [],
+		"result": "{\"a\":1,\"b-c\":2}"
+	},
+	{
+		"name": "required with empty property schemas",
+		"schema": {
+			"type": "object",
+			"properties": {
+				"a": {}
+			},
+			"required": [
+				"a",
+				"b-c"
+			]
+		},
+		"data": {},
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "required",
+				"message": "should have required property '.a'",
+				"params": {
+					"missingProperty": ".a"
+				},
+				"data": "{}"
+			}
+		],
+		"result": "{}"
+	},
+	{
+		"name": "required with empty property schemas",
+		"schema": {
+			"type": "object",
+			"properties": {
+				"a": {}
+			},
+			"required": [
+				"a",
+				"b-c"
+			]
+		},
+		"data": {
+			"a": 1
+		},
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "required",
+				"message": "should have required property '['b-c']'",
+				"params": {
+					"missingProperty": "['b-c']"
+				},
+				"data": "{\"a\":1}"
+			}
+		],
+		"result": "{\"a\":1}"
+	},
+	{
+		"name": "required with property schemas",
+		"schema": {
+			"type": "object",
+			"properties": {
+				"name": {
+					"type": "string"
+				}
+			},
+			"required": [
+				"name"
+			]
+		},
+		"data": {
+			"name": "x"
+		},
+		"valid": true,
+		"errors": [],
+		"result": "{\"name\":\"x\"}"
+	},
+	{
+		"name": "required with property schemas",
+		"schema": {
+			"type": "object",
+			"properties": {
+				"name": {
+					"type": "string"
+				}
+			},
+			"required": [
+				"name"
+			]
+		},
+		"data": {},
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "required",
+				"message": "should have required property 'name'",
+				"params": {
+					"missingProperty": "name"
+				},
+				"data": "{}"
+			}
+		],
+		"result": "{}"
+	},
+	{
+		"name": "required without properties",
+		"schema": {
+			"type": "object",
+			"required": [
+				"name"
+			]
+		},
+		"data": {
+			"name": 1
+		},
+		"valid": true,
+		"errors": [],
+		"result": "{\"name\":1}"
+	},
+	{
+		"name": "required without properties",
+		"schema": {
+			"type": "object",
+			"required": [
+				"name"
+			]
+		},
+		"data": {
+			"other": 1
+		},
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "required",
+				"message": "should have required property '.name'",
+				"params": {
+					"missingProperty": ".name"
+				},
+				"data": "{\"other\":1}"
+			}
+		],
+		"result": "{\"other\":1}"
+	},
+	{
+		"name": "propertyNames",
+		"schema": {
+			"type": "object",
+			"propertyNames": {
+				"pattern": "^[a-z]+$"
+			}
+		},
+		"data": {
+			"ab": 1
+		},
+		"valid": true,
+		"errors": [],
+		"result": "{\"ab\":1}"
+	},
+	{
+		"name": "propertyNames",
+		"schema": {
+			"type": "object",
+			"propertyNames": {
+				"pattern": "^[a-z]+$"
+			}
+		},
+		"data": {
+			"ab": 1,
+			"Cd": 2
+		},
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "pattern",
+				"message": "should match pattern \"^[a-z]+$\"",
+				"params": {
+					"pattern": "^[a-z]+$"
+				},
+				"data": "\"Cd\""
+			},
+			{
+				"keyword": "propertyNames",
+				"message": "property name 'Cd' is invalid",
+				"params": {
+					"propertyName": "Cd"
+				},
+				"data": "{\"ab\":1,\"Cd\":2}"
+			}
+		],
+		"result": "{\"ab\":1,\"Cd\":2}"
+	},
+	{
+		"name": "items single schema",
+		"schema": {
+			"type": "array",
+			"items": {
+				"type": "string"
+			}
+		},
+		"data": [
+			"a",
+			"b"
+		],
+		"valid": true,
+		"errors": [],
+		"result": "[\"a\",\"b\"]"
+	},
+	{
+		"name": "items single schema",
+		"schema": {
+			"type": "array",
+			"items": {
+				"type": "string"
+			}
+		},
+		"data": [
+			"a",
+			2,
+			3
+		],
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "type",
+				"message": "should be string",
+				"params": {
+					"type": "string"
+				},
+				"data": "2"
+			}
+		],
+		"result": "[\"a\",2,3]"
+	},
+	{
+		"name": "items list",
+		"schema": {
+			"type": "array",
+			"items": [
+				{
+					"type": "string"
+				},
+				{
+					"type": "number"
+				}
+			]
+		},
+		"data": [
+			"a",
+			1,
+			true
+		],
+		"valid": true,
+		"errors": [],
+		"result": "[\"a\",1,true]"
+	},
+	{
+		"name": "items list",
+		"schema": {
+			"type": "array",
+			"items": [
+				{
+					"type": "string"
+				},
+				{
+					"type": "number"
+				}
+			]
+		},
+		"data": [
+			1
+		],
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "type",
+				"message": "should be string",
+				"params": {
+					"type": "string"
+				},
+				"data": "1"
+			}
+		],
+		"result": "[1]"
+	},
+	{
+		"name": "items list with additionalItems false",
+		"schema": {
+			"type": "array",
+			"items": [
+				{
+					"type": "string"
+				}
+			],
+			"additionalItems": false
+		},
+		"data": [
+			"a"
+		],
+		"valid": true,
+		"errors": [],
+		"result": "[\"a\"]"
+	},
+	{
+		"name": "items list with additionalItems false",
+		"schema": {
+			"type": "array",
+			"items": [
+				{
+					"type": "string"
+				}
+			],
+			"additionalItems": false
+		},
+		"data": [
+			"a",
+			"b"
+		],
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "additionalItems",
+				"message": "should NOT have more than 1 items",
+				"params": {
+					"limit": 1
+				},
+				"data": "[\"a\",\"b\"]"
+			}
+		],
+		"result": "[\"a\",\"b\"]"
+	},
+	{
+		"name": "items list with additionalItems schema",
+		"schema": {
+			"type": "array",
+			"items": [
+				{}
+			],
+			"additionalItems": {
+				"type": "number"
+			}
+		},
+		"data": [
+			"a",
+			1,
+			2
+		],
+		"valid": true,
+		"errors": [],
+		"result": "[\"a\",1,2]"
+	},
+	{
+		"name": "items list with additionalItems schema",
+		"schema": {
+			"type": "array",
+			"items": [
+				{}
+			],
+			"additionalItems": {
+				"type": "number"
+			}
+		},
+		"data": [
+			"a",
+			"b"
+		],
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "type",
+				"message": "should be number",
+				"params": {
+					"type": "number"
+				},
+				"data": "\"b\""
+			}
+		],
+		"result": "[\"a\",\"b\"]"
+	},
+	{
+		"name": "minItems and maxItems",
+		"schema": {
+			"type": "array",
+			"minItems": 1,
+			"maxItems": 2
+		},
+		"data": [
+			1
+		],
+		"valid": true,
+		"errors": [],
+		"result": "[1]"
+	},
+	{
+		"name": "minItems and maxItems",
+		"schema": {
+			"type": "array",
+			"minItems": 1,
+			"maxItems": 2
+		},
+		"data": [],
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "minItems",
+				"message": "should NOT have fewer than 1 items",
+				"params": {
+					"limit": 1
+				},
+				"data": "[]"
+			}
+		],
+		"result": "[]"
+	},
+	{
+		"name": "minItems and maxItems",
+		"schema": {
+			"type": "array",
+			"minItems": 1,
+			"maxItems": 2
+		},
+		"data": [
+			1,
+			2,
+			3
+		],
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "maxItems",
+				"message": "should NOT have more than 2 items",
+				"params": {
+					"limit": 2
+				},
+				"data": "[1,2,3]"
+			}
+		],
+		"result": "[1,2,3]"
+	},
+	{
+		"name": "uniqueItems of strings",
+		"schema": {
+			"type": "array",
+			"items": {
+				"type": "string"
+			},
+			"uniqueItems": true
+		},
+		"data": [
+			"a",
+			"b"
+		],
+		"valid": true,
+		"errors": [],
+		"result": "[\"a\",\"b\"]"
+	},
+	{
+		"name": "uniqueItems of strings",
+		"schema": {
+			"type": "array",
+			"items": {
+				"type": "string"
+			},
+			"uniqueItems": true
+		},
+		"data": [
+			"a",
+			"b",
+			"a"
+		],
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "uniqueItems",
+				"message": "should NOT have duplicate items (items ## 2 and 0 are identical)",
+				"params": {
+					"i": 0,
+					"j": 2
+				},
+				"data": "[\"a\",\"b\",\"a\"]"
+			}
+		],
+		"result": "[\"a\",\"b\",\"a\"]"
+	},
+	{
+		"name": "uniqueItems of several types",
+		"schema": {
+			"type": "array",
+			"items": {
+				"type": [
+					"string",
+					"number"
+				]
+			},
+			"uniqueItems": true
+		},
+		"data": [
+			"1",
+			1
+		],
+		"valid": true,
+		"errors": [],
+		"result": "[\"1\",1]"
+	},
+	{
+		"name": "uniqueItems of several types",
+		"schema": {
+			"type": "array",
+			"items": {
+				"type": [
+					"string",
+					"number"
+				]
+			},
+			"uniqueItems": true
+		},
+		"data": [
+			1,
+			"a",
+			1
+		],
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "uniqueItems",
+				"message": "should NOT have duplicate items (items ## 2 and 0 are identical)",
+				"params": {
+					"i": 0,
+					"j": 2
+				},
+				"data": "[1,\"a\",1]"
+			}
+		],
+		"result": "[1,\"a\",1]"
+	},
+	{
+		"name": "uniqueItems of objects",
+		"schema": {
+			"type": "array",
+			"uniqueItems": true
+		},
+		"data": [
+			{
+				"a": 1
+			},
+			{
+				"a": 2
+			}
+		],
+		"valid": true,
+		"errors": [],
+		"result": "[{\"a\":1},{\"a\":2}]"
+	},
+	{
+		"name": "uniqueItems of objects",
+		"schema": {
+			"type": "array",
+			"uniqueItems": true
+		},
+		"data": [
+			{
+				"a": 1
+			},
+			"x",
+			{
+				"a": 1
+			}
+		],
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "uniqueItems",
+				"message": "should NOT have duplicate items (items ## 0 and 2 are identical)",
+				"params": {
+					"i": 2,
+					"j": 0
+				},
+				"data": "[{\"a\":1},\"x\",{\"a\":1}]"
+			}
+		],
+		"result": "[{\"a\":1},\"x\",{\"a\":1}]"
+	},
+	{
+		"name": "minLength and maxLength",
+		"schema": {
+			"type": "string",
+			"minLength": 2,
+			"maxLength": 3
+		},
+		"data": "ab",
+		"valid": true,
+		"errors": [],
+		"result": "\"ab\""
+	},
+	{
+		"name": "minLength and maxLength",
+		"schema": {
+			"type": "string",
+			"minLength": 2,
+			"maxLength": 3
+		},
+		"data": "a",
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "minLength",
+				"message": "should NOT be shorter than 2 characters",
+				"params": {
+					"limit": 2
+				},
+				"data": "\"a\""
+			}
+		],
+		"result": "\"a\""
+	},
+	{
+		"name": "minLength and maxLength",
+		"schema": {
+			"type": "string",
+			"minLength": 2,
+			"maxLength": 3
+		},
+		"data": "abcd",
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "maxLength",
+				"message": "should NOT be longer than 3 characters",
+				"params": {
+					"limit": 3
+				},
+				"data": "\"abcd\""
+			}
+		],
+		"result": "\"abcd\""
+	},
+	{
+		"name": "minLength and maxLength",
+		"schema": {
+			"type": "string",
+			"minLength": 2,
+			"maxLength": 3
+		},
+		"data": "😀😀",
+		"valid": true,
+		"errors": [],
+		"result": "\"😀😀\""
+	},
+	{
+		"name": "pattern",
+		"schema": {
+			"type": "string",
+			"pattern": "^[a-z]+\\d?$"
+		},
+		"data": "abc1",
+		"valid": true,
+		"errors": [],
+		"result": "\"abc1\""
+	},
+	{
+		"name": "pattern",
+		"schema": {
+			"type": "string",
+			"pattern": "^[a-z]+\\d?$"
+		},
+		"data": "ABC",
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "pattern",
+				"message": "should match pattern \"^[a-z]+\\d?$\"",
+				"params": {
+					"pattern": "^[a-z]+\\d?$"
+				},
+				"data": "\"ABC\""
+			}
+		],
+		"result": "\"ABC\""
+	},
+	{
+		"name": "minimum",
+		"schema": {
+			"type": "number",
+			"minimum": 0
+		},
+		"data": 0,
+		"valid": true,
+		"errors": [],
+		"result": "0"
+	},
+	{
+		"name": "minimum",
+		"schema": {
+			"type": "number",
+			"minimum": 0
+		},
+		"data": -1,
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "minimum",
+				"message": "should be >= 0",
+				"params": {
+					"comparison": ">=",
+					"limit": 0,
+					"exclusive": false
+				},
+				"data": "-1"
+			}
+		],
+		"result": "-1"
+	},
+	{
+		"name": "maximum",
+		"schema": {
+			"type": "number",
+			"maximum": 10
+		},
+		"data": 10,
+		"valid": true,
+		"errors": [],
+		"result": "10"
+	},
+	{
+		"name": "maximum",
+		"schema": {
+			"type": "number",
+			"maximum": 10
+		},
+		"data": 11,
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "maximum",
+				"message": "should be <= 10",
+				"params": {
+					"comparison": "<=",
+					"limit": 10,
+					"exclusive": false
+				},
+				"data": "11"
+			}
+		],
+		"result": "11"
+	},
+	{
+		"name": "exclusiveMinimum boolean",
+		"schema": {
+			"type": "number",
+			"minimum": 0,
+			"exclusiveMinimum": true
+		},
+		"data": 1,
+		"valid": true,
+		"errors": [],
+		"result": "1"
+	},
+	{
+		"name": "exclusiveMinimum boolean",
+		"schema": {
+			"type": "number",
+			"minimum": 0,
+			"exclusiveMinimum": true
+		},
+		"data": 0,
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "exclusiveMinimum",
+				"message": "should be > 0",
+				"params": {
+					"comparison": ">",
+					"limit": 0,
+					"exclusive": true
+				},
+				"data": "0"
+			}
+		],
+		"result": "0"
+	},
+	{
+		"name": "exclusiveMaximum number",
+		"schema": {
+			"type": "number",
+			"exclusiveMaximum": 5
+		},
+		"data": 4,
+		"valid": true,
+		"errors": [],
+		"result": "4"
+	},
+	{
+		"name": "exclusiveMaximum number",
+		"schema": {
+			"type": "number",
+			"exclusiveMaximum": 5
+		},
+		"data": 5,
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "exclusiveMaximum",
+				"message": "should be < 5",
+				"params": {
+					"comparison": "<",
+					"limit": 5,
+					"exclusive": true
+				},
+				"data": "5"
+			}
+		],
+		"result": "5"
+	},
+	{
+		"name": "minProperties and maxProperties",
+		"schema": {
+			"type": "object",
+			"minProperties": 1,
+			"maxProperties": 1
+		},
+		"data": {
+			"a": 1
+		},
+		"valid": true,
+		"errors": [],
+		"result": "{\"a\":1}"
+	},
+	{
+		"name": "minProperties and maxProperties",
+		"schema": {
+			"type": "object",
+			"minProperties": 1,
+			"maxProperties": 1
+		},
+		"data": {},
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "minProperties",
+				"message": "should NOT have fewer than 1 properties",
+				"params": {
+					"limit": 1
+				},
+				"data": "{}"
+			}
+		],
+		"result": "{}"
+	},
+	{
+		"name": "minProperties and maxProperties",
+		"schema": {
+			"type": "object",
+			"minProperties": 1,
+			"maxProperties": 1
+		},
+		"data": {
+			"a": 1,
+			"b": 2
+		},
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "maxProperties",
+				"message": "should NOT have more than 1 properties",
+				"params": {
+					"limit": 1
+				},
+				"data": "{\"a\":1,\"b\":2}"
+			}
+		],
+		"result": "{\"a\":1,\"b\":2}"
+	},
+	{
+		"name": "anyOf",
+		"schema": {
+			"anyOf": [
+				{
+					"type": "string"
+				},
+				{
+					"type": "number",
+					"minimum": 1
+				}
+			]
+		},
+		"data": "a",
+		"valid": true,
+		"errors": [],
+		"result": "\"a\""
+	},
+	{
+		"name": "anyOf",
+		"schema": {
+			"anyOf": [
+				{
+					"type": "string"
+				},
+				{
+					"type": "number",
+					"minimum": 1
+				}
+			]
+		},
+		"data": 2,
+		"valid": true,
+		"errors": [],
+		"result": "2"
+	},
+	{
+		"name": "anyOf",
+		"schema": {
+			"anyOf": [
+				{
+					"type": "string"
+				},
+				{
+					"type": "number",
+					"minimum": 1
+				}
+			]
+		},
+		"data": 0,
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "type",
+				"message": "should be string",
+				"params": {
+					"type": "string"
+				},
+				"data": "0"
+			},
+			{
+				"keyword": "minimum",
+				"message": "should be >= 1",
+				"params": {
+					"comparison": ">=",
+					"limit": 1,
+					"exclusive": false
+				},
+				"data": "0"
+			},
+			{
+				"keyword": "anyOf",
+				"message": "should match some schema in anyOf",
+				"params": {},
+				"data": "0"
+			}
+		],
+		"result": "0"
+	},
+	{
+		"name": "anyOf",
+		"schema": {
+			"anyOf": [
+				{
+					"type": "string"
+				},
+				{
+					"type": "number",
+					"minimum": 1
+				}
+			]
+		},
+		"data": true,
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "type",
+				"message": "should be string",
+				"params": {
+					"type": "string"
+				},
+				"data": "true"
+			},
+			{
+				"keyword": "type",
+				"message": "should be number",
+				"params": {
+					"type": "number"
+				},
+				"data": "true"
+			},
+			{
+				"keyword": "anyOf",
+				"message": "should match some schema in anyOf",
+				"params": {},
+				"data": "true"
+			}
+		],
+		"result": "true"
+	},
+	{
+		"name": "anyOf with an empty schema",
+		"schema": {
+			"anyOf": [
+				{
+					"type": "string"
+				},
+				{}
+			]
+		},
+		"data": 1,
+		"valid": true,
+		"errors": [],
+		"result": "1"
+	},
+	{
+		"name": "oneOf",
+		"schema": {
+			"oneOf": [
+				{
+					"type": "string"
+				},
+				{
+					"enum": [
+						"a",
+						1
+					]
+				}
+			]
+		},
+		"data": 1,
+		"valid": true,
+		"errors": [],
+		"result": "1"
+	},
+	{
+		"name": "oneOf",
+		"schema": {
+			"oneOf": [
+				{
+					"type": "string"
+				},
+				{
+					"enum": [
+						"a",
+						1
+					]
+				}
+			]
+		},
+		"data": "b",
+		"valid": true,
+		"errors": [],
+		"result": "\"b\""
+	},
+	{
+		"name": "oneOf",
+		"schema": {
+			"oneOf": [
+				{
+					"type": "string"
+				},
+				{
+					"enum": [
+						"a",
+						1
+					]
+				}
+			]
+		},
+		"data": "a",
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "oneOf",
+				"message": "should match exactly one schema in oneOf",
+				"params": {
+					"passingSchemas": [
+						0,
+						1
+					]
+				},
+				"data": "\"a\""
+			}
+		],
+		"result": "\"a\""
+	},
+	{
+		"name": "oneOf",
+		"schema": {
+			"oneOf": [
+				{
+					"type": "string"
+				},
+				{
+					"enum": [
+						"a",
+						1
+					]
+				}
+			]
+		},
+		"data": true,
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "type",
+				"message": "should be string",
+				"params": {
+					"type": "string"
+				},
+				"data": "true"
+			},
+			{
+				"keyword": "enum",
+				"message": "should be equal to one of the allowed values",
+				"params": {
+					"allowedValues": [
+						"a",
+						1
+					]
+				},
+				"data": "true"
+			},
+			{
+				"keyword": "oneOf",
+				"message": "should match exactly one schema in oneOf",
+				"params": {
+					"passingSchemas": null
+				},
+				"data": "true"
+			}
+		],
+		"result": "true"
+	},
+	{
+		"name": "oneOf with an empty branch",
+		"schema": {
+			"oneOf": [
+				{
+					"type": "string"
+				},
+				{
+					"description": "any"
+				}
+			]
+		},
+		"data": "a",
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "oneOf",
+				"message": "should match exactly one schema in oneOf",
+				"params": {
+					"passingSchemas": [
+						0,
+						1
+					]
+				},
+				"data": "\"a\""
+			}
+		],
+		"result": "\"a\""
+	},
+	{
+		"name": "oneOf with an empty branch",
+		"schema": {
+			"oneOf": [
+				{
+					"type": "string"
+				},
+				{
+					"description": "any"
+				}
+			]
+		},
+		"data": 1,
+		"valid": true,
+		"errors": [],
+		"result": "1"
+	},
+	{
+		"name": "allOf",
+		"schema": {
+			"allOf": [
+				{
+					"type": "string"
+				},
+				{
+					"minLength": 2
+				}
+			]
+		},
+		"data": "ab",
+		"valid": true,
+		"errors": [],
+		"result": "\"ab\""
+	},
+	{
+		"name": "allOf",
+		"schema": {
+			"allOf": [
+				{
+					"type": "string"
+				},
+				{
+					"minLength": 2
+				}
+			]
+		},
+		"data": "a",
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "minLength",
+				"message": "should NOT be shorter than 2 characters",
+				"params": {
+					"limit": 2
+				},
+				"data": "\"a\""
+			}
+		],
+		"result": "\"a\""
+	},
+	{
+		"name": "allOf",
+		"schema": {
+			"allOf": [
+				{
+					"type": "string"
+				},
+				{
+					"minLength": 2
+				}
+			]
+		},
+		"data": 1,
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "type",
+				"message": "should be string",
+				"params": {
+					"type": "string"
+				},
+				"data": "1"
+			}
+		],
+		"result": "1"
+	},
+	{
+		"name": "not",
+		"schema": {
+			"not": {
+				"type": "string"
+			}
+		},
+		"data": 1,
+		"valid": true,
+		"errors": [],
+		"result": "1"
+	},
+	{
+		"name": "not",
+		"schema": {
+			"not": {
+				"type": "string"
+			}
+		},
+		"data": "a",
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "not",
+				"message": "should NOT be valid",
+				"params": {},
+				"data": "\"a\""
+			}
+		],
+		"result": "\"a\""
+	},
+	{
+		"name": "if then",
+		"schema": {
+			"if": {
+				"properties": {
+					"a": {
+						"const": true
+					}
+				}
+			},
+			"then": {
+				"required": [
+					"b"
+				]
+			}
+		},
+		"data": {
+			"a": true,
+			"b": 1
+		},
+		"valid": true,
+		"errors": [],
+		"result": "{\"a\":true,\"b\":1}"
+	},
+	{
+		"name": "if then",
+		"schema": {
+			"if": {
+				"properties": {
+					"a": {
+						"const": true
+					}
+				}
+			},
+			"then": {
+				"required": [
+					"b"
+				]
+			}
+		},
+		"data": {
+			"a": true
+		},
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "required",
+				"message": "should have required property '.b'",
+				"params": {
+					"missingProperty": ".b"
+				},
+				"data": "{\"a\":true}"
+			}
+		],
+		"result": "{\"a\":true}"
+	},
+	{
+		"name": "if then",
+		"schema": {
+			"if": {
+				"properties": {
+					"a": {
+						"const": true
+					}
+				}
+			},
+			"then": {
+				"required": [
+					"b"
+				]
+			}
+		},
+		"data": {
+			"a": false
+		},
+		"valid": true,
+		"errors": [],
+		"result": "{\"a\":false}"
+	},
+	{
+		"name": "if then else",
+		"schema": {
+			"type": "object",
+			"if": {
+				"required": [
+					"a"
+				]
+			},
+			"then": {
+				"required": [
+					"b"
+				]
+			},
+			"else": {
+				"required": [
+					"c"
+				]
+			}
+		},
+		"data": {
+			"a": 1,
+			"b": 1
+		},
+		"valid": true,
+		"errors": [],
+		"result": "{\"a\":1,\"b\":1}"
+	},
+	{
+		"name": "if then else",
+		"schema": {
+			"type": "object",
+			"if": {
+				"required": [
+					"a"
+				]
+			},
+			"then": {
+				"required": [
+					"b"
+				]
+			},
+			"else": {
+				"required": [
+					"c"
+				]
+			}
+		},
+		"data": {
+			"a": 1
+		},
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "required",
+				"message": "should have required property '.b'",
+				"params": {
+					"missingProperty": ".b"
+				},
+				"data": "{\"a\":1}"
+			}
+		],
+		"result": "{\"a\":1}"
+	},
+	{
+		"name": "if then else",
+		"schema": {
+			"type": "object",
+			"if": {
+				"required": [
+					"a"
+				]
+			},
+			"then": {
+				"required": [
+					"b"
+				]
+			},
+			"else": {
+				"required": [
+					"c"
+				]
+			}
+		},
+		"data": {},
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "required",
+				"message": "should have required property '.c'",
+				"params": {
+					"missingProperty": ".c"
+				},
+				"data": "{}"
+			}
+		],
+		"result": "{}"
+	},
+	{
+		"name": "if then else",
+		"schema": {
+			"type": "object",
+			"if": {
+				"required": [
+					"a"
+				]
+			},
+			"then": {
+				"required": [
+					"b"
+				]
+			},
+			"else": {
+				"required": [
+					"c"
+				]
+			}
+		},
+		"data": {
+			"c": 1
+		},
+		"valid": true,
+		"errors": [],
+		"result": "{\"c\":1}"
+	},
+	{
+		"name": "if then in a composite rule",
+		"schema": {
+			"anyOf": [
+				{
+					"if": {
+						"required": [
+							"a"
+						]
+					},
+					"then": {
+						"required": [
+							"b"
+						]
+					}
+				},
+				{
+					"type": "string"
+				}
+			]
+		},
+		"data": {
+			"a": 1
+		},
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "required",
+				"message": "should have required property '.b'",
+				"params": {
+					"missingProperty": ".b"
+				},
+				"data": "{\"a\":1}"
+			},
+			{
+				"keyword": "if",
+				"message": "should match \"then\" schema",
+				"params": {
+					"failingKeyword": "then"
+				},
+				"data": "{\"a\":1}"
+			},
+			{
+				"keyword": "type",
+				"message": "should be string",
+				"params": {
+					"type": "string"
+				},
+				"data": "{\"a\":1}"
+			},
+			{
+				"keyword": "anyOf",
+				"message": "should match some schema in anyOf",
+				"params": {},
+				"data": "{\"a\":1}"
+			}
+		],
+		"result": "{\"a\":1}"
+	},
+	{
+		"name": "type and keywords in a composite rule",
+		"schema": {
+			"anyOf": [
+				{
+					"type": [
+						"string",
+						"null"
+					],
+					"enum": [
+						"a"
+					]
+				},
+				{
+					"type": "number"
+				}
+			]
+		},
+		"data": true,
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "type",
+				"message": "should be string,null",
+				"params": {
+					"type": "string,null"
+				},
+				"data": "true"
+			},
+			{
+				"keyword": "enum",
+				"message": "should be equal to one of the allowed values",
+				"params": {
+					"allowedValues": [
+						"a"
+					]
+				},
+				"data": "true"
+			},
+			{
+				"keyword": "type",
+				"message": "should be number",
+				"params": {
+					"type": "number"
+				},
+				"data": "true"
+			},
+			{
+				"keyword": "anyOf",
+				"message": "should match some schema in anyOf",
+				"params": {},
+				"data": "true"
+			}
+		],
+		"result": "true"
+	},
+	{
+		"name": "type and keywords in a composite rule",
+		"schema": {
+			"anyOf": [
+				{
+					"type": [
+						"string",
+						"null"
+					],
+					"enum": [
+						"a"
+					]
+				},
+				{
+					"type": "number"
+				}
+			]
+		},
+		"data": "b",
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "enum",
+				"message": "should be equal to one of the allowed values",
+				"params": {
+					"allowedValues": [
+						"a"
+					]
+				},
+				"data": "\"b\""
+			},
+			{
+				"keyword": "type",
+				"message": "should be number",
+				"params": {
+					"type": "number"
+				},
+				"data": "\"b\""
+			},
+			{
+				"keyword": "anyOf",
+				"message": "should match some schema in anyOf",
+				"params": {},
+				"data": "\"b\""
+			}
+		],
+		"result": "\"b\""
+	},
+	{
+		"name": "type of the first group in a composite rule",
+		"schema": {
+			"anyOf": [
+				{
+					"type": "integer",
+					"minimum": 2,
+					"enum": [
+						3
+					]
+				},
+				{
+					"type": "string"
+				}
+			]
+		},
+		"data": 1.5,
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "type",
+				"message": "should be integer",
+				"params": {
+					"type": "integer"
+				},
+				"data": "1.5"
+			},
+			{
+				"keyword": "minimum",
+				"message": "should be >= 2",
+				"params": {
+					"comparison": ">=",
+					"limit": 2,
+					"exclusive": false
+				},
+				"data": "1.5"
+			},
+			{
+				"keyword": "type",
+				"message": "should be string",
+				"params": {
+					"type": "string"
+				},
+				"data": "1.5"
+			},
+			{
+				"keyword": "anyOf",
+				"message": "should match some schema in anyOf",
+				"params": {},
+				"data": "1.5"
+			}
+		],
+		"result": "1.5"
+	},
+	{
+		"name": "type of the first group in a composite rule",
+		"schema": {
+			"anyOf": [
+				{
+					"type": "integer",
+					"minimum": 2,
+					"enum": [
+						3
+					]
+				},
+				{
+					"type": "string"
+				}
+			]
+		},
+		"data": true,
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "type",
+				"message": "should be integer",
+				"params": {
+					"type": "integer"
+				},
+				"data": "true"
+			},
+			{
+				"keyword": "type",
+				"message": "should be string",
+				"params": {
+					"type": "string"
+				},
+				"data": "true"
+			},
+			{
+				"keyword": "anyOf",
+				"message": "should match some schema in anyOf",
+				"params": {},
+				"data": "true"
+			}
+		],
+		"result": "true"
+	},
+	{
+		"name": "false schema",
+		"schema": {
+			"type": "object",
+			"properties": {
+				"a": false
+			}
+		},
+		"data": {
+			"a": 1
+		},
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "false schema",
+				"message": "boolean schema is false",
+				"params": {},
+				"data": "1"
+			}
+		],
+		"result": "{\"a\":1}"
+	},
+	{
+		"name": "false schema",
+		"schema": {
+			"type": "object",
+			"properties": {
+				"a": false
+			}
+		},
+		"data": {},
+		"valid": true,
+		"errors": [],
+		"result": "{}"
+	},
+	{
+		"name": "false schema in a composite rule",
+		"schema": {
+			"anyOf": [
+				false,
+				{
+					"type": "string"
+				}
+			]
+		},
+		"data": 1,
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "false schema",
+				"message": "boolean schema is false",
+				"params": {},
+				"data": "1"
+			},
+			{
+				"keyword": "type",
+				"message": "should be string",
+				"params": {
+					"type": "string"
+				},
+				"data": "1"
+			},
+			{
+				"keyword": "anyOf",
+				"message": "should match some schema in anyOf",
+				"params": {},
+				"data": "1"
+			}
+		],
+		"result": "1"
+	},
+	{
+		"name": "empty schema",
+		"schema": {},
+		"data": 1,
+		"valid": true,
+		"errors": [],
+		"result": "1"
+	},
+	{
+		"name": "empty schema",
+		"schema": {},
+		"data": "x",
+		"valid": true,
+		"errors": [],
+		"result": "\"x\""
+	},
+	{
+		"name": "$ref inlined",
+		"schema": {
+			"definitions": {
+				"s": {
+					"type": "string"
+				}
+			},
+			"type": "array",
+			"items": {
+				"$ref": "#/definitions/s"
+			}
+		},
+		"data": [
+			"a"
+		],
+		"valid": true,
+		"errors": [],
+		"result": "[\"a\"]"
+	},
+	{
+		"name": "$ref inlined",
+		"schema": {
+			"definitions": {
+				"s": {
+					"type": "string"
+				}
+			},
+			"type": "array",
+			"items": {
+				"$ref": "#/definitions/s"
+			}
+		},
+		"data": [
+			"a",
+			1
+		],
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "type",
+				"message": "should be string",
+				"params": {
+					"type": "string"
+				},
+				"data": "1"
+			}
+		],
+		"result": "[\"a\",1]"
+	},
+	{
+		"name": "$ref not inlined in a composite rule",
+		"schema": {
+			"definitions": {
+				"s": {
+					"type": "object",
+					"properties": {
+						"a": {
+							"$ref": "#/definitions/t"
+						},
+						"b": {
+							"$ref": "#/definitions/t"
+						}
+					}
+				},
+				"t": {
+					"type": "string"
+				}
+			},
+			"anyOf": [
+				{
+					"$ref": "#/definitions/s"
+				},
+				{
+					"type": "number"
+				}
+			]
+		},
+		"data": {
+			"a": 1,
+			"b": 2
+		},
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "type",
+				"message": "should be string",
+				"params": {
+					"type": "string"
+				},
+				"data": "1"
+			},
+			{
+				"keyword": "type",
+				"message": "should be number",
+				"params": {
+					"type": "number"
+				},
+				"data": "{\"a\":1,\"b\":2}"
+			},
+			{
+				"keyword": "anyOf",
+				"message": "should match some schema in anyOf",
+				"params": {},
+				"data": "{\"a\":1,\"b\":2}"
+			}
+		],
+		"result": "{\"a\":1,\"b\":2}"
+	},
+	{
+		"name": "$ref not inlined in a composite rule",
+		"schema": {
+			"definitions": {
+				"s": {
+					"type": "object",
+					"properties": {
+						"a": {
+							"$ref": "#/definitions/t"
+						},
+						"b": {
+							"$ref": "#/definitions/t"
+						}
+					}
+				},
+				"t": {
+					"type": "string"
+				}
+			},
+			"anyOf": [
+				{
+					"$ref": "#/definitions/s"
+				},
+				{
+					"type": "number"
+				}
+			]
+		},
+		"data": {
+			"a": "x"
+		},
+		"valid": true,
+		"errors": [],
+		"result": "{\"a\":\"x\"}"
+	},
+	{
+		"name": "$ref with other keywords",
+		"schema": {
+			"definitions": {
+				"s": {
+					"type": "string"
+				}
+			},
+			"type": "object",
+			"minLength": 5,
+			"$ref": "#/definitions/s"
+		},
+		"data": "a",
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "type",
+				"message": "should be object",
+				"params": {
+					"type": "object"
+				},
+				"data": "\"a\""
+			}
+		],
+		"result": "\"a\""
+	},
+	{
+		"name": "$ref with other keywords",
+		"schema": {
+			"definitions": {
+				"s": {
+					"type": "string"
+				}
+			},
+			"type": "object",
+			"minLength": 5,
+			"$ref": "#/definitions/s"
+		},
+		"data": {},
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "type",
+				"message": "should be string",
+				"params": {
+					"type": "string"
+				},
+				"data": "{}"
+			}
+		],
+		"result": "{}"
+	},
+	{
+		"name": "$ref with other keywords",
+		"schema": {
+			"definitions": {
+				"s": {
+					"type": "string"
+				}
+			},
+			"type": "object",
+			"minLength": 5,
+			"$ref": "#/definitions/s"
+		},
+		"data": 1,
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "type",
+				"message": "should be object",
+				"params": {
+					"type": "object"
+				},
+				"data": "1"
+			}
+		],
+		"result": "1"
+	},
+	{
+		"name": "$ref to a pointer into items",
+		"schema": {
+			"type": "array",
+			"items": [
+				{
+					"$defs": {
+						"n": {
+							"type": "number"
+						}
+					},
+					"type": "object",
+					"properties": {
+						"x": {
+							"$ref": "#/items/0/$defs/n"
+						}
+					}
+				}
+			]
+		},
+		"data": [
+			{
+				"x": 1
+			}
+		],
+		"valid": true,
+		"errors": [],
+		"result": "[{\"x\":1}]"
+	},
+	{
+		"name": "$ref to a pointer into items",
+		"schema": {
+			"type": "array",
+			"items": [
+				{
+					"$defs": {
+						"n": {
+							"type": "number"
+						}
+					},
+					"type": "object",
+					"properties": {
+						"x": {
+							"$ref": "#/items/0/$defs/n"
+						}
+					}
+				}
+			]
+		},
+		"data": [
+			{
+				"x": "a"
+			}
+		],
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "type",
+				"message": "should be number",
+				"params": {
+					"type": "number"
+				},
+				"data": "\"a\""
+			}
+		],
+		"result": "[{\"x\":\"a\"}]"
+	},
+	{
+		"name": "$ref that does not resolve",
+		"schema": {
+			"type": "array",
+			"items": {
+				"$ref": "#/definitions/missing"
+			}
+		},
+		"data": [
+			1
+		],
+		"valid": true,
+		"errors": [],
+		"result": "[1]"
+	},
+	{
+		"name": "default of a property",
+		"schema": {
+			"type": "object",
+			"properties": {
+				"a": {
+					"type": "string",
+					"default": "x"
+				},
+				"b": {
+					"default": {
+						"c": [
+							1
+						]
+					}
+				}
+			}
+		},
+		"data": {},
+		"valid": true,
+		"errors": [],
+		"result": "{\"a\":\"x\",\"b\":{\"c\":[1]}}"
+	},
+	{
+		"name": "default of a property",
+		"schema": {
+			"type": "object",
+			"properties": {
+				"a": {
+					"type": "string",
+					"default": "x"
+				},
+				"b": {
+					"default": {
+						"c": [
+							1
+						]
+					}
+				}
+			}
+		},
+		"data": {
+			"a": "y"
+		},
+		"valid": true,
+		"errors": [],
+		"result": "{\"a\":\"y\",\"b\":{\"c\":[1]}}"
+	},
+	{
+		"name": "default of a required property",
+		"schema": {
+			"type": "object",
+			"properties": {
+				"a": {
+					"type": "string",
+					"default": "x"
+				}
+			},
+			"required": [
+				"a"
+			]
+		},
+		"data": {},
+		"valid": true,
+		"errors": [],
+		"result": "{\"a\":\"x\"}"
+	},
+	{
+		"name": "default of an item",
+		"schema": {
+			"type": "array",
+			"items": [
+				{
+					"default": "a"
+				},
+				{
+					"default": "b"
+				}
+			]
+		},
+		"data": [],
+		"valid": true,
+		"errors": [],
+		"result": "[\"a\",\"b\"]"
+	},
+	{
+		"name": "default of an item",
+		"schema": {
+			"type": "array",
+			"items": [
+				{
+					"default": "a"
+				},
+				{
+					"default": "b"
+				}
+			]
+		},
+		"data": [
+			"x"
+		],
+		"valid": true,
+		"errors": [],
+		"result": "[\"x\",\"b\"]"
+	},
+	{
+		"name": "default in a composite rule",
+		"schema": {
+			"anyOf": [
+				{
+					"type": "object",
+					"properties": {
+						"a": {
+							"default": 1
+						}
+					}
+				}
+			]
+		},
+		"data": {},
+		"valid": true,
+		"errors": [],
+		"result": "{}"
+	},
+	{
+		"name": "default through a reference that is not inlined",
+		"schema": {
+			"definitions": {
+				"o": {
+					"type": "object",
+					"properties": {
+						"a": {
+							"default": 1
+						},
+						"b": {
+							"$ref": "#/definitions/s"
+						}
+					}
+				},
+				"s": {
+					"type": "string"
+				}
+			},
+			"anyOf": [
+				{
+					"$ref": "#/definitions/o"
+				}
+			]
+		},
+		"data": {},
+		"valid": true,
+		"errors": [],
+		"result": "{\"a\":1}"
+	},
+	{
+		"name": "default in then",
+		"schema": {
+			"if": {
+				"type": "object"
+			},
+			"then": {
+				"properties": {
+					"a": {
+						"default": 2
+					}
+				}
+			}
+		},
+		"data": {},
+		"valid": true,
+		"errors": [],
+		"result": "{\"a\":2}"
+	}
+]

@@ -1,0 +1,403 @@
+[
+	{
+		"file": "enforce-bem-usage.json",
+		"code": "<div class=\"toString constructor slds-box--small\"></div>",
+		"difference": "upstream checks className in bemMapping, which is true for Object.prototype properties such as toString and constructor, and reports them with the function's text as the new name; the port looks up the mapping's own entries",
+		"bug": true,
+		"messages": [
+			{
+				"ruleId": "@salesforce-ux/slds/enforce-bem-usage",
+				"fatal": false,
+				"message": "slds-box--small has been retired. Update it to the new name slds-box_small.",
+				"line": 1,
+				"column": 34,
+				"endLine": 1,
+				"endColumn": 49,
+				"fix": {
+					"range": [
+						12,
+						48
+					],
+					"text": "toString constructor slds-box_small"
+				},
+				"suggestions": []
+			}
+		]
+	},
+	{
+		"file": "enforce-bem-usage.json",
+		"code": "<div class = \"slds-box--small\"></div>",
+		"difference": "upstream computes the column as the attribute's column plus the index of the class in the value plus 7, the length of class=\"; with white space around = the location is too far left; the port reports the class at its offset in the value",
+		"bug": true,
+		"messages": [
+			{
+				"ruleId": "@salesforce-ux/slds/enforce-bem-usage",
+				"fatal": false,
+				"message": "slds-box--small has been retired. Update it to the new name slds-box_small.",
+				"line": 1,
+				"column": 15,
+				"endLine": 1,
+				"endColumn": 30,
+				"fix": {
+					"range": [
+						14,
+						29
+					],
+					"text": "slds-box_small"
+				},
+				"suggestions": []
+			}
+		]
+	},
+	{
+		"file": "enforce-bem-usage.json",
+		"code": "<div class=\"slds-text-longform\n    slds-box--small\"></div>",
+		"difference": "upstream reports every class on the line where the attribute starts; the port reports the class at its line and column",
+		"bug": true,
+		"messages": [
+			{
+				"ruleId": "@salesforce-ux/slds/enforce-bem-usage",
+				"fatal": false,
+				"message": "slds-box--small has been retired. Update it to the new name slds-box_small.",
+				"line": 2,
+				"column": 5,
+				"endLine": 2,
+				"endColumn": 20,
+				"fix": {
+					"range": [
+						12,
+						50
+					],
+					"text": "slds-text-longform\n    slds-box_small"
+				},
+				"suggestions": []
+			}
+		]
+	},
+	{
+		"file": "enforce-bem-usage.json",
+		"code": "<div class=\"slds-box--small-x slds-box--small\"></div>",
+		"difference": "upstream finds the class with indexOf and replaces it with String.replace, so a class name inside an earlier class gets the location and the fix; the port uses the class's own position",
+		"bug": true,
+		"messages": [
+			{
+				"ruleId": "@salesforce-ux/slds/enforce-bem-usage",
+				"fatal": false,
+				"message": "slds-box--small has been retired. Update it to the new name slds-box_small.",
+				"line": 1,
+				"column": 31,
+				"endLine": 1,
+				"endColumn": 46,
+				"fix": {
+					"range": [
+						12,
+						45
+					],
+					"text": "slds-box--small-x slds-box_small"
+				},
+				"suggestions": []
+			}
+		]
+	},
+	{
+		"file": "enforce-bem-usage.json",
+		"code": "<div class=\"slds-box--small slds-box--small\"></div>",
+		"difference": "upstream reports both occurrences at the first one; the port reports each at its position",
+		"bug": true,
+		"messages": [
+			{
+				"ruleId": "@salesforce-ux/slds/enforce-bem-usage",
+				"fatal": false,
+				"message": "slds-box--small has been retired. Update it to the new name slds-box_small.",
+				"line": 1,
+				"column": 13,
+				"endLine": 1,
+				"endColumn": 28,
+				"fix": {
+					"range": [
+						12,
+						43
+					],
+					"text": "slds-box_small slds-box--small"
+				},
+				"suggestions": []
+			},
+			{
+				"ruleId": "@salesforce-ux/slds/enforce-bem-usage",
+				"fatal": false,
+				"message": "slds-box--small has been retired. Update it to the new name slds-box_small.",
+				"line": 1,
+				"column": 29,
+				"endLine": 1,
+				"endColumn": 44,
+				"fix": {
+					"range": [
+						12,
+						43
+					],
+					"text": "slds-box--small slds-box_small"
+				},
+				"suggestions": []
+			}
+		]
+	},
+	{
+		"file": "lwc-token-to-slds-hook.json",
+		"code": ".a {\n  margin: 1px\n    var(--lwc-spacingSmall);\n}",
+		"difference": "for a token on a later line of the declaration value, upstream adds the column of the value's start to the token's column; the port gives the token's column on its line",
+		"bug": true,
+		"messages": [
+			{
+				"ruleId": "@salesforce-ux/slds/lwc-token-to-slds-hook",
+				"fatal": false,
+				"message": "The '--lwc-spacingSmall' design token is deprecated. Replace it with the SLDS 2 '--slds-g-spacing-3' styling hook and set the fallback to '--lwc-spacingSmall'. For more info, see Global Styling Hooks on lightningdesignsystem.com.",
+				"line": 3,
+				"column": 5,
+				"endLine": 3,
+				"endColumn": 28,
+				"fix": {
+					"range": [
+						23,
+						46
+					],
+					"text": "var(--slds-g-spacing-3, var(--lwc-spacingSmall))"
+				},
+				"suggestions": []
+			}
+		]
+	},
+	{
+		"file": "modal-close-button-issue.json",
+		"code": "<lightning-button-icon\n                title={labels.closeButton} icon-name=\"utility:close\"\n                onclick={closeAction}\n                class=\"slds-button slds-button_icon slds-modal__close\"\n                icon-class=\"slds-button slds-button_icon slds-modal__close slds-button--icon-inverse\"\n                variant=\"bare-inverse\" size=\"large\">\n            </lightning-button-icon>",
+		"difference": "upstream checks the variant inside the check of each of the class and icon-class attributes, so a component with both reports the variant twice; the port reports it once",
+		"bug": true,
+		"messages": [
+			{
+				"ruleId": "@salesforce-ux/slds/modal-close-button-issue",
+				"fatal": false,
+				"message": "Remove the slds-button_icon-inverse class from the modal close button in components that use the SLDS modal blueprint.",
+				"line": 5,
+				"column": 17,
+				"endLine": 5,
+				"endColumn": 102,
+				"fix": {
+					"range": [
+						217,
+						302
+					],
+					"text": "icon-class=\"slds-button slds-button_icon slds-modal__close\""
+				},
+				"suggestions": []
+			},
+			{
+				"ruleId": "@salesforce-ux/slds/modal-close-button-issue",
+				"fatal": false,
+				"message": "Change the variant attribute value from bare-inverse to bare in <lightning-button-icon> or <lightning-icon>.",
+				"line": 6,
+				"column": 26,
+				"endLine": 6,
+				"endColumn": 38,
+				"fix": {
+					"range": [
+						328,
+						340
+					],
+					"text": "bare"
+				},
+				"suggestions": []
+			}
+		]
+	},
+	{
+		"file": "modal-close-button-issue.json",
+		"code": "<aura:component>\n  <lightning:buttonIcon class=\"slds-modal__close slds-button_icon-inverse\" variant=\"bare-inverse\" iconName=\"utility:close\"/>\n</aura:component>",
+		"difference": "upstream compares the tag name with lightning:buttonIcon, but es-html-parser lowercases tag names, so the Aura component is never checked; the port compares with lightning:buttonicon",
+		"bug": true,
+		"messages": [
+			{
+				"ruleId": "@salesforce-ux/slds/modal-close-button-issue",
+				"fatal": false,
+				"message": "Remove the slds-button_icon-inverse class from the modal close button in components that use the SLDS modal blueprint.",
+				"line": 2,
+				"column": 25,
+				"endLine": 2,
+				"endColumn": 75,
+				"fix": {
+					"range": [
+						41,
+						91
+					],
+					"text": "class=\"slds-modal__close\""
+				},
+				"suggestions": []
+			},
+			{
+				"ruleId": "@salesforce-ux/slds/modal-close-button-issue",
+				"fatal": false,
+				"message": "Add or move slds-button and slds-button_icon to the class attribute of the <button> element or <lightning-button-icon> component.",
+				"line": 2,
+				"column": 32,
+				"endLine": 2,
+				"endColumn": 74,
+				"fix": {
+					"range": [
+						48,
+						90
+					],
+					"text": "slds-button slds-button_icon slds-modal__close"
+				},
+				"suggestions": []
+			},
+			{
+				"ruleId": "@salesforce-ux/slds/modal-close-button-issue",
+				"fatal": false,
+				"message": "Change the variant attribute value from bare-inverse to bare in <lightning-button-icon> or <lightning-icon>.",
+				"line": 2,
+				"column": 85,
+				"endLine": 2,
+				"endColumn": 97,
+				"fix": {
+					"range": [
+						101,
+						113
+					],
+					"text": "bare"
+				},
+				"suggestions": []
+			}
+		]
+	},
+	{
+		"file": "modal-close-button-issue.json",
+		"code": "<lightning-button-icon class=\"slds-modal__close-x\" variant=\"bare-inverse\"></lightning-button-icon>",
+		"difference": "upstream checks whether the class attribute's text contains slds-modal__close, which a class such as slds-modal__close-x matches; the port checks the class names",
+		"bug": true,
+		"messages": []
+	},
+	{
+		"file": "no-deprecated-classes-slds2.json",
+		"code": "<div class = \"slds-action-overflow_touch\"></div>",
+		"difference": "upstream computes the column as the attribute's column plus the index of the class plus 7, the length of class=\"; the port reports the class at its offset in the value",
+		"bug": true,
+		"messages": [
+			{
+				"ruleId": "@salesforce-ux/slds/no-deprecated-classes-slds2",
+				"fatal": false,
+				"message": "The class slds-action-overflow_touch isn't available in SLDS 2. Update it to a class supported in SLDS 2. See lightningdesignsystem.com for more info.",
+				"line": 1,
+				"column": 15,
+				"endLine": 1,
+				"endColumn": 41,
+				"fix": null,
+				"suggestions": []
+			}
+		]
+	},
+	{
+		"file": "no-deprecated-classes-slds2.json",
+		"code": "<div class=\"slds-box\n    slds-action-overflow_touch\"></div>",
+		"difference": "upstream reports every class on the line where the attribute starts; the port reports the class at its line and column",
+		"bug": true,
+		"messages": [
+			{
+				"ruleId": "@salesforce-ux/slds/no-deprecated-classes-slds2",
+				"fatal": false,
+				"message": "The class slds-action-overflow_touch isn't available in SLDS 2. Update it to a class supported in SLDS 2. See lightningdesignsystem.com for more info.",
+				"line": 2,
+				"column": 5,
+				"endLine": 2,
+				"endColumn": 31,
+				"fix": null,
+				"suggestions": []
+			}
+		]
+	},
+	{
+		"file": "no-deprecated-classes-slds2.json",
+		"code": "<div class=\"slds-action-overflow_touch_x slds-action-overflow_touch\"></div>",
+		"difference": "upstream finds the class with indexOf, so a class name inside an earlier class gets the location; the port uses the class's own position",
+		"bug": true,
+		"messages": [
+			{
+				"ruleId": "@salesforce-ux/slds/no-deprecated-classes-slds2",
+				"fatal": false,
+				"message": "The class slds-action-overflow_touch isn't available in SLDS 2. Update it to a class supported in SLDS 2. See lightningdesignsystem.com for more info.",
+				"line": 1,
+				"column": 42,
+				"endLine": 1,
+				"endColumn": 68,
+				"fix": null,
+				"suggestions": []
+			}
+		]
+	},
+	{
+		"file": "no-hardcoded-values-slds2.json",
+		"code": ".a {\n  padding: 16px\n}",
+		"difference": "upstream ends the report on the line where the declaration value ends, which is the next line when the value has no semicolon before the line break; the port ends it where the reported value ends",
+		"bug": true,
+		"messages": [
+			{
+				"ruleId": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+				"fatal": false,
+				"message": "Consider replacing the 16px static value with an SLDS 2 styling hook that has a similar value: --slds-g-spacing-4.",
+				"line": 2,
+				"column": 12,
+				"endLine": 2,
+				"endColumn": 16,
+				"fix": {
+					"range": [
+						16,
+						21
+					],
+					"text": "var(--slds-g-spacing-4, 16px)\n"
+				},
+				"suggestions": []
+			}
+		]
+	},
+	{
+		"file": "no-hardcoded-values-slds2.json",
+		"code": ".a {\n  margin: 0\n    16px;\n}",
+		"difference": "upstream starts the report on the line where the declaration value starts and counts the column from the value's start; the port gives the line and column of the reported value",
+		"bug": true,
+		"messages": [
+			{
+				"ruleId": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+				"fatal": false,
+				"message": "Consider replacing the 16px static value with an SLDS 2 styling hook that has a similar value: --slds-g-spacing-4.",
+				"line": 3,
+				"column": 5,
+				"endLine": 3,
+				"endColumn": 9,
+				"fix": {
+					"range": [
+						15,
+						25
+					],
+					"text": "0\n    var(--slds-g-spacing-4, 16px)"
+				},
+				"suggestions": []
+			}
+		]
+	},
+	{
+		"file": "no-slds-namespace-for-custom-hooks.json",
+		"code": ".a {\n  border: 1px solid\n    var(--slds-my-custom-color);\n}",
+		"difference": "for a hook on a later line of the declaration value, upstream adds the column of the value's start to the hook's column; the port gives the hook's column on its line",
+		"bug": true,
+		"messages": [
+			{
+				"ruleId": "@salesforce-ux/slds/no-slds-namespace-for-custom-hooks",
+				"fatal": false,
+				"message": "Using the --slds namespace for --slds-my-custom-color isn't supported. Create the custom styling hook in your namespace. Example: --myapp-my-custom-color",
+				"line": 3,
+				"column": 5,
+				"endLine": 3,
+				"endColumn": 32,
+				"fix": null,
+				"suggestions": []
+			}
+		]
+	}
+]

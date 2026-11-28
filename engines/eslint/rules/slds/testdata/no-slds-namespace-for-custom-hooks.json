@@ -1,0 +1,420 @@
+{
+ "rule": "@salesforce-ux/slds/no-slds-namespace-for-custom-hooks",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": ".example { --myapp-valid-token: #fff; }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ".example { color: var(--myapp-valid-token); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ".example { --slds-c-button-color-background: #fff; }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ".example { color: var(--slds-c-button-color-background); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ".example { --sds-c-button-color-background: #fff; }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ".example { color: var(--sds-c-button-color-background); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ".example { box-shadow: var(--slds-s-button-shadow-focus, var(--lwc-shadowButtonFocus)); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ".example { --slds-s-button-shadow-focus: 0 0 0 4px blue; }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ".example { --slds-c-button-color-background: var(--slds-s-button-shadow-focus); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ".example { --slds-g-color-brand-base-100: var(--slds-g-color-neutral-base-100); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ".example { --custom-color: red; color: var(--custom-color); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ".example { background: #fff; color: red; }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": ".example { --slds-my-own-token: #fff; }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-slds-namespace-for-custom-hooks",
+     "fatal": false,
+     "message": "Using the --slds namespace for --slds-my-own-token isn't supported. Create the custom styling hook in your namespace. Example: --myapp-my-own-token",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": ".example { color: var(--slds-custom-color); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-slds-namespace-for-custom-hooks",
+     "fatal": false,
+     "message": "Using the --slds namespace for --slds-custom-color isn't supported. Create the custom styling hook in your namespace. Example: --myapp-custom-color",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": ".example { --sds-my-custom-hook: blue; }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-slds-namespace-for-custom-hooks",
+     "fatal": false,
+     "message": "Using the --slds namespace for --sds-my-custom-hook isn't supported. Create the custom styling hook in your namespace. Example: --myapp-my-custom-hook",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": ".example { background: var(--sds-my-background); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-slds-namespace-for-custom-hooks",
+     "fatal": false,
+     "message": "Using the --slds namespace for --sds-my-background isn't supported. Create the custom styling hook in your namespace. Example: --myapp-my-background",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 48,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": ".example { \n        --slds-custom-prop1: red;\n        --slds-custom-prop2: blue;\n        color: var(--slds-custom-color);\n      }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-slds-namespace-for-custom-hooks",
+     "fatal": false,
+     "message": "Using the --slds namespace for --slds-custom-prop1 isn't supported. Create the custom styling hook in your namespace. Example: --myapp-custom-prop1",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@salesforce-ux/slds/no-slds-namespace-for-custom-hooks",
+     "fatal": false,
+     "message": "Using the --slds namespace for --slds-custom-prop2 isn't supported. Create the custom styling hook in your namespace. Example: --myapp-custom-prop2",
+     "line": 3,
+     "column": 9,
+     "endLine": 3,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@salesforce-ux/slds/no-slds-namespace-for-custom-hooks",
+     "fatal": false,
+     "message": "Using the --slds namespace for --slds-custom-color isn't supported. Create the custom styling hook in your namespace. Example: --myapp-custom-color",
+     "line": 4,
+     "column": 16,
+     "endLine": 4,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": ".example { \n        --myapp-valid: #fff;\n        --slds-invalid-custom: red;\n        color: var(--slds-c-button-color-background);\n        background: var(--slds-my-custom-bg);\n      }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-slds-namespace-for-custom-hooks",
+     "fatal": false,
+     "message": "Using the --slds namespace for --slds-invalid-custom isn't supported. Create the custom styling hook in your namespace. Example: --myapp-invalid-custom",
+     "line": 3,
+     "column": 9,
+     "endLine": 3,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@salesforce-ux/slds/no-slds-namespace-for-custom-hooks",
+     "fatal": false,
+     "message": "Using the --slds namespace for --slds-my-custom-bg isn't supported. Create the custom styling hook in your namespace. Example: --myapp-my-custom-bg",
+     "line": 5,
+     "column": 21,
+     "endLine": 5,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": ".container .example:hover { background: var(--slds-hover-color); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-slds-namespace-for-custom-hooks",
+     "fatal": false,
+     "message": "Using the --slds namespace for --slds-hover-color isn't supported. Create the custom styling hook in your namespace. Example: --myapp-hover-color",
+     "line": 1,
+     "column": 41,
+     "endLine": 1,
+     "endColumn": 64,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": ".example { \n        width: calc(100% - var(--slds-my-offset)); \n      }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-slds-namespace-for-custom-hooks",
+     "fatal": false,
+     "message": "Using the --slds namespace for --slds-my-offset isn't supported. Create the custom styling hook in your namespace. Example: --myapp-my-offset",
+     "line": 2,
+     "column": 28,
+     "endLine": 2,
+     "endColumn": 49,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": ".test { padding: var(--slds-spacing) var(--slds-spacing) var(--slds-spacing) var(--slds-spacing); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-slds-namespace-for-custom-hooks",
+     "fatal": false,
+     "message": "Using the --slds namespace for --slds-spacing isn't supported. Create the custom styling hook in your namespace. Example: --myapp-spacing",
+     "line": 1,
+     "column": 18,
+     "endLine": 1,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@salesforce-ux/slds/no-slds-namespace-for-custom-hooks",
+     "fatal": false,
+     "message": "Using the --slds namespace for --slds-spacing isn't supported. Create the custom styling hook in your namespace. Example: --myapp-spacing",
+     "line": 1,
+     "column": 38,
+     "endLine": 1,
+     "endColumn": 57,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@salesforce-ux/slds/no-slds-namespace-for-custom-hooks",
+     "fatal": false,
+     "message": "Using the --slds namespace for --slds-spacing isn't supported. Create the custom styling hook in your namespace. Example: --myapp-spacing",
+     "line": 1,
+     "column": 58,
+     "endLine": 1,
+     "endColumn": 77,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@salesforce-ux/slds/no-slds-namespace-for-custom-hooks",
+     "fatal": false,
+     "message": "Using the --slds namespace for --slds-spacing isn't supported. Create the custom styling hook in your namespace. Example: --myapp-spacing",
+     "line": 1,
+     "column": 78,
+     "endLine": 1,
+     "endColumn": 97,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": ".example { --slds-c-button-color-background: var(--slds-my-custom-color); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-slds-namespace-for-custom-hooks",
+     "fatal": false,
+     "message": "Using the --slds namespace for --slds-my-custom-color isn't supported. Create the custom styling hook in your namespace. Example: --myapp-my-custom-color",
+     "line": 1,
+     "column": 46,
+     "endLine": 1,
+     "endColumn": 73,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": ".example { background: var(--slds-custom-one) var(--slds-custom-two); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-slds-namespace-for-custom-hooks",
+     "fatal": false,
+     "message": "Using the --slds namespace for --slds-custom-one isn't supported. Create the custom styling hook in your namespace. Example: --myapp-custom-one",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 46,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@salesforce-ux/slds/no-slds-namespace-for-custom-hooks",
+     "fatal": false,
+     "message": "Using the --slds namespace for --slds-custom-two isn't supported. Create the custom styling hook in your namespace. Example: --myapp-custom-two",
+     "line": 1,
+     "column": 47,
+     "endLine": 1,
+     "endColumn": 69,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "bug: a hook on a later line of the value",
+   "code": ".a {\n  border: 1px solid\n    var(--slds-my-custom-color);\n}",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-slds-namespace-for-custom-hooks",
+     "fatal": false,
+     "message": "Using the --slds namespace for --slds-my-custom-color isn't supported. Create the custom styling hook in your namespace. Example: --myapp-my-custom-color",
+     "line": 3,
+     "column": 15,
+     "endLine": 3,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

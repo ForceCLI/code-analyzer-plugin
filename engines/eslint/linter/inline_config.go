@@ -67,6 +67,9 @@ func (sc *SourceCode) GetInlineConfigNodes() []*Token {
 		if !ok || !isDirectiveLabel(directive.Label) {
 			continue
 		}
+		if sc.Language == LanguageCSS && !cssDirectiveLabel(directive.Label) {
+			continue
+		}
 		if comment.Type != "Line" || lineCommentDirective.MatchString(directive.Label) {
 			nodes = append(nodes, comment)
 		}

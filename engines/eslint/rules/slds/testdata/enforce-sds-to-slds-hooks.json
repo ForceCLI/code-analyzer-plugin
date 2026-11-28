@@ -1,0 +1,286 @@
+{
+ "rule": "@salesforce-ux/slds/enforce-sds-to-slds-hooks",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": ".my-custom-class { color: red; }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ".testClass { background-color: var(--sds-my-own); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ":root { --sds-my-own: 30px; }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ".testClass { background-color: var(--slds-g-color-palette-blue-10); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ":root { --slds-g-spacing-1: 4px; }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ".example { color: var(--custom-color); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ":root { --custom-prop: blue; }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ".example { background: #fff; color: red; }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": ".testClass { background-color: var(--sds-g-color-palette-blue-10); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/enforce-sds-to-slds-hooks",
+     "fatal": false,
+     "message": "Replace --sds-g-color-palette-blue-10 with --slds-g-color-palette-blue-10 styling hook.",
+     "line": 1,
+     "column": 36,
+     "endLine": 1,
+     "endColumn": 65,
+     "fix": {
+      "range": [
+       35,
+       64
+      ],
+      "text": "--slds-g-color-palette-blue-10"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": ":root { --sds-g-spacing-1: 4px; }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/enforce-sds-to-slds-hooks",
+     "fatal": false,
+     "message": "Replace --sds-g-spacing-1 with --slds-g-spacing-1 styling hook.",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       8,
+       25
+      ],
+      "text": "--slds-g-spacing-1"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": ".testClass { \n        background-color: var(--sds-g-color-palette-blue-10);\n        border-color: var(--sds-g-color-palette-blue-20);\n      }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/enforce-sds-to-slds-hooks",
+     "fatal": false,
+     "message": "Replace --sds-g-color-palette-blue-10 with --slds-g-color-palette-blue-10 styling hook.",
+     "line": 2,
+     "column": 31,
+     "endLine": 2,
+     "endColumn": 60,
+     "fix": {
+      "range": [
+       44,
+       73
+      ],
+      "text": "--slds-g-color-palette-blue-10"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "@salesforce-ux/slds/enforce-sds-to-slds-hooks",
+     "fatal": false,
+     "message": "Replace --sds-g-color-palette-blue-20 with --slds-g-color-palette-blue-20 styling hook.",
+     "line": 3,
+     "column": 27,
+     "endLine": 3,
+     "endColumn": 56,
+     "fix": {
+      "range": [
+       102,
+       131
+      ],
+      "text": "--slds-g-color-palette-blue-20"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": ":root { \n        --sds-g-spacing-1: 4px;\n        --sds-g-spacing-2: 8px;\n      }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/enforce-sds-to-slds-hooks",
+     "fatal": false,
+     "message": "Replace --sds-g-spacing-1 with --slds-g-spacing-1 styling hook.",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       17,
+       34
+      ],
+      "text": "--slds-g-spacing-1"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "@salesforce-ux/slds/enforce-sds-to-slds-hooks",
+     "fatal": false,
+     "message": "Replace --sds-g-spacing-2 with --slds-g-spacing-2 styling hook.",
+     "line": 3,
+     "column": 9,
+     "endLine": 3,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       49,
+       66
+      ],
+      "text": "--slds-g-spacing-2"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": ".container .testClass:hover { background: var(--sds-g-color-palette-blue-10); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/enforce-sds-to-slds-hooks",
+     "fatal": false,
+     "message": "Replace --sds-g-color-palette-blue-10 with --slds-g-color-palette-blue-10 styling hook.",
+     "line": 1,
+     "column": 47,
+     "endLine": 1,
+     "endColumn": 76,
+     "fix": {
+      "range": [
+       46,
+       75
+      ],
+      "text": "--slds-g-color-palette-blue-10"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": ".example { \n        width: calc(100% - var(--sds-g-spacing-4)); \n      }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/enforce-sds-to-slds-hooks",
+     "fatal": false,
+     "message": "Replace --sds-g-spacing-4 with --slds-g-spacing-4 styling hook.",
+     "line": 2,
+     "column": 32,
+     "endLine": 2,
+     "endColumn": 49,
+     "fix": {
+      "range": [
+       43,
+       60
+      ],
+      "text": "--slds-g-spacing-4"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": ".example { \n        color: var(--custom-color);\n        background: var(--sds-g-color-palette-blue-10);\n        border: 1px solid var(--slds-g-color-palette-blue-20);\n      }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/enforce-sds-to-slds-hooks",
+     "fatal": false,
+     "message": "Replace --sds-g-color-palette-blue-10 with --slds-g-color-palette-blue-10 styling hook.",
+     "line": 3,
+     "column": 25,
+     "endLine": 3,
+     "endColumn": 54,
+     "fix": {
+      "range": [
+       72,
+       101
+      ],
+      "text": "--slds-g-color-palette-blue-10"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

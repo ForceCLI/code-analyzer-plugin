@@ -93,7 +93,7 @@ func TestE2E(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if manifest.Name != "code-analyzer" || len(manifest.Commands) != 3 {
+		if manifest.Name != "code-analyzer" || len(manifest.Commands) != 4 {
 			t.Errorf("manifest %+v", manifest)
 		}
 	})
@@ -205,6 +205,25 @@ func TestE2E(t *testing.T) {
 			"  # REGEX ENGINE CONFIGURATION\n",
 			"# END OF CODE ANALYZER CONFIGURATION\n",
 			"\n=== Summary\n\nAdditional log information written to:\n"+logLine)
+	})
+
+	t.Run("ast-dump", func(t *testing.T) {
+		r := e.run(t, "code-analyzer", "ast-dump", "--file", filepath.Join("ws", "A.cls"))
+		if r.code != 0 || r.stderr != "" {
+			t.Fatalf("exit code %d: %s", r.code, r.stderr)
+		}
+		want := "<?xml version='1.0' encoding='UTF-8' ?>\n<ApexFile DefiningType='A' Image='' RealLoc='true'>\n"
+		if !strings.HasPrefix(r.stdout, want) || !strings.HasSuffix(r.stdout, "</ApexFile>\n\n") {
+			t.Errorf("stdout %q", r.stdout)
+		}
+		r = e.run(t, "code-analyzer", "ast-dump", "--file", filepath.Join("ws", "A.cls"), "--format", "json", "--json")
+		if r.code != 0 || r.stdout != "" || r.stderr != "" {
+			t.Errorf("--json: exit code %d, stdout %q, stderr %q", r.code, r.stdout, r.stderr)
+		}
+		r = e.run(t, "code-analyzer", "ast-dump", "--file", filepath.Join("ws", "A.cls"), "-l", "javascript")
+		if r.code != 1 || r.stderr != "Error (1): Failed to parse AST: Language not supported: javascript\n\n\n" {
+			t.Errorf("javascript: exit code %d, stderr %q", r.code, r.stderr)
+		}
 	})
 
 	t.Run("an error exits with its code", func(t *testing.T) {

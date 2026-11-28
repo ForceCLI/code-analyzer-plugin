@@ -10,7 +10,10 @@ import (
 // Difference is a documented difference from upstream: a recorded case
 // for which upstream's rule throws because of a bug in the rule, and the
 // port gives Messages instead (PORT_NOTES.md, "Upstream rule errors the
-// port does not reproduce").
+// port does not reproduce"), or, with Bug set, a recorded case for which
+// upstream's rule reports a wrong location, fix or message because of a
+// bug in the rule, and the port gives Messages instead (PORT_NOTES.md,
+// "Upstream Rule Bugs the Port Does Not Reproduce").
 type Difference struct {
 	// File is the path of the file of recorded cases, as Run gets it.
 	File string `json:"file"`
@@ -18,6 +21,7 @@ type Difference struct {
 	// Options, when set, selects the case with these options.
 	Options    []any     `json:"options,omitempty"`
 	Difference string    `json:"difference"`
+	Bug        bool      `json:"bug,omitempty"`
 	Messages   []Message `json:"messages"`
 }
 
@@ -56,7 +60,14 @@ func FindDifference(differences []Difference, file string, c Case) *Difference {
 func CheckDifference(t *testing.T, c Case, d *Difference, got []Message, err error) {
 	t.Helper()
 	t.Logf("documented difference from upstream: %s", d.Difference)
-	if c.Error == "" {
+	if d.Bug {
+		if c.Error != "" {
+			t.Errorf("code %q: the recorded upstream case throws %q; the documented bug %q does not apply", c.Code, c.Error, d.Difference)
+		}
+		if jsonOf(c.Messages) == jsonOf(d.Messages) {
+			t.Errorf("code %q: the recorded upstream messages equal the port's; the documented bug %q does not apply", c.Code, d.Difference)
+		}
+	} else if c.Error == "" {
 		t.Errorf("code %q: the recorded upstream case has no error; the documented difference %q does not apply", c.Code, d.Difference)
 	}
 	if err != nil {

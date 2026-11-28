@@ -1,6 +1,6 @@
 // Package cmd is the command line of the code-analyzer plugin: the flags,
-// messages, output and exit codes of the "code-analyzer run", "rules" and
-// "config" commands.  It is a port of the command layer of the
+// messages, output and exit codes of the "code-analyzer run", "rules",
+// "config" and "ast-dump" commands.  It is a port of the command layer of the
 // code-analyzer sf plugin 5.16.0.
 package cmd
 
@@ -30,6 +30,11 @@ type command struct {
 	org    sfplugin.OrgRequirement
 	flags  func() []*flagDef
 	run    func(ctx context.Context, r *runContext, flags *parsedFlags) error
+	// enableJSON gives the command the --json flag, as enableJsonFlag
+	// does; className is the class name sf reports in the --json error
+	// envelope.
+	enableJSON bool
+	className  string
 }
 
 // runContext is one execution of a command.
@@ -37,16 +42,20 @@ type runContext struct {
 	terminal *terminalOutput
 	display  *uxDisplay
 	stdin    io.Reader
+	// json is set when the command's output is the --json envelope; the
+	// command then prints nothing else on stdout.
+	json bool
 }
 
-var commands = []*command{runCommand, rulesCommand, configCommand}
+var commands = []*command{runCommand, rulesCommand, configCommand, astDumpCommand}
 
 // The actions the commands execute.  Tests replace them to check the input
 // and dependencies a command line produces.
 var (
-	runAction    = executeRun
-	rulesAction  = executeRules
-	configAction = executeConfig
+	runAction     = executeRun
+	rulesAction   = executeRules
+	configAction  = executeConfig
+	astDumpAction = executeAstDump
 )
 
 // Manifest returns the plugin manifest.
@@ -110,7 +119,9 @@ func Run(args []string, out, errOut io.Writer) int {
 		warnings = append(warnings, commaWarning)
 	}
 	exitCode := 0
-	parsed, err := parseFlags(flags, expandFlagsDir(flags, rest))
+	expanded := expandFlagsDir(flags, rest)
+	r.json = c.enableJSON && jsonEnabled(env, expanded)
+	parsed, err := parseFlags(flags, expanded)
 	if err == nil {
 		err = c.run(context.Background(), r, parsed)
 	}
@@ -118,7 +129,11 @@ func Run(args []string, out, errOut io.Writer) int {
 		if terminal.action.task != nil {
 			terminal.action.stop(theme.ansis.bold.chain(theme.ansis.red).apply("Error"))
 		}
-		exitCode = writeError(errOut, asCommandError(err))
+		if r.json {
+			exitCode = writeJSONError(out, asCommandError(err), c.className)
+		} else {
+			exitCode = writeError(errOut, asCommandError(err))
+		}
 	}
 	for _, warning := range warnings {
 		r.display.DisplayWarning(warning)
@@ -186,6 +201,33 @@ func helpRequested(args []string) bool {
 // flagsDirFlag is the global flag every sf command has.
 func flagsDirFlag() *flagDef {
 	return &flagDef{name: "flags-dir", summary: "Import flag values from a directory.", helpGroup: "GLOBAL"}
+}
+
+// jsonFlag is the global flag of a command with enableJsonFlag.
+func jsonFlag() *flagDef {
+	return &flagDef{name: "json", kind: booleanFlag, summary: "Format output as json.", helpGroup: "GLOBAL"}
+}
+
+// jsonEnabled reports whether a command with the --json flag prints its
+// result as JSON, as SfCommand.jsonEnabled decides: SF_CONTENT_TYPE (or
+// SFDX_CONTENT_TYPE) is "json" in any case, or --json comes before any "--".
+func jsonEnabled(env environment, args []string) bool {
+	contentType := env.get("SF_CONTENT_TYPE")
+	if contentType == "" {
+		contentType = env.get("SFDX_CONTENT_TYPE")
+	}
+	if strings.EqualFold(contentType, "json") {
+		return true
+	}
+	for _, arg := range args {
+		if arg == "--" {
+			return false
+		}
+		if arg == "--json" {
+			return true
+		}
+	}
+	return false
 }
 
 // commandFlags builds the flags of a command from its message bundle.

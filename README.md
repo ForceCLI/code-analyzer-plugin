@@ -7,6 +7,7 @@ A Go port of [Salesforce Code Analyzer](https://github.com/forcedotcom/code-anal
 | `sf code-analyzer run` | Runs a selection of rules on a workspace and reports the violations as a table, as details, or in JSON, CSV, HTML, SARIF or XML files. `--severity-threshold` makes the command fail when a violation of that severity or worse is found. |
 | `sf code-analyzer rules` | Lists the rules a selection matches. |
 | `sf code-analyzer config` | Prints the configuration in effect, as a `code-analyzer.yml` file with descriptions of each field. |
+| `sf code-analyzer ast-dump` | Prints the syntax tree that PMD builds for an Apex file, as PMD's XML or as code-analyzer's JSON list of nodes, or writes it to a file. Visualforce files are not supported (see below). |
 
 The plugin is one executable. It needs neither Node.js nor Python. The configuration file, rule selectors, suppression markers, flags, messages, output formats and exit statuses are those of Code Analyzer 5.16.0, so its documentation applies: <https://developer.salesforce.com/docs/platform/salesforce-code-analyzer/overview>.
 
@@ -36,9 +37,23 @@ sf plugins link ./code-analyzer
 | `uibundle` | uibundle engine 0.2.0 | Ported. JavaScript and TypeScript are parsed with [skyfire](https://github.com/octoberswimmer/skyfire) in place of Babel. |
 | `sfge` | Salesforce Graph Engine (sfge engine 0.25.0) | Replaced by rules evaluated with `aer deduce`. Needs an [aer](https://aertest.com) whose `aer deduce` provides the facts the rules read; a run names any that are missing. One rule is exact; the other six follow SFGE's entry points, call resolution and paths, using a value analysis in `aer deduce` (local variables and parameters, not fields) for the paths SFGE proves impossible and for ApexNullPointerException, and do not reproduce the SFGE bugs listed in the engine's README. The tests compare each sample workspace with SFGE's recorded results. See [engines/sfge/README.md](engines/sfge/README.md). |
 | `pmd`, `cpd` | PMD engine 0.46.0 (Java) | Not ported yet. |
-| `eslint` | ESLint engine 0.47.0 (Node.js) | ESLint 9.39.5's linter is ported (directives, selectors, fixes and suggestions), with skyfire's ESTree parser, scope analysis and code path analysis. The 199 rules of ESLint's own plugin and the 70 rules of the LWC configuration (`@lwc/lwc`, `@lwc/lwc-platform`, `@salesforce/lightning`, `import` and `jest`) and the 64 typescript-eslint rules that do not need TypeScript type information, and the 132 rules of the React configuration (eslint-plugin-react, eslint-plugin-react-hooks and eslint-plugin-jsx-a11y) are ported; the rules of the other plugins are being ported: selected rules without a Go implementation are not run, and a warning gives their number. User ESLint configuration files and legacy ignore files are reported as an error of the engine, since they need Node.js. See [engines/eslint/PORT_NOTES.md](engines/eslint/PORT_NOTES.md). |
+| `eslint` | ESLint engine 0.47.0 (Node.js) | ESLint 9.39.5's linter is ported (directives, selectors, fixes and suggestions), with skyfire's ESTree parser, scope analysis and code path analysis. The 199 rules of ESLint's own plugin and the 70 rules of the LWC configuration (`@lwc/lwc`, `@lwc/lwc-platform`, `@salesforce/lightning`, `import` and `jest`) and the 64 typescript-eslint rules that do not need TypeScript type information, the 132 rules of the React configuration (eslint-plugin-react, eslint-plugin-react-hooks and eslint-plugin-jsx-a11y), and the 14 SLDS rules for CSS and HTML files (`@salesforce-ux/eslint-plugin-slds`, with CSS parsed by skyfire's `csstree` and HTML by skyfire's `eshtml`) are ported; the typescript-eslint rules that need type information are not: selected rules without a Go implementation are not run, and a warning gives their number. Rule options, of the base configuration and of `/* eslint */` comments, are validated against the rules' schemas as ESLint validates them with ajv. User ESLint configuration files and legacy ignore files are reported as an error of the engine, since they need Node.js. See [engines/eslint/PORT_NOTES.md](engines/eslint/PORT_NOTES.md). |
 
-A selector that names an engine that is not present selects no rules, as in upstream. `sf code-analyzer ast-dump` uses PMD and is not provided.
+A selector that names an engine that is not present selects no rules, as in upstream.
+
+## ast-dump
+
+`sf code-analyzer ast-dump --file <file> [--language apex|visualforce|html|xml|javascript] [--format xml|json] [--output-file <file>] [--json]` has the flags, messages, outputs and exit statuses of Code Analyzer 5.16.0. Upstream runs PMD 7.26.0 in Java; the port builds PMD's Apex tree in Go (`engines/pmd/apex`), and its XML and JSON outputs are byte-identical to upstream's for the Apex files compared (see [engines/pmd/PORT_NOTES.md](engines/pmd/PORT_NOTES.md)). By language:
+
+| `--language` | Upstream 5.16.0 | Port |
+|---|---|---|
+| `apex` (the default) | the tree | the same tree |
+| `visualforce` | the tree | error: the port has no parser that builds PMD's Visualforce tree |
+| `javascript` | always fails: "Failed to parse AST: Language not supported: javascript" (PMD's language id is `ecmascript`) | the same error |
+| `html` | always fails: "Failed to parse AST: #document is not a valid XML name" (PMD's XML renderer rejects the name of the root node) | the same error |
+| `xml` | fails: "Failed to parse AST: XmlEncoding is not a valid XML name" for well-formed XML (the renderer rejects attribute names that start with "xml"), or the XML parser's error | the same error for well-formed XML; for other files the parser error has the port's wording |
+
+The language is never detected from the file extension, because `--language` defaults to `apex`, as in upstream.
 
 ## The Target Org Of ApexGuru
 
@@ -50,6 +65,7 @@ A selector that names an engine that is not present selects no rules, as in upst
 - Error violations for an engine that failed carry the error message without a JavaScript stack trace.
 - Messages for malformed JSON or YAML configuration files come from Go's parsers after the same prefix as upstream.
 - Telemetry is not sent.
+- `ast-dump`: for an Apex file that does not parse, the error has PMD's wording, file, and the line, column and offending token of each syntax error, but the lists of expected tokens come from apexfmt's grammar and differ from those of apex-parser. The `--json` error envelope has no `stack` and `cause` fields, which hold JavaScript stack traces in sf.
 - Help is printed without the colors of sf's theme file. The confirmation prompt of `config --output-file` for an existing file is a plain `(y/N)` question.
 
 Each package lists its own differences in detail:

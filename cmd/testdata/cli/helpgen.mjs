@@ -61,9 +61,19 @@ function boolean(messages, name, props) {
 	};
 }
 
-function command(id, bundleName, flagList) {
+// jsonFlag is the flag SfCommand adds when enableJsonFlag is true; oclif
+// lists it before the other base flags.
+const jsonFlag = {
+	name: 'json',
+	type: 'boolean',
+	summary: 'Format output as json.',
+	helpGroup: 'GLOBAL',
+	allowNo: false,
+};
+
+function command(id, bundleName, flagList, enableJsonFlag = false) {
 	const messages = bundle(bundleName);
-	const flags = {'flags-dir': flagsDir};
+	const flags = enableJsonFlag ? {json: jsonFlag, 'flags-dir': flagsDir} : {'flags-dir': flagsDir};
 	for (const flag of flagList(messages)) {
 		flags[flag.name] = flag;
 	}
@@ -112,6 +122,12 @@ const commands = {
 		boolean(m, 'include-unmodified-rules', {}),
 		boolean(m, 'no-suppressions', {}),
 	]),
+	'ast-dump': command('code-analyzer:ast-dump', 'ast-dump-command', (m) => [
+		option(m, 'file', {required: true}),
+		option(m, 'language', {char: 'l', options: ['apex', 'visualforce', 'html', 'xml', 'javascript'], default: 'apex'}),
+		option(m, 'format', {options: ['json', 'xml'], default: 'xml'}),
+		option(m, 'output-file', {}),
+	], true),
 };
 
 // config is the part of an oclif Config that the help classes read.

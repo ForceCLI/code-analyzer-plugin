@@ -51,6 +51,12 @@ type RuleInfo struct {
 	Messages       map[string]string `json:"messages"`
 	Schema         json.RawMessage   `json:"schema"`
 	DefaultOptions json.RawMessage   `json:"defaultOptions"`
+	// DefaultOptionsInMeta is true when DefaultOptions are
+	// meta.defaultOptions, which ESLint merges with the options before it
+	// validates them. Otherwise they are the defaultOptions of a rule made
+	// with typescript-eslint's RuleCreator, which the rule merges with the
+	// validated options.
+	DefaultOptionsInMeta bool `json:"defaultOptionsInMeta"`
 }
 
 // Infrastructure levels, from the least to the most a JavaScript rule
