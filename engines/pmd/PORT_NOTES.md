@@ -17,7 +17,8 @@ XPath attributes and coordinates. It is the base for porting PMD's Apex rules.
 - [x] XPath 3.1 over the tree with `github.com/knroy/go-xml/v2` (`xpath/`, `apex/xpath.go`)
 - [x] Parity runs against PMD on the corpora
 - [x] Testdata with reference dumps
-- [ ] Port the rules (next step)
+- [x] Run the 17 Apex XPath rules in the engine (see "Engine" below)
+- [ ] Port the Java rules of Apex and the AppExchange rules of Apex
 
 ### API
 
@@ -250,8 +251,8 @@ What is reproduced from PMD:
 
 Tests (`apex/xpath_test.go`, `xpath/xpath_test.go`):
 
-- The 17 XPath rules of PMD's Apex rulesets, read unchanged from
-  `apex/testdata/xpath/rulesets/*.xml`, run on their PMD rule tests
+- The 17 XPath rules of PMD's Apex rulesets, read unchanged from the
+  vendored `rulesets/category/apex/*.xml`, run on their PMD rule tests
   (100 test cases): expected counts, suppressed counts and line numbers
   match for all.
 - Typed values, `List` attributes (string value, items containing
@@ -265,7 +266,8 @@ XML/POM/XSL 6, HTML 1) and `sfca-pmd-rules` 1.0.0 (XML 12, Visualforce 2,
 JavaScript 1, the Apex example 1) compile. The 18 XML-family rules pass all
 50 cases of their rule tests on a PMD-shaped XML tree built with
 `encoding/xml` (`document` root with `XmlEncoding`, elements, `text` and
-`cdata-section` elements with `@Text`, `comment` elements). The ECMAScript,
+`cdata-section` elements with `@Text`, `comment` elements); the 14 XML
+rules the engine runs now run on `engines/pmd/xml` (see "XML tree"). The ECMAScript,
 HTML and Visualforce rules return the expected counts on hand-built trees
 with PMD's node names, and the Apex example rule passes its test.
 
@@ -288,11 +290,11 @@ Cost: over 139 classes (17,470 lines) of apex-recipes, building the views
 takes 105 ms and running the 17 Apex rules on them 65 ms (i7-14700HX, one
 goroutine).
 
-Files copied from PMD (BSD-style license) for these tests:
-`apex/testdata/xpath/rulesets/{bestpractices,codestyle,errorprone,performance}.xml`
-from `pmd-apex/src/main/resources/category/apex/`, and the 17 rule test
-files in `apex/testdata/xpath/` from
+Files copied from PMD (BSD-style license) for these tests: the 17 rule
+test files in `apex/testdata/xpath/` from
 `pmd-apex/src/test/resources/net/sourceforge/pmd/lang/apex/rule/*/xml/`.
+The rules themselves are read from the rulesets the engine uses
+(`rulesets/category/apex/`, see "Engine").
 
 ### Files copied from PMD (BSD-style license)
 
@@ -307,15 +309,173 @@ files in `apex/testdata/xpath/` from
   specialComments, comments, StringLiterals5053,
   ConvertCurrencyInSoqlAndSosl).
 - `apex/testdata/xpath/*.xml`: the 17 rule test files of the Apex XPath rules from
-  `pmd-apex/src/test/resources/net/sourceforge/pmd/lang/apex/rule/*/xml/`,
-  and in `apex/testdata/xpath/rulesets/` the 4 Apex category ruleset files
-  that define them.
+  `pmd-apex/src/test/resources/net/sourceforge/pmd/lang/apex/rule/*/xml/`.
 - The `.xml` and `.pos.xml` files in `apex/testdata/ast/` are PMD 7.26.0's
   output for each source (MapEntryNode hash codes replaced by `0`); the
   `.json` files are code-analyzer 5.16.0's output with the path replaced by
   `FILE`.
 - The other sources in `apex/testdata/ast/` are self-written.
 - `apex/internal/astdump/RefDump.java` is self-written; it calls PMD.
+
+## XML tree (`engines/pmd/xml`)
+
+The package builds the tree PMD 7.26.0 builds for XML files
+(`pmd-xml/.../lang/xml/ast/internal`): `XmlParserImpl` parses the file with
+the JDK's Xerces into a DOM, `XmlNodeWrapper` wraps each DOM node as a PMD
+node, and `DOMLineNumbers` gives each node its text region. The XML rules
+of the engine run on this tree.
+
+```go
+root, err := pmdxml.Parse(text)                 // *xml.Node of type DocumentNode; err is a *xml.ParseError
+n.Type, n.Name, n.Value, n.Attrs, n.Children     // the DOM node
+n.XPathName(), n.XPathAttributes()               // what XPath sees
+n.BeginLine, n.BeginColumn, n.EndLine, n.EndColumn
+pmdxml.NewXPathDocument(root, "Foo.xml")         // tree for package xpath
+pmdxml.ParseWithOptions(text, pmdxml.ParseOptions{NamespaceUnaware: true})
+```
+
+### Parsing
+
+PMD parses the text of its `TextDocument` (decoded as UTF-8, byte order
+mark removed, line endings normalized to `\n`) with a namespace aware,
+non-validating `DocumentBuilder` that keeps comments and white space,
+expands entity references, does not coalesce CDATA sections and reads no
+external entity. The port reads the file as the Apex rules do
+(`decodeUTF8`), normalizes it as PMD does, and tokenizes it with Go's
+`encoding/xml` (`Decoder.RawToken`, strict). Xerces checks more than
+`encoding/xml` does, so `parse.go` adds the checks and Xerces's messages:
+
+- The XML declaration is scanned as `scanXMLDeclOrTextDecl` scans it
+  (pseudo-attribute names and order, version `1.0` or `1.1`, `standalone`
+  `yes` or `no`, `?>`) and then replaced by spaces of the same length,
+  since `encoding/xml` accepts only version 1.0 and decodes the declared
+  encoding. The declared encoding is not used for decoding, as in PMD,
+  which hands Xerces a string.
+- Start tags are scanned again to get the attributes with their values
+  normalized (references replaced, each white space character a space),
+  and to report what `encoding/xml` accepts: a missing space between
+  attributes, an attribute without `=`.
+- The prefixes of elements and attributes are bound after each start tag
+  as `XMLNSDocumentScannerImpl` binds them; an unbound prefix, the
+  `xmlns` prefix on an element, an empty prefixed namespace binding, a
+  namespace declared twice and two attributes with the same local name
+  and namespace are errors.
+- One root element; only white space, comments and processing
+  instructions outside it; one document type declaration before it; end
+  tags that match; no processing instruction named `xml` in any case
+  after the start; the characters of comments and processing instructions
+  and the code points of character references are checked (`encoding/xml`
+  checks neither).
+- When `encoding/xml` fails, the token where it failed is scanned again
+  as Xerces scans it, which gives Xerces's message and position (column in
+  UTF-16 code units, the place where Xerces's scanner is when it detects
+  the error). For an end of file in a comment, CDATA section or
+  processing instruction, Xerces counts a final line break as a column of
+  the last line; for an end of file in the document type declaration it
+  gives no position.
+
+The processing error is `ParseException: Parse exception: ` followed by the
+`SAXParseException`'s `toString`, as upstream logs it. Of 89 malformed
+documents for which sf reports a `SAXParseException`, the port reports
+the same message and position for 86; the other three are `<?xml?>` (see
+"Differences") and upstream bug 5 under "Engine".
+
+The DOM, as Xerces builds it:
+
+- The document's children are the document type, comments, processing
+  instructions and the root element. White space outside the root element
+  is not kept. The XML declaration is not a node; the document has
+  `XmlEncoding` (null without an encoding), `XmlStandalone` and
+  `XmlVersion` (`1.0` without a declaration).
+- Elements are named by their qualified name as written (`p:url`).
+  Attributes include namespace declarations and are sorted by name
+  (Xerces's `AttributeMap`). Adjacent character data is one text node;
+  CDATA sections, comments and processing instructions are separate
+  nodes. A processing instruction's data starts after the white space
+  that follows its target.
+- Internal general entities of the internal subset are expanded;
+  external entities are declared with an empty replacement text, as PMD's
+  parser reads none.
+
+### Tree and XPath
+
+`XmlNodeWrapper` names each node by its DOM node name without `#`:
+`document`, `text`, `cdata-section`, `comment`, the target of a processing
+instruction, the name of a document type, the qualified name of an
+element. Every node is an XPath element (the wrapper implements neither
+`TextNode` nor `CommentNode`), so elements have an empty string value and
+`text()` selects nothing; rules use `text` elements and `@Text`. The
+XPath attributes are:
+
+- `document`: the getters `AttributeAxisIterator` finds on `RootXmlNode`:
+  `XmlEncoding` (`xs:untypedAtomic ""` when null, so `@XmlEncoding = ""`
+  holds without an encoding), `XmlStandalone` (boolean), `XmlVersion`,
+  `Image` (null), `BeginLine`, `BeginColumn`, `EndLine`, `EndColumn`;
+- `text` and `cdata-section`: `Text`;
+- elements: their DOM attributes, as strings;
+- other nodes: none.
+
+`DOMLineNumbers` is ported in `linenumbers.go`: in document order, each
+node's start is the next occurrence of its markup in the text (`<name`,
+`<!--`, `<![CDATA[`, `<?target`, `<!DOCTYPE`, or a text node's value
+written with `&`, `<`, `>` and the quotes escaped, then without the quotes
+escaped), and its end is computed from the lengths of the markup and the
+values. The region is converted to coordinates as for Apex. The results
+are PMD's also where they are not the place of the node in the source,
+for example the end of `<a ></a >` or of a processing instruction with
+several spaces after its target; the one exception is a text node that is
+not found (upstream bug 3 under "Engine").
+
+PMD records no suppression comments for XML, so `NOPMD` does not suppress
+violations of XML rules (checked with sf).
+
+### Differences
+
+- Documents of XML 1.1 are checked with the characters of XML 1.0: a
+  character reference to a control character (`&#1;`), which XML 1.1
+  allows, is an error.
+- An entity whose replacement text contains markup is an error of the
+  port ("... has markup in its replacement text, which this port of PMD's
+  XML parser does not parse."). `encoding/xml` would insert the text as
+  character data. PMD fails on such a document too, with a
+  `NullPointerException` in `DOMLineNumbers.unexpandEntities`.
+- `<?xml?>` is an error at column 6 of line 1; Xerces reports column 11.
+- Default attribute values declared in the internal subset (`<!ATTLIST>`)
+  are not added to the elements; Xerces adds them.
+- Parameter entities and other declarations of the internal subset are
+  not read.
+- Errors `encoding/xml` reports that none of the scans above recognizes
+  are reported with `encoding/xml`'s message at the place where it
+  stopped. None occurred in the corpora.
+
+### Tests
+
+- `tree_test.go`: PMD's `XmlParserTest` and `XmlCoordinatesTest` with their
+  expected dumps (`testdata/ast`, from
+  `pmd-xml/src/test/resources/net/sourceforge/pmd/lang/xml/ast/testdata`);
+  105 documents in `testdata/trees` (well-formed and malformed) compared
+  with PMD's trees and errors, written by `internal/refdump/XmlRefDump.java`
+  with code-analyzer's PMD jars (`<name>.pmd.txt`; the 9 documents where
+  the port differs on purpose have the port's output in `<name>.port.txt`
+  and are listed with the reason in `portDifferences`); declarations,
+  attributes, line endings, the located texts of bug 3.
+- `rules_test.go`: the 14 XPath rules of XML, read unchanged from the
+  vendored rulesets, on their 39 rule test cases: PMD's tests of
+  `MissingEncoding` and `MistypedCDATASection` and the tests of the 12
+  AppExchange XPath rules from
+  `pmd-rules/src/test/resources/sfca/rulesets/appexchange_xml/xml`
+  (`testdata/rules`); the XPath view.
+
+### Parity
+
+Trees: `XmlRefDump` and the port dumped every node (name, coordinates,
+attributes) of each file, or the error.
+
+| Corpus | Files | Identical | Differ |
+|---|---|---|---|
+| Nonprofit-Success-Pack (all `.xml`) | 9766 | 9765 | 1: a text PMD does not locate (bug 3) |
+| declarative-lookup-rollup-summaries and sf-plugin-use-example (all `.xml`) | 430 | 428 | 2: texts PMD does not locate (bug 3) |
+| `xml/testdata/trees`, `testdata/xmlWorkspace` and PMD's XML test resources | 212 | 201 | 11: the 9 files of `portDifferences`, and 2 texts of bug 3 in `testdata/xmlWorkspace` |
 
 ## AST dump (`astdump.go`)
 
@@ -331,12 +491,12 @@ Apex only:
 | `apex` | the tree | `*apex.Node`; `apex.DumpXML` writes PMD's text |
 | `visualforce` | the tree | `*UnsupportedLanguageError`: the port has no parser that builds PMD's Visualforce tree |
 | `html` | always fails (bug 2 below) | `*UnsupportedLanguageError`: the port does not build PMD's HTML tree yet |
-| `xml` | always fails (bug 3 below) | `*UnsupportedLanguageError`: the port does not build PMD's XML tree yet |
+| `xml` | always fails (bug 3 below) | `*UnsupportedLanguageError`: the port builds PMD's XML tree for the rules (`engines/pmd/xml`) but does not render it yet |
 | `javascript` | always fails (bug 4 below) | `*UnsupportedLanguageError`: the port does not build PMD's JavaScript tree yet |
 
 The command reports an `*UnsupportedLanguageError` with its message alone,
 for example "This port of Code Analyzer cannot dump the AST of XML files:
-it does not build PMD's XML tree yet.", and exit status 1.
+it does not render PMD's XML tree yet.", and exit status 1.
 
 The file is read as Java's UTF-8 decoder reads it (`decodeUTF8`): each
 ill-formed byte sequence becomes one U+FFFD, where Go's conversion to runes
@@ -428,3 +588,379 @@ format are those of bug 1; their xml dumps are identical.
 `--output-file` (xml and json) and `--json` were compared on 25 of these
 files: the written files, stdout, stderr and exit status are identical,
 except for MapEntryNode hash codes in two files.
+
+## Engine
+
+The engine ports `PmdEngine` of code-analyzer-pmd-engine 0.46.0 and the
+parts of its Java wrapper and of PMD 7.26.0 that decide what the engine
+reports. No Java runs: the rules are read from vendored ruleset files, and
+the rules that run are evaluated in Go.
+
+### Checklist
+
+- [x] Plugin (`plugin.go`): the `pmd` engine, registered in `main.go`
+      after `flow`, as upstream orders its engines; `cpd` is not offered
+- [x] Configuration (`config.go`): upstream's fields, defaults, validation
+      and messages; `rule_languages` hidden
+- [x] Rule definitions: PMD's category rulesets and the AppExchange
+      rulesets vendored in `rulesets/`; severities and tags of
+      `RULE_MAPPINGS` generated into `rule_mappings.go`
+- [x] `describeRules`: the 134 rules of `sf code-analyzer rules -r pmd`,
+      by workspace languages and `rule_languages`, cached per workspace
+- [x] `runRules`: the 17 Apex XPath rules on the Apex tree and the 15 XML
+      rules on the XML tree; the other selected rules are not run and a
+      warning gives their number
+- [x] Violations: rule names, PMD's message formatting with rule
+      properties, locations, PMD's order
+- [x] Suppression: `NOPMD` comments and `@SuppressWarnings` annotations
+- [x] Processing errors, progress and log events
+- [x] Tests transcribed from `test/` and port tests
+- [x] Parity with sf on three projects
+- [x] XML rules (2 PMD XPath, 12 AppExchange XPath, 1 AppExchange Java):
+      XPath over PMD's XML tree (`engines/pmd/xml`), ProtectSensitiveData
+      in Go (`secrets.go`); processing errors with Xerces's messages
+- [ ] Java rules of Apex (54 PMD rules) and the 13 AppExchange Apex rules (Java)
+- [ ] JavaScript rules (17 PMD XPath, 1 PMD Java, 1 AppExchange XPath):
+      skyfire's tree mapped to PMD's Rhino node names
+- [ ] HTML rules (1 PMD XPath, 2 PMD Java, 2 AppExchange Java); the
+      Visualforce rules (3 PMD Java, 6 AppExchange Java, 2 AppExchange
+      XPath) need a Visualforce parser
+- [ ] Custom rulesets: XPath rules from user ruleset files, rule
+      references with overridden properties and priorities; Java rule
+      classes reported
+- [ ] `violationSuppressRegex` and `violationSuppressXPath` (no vendored
+      rule sets them; custom rulesets can)
+- [ ] CPD engine
+
+### Files
+
+| Upstream | Port |
+|---|---|
+| `src/plugin.ts` | `plugin.go` |
+| `src/config.ts` (PMD parts) | `config.go` |
+| `src/messages.ts` | `messages.go` (the messages the pmd engine uses, and the port's own) |
+| `src/constants.ts` | `catalog.go` (languages, standard and AppExchange rulesets, shared rule names), `config.go` (default file extensions) |
+| `src/pmd-rule-mappings.ts` | `rule_mappings.go`, generated by `generate/rule-mappings.js` |
+| `src/pmd-engine.ts` | `engine.go`, `catalog.go` (`toRuleDescription`, `toUniqueRuleName`, `fetchRuleInfoByRuleName`) |
+| `src/utils.ts` | `engine.go` (`workspaceLiaison`), `config.go` (`extensionToLanguage`) |
+| `src/pmd-wrapper.ts`, `src/JavaVersionIdentifier.ts` | not ported: no Java |
+| `pmd-cpd-wrappers/.../PmdRuleDescriber.java` | `catalog.go` (`describeRulesFor`, `limitedDescription`) |
+| `pmd-cpd-wrappers/.../PmdRunner.java`, `ProgressReporter.java` | `engine.go` (`RunRules`, `runLanguage`, `progressReporter`) |
+| PMD ruleset loading (`RuleSetFactory`, `RuleFactory`) | `ruleset.go` |
+| PMD `XPathRule.apply`, `RuleContext.makeMessage`, `ApexAnnotationSuppressor`, `AbstractAnnotationSuppressor`, `ViolationSuppressor.NOPMD_COMMENT_SUPPRESSOR`, `RuleViolation.DEFAULT_COMPARATOR` | `apexrules.go`, `xmlrules.go`, `messageformat.go`, `engine.go` (`sortPMDViolations`) |
+| PMD `pmd-xml` (`XmlParserImpl`, `XmlNodeWrapper`, `DOMLineNumbers`) | `xml/` (see "XML tree") |
+| `pmd-rules/.../xml/DetectSecretsInCustomObjects.java`, `.../utils/SecretsInPackageUtils.java` | `secrets.go` |
+
+### Rule definitions
+
+`generate/vendor-rulesets.sh` copies the ruleset files the engine loads
+from the jar files of an installed code-analyzer 5.16.0 into `rulesets/`:
+PMD's category rulesets of the five languages the wrapper describes
+(`PmdRuleDescriber.LANGUAGE_TO_STANDARD_RULESETS` for `apex`,
+`ecmascript`, `html`, `visualforce` and `xml`; 15 files) and the rulesets
+of `sfca-pmd-rules-1.0.0.jar` (the five AppExchange rulesets of
+`SFCA_RULESETS_TO_MAKE_AVAILABLE`, and `examples.xml`). The PMD files in
+the jars equal the files of tag `pmd_releases/7.26.0` with
+`${pmd.website.baseurl}` replaced by
+`https://docs.pmd-code.org/pmd-doc-7.26.0` (checked for all 15). The
+AppExchange files equal `packages/code-analyzer-pmd-engine/pmd-rules/src/main/resources/sfca/rulesets`
+of code-analyzer-core at `e2ac4f9` (BSD-3-Clause, Salesforce). The files
+are embedded in the binary and read when the engine first describes
+rules.
+
+`ruleset.go` reads what PMD reads for the describe and the run: the
+ruleset name, and for each rule its name, language, class, message,
+external URL, description, priority (5, "Low", when missing) and
+properties (`value` attribute or `<value>` element, with the type). PMD
+leaves out deprecated rule references when it loads a whole ruleset
+(`InnaccurateNumericLiteral` in `ecmascript/errorprone.xml`), and so does
+the port; deprecated rule definitions such as `ExcessiveClassLength` are
+kept, as in PMD.
+
+`RULE_MAPPINGS` gives `NcssCount` the tags `Recommended`, `Apex` and
+`Custom` although it is one of PMD's rules (commit `d1313d7` of
+code-analyzer-core added it so). The port keeps the mapping, since sf
+shows these tags.
+
+### describeRules
+
+As upstream: the relevant languages are the `rule_languages` that have
+targeted files in the workspace (all `rule_languages` without a
+workspace), sorted. With none, no rules. Otherwise the rules of the
+AppExchange rulesets and then of the standard rulesets of these languages
+are listed; a rule whose language and name were seen before only adds its
+ruleset name (`PmdRuleDescriber`). Each description is the rule's
+description trimmed as `String.trim` trims, with white space (`\s` of
+Java: space, tab, line feed, vertical tab, form feed, carriage return)
+collapsed to one space and markdown links replaced by their text, clipped
+to 500 UTF-16 units with "... Learn more: <url>" at a nearby space.
+Severities and tags come from `RULE_MAPPINGS`; rule names shared by Apex
+and JavaScript get "-javascript" for JavaScript. Rules are sorted by name
+with an English collator, as `localeCompare` sorts. The rules are
+computed once per workspace (or current folder). Progress events are 5,
+14, 77, 86, 95 and 100 (5 and 100 without relevant languages), as the
+wrapper's steps give upstream.
+
+### runRules
+
+1. The targeted files of each rule language are found by their lower case
+   extension (see bug 2 below).
+2. Each rule name is resolved as `fetchRuleInfoByRuleName` does; the
+   languages run in the order of their first selected rule, and only those
+   with files.
+3. The XPath rules of Apex (17 rules) and the rules of XML (14 XPath
+   rules and ProtectSensitiveData) run; every other selected rule of a
+   language with files is not run. When there are any, a warning
+   "N of the M selected pmd rules are not ported to this version of the
+   pmd engine and were not run, so their violations are not reported." is
+   logged (M counts every selected rule) and a Debug log lists them.
+4. Each rule's XPath expression is compiled once per run with the rule's
+   properties as variables (see "XPath" above).
+5. Each Apex file is read as Java's UTF-8 decoder reads it and parsed with
+   the suppression marker `NOPMD`; the files are analyzed in parallel. A
+   file that does not parse is a processing error with PMD's message,
+   `ParseException: Parse exception: com.google.summit.SummitAST$ParseException: Failed to parse <file>:`
+   and the syntax errors. Each XML file is read the same way and parsed
+   as described under "XML tree"; a file that is not well-formed is a
+   processing error with the message
+   `ParseException: Parse exception: org.xml.sax.SAXParseException; lineNumber: <line>; columnNumber: <column>; <Xerces's message>`.
+   ProtectSensitiveData runs once per XML file on the root node, as PMD
+   applies a rule that does not use the rule chain:
+   for a file named `*.field-meta.xml`, a field name (the file name
+   without that suffix) containing an authentication word (`KEY`,
+   `TOKEN`, `SECRET`, ... in `SecretsInPackageUtils`, compared in upper
+   case) is reported in a custom object (`__c`) and, when the object's
+   `<object>.object-meta.xml` in the folder above `fields` is parsed
+   without namespaces and has `/CustomObject/visibility` `Public`, in a
+   custom metadata type (`__mdt`) or custom setting
+   (`/CustomObject/customSettingsType`); a field name containing a word
+   for personal data (`SSN`, `PASSPORT`, ...) is reported unless
+   `/CustomField/type` is `EncryptedText` (see bug 4 below). XPath's text
+   nodes join adjacent text and CDATA nodes, as in `javax.xml.xpath`.
+6. For each node an expression selects, `XPathRule.apply` passes the
+   node's image (or else its `Name`, `SimpleName`, `MethodName` or `Value`
+   attribute) as argument 0 of the rule's message, and
+   `RuleContext.makeMessage` formats the message (see `messageformat.go`
+   and bug 1 below) and replaces `${name}` with the value of the rule
+   property `name`.
+7. A violation of an Apex rule is suppressed, as PMD suppresses it, when
+   - its begin line has a `NOPMD` comment: a line comment whose text after
+     `//` and white space starts with `NOPMD`, case-sensitive (`//NOPMD`
+     counts, `// nopmd` and block comments do not), or
+   - the node or an enclosing node (for the root node, also its children)
+     has a `@SuppressWarnings` annotation (any case) whose value, split at
+     commas and trimmed, has `PMD`, `PMD.<rule name>` or `all`
+     (case-sensitive).
+
+   PMD suppresses no violation of an XML rule: its XML parser records no
+   `NOPMD` comments.
+8. Violations are sorted per language as PMD's report keeps them
+   (`RuleViolation.DEFAULT_COMPARATOR`): by absolute path, begin line,
+   begin column, message, end line, end column and rule name, strings by
+   UTF-16 code units.
+9. Each processing error is logged at level Error as upstream logs it:
+   "PMD issued a processing error for file '<file>':" and the message
+   indented by four spaces.
+
+Progress events are 2, then 2.3, 4.4, 4.7 and 5 when the rules were not
+described for the workspace yet, then 6.86, 10.58 and 14.3, one event
+whenever the share of started files grew by at least one percent
+(computed with `float32` as `ProgressReporter` does and mapped as
+upstream maps the wrapper's `[Progress]` lines), and 93.35, 98 and 100.
+
+### Upstream bugs not reproduced
+
+1. **Single quotes in rule messages are removed.** sf reports "Avoid empty
+   if statements" for EmptyIfStmt, whose message is "Avoid empty 'if'
+   statements"; likewise EmptyWhileStmt, ForLoopsMustUseBraces,
+   IfElseStmtsMustUseBraces and WhileLoopsMustUseBraces among the ported
+   rules, and among the others "This Queueable doesnt attach a Finalizer"
+   (QueueableWithoutFinalizer), "Hardcoding Ids is bound to break"
+   (AvoidHardcodingId), "Avoid using with - its bad news"
+   (AvoidWithStatement) and the quotes of ConsistentReturn,
+   EqualComparison and ScopeForInVariable. Cause: `RuleContext.makeMessage`
+   (`pmd-core/src/main/java/net/sourceforge/pmd/reporting/RuleContext.java`)
+   formats every message with `java.text.MessageFormat`, where a single
+   quote starts a quoted section and is removed, and these messages in
+   `category/apex/errorprone.xml`, `category/apex/codestyle.xml` and the
+   other category files write single quotes that are not doubled. Other
+   messages of the same files double them where they mean a quote
+   (`''{0}''` in FieldDeclarationsShouldBeAtStart, `doesn''t` in
+   FieldNamingConventions), so the quotes are meant to be printed. The
+   port formats messages as `MessageFormat` does, except that a single
+   quote is kept as written when the section it would quote contains no
+   brace (quoting is needed only for braces). Since PMD sorts violations
+   by message, two violations at one location can come in the other order
+   than in sf ("Avoid using 'if...else' ..." sorts before "Avoid using if
+   ..."). Tests: `TestFormatMessage_keeps_single_quotes_that_quote_no_brace`,
+   `TestRunRules_reports_the_quotes_of_rule_messages`,
+   `TestRunRules_matches_code_analyzer_on_the_run_workspace`.
+2. **A file extension configured with an upper case letter matches no
+   file.** With `file_extensions: {apex: [".CLS", ".trigger"]}`, sf finds
+   no `.cls` (or `.CLS`) file. Cause: `extractFileExtensions`
+   (`src/config.ts`) keeps each extension as written,
+   `toExtensionsToLanguageMap` (`src/utils.ts`) uses them as map keys, and
+   `WorkspaceLiaison.getRelevantLanguageToFilesMap` (`src/utils.ts`) and
+   `PmdEngine.toViolation` (`src/pmd-engine.ts`) look up
+   `path.extname(file).toLowerCase()`. The configuration's own validation
+   treats extensions without regard to case (it removes duplicates that
+   differ in case and rejects an extension listed under two languages in
+   any case). The port keeps the configured extensions in the resolved
+   configuration and matches them in lower case. Test:
+   `TestRunRules_matches_file_extensions_configured_in_upper_case`.
+
+3. **PMD does not locate some texts of XML files, and then loses
+   violations or reports wrong end positions.** For a text written with a
+   literal `>` (`a > b`), a character reference (`&#104;ttp://...`), a
+   reference to an external entity, or both escaped and literal quotes,
+   sf reports the text's violation as the processing error
+   "ContextedRuntimeException: java.lang.IllegalArgumentException:
+   endColumn must be >= beginColumn (= 10), got 9" and drops it, and
+   reports the text's element with an end before the end of the text
+   (`<url>plain > text javascript:y</url>` at 7:3-7:13 instead of
+   7:3-7:38). Cause: `DOMLineNumbers.determineLocation`
+   (`pmd-xml/src/main/java/net/sourceforge/pmd/lang/xml/ast/internal/DOMLineNumbers.java`)
+   looks for the text's value as `unexpandEntities` writes it (with `&`,
+   `<` and `>`, then the quotes, as entity references); when the source
+   writes it otherwise, it is not found, `textLength` stays 0, and the node
+   gets the region from `nextIndex` to `nextIndex - 1`, which
+   `FileLocation` rejects when a rule reports the node; the following end
+   offsets are computed from that `nextIndex`. Seven of the XPath rules
+   report text nodes. The port gives such a text the place of its source
+   text, which the tokenizer gives, and computes the following offsets
+   from there (`linenumbers.go`). The corpora have three such texts (one
+   in Nonprofit-Success-Pack, two in declarative-lookup-rollup-summaries),
+   none of them reported by a rule. Tests:
+   `TestParse_locates_texts_that_pmd_does_not_find`,
+   `TestParse_builds_the_trees_of_pmd` (`charRefText`, `gtInText`,
+   `quotesMixed`, `externalEntity`),
+   `TestRunRules_matches_code_analyzer_on_the_xml_workspace`.
+4. **ProtectSensitiveData never reports a personal data field whose file
+   declares the metadata namespace.** sf reports `DriversLicense__c is a
+   potential privacy field and is not an EncryptedText` for a field file
+   without `xmlns`, and nothing for the same file with
+   `xmlns="http://soap.sforce.com/2006/04/metadata"`, which every field
+   file of a Salesforce project has. Cause:
+   `DetectSecretsInCustomObjects.checkFieldType`
+   (`pmd-rules/src/main/java/com/salesforce/security/pmd/xml/DetectSecretsInCustomObjects.java`)
+   evaluates `/CustomField/type[text()!="EncryptedText"]` with
+   `javax.xml.xpath` on PMD's DOM, which `XmlParserImpl` parses with
+   `setNamespaceAware(true)`; an unprefixed name in XPath 1.0 matches only
+   elements without a namespace. The rule's checks of the object file
+   (`isCustomSettingsObject`, `isObjectVisibilityPublic`) parse it with
+   `parseDocument`, whose `DocumentBuilderFactory` is not namespace aware,
+   and there the same kind of expression matches the namespaced
+   elements (sf reports `... with public visibility` for namespaced
+   object files). The port compares the field file's element names as in
+   the object file, by qualified name. Tests:
+   `TestProtectSensitiveData_reports_personal_data_fields_that_are_not_encrypted`,
+   `TestRunRules_matches_code_analyzer_on_the_xml_workspace`.
+5. **Two errors of the JDK's XML parser have wrong messages.** For a
+   document type declaration inside an element (`<a><!DOCTYPE a></a>`),
+   sf reports "org.xml.sax.SAXException: Scanner State 24 not Recognized "
+   without a position, the message of the default case of the scanner
+   state switch of the JDK's Xerces (`XMLDocumentFragmentScannerImpl`);
+   the port reports "The content of elements must consist of well-formed
+   character data or markup." at the `<!`. For an empty prefixed
+   namespace binding (`xmlns:p=""`), sf's message names the attribute
+   `"prefix="xmlns",localpart="p",rawname="xmlns:p""`: the JDK's
+   `XMLNSDocumentScannerImpl.scanAttribute` passes the attribute's `QName`
+   object, whose `toString` is that text, to the message
+   `EmptyPrefixedAttName`; the port names it `"xmlns:p"`. Both causes are
+   read from the messages; the JDK's sources were not at hand. Test:
+   `TestParse_builds_the_trees_of_pmd` (`doctypeInContent`,
+   `emptyPrefixedNs`).
+
+### Other differences
+
+- Java is not run. `java_command` must be a command name or an absolute
+  path, as upstream checks before it runs the command; the command is not
+  run, so a missing command or an old Java is not reported, and the
+  resolved `java_command` is the configured value or null where upstream
+  gives the command it found. `java_classpath_entries` is validated as
+  upstream validates it and not used. The descriptions of both fields say
+  so (`code-analyzer config` shows them).
+- `custom_rulesets` is validated and resolved as upstream does, but a
+  describe or run of a workspace with files of a rule language fails with
+  "This version of the pmd engine cannot load custom rulesets yet ...",
+  so that the user's rules are not left out without notice.
+- The Fine logs of upstream's java commands (command line, arguments,
+  durations, `[JAVA StdOut]` lines) are not emitted; a Fine log names the
+  number of files of each language run.
+- Processing errors come in the order of the files; upstream's order is
+  the order in which PMD's threads finish. The lists of expected tokens in
+  syntax errors come from apexfmt's grammar (see "Apex syntax tree").
+- Languages whose selected rules are all not ported do not count in the
+  progress of a run.
+- The XML parser differs from Xerces for documents of XML 1.1, entities
+  whose replacement text has markup, `<?xml?>` and attribute defaults of
+  the internal subset (see "XML tree").
+- `MessageFormat` arguments are strings; a format type such as
+  `{0,number}` is ignored. The image of a node is taken as missing when it
+  is empty (PMD distinguishes an empty image from none).
+
+### Tests
+
+- `plugin_test.go`: `plugin.test.ts` for the pmd engine, without the Java
+  discovery and version tests.
+- `engine_test.go`: `pmd-engine.test.ts` and `pmd-rule-mappings.test.ts`.
+  The describe tests compare with upstream's goldfiles
+  (`testdata/pmdGoldfiles`). Run tests that select rules that are not
+  ported select ported Apex rules instead and check the warning; the
+  custom ruleset and classpath tests check the error the port reports.
+- `run_test.go`: a run of eight rules on `testdata/runWorkspace` compared
+  with sf's results (`testdata/sf_run_runWorkspace.json`, captured with
+  code-analyzer 5.16.0): `NOPMD` comments in several forms,
+  `@SuppressWarnings` on methods and classes with several values, a byte
+  order mark with CRLF line endings and characters outside the BMP,
+  triggers, an upper case extension; the two upstream bugs; processing
+  errors; rule properties; ordering; description clipping; progress with
+  cached rules.
+- `messageformat_test.go`: `MessageFormat` cases and `${name}`.
+- `apex/xpath_test.go`: the 17 rules on their 100 PMD rule tests, read from
+  `rulesets/category/apex`.
+- `xml_test.go`: a run of the 15 XML rules on `testdata/xmlWorkspace`
+  compared with sf's violations and processing errors
+  (`testdata/sf_run_xmlWorkspace.json`, captured with code-analyzer
+  5.16.0); the workspace has a file for each rule, Salesforce metadata
+  with and without the metadata namespace, custom objects, custom
+  metadata types and custom settings for ProtectSensitiveData, comments,
+  processing instructions, CDATA sections, a document type with an
+  entity, a byte order mark with CRLF line endings, and 22 malformed
+  files; bugs 3 and 4. ProtectSensitiveData's cases (upstream has no test
+  for it: its `ProtectSensitiveDataTest` is empty) and a malformed field
+  file.
+- `xml/tree_test.go`, `xml/rules_test.go`: see "XML tree".
+
+`testdata/samplePmdWorkspace`, `samplePmdWorkspaceFor_W-18808343`,
+`pmdGoldfiles` and `custom rules` are copied from
+`packages/code-analyzer-pmd-engine/test/test-data` of code-analyzer-core
+at `e2ac4f9` (BSD-3-Clause). `xml/testdata/rules` holds PMD's rule tests
+of `MissingEncoding` and `MistypedCDATASection` (BSD-style) and the 12
+XML rule tests of `pmd-rules` at `e2ac4f9` (BSD-3-Clause);
+`xml/testdata/ast` holds PMD's XML parser test files. The files of
+`testdata/xmlWorkspace` and `xml/testdata/trees` are self-written; the
+`.pmd.txt` files are PMD's output for them.
+
+### Parity
+
+`sf code-analyzer` 5.16.0 (sf 2.138.6, Java 11) and the port under
+`force --sf`:
+
+| Comparison | Result |
+|---|---|
+| `rules -r pmd` without a workspace (`--view detail` and JSON) | identical, 134 rules |
+| `rules -r pmd -w .` on declarative-lookup-rollup-summaries and Nonprofit-Success-Pack (JSON) | identical, 134 rules each |
+| `compare.sh` of sf-plugin-use-example with the 17 rules: `rules`, `rules --view detail`, `run` (table, detail, threshold), JSON, CSV and SARIF results | identical, 5 violations; `config` differs in the descriptions of `java_command` and `java_classpath_entries` |
+| `run` of the 17 rules on declarative-lookup-rollup-summaries | 1142 violations; every field equal except the messages of bug 1; locations in the same order |
+| `run` of the 17 rules on Nonprofit-Success-Pack | 3492 violations, as above; 4 processing errors for the same files, with the token lists of apexfmt's grammar |
+| configuration errors (unknown key, bad `rule_languages`, duplicate or malformed extensions, bad classpath entries, relative `java_command`) | identical messages |
+| `compare.sh` with `-r pmd:XML` (the 15 XML rules) on sf-plugin-use-example (`--workspace force-app`): `rules`, `rules --view detail`, `config`, `run` (table, detail, threshold), JSON, CSV and SARIF results | identical, 7 violations; `config` differs as above, and the output of `run` with result files names each tool's own output folder |
+| as above on declarative-lookup-rollup-summaries (`--workspace .`) | identical, 3 violations; sf's standard error also has Node.js's `ESLintIgnoreWarning` for the project's `.eslintignore` |
+| as above on Nonprofit-Success-Pack (`--workspace .`, 9766 XML files) | identical, 37 violations |
+| as above on `testdata/xmlWorkspace` | 37 violations where sf reports 33 and 23 processing errors where sf reports 22: bug 3 (one violation instead of a processing error, two end columns) and bug 4 (three violations); every other field and the order identical. The processing errors are the same 22 messages; their order on standard error differs (see "Other differences") |
+| `run -r pmd:XML` on 95 of the documents of `xml/testdata/trees` | violations identical except for bug 3 (4 files) and `version11ctrl.xml` (XML 1.1, see "XML tree"); processing errors as described under "XML tree" |
+
+The runs took 8.2 s and 10.1 s with sf and 3.3 s and 3.6 s with the port
+(i7-14700HX). The run of the XML rules on Nonprofit-Success-Pack took
+14.3 s with sf and 2.5 s with the port.

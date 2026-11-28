@@ -64,10 +64,10 @@ type pmdXPathRule struct {
 }
 
 // loadXPathRules reads the XPath rules of PMD 7.26.0's Apex rulesets
-// (testdata/xpath/rulesets, copied from pmd-apex/src/main/resources/category/apex).
+// (the category rulesets of pmd-apex in ../rulesets/category/apex).
 func loadXPathRules(t *testing.T) []pmdXPathRule {
 	t.Helper()
-	files, err := filepath.Glob("testdata/xpath/rulesets/*.xml")
+	files, err := filepath.Glob("../rulesets/category/apex/*.xml")
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -1,6 +1,9 @@
-// Package pmd is the port of code-analyzer-pmd-engine 0.46.0.  It holds the
-// AST dump of PmdEngine.generateAst; the trees themselves are in the
-// language packages (engines/pmd/apex).
+// Package pmd is the port of the pmd engine of code-analyzer-pmd-engine
+// 0.46.0: its configuration, the rules of PMD 7.26.0 and of the AppExchange
+// rulesets it describes, the runs of the rules that are ported to Go, and
+// the AST dump of PmdEngine.generateAst.  The trees are built in the
+// language packages (engines/pmd/apex, engines/pmd/xml) and XPath rules
+// are evaluated by engines/pmd/xpath.
 package pmd
 
 import (
@@ -11,7 +14,6 @@ import (
 	"unicode/utf8"
 
 	"github.com/ForceCLI/code-analyzer-plugin/engines/pmd/apex"
-	"github.com/ForceCLI/code-analyzer-plugin/engines/pmd/apex/summit"
 )
 
 // UnsupportedLanguageError is returned by GenerateAST for a language whose
@@ -31,7 +33,7 @@ func (e *UnsupportedLanguageError) Error() string {
 // the file; it is read as UTF-8, as the engine asks.  apex.DumpXML writes
 // the text PMD renders for the tree.
 //
-// The port builds only PMD's Apex tree.  For the other languages the error
+// The port dumps only PMD's Apex tree.  For the other languages the error
 // is an *UnsupportedLanguageError.  Upstream 5.16.0 fails for html, xml and
 // javascript for reasons that are bugs (see PORT_NOTES.md); the port does
 // not reproduce those errors.
@@ -44,11 +46,7 @@ func GenerateAST(language, file string) (*apex.Node, error) {
 	case "apex":
 		root, err := apex.Parse(decodeUTF8(data), file)
 		if err != nil {
-			var parseErr *summit.ParseError
-			if errors.As(err, &parseErr) {
-				return nil, fmt.Errorf("Parse exception: com.google.summit.SummitAST$ParseException: %s", parseErr.Error())
-			}
-			return nil, err
+			return nil, errors.New(apexParseErrorMessage(err))
 		}
 		return root, nil
 	case "visualforce":
@@ -56,7 +54,7 @@ func GenerateAST(language, file string) (*apex.Node, error) {
 	case "html":
 		return nil, unsupported(language, "HTML", "it does not build PMD's HTML tree yet")
 	case "xml":
-		return nil, unsupported(language, "XML", "it does not build PMD's XML tree yet")
+		return nil, unsupported(language, "XML", "it does not render PMD's XML tree yet")
 	case "javascript":
 		return nil, unsupported(language, "JavaScript", "it does not build PMD's JavaScript tree yet")
 	}
