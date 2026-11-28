@@ -323,16 +323,20 @@ files in `apex/testdata/xpath/` from
 code-analyzer-pmd-engine 0.46.0, which `sf code-analyzer ast-dump` calls.
 Upstream runs the `ast-dump` command of the PMD wrapper jar
 (`PmdAstDumper.java`): it looks the language up in PMD's registry and runs
-PMD's `TreeExporter` with the XML renderer. What that produces in 5.16.0,
-and what the port returns:
+PMD's `TreeExporter` with the XML renderer. The port builds PMD's tree for
+Apex only:
 
-| Language | PMD 7.26.0 in code-analyzer 5.16.0 | Port |
+| Language | Upstream 5.16.0 | Port |
 |---|---|---|
 | `apex` | the tree | `*apex.Node`; `apex.DumpXML` writes PMD's text |
 | `visualforce` | the tree | `*UnsupportedLanguageError`: the port has no parser that builds PMD's Visualforce tree |
-| `javascript` | `Language not supported: javascript`: PMD's id for the language is `ecmascript` | the same error |
-| `html` | `#document is not a valid XML name`: `XmlTreeRenderer` rejects the name of the root node, whatever the file holds | the same error |
-| `xml` | `XmlEncoding is not a valid XML name`: the renderer rejects names that start with `xml`, and the root node has the attribute `XmlEncoding`. A file that is not well-formed fails before, with `Parse exception: org.xml.sax.SAXParseException; ...` | the same error for well-formed files; for the others `Parse exception: XML syntax error ...` with the port's wording |
+| `html` | always fails (bug 2 below) | `*UnsupportedLanguageError`: the port does not build PMD's HTML tree yet |
+| `xml` | always fails (bug 3 below) | `*UnsupportedLanguageError`: the port does not build PMD's XML tree yet |
+| `javascript` | always fails (bug 4 below) | `*UnsupportedLanguageError`: the port does not build PMD's JavaScript tree yet |
+
+The command reports an `*UnsupportedLanguageError` with its message alone,
+for example "This port of Code Analyzer cannot dump the AST of XML files:
+it does not build PMD's XML tree yet.", and exit status 1.
 
 The file is read as Java's UTF-8 decoder reads it (`decodeUTF8`): each
 ill-formed byte sequence becomes one U+FFFD, where Go's conversion to runes
@@ -348,14 +352,79 @@ for each syntax error. The line, column and offending token match PMD;
 the lists of expected tokens come from apexfmt's grammar, whose token
 names and token order differ from apex-parser's.
 
-The XML well-formedness check (`checkWellFormedXML`) uses `encoding/xml`
-plus the checks it does not make: one root element, no text after it,
-bound namespace prefixes (the JDK parser is namespace aware), no repeated
-attribute, the XML declaration first, and the general entities of the
-internal DTD subset. Seventeen files that the JDK parser accepts or rejects
-were checked against `sf code-analyzer ast-dump`; the port classifies them
-the same way.
+### Upstream bugs
+
+The port does not reproduce these failures of `sf code-analyzer ast-dump`
+5.16.0. The captures of sf in `cmd/testdata/astdump` (`html`,
+`xml-language`, `javascript`, `javascript-json-flag`) record upstream's
+output; the `.port.*` files next to them hold the port's.
+
+1. **The json format fails for deeply nested trees.** Upstream prints
+   "Maximum nested tags exceeded" (exit 1) when PMD's XML has an element
+   with children more than 100 elements deep, for example an Apex method
+   with 96 nested blocks; the xml format of the same file works. Cause:
+   `AstDumpAction.parseAstXmlToNodes` (code-analyzer
+   `src/lib/actions/AstDumpAction.ts`, the `new XMLParser({...})` call)
+   reads PMD's XML with fast-xml-parser 5.10.1 without setting
+   `maxNestedTags`, whose default is 100
+   (`src/xmlparser/OptionsBuilder.js`; the check is in
+   `src/xmlparser/OrderedObjParser.js`). Two NPSP test classes,
+   `ADDR_Cicero_TEST.cls` and `ADDR_MockGoogleGeoAPIResponse_TEST.cls`,
+   hit it. The port writes the JSON at any depth.
+2. **HTML always fails.** Upstream prints "Failed to parse AST: #document
+   is not a valid XML name" for every HTML file. Cause: the root node of
+   PMD's HTML tree is named after jsoup's node name, `#document`
+   (`pmd-html/.../ast/AbstractHtmlNode.java`, `getXPathNodeName`), and
+   PMD's `XmlTreeRenderer` (`pmd-core/.../util/treeexport/XmlTreeRenderer.java`,
+   `checkValidName`) rejects names that are not valid XML names. The
+   wrapper always selects that renderer (`PmdAstDumper.java`,
+   `config.setFormat("xml")`). The port reports that it cannot dump HTML
+   files yet.
+3. **XML always fails.** Upstream prints "Failed to parse AST: XmlEncoding
+   is not a valid XML name" for every well-formed XML file, and the JDK
+   parser's `SAXParseException` for the others. Cause: the root node of
+   PMD's XML tree has the attributes `XmlEncoding`, `XmlStandalone` and
+   `XmlVersion` (`pmd-xml/.../ast/internal/XmlParserImpl.java`, the
+   getters of the root node), and `XmlTreeRenderer.checkValidName` also
+   rejects names that start with `xml` in any case (`isReservedXmlName`).
+   The port reports that it cannot dump XML files yet, for well-formed and
+   malformed files alike.
+4. **JavaScript always fails.** Upstream prints "Failed to parse AST:
+   Language not supported: javascript". Cause: the command offers
+   `javascript` (`src/commands/code-analyzer/ast-dump.ts`, the `language`
+   flag's options) and `AstDumpAction` passes it to `generateAst`
+   unchanged; `PmdEngine.generateAst` (`src/pmd-engine.ts`) hands it to
+   the wrapper without the conversion `toPmdLanguageId` makes for rule
+   runs, and `PmdAstDumper.java` calls
+   `LanguageRegistry.PMD.getLanguageById("javascript")`, which returns
+   null because PMD's id is `ecmascript`
+   (`pmd-javascript/.../ecmascript/EcmascriptLanguageModule.java`). The
+   port reports that it cannot dump JavaScript files yet.
+
+The code-analyzer files are at tag v5.16.0 of forcedotcom/code-analyzer,
+the engine files at the 0.46.0 release of forcedotcom/code-analyzer-core,
+and the PMD files at `pmd_releases/7.26.0`.
 
 ### Parity
 
-PARITY_PLACEHOLDER
+`sf code-analyzer ast-dump --file <file> --format xml|json` (sf 2.138.6,
+code-analyzer 5.16.0, Java 11) and the port's command were run on every
+`.cls` and `.trigger` file of three corpora; stdout, stderr and the exit
+status were compared. A file counts once for each format; counts are
+xml / json.
+
+| Corpus | Files | Identical | Identical except MapEntryNode hash codes | Both fail, same message | Both fail, expected tokens differ | Only the port fails | Only sf fails |
+|---|---|---|---|---|---|---|---|
+| this repository's testdata (all but `engines/eslint`) | 228 | 203 / 203 | 2 / 2 | 2 / 2 | 20 / 20 | 1 / 1 | 0 / 0 |
+| declarative-lookup-rollup-summaries (all but `.sfdx`) | 156 | 140 / 140 | 16 / 16 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| Nonprofit-Success-Pack | 1102 | 980 / 978 | 118 / 118 | 3 / 3 | 1 / 1 | 0 / 0 | 0 / 2 |
+
+The files both reject are not Apex (sample workspace files and anonymous
+Apex scripts). The file only the port rejects is
+`apex/testdata/rejected/pmd_ConvertCurrencyInSoqlAndSosl.cls` (see
+"Remaining differences" above). The two files only sf rejects in the json
+format are those of bug 1; their xml dumps are identical.
+
+`--output-file` (xml and json) and `--json` were compared on 25 of these
+files: the written files, stdout, stderr and exit status are identical,
+except for MapEntryNode hash codes in two files.

@@ -32,7 +32,7 @@ Port of the command layer of `sf code-analyzer` 5.16.0 (`src/commands`, `src/lib
 - [x] `code-analyzer run`
 - [x] `code-analyzer rules`
 - [x] `code-analyzer config`
-- [x] `code-analyzer ast-dump`: Apex trees; Visualforce reported as not ported; the errors upstream reports for HTML, XML and JavaScript
+- [x] `code-analyzer ast-dump`: Apex trees; Visualforce, HTML, XML and JavaScript reported as not ported (upstream's failures for HTML, XML, JavaScript and deep json trees are bugs and are not reproduced)
 - [x] Manifest, `main.go`, engine wiring, ApexGuru org provider
 
 ## Tests
@@ -47,4 +47,4 @@ Port of the command layer of `sf code-analyzer` 5.16.0 (`src/commands`, `src/lib
 - [x] Action spinner (simple and animated)
 - [x] Message loader and util.format (testdata/messages)
 - [x] End-to-end build and run with the regex engine, and ast-dump
-- [x] ast-dump: `ast-dump.test.ts` and `AstDumpAction.test.ts` transcribed (`astdump_test.go`), golden tests against 37 sf captures (`testdata/astdump`), help goldens
+- [x] ast-dump: `ast-dump.test.ts` and `AstDumpAction.test.ts` transcribed (`astdump_test.go`), golden tests against 37 sf captures (`testdata/astdump`, with `.port.*` expectations where upstream has a bug), help goldens

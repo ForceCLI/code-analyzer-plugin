@@ -4,12 +4,9 @@
 package pmd
 
 import (
-	"encoding/xml"
 	"errors"
 	"fmt"
-	"io"
 	"os"
-	"regexp"
 	"strings"
 	"unicode/utf8"
 
@@ -31,28 +28,21 @@ func (e *UnsupportedLanguageError) Error() string {
 // GenerateAST returns the tree that PmdEngine.generateAst renders for a
 // file: PMD 7.26.0's TreeExporter with the XML renderer, called by the
 // "ast-dump" command of the PMD wrapper jar.  file is the absolute path of
-// the file; it is read as UTF-8, as the engine asks.
+// the file; it is read as UTF-8, as the engine asks.  apex.DumpXML writes
+// the text PMD renders for the tree.
 //
-// For Apex the result is the tree; apex.DumpXML writes the text PMD
-// renders.  For the other languages PMD 7.26.0 produces no tree in
-// code-analyzer 5.16.0, and the error has the message PMD reports:
-//   - javascript: PMD's language id is "ecmascript", so the wrapper's
-//     language lookup fails;
-//   - html: the renderer rejects the name "#document" of the root node;
-//   - xml: the renderer rejects the attribute name "XmlEncoding" of the
-//     root node, because names that start with "xml" are reserved.  A file
-//     that is not well-formed XML fails earlier, in the XML parser.
-//
-// Visualforce is not ported: the error is an *UnsupportedLanguageError.
+// The port builds only PMD's Apex tree.  For the other languages the error
+// is an *UnsupportedLanguageError.  Upstream 5.16.0 fails for html, xml and
+// javascript for reasons that are bugs (see PORT_NOTES.md); the port does
+// not reproduce those errors.
 func GenerateAST(language, file string) (*apex.Node, error) {
 	data, err := os.ReadFile(file)
 	if err != nil {
 		return nil, err
 	}
-	text := decodeUTF8(data)
 	switch language {
 	case "apex":
-		root, err := apex.Parse(text, file)
+		root, err := apex.Parse(decodeUTF8(data), file)
 		if err != nil {
 			var parseErr *summit.ParseError
 			if errors.As(err, &parseErr) {
@@ -62,20 +52,22 @@ func GenerateAST(language, file string) (*apex.Node, error) {
 		}
 		return root, nil
 	case "visualforce":
-		return nil, &UnsupportedLanguageError{
-			Language: language,
-			Reason:   "This port of Code Analyzer cannot dump the AST of Visualforce files: it has no parser that builds PMD's Visualforce tree.",
-		}
+		return nil, unsupported(language, "Visualforce", "it has no parser that builds PMD's Visualforce tree")
 	case "html":
-		return nil, errors.New("#document is not a valid XML name")
+		return nil, unsupported(language, "HTML", "it does not build PMD's HTML tree yet")
 	case "xml":
-		// PMD removes a byte order mark when it reads a file.
-		if err := checkWellFormedXML(strings.TrimPrefix(text, "\ufeff")); err != nil {
-			return nil, fmt.Errorf("Parse exception: %s", err.Error())
-		}
-		return nil, errors.New("XmlEncoding is not a valid XML name")
+		return nil, unsupported(language, "XML", "it does not build PMD's XML tree yet")
+	case "javascript":
+		return nil, unsupported(language, "JavaScript", "it does not build PMD's JavaScript tree yet")
 	}
 	return nil, fmt.Errorf("Language not supported: %s", language)
+}
+
+func unsupported(language, name, reason string) *UnsupportedLanguageError {
+	return &UnsupportedLanguageError{
+		Language: language,
+		Reason:   "This port of Code Analyzer cannot dump the AST of " + name + " files: " + reason + ".",
+	}
 }
 
 // decodeUTF8 decodes bytes as Java's UTF-8 decoder does when it replaces
@@ -135,117 +127,4 @@ func maximalSubpart(data []byte) int {
 		low, high = 0x80, 0xbf
 	}
 	return n
-}
-
-// checkWellFormedXML reports whether PMD's XML parser, the JDK's parser
-// with namespaces on and DTD loading off, would parse the text.  The checks
-// are those encoding/xml makes (syntax, characters, entities) and those it
-// leaves out: one root element, no text after it, matching end tags, bound
-// namespace prefixes, no repeated attribute, the XML declaration first,
-// and the entities declared in the internal DTD subset.  The messages are
-// the port's, not those of the JDK's parser.  As in PMD, the encoding the
-// XML declaration names is not used: the text was already decoded as
-// UTF-8.
-func checkWellFormedXML(text string) error {
-	decoder := xml.NewDecoder(strings.NewReader(text))
-	decoder.Strict = true
-	decoder.CharsetReader = func(_ string, input io.Reader) (io.Reader, error) { return input, nil }
-	decoder.Entity = map[string]string{}
-	fail := func(format string, args ...any) error {
-		line, _ := decoder.InputPos()
-		return fmt.Errorf("XML syntax error on line %d: %s", line, fmt.Sprintf(format, args...))
-	}
-	type element struct {
-		name     xml.Name
-		prefixes map[string]bool
-	}
-	var open []element
-	bound := func(prefix string) bool {
-		if prefix == "" || prefix == "xml" || prefix == "xmlns" {
-			return true
-		}
-		for i := len(open) - 1; i >= 0; i-- {
-			if open[i].prefixes[prefix] {
-				return true
-			}
-		}
-		return false
-	}
-	roots := 0
-	for {
-		offset := decoder.InputOffset()
-		token, err := decoder.RawToken()
-		if err == io.EOF {
-			break
-		}
-		if err != nil {
-			return err
-		}
-		switch t := token.(type) {
-		case xml.ProcInst:
-			if strings.EqualFold(t.Target, "xml") && offset != 0 {
-				return fail("the XML declaration is not at the start of the document")
-			}
-		case xml.Directive:
-			for _, m := range internalEntity.FindAllStringSubmatch(string(t), -1) {
-				if _, ok := decoder.Entity[m[1]]; !ok {
-					decoder.Entity[m[1]] = m[2][1 : len(m[2])-1]
-				}
-			}
-		case xml.StartElement:
-			if len(open) == 0 {
-				roots++
-				if roots > 1 {
-					return fail("more than one root element")
-				}
-			}
-			e := element{name: t.Name, prefixes: map[string]bool{}}
-			seen := map[xml.Name]bool{}
-			for _, a := range t.Attr {
-				if seen[a.Name] {
-					return fail("attribute %s repeated", qualifiedName(a.Name))
-				}
-				seen[a.Name] = true
-				if a.Name.Space == "xmlns" {
-					e.prefixes[a.Name.Local] = true
-				}
-			}
-			open = append(open, e)
-			if !bound(t.Name.Space) {
-				return fail("prefix %s of element %s is not bound", t.Name.Space, qualifiedName(t.Name))
-			}
-			for _, a := range t.Attr {
-				if !bound(a.Name.Space) {
-					return fail("prefix %s of attribute %s is not bound", a.Name.Space, qualifiedName(a.Name))
-				}
-			}
-		case xml.EndElement:
-			if len(open) == 0 || open[len(open)-1].name != t.Name {
-				return fail("unexpected end element </%s>", qualifiedName(t.Name))
-			}
-			open = open[:len(open)-1]
-		case xml.CharData:
-			if len(open) == 0 && strings.TrimSpace(string(t)) != "" {
-				return fail("text outside the root element")
-			}
-		}
-	}
-	if len(open) > 0 {
-		return fail("element <%s> is not closed", qualifiedName(open[len(open)-1].name))
-	}
-	if roots == 0 {
-		return fail("no root element")
-	}
-	return nil
-}
-
-// internalEntity matches a general entity declaration with a literal value
-// in a DOCTYPE directive.
-var internalEntity = regexp.MustCompile(`<!ENTITY\s+([^\s%]\S*)\s+("[^"]*"|'[^']*')\s*>`)
-
-func qualifiedName(name xml.Name) string {
-	if name.Space == "" {
-		return name.Local
-	}
-	return name.Space + ":" + name.Local
 }

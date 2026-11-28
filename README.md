@@ -43,15 +43,17 @@ A selector that names an engine that is not present selects no rules, as in upst
 
 ## ast-dump
 
-`sf code-analyzer ast-dump --file <file> [--language apex|visualforce|html|xml|javascript] [--format xml|json] [--output-file <file>] [--json]` has the flags, messages, outputs and exit statuses of Code Analyzer 5.16.0. Upstream runs PMD 7.26.0 in Java; the port builds PMD's Apex tree in Go (`engines/pmd/apex`), and its XML and JSON outputs are byte-identical to upstream's for the Apex files compared (see [engines/pmd/PORT_NOTES.md](engines/pmd/PORT_NOTES.md)). By language:
+`sf code-analyzer ast-dump --file <file> [--language apex|visualforce|html|xml|javascript] [--format xml|json] [--output-file <file>] [--json]` has the flags, messages, outputs and exit statuses of Code Analyzer 5.16.0, except where upstream has a bug (below). Upstream runs PMD 7.26.0 in Java; the port builds PMD's Apex tree in Go (`engines/pmd/apex`). Its XML and JSON outputs were byte-identical to upstream's for 1323 of 1486 Apex files of three corpora, and 136 more differ only in the JVM hash codes that PMD writes into `MapEntryNode/@Image` (see [engines/pmd/PORT_NOTES.md](engines/pmd/PORT_NOTES.md)). By language:
 
 | `--language` | Upstream 5.16.0 | Port |
 |---|---|---|
 | `apex` (the default) | the tree | the same tree |
 | `visualforce` | the tree | error: the port has no parser that builds PMD's Visualforce tree |
-| `javascript` | always fails: "Failed to parse AST: Language not supported: javascript" (PMD's language id is `ecmascript`) | the same error |
-| `html` | always fails: "Failed to parse AST: #document is not a valid XML name" (PMD's XML renderer rejects the name of the root node) | the same error |
-| `xml` | fails: "Failed to parse AST: XmlEncoding is not a valid XML name" for well-formed XML (the renderer rejects attribute names that start with "xml"), or the XML parser's error | the same error for well-formed XML; for other files the parser error has the port's wording |
+| `html` | always fails: "#document is not a valid XML name" | error: the port does not build PMD's HTML tree yet |
+| `xml` | always fails: "XmlEncoding is not a valid XML name", or the XML parser's error | error: the port does not build PMD's XML tree yet |
+| `javascript` | always fails: "Language not supported: javascript" | error: the port does not build PMD's JavaScript tree yet |
+
+The errors exit with status 1 and produce no tree. Upstream's failures for `html`, `xml` and `javascript` are bugs, which the port does not reproduce; so is upstream's "Maximum nested tags exceeded" for the json format of a tree more than 100 elements deep, which the port dumps. engines/pmd/PORT_NOTES.md ("Upstream bugs") describes their causes.
 
 The language is never detected from the file extension, because `--language` defaults to `apex`, as in upstream.
 
@@ -65,6 +67,7 @@ The language is never detected from the file extension, because `--language` def
 - Error violations for an engine that failed carry the error message without a JavaScript stack trace.
 - Messages for malformed JSON or YAML configuration files come from Go's parsers after the same prefix as upstream.
 - Telemetry is not sent.
+- `ast-dump` does not reproduce four upstream bugs: the json format fails for trees more than 100 elements deep, and every HTML, XML and JavaScript file fails. The port dumps deep trees, and for HTML, XML and JavaScript it reports that it cannot dump the language yet.
 - `ast-dump`: for an Apex file that does not parse, the error has PMD's wording, file, and the line, column and offending token of each syntax error, but the lists of expected tokens come from apexfmt's grammar and differ from those of apex-parser. The `--json` error envelope has no `stack` and `cause` fields, which hold JavaScript stack traces in sf.
 - Help is printed without the colors of sf's theme file. The confirmation prompt of `config --output-file` for an existing file is a plain `(y/N)` question.
 

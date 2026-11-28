@@ -542,6 +542,11 @@ var cliAstDumpCaptureFiles = []string{
 // replaced by /capture/astdump, and the "stack" and "cause" fields, which
 // hold JavaScript stack traces, were removed from the --json envelopes.
 // Each line of cases.txt is name|environment|arguments.
+//
+// For a case where sf shows an upstream bug that the port does not
+// reproduce, <case>.port.out, .port.err and .port.code hold the port's
+// expected output, and the sf capture is kept as the record of upstream's
+// behavior (see "Upstream bugs" in engines/pmd/PORT_NOTES.md).
 func TestAstDumpMatchesSf(t *testing.T) {
 	golden := filepath.Join(cliTestdataDir, "..", "astdump")
 	data, err := os.ReadFile(filepath.Join(golden, "cases.txt"))
@@ -572,9 +577,14 @@ func TestAstDumpMatchesSf(t *testing.T) {
 			}
 			r := cliRunWith(t, cliEnvironment(vars...), append([]string{"code-analyzer", "ast-dump"}, args...)...)
 			normalize := func(s string) string { return strings.ReplaceAll(s, dir, cliAstDumpCaptureFolder) }
-			wantOut, _ := read(name + ".out")
-			wantErr, _ := read(name + ".err")
-			wantCode, _ := read(name + ".code")
+			expected := func(ext string) string {
+				if port, ok := read(name + ".port." + ext); ok {
+					return port
+				}
+				captured, _ := read(name + "." + ext)
+				return captured
+			}
+			wantOut, wantErr, wantCode := expected("out"), expected("err"), expected("code")
 			if code, _ := strconv.Atoi(strings.TrimSpace(wantCode)); r.code != code {
 				t.Errorf("exit code %d, want %d", r.code, code)
 			}
@@ -651,6 +661,30 @@ func TestAstDumpMatchesApexTestdata(t *testing.T) {
 		}
 		if got := strings.ReplaceAll(output.Content, source, "FILE") + "\n"; got != string(want) {
 			t.Errorf("%s: JSON differs at %s", filepath.Base(source), cliHelpDiff(string(want), got))
+		}
+	}
+}
+
+// TestAstDumpJSONAnyDepth checks that the json format works for deeply
+// nested trees.  Upstream fails from 96 nested blocks on with "Maximum
+// nested tags exceeded", a limit of fast-xml-parser that the port does not
+// reproduce (see engines/pmd/PORT_NOTES.md).
+func TestAstDumpJSONAnyDepth(t *testing.T) {
+	dir := t.TempDir()
+	nested := func(n int) string {
+		return "public class D { void m() " + strings.Repeat("{", n) + " i = 1; " + strings.Repeat("}", n) + " }\n"
+	}
+	for _, n := range []int{95, 96, 300} {
+		name := "D" + strconv.Itoa(n) + ".cls"
+		cliWriteFiles(t, dir, name, nested(n))
+		output, err := executeAstDump(context.Background(), AstDumpInput{File: filepath.Join(dir, name), Language: "apex", Format: "json"})
+		if err != nil {
+			t.Errorf("%d blocks: %v", n, err)
+			continue
+		}
+		parsed := cliParseAstJSON(t, output.Content)
+		if parsed.Status != "success" || len(parsed.Nodes) != parsed.TotalNodes {
+			t.Errorf("%d blocks: %d nodes, totalNodes %d", n, len(parsed.Nodes), parsed.TotalNodes)
 		}
 	}
 }
