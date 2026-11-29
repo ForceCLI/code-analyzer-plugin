@@ -27,6 +27,9 @@ type builder struct {
 	// commentNext is the index of the next comment not yet handed to a
 	// statement list.
 	commentNext int
+	// jsdocNext is the index of the first comment that Rhino's parser
+	// has not scanned at the last getAndResetJsDoc (jsdoc.go).
+	jsdocNext int
 }
 
 func newBuilder(text string, prog *ast.Program, opts Options) *builder {
@@ -422,6 +425,7 @@ func (b *builder) statement(s ast.Node, kind listKind) *Node {
 	switch s := s.(type) {
 	case *ast.ExpressionStatement:
 		e := b.expr(s.Expression, 0)
+		b.semicolonJSDoc(e, s.Expression)
 		n := &Node{Kind: "ExpressionStatement", Pos: e.Pos, End: e.End}
 		if b.functionDepth == 0 {
 			n.flags |= flagResult
@@ -438,6 +442,7 @@ func (b *builder) statement(s ast.Node, kind listKind) *Node {
 		n := &Node{Kind: "ReturnStatement", Pos: start(s), End: start(s) + len("return")}
 		if s.Argument != nil {
 			a := b.expr(s.Argument, 0)
+			b.semicolonJSDoc(a, s.Argument)
 			n.add(a)
 			n.End = a.End
 			n.flags |= flagResult
@@ -445,6 +450,7 @@ func (b *builder) statement(s ast.Node, kind listKind) *Node {
 		return b.semicolon(n, s)
 	case *ast.ThrowStatement:
 		a := b.expr(s.Argument, 0)
+		b.semicolonJSDoc(a, s.Argument)
 		n := &Node{Kind: "ThrowStatement", Pos: start(s), End: a.End}
 		if b.quirks {
 			// ThrowStatement(pos, expr) takes the expression's length.
@@ -528,6 +534,7 @@ func (b *builder) statement(s ast.Node, kind listKind) *Node {
 		return n
 	case *ast.WithStatement:
 		n := &Node{Kind: "WithStatement", Pos: start(s)}
+		b.setJSDoc(n, start(s)+len("with"))
 		n.add(b.expr(s.Object, 1))
 		body := b.statement(s.Body, listBlock)
 		n.add(body)
@@ -548,6 +555,7 @@ func (b *builder) statement(s ast.Node, kind listKind) *Node {
 			return b.class(d, d.ID, d.SuperClass, d.Body, d.Decorators, true)
 		}
 		e := b.expr(s.Declaration, 0)
+		b.semicolonJSDoc(e, s.Declaration)
 		n := &Node{Kind: "ExpressionStatement", Pos: start(s), End: e.End}
 		if b.functionDepth == 0 {
 			n.flags |= flagResult
@@ -590,6 +598,13 @@ func (b *builder) varDecl(s *ast.VariableDeclaration) *Node {
 		n.flags |= flagVar
 	}
 	n.End = n.Pos + utf16Len(s.Kind)
+	if s.Kind == "let" {
+		// The let statement peeks the token after "let" before
+		// variables() starts.
+		b.setJSDoc(n, b.peekFrontier(n.End))
+	} else {
+		b.setJSDoc(n, n.End)
+	}
 	for _, d := range s.Declarations {
 		d := d.(*ast.VariableDeclarator)
 		vi := &Node{Kind: "VariableInitializer"}
@@ -612,8 +627,10 @@ func (b *builder) varDecl(s *ast.VariableDeclaration) *Node {
 		if target.Kind != "Name" {
 			vi.flags |= flagDestructuring
 		}
+		b.setJSDoc(vi, end(d.ID))
 		if d.Init != nil {
 			init := b.expr(d.Init, 0)
+			b.semicolonJSDoc(init, d.Init)
 			vi.add(init)
 			vi.End = init.End
 		}
@@ -655,7 +672,9 @@ func (b *builder) forLoop(s *ast.ForStatement) *Node {
 		if v, ok := s.Init.(*ast.VariableDeclaration); ok {
 			n.add(b.varDecl(v))
 		} else {
-			n.add(b.expr(s.Init, 0))
+			init := b.expr(s.Init, 0)
+			b.semicolonJSDoc(init, s.Init)
+			n.add(init)
 		}
 	}
 	semi1, _ := b.punctFrom(semi1Pos, ";")
@@ -664,7 +683,9 @@ func (b *builder) forLoop(s *ast.ForStatement) *Node {
 	}
 	semi2Pos := semi1.Range[1]
 	if s.Test != nil {
-		n.add(b.expr(s.Test, 0))
+		test := b.expr(s.Test, 0)
+		b.semicolonJSDoc(test, s.Test)
+		n.add(test)
 		semi2Pos = end(s.Test)
 	}
 	semi2, _ := b.punctFrom(semi2Pos, ";")
@@ -739,6 +760,7 @@ func (b *builder) switchStatement(s *ast.SwitchStatement) *Node {
 
 func (b *builder) tryStatement(s *ast.TryStatement) *Node {
 	n := &Node{Kind: "TryStatement", Pos: start(s)}
+	b.setJSDoc(n, start(s)+len("try"))
 	tb := b.block("Scope", s.Block.(*ast.BlockStatement), listBlock)
 	n.add(tb)
 	n.End = tb.End
@@ -747,7 +769,11 @@ func (b *builder) tryStatement(s *ast.TryStatement) *Node {
 		body := h.Body.(*ast.BlockStatement)
 		cc := &Node{Kind: "CatchClause", Pos: start(h), End: end(h)}
 		if h.Param != nil {
-			cc.add(b.pattern(h.Param, true))
+			pn := b.pattern(h.Param, true)
+			if _, ok := h.Param.(*ast.Identifier); ok {
+				b.setJSDoc(pn, end(h.Param))
+			}
+			cc.add(pn)
 		}
 		sc := &Node{Kind: "Scope", Pos: start(body), End: end(body)}
 		if b.quirks {
@@ -795,19 +821,24 @@ func (b *builder) function(f ast.Node, id ast.Node, params []ast.Node, body ast.
 		n.add(b.name(id))
 		n.flags |= flagNamed
 	}
-	for _, p := range params {
-		n.add(b.param(p))
+	if arrow {
+		b.arrowParams(n, f, params, body)
+	} else {
+		b.functionJSDoc(n, start(f))
+		b.params(n, params, true)
 	}
-	n.Count = len(params)
 	b.functionDepth++
 	defer func() { b.functionDepth-- }()
 	if bs, ok := body.(*ast.BlockStatement); ok {
 		n.add(b.block("Block", bs, listFunctionBody))
+		b.takeJSDoc(end(bs))
 		return n
 	}
 	// An expression closure: parseFunctionBody wraps the expression in a
 	// ReturnStatement in a Block.
 	e := b.expr(body, 0)
+	b.semicolonJSDoc(e, body)
+	b.takeJSDoc(b.tokenFrontier(b.outerEnd(body)))
 	n.flags |= flagClosure
 	blk := &Node{Kind: "Block", Pos: e.Pos, End: e.End}
 	ret := &Node{Kind: "ReturnStatement", Pos: e.Pos, End: e.End, flags: flagResult}
@@ -825,6 +856,38 @@ func (b *builder) function(f ast.Node, id ast.Node, params []ast.Node, body ast.
 	return n
 }
 
+// arrowParams adds the parameters of an arrow function. Rhino parses
+// parenthesized parameters as a parenthesized expression (parenExpr),
+// and arrowFunction gives the FunctionNode the JSDoc comment pending after
+// "=>".
+func (b *builder) arrowParams(n *Node, f ast.Node, params []ast.Node, body ast.Node) {
+	arrow := b.tokenBefore(start(body))
+	for arrow >= 0 && !b.isPunct(arrow, "=>") {
+		arrow--
+	}
+	lp := b.tokenFrom(start(f))
+	if t, ok := b.tok(lp); ok && t.Value == "async" {
+		lp++
+	}
+	parens := b.isPunct(lp, "(")
+	if parens {
+		b.takeJSDoc(b.toks[lp].Range[1])
+	}
+	b.params(n, params, false)
+	if arrow < 0 {
+		return
+	}
+	if parens {
+		if len(params) == 0 {
+			// parenExpr peeks "=>" after "()".
+			b.takeJSDoc(b.toks[arrow].Range[0] + 1)
+		} else if rp := b.tokenBefore(b.toks[arrow].Range[0]); rp >= 0 {
+			b.takeJSDoc(b.toks[rp].Range[1])
+		}
+	}
+	b.setJSDoc(n, b.toks[arrow].Range[1])
+}
+
 // param translates a function parameter. A rest parameter is its name, as
 // in Rhino; a default value is an Assignment.
 func (b *builder) param(p ast.Node) *Node {
@@ -833,6 +896,10 @@ func (b *builder) param(p ast.Node) *Node {
 		return b.pattern(p.Argument, true)
 	case *ast.TSParameterProperty:
 		return b.param(p.Parameter)
+	case *ast.ObjectPattern, *ast.ArrayPattern:
+		// Parentheses around the only parameter are those of the
+		// parameter list: Rhino's arrowFunction unwraps them.
+		return b.destructuring(p, true)
 	}
 	return b.pattern(p, true)
 }
@@ -946,14 +1013,13 @@ func (b *builder) member(m ast.Node) []*Node {
 		case "set":
 			fn.flags |= flagSetter
 		}
-		for _, p := range fe.Params {
-			fn.add(b.param(p))
-		}
-		fn.Count = len(fe.Params)
+		b.functionJSDoc(fn, end(m.Key))
+		b.params(fn, fe.Params, true)
 		if bs, ok := fe.Body.(*ast.BlockStatement); ok {
 			b.functionDepth++
 			fn.add(b.block("Block", bs, listFunctionBody))
 			b.functionDepth--
+			b.takeJSDoc(end(bs))
 		}
 		out = append(out, fn)
 	case *ast.PropertyDefinition:
@@ -1039,18 +1105,8 @@ func (b *builder) pattern(p ast.Node, top bool) *Node {
 	switch p := p.(type) {
 	case *ast.Identifier:
 		return b.name(p)
-	case *ast.ObjectPattern:
-		n := b.objectLike(p, p.Properties, true)
-		if top {
-			n.flags |= flagDestructuring
-		}
-		return b.parens(p, n, 0)
-	case *ast.ArrayPattern:
-		n := b.arrayLike(p, p.Elements, true)
-		if top {
-			n.flags |= flagDestructuring
-		}
-		return b.parens(p, n, 0)
+	case *ast.ObjectPattern, *ast.ArrayPattern:
+		return b.parens(p, func() *Node { return b.destructuring(p, top) }, 0)
 	case *ast.AssignmentPattern:
 		l := b.pattern(p.Left, false)
 		r := b.expr(p.Right, 0)
@@ -1067,6 +1123,22 @@ func (b *builder) pattern(p ast.Node, top bool) *Node {
 	return b.expr(p, 0)
 }
 
+// destructuring translates an object or array pattern without the
+// parentheses around it.
+func (b *builder) destructuring(p ast.Node, top bool) *Node {
+	var n *Node
+	switch p := p.(type) {
+	case *ast.ObjectPattern:
+		n = b.objectLike(p, p.Properties, true)
+	case *ast.ArrayPattern:
+		n = b.arrayLike(p, p.Elements, true)
+	}
+	if top {
+		n.flags |= flagDestructuring
+	}
+	return n
+}
+
 // ---- expressions ----
 
 // expr translates an expression and wraps it in a ParenthesizedExpression
@@ -1077,10 +1149,14 @@ func (b *builder) expr(e ast.Node, reserved int) *Node {
 	if e == nil {
 		return nil
 	}
-	return b.parens(e, b.exprInner(e), reserved)
+	return b.parens(e, func() *Node { return b.exprInner(e) }, reserved)
 }
 
-func (b *builder) parens(e ast.Node, n *Node, reserved int) *Node {
+// parens translates an expression with inner and wraps it in a
+// ParenthesizedExpression for each pair of parentheses around it but the
+// reserved outer pairs. parenExpr takes the pending JSDoc comment after
+// "(", before it parses the expression, or else after ")".
+func (b *builder) parens(e ast.Node, inner func() *Node, reserved int) *Node {
 	before := b.tokenBefore(start(e))
 	after := b.tokenFrom(end(e))
 	layers := 0
@@ -1088,10 +1164,23 @@ func (b *builder) parens(e ast.Node, n *Node, reserved int) *Node {
 		layers++
 	}
 	layers -= reserved
+	type doc struct {
+		text string
+		ok   bool
+	}
+	docs := make([]doc, max(layers, 0))
+	for i := layers - 1; i >= 0; i-- {
+		docs[i].text, docs[i].ok = b.takeJSDoc(b.toks[before-i].Range[1])
+	}
+	n := inner()
 	for i := 0; i < layers; i++ {
 		open := b.toks[before-i]
 		closeTok := b.toks[after+i]
 		p := &Node{Kind: "ParenthesizedExpression", Pos: open.Range[0], End: closeTok.Range[1]}
+		if !docs[i].ok {
+			docs[i].text, docs[i].ok = b.takeJSDoc(closeTok.Range[1])
+		}
+		p.JsDoc, p.hasJsDoc = docs[i].text, docs[i].ok
 		p.add(n)
 		n = p
 	}
@@ -1215,7 +1304,12 @@ func (b *builder) exprInner(e ast.Node) *Node {
 		default:
 			left = b.expr(e.Left, 0)
 		}
-		return b.infix("Assignment", e.Operator, left, b.expr(e.Right, 0))
+		doc, ok := b.takeJSDoc(b.tokenFrontier(b.outerEnd(e.Left)))
+		right := b.expr(e.Right, 0)
+		b.semicolonJSDoc(right, e.Right)
+		n := b.infix("Assignment", e.Operator, left, right)
+		n.JsDoc, n.hasJsDoc = doc, ok
+		return n
 	case *ast.SequenceExpression:
 		n := b.expr(e.Expressions[0], 0)
 		for _, x := range e.Expressions[1:] {
@@ -1226,6 +1320,7 @@ func (b *builder) exprInner(e ast.Node) *Node {
 		t := b.expr(e.Test, 0)
 		c := b.expr(e.Consequent, 0)
 		f := b.expr(e.Alternate, 0)
+		b.semicolonJSDoc(f, e.Alternate)
 		n := &Node{Kind: "ConditionalExpression", Pos: t.Pos, End: f.End}
 		n.add(t)
 		n.add(c)
@@ -1403,8 +1498,34 @@ func (b *builder) arrayLike(e ast.Node, elems []ast.Node, pattern bool) *Node {
 
 func (b *builder) objectLike(e ast.Node, props []ast.Node, pattern bool) *Node {
 	n := &Node{Kind: "ObjectLiteral", Pos: start(e), End: end(e)}
+	b.setJSDoc(n, start(e)+1)
+	// objectLiteral takes the pending JSDoc comment for each property
+	// after it peeks the token or comment that follows "{" or ",", and
+	// again after the property.
+	from := start(e) + 1
 	for _, p := range props {
-		n.add(b.property(p, pattern))
+		doc, ok := b.takeJSDoc(b.peekFrontier(from))
+		op := b.property(p, pattern)
+		if pr, isProp := p.(*ast.Property); isProp && op.Kind == "ObjectProperty" && len(op.Children) > 0 {
+			key := op.Children[0]
+			key.JsDoc, key.hasJsDoc = doc, ok
+			if pr.Method || pr.Kind == "get" || pr.Kind == "set" {
+				b.takeJSDoc(end(p))
+			} else {
+				b.takeJSDoc(b.tokenFrontier(end(p)))
+			}
+		} else {
+			b.takeJSDoc(b.tokenFrontier(end(p)))
+		}
+		n.add(op)
+		from = end(p)
+		if t, ok := b.tok(b.tokenFrom(from)); ok && t.Value == "," {
+			from = t.Range[1]
+		}
+	}
+	if len(props) == 0 || b.isPunct(b.tokenBefore(end(e)-1), ",") {
+		// The loop peeks "}" once more.
+		b.takeJSDoc(b.peekFrontier(from))
 	}
 	if b.isPunct(b.tokenBefore(end(e)-1), ",") {
 		n.flags |= flagTrailingComma
@@ -1451,14 +1572,13 @@ func (b *builder) property(p ast.Node, pattern bool) *Node {
 					fn.Pos = lp.Range[0]
 				}
 			}
-			for _, prm := range fe.Params {
-				fn.add(b.param(prm))
-			}
-			fn.Count = len(fe.Params)
+			b.functionJSDoc(fn, end(p.Key))
+			b.params(fn, fe.Params, true)
 			if bs, ok := fe.Body.(*ast.BlockStatement); ok {
 				b.functionDepth++
 				fn.add(b.block("Block", bs, listFunctionBody))
 				b.functionDepth--
+				b.takeJSDoc(end(bs))
 			}
 			op.add(key)
 			op.add(fn)

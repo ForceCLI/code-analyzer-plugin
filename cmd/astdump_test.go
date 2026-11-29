@@ -516,6 +516,11 @@ var cliAstDumpCaptureFiles = []string{
 	"x.xml", "<?xml version=\"1.0\"?>\n<a b=\"c\"><d>text</d></a>\n",
 	"bad.xml", "<a><b></a>\n",
 	"j.js", "var x = 1;\nfunction f(a) { return a + 1; }\n",
+	"BadJs.js", "var x = ;\n",
+	"names.html", "<!DOCTYPE html>\n<template>\n  <!-- c -->\n  <p class=\"x\" (click)=\"go()\" [value]=\"v\" xml:lang=\"en\">hi &amp; bye</p>\n" +
+		"  <svg xmlns=\"http://www.w3.org/2000/svg\"><text>t</text></svg>\n</template>\n",
+	"package.xml", "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Package xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n" +
+		"    <types><members>*</members><name>ApexClass</name></types>\n    <!-- c -->\n    <empty/>\n    <version>62.0</version>\n</Package>\n",
 }
 
 // TestAstDumpMatchesSf runs the command lines of testdata/astdump/cases.txt
@@ -527,9 +532,15 @@ var cliAstDumpCaptureFiles = []string{
 // Each line of cases.txt is name|environment|arguments.
 //
 // For a case where sf shows an upstream bug that the port does not
-// reproduce, <case>.port.out, .port.err and .port.code hold the port's
-// expected output, and the sf capture is kept as the record of upstream's
-// behavior (see "Upstream bugs" in engines/pmd/PORT_NOTES.md).
+// reproduce, <case>.port.out, .port.err and .port.code (and
+// <case>.port.out.xml or .port.out.json for a written file) hold the port's expected
+// output, and the sf capture is kept as the record of upstream's behavior
+// (see "Upstream bugs" in engines/pmd/PORT_NOTES.md). The port's expected
+// dumps of JavaScript files are those of PMD's renderer called through the
+// wrapper's PmdAstDumper with the language id "ecmascript"; those of HTML
+// and XML files are those of a copy of PMD's renderer with the port's
+// naming of the names PMD rejects, converted to JSON by code-analyzer's
+// conversion with the port's listing of nodes without attributes.
 func TestAstDumpMatchesSf(t *testing.T) {
 	golden := filepath.Join(cliTestdataDir, "..", "astdump")
 	data, err := os.ReadFile(filepath.Join(golden, "cases.txt"))
@@ -578,7 +589,10 @@ func TestAstDumpMatchesSf(t *testing.T) {
 				t.Errorf("stderr differs at %s", cliHelpDiff(wantErr, got))
 			}
 			for _, file := range []string{"out.xml", "out.json", "out2.xml"} {
-				want, captured := read(name + "." + file)
+				want, captured := read(name + ".port." + file)
+				if !captured {
+					want, captured = read(name + "." + file)
+				}
 				got, err := os.ReadFile(filepath.Join(dir, file))
 				switch {
 				case captured && err != nil:

@@ -7,6 +7,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/ForceCLI/code-analyzer-plugin/engines/pmd/treedump"
 )
 
 // portDifferences are the files of testdata/trees whose tree differs from
@@ -29,14 +31,15 @@ func dumpTree(t *testing.T, source string, quirks bool) string {
 	if err := Dump(&sb, tree.Root); err != nil {
 		t.Fatal(err)
 	}
-	return strings.ReplaceAll(sb.String(), " [JsDoc=<null>]", "")
+	return sb.String()
 }
 
 // TestParse_builds_the_trees_of_pmd compares the trees of testdata/trees,
 // built with RhinoQuirks, with PMD's (<name>.pmd.txt, written by
-// internal/refdump/JsRefDump.java with -Dnojsdoc=true from code-analyzer
-// 5.16.0's jars): node names, coordinates and attributes. The sources are
-// self-written, apart from the pmd_*.js files from PMD's
+// internal/refdump/JsRefDump.java from code-analyzer 5.16.0's jars): node
+// names, coordinates and attributes, JsDoc included. The sources are
+// self-written (jsdoc.js has a JSDoc comment at each point where Rhino's
+// parser hands one to a node), apart from the pmd_*.js files from PMD's
 // pmd-javascript/src/test/resources/.../ecmascript/ast/testdata.
 func TestParse_builds_the_trees_of_pmd(t *testing.T) {
 	sources, err := filepath.Glob("testdata/trees/*.js")
@@ -275,5 +278,70 @@ func TestConsistentReturn_reports_functions_that_mix_returns(t *testing.T) {
 	got := ConsistentReturn(tree.Root)
 	if len(got) != 1 || got[0].BeginLine != 1 {
 		t.Errorf("got %v", got)
+	}
+}
+
+// TestTreeDump_writes_pmds_xml_dump compares the XML dump of
+// testdata/ast/Literals.js, built with RhinoQuirks, with PMD's
+// (Literals.pmd.xml, written by PMD's XmlTreeRenderer through
+// code-analyzer's PmdAstDumper with the language id "ecmascript").
+func TestTreeDump_writes_pmds_xml_dump(t *testing.T) {
+	data, err := os.ReadFile("testdata/ast/Literals.js")
+	if err != nil {
+		t.Fatal(err)
+	}
+	want, err := os.ReadFile("testdata/ast/Literals.pmd.xml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	tree, err := Parse(string(data), Options{RhinoQuirks: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got strings.Builder
+	if err := treedump.WriteXML(&got, TreeDump(tree.Root), treedump.XMLOptions{}); err != nil {
+		t.Fatal(err)
+	}
+	if got.String() != string(want) {
+		t.Errorf("dump differs:\n%s", firstDifference(got.String(), string(want)))
+	}
+}
+
+// The JSDoc comment pending when Rhino's parser creates a function goes to
+// the function; the port applies the same rule to the syntax Rhino does
+// not parse, such as class methods.
+func TestParse_gives_class_methods_their_jsdoc(t *testing.T) {
+	tree, err := Parse("class A {\n\t/** m */\n\tm(/** p */ p) { return p; }\n\t/** f */\n\tf = 1;\n}\n", Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got []string
+	tree.Root.Descendants(func(n *Node) {
+		if n.hasJsDoc {
+			got = append(got, n.Kind+" "+n.JsDoc)
+		}
+	})
+	want := []string{"FunctionNode /** m */", "Name /** p */"}
+	if strings.Join(got, "\n") != strings.Join(want, "\n") {
+		t.Errorf("got\n%s\nwant\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
+	}
+}
+
+// The parentheses around the only parameter of a function are those of
+// the parameter list, also for a destructuring pattern: Rhino's
+// arrowFunction unwraps the ParenthesizedExpression it parsed.
+func TestParse_leaves_the_parentheses_of_a_destructured_parameter_out(t *testing.T) {
+	tree, err := Parse("f(({a}) => a);\nf(([b]) => b);\nfunction g({c}) {}\nf(({d})[0]);\n", Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got []int
+	tree.Root.Descendants(func(n *Node) {
+		if n.Kind == "ParenthesizedExpression" {
+			got = append(got, n.BeginLine)
+		}
+	})
+	if len(got) != 1 || got[0] != 4 {
+		t.Errorf("ParenthesizedExpression on lines %v, want [4]", got)
 	}
 }

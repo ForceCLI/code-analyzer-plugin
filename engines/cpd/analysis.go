@@ -107,7 +107,7 @@ func tokenizeFiles(files []string, l lexer) iter.Seq2[int, fileResult] {
 			results[i] = make(chan fileResult, 1)
 		}
 		window := make(chan struct{}, 8*workers)
-		budget := newByteBudget(readBudget)
+		budget := engineapi.NewByteBudget(readBudget)
 		next := make(chan int)
 		done := make(chan struct{})
 		defer close(done)
@@ -136,10 +136,10 @@ func tokenizeFiles(files []string, l lexer) iter.Seq2[int, fileResult] {
 					if info, err := os.Stat(files[i]); err == nil {
 						size = info.Size()
 					}
-					budget.acquire(size)
+					budget.Acquire(size)
 					factory := &tokenFactory{}
 					err := tokenizeFile(files[i], l, factory)
-					budget.release(size)
+					budget.Release(size)
 					results[i] <- fileResult{factory: factory, err: err}
 				}
 			}()
@@ -158,37 +158,6 @@ func tokenizeFiles(files []string, l lexer) iter.Seq2[int, fileResult] {
 // readBudget is the number of bytes of source that the workers of
 // tokenizeFiles read at the same time.
 const readBudget = 16 << 20
-
-// byteBudget is a weighted semaphore of bytes.  A request larger than the
-// budget waits until nothing else is held.
-type byteBudget struct {
-	mu    sync.Mutex
-	cond  *sync.Cond
-	limit int64
-	held  int64
-}
-
-func newByteBudget(limit int64) *byteBudget {
-	b := &byteBudget{limit: limit}
-	b.cond = sync.NewCond(&b.mu)
-	return b
-}
-
-func (b *byteBudget) acquire(n int64) {
-	b.mu.Lock()
-	for b.held > 0 && b.held+n > b.limit {
-		b.cond.Wait()
-	}
-	b.held += n
-	b.mu.Unlock()
-}
-
-func (b *byteBudget) release(n int64) {
-	b.mu.Lock()
-	b.held -= n
-	b.mu.Unlock()
-	b.cond.Broadcast()
-}
 
 // collectFiles is FileCollector: the files sorted by absolute path as
 // Java compares strings.  With skipDuplicateFiles, a file whose name and

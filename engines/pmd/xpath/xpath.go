@@ -14,9 +14,11 @@ package xpath
 import (
 	"errors"
 	"fmt"
+	"runtime"
 	"slices"
 	"strconv"
 	"sync"
+	"weak"
 
 	"github.com/knroy/go-xml/v2/xdm"
 	gx "github.com/knroy/go-xml/v2/xpath"
@@ -87,16 +89,23 @@ type Tree[N comparable] interface {
 // Document is the XDM view of one syntax tree. It is read-only once built
 // and can be queried from several goroutines.
 type Document[N comparable] struct {
-	root  N
-	tree  *xdm.Tree
-	nodes []N // syntax tree node of each XDM element, by xdm.Node.Index
-	info  []Info
-	funcs *gx.Library
+	root N
+	tree *xdm.Tree
+	// xdmIndex holds the xdm.Node.Index of the document node and of each
+	// element, text and comment node, in ascending order; nodes and info
+	// hold the syntax tree node and Info at the same position. Attribute
+	// nodes, which outnumber the others several times over, have no
+	// entry.
+	xdmIndex []uint32
+	nodes    []N
+	info     []Info
+	funcs    *gx.Library
 	// rootElement is the element of the syntax tree's root node, the
 	// context item of every evaluation.
 	rootElement *xdm.Node
 
-	// index maps the syntax tree nodes to their XDM index, for Matches.
+	// index maps the syntax tree nodes to their position in nodes, for
+	// Matches.
 	indexOnce sync.Once
 	index     map[N]int
 }
@@ -167,15 +176,18 @@ func Build[N comparable](t Tree[N], root N, fileName string) *Document[N] {
 	return d
 }
 
+// set records the syntax tree node of an XDM node. Build calls it in
+// document order, so xdmIndex stays sorted.
 func (d *Document[N]) set(e *xdm.Node, n N, info Info) {
-	i := e.Index()
-	for len(d.nodes) <= i {
-		var zero N
-		d.nodes = append(d.nodes, zero)
-		d.info = append(d.info, Info{})
-	}
-	d.nodes[i] = n
-	d.info[i] = info
+	d.xdmIndex = append(d.xdmIndex, uint32(e.Index()))
+	d.nodes = append(d.nodes, n)
+	d.info = append(d.info, info)
+}
+
+// position returns the position in nodes and info of the XDM node with
+// index i.
+func (d *Document[N]) position(i int) (int, bool) {
+	return slices.BinarySearch(d.xdmIndex, uint32(i))
 }
 
 func appendAttribute(e *xdm.Node, a Attribute) {
@@ -223,19 +235,27 @@ func (d *Document[N]) node(n *xdm.Node) (N, Info, bool) {
 	default:
 		return zero, Info{}, false
 	}
-	i := n.Index()
-	if i >= len(d.nodes) {
+	if n.Kind() == xdm.KindDocument {
+		n = d.rootElement
+	}
+	p, ok := d.position(n.Index())
+	if !ok {
 		return zero, Info{}, false
 	}
-	if n.Kind() == xdm.KindDocument {
-		return d.root, d.info[d.rootElement.Index()], true
-	}
-	return d.nodes[i], d.info[i], true
+	return d.nodes[p], d.info[p], true
 }
 
 // library returns the function library of the document: the XPath 3.1
 // functions and PMD's default XPath functions (DefaultXPathFunctions).
+//
+// The functions refer to the document through a weak pointer. go-xml
+// caches, on each function call of a compiled expression, the library the
+// call was first resolved with, and keeps it as long as the expression;
+// a strong reference would keep the first document each rule ran on, and
+// its syntax tree, until the end of the run. Select, Matches and Strings
+// keep the document alive while they evaluate.
 func (d *Document[N]) library(fileName string) *gx.Library {
+	ref := weak.Make(d)
 	lib := gx.NewLibrary(builtins)
 	lib.Add(gx.Function{
 		Name:  xdm.QName{URI: nsPMD, Local: "fileName"},
@@ -254,8 +274,10 @@ func (d *Document[N]) library(fileName string) *gx.Library {
 			Call: func(_ *gx.Context, args []xdm.Sequence) (xdm.Sequence, error) {
 				if len(args[0]) == 1 {
 					if n, ok := args[0][0].(*xdm.Node); ok {
-						if _, info, ok := d.node(n); ok {
-							return xdm.Sequence{xdm.NewInteger(int64(get(info)))}, nil
+						if d := ref.Value(); d != nil {
+							if _, info, ok := d.node(n); ok {
+								return xdm.Sequence{xdm.NewInteger(int64(get(info)))}, nil
+							}
 						}
 					}
 				}
@@ -406,11 +428,12 @@ func (q *Query) eval(funcs *gx.Library, item *xdm.Node) (xdm.Sequence, error) {
 // attribute or an atomic value, is an error, as in PMD.
 func Select[N comparable](q *Query, d *Document[N]) ([]N, error) {
 	seq, err := q.eval(d.funcs, d.rootElement)
+	runtime.KeepAlive(d)
 	if err != nil {
 		return nil, err
 	}
 	seen := map[int]bool{}
-	var idx []int
+	var positions []int
 	for _, it := range seq {
 		n, ok := it.(*xdm.Node)
 		if !ok {
@@ -419,19 +442,19 @@ func Select[N comparable](q *Query, d *Document[N]) ([]N, error) {
 		if _, _, ok := d.node(n); !ok {
 			return nil, fmt.Errorf("XPath rule expression returned a non-node: %s", describe(it))
 		}
-		i := n.Index()
 		if n.Kind() == xdm.KindDocument {
-			i = d.rootElement.Index()
+			n = d.rootElement
 		}
-		if !seen[i] {
-			seen[i] = true
-			idx = append(idx, i)
+		p, _ := d.position(n.Index())
+		if !seen[p] {
+			seen[p] = true
+			positions = append(positions, p)
 		}
 	}
-	slices.Sort(idx)
-	out := make([]N, len(idx))
-	for k, i := range idx {
-		out[k] = d.nodes[i]
+	slices.Sort(positions)
+	out := make([]N, len(positions))
+	for k, p := range positions {
+		out[k] = d.nodes[p]
 	}
 	return out, nil
 }
@@ -442,21 +465,22 @@ func Select[N comparable](q *Query, d *Document[N]) ([]N, error) {
 func Matches[N comparable](q *Query, d *Document[N], n N) (bool, error) {
 	d.indexOnce.Do(func() {
 		d.index = make(map[N]int, len(d.nodes))
-		for i, node := range d.nodes {
+		for p, node := range d.nodes {
 			if _, ok := d.index[node]; !ok {
-				d.index[node] = i
+				d.index[node] = p
 			}
 		}
 	})
-	i, ok := d.index[n]
+	p, ok := d.index[n]
 	if !ok {
 		return false, fmt.Errorf("the node is not in the tree")
 	}
-	item := d.tree.NodeAt(i)
+	item := d.tree.NodeAt(int(d.xdmIndex[p]))
 	if n == d.root {
 		item = d.rootElement
 	}
 	seq, err := q.eval(d.funcs, item)
+	runtime.KeepAlive(d)
 	if err != nil {
 		return false, err
 	}
@@ -467,6 +491,7 @@ func Matches[N comparable](q *Query, d *Document[N], n N) (bool, error) {
 // each result item.
 func Strings[N comparable](q *Query, d *Document[N]) ([]string, error) {
 	seq, err := q.eval(d.funcs, d.rootElement)
+	runtime.KeepAlive(d)
 	if err != nil {
 		return nil, err
 	}

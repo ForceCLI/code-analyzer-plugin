@@ -354,10 +354,17 @@ func rulesForFile(file string, rules []*rule) []*rule {
 	return out
 }
 
-// runLanguage runs the rules on the files in parallel.  started receives
-// the number of files started so far each time a file starts.  The
-// processing errors are in the order of the files.  A file to which no
-// rule applies is not read.
+// sourceBudget is the number of bytes of source files that the workers of
+// runLanguage analyze at the same time; a larger file is analyzed alone.
+// The syntax tree and XPath document of a file take about 250 times its
+// size: 2 GB for a minified JavaScript bundle of 8 MB.
+var sourceBudget int64 = 16 << 20
+
+// runLanguage runs the rules on the files in parallel, holding at most
+// sourceBudget bytes of source at a time.  started receives the number of
+// files started so far each time a file starts.  The processing errors
+// are in the order of the files.  A file to which no rule applies is not
+// read.
 func runLanguage(ctx context.Context, files []string, rules []*rule, runFile fileRunner, started func(fileCount int)) ([]pmdViolation, []processingError) {
 	type result struct {
 		violations []pmdViolation
@@ -368,6 +375,7 @@ func runLanguage(ctx context.Context, files []string, rules []*rule, runFile fil
 	var wg sync.WaitGroup
 	var mu sync.Mutex
 	count := 0
+	budget := engineapi.NewByteBudget(sourceBudget)
 	workers := min(runtime.GOMAXPROCS(0), len(files))
 	for range workers {
 		wg.Add(1)
@@ -382,7 +390,13 @@ func runLanguage(ctx context.Context, files []string, rules []*rule, runFile fil
 				if len(fileRules) == 0 {
 					continue
 				}
+				size := int64(0)
+				if info, err := os.Stat(files[i]); err == nil {
+					size = info.Size()
+				}
+				budget.Acquire(size)
 				violations, errs := runFile(files[i], fileRules)
+				budget.Release(size)
 				results[i] = result{violations, errs}
 			}
 		}()

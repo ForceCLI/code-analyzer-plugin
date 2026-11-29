@@ -556,7 +556,12 @@ first version it finds for the rest of the process, or assumes
 999.999.999 when there is none. The port reads the `version` of the
 nearest `node_modules/react/package.json` that has a main file and caches
 it per folder, so files under different folders can get different
-versions where upstream gives every file the first one.
+versions where upstream gives every file the first one. When there is no
+`react` package, eslint-plugin-react also writes `Warning: React version was
+set to "detect" in eslint-plugin-react settings, but the "react" package is
+not installed. Assuming latest React version for linting.` to stderr once
+per process with `console.error`, outside Code Analyzer's log. The port
+does not print it.
 
 Other approximations: jsx-sort-props compares with
 `golang.org/x/text/collate` in place of ICU's `localeCompare`; no-danger

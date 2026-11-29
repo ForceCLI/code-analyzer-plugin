@@ -717,8 +717,9 @@ its identifier; a number keeps its source text with the radix prefix in
 lower case (`0x1F`); `a || b || c` and `a && b && c` are right associative
 (`orExpr`, `andExpr`); each pair of parentheses is a
 `ParenthesizedExpression` except those of an `if`, `while`, `do`,
-`switch` or `with` condition and those around the only argument of a call;
-an array hole is an `EmptyExpression` at the comma after it, and a missing
+`switch` or `with` condition, those around the only argument of a call
+and those of a parameter list (also around a destructured parameter, which
+`arrowFunction` unwraps); an array hole is an `EmptyExpression` at the comma after it, and a missing
 part of a `for` header an `EmptyExpression` at its semicolon; `case`
 statements are children of their `SwitchCase`; a `catch` block is a
 `Scope`; a concise arrow function's body is a `Block` holding a
@@ -764,10 +765,37 @@ Attributes: those of PMD's node classes (`AttributeAxisIterator`), with
 expression statement outside a function has `Result` and side effects).
 `NumberLiteral` has `NormalizedImage` and `Inaccurate` as
 `ASTNumberLiteral` computes them (`Inaccurate` compares the literal's
-exact value with the decimal of the nearest double). `JsDoc` is always
-null: no rule uses it. `NumComments` is the number of comments in the file.
+exact value with the decimal of the nearest double). `NumComments` is the
+number of comments in the file.
 `TrailingComma` is set on an array or object literal whose last token
 before the closing bracket is a comma.
+
+`JsDoc` (`jsdoc.go`): Rhino's parser keeps the last JSDoc comment (a block
+comment that starts with `/**`, `/**/` included) that its token stream has
+scanned (`Parser.recordComment`) and hands it to the node it creates at
+some points of the parse (`getAndResetJsDoc`), which also forget it. A
+comment is scanned when the parser peeks the token after it, so the node
+that gets a comment depends on how far the parser has read. The builder
+takes the pending comment at the same points, in the same order, with the
+position up to which Rhino has scanned:
+
+| Rhino | Node | Scanned up to |
+|---|---|---|
+| `function()` | `FunctionNode` | the `(` of the parameters |
+| `parseFunctionParams` | each parameter `Name` | the name |
+| `parseFunctionBody` | none (the comment is dropped) | the `}` of the body, or the token after an expression body |
+| `arrowFunction` | `FunctionNode` | `=>` |
+| `variables` | `VariableDeclaration`; each `VariableInitializer` | `var` or `const` (the token or comment after `let`); the name or pattern |
+| `assignExpr` | `Assignment`; or, before `;`, the expression | the operator; the `;` |
+| `parenExpr` | `ParenthesizedExpression` (also the dropped parentheses of arrow parameters) | `(`, or else `)` |
+| `objectLiteral` | `ObjectLiteral`; each property name; none after each property | `{`; the first token or comment after `{` or `,`; the token after the property |
+| `tryStatement`, catch, `withStatement` | `TryStatement`, the catch `Name`, `WithStatement` | `try`, the name, `with` |
+
+`assignExpr` takes the comment for the expression before `;` only when
+one is pending, and parses each operand of a comma expression, so of
+`a, b;` the operand `b` gets it. The same points apply to the syntax Rhino
+does not parse: a class method is a `FunctionNode` with the comment
+pending at its `(`.
 
 ### Modern syntax
 
@@ -815,7 +843,6 @@ compare the tree with PMD's; the engine does not use it.
 
 ### Differences
 
-- `JsDoc` is null; Rhino attaches JSDoc comments to some nodes.
 - `NumComments` counts every comment; Rhino's count can be lower (bug 21).
 - A file skyfire cannot parse is a processing error (bug 17); one that
   Rhino rejects is analyzed.
@@ -828,15 +855,20 @@ compare the tree with PMD's; the engine does not use it.
   comments, statements, expressions, functions and scopes, and five files
   of PMD's `pmd-javascript/src/test/resources/.../ecmascript/ast/testdata`)
   built with `RhinoQuirks` are compared with PMD's
-  (`<name>.pmd.txt`, written by `internal/refdump/JsRefDump.java` with
-  `-Dnojsdoc=true`); the five files listed in `portDifferences` have the
+  (`<name>.pmd.txt`, written by `internal/refdump/JsRefDump.java`, `JsDoc`
+  included; `jsdoc.js` has a JSDoc comment at each point of the table
+  above); the five files listed in `portDifferences` have the
   port's tree in `<name>.port.txt` (labeled loops, and three PMD files
   Rhino does not parse or that are not JavaScript). Tests of the regions
   and scopes of the upstream bugs with and without `RhinoQuirks`, of the
   modern syntax mapping, of module scopes, of the syntax error, of number
-  attributes and of ConsistentReturn.
-- `internal/jsdump` writes the port's trees in JsRefDump's format, for
-  comparing corpora.
+  attributes, of the JSDoc comments of class methods, of a destructured
+  parameter (whose parentheses are those of the parameter list, as for a
+  name) and of ConsistentReturn. `TestTreeDump_writes_pmds_xml_dump`
+  compares the XML dump of `testdata/ast/Literals.js` with PMD's
+  (`Literals.pmd.xml`).
+- `internal/jsdump` writes the port's trees in JsRefDump's format, or with
+  `-xml` in the format of `ast-dump`, for comparing corpora.
 
 ### Parity
 
@@ -847,6 +879,16 @@ are 8 files with labeled loops (bug 20) and `prism.min.js` of
 NebulaLogger, for which PMD fails (bug 25). The 114 code snippets of the rule
 tests: identical except 9 that are not JavaScript (see "JavaScript rules")
 and those with syntax Rhino does not parse.
+
+The XML dumps of `ast-dump` (names and attributes, `JsDoc` included, no
+coordinates) were compared for the 15,451 `.js` files of ten projects
+(the seven above, salesforcedx-vscode, aura and lwc; see "AST dump"). Of
+the 8,104 files Rhino parses without errors, `jsdump -quirks -xml` gives
+PMD's dump for 7,977; 19 differ only in `NumComments` (bug 21), 8 in the
+regions of comments after a character outside the Basic Multilingual
+Plane (bug 26) and 3 in the attributes of hexadecimal literals above
+2^31-1 (bug 27); PMD fails on 62 (bug 25) and skyfire on 35 (Aura
+library files that are a function expression without a name).
 
 ## JavaScript rules
 
@@ -1023,8 +1065,6 @@ rules (checked with sf).
 
 ### Differences
 
-- `ast-dump --language html` is not ported: upstream always fails (bug 2
-  under "AST dump"), so there is no output to match.
 - jsoup's `AfterDoctypeSystemKeyword` emits the document type and stays
   in that state for a character other than white space, a quote or `>`
   after `SYSTEM`; the port reads the rest as a bogus document type.
@@ -1477,21 +1517,72 @@ code-analyzer-pmd-engine 0.46.0, which `sf code-analyzer ast-dump` calls.
 Upstream runs the `ast-dump` command of the PMD wrapper jar
 (`PmdAstDumper.java`): it looks the language up in PMD's registry and runs
 PMD's `TreeExporter` with the XML renderer. The port builds PMD's tree for
-Apex and Visualforce; `GenerateAST` returns an `AST`, whose `DumpXML` and
-`DumpJSON` write the two formats (`engines/pmd/treedump`, PMD's
-`XmlTreeRenderer` and code-analyzer's conversion of its XML):
+every language of the command; `GenerateAST` returns an `AST`, whose
+`DumpXML` and `DumpJSON` write the two formats (`engines/pmd/treedump`,
+PMD's `XmlTreeRenderer` and code-analyzer's conversion of its XML):
 
 | Language | Upstream 5.16.0 | Port |
 |---|---|---|
 | `apex` | the tree | the tree of `engines/pmd/apex` |
 | `visualforce` | the tree, with the data types of the page's controllers (`TreeExporter` resolves them as a run does) | the tree of `engines/pmd/vf`, with the data types |
-| `html` | always fails (bug 2 below) | `*UnsupportedLanguageError`: the port builds PMD's HTML tree for the rules (`engines/pmd/html`) but does not render it yet |
-| `xml` | always fails (bug 3 below) | `*UnsupportedLanguageError`: the port builds PMD's XML tree for the rules (`engines/pmd/xml`) but does not render it yet |
-| `javascript` | always fails (bug 4 below) | `*UnsupportedLanguageError`: the port builds PMD's JavaScript tree for the rules (`engines/pmd/js`) but does not render it yet |
+| `html` | always fails (bug 2 below) | the tree of `engines/pmd/html`, as the rules see it, with the names below |
+| `xml` | always fails (bug 3 below), or the XML parser's error | the tree of `engines/pmd/xml`, with the names below; the XML parser's error |
+| `javascript` | always fails (bug 4 below) | the tree of `engines/pmd/js`, as the rules see it, rendered as PMD renders its ECMAScript tree |
 
-The command reports an `*UnsupportedLanguageError` with its message alone,
-for example "This port of Code Analyzer cannot dump the AST of XML files:
-it does not render PMD's XML tree yet.", and exit status 1.
+Names (bugs 2 and 3; the naming is a decision, as PMD has no fix): PMD
+7.26.0's `XmlTreeRenderer.checkValidName` rejects a node or attribute name
+that does not match XML's Name production or that starts with `xml` in any
+case. `treedump.XMLName` and `XMLAttributeName`:
+
+- write names that start with `xml` as they are (`XmlEncoding`, `xmlns`,
+  `xml:lang`, the JavaScript nodes `XmlLiteral`, `XmlPropRef`, ...): XML
+  reserves them for its own use, but they are well-formed and XML parsers,
+  fast-xml-parser included, read them;
+- remove `#` from node names, as PMD's XML module names DOM nodes
+  (`XmlNodeWrapper.getXPathNodeName`: `getNodeName().replace("#", "")`):
+  the HTML tree's `#document`, `#text`, `#comment`, `#cdata`, `#doctype`
+  and `#declaration` become `document`, `text`, ... (a text node and an
+  element named `text`, such as SVG's, then have the same name, as in
+  PMD's XML trees);
+- encode what is still not a name, in node names (rare: element names
+  jsoup reads from script code outside a script element) and in attribute
+  names (template syntax such as `(click)`, `[value]`, `*ngIf`, `#ref`):
+  each character that a name cannot have at its place becomes `_xHHHH_`,
+  its code point in upper case hexadecimal, and so does an underscore
+  followed by `x`, so that the encoding can be reversed (the convention of
+  .NET's `XmlConvert.EncodeName`): `(click)` is written
+  `_x0028_click_x0029_`. The attributes stay in the order of their names
+  before the encoding, as the renderer sorts them in a `TreeMap`.
+
+The `NodeName` attribute of HTML nodes keeps the name with `#`. The HTML
+tree is the one the rules see (`html.Options{}`), without the upstream
+bugs of "HTML tree" (bugs 30 to 37). A malformed XML file fails with PMD's
+message, which upstream prints too: "Failed to parse AST: Parse
+exception: org.xml.sax.SAXParseException; lineNumber: 1; columnNumber: 9;
+The element type \"b\" must be terminated by the matching end-tag
+\"</b>\"." HTML files always parse.
+
+For a JavaScript file, the dump is what upstream would print if the
+wrapper got PMD's language id `ecmascript` (bug 4): the reference is PMD's
+renderer called through the wrapper's own `PmdAstDumper` with that id.
+The tree is the one the engine's rules see (`js.Options{}`): it does not
+reproduce the regions and scopes of upstream bugs 21 to 27, and for a file
+that Rhino reports syntax errors for, PMD dumps the tree Rhino builds
+after the errors (bug 17), where the port dumps skyfire's tree with the
+mapping of "Modern syntax". A file that skyfire cannot parse fails with
+the message a run of the rules gives, after "Failed to parse AST: ", for
+example "Failed to parse AST: Parse exception: SyntaxError at line 1,
+column 9: Unexpected \";\"" (judgment call: upstream with the right
+language id never fails on a syntax error, because PMD does not throw for
+Rhino's errors, so there is no upstream message to follow; the wording
+follows the Apex parse error, "Parse exception: " and the parser's
+message).
+
+The JSON format of every language normalizes the line endings of
+attribute values as code-analyzer's XML parser does: fast-xml-parser
+5.10.1 replaces each `\r\n` and `\r` of PMD's XML by `\n` before it
+parses it (`OrderedObjParser.js`, `parseXml`), which shows in JavaScript
+string literals with `\r` escapes.
 
 The file is read as Java's UTF-8 decoder reads it (`decodeUTF8`): each
 ill-formed byte sequence becomes one U+FFFD, where Go's conversion to runes
@@ -1518,9 +1609,9 @@ names and token order differ from apex-parser's.
 ### Upstream bugs
 
 The port does not reproduce these failures of `sf code-analyzer ast-dump`
-5.16.0. The captures of sf in `cmd/testdata/astdump` (`html`,
-`xml-language`, `javascript`, `javascript-json-flag`) record upstream's
-output; the `.port.*` files next to them hold the port's.
+5.16.0. The captures of sf in `cmd/testdata/astdump` (the `html`, `xml`
+and `javascript` cases) record upstream's output; the `.port.*` files next
+to them hold the port's.
 
 1. **The json format fails for deeply nested trees.** Upstream prints
    "Maximum nested tags exceeded" (exit 1) when PMD's XML has an element
@@ -1541,17 +1632,21 @@ output; the `.port.*` files next to them hold the port's.
    PMD's `XmlTreeRenderer` (`pmd-core/.../util/treeexport/XmlTreeRenderer.java`,
    `checkValidName`) rejects names that are not valid XML names. The
    wrapper always selects that renderer (`PmdAstDumper.java`,
-   `config.setFormat("xml")`). The port reports that it cannot dump HTML
-   files yet: a dump of its tree could not be compared with sf's output.
+   `config.setFormat("xml")`). The renderer also rejects attribute names
+   such as `[value]` and `(click)` (193 of the 3,504 HTML files of the
+   parity run) and `xmlns` (bug 3). PMD's main branch (November 2026) has
+   not changed the renderer, and no PMD issue reports it. The port dumps
+   the tree with the names described above.
 3. **XML always fails.** Upstream prints "Failed to parse AST: XmlEncoding
    is not a valid XML name" for every well-formed XML file, and the JDK
    parser's `SAXParseException` for the others. Cause: the root node of
    PMD's XML tree has the attributes `XmlEncoding`, `XmlStandalone` and
    `XmlVersion` (`pmd-xml/.../ast/internal/XmlParserImpl.java`, the
    getters of the root node), and `XmlTreeRenderer.checkValidName` also
-   rejects names that start with `xml` in any case (`isReservedXmlName`).
-   The port reports that it cannot dump XML files yet, for well-formed and
-   malformed files alike.
+   rejects names that start with `xml` in any case (`isReservedXmlName`),
+   as it does `xmlns` (12,264 of the 12,335 well-formed XML files of the
+   parity run) and the JavaScript nodes Rhino creates for E4X. The port
+   writes such names as they are.
 4. **JavaScript always fails.** Upstream prints "Failed to parse AST:
    Language not supported: javascript". Cause: the command offers
    `javascript` (`src/commands/code-analyzer/ast-dump.ts`, the `language`
@@ -1562,8 +1657,29 @@ output; the `.port.*` files next to them hold the port's.
    `LanguageRegistry.PMD.getLanguageById("javascript")`, which returns
    null because PMD's id is `ecmascript`
    (`pmd-javascript/.../ecmascript/EcmascriptLanguageModule.java`). The
-   port reports that it cannot dump JavaScript files yet: a dump of its
-   tree could not be compared with sf's output.
+   port dumps the file's JavaScript tree. With the id `ecmascript`,
+   upstream still fails for a file whose tree has a node that Rhino
+   creates for E4X (XML literals in JavaScript): `XmlTreeRenderer` rejects
+   names that start with `xml` (bug 3), and Rhino parses LWC decorators
+   such as `@api` as E4X attribute references (`XmlPropRef`), so 301 of
+   the 15,451 files of the parity run below fail with "XmlPropRef is not a
+   valid XML name". The port's tree has such nodes for JSX
+   (`XmlLiteral`, `XmlString`, `XmlExpression`); it writes their names
+   as they are (bug 3).
+5. **The json format leaves out nodes without attributes and children.**
+   An XML comment, a processing instruction or an empty element such as
+   `<members/>` has no XPath attributes, and PMD writes it as
+   `<comment />`; such a node is missing from code-analyzer's JSON list
+   and from `totalNodes` (1,179 of the 12,335 XML files of the parity run
+   lose nodes). Cause: fast-xml-parser gives an element without
+   attributes and children as an empty string, and
+   `AstDumpAction.walkNode` (code-analyzer `src/lib/actions/AstDumpAction.ts`)
+   only walks children that are objects. The port lists the node, with
+   `"attributes": {}`, where the grouping by name puts it. No Apex,
+   Visualforce or JavaScript node lacks attributes (none of the 1,486 Apex
+   dumps captured from sf, nor of the 14,947 JavaScript dumps of PMD, has
+   one), so their JSON is the same either way. Test:
+   `TestWriteJSON_lists_nodes_without_attributes`.
 
 The code-analyzer files are at tag v5.16.0 of forcedotcom/code-analyzer,
 the engine files at the 0.46.0 release of forcedotcom/code-analyzer-core,
@@ -1571,7 +1687,54 @@ and the PMD files at `pmd_releases/7.26.0`.
 
 ### Parity
 
-`sf code-analyzer ast-dump --file <file> --format xml|json` (sf 2.138.6,
+JavaScript: PMD's dumps were written by the wrapper's `PmdAstDumper` with
+the language id `ecmascript` (`RefAst.java` in the session's scratch
+folder), for the 15,451 `.js` files under 1,000 kB of ten projects
+(sf-plugin-use-example, declarative-lookup-rollup-summaries,
+Nonprofit-Success-Pack, lwc-recipes, dreamhouse-lwc, ebikes-lwc,
+NebulaLogger, salesforcedx-vscode, aura and lwc; `node_modules` and `.git`
+left out), and compared with `js/internal/jsdump -xml`:
+
+| Files | Count | With `RhinoQuirks` | Without (the command's output) |
+|---|---|---|---|
+| Rhino parses without errors | 8,104 | 7,977 identical, 19 differ in `NumComments` (bug 21), 8 in comments after a character outside the Basic Multilingual Plane (bug 26), 3 in hexadecimal literals above 2^31-1 (bug 27) | 6,810 identical, the others differ by bugs 21 to 27 |
+| PMD fails (`catch` without a parameter, bug 25) | 62 | | |
+| skyfire fails (Aura library files that are an unnamed function expression) | 35 | | |
+| Rhino reports syntax errors (bug 17) | 7,347 | 6,881 differ (PMD dumps Rhino's recovered tree), 301 fail in PMD with "XmlPropRef is not a valid XML name", 141 with bug 25, 24 fail in skyfire | |
+
+The JSON format was compared on 3,000 randomly chosen files of the same
+set: the port's JSON equals code-analyzer's own conversion
+(`AstDumpAction.parseAstXmlToNodes`, run with Node.js on the port's XML)
+for 2,982; 6 are deeper than fast-xml-parser's limit (bug 1) and 12 fail
+in skyfire. `cmd/testdata/astdump` holds sf's captures of the JavaScript
+cases (all "Language not supported: javascript") and the port's output in
+`.port.*` files, checked against `PmdAstDumper` with `ecmascript`.
+
+HTML and XML: upstream has no output to compare with (bugs 2 and 3). The
+reference is `AltAst.java` (in the session's scratch folder): PMD's own
+parsers and a copy of `XmlTreeRenderer` with the xml descriptor's
+settings in which only the name check is replaced by the naming above,
+converted to JSON by code-analyzer's `AstDumpAction` with `walkNode`
+changed to list nodes without attributes (bug 5). The files are the
+`.html`/`.htm` and `.xml` files under 1,000 kB of the ten projects of the
+JavaScript run:
+
+| Files | Count | Result |
+|---|---|---|
+| HTML | 3,504 | `htmldump -quirks -xml` (the tree with the HTML tree's upstream bugs 30 to 37): 3,504 identical. The command's output (without them): 3,278 identical; the 226 others differ by those bugs (void elements that hold the nodes after them, script and style content read as markup). The command's JSON equals the converter's JSON of its XML for 3,504 |
+| XML, well-formed | 12,335 | the command's XML and JSON identical to the reference for 12,335 |
+| XML, malformed | 55 | the command fails with PMD's message for 55 |
+
+The HTML and XML files have 80,432 `#text`, 3,504 `#document`, 1,623
+`#comment`, 117 `#doctype` and 10 `#declaration` nodes, 1,595 attribute
+names that are not XML names in 193 files, and 38 such element names; the
+XML files have `xmlns` in 12,264 files. `cmd/testdata/astdump` holds sf's
+captures of HTML and XML cases (each fails as bugs 2 and 3 describe) with
+the port's output from the reference in `.port.*` files, and sf's
+captures of a malformed XML file in both formats, which the port's output
+equals.
+
+Apex: `sf code-analyzer ast-dump --file <file> --format xml|json` (sf 2.138.6,
 code-analyzer 5.16.0, Java 11) and the port's command were run on every
 `.cls` and `.trigger` file of three corpora; stdout, stderr and the exit
 status were compared. A file counts once for each format; counts are
@@ -1880,6 +2043,66 @@ described for the workspace yet, then 6.86, 10.58 and 14.3, one event
 whenever the share of started files grew by at least one percent
 (computed with `float32` as `ProgressReporter` does and mapped as
 upstream maps the wrapper's `[Progress]` lines), and 93.35, 98 and 100.
+
+### Memory
+
+`run -r pmd:Javascript` on salesforcedx-vscode (1,865 JavaScript files,
+109 MB, with 35 minified bundles of 0.5 to 8.2 MB) was ended by the
+kernel's out-of-memory killer at 77 GB of resident memory, at 88.58%
+progress. Three causes, each fixed:
+
+1. The files ran on one worker per processor (28) without a bound on
+   their size, and the files are in path order, so the bundles of the
+   `dist` folders ran at the same time. The syntax tree of
+   `packages/salesforcedx-vscode-services/dist/index.mjs` (8.2 MB) took
+   489 MB and its XPath document 3.7 GB more. `runLanguage` now holds at
+   most `sourceBudget` (16 MB) of source at a time, and runs a larger
+   file alone, as the CPD engine does (`engineapi.ByteBudget`, shared with
+   it).
+2. `xpath.Document` kept the syntax tree node and `Info` (104 bytes) for
+   every XDM index, attribute nodes included, of which a JavaScript
+   element has 7 to 15. It now keeps them only for the document, element,
+   text and comment nodes, sorted by XDM index and found by binary search.
+   The document of `index.mjs` takes 1.5 GB instead of 3.7 GB.
+3. go-xml caches, on each function call of a compiled expression, the
+   function library it was first resolved with (`FuncCall.resolve`), for
+   the life of the expression. The library's PMD functions referred to
+   their document, so each rule kept the first document it ran on, syntax
+   tree included, until the end of the run. They now refer to it through
+   a weak pointer, and `Select`, `Matches` and `Strings` keep the document
+   alive while they evaluate.
+
+The run now takes 3 min 11 s with a maximum resident set of 9.7 GB; sf
+takes 2 min 0 s and 4.3 GB, because Rhino builds a tree for a small part
+of most bundles (bug 17). The results on lwc-recipes, dreamhouse-lwc,
+ebikes-lwc, aura, lwc, NebulaLogger and Nonprofit-Success-Pack, with
+`-r pmd:Javascript` and with `-r pmd`, are those of the build before the
+change; the maximum resident set fell, for example from 2.9 GB to 1.2 GB
+on Nonprofit-Success-Pack.
+
+sf reports 15,356 violations on salesforcedx-vscode, the port 325,001:
+
+| Files | Count | sf | Port | Cause |
+|---|---|---|---|---|
+| sf fails with `NullPointerException` | 137 | 0 | 200,327 | bug 25 |
+| other files Rhino rejects, bundles of 0.5 MB or more | 13 | 2,349 | 110,274 | bug 17 |
+| other files Rhino rejects | 1,180 | 9,408 | 11,256 | bug 17 |
+| files Rhino parses | 535 | 3,599 | 3,144 | see below |
+
+Of the 535 files Rhino parses, 336 have the same violations. sf also
+reports 439 GlobalVariable violations (bugs 23 and 28) and 16
+UnreachableCode violations (bug 29), and reports the 21
+AvoidConsoleStatements violations of `scripts/prepend-release-changelog.js`
+one column to the left after an emoji (bug 26). The port reports 6
+processing errors for template files of
+`salesforcedx-vscode-services/dist/templates` that are not JavaScript
+(`<%= ... %>` placeholders), which skyfire does not parse (bug 17).
+
+Tests: `TestRunLanguage_analyzes_at_most_the_source_budget_at_a_time`,
+`TestBuild_keeps_one_entry_per_node_and_none_per_attribute`,
+`TestDocument_is_released_after_a_query_with_function_calls_ran_on_it`,
+`TestMatches_evaluates_with_the_node_as_context_item`,
+`TestByteBudget_holds_at_most_its_limit_unless_one_request_exceeds_it`.
 
 ### Custom rulesets
 
@@ -2723,8 +2946,8 @@ ported (`apex/rules/examplejavabasedrule.go`, with its rule test of
 - PMD logs Rhino's syntax errors of a JavaScript file as a warning, which
   code-analyzer's `slf4j-nop` discards; the port logs nothing for them,
   since it does not run Rhino.
-- The JavaScript tree has no `JsDoc` values and counts every comment in
-  `NumComments` (see "JavaScript tree").
+- The JavaScript tree counts every comment in `NumComments` (bug 21; see
+  "JavaScript tree").
 - The HTML tree differs from jsoup's for a document type with an unusual
   keyword after `SYSTEM` and a numeric reference to a surrogate (see "HTML
   tree").

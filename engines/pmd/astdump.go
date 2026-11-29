@@ -15,20 +15,12 @@ import (
 	"unicode/utf8"
 
 	"github.com/ForceCLI/code-analyzer-plugin/engines/pmd/apex"
+	"github.com/ForceCLI/code-analyzer-plugin/engines/pmd/html"
+	"github.com/ForceCLI/code-analyzer-plugin/engines/pmd/js"
 	"github.com/ForceCLI/code-analyzer-plugin/engines/pmd/treedump"
 	"github.com/ForceCLI/code-analyzer-plugin/engines/pmd/vf"
+	pmdxml "github.com/ForceCLI/code-analyzer-plugin/engines/pmd/xml"
 )
-
-// UnsupportedLanguageError is returned by GenerateAST for a language whose
-// tree PMD builds and this port does not.
-type UnsupportedLanguageError struct {
-	Language string
-	Reason   string
-}
-
-func (e *UnsupportedLanguageError) Error() string {
-	return e.Reason
-}
 
 // AST is a tree GenerateAST returns, which the ast-dump command writes in
 // its two formats.
@@ -60,17 +52,45 @@ func (a vfAST) DumpJSON(w io.Writer, file string) error {
 	return treedump.WriteJSON(w, vf.TreeDump(a.root), file, "visualforce")
 }
 
+// treeAST is the AST of a tree converted for package treedump.
+type treeAST struct {
+	root     *treedump.Node
+	language string
+}
+
+func (a treeAST) DumpXML(w io.Writer) error {
+	return treedump.WriteXML(w, a.root, treedump.XMLOptions{})
+}
+
+func (a treeAST) DumpJSON(w io.Writer, file string) error {
+	return treedump.WriteJSON(w, a.root, file, a.language)
+}
+
+type jsAST struct{ root *js.Node }
+
+func (a jsAST) DumpXML(w io.Writer) error {
+	return treedump.WriteXML(w, js.TreeDump(a.root), treedump.XMLOptions{})
+}
+
+func (a jsAST) DumpJSON(w io.Writer, file string) error {
+	return treedump.WriteJSON(w, js.TreeDump(a.root), file, "javascript")
+}
+
 // GenerateAST returns the tree that PmdEngine.generateAst renders for a
 // file: PMD 7.26.0's TreeExporter with the XML renderer, called by the
 // "ast-dump" command of the PMD wrapper jar.  file is the absolute path of
 // the file; it is read as UTF-8, as the engine asks.
 //
-// The port dumps PMD's Apex and Visualforce trees; the Visualforce tree
-// has the data types of the page's controllers, as in a run of PMD.  For
-// the other languages the error is an *UnsupportedLanguageError.  Upstream
-// 5.16.0 fails for html, xml and javascript for reasons that are bugs (see
-// PORT_NOTES.md); the port does not reproduce those errors.  The message
-// of a file that does not parse is the message of PMD's exception.
+// The port dumps PMD's Apex, Visualforce, HTML, XML and JavaScript trees;
+// the Visualforce tree has the data types of the page's controllers, as in
+// a run of PMD, and the HTML and JavaScript trees are those the engine's
+// rules see.  Upstream 5.16.0 fails for html, xml and javascript for
+// reasons that are bugs (see PORT_NOTES.md); the port does not reproduce
+// those errors, and writes the names PMD's renderer rejects as
+// treedump.XMLName and XMLAttributeName give them.  The message
+// of a file that does not parse is the message of PMD's exception, or for
+// JavaScript, which PMD parses despite syntax errors, the message of a run
+// of the rules.
 func GenerateAST(language, file string) (AST, error) {
 	data, err := os.ReadFile(file)
 	if err != nil {
@@ -90,20 +110,34 @@ func GenerateAST(language, file string) (AST, error) {
 		}
 		return vfAST{root}, nil
 	case "html":
-		return nil, unsupported(language, "HTML", "it does not render PMD's HTML tree yet")
+		return treeAST{html.TreeDump(html.Parse(decodeUTF8(data))), language}, nil
 	case "xml":
-		return nil, unsupported(language, "XML", "it does not render PMD's XML tree yet")
+		root, err := pmdxml.Parse(decodeUTF8(data))
+		if err != nil {
+			return nil, errors.New("Parse exception: " + err.Error())
+		}
+		return treeAST{pmdxml.TreeDump(root), language}, nil
 	case "javascript":
-		return nil, unsupported(language, "JavaScript", "it does not render PMD's JavaScript tree yet")
+		return parseJSForAST(decodeUTF8(data))
 	}
 	return nil, fmt.Errorf("Language not supported: %s", language)
 }
 
-func unsupported(language, name, reason string) *UnsupportedLanguageError {
-	return &UnsupportedLanguageError{
-		Language: language,
-		Reason:   "This port of Code Analyzer cannot dump the AST of " + name + " files: " + reason + ".",
+// parseJSForAST builds the JavaScript tree that the engine's rules see.
+// PMD dumps the tree Rhino builds after syntax errors, where the port
+// fails for a file that skyfire cannot parse (see PORT_NOTES.md); the
+// message is the one a run gives for the file.
+func parseJSForAST(text string) (ast AST, err error) {
+	defer func() {
+		if r := recover(); r != nil {
+			ast, err = nil, fmt.Errorf("Exception: %v", r)
+		}
+	}()
+	tree, err := js.Parse(text, js.Options{})
+	if err != nil {
+		return nil, errors.New("Parse exception: " + err.Error())
 	}
+	return jsAST{tree.Root}, nil
 }
 
 // decodeUTF8 decodes bytes as Java's UTF-8 decoder does when it replaces

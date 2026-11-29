@@ -4,6 +4,8 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+
+	"github.com/ForceCLI/code-analyzer-plugin/engines/pmd/treedump"
 )
 
 var dumpEscaper = strings.NewReplacer("\\", "\\\\", "\n", "\\n", "\t", "\\t", "\r", "\\r")
@@ -49,4 +51,19 @@ func Dump(root *Node) string {
 	}
 	walk(root, 0)
 	return b.String()
+}
+
+// TreeDump converts the tree for package treedump, as PMD's XML tree
+// renderer sees it: the getters of each node, then the attributes of an
+// element (getXPathAttributesIterator), null written as an empty string.
+func TreeDump(n *Node) *treedump.Node {
+	var attrs [][2]string
+	for _, a := range n.XPathAttributes() {
+		attrs = append(attrs, [2]string{a.Name, a.Value})
+	}
+	d := &treedump.Node{Name: n.XPathName(), Attributes: treedump.SortAttributes(attrs)}
+	for _, c := range n.Children {
+		d.Children = append(d.Children, TreeDump(c))
+	}
+	return d
 }

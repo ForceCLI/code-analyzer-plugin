@@ -57,6 +57,10 @@ type Node struct {
 	Quote rune
 	// Number is the value of a NumberLiteral.
 	Number float64
+	// JsDoc is the JSDoc comment Rhino's parser gives the node, when
+	// hasJsDoc is set.
+	JsDoc    string
+	hasJsDoc bool
 	// Count holds NumParams, NumComments, NumLabels, NumArguments,
 	// NumStatements, NumCases or NumCatchClause.
 	Count int
@@ -126,7 +130,7 @@ func (n *Node) XPathAttributes() []xpath.Attribute {
 	}
 	attrs = append(attrs,
 		xpath.Attribute{Name: "Image", Type: xpath.Untyped},
-		xpath.Attribute{Name: "JsDoc", Type: xpath.Untyped},
+		n.jsDocAttr(),
 		boolAttr("SideEffects", n.sideEffects))
 	add := func(a ...xpath.Attribute) { attrs = append(attrs, a...) }
 	switch n.Kind {
@@ -207,6 +211,13 @@ func (n *Node) XPathAttributes() []xpath.Attribute {
 		add(boolAttr("Body", n.has(flagBody)))
 	}
 	return attrs
+}
+
+func (n *Node) jsDocAttr() xpath.Attribute {
+	if !n.hasJsDoc {
+		return xpath.Attribute{Name: "JsDoc", Type: xpath.Untyped}
+	}
+	return strAttr("JsDoc", n.JsDoc)
 }
 
 func (n *Node) operatorAttr() xpath.Attribute {

@@ -11,7 +11,9 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
+	"sync"
 	"testing"
+	"time"
 
 	"github.com/ForceCLI/code-analyzer-plugin/engineapi"
 )
@@ -367,5 +369,52 @@ func TestEngine_caches_the_rules_of_a_workspace(t *testing.T) {
 	want := []float64{2, 6.86, 10.58, 14.3, 51.5, 88.7, 93.35, 98, 100}
 	if got := events.runProgress(); !slices.Equal(got, want) {
 		t.Errorf("progress = %v\nwant       %v", got, want)
+	}
+}
+
+// The workers hold at most sourceBudget bytes of source at a time, and a
+// file larger than the budget alone, so that the parallel analysis of
+// large files, such as the minified bundles of salesforcedx-vscode, does
+// not hold the trees of all of them at once.
+func TestRunLanguage_analyzes_at_most_the_source_budget_at_a_time(t *testing.T) {
+	saved := sourceBudget
+	sourceBudget = 1000
+	defer func() { sourceBudget = saved }()
+	dir := t.TempDir()
+	var files []string
+	sizes := map[string]int64{}
+	for i, size := range []int{300, 300, 300, 300, 2500, 300, 300, 999, 1, 300, 300, 300} {
+		file := filepath.Join(dir, "f"+itoa(i)+".js")
+		if err := os.WriteFile(file, []byte(strings.Repeat("x", size)), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		files = append(files, file)
+		sizes[file] = int64(size)
+	}
+	var mu sync.Mutex
+	held, maxHeld := int64(0), int64(0)
+	ran := 0
+	runFile := func(file string, _ []*rule) ([]pmdViolation, []processingError) {
+		mu.Lock()
+		held += sizes[file]
+		if sizes[file] > sourceBudget && held != sizes[file] {
+			t.Errorf("%s was analyzed with %d other bytes", filepath.Base(file), held-sizes[file])
+		} else if sizes[file] <= sourceBudget {
+			maxHeld = max(maxHeld, held)
+		}
+		ran++
+		mu.Unlock()
+		time.Sleep(2 * time.Millisecond)
+		mu.Lock()
+		held -= sizes[file]
+		mu.Unlock()
+		return nil, nil
+	}
+	runLanguage(context.Background(), files, []*rule{{info: &ruleInfo{}}}, runFile, func(int) {})
+	if ran != len(files) {
+		t.Errorf("%d files analyzed, want %d", ran, len(files))
+	}
+	if maxHeld > sourceBudget {
+		t.Errorf("%d bytes analyzed at once, budget %d", maxHeld, sourceBudget)
 	}
 }

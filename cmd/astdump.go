@@ -118,10 +118,6 @@ func executeAstDump(_ context.Context, input AstDumpInput) (*AstDumpOutput, erro
 	}
 	root, err := generateAst(language, filePath)
 	if err != nil {
-		var unsupported *pmd.UnsupportedLanguageError
-		if errors.As(err, &unsupported) {
-			return nil, newPlainError(unsupported.Error())
-		}
 		return nil, newPlainError(getMessage(bundleAstDumpCommand, "error.parseFailed", err.Error()))
 	}
 	if root == nil {

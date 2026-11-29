@@ -2,9 +2,12 @@ package xpath
 
 import (
 	"regexp"
+	"runtime"
+	"strconv"
 	"strings"
 	"sync"
 	"testing"
+	"weak"
 )
 
 // node is a syntax tree node for the tests.
@@ -277,4 +280,96 @@ func TestConcurrentSelect(t *testing.T) {
 		}()
 	}
 	wg.Wait()
+}
+
+func TestMatches_evaluates_with_the_node_as_context_item(t *testing.T) {
+	root := testTree()
+	d := Build[*node](tree{}, root, "Foo.cls")
+	q, err := Compile(`self::Block[pmd:startLine(.) = 3 and @CurlyBrace = true()]`, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for i, want := range []bool{false, true} {
+		got, err := Matches(q, d, root.kids[i])
+		if err != nil || got != want {
+			t.Errorf("block %d: Matches = %v, %v, want %v", i, got, err, want)
+		}
+	}
+	if got, err := Matches(q, d, root); err != nil || got {
+		t.Errorf("root: Matches = %v, %v, want false", got, err)
+	}
+	if _, err := Matches(q, d, &node{}); err == nil {
+		t.Error("no error for a node of another tree")
+	}
+}
+
+// The document keeps the syntax tree node and Info of each element, text
+// and comment node, and nothing for attribute nodes: a JavaScript element
+// has 7 to 15 attributes, and a table over every XDM index took twice the
+// memory of the XDM tree for a minified bundle (see "Memory" under
+// "Engine" in PORT_NOTES.md).
+func TestBuild_keeps_one_entry_per_node_and_none_per_attribute(t *testing.T) {
+	var attrs []Attribute
+	for i := range 20 {
+		attrs = append(attrs, attr("A"+strconv.Itoa(i), Integer, strconv.Itoa(i)))
+	}
+	var kids []*node
+	for i := range 100 {
+		kids = append(kids, el("Leaf", i+2, attrs))
+	}
+	root := el("Root", 1, attrs, kids...)
+	d := Build[*node](tree{}, root, "Foo.js")
+	// The document node, Root and its 100 children.
+	if len(d.nodes) != 102 || len(d.info) != 102 || len(d.xdmIndex) != 102 {
+		t.Errorf("%d nodes, %d infos and %d indexes, want 102", len(d.nodes), len(d.info), len(d.xdmIndex))
+	}
+	q, err := Compile(`//Leaf[pmd:startLine(.) = 50 and @A19 = 19]`, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got, err := Select(q, d)
+	if err != nil || len(got) != 1 || got[0] != kids[48] {
+		t.Errorf("Select = %v, %v, want the 49th leaf", got, err)
+	}
+}
+
+// A compiled query caches, on each function call in it, the function
+// library it was first evaluated with (go-xml's FuncCall.resolve). The
+// library of a document must not keep the document alive, or each rule
+// keeps the first document it ran on, syntax tree included, for the rest
+// of the run.
+func TestDocument_is_released_after_a_query_with_function_calls_ran_on_it(t *testing.T) {
+	q, err := Compile(`//Block[pmd:startLine(.) = 3 and pmd:fileName() = 'Foo.cls' and count(@*) > 0]`, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	released := func() weak.Pointer[Document[*node]] {
+		d := Build[*node](tree{}, testTree(), "Foo.cls")
+		got, err := Select(q, d)
+		if err != nil || len(got) != 1 {
+			t.Fatalf("Select = %v, %v", got, err)
+		}
+		return weak.Make(d)
+	}()
+	runtime.GC()
+	if released.Value() != nil {
+		t.Error("the document is still reachable after the query ran on it")
+	}
+	// A second document gets its own coordinates and file name.
+	d := Build[*node](tree{}, el("Root", 1, nil, el("Block", 3, nil)), "Bar.cls")
+	q2, err := Compile(`//Block[pmd:startLine(.) = 3 and pmd:fileName() = 'Bar.cls']`, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, query := range []*Query{q, q2} {
+		got, err := Select(query, d)
+		want := 0
+		if query == q2 {
+			want = 1
+		}
+		if err != nil || len(got) != want {
+			t.Errorf("%s: Select = %v, %v, want %d nodes", query, got, err, want)
+		}
+	}
+	runtime.KeepAlive(q)
 }

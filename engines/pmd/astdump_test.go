@@ -1,7 +1,6 @@
 package pmd
 
 import (
-	"errors"
 	"os"
 	"path/filepath"
 	"strings"
@@ -56,28 +55,119 @@ func TestGenerateASTApexParseError(t *testing.T) {
 	}
 }
 
-// TestGenerateASTUnportedLanguages checks that the languages whose PMD
-// tree the port does not build give an error that names the language, for
-// any content.  Upstream's errors for html, xml and javascript are bugs
-// that the port does not reproduce (see PORT_NOTES.md).
-func TestGenerateASTUnportedLanguages(t *testing.T) {
-	cases := []struct {
-		language, name, content, want string
-	}{
-		{"html", "h.html", "<html><body><p class=\"x\">hi</p></body></html>\n", "This port of Code Analyzer cannot dump the AST of HTML files: it does not render PMD's HTML tree yet."},
-		{"html", "empty.html", "", "This port of Code Analyzer cannot dump the AST of HTML files: it does not render PMD's HTML tree yet."},
-		{"xml", "x.xml", "<?xml version=\"1.0\"?>\n<a b=\"c\"><d>text</d></a>\n", "This port of Code Analyzer cannot dump the AST of XML files: it does not render PMD's XML tree yet."},
-		{"xml", "bad.xml", "<a><b></a>\n", "This port of Code Analyzer cannot dump the AST of XML files: it does not render PMD's XML tree yet."},
-		{"javascript", "j.js", "var x = 1;\n", "This port of Code Analyzer cannot dump the AST of JavaScript files: it does not render PMD's JavaScript tree yet."},
+// TestGenerateASTDumps dumps files in both formats and compares the
+// dumps with references. For HTML and XML, upstream always fails (bugs 2
+// and 3 in PORT_NOTES.md); the references were written by a copy of PMD's
+// XmlTreeRenderer that names nodes and attributes as treedump does and
+// converted to JSON by code-analyzer's AstDumpAction with nodes without
+// attributes and children listed (bug 5), with the path replaced by FILE.
+func TestGenerateASTDumps(t *testing.T) {
+	cases := []struct{ language, source, xml, json string }{
+		{"html", "html/testdata/ast/Names.html", "html/testdata/ast/Names.html.ast.xml", "html/testdata/ast/Names.html.ast.json"},
+		{"xml", "xml/testdata/ast/Package.xml", "xml/testdata/ast/Package.xml.ast.xml", "xml/testdata/ast/Package.xml.ast.json"},
 	}
 	for _, tc := range cases {
-		t.Run(tc.name, func(t *testing.T) {
-			root, err := GenerateAST(tc.language, writeFile(t, tc.name, tc.content))
-			var unsupported *UnsupportedLanguageError
-			if root != nil || !errors.As(err, &unsupported) || unsupported.Language != tc.language || err.Error() != tc.want {
-				t.Errorf("root %v, error %v, want %q", root, err, tc.want)
+		t.Run(tc.source, func(t *testing.T) {
+			file, err := filepath.Abs(tc.source)
+			if err != nil {
+				t.Fatal(err)
+			}
+			root, err := GenerateAST(tc.language, file)
+			if err != nil {
+				t.Fatal(err)
+			}
+			for _, f := range []struct{ name, want string }{{"xml", tc.xml}, {"json", tc.json}} {
+				var got strings.Builder
+				if f.name == "xml" {
+					err = root.DumpXML(&got)
+				} else {
+					err = root.DumpJSON(&got, file)
+				}
+				if err != nil {
+					t.Fatal(err)
+				}
+				want, err := os.ReadFile(f.want)
+				if err != nil {
+					t.Fatal(err)
+				}
+				if g := strings.ReplaceAll(got.String(), file, "FILE"); g != string(want) {
+					t.Errorf("%s dump differs:\n%s", f.name, g)
+				}
 			}
 		})
+	}
+}
+
+// An empty HTML file has a document node without children.
+func TestGenerateASTEmptyHTML(t *testing.T) {
+	root, err := GenerateAST("html", writeFile(t, "empty.html", ""))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got strings.Builder
+	if err := root.DumpXML(&got); err != nil {
+		t.Fatal(err)
+	}
+	if want := "<?xml version='1.0' encoding='UTF-8' ?>\n<document Image='' NodeName='#document' />\n"; got.String() != want {
+		t.Errorf("got %q, want %q", got.String(), want)
+	}
+}
+
+// The message of a malformed XML file is that of PMD's ParseException,
+// as sf prints it (cmd/testdata/astdump/xml-malformed).
+func TestGenerateASTXMLParseError(t *testing.T) {
+	_, err := GenerateAST("xml", writeFile(t, "bad.xml", "<a><b></a>\n"))
+	want := `Parse exception: org.xml.sax.SAXParseException; lineNumber: 1; columnNumber: 9; The element type "b" must be terminated by the matching end-tag "</b>".`
+	if err == nil || err.Error() != want {
+		t.Errorf("error %v, want %q", err, want)
+	}
+}
+
+// TestGenerateASTJavaScript dumps js/testdata/ast/Literals.js in both
+// formats. Literals.pmd.xml is PMD's dump (the wrapper's PmdAstDumper
+// called with the language id "ecmascript"); Literals.xml differs from it
+// in the scopes of a catch parameter and of an arrow function's parameter,
+// which the port does not reproduce (upstream bug 24). Literals.json is
+// code-analyzer's conversion of Literals.xml, with the path replaced by
+// FILE.
+func TestGenerateASTJavaScript(t *testing.T) {
+	file, err := filepath.Abs(filepath.Join("js", "testdata", "ast", "Literals.js"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	root, err := GenerateAST("javascript", file)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, format := range []string{"xml", "json"} {
+		var got strings.Builder
+		if format == "xml" {
+			err = root.DumpXML(&got)
+		} else {
+			err = root.DumpJSON(&got, file)
+		}
+		if err != nil {
+			t.Fatal(err)
+		}
+		want, err := os.ReadFile(filepath.Join("js", "testdata", "ast", "Literals."+format))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if g := strings.ReplaceAll(got.String(), file, "FILE"); g != string(want) {
+			t.Errorf("%s dump differs:\n%s", format, g)
+		}
+	}
+}
+
+// TestGenerateASTJavaScriptParseError checks the error for a file that
+// skyfire cannot parse. PMD dumps the tree Rhino builds after syntax
+// errors (upstream bug 17); the port reports the error as a run of the
+// rules does.
+func TestGenerateASTJavaScriptParseError(t *testing.T) {
+	_, err := GenerateAST("javascript", writeFile(t, "bad.js", "var x = ;\n"))
+	want := `Parse exception: SyntaxError at line 1, column 9: Unexpected ";"`
+	if err == nil || err.Error() != want {
+		t.Errorf("error %v, want %q", err, want)
 	}
 }
 
