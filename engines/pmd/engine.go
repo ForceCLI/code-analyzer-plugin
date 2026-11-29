@@ -20,7 +20,7 @@ import (
 // Engine is the pmd engine.  It describes the rules of PMD 7.26.0 and of
 // the AppExchange rulesets for the languages of the workspace, as
 // code-analyzer-pmd-engine 0.46.0 does, and runs the rules that are ported
-// to Go: the rules of Apex and the rules of XML.
+// to Go: the rules of Apex, XML and JavaScript.
 type Engine struct {
 	engineapi.EventEmitter
 	config        Config
@@ -299,8 +299,9 @@ type fileRunner func(file string, rules []*rule) ([]pmdViolation, *processingErr
 // languageRunners are the file runners of the languages whose rules are
 // ported.
 var languageRunners = map[string]fileRunner{
-	LanguageApex: runApexFile,
-	LanguageXML:  runXMLFile,
+	LanguageApex:       runApexFile,
+	LanguageXML:        runXMLFile,
+	LanguageJavaScript: runJSFile,
 }
 
 // runLanguage runs the rules on the files in parallel.  started receives

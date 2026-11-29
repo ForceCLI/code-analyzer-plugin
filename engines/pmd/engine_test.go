@@ -266,28 +266,43 @@ func TestRunRules_with_selected_rules_that_are_not_violated_returns_zero_violati
 	}
 }
 
-// Upstream runs ConsistentReturn and WhileLoopsMustUseBraces-javascript
-// too; JavaScript rules are not ported yet, so only the Apex rule reports.
 // MissingEncoding runs on dummy.xml, an empty file, which is a processing
-// error.
+// error. The messages keep the quotes that upstream removes (upstream bug
+// 1).
 func TestRunRules_with_a_non_default_language_returns_the_violations_of_the_ported_rules(t *testing.T) {
 	config := DefaultConfig()
 	config.RuleLanguages = []string{LanguageJavaScript, LanguageXML, LanguageApex}
 	engine := NewEngine(config)
 	events := collectEvents(engine)
-	got := run(t, engine, []string{"ConsistentReturn", "WhileLoopsMustUseBraces-javascript", "MissingEncoding", "AvoidDebugStatements"},
+	got := run(t, engine, []string{"ConsistentReturn", "WhileLoopsMustUseBraces-javascript", "MissingEncoding", "OperationWithLimitsInLoop"},
 		newWorkspace(testDataPath("samplePmdWorkspace")))
-	if len(got) != 1 || got[0].RuleName != "AvoidDebugStatements" {
+	if len(got) != 3 {
 		t.Errorf("got %s", formatViolations(got))
 	}
-	warnings := events.logEvents(engineapi.LogLevelWarn)
-	if len(warnings) != 1 || warnings[0].Message != getMessage("RulesNotPorted", 2, 4) {
+	expectContainsViolation(t, got, sampleViolation("OperationWithLimitsInLoop", "Avoid operations in loops that may hit governor limits",
+		"OperationWithLimitsInLoop.cls", 4, 38, 4, 62))
+	expectContainsViolation(t, got, sampleViolation("ConsistentReturn", "A function should not mix 'return' statements with and without a result.",
+		"ConsistentReturn.js", 1, 1, 6, 2))
+	expectContainsViolation(t, got, sampleViolation("WhileLoopsMustUseBraces-javascript", "Avoid using 'while' statements without curly braces",
+		"WhileLoopsMustUseBraces.js", 2, 1, 3, 9))
+	if warnings := events.logEvents(engineapi.LogLevelWarn); len(warnings) != 0 {
 		t.Errorf("warnings = %v", warnings)
 	}
 	xmlError := "PMD issued a processing error for file '" + testDataPath("samplePmdWorkspace", "dummy.xml") + "':\n" +
 		"    ParseException: Parse exception: org.xml.sax.SAXParseException; lineNumber: 1; columnNumber: 1; Premature end of file."
 	if errs := events.logEvents(engineapi.LogLevelError); !slices.ContainsFunc(errs, func(e engineapi.LogEvent) bool { return e.Message == xmlError }) {
 		t.Errorf("errors = %v", errs)
+	}
+}
+
+func TestRunRules_with_txt_files_associated_with_javascript_runs_the_javascript_rules_on_them(t *testing.T) {
+	config := DefaultConfig()
+	config.FileExtensions[LanguageJavaScript] = []string{".txt"}
+	got := run(t, NewEngine(config), []string{"WhileLoopsMustUseBraces-javascript"},
+		newWorkspace(testDataPath("samplePmdWorkspace", "sampleViolations")))
+	if len(got) != 1 || got[0].RuleName != "WhileLoopsMustUseBraces-javascript" ||
+		got[0].CodeLocations[0].File != testDataPath("samplePmdWorkspace", "sampleViolations", "WhileLoopsMustUseBraces.txt") {
+		t.Errorf("got %s", formatViolations(got))
 	}
 }
 

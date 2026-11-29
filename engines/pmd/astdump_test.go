@@ -71,7 +71,7 @@ func TestGenerateASTUnportedLanguages(t *testing.T) {
 		{"html", "empty.html", "", "This port of Code Analyzer cannot dump the AST of HTML files: it does not build PMD's HTML tree yet."},
 		{"xml", "x.xml", "<?xml version=\"1.0\"?>\n<a b=\"c\"><d>text</d></a>\n", "This port of Code Analyzer cannot dump the AST of XML files: it does not render PMD's XML tree yet."},
 		{"xml", "bad.xml", "<a><b></a>\n", "This port of Code Analyzer cannot dump the AST of XML files: it does not render PMD's XML tree yet."},
-		{"javascript", "j.js", "var x = 1;\n", "This port of Code Analyzer cannot dump the AST of JavaScript files: it does not build PMD's JavaScript tree yet."},
+		{"javascript", "j.js", "var x = 1;\n", "This port of Code Analyzer cannot dump the AST of JavaScript files: it does not render PMD's JavaScript tree yet."},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {

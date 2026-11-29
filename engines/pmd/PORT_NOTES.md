@@ -268,9 +268,11 @@ JavaScript 1, the Apex example 1) compile. The 18 XML-family rules pass all
 50 cases of their rule tests on a PMD-shaped XML tree built with
 `encoding/xml` (`document` root with `XmlEncoding`, elements, `text` and
 `cdata-section` elements with `@Text`, `comment` elements); the 14 XML
-rules the engine runs now run on `engines/pmd/xml` (see "XML tree"). The ECMAScript,
-HTML and Visualforce rules return the expected counts on hand-built trees
-with PMD's node names, and the Apex example rule passes its test.
+rules the engine runs now run on `engines/pmd/xml` (see "XML tree"), and the
+18 ECMAScript and AppExchange JavaScript XPath rules on `engines/pmd/js`
+(see "JavaScript rules"). The HTML and Visualforce rules return the
+expected counts on hand-built trees with PMD's node names, and the Apex
+example rule passes its test.
 
 Known differences from Saxon:
 
@@ -627,6 +629,277 @@ Files copied: `testdata/*.xml` from PMD 7.26.0
 of code-analyzer-core `e2ac4f9` (BSD-3-Clause); `testdata/metrics/*.xml`
 from PMD's `pmd-apex/src/test/resources/net/sourceforge/pmd/lang/apex/metrics/internal/xml/`.
 
+## JavaScript tree (`engines/pmd/js`)
+
+PMD 7.26.0 parses JavaScript with Mozilla Rhino 1.7.15.1
+(`EcmascriptParser.parseEcmascript`): language version `VERSION_ES6`
+(code-analyzer's wrapper forces PMD's default version "9", ES2018, which
+`determineRhinoLanguageVersion` maps to ES6), IDE mode, comments and
+JSDoc comments recorded, trailing comma warnings, reserved words allowed as
+identifiers. `EcmascriptTreeBuilder` wraps each Rhino `AstNode` in a PMD
+node named by Rhino's `shortName` (`AstRoot`, `FunctionNode`, `Name`, ...),
+with the children in the order of Rhino's `visit` methods. The package
+builds that tree without Rhino: it parses the file with skyfire's ESTree
+parser and translates the ESTree into Rhino's nodes, regions and comment
+nodes.
+
+```go
+tree, err := js.Parse(text, js.Options{})  // err is a *js.ParseError
+tree.Root                                  // *js.Node of kind AstRoot
+tree.Comments                              // every comment, with its line and text (for NOPMD)
+n.Kind, n.Children, n.XPathAttributes()    // what XPath sees
+n.BeginLine, n.BeginColumn, n.EndLine, n.EndColumn
+js.NewXPathDocument(tree.Root, "Foo.js")   // tree for package xpath
+js.ConsistentReturn(tree.Root)             // the functions ConsistentReturnRule reports
+js.Options{RhinoQuirks: true}              // Rhino's regions and scopes, for comparing trees
+```
+
+### What Rhino parses
+
+Rhino 1.7.15 does not parse much of current JavaScript. With PMD's
+settings it reports syntax errors for classes, `import` and `export`
+declarations, `async` functions and `await`, spread elements, object rest
+and spread, default parameter values, optional chaining (`?.`), `??`,
+private class members (`#x`), decorators, computed property keys, getters
+and methods in classes, `for (const x of y)` and a comment between `for (`
+and the loop's first token. Measured on every `.js`, `.cjs` and `.mjs` file
+of seven projects (lwc-recipes, dreamhouse-lwc, ebikes-lwc, NebulaLogger,
+Nonprofit-Success-Pack, declarative-lookup-rollup-summaries,
+sf-plugin-use-example):
+
+| Project | JavaScript files | Files with Rhino errors |
+|---|---|---|
+| lwc-recipes | 287 | 281 |
+| dreamhouse-lwc | 46 | 45 |
+| ebikes-lwc | 45 | 42 |
+| NebulaLogger | 54 | 50 |
+| Nonprofit-Success-Pack | 378 | 221 |
+| declarative-lookup-rollup-summaries | 62 | 15 |
+| sf-plugin-use-example | 9 | 4 |
+| total | 881 | 658 |
+
+The first error of 578 files is an `import` declaration and of 57 an
+`export` declaration; the other first errors are spread or rest (15),
+`class` (3), `async` (2), `??` (1), a comment in a `for` header (1) and a
+JSON file (1). The files have 22,173 errors in all, mostly "syntax error",
+"missing ; before statement" and "identifier is a reserved word: import"
+or "await". PMD does not report them: see upstream bug 17 under "Engine".
+Rhino also reports "TypeError: redeclaration of const x" for a `const`
+declared again in a sibling block, because it defines `const` names in the
+enclosing function (`Parser.defineSymbol`); it still builds the whole tree,
+so this error does not change PMD's results.
+
+### Parsing
+
+The file is read as for the other languages (`decodeUTF8`) and normalized
+as PMD's `TextDocument` normalizes it (byte order mark removed, line
+endings `\n`), so that offsets in UTF-16 code units are PMD's offsets.
+skyfire parses it with `estree.FlavorBabel`, JSX and `SourceType:
+"module"`, the options of Code Analyzer's ESLint engine for JavaScript
+(`@babel/eslint-parser`), so that decorators parse. A file that is not a
+valid module is parsed again as a script, so that scripts using what
+modules forbid (`with`, legacy octal literals, reserved words of strict
+mode) are analyzed; when both fail, the error of the parse that read
+further is reported. A file is a module, for the scopes below, when it has
+an `import` or `export` declaration.
+
+### Translation
+
+Each ESTree node that Rhino also parses becomes the node Rhino's `Parser`
+creates, with Rhino's children and region. The regions follow the
+`Parser` methods: a statement starts at its first token and includes its
+semicolon (`autoInsertSemicolon`); a `FunctionNode` starts at `function`,
+an arrow function at its parameters, a method of an object literal at its
+`(` and a getter or setter at its property name; a `Name` is measured by
+its identifier; a number keeps its source text with the radix prefix in
+lower case (`0x1F`); `a || b || c` and `a && b && c` are right associative
+(`orExpr`, `andExpr`); each pair of parentheses is a
+`ParenthesizedExpression` except those of an `if`, `while`, `do`,
+`switch` or `with` condition and those around the only argument of a call;
+an array hole is an `EmptyExpression` at the comma after it, and a missing
+part of a `for` header an `EmptyExpression` at its semicolon; `case`
+statements are children of their `SwitchCase`; a `catch` block is a
+`Scope`; a concise arrow function's body is a `Block` holding a
+`ReturnStatement`.
+
+Comments: Rhino's parser makes some comments statements of a statement
+list (`Parser.parse`, `parseFunctionBody`, `statements()` through
+`statement()`, and a switch case's loop) and skips the others. The port
+adds, to the root, a function body, a block or a case, each comment between
+its statements, except those that the parse of the preceding statement
+takes:
+
+- all comments after a statement that ends without a semicolon in an
+  expression (the expression's parse skips comments while it looks for an
+  operator), after an `if` without `else` (`matchToken(ELSE, true)`),
+  after a `do` loop without a semicolon and after a `try` without
+  `finally`;
+- one comment for each `statement()` call that ends at the statement, when
+  the comment starts on the line Rhino records for that statement (its
+  inline comment): the line of the statement's keyword or first token, of
+  the `(` of a `switch`, of the `.`, `[`, `(` or `?` of an expression
+  statement that starts with a name, and so on (`lineno` in `build.go`).
+  Function declarations directly in the root or a function body get no
+  inline comment.
+
+In a case, the first remaining comment on the line of `case` is the case's
+inline comment. Comments between `switch (...) {` and the first case are
+not in the tree. This reproduces, among others, that a comment after a
+`return` on a line of its own is a sibling of the `return` (UnreachableCode
+leaves such comments out, bug 29).
+
+Scopes (`Name.isLocalName`, the attributes `LocalName` and `GlobalName`):
+the scope nodes are `AstRoot`, `FunctionNode`, `Scope`, the loops and
+`LetNode`. `var`, `const`, function declarations, parameters and the names
+of destructured parameters are defined in the enclosing function or root,
+`let` in the enclosing scope node, as `Parser.defineSymbol` does. A name
+is local when the scope that defines it is not the root, or, in a module,
+when it is the root. Every `Name` is looked up, including property names.
+
+Attributes: those of PMD's node classes (`AttributeAxisIterator`), with
+`Image` null on every node (PMD 7 gives ECMAScript nodes no image).
+`SideEffects` is Rhino's `hasSideEffects` (by node type and operator; an
+expression statement outside a function has `Result` and side effects).
+`NumberLiteral` has `NormalizedImage` and `Inaccurate` as
+`ASTNumberLiteral` computes them (`Inaccurate` compares the literal's
+exact value with the decimal of the nearest double). `JsDoc` is always
+null: no rule uses it. `NumComments` is the number of comments in the file.
+`TrailingComma` is set on an array or object literal whose last token
+before the closing bracket is a comma.
+
+### Modern syntax
+
+Syntax Rhino does not parse is mapped to the nearest Rhino node, so that
+each rule finds what its documentation describes in it:
+
+| ESTree | PMD node | Notes |
+|---|---|---|
+| `ClassDeclaration`, `ClassExpression` | `FunctionNode` named by the class | children: the `Name`, the superclass expression, a `Block` holding the members; `NumParams` 0. A class declaration defines its name in the enclosing scope, as `let` does |
+| `MethodDefinition` (method, constructor, `get`, `set`) | `FunctionNode` named by its key | `Getter` or `Setter` set for accessors; region from the key, or from `static`, `async`, `get` or `set`, to `}` |
+| `PropertyDefinition`, `AccessorProperty` (field) | `ObjectProperty` of its key and value | `Operator` `=`; not an `Assignment`, so GlobalVariable does not report fields |
+| `StaticBlock` | `FunctionNode` without a name | its statements in a `Block` |
+| a comment between class members | `Comment` in the class's `Block` | every such comment; Rhino's inline comments do not apply |
+| `Decorator` | `ExpressionStatement` of its expression | placed before the member or class it decorates, in the class's `Block` |
+| `PrivateIdentifier` | `Name` | identifier with `#` |
+| `ImportDeclaration` | `VariableDeclaration` with `Const` | one `VariableInitializer` per imported name, without an initializer; the names are defined in the root |
+| `ExportNamedDeclaration`, `ExportDefaultDeclaration` with a declaration | the declaration | |
+| `ExportDefaultDeclaration` with an expression | `ExpressionStatement` | region of the whole statement |
+| `ExportNamedDeclaration` without a declaration, `ExportAllDeclaration` | no node | |
+| `async` functions and methods | `FunctionNode` | |
+| `AwaitExpression` | `UnaryExpression` with `Operator` `await` | |
+| `SpreadElement`, `RestElement` in a literal or pattern | `UnaryExpression` with `Operator` `...` | in an object literal wrapped in an `ObjectProperty` with `Operator` `...` |
+| `RestElement` parameter | `Name` | as Rhino represents a rest parameter |
+| `AssignmentPattern` (default value) | `Assignment` with `Operator` `=` | its left side is defined as a parameter or binding |
+| `ChainExpression` (`a?.b`, `a?.()`) | the `PropertyGet`, `ElementGet` or `FunctionCall` | |
+| `??`, `??=`, `&&=`, `\|\|=` | `InfixExpression`, `Assignment` with that operator | |
+| computed property key | the key expression as the property's left child | |
+| `ImportExpression` | `FunctionCall` of a `Name` `import` | |
+| `MetaProperty` (`new.target`, `import.meta`) | `PropertyGet` of two `Name`s | |
+| `Super` | `KeywordLiteral` with `Literal` `super` | |
+| `for (const x of y)`, `for await` | `ForInLoop` with `ForOf` | |
+| optional `catch` binding | `CatchClause` without a `Name` | |
+| `JSXElement`, `JSXFragment` | `XmlLiteral` | `XmlString` for the source text between expressions in braces, an `XmlExpression` for each (with `XmlAttribute` in an attribute), as Rhino represents an E4X literal |
+
+### `RhinoQuirks`
+
+With `Options{RhinoQuirks: true}` the tree reproduces the Rhino behaviour
+that "Upstream bugs not reproduced" lists as bugs 22, 23 and 24: the regions of
+unary expressions, concise arrow functions, `throw` without a semicolon,
+`do` loops without a semicolon, switch cases without statements, catch
+blocks, tagged templates, generator declarations, a line comment that ends
+the file and a variable after a comment, and the scopes of arrow
+functions, catch parameters and destructured variables. It exists to
+compare the tree with PMD's; the engine does not use it.
+
+### Differences
+
+- `JsDoc` is null; Rhino attaches JSDoc comments to some nodes.
+- `NumComments` counts every comment; Rhino's count can be lower (bug 21).
+- A file skyfire cannot parse is a processing error (bug 17); one that
+  Rhino rejects is analyzed.
+- Labeled loops, a `catch` without a parameter and characters outside the
+  Basic Multilingual Plane: see bugs 20, 25 and 26.
+
+### Tests
+
+- `tree_test.go`: the trees of `testdata/trees` (self-written sources for
+  comments, statements, expressions, functions and scopes, and five files
+  of PMD's `pmd-javascript/src/test/resources/.../ecmascript/ast/testdata`)
+  built with `RhinoQuirks` are compared with PMD's
+  (`<name>.pmd.txt`, written by `internal/refdump/JsRefDump.java` with
+  `-Dnojsdoc=true`); the five files listed in `portDifferences` have the
+  port's tree in `<name>.port.txt` (labeled loops, and three PMD files
+  Rhino does not parse or that are not JavaScript). Tests of the regions
+  and scopes of the upstream bugs with and without `RhinoQuirks`, of the
+  modern syntax mapping, of module scopes, of the syntax error, of number
+  attributes and of ConsistentReturn.
+- `internal/jsdump` writes the port's trees in JsRefDump's format, for
+  comparing corpora.
+
+### Parity
+
+`JsRefDump` and `jsdump -quirks` dumped every node (name, coordinates,
+attributes except `JsDoc` and `NumComments`) of the 223 files of the seven
+projects that Rhino parses without errors: 214 are identical. The other 9
+are 8 files with labeled loops (bug 20) and `prism.min.js` of
+NebulaLogger, for which PMD fails (bug 25). The 114 code snippets of the rule
+tests: identical except 9 that are not JavaScript (see "JavaScript rules")
+and those with syntax Rhino does not parse.
+
+## JavaScript rules
+
+code-analyzer maps 19 JavaScript rules: 17 XPath rules of PMD's
+`category/ecmascript` rulesets, PMD's Java rule ConsistentReturn and the
+AppExchange XPath rule AvoidLwcBubblesComposedTrue. The XPath rules run on
+the tree of `engines/pmd/js` (`jsrules.go`), unchanged except
+GlobalVariable and UnreachableCode, whose expressions `xpathOverrides`
+(`xpathoverrides.go`) replaces because of upstream bugs 28 and 29. The
+vendored rulesets keep PMD's expressions, so that
+`generate/vendor-rulesets.sh` can refresh them; an override applies only
+while the vendored expression is the one it replaces, which
+`TestXPathOverrides_apply_to_the_vendored_rules` checks.
+ConsistentReturnRule is ported in `js/rules.go`: a function is reported
+when its own `return` statements, those whose nearest enclosing function
+is it, include one with a result and one without.
+
+As for the other languages, `XPathRule` gives the rule's message the
+node's image or else its `Name`, `SimpleName`, `MethodName` or `Value`
+attribute; ECMAScript nodes have no image, so InaccurateNumericLiteral
+gets the literal's `Value`. For a `Name` the port gives its identifier
+(bug 18).
+
+A violation is suppressed when a comment on its begin line contains
+`NOPMD` anywhere in its text (`EcmascriptParser.parse`); the line of a
+block comment is the line it starts on. JavaScript has no
+`@SuppressWarnings`.
+
+### Tests
+
+`engines/pmd/jsrules_test.go` runs the 19 rules, read from the vendored
+rulesets, on their rule tests (`js/testdata/rules`, with the
+`rule-property` values of each test): PMD 7.26.0's tests of the 18 PMD
+rules and `pmd-rules`'s test of AvoidLwcBubblesComposedTrue, 114 cases.
+105 pass (counts, lines and messages); 9 are not run because their code is
+not JavaScript, which Rhino parses and skyfire rejects
+(`jsTestsNotApplicable`): six declare a function without a name
+(GlobalVariable, ScopeForInVariable), two declare `const` or `let` names
+twice in one scope (UnnecessaryBlock #2305), one declares a name twice
+with `const` (UnnecessaryBlock #4129), and one writes `{,}`
+(AvoidTrailingComma).
+
+`engines/pmd/jsworkspace_test.go` compares a run of the 19 rules on
+`testdata/jsWorkspace` with sf's (`testdata/sf_run_jsWorkspace.json`); see
+"Tests" and "Parity" under "Engine".
+
+Files copied: `js/testdata/rules/*.xml` from PMD 7.26.0
+`pmd-javascript/src/test/resources/net/sourceforge/pmd/lang/ecmascript/rule/*/xml/`
+(BSD-style) and `AvoidLwcBubblesComposedTrue.xml` from
+`pmd-rules/src/test/resources/sfca/rulesets/appexchange_javascript/xml` of
+code-analyzer-core `e2ac4f9` (BSD-3-Clause); `js/testdata/trees/pmd_*.js`
+from PMD's `pmd-javascript/src/test/resources/net/sourceforge/pmd/lang/ecmascript/ast/testdata`.
+The `.pmd.txt` files are PMD's output for the sources. Rhino's source was
+read to write the translation; no Rhino code is copied.
+
 ## AST dump (`astdump.go`)
 
 `GenerateAST(language, file)` is `PmdEngine.generateAst` of
@@ -642,7 +915,7 @@ Apex only:
 | `visualforce` | the tree | `*UnsupportedLanguageError`: the port has no parser that builds PMD's Visualforce tree |
 | `html` | always fails (bug 2 below) | `*UnsupportedLanguageError`: the port does not build PMD's HTML tree yet |
 | `xml` | always fails (bug 3 below) | `*UnsupportedLanguageError`: the port builds PMD's XML tree for the rules (`engines/pmd/xml`) but does not render it yet |
-| `javascript` | always fails (bug 4 below) | `*UnsupportedLanguageError`: the port does not build PMD's JavaScript tree yet |
+| `javascript` | always fails (bug 4 below) | `*UnsupportedLanguageError`: the port builds PMD's JavaScript tree for the rules (`engines/pmd/js`) but does not render it yet |
 
 The command reports an `*UnsupportedLanguageError` with its message alone,
 for example "This port of Code Analyzer cannot dump the AST of XML files:
@@ -709,7 +982,8 @@ output; the `.port.*` files next to them hold the port's.
    `LanguageRegistry.PMD.getLanguageById("javascript")`, which returns
    null because PMD's id is `ecmascript`
    (`pmd-javascript/.../ecmascript/EcmascriptLanguageModule.java`). The
-   port reports that it cannot dump JavaScript files yet.
+   port reports that it cannot dump JavaScript files yet: a dump of its
+   tree could not be compared with sf's output.
 
 The code-analyzer files are at tag v5.16.0 of forcedotcom/code-analyzer,
 the engine files at the 0.46.0 release of forcedotcom/code-analyzer-core,
@@ -758,9 +1032,9 @@ the rules that run are evaluated in Go.
 - [x] `describeRules`: the 134 rules of `sf code-analyzer rules -r pmd`,
       by workspace languages and `rule_languages`, cached per workspace
 - [x] `runRules`: the 84 Apex rules (17 XPath, 54 PMD Java, 13
-      AppExchange Java) on the Apex tree and the 15 XML rules on the XML
-      tree; the other selected rules are not run and a warning gives their
-      number
+      AppExchange Java) on the Apex tree, the 15 XML rules on the XML
+      tree and the 19 JavaScript rules on the JavaScript tree; the other
+      selected rules are not run and a warning gives their number
 - [x] Violations: rule names, PMD's message formatting with rule
       properties, locations, PMD's order
 - [x] Suppression: `NOPMD` comments and `@SuppressWarnings` annotations
@@ -772,8 +1046,10 @@ the rules that run are evaluated in Go.
       in Go (`secrets.go`); processing errors with Xerces's messages
 - [x] Java rules of Apex (54 PMD rules) and the 13 AppExchange Apex rules
       (Java), in Go in `apex/rules`
-- [ ] JavaScript rules (17 PMD XPath, 1 PMD Java, 1 AppExchange XPath):
-      skyfire's tree mapped to PMD's Rhino node names
+- [x] JavaScript rules (17 PMD XPath, 1 PMD Java, 1 AppExchange XPath):
+      skyfire's ESTree translated to PMD's Rhino tree (`engines/pmd/js`),
+      ConsistentReturn in Go; files skyfire cannot parse are processing
+      errors
 - [ ] HTML rules (1 PMD XPath, 2 PMD Java, 2 AppExchange Java); the
       Visualforce rules (3 PMD Java, 6 AppExchange Java, 2 AppExchange
       XPath) need a Visualforce parser
@@ -800,6 +1076,7 @@ the rules that run are evaluated in Go.
 | `pmd-cpd-wrappers/.../PmdRunner.java`, `ProgressReporter.java` | `engine.go` (`RunRules`, `runLanguage`, `progressReporter`) |
 | PMD ruleset loading (`RuleSetFactory`, `RuleFactory`) | `ruleset.go` |
 | PMD `XPathRule.apply`, `RuleContext.makeMessage`, `ApexAnnotationSuppressor`, `AbstractAnnotationSuppressor`, `ViolationSuppressor.NOPMD_COMMENT_SUPPRESSOR`, `RuleViolation.DEFAULT_COMPARATOR` | `apexrules.go`, `xmlrules.go`, `messageformat.go`, `engine.go` (`sortPMDViolations`) |
+| The expressions of GlobalVariable and UnreachableCode in `category/ecmascript/*.xml` (bugs 28 and 29) | `xpathoverrides.go` |
 | PMD `pmd-xml` (`XmlParserImpl`, `XmlNodeWrapper`, `DOMLineNumbers`) | `xml/` (see "XML tree") |
 | `pmd-rules/.../xml/DetectSecretsInCustomObjects.java`, `.../utils/SecretsInPackageUtils.java` | `secrets.go` |
 | PMD `pmd-apex/.../rule/**/*Rule.java`, `rule/internal/Helper.java`, `AbstractCounterCheckRule`, `metrics/**` | `apex/rules/` (see "Apex Java rules") |
@@ -863,9 +1140,10 @@ wrapper's steps give upstream.
    languages run in the order of their first selected rule, and only those
    with files.
 3. The rules of Apex (17 XPath rules and the 67 Java rules of package
-   `apex/rules`) and the rules of XML (14 XPath rules and
-   ProtectSensitiveData) run; every other selected rule of a language
-   with files is not run. When there are any, a warning
+   `apex/rules`), the rules of XML (14 XPath rules and
+   ProtectSensitiveData) and the rules of JavaScript (18 XPath rules and
+   ConsistentReturn) run; every other selected rule of a language with
+   files is not run. When there are any, a warning
    "N of the M selected pmd rules are not ported to this version of the
    pmd engine and were not run, so their violations are not reported." is
    logged (M counts every selected rule) and a Debug log lists them.
@@ -892,6 +1170,11 @@ wrapper's steps give upstream.
    for personal data (`SSN`, `PASSPORT`, ...) is reported unless
    `/CustomField/type` is `EncryptedText` (see bug 4 below). XPath's text
    nodes join adjacent text and CDATA nodes, as in `javax.xml.xpath`.
+   Each JavaScript file is read the same way and parsed as described under
+   "JavaScript tree"; a file that skyfire cannot parse is a processing
+   error with the message
+   `ParseException: Parse exception: SyntaxError at line <line>, column <column>: <skyfire's message>`
+   (bug 17). ConsistentReturn runs once per file on the root node.
 6. A Java rule of Apex runs once per file on the root node, as described
    under "Apex Java rules", and reports its violations with its message
    pattern and arguments.
@@ -911,7 +1194,9 @@ wrapper's steps give upstream.
      (case-sensitive).
 
    PMD suppresses no violation of an XML rule: its XML parser records no
-   `NOPMD` comments.
+   `NOPMD` comments. A violation of a JavaScript rule is suppressed when a
+   comment that starts on its begin line contains `NOPMD` anywhere
+   (`EcmascriptParser.parse`).
 8. Violations are sorted per language as PMD's report keeps them
    (`RuleViolation.DEFAULT_COMPARATOR`): by absolute path, begin line,
    begin column, message, end line, end column and rule name, strings by
@@ -1144,6 +1429,223 @@ upstream maps the wrapper's `[Progress]` lines), and 93.35, 98 and 100.
     trigger code. The port treats the code as not test code. Test:
     `TestIsTestBlock_follows_pmd_apex_utils`.
 
+17. **PMD runs the JavaScript rules on the tree Rhino builds after syntax
+    errors.** Rhino 1.7.15 reports syntax errors for 658 of the 881
+    JavaScript files of the seven projects measured under "JavaScript
+    tree", mostly for `import` and `export` declarations, classes and
+    other syntax it does not parse. Cause:
+    `EcmascriptParser.parse` (`pmd-javascript/.../ecmascript/ast/EcmascriptParser.java`)
+    logs the errors as a warning and builds the tree anyway (its comment:
+    "can't throw ParseException as that would fail many analysis");
+    `Parser.statement()` (Rhino `org/mozilla/javascript/Parser.java`)
+    replaces each statement that fails with an `EmptyStatement` after
+    skipping to the next semicolon or line break, so the statements of a
+    class's methods become statements of the file and the class syntax
+    disappears. sf reports no processing error for these files (the
+    warning goes to code-analyzer's `slf4j-nop`), and 3,087 of its 18,527
+    violations of the JavaScript rules on the seven projects are in them;
+    2,469 of those are GlobalVariable, for example `this.error = error;`
+    in a method's `catch` block, which Rhino parses as a statement of the
+    file after it skipped the class and the `catch`, so that `error` is no
+    longer declared. The
+    port analyzes such files as skyfire parses them, with the mapping of
+    "Modern syntax", and reports a file skyfire cannot parse as a
+    processing error with skyfire's message. Rhino also rejects valid
+    JavaScript in files that use only syntax it supports otherwise:
+    `for (const x of y)` and a comment between `for (` and the loop's
+    first token (`Parser.forLoop` peeks the comment as the loop's first
+    token); the port parses them. Tests:
+    `TestRunRules_matches_code_analyzer_on_the_javascript_workspace`
+    (`lwc/bubbles/bubbles.js`, `modern/rejected.js`, `modern/module.mjs`,
+    `invalid/syntaxError.js`), `TestParse_maps_modern_syntax_to_rhino_nodes`.
+18. **ScopeForInVariable's message names the variable `'null'`.** sf
+    reports "The for-in loop variable 'null' should be explicitly scoped
+    with var to avoid pollution." for every violation. Cause: PMD 7.0.0
+    removed the image of `ASTName` (commit `c8333f034d`, "[javascript]
+    Avoid using @Image"), and `XPathRule.getFirstMessageArgFromNode`
+    (`pmd-core/.../lang/rule/xpath/XPathRule.java`) falls back only to the
+    attributes `Name`, `SimpleName`, `MethodName` and `Value`; a Name's
+    attribute is `Identifier`, so the argument is null. PMD 6 gave the
+    identifier. The port gives the identifier ("The for-in loop variable
+    'key' ..."). Tests: `TestRunRules_matches_code_analyzer_on_the_javascript_workspace`
+    (`es5/rules.js` line 23, `es5/upstream.js` line 31).
+19. **PMD reports a node once for each rule chain node that selects it.**
+    For `x = a ? b : c ? (d = 1) : e`, sf reports AssignmentInOperand
+    twice at `d = 1`: the assignment is in the result of both conditional
+    expressions. Cause: PMD evaluates an XPath rule that starts with
+    `//Name` once for each node of that name (the rule chain,
+    `SaxonXPathRuleQuery.evaluate` in
+    `pmd-core/.../lang/rule/xpath/internal/SaxonXPathRuleQuery.java`), and
+    `XPathRule.apply` reports every result of each evaluation; only the
+    results of one evaluation are made unique. AssignmentInOperand's
+    branches go from an `IfStatement`, a loop or a `ConditionalExpression`
+    to all its descendants, so an assignment under nested ones is reported
+    for each. On the files of the seven projects that Rhino parses without
+    errors, 2,334 of sf's 15,440 JavaScript violations are such
+    repetitions. The port evaluates each expression once and reports each
+    node once. Test: `TestRunRules_matches_code_analyzer_on_the_javascript_workspace`
+    (`es5/upstream.js` line 30).
+20. **Rhino gives a labeled loop a wrong region.** For a loop with a
+    label inside a function, or for the first loop inside a labeled block,
+    sf reports ForLoopsMustUseBraces with an end far after the loop
+    (`d3.v5.min.js` 2:78555-2:157302 for a loop that ends at 2:78694), or
+    reports the processing error `ContextedRuntimeException:
+    java.lang.IndexOutOfBoundsException: Region [start=175952, end=352342[
+    is not in range of this document` and drops the violation
+    (`jquery-ui-1.12.1.min.js` of Nonprofit-Success-Pack). Cause:
+    `Parser.enterLoop` gives the loop the label as parent and shifts its
+    position by the label's position before the loop is parsed, and
+    `restoreRelativeLoopPosition` shifts it back by the position of the
+    label's parent, which is not yet the label's final position. The port
+    gives the loop its source region. Test:
+    `TestRunRules_matches_code_analyzer_on_the_javascript_workspace`
+    (`es5/labeledLoop.js`); `TestParse_builds_the_trees_of_pmd` lists the
+    affected trees.
+21. **Rhino leaves comments out of the comments of the file, and their
+    NOPMD is lost.** sf reports GlobalVariable for
+    `function f() {/* NOPMD */ g = 1; }` when another comment starts at
+    offset 1 of the file. Cause: `AstRoot.addComment` (Rhino
+    `org/mozilla/javascript/ast/AstRoot.java`) adds each comment to a
+    `TreeSet` ordered by `AstNode.PositionComparator`, which compares
+    positions relative to the parent; a comment inside a block has a
+    position relative to the block and is dropped when it compares equal
+    to a comment already in the set. PMD reads the suppression comments
+    from that set (`EcmascriptParser.parse`) and `NumComments` is its
+    size. The port keeps every comment. Test:
+    `TestRunRules_matches_code_analyzer_on_the_javascript_workspace`
+    (`es5/droppedComment.js`).
+22. **Rhino gives some nodes regions that do not cover them.** The
+    reported locations differ where a rule reports such a node or a node
+    that ends with one:
+    - a `UnaryExpression` starts at its operand, not at its operator
+      (`UnaryExpression(int, int, AstNode)` ignores the operator
+      position), so IfElseStmtsMustUseBraces reports `!n && go();` from
+      `n`;
+    - a concise arrow function and its `Block` end after the token that
+      follows the body, which `parseFunctionBody` has peeked
+      (`ts.tokenEnd`), so `n = () => 1` followed by `go();` on the next
+      line ends after `go`;
+    - a `throw` without a semicolon has the length of its expression
+      (`new ThrowStatement(pos, expr)`);
+    - a `do` loop without a semicolon ends at its body (`Parser.doLoop`);
+    - a switch case without statements is measured from the `switch`
+      (`switchStatement` uses the switch's position for the case's
+      length);
+    - a catch block starts at `catch` and ends one character before its
+      `}`;
+    - a generator declaration starts at `*`;
+    - a line comment that ends the file without a line break ends one
+      character early, and its value loses its last character;
+    - a variable declarator that follows a comment starts at the comment,
+      and ends with it when it has no initializer (`Parser.variables`).
+
+    On the files of the seven projects that Rhino parses without errors,
+    24 violations have different locations: 13 of
+    IfElseStmtsMustUseBraces and 11 of IfStmtsMustUseBraces. The port
+    gives each node the region of its source. A judgment call: these are
+    the regions PMD's JavaScript tree has always had, but the javadoc of
+    the `UnaryExpression` constructor says it encompasses the operator.
+    Tests: `TestParse_gives_nodes_their_regions_where_rhino_does_not`,
+    `TestRunRules_matches_code_analyzer_on_the_javascript_workspace`
+    (`es5/upstream.js` lines 25 to 29).
+23. **Names that Rhino does not define are global for GlobalVariable.**
+    sf reports GlobalVariable for `y = x` in `var h = (x) => { var y; y = x; };`,
+    for `e = 1` in `catch (e) { e = 1; }` and for `p = 2` after
+    `var { p } = o;`. Cause: `Parser.arrowFunction` does not set the
+    function's parent scope, which `Parser.function` sets in IDE mode, so
+    `Name.isLocalName` finds every name an arrow function defines in a
+    scope without parent; `Parser.tryStatement` does not define the catch
+    parameter; `Parser.variables` defines the names of a destructuring
+    declaration only when code is generated. On the files of the seven
+    projects that Rhino parses without errors, 124 of sf's GlobalVariable
+    violations are such names (in `cronstrue` of
+    declarative-lookup-rollup-summaries, assignments in arrow functions).
+    The port defines these names in the arrow function, the catch block
+    and the declaration's scope. Tests:
+    `TestParse_resolves_names_where_rhino_does_not`,
+    `TestRunRules_matches_code_analyzer_on_the_javascript_workspace`
+    (`es5/upstream.js` lines 11, 18 and 23).
+24. **Rhino creates a tagged template without a region.** For
+    `x = tag\`c\`;` sf reports the processing error
+    `ContextedRuntimeException: java.lang.IllegalArgumentException: endLine must be >= beginLine (= 2), got 1`
+    and drops the GlobalVariable violation. Cause:
+    `Parser.taggedTemplateLiteral` creates the node with
+    `new TaggedTemplateLiteral()`, whose position is -1 and length 1, so
+    the node and the assignment that contains it get regions before their
+    text. The port gives the node the region from the tag to the end of
+    the template. Tests: `TestParse_gives_nodes_their_regions_where_rhino_does_not`,
+    `TestRunRules_matches_code_analyzer_on_the_javascript_workspace`
+    (`es5/taggedTemplate.js`).
+25. **PMD fails on a `catch` without a parameter.** For `catch { ... }`,
+    which Rhino parses in ES6 mode, sf reports the processing error
+    `NullPointerException: null` and no violation for the file
+    (`prism.min.js` of NebulaLogger: 96 violations). Cause:
+    `CatchClause.visit` (Rhino `org/mozilla/javascript/ast/CatchClause.java`)
+    visits `varName` without checking that it is set, and
+    `EcmascriptTreeBuilder` builds the tree with Rhino's visitor. The port
+    builds the clause without a `Name`. Test:
+    `TestRunRules_matches_code_analyzer_on_the_javascript_workspace`
+    (`es5/optionalCatch.js`).
+26. **Rhino counts a character outside the Basic Multilingual Plane as one
+    position.** After `"😀"` sf reports every location one column to the
+    left. Cause: Rhino's `TokenStream.getChar` reads the source with
+    `String.codePointAt` and advances its cursor by one for each code
+    point, while PMD converts positions to lines and columns in UTF-16
+    code units. The port uses UTF-16 positions. Test:
+    `TestRunRules_matches_code_analyzer_on_the_javascript_workspace`
+    (`es5/nonBmp.js`).
+27. **InaccurateNumericLiteral fails on large hexadecimal literals.** For
+    `0x1FFFFFFFF` sf reports the processing error
+    `PmdXPathException: ValidationException: The string "" cannot be cast to a boolean`.
+    Cause: `ASTNumberLiteral.getNormalizedImage`
+    (`pmd-javascript/.../ecmascript/ast/ASTNumberLiteral.java`) converts
+    hexadecimal, binary and octal literals with `Integer.parseInt`, which
+    throws above 2^31-1, and `isInaccurate` uses `BigDecimal.valueOf`,
+    which throws for an infinite double (`1e400`); the attributes are then
+    null and `@Inaccurate = true()` is a type error. The port converts any
+    value and reports `1e400`, which is Infinity at run time. Tests:
+    `TestParse_gives_number_literals_pmds_attributes`,
+    `TestRunRules_matches_code_analyzer_on_the_javascript_workspace`
+    (`es5/hexLiteral.js`).
+
+28. **GlobalVariable reports an assignment whose right side is a global
+    name.** sf reports `this.error = undefined;` and `local = undefined;`
+    (with `local` declared) as "Avoid using global variables". Cause: the
+    rule's expression `//Assignment[Name/@GlobalName = true()]`
+    (`category/ecmascript/bestpractices.xml`) tests every `Name` child of
+    the assignment, its right side too, and `undefined`, `window` and any
+    other undeclared name read on the right is global. The rule's
+    description ("avoid using accidentally global variables by simply
+    missing the 'var' declaration") and example, and PMD's tests (whose
+    violations are all names assigned on the left), are about the
+    assigned name. The port evaluates
+    `//Assignment[*[1][self::Name]/@GlobalName = true()]`: the left side
+    is a global name. On the files of the seven projects that Rhino parses
+    without errors, sf reports 112 GlobalVariable violations that the
+    port no longer reports (33 in lwc-recipes, 1 in dreamhouse-lwc, 78 in
+    Nonprofit-Success-Pack). Tests:
+    `TestGlobalVariable_reports_assignments_to_global_names_only`,
+    `TestXPathOverrides_apply_to_the_vendored_rules`,
+    `TestRunRules_matches_code_analyzer_on_the_javascript_workspace`
+    (`es5/upstream.js` lines 35 and 37, `lwc/bubbles/bubbles.js` line 17).
+29. **UnreachableCode reports a statement followed only by comments.** sf
+    reports `return 1;` followed by `// a comment` on the next line, before
+    the closing brace. Cause: Rhino's parser makes such a comment a
+    statement of the block (see "JavaScript tree"), and the rule's
+    expression `//ReturnStatement[following-sibling::node()]` and its
+    branches for `continue`, `break` and `throw`
+    (`category/ecmascript/codestyle.xml`) count any sibling. The rule's
+    description is about statements that never execute; a comment does
+    not execute. The port evaluates the same expression with
+    `following-sibling::*[not(self::Comment)]`; the tree keeps the
+    comment nodes. On the files of the seven projects that Rhino parses
+    without errors, 26 of sf's 118 UnreachableCode violations are such
+    (24 in Nonprofit-Success-Pack, 2 in declarative-lookup-rollup-summaries).
+    Tests: `TestUnreachableCode_does_not_count_comments`,
+    `TestXPathOverrides_apply_to_the_vendored_rules`,
+    `TestRunRules_matches_code_analyzer_on_the_javascript_workspace`
+    (`es5/rules.js` line 46).
+
 ### Other differences
 
 - Java is not run. `java_command` must be a command name or an absolute
@@ -1171,6 +1673,11 @@ upstream maps the wrapper's `[Progress]` lines), and 93.35, 98 and 100.
 - `MessageFormat` arguments are strings; a format type such as
   `{0,number}` is ignored. The image of a node is taken as missing when it
   is empty (PMD distinguishes an empty image from none).
+- PMD logs Rhino's syntax errors of a JavaScript file as a warning, which
+  code-analyzer's `slf4j-nop` discards; the port logs nothing for them,
+  since it does not run Rhino.
+- The JavaScript tree has no `JsDoc` values and counts every comment in
+  `NumComments` (see "JavaScript tree").
 
 ### Tests
 
@@ -1179,7 +1686,7 @@ upstream maps the wrapper's `[Progress]` lines), and 93.35, 98 and 100.
 - `engine_test.go`: `pmd-engine.test.ts` and `pmd-rule-mappings.test.ts`.
   The describe tests compare with upstream's goldfiles
   (`testdata/pmdGoldfiles`). Run tests that select rules that are not
-  ported select ported Apex rules instead and check the warning; the
+  ported select the Visualforce rules instead and check the warning; the
   custom ruleset and classpath tests check the error the port reports.
 - `run_test.go`: a run of eight rules on `testdata/runWorkspace` compared
   with sf's results (`testdata/sf_run_runWorkspace.json`, captured with
@@ -1204,6 +1711,22 @@ upstream maps the wrapper's `[Progress]` lines), and 93.35, 98 and 100.
   for it: its `ProtectSensitiveDataTest` is empty) and a malformed field
   file.
 - `xml/tree_test.go`, `xml/rules_test.go`: see "XML tree".
+- `jsworkspace_test.go`: a run of the 19 JavaScript rules on
+  `testdata/jsWorkspace` compared with sf's violations and processing
+  errors (`testdata/sf_run_jsWorkspace.json`, captured with code-analyzer
+  5.16.0 by `sf code-analyzer run -w . -r pmd:JavaScript` in the
+  workspace, with the processing errors of its log): `es5/rules.js`
+  triggers every rule on code Rhino parses without errors, `es5/nopmd.js`
+  and `es5/crlf.js` test `NOPMD` comments, a byte order mark and CRLF
+  line endings, the other files of `es5` the upstream bugs 18 to 29, and
+  `lwc`, `modern` and `invalid` files that Rhino rejects or that are not
+  JavaScript. Each difference from sf is listed with its reason in
+  `jsWorkspaceDifferences`; the other violations are equal and in sf's
+  order.
+- `jsrules_test.go`, `js/tree_test.go`: see "JavaScript rules" and
+  "JavaScript tree". `engine_test.go` runs ConsistentReturn and
+  WhileLoopsMustUseBraces-javascript as upstream's test does, and a
+  JavaScript rule on `.txt` files.
 - `apexjava_test.go`: a run of all 84 Apex rules on
   `testdata/apexJavaRulesWorkspace` compared with sf's violations
   (`testdata/sf_run_apexJavaRulesWorkspace.json`, captured with
@@ -1222,8 +1745,8 @@ at `e2ac4f9` (BSD-3-Clause). `xml/testdata/rules` holds PMD's rule tests
 of `MissingEncoding` and `MistypedCDATASection` (BSD-style) and the 12
 XML rule tests of `pmd-rules` at `e2ac4f9` (BSD-3-Clause);
 `xml/testdata/ast` holds PMD's XML parser test files. The files of
-`testdata/xmlWorkspace` and `xml/testdata/trees` are self-written; the
-`.pmd.txt` files are PMD's output for them.
+`testdata/xmlWorkspace`, `xml/testdata/trees` and `testdata/jsWorkspace`
+are self-written; the `.pmd.txt` files are PMD's output for them.
 
 ### Parity
 
@@ -1247,6 +1770,77 @@ XML rule tests of `pmd-rules` at `e2ac4f9` (BSD-3-Clause);
 | as above on declarative-lookup-rollup-summaries (`--workspace .`) | 13,729 violations; every field equal and in sf's order, except bug 1 (messages, and the order of violations at one location, also in the SARIF rule list) and bug 11 (two messages: "highest 0" for "highest -2147483648"); sf's standard error also has Node.js's `ESLintIgnoreWarning` |
 | as above on Nonprofit-Success-Pack (`--workspace .`) | 30,735 violations in sf, 30,736 in the port: bug 13 (one call nested in another, `CMT_MetadataAPI.cls` line 140), bug 11 (one message), bug 1; everything else equal and in order. sf 8.4 s, port 3.9 s |
 | as above on `testdata/apexJavaRulesWorkspace` (the files the projects do not cover, one folder per category) | 2,133 violations in sf, 2,139 in the port; the 6 violations only sf reports and the 12 only the port reports are bugs 7, 8, 9, 10, 11, 12, 13, 14 and 15 (listed in `apexjava_test.go`); the 2,125 others are equal and in sf's order. sf also reports three processing errors (bugs 9, 12, 15); the port reports none |
+| `compare_all.sh` with `-r pmd:JavaScript` (the 19 JavaScript rules) on sf-plugin-use-example, lwc-recipes, declarative-lookup-rollup-summaries and Nonprofit-Success-Pack (`--workspace .`): `rules`, `rules --view detail` | identical, 19 rules; sf's standard error also has Node.js's `ESLintIgnoreWarning` on declarative-lookup-rollup-summaries, and the eslint engine's log lines carry the time of each run |
+| as above: `config` | differs as above |
+| as above: `run` (table, detail, threshold), JSON, CSV and SARIF results | the violations differ as the next table shows (with the table's column widths and the counts), and the output of `run` with result files names each tool's own output folder; all other output identical |
+| `run -r pmd` (all PMD rules) on the seven projects of "JavaScript tree" | outside JavaScript files the violations sf reports and the port does not are those of the HTML and Visualforce rules, which are not ported, and those of bugs 1, 4, 11 and 13; in JavaScript files the results are those of the next table |
+| `run` of the 19 rules on `testdata/jsWorkspace` | 67 violations in sf, 61 in the port; each difference is listed with its upstream bug in `jsworkspace_test.go`; sf reports 3 processing errors (bugs 24, 25, 27), the port 1 (a file that is not JavaScript) |
+
+`run -r pmd:JavaScript --workspace .` on the seven projects. "Rhino-clean"
+are the 223 files that Rhino parses without errors; sf's repetitions are
+bug 19. Every ScopeForInVariable message differs (bug 18), and the messages
+of AvoidWithStatement, ConsistentReturn, EqualComparison and the brace
+rules keep their quotes (bug 1); apart from that and the differences
+named, the violations of Rhino-clean files are equal in every field and in
+sf's order.
+
+| Project | sf | Rhino-clean files: sf without repetitions / port | Differences in Rhino-clean files | Other files: sf / port / equal |
+|---|---|---|---|---|
+| lwc-recipes | 3,986 | 2,947 / 2,914 | 33 GlobalVariable only in sf (bug 28); 7 locations: 3 labeled loops (bug 20), 4 regions (bug 22) | 488 / 916 / 78 |
+| dreamhouse-lwc | 755 | 585 / 584 | 1 GlobalVariable only in sf (bug 28); 2 locations (bug 22) | 99 / 6 / 4 |
+| ebikes-lwc | 163 | 0 / 0 | none | 163 / 9 / 6 |
+| NebulaLogger | 546 | 18 / 112 | 94 only in the port, in `prism.min.js`, which PMD fails to parse (bug 25) | 528 / 274 / 183 |
+| Nonprofit-Success-Pack | 11,895 | 8,741 / 8,641 | 78 GlobalVariable (bug 28) and 24 UnreachableCode (bug 29) only in sf; 14 locations (bug 22); 2 labeled loops with wrong regions and 2 that sf drops with a processing error (bug 20) | 1,614 / 508 / 248 |
+| declarative-lookup-rollup-summaries | 1,174 | 807 / 681 | 124 GlobalVariable (bug 23) and 2 UnreachableCode (bug 29) only in sf; 4 locations (bug 22) | 195 / 53 / 44 |
+| sf-plugin-use-example | 8 | 8 / 8 | none | 0 / 2 / 0 |
+
+These numbers were checked by running the engine with `RhinoQuirks`
+before bugs 28 and 29 were fixed: its violations on the Rhino-clean files
+were then equal to sf's without repetitions, except bugs 20 and 25.
+
+In the 658 files Rhino rejects (bug 17), by rule over the seven projects
+("equal": same location and message in both):
+
+| Rule | Equal | Only sf | Only the port |
+|---|---|---|---|
+| AssignmentInOperand | 53 | 2 | 506 |
+| AvoidConsoleStatements | 172 | 40 | 101 |
+| AvoidLwcBubblesComposedTrue | 13 | 0 | 0 |
+| AvoidTrailingComma | 222 | 0 | 156 |
+| ConsistentReturn | 5 | 0 | 9 |
+| EqualComparison | 19 | 0 | 9 |
+| ForLoopsMustUseBraces | 10 | 0 | 129 |
+| GlobalVariable | 3 | 2,466 | 1 |
+| IfElseStmtsMustUseBraces | 4 | 0 | 36 |
+| IfStmtsMustUseBraces | 27 | 9 | 165 |
+| NoElseReturn | 16 | 0 | 76 |
+| ScopeForInVariable | 1 | 0 | 1 |
+| UnnecessaryBlock | 1 | 1 | 6 |
+| UnnecessaryParentheses | 0 | 0 | 2 |
+| UnreachableCode | 1 | 6 | 7 |
+| UseBaseWithParseInt | 16 | 0 | 1 |
+| total | 563 | 2,524 | 1,205 |
+
+The violations only sf reports are in code that Rhino's error recovery
+turned into other statements (most are GlobalVariable violations of
+assignments whose names were declared in skipped code), or are the same
+violation at another column after a character outside the Basic
+Multilingual Plane (bug 26: the 40 AvoidConsoleStatements of
+NebulaLogger's `logger.test.js`). The violations only the port reports are
+in code Rhino skipped: most are in the minified `chartJs.js` of lwc-recipes
+(502 AssignmentInOperand) and in LWC components. A sample of them in LWC
+components was checked against the code: trailing commas in object
+literals, `if` statements without braces, an `else` after a block that
+returns, a `!= 0` comparison, `parseInt` without a radix, `case` blocks
+and functions that mix `return;` and `return x;` are what the rules
+describe. So are the GlobalVariable violation only the port reports
+(`setTimeout = ...` in a test) and the UnreachableCode violations (`var`
+declarations after a `return` in `chartJs.js`). Before bug 28 was fixed,
+the port also reported 10 assignments of `undefined` to a property
+(`this.error = undefined;`) in LWC components; it no longer does.
+
+The runs of the 19 rules took 7 s to 10 s with sf and 1.0 s to 3.8 s with
+the port.
 
 The runs took 8.2 s and 10.1 s with sf and 3.3 s and 3.6 s with the port
 (i7-14700HX). The run of the XML rules on Nonprofit-Success-Pack took

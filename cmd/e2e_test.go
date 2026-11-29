@@ -221,7 +221,7 @@ func TestE2E(t *testing.T) {
 			t.Errorf("--json: exit code %d, stdout %q, stderr %q", r.code, r.stdout, r.stderr)
 		}
 		r = e.run(t, "code-analyzer", "ast-dump", "--file", filepath.Join("ws", "A.cls"), "-l", "javascript")
-		if r.code != 1 || r.stderr != "Error (1): This port of Code Analyzer cannot dump the AST of JavaScript files: it does not build PMD's JavaScript tree yet.\n\n\n" {
+		if r.code != 1 || r.stderr != "Error (1): This port of Code Analyzer cannot dump the AST of JavaScript files: it does not render PMD's JavaScript tree yet.\n\n\n" {
 			t.Errorf("javascript: exit code %d, stderr %q", r.code, r.stderr)
 		}
 	})

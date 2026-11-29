@@ -142,18 +142,18 @@ func TestRunRules_reports_the_quotes_of_rule_messages(t *testing.T) {
 func TestRunRules_with_only_rules_that_are_not_ported_warns_and_reports_nothing(t *testing.T) {
 	engine := NewEngine(DefaultConfig())
 	events := collectEvents(engine)
-	got := run(t, engine, []string{"ConsistentReturn", "WhileLoopsMustUseBraces-javascript", "VfUnescapeEl", "AvoidDebugStatements-javascript"},
+	got := run(t, engine, []string{"VfUnescapeEl", "VfCsrf", "AvoidDebugStatements-javascript"},
 		newWorkspace(testDataPath("samplePmdWorkspace", "sampleViolations")))
 	if len(got) != 0 {
 		t.Errorf("got %s", formatViolations(got))
 	}
 	// AvoidDebugStatements-javascript names no rule and is not counted.
 	warnings := events.logEvents(engineapi.LogLevelWarn)
-	if len(warnings) != 1 || warnings[0].Message != getMessage("RulesNotPorted", 3, 3) {
+	if len(warnings) != 1 || warnings[0].Message != getMessage("RulesNotPorted", 2, 2) {
 		t.Errorf("warnings = %v", warnings)
 	}
 	debug := events.logEvents(engineapi.LogLevelDebug)
-	if len(debug) != 1 || debug[0].Message != getMessage("RulesNotPortedList", "ConsistentReturn, WhileLoopsMustUseBraces-javascript, VfUnescapeEl") {
+	if len(debug) != 1 || debug[0].Message != getMessage("RulesNotPortedList", "VfUnescapeEl, VfCsrf") {
 		t.Errorf("debug = %v", debug)
 	}
 	if len(events.logEvents(engineapi.LogLevelError)) != 0 {
@@ -206,6 +206,9 @@ func TestRunRules_runs_the_ported_rules(t *testing.T) {
 		"WhileLoopsMustUseBraces"}
 	want = append(want, portedApexJavaRules...)
 	want = append(want, xmlRules...)
+	for _, r := range jsRules {
+		want = append(want, strings.TrimSuffix(r, "-javascript"))
+	}
 	slices.Sort(want)
 	if !slices.Equal(ported, want) {
 		t.Errorf("ported = %v", ported)

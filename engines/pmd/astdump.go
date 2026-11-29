@@ -56,7 +56,7 @@ func GenerateAST(language, file string) (*apex.Node, error) {
 	case "xml":
 		return nil, unsupported(language, "XML", "it does not render PMD's XML tree yet")
 	case "javascript":
-		return nil, unsupported(language, "JavaScript", "it does not build PMD's JavaScript tree yet")
+		return nil, unsupported(language, "JavaScript", "it does not render PMD's JavaScript tree yet")
 	}
 	return nil, fmt.Errorf("Language not supported: %s", language)
 }
