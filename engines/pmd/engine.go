@@ -3,7 +3,6 @@ package pmd
 import (
 	"cmp"
 	"context"
-	"errors"
 	"os"
 	"runtime"
 	"slices"
@@ -17,10 +16,11 @@ import (
 	"github.com/ForceCLI/code-analyzer-plugin/engineapi"
 )
 
-// Engine is the pmd engine.  It describes the rules of PMD 7.26.0 and of
-// the AppExchange rulesets for the languages of the workspace, as
-// code-analyzer-pmd-engine 0.46.0 does, and runs the rules that are ported
-// to Go: the rules of Apex, XML, JavaScript and HTML.
+// Engine is the pmd engine.  It describes the rules of PMD 7.26.0, of the
+// AppExchange rulesets and of the custom rulesets for the languages of the
+// workspace, as code-analyzer-pmd-engine 0.46.0 does, and runs the rules
+// that are ported to Go: the rules of Apex, XML, JavaScript and HTML, and
+// the XPath rules of custom rulesets.
 type Engine struct {
 	engineapi.EventEmitter
 	config        Config
@@ -80,7 +80,9 @@ func (e *Engine) DescribeRules(ctx context.Context, options engineapi.DescribeOp
 
 // ruleInfoList is getPmdRuleInfoList: the rules of the relevant languages,
 // computed once per workspace.  emitProgress receives the progress of the
-// describe command of upstream's wrapper.
+// describe command of upstream's wrapper.  The custom rulesets are loaded
+// with the jar files of java_classpath_entries on the class path; the
+// warnings about rules scheduled for removal are Warn logs.
 func (e *Engine) ruleInfoList(liaison *workspaceLiaison, emitProgress func(float64)) ([]*ruleInfo, error) {
 	key := cacheKey(liaison.workspace)
 	e.mu.Lock()
@@ -95,16 +97,20 @@ func (e *Engine) ruleInfoList(liaison *workspaceLiaison, emitProgress func(float
 	}
 	infos = []*ruleInfo{}
 	if len(languages) > 0 {
-		if len(e.config.CustomRulesets) > 0 {
-			list, _ := engineapi.MarshalJSONNoEscape(e.config.CustomRulesets)
-			return nil, errors.New(getMessage("CustomRulesetsNotSupported", "engines.pmd.custom_rulesets", string(list)))
-		}
 		emitProgress(10)
 		pmdLanguages := make([]string, len(languages))
 		for i, l := range languages {
 			pmdLanguages[i] = toPmdLanguageID(l)
 		}
-		if infos, err = describeRulesFor(sfcaRulesetsToMakeAvailable, pmdLanguages); err != nil {
+		res := newResources(e.config.JavaClasspathEntries)
+		defer res.close()
+		loader := newRulesetLoader(res, func(message string) {
+			e.EmitLogEvent(engineapi.LogLevelWarn, message)
+		})
+		rulesets := append(append([]string{}, sfcaRulesetsToMakeAvailable...), e.config.CustomRulesets...)
+		if infos, err = describeRulesFor(loader, rulesets, pmdLanguages, func(message string) {
+			e.EmitLogEvent(engineapi.LogLevelFine, message)
+		}); err != nil {
 			return nil, err
 		}
 		emitProgress(80)
@@ -192,7 +198,9 @@ func (w *workspaceLiaison) relevantLanguages() ([]string, error) {
 
 // RunRules runs the selected rules on the targeted files of their
 // languages.  Selected rules that are not ported are not run; a warning
-// gives their number.
+// gives their number.  A rule whose Java class comes from a jar file, and
+// an XPath rule whose expression is missing or does not compile, are not
+// run either; a warning names each.
 func (e *Engine) RunRules(ctx context.Context, ruleNames []string, options engineapi.RunOptions) (engineapi.EngineRunResults, error) {
 	empty := engineapi.EngineRunResults{Violations: []engineapi.Violation{}}
 	liaison := e.workspaceLiaison(options.Workspace)
@@ -213,6 +221,7 @@ func (e *Engine) RunRules(ctx context.Context, ruleNames []string, options engin
 	var languages []string
 	rulesByLanguage := map[string][]*rule{}
 	var unported []string
+	var notRun []string
 	selectedCount := 0
 	for _, name := range ruleNames {
 		info := fetchRuleInfoByRuleName(infos, name)
@@ -227,15 +236,30 @@ func (e *Engine) RunRules(ctx context.Context, ruleNames []string, options engin
 		if !slices.Contains(languages, lang) {
 			languages = append(languages, lang)
 		}
-		if !isPortedRule(info) {
+		switch {
+		case info.Def.JarClass:
+			notRun = append(notRun, getMessage("JavaRuleNotRun", toUniqueRuleName(info.Name, lang), info.Def.Class))
+			continue
+		case !isPortedRule(info):
 			unported = append(unported, toUniqueRuleName(info.Name, lang))
 			continue
+		case !appliesToDefaultVersion(info.Def):
+			// The rule's language versions exclude the version
+			// code-analyzer gives PMD, so PMD does not apply it.
+			continue
 		}
-		r, err := compileRule(info)
+		r, reason, err := compileRule(info)
 		if err != nil {
 			return empty, err
 		}
+		if reason != "" {
+			notRun = append(notRun, reason)
+			continue
+		}
 		rulesByLanguage[lang] = append(rulesByLanguage[lang], r)
+	}
+	for _, message := range notRun {
+		e.EmitLogEvent(engineapi.LogLevelWarn, message)
 	}
 	if len(languages) == 0 {
 		e.EmitRunRulesProgressEvent(100, "")
@@ -293,8 +317,8 @@ func (e *Engine) RunRules(ctx context.Context, ruleNames []string, options engin
 }
 
 // fileRunner runs rules on one file of a language and returns the
-// violations PMD reports, or the processing error.
-type fileRunner func(file string, rules []*rule) ([]pmdViolation, *processingError)
+// violations PMD reports and the processing errors.
+type fileRunner func(file string, rules []*rule) ([]pmdViolation, []processingError)
 
 // languageRunners are the file runners of the languages whose rules are
 // ported.
@@ -305,13 +329,26 @@ var languageRunners = map[string]fileRunner{
 	LanguageHTML:       runHTMLFile,
 }
 
+// rulesForFile returns the rules whose ruleset applies to the file, by
+// its exclude and include patterns.
+func rulesForFile(file string, rules []*rule) []*rule {
+	var out []*rule
+	for _, r := range rules {
+		if r.info.TopRuleSet.applies(file) {
+			out = append(out, r)
+		}
+	}
+	return out
+}
+
 // runLanguage runs the rules on the files in parallel.  started receives
 // the number of files started so far each time a file starts.  The
-// processing errors are in the order of the files.
+// processing errors are in the order of the files.  A file to which no
+// rule applies is not read.
 func runLanguage(ctx context.Context, files []string, rules []*rule, runFile fileRunner, started func(fileCount int)) ([]pmdViolation, []processingError) {
 	type result struct {
 		violations []pmdViolation
-		err        *processingError
+		errs       []processingError
 	}
 	results := make([]result, len(files))
 	jobs := make(chan int)
@@ -328,8 +365,12 @@ func runLanguage(ctx context.Context, files []string, rules []*rule, runFile fil
 				count++
 				started(count)
 				mu.Unlock()
-				violations, perr := runFile(files[i], rules)
-				results[i] = result{violations, perr}
+				fileRules := rulesForFile(files[i], rules)
+				if len(fileRules) == 0 {
+					continue
+				}
+				violations, errs := runFile(files[i], fileRules)
+				results[i] = result{violations, errs}
 			}
 		}()
 	}
@@ -345,9 +386,7 @@ func runLanguage(ctx context.Context, files []string, rules []*rule, runFile fil
 	var errs []processingError
 	for _, r := range results {
 		violations = append(violations, r.violations...)
-		if r.err != nil {
-			errs = append(errs, *r.err)
-		}
+		errs = append(errs, r.errs...)
 	}
 	return violations, errs
 }

@@ -34,31 +34,36 @@ type htmlFinding struct {
 	message string
 }
 
-// runHTMLFile runs the rules on one HTML file and returns the violations.
-// PMD suppresses no violation of HTML files: its HTML parser records no
-// NOPMD comments.
-func runHTMLFile(file string, rules []*rule) (violations []pmdViolation, perr *processingError) {
+// runHTMLFile runs the rules on one HTML file and returns the violations
+// and the processing errors of rules that fail. PMD suppresses no
+// violation of HTML files with NOPMD comments: its HTML parser records
+// none.
+func runHTMLFile(file string, rules []*rule) (violations []pmdViolation, perrs []processingError) {
 	defer func() {
 		if r := recover(); r != nil {
 			violations = nil
-			perr = &processingError{File: file, Message: fmt.Sprintf("Exception: %v", r)}
+			perrs = []processingError{{File: file, Message: fmt.Sprintf("Exception: %v", r)}}
 		}
 	}()
 	data, err := os.ReadFile(file)
 	if err != nil {
-		return nil, &processingError{File: file, Message: "IOException: " + err.Error()}
+		return nil, []processingError{{File: file, Message: "IOException: " + err.Error()}}
 	}
 	root := html.Parse(decodeUTF8(data))
 	var doc *xpath.Document[*html.Node]
+	document := func() *xpath.Document[*html.Node] {
+		if doc == nil {
+			doc = html.NewXPathDocument(root, filepath.Base(file))
+		}
+		return doc
+	}
 	for _, r := range rules {
 		var findings []htmlFinding
+		var ruleErr error
 		if r.query != nil {
-			if doc == nil {
-				doc = html.NewXPathDocument(root, filepath.Base(file))
-			}
-			nodes, err := xpath.Select(r.query, doc)
+			nodes, err := xpath.Select(r.query, document())
 			if err != nil {
-				return nil, &processingError{File: file, Message: fmt.Sprintf("PmdXPathException: rule %s: %v", r.info.Name, err)}
+				ruleErr = fmt.Errorf("PmdXPathException: rule %s: %v", r.info.Name, err)
 			}
 			for _, n := range nodes {
 				findings = append(findings, htmlFinding{node: n})
@@ -66,19 +71,31 @@ func runHTMLFile(file string, rules []*rule) (violations []pmdViolation, perr *p
 		} else {
 			findings = runHTMLJavaRule(r.info.Def.Class, root)
 		}
+		var ruleViolations []pmdViolation
+		errNode := ""
 		for _, f := range findings {
 			var message string
-			var err error
 			if f.message != "" {
-				message, err = r.format(f.message, nil)
+				message, ruleErr = r.format(f.message, nil)
 			} else {
-				message, err = r.message([]string{htmlMessageArg(f.node)})
+				message, ruleErr = r.message([]string{htmlMessageArg(f.node)})
 			}
-			if err != nil {
-				return nil, &processingError{File: file, Message: err.Error()}
+			if ruleErr != nil {
+				errNode = f.node.XPathName()
+				break
 			}
 			n := f.node
-			violations = append(violations, pmdViolation{
+			var suppressed bool
+			suppressed, ruleErr = r.suppressedByProperties(message, func(q *xpath.Query) (bool, error) {
+				return xpath.Matches(q, document(), n)
+			})
+			if ruleErr != nil {
+				break
+			}
+			if suppressed {
+				continue
+			}
+			ruleViolations = append(ruleViolations, pmdViolation{
 				Rule:        r.info.Name,
 				Message:     message,
 				File:        file,
@@ -88,8 +105,13 @@ func runHTMLFile(file string, rules []*rule) (violations []pmdViolation, perr *p
 				EndColumn:   n.EndColumn,
 			})
 		}
+		if ruleErr != nil {
+			perrs = append(perrs, r.ruleError(file, root.XPathName(), errNode, ruleErr))
+			continue
+		}
+		violations = append(violations, ruleViolations...)
 	}
-	return violations, nil
+	return violations, perrs
 }
 
 func runHTMLJavaRule(class string, root *html.Node) []htmlFinding {

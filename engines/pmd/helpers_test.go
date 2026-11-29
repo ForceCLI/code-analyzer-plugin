@@ -3,6 +3,7 @@ package pmd
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"os"
 	"path/filepath"
 	"slices"
@@ -238,4 +239,20 @@ func formatViolations(violations []engineapi.Violation) string {
 
 func itoa(n int) string {
 	return strconv.Itoa(n)
+}
+
+// describeBuiltIn describes the rules of rulesets of the engine's jars for
+// PMD language ids, without a class path.
+func describeBuiltIn(rulesetFileNames []string, languages []string) ([]*ruleInfo, error) {
+	return describeRulesFor(newRulesetLoader(newResources(nil), nil), rulesetFileNames, languages, nil)
+}
+
+// compileRuleForTest is compileRule with the warning of a rule that is not
+// run as the error.
+func compileRuleForTest(info *ruleInfo) (*rule, error) {
+	r, notRun, err := compileRule(info)
+	if err == nil && notRun != "" {
+		err = errors.New(notRun)
+	}
+	return r, err
 }

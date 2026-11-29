@@ -1305,11 +1305,16 @@ the rules that run are evaluated in Go.
       `XmlTreeBuilder` and of `LineNumbers`), the Java rules in Go
 - [ ] Visualforce rules (3 PMD Java, 6 AppExchange Java, 2 AppExchange
       XPath): they need a Visualforce parser
-- [ ] Custom rulesets: XPath rules from user ruleset files, rule
-      references with overridden properties and priorities; Java rule
-      classes reported
-- [ ] `violationSuppressRegex` and `violationSuppressXPath` (no vendored
-      rule sets them; custom rulesets can)
+- [x] Custom rulesets (see "Custom rulesets"): files, http and https
+      URLs and resources of the class path (the engine's jars and the jars
+      of `java_classpath_entries`); rule definitions, references with
+      overrides, references to whole rulesets with excludes, include and
+      exclude patterns, typed properties, language versions; PMD's checks
+      and messages for invalid rulesets; rules with Java classes from jars
+      listed and, when selected, reported with a warning
+- [x] `violationSuppressRegex` and `violationSuppressXPath`
+- [x] ExampleJavaBasedRule of `sfca/rulesets/examples.xml` (in
+      `apex/rules`)
 - [ ] CPD engine
 
 ### Files
@@ -1326,7 +1331,13 @@ the rules that run are evaluated in Go.
 | `src/pmd-wrapper.ts`, `src/JavaVersionIdentifier.ts` | not ported: no Java |
 | `pmd-cpd-wrappers/.../PmdRuleDescriber.java` | `catalog.go` (`describeRulesFor`, `limitedDescription`) |
 | `pmd-cpd-wrappers/.../PmdRunner.java`, `ProgressReporter.java` | `engine.go` (`RunRules`, `runLanguage`, `progressReporter`) |
-| PMD ruleset loading (`RuleSetFactory`, `RuleFactory`) | `ruleset.go` |
+| PMD ruleset loading (`RuleSetLoader`, `RuleSetFactory`, `RuleFactory`, `RuleSetReferenceId`, `RuleSet`, `RuleReference`) | `ruleset.go` (the model), `rulesetloader.go` |
+| PMD `ResourceLoader` and the class path of the wrapper | `resources.go` |
+| PMD `PropertyTypeId`, `PropertyParsingUtil`, `NumericConstraints`, the language modules' versions | `properties.go` |
+| nice-xml-messages 3.1 (`NewOffsetScanner`, `TextDoc`, `ContextLines`, `MessageUtil`) | `rulesetxml.go` |
+| `pmd-cpd-wrappers/.../PmdRuleDescriber.java` (`PmdErrorListener`) | `catalog.go` (`describeError`), `rulesetloader.go` (`xmlReporter`) |
+| PMD `ViolationSuppressor.REGEX_SUPPRESSOR`, `XPATH_SUPPRESSOR` | `apexrules.go` (`suppressedByProperties`), `xpath.Matches` |
+| `pmd-rules/.../examples/ExampleJavaBasedRule.java` | `apex/rules/examplejavabasedrule.go` |
 | PMD `XPathRule.apply`, `RuleContext.makeMessage`, `ApexAnnotationSuppressor`, `AbstractAnnotationSuppressor`, `ViolationSuppressor.NOPMD_COMMENT_SUPPRESSOR`, `RuleViolation.DEFAULT_COMPARATOR` | `apexrules.go`, `xmlrules.go`, `messageformat.go`, `engine.go` (`sortPMDViolations`) |
 | The expressions of GlobalVariable and UnreachableCode in `category/ecmascript/*.xml` (bugs 28 and 29) | `xpathoverrides.go` |
 | PMD `pmd-xml` (`XmlParserImpl`, `XmlNodeWrapper`, `DOMLineNumbers`) | `xml/` (see "XML tree") |
@@ -1340,29 +1351,34 @@ the rules that run are evaluated in Go.
 
 ### Rule definitions
 
-`generate/vendor-rulesets.sh` copies the ruleset files the engine loads
-from the jar files of an installed code-analyzer 5.16.0 into `rulesets/`:
-PMD's category rulesets of the five languages the wrapper describes
-(`PmdRuleDescriber.LANGUAGE_TO_STANDARD_RULESETS` for `apex`,
-`ecmascript`, `html`, `visualforce` and `xml`; 15 files) and the rulesets
+`generate/vendor-rulesets.sh` copies the ruleset files of the jar files of
+an installed code-analyzer 5.16.0 that the wrapper puts on the class path
+into `rulesets/`: every `category/**/*.xml` and `rulesets/**/*.xml` of
+`pmd-apex`, `pmd-core`, `pmd-html`, `pmd-javascript`, `pmd-visualforce`
+and `pmd-xml` 7.26.0 (67 files, of which the engine describes the
+category rulesets of the five languages of
+`PmdRuleDescriber.LANGUAGE_TO_STANDARD_RULESETS`: `apex`, `ecmascript`,
+`html`, `visualforce` and `xml`, 15 files; the others are resources that
+custom rulesets can name or reference, such as
+`rulesets/apex/quickstart.xml` and the empty categories), and the rulesets
 of `sfca-pmd-rules-1.0.0.jar` (the five AppExchange rulesets of
 `SFCA_RULESETS_TO_MAKE_AVAILABLE`, and `examples.xml`). The PMD files in
 the jars equal the files of tag `pmd_releases/7.26.0` with
 `${pmd.website.baseurl}` replaced by
-`https://docs.pmd-code.org/pmd-doc-7.26.0` (checked for all 15). The
+`https://docs.pmd-code.org/pmd-doc-7.26.0` (checked for the 15 described
+files). The
 AppExchange files equal `packages/code-analyzer-pmd-engine/pmd-rules/src/main/resources/sfca/rulesets`
 of code-analyzer-core at `e2ac4f9` (BSD-3-Clause, Salesforce). The files
 are embedded in the binary and read when the engine first describes
 rules.
 
-`ruleset.go` reads what PMD reads for the describe and the run: the
-ruleset name, and for each rule its name, language, class, message,
-external URL, description, priority (5, "Low", when missing) and
-properties (`value` attribute or `<value>` element, with the type). PMD
-leaves out deprecated rule references when it loads a whole ruleset
-(`InnaccurateNumericLiteral` in `ecmascript/errorprone.xml`), and so does
-the port; deprecated rule definitions such as `ExcessiveClassLength` are
-kept, as in PMD.
+The vendored rulesets and the custom rulesets are loaded by the same
+port of PMD's ruleset loading (`rulesetloader.go`, described under
+"Custom rulesets"). PMD leaves out deprecated rule references when it
+loads a whole ruleset (`InnaccurateNumericLiteral` in
+`ecmascript/errorprone.xml`), and so does the port; deprecated rule
+definitions such as `ExcessiveClassLength` are kept, as in PMD. The
+results of loading a vendored ruleset are cached.
 
 `RULE_MAPPINGS` gives `NcssCount` the tags `Recommended`, `Apex` and
 `Custom` although it is one of PMD's rules (commit `d1313d7` of
@@ -1373,10 +1389,13 @@ shows these tags.
 
 As upstream: the relevant languages are the `rule_languages` that have
 targeted files in the workspace (all `rule_languages` without a
-workspace), sorted. With none, no rules. Otherwise the rules of the
-AppExchange rulesets and then of the standard rulesets of these languages
-are listed; a rule whose language and name were seen before only adds its
-ruleset name (`PmdRuleDescriber`). Each description is the rule's
+workspace), sorted. With none, no rules (and the custom rulesets are not
+loaded). Otherwise the rules of the AppExchange rulesets, then of the
+custom rulesets in the order of `custom_rulesets`, then of the standard
+rulesets of these languages are listed; a rule whose language and name
+were seen before only adds its ruleset name (`PmdRuleDescriber`), and a
+Fine log gives the wrapper's message "Skipping rule ... because we
+already added a rule with the same name and language from ruleset ...". Each description is the rule's
 description trimmed as `String.trim` trims, with white space (`\s` of
 Java: space, tab, line feed, vertical tab, form feed, carriage return)
 collapsed to one space and markdown links replaced by their text, clipped
@@ -1399,13 +1418,33 @@ wrapper's steps give upstream.
    `apex/rules`), the rules of XML (14 XPath rules and
    ProtectSensitiveData), the rules of JavaScript (18 XPath rules and
    ConsistentReturn) and the rules of HTML (AvoidInlineStyles and the
-   four Java rules) run; every other selected rule of a language with
-   files (those of Visualforce) is not run. When there are any, a warning
-   "N of the M selected pmd rules are not ported to this version of the
-   pmd engine and were not run, so their violations are not reported." is
-   logged (M counts every selected rule) and a Debug log lists them.
+   four Java rules) run, as do the XPath rules and the ported Java classes
+   of custom rulesets. Every other selected rule of a language with files
+   is not run:
+   - the rules of Visualforce and the PMD classes that are not ported
+     (`DomXPathRule`, `UnnecessaryPmdSuppressionRule`): when there are any,
+     a warning "N of the M selected pmd rules are not ported to this
+     version of the pmd engine and were not run, so their violations are
+     not reported." is logged (M counts every selected rule) and a Debug
+     log lists them;
+   - a rule whose class comes from a jar of `java_classpath_entries`: a
+     warning "The pmd rule '<name>' was not run: its class <class> comes
+     from the jar files of 'engines.pmd.java_classpath_entries', and this
+     version of the pmd engine does not run Java. Its violations are not
+     reported.";
+   - an XPath rule without an expression, or whose expression (or
+     `violationSuppressXPath`) does not compile: a warning "The pmd rule
+     '<name>' was not run: it has no XPath expression." or "... its XPath
+     expression is invalid: <error>" (bug 44).
+
+   A rule whose `minimumLanguageVersion` or `maximumLanguageVersion`
+   excludes the default version of its language, which code-analyzer gives
+   PMD for every file (Apex and Visualforce 60, ecmascript 9, HTML 5, XML
+   1.1), is not applied, as PMD does not apply it (`RuleSet.applies`).
 4. Each rule's XPath expression is compiled once per run with the rule's
-   properties as variables (see "XPath" above).
+   properties as variables (see "XPath" above). A file to which no
+   selected rule applies by the include and exclude patterns of the
+   rule's ruleset is not read.
 5. Each Apex file is read as Java's UTF-8 decoder reads it and parsed with
    the suppression marker `NOPMD`; the files are analyzed in parallel. A
    file that does not parse is a processing error with PMD's message,
@@ -1458,19 +1497,131 @@ wrapper's steps give upstream.
    parsers record no `NOPMD` comments. A violation of a JavaScript rule is suppressed when a
    comment that starts on its begin line contains `NOPMD` anywhere
    (`EcmascriptParser.parse`).
+
+   Then, for a rule of any language, a violation is suppressed when the
+   rule's `violationSuppressRegex` matches its whole message, or when its
+   `violationSuppressXPath` selects anything with the violation's node as
+   context item (`ViolationSuppressor.REGEX_SUPPRESSOR` and
+   `XPATH_SUPPRESSOR`).
 8. Violations are sorted per language as PMD's report keeps them
    (`RuleViolation.DEFAULT_COMPARATOR`): by absolute path, begin line,
    begin column, message, end line, end column and rule name, strings by
    UTF-16 code units.
 9. Each processing error is logged at level Error as upstream logs it:
    "PMD issued a processing error for file '<file>':" and the message
-   indented by four spaces.
+   indented by four spaces. A file that does not parse gives one; a rule
+   that fails on a file gives one and loses its violations in that file,
+   while the other rules keep theirs (`RuleApplicator.applyOnIndex`). A
+   rule without a message fails on its first violation with
+   `ContextedRuntimeException: java.lang.NullPointerException: Message was
+   null`, the exception context `[1:Rule applied on node=<node>]` and a
+   line of dashes; the node is the one PMD's rule chain applies an XPath
+   rule to (the name after `//` when every branch of the expression starts
+   with `//` and the same name, else the root node) or, for a Java rule,
+   the node of the violation.
 
 Progress events are 2, then 2.3, 4.4, 4.7 and 5 when the rules were not
 described for the workspace yet, then 6.86, 10.58 and 14.3, one event
 whenever the share of started files grew by at least one percent
 (computed with `float32` as `ProgressReporter` does and mapped as
 upstream maps the wrapper's `[Progress]` lines), and 93.35, 98 and 100.
+
+### Custom rulesets
+
+`custom_rulesets` is resolved as upstream resolves it (`config.go`): an
+entry found on disk under the config root or a folder of
+`java_classpath_entries` becomes an absolute path; the others are kept as
+written. When the workspace has files of a rule language, the describe
+loads the AppExchange rulesets, then each custom ruleset, then the
+standard rulesets, with a port of PMD 7.26.0's `RuleSetLoader`,
+`RuleSetFactory`, `RuleFactory` and `RuleSetReferenceId`
+(`rulesetloader.go`):
+
+- A reference such as `category/apex/design.xml/NcssCount` is split as
+  `RuleSetReferenceId` splits it: the part after the last `/` or `\` is a
+  rule name when the rest ends with `.xml` (in any case).
+- A ruleset is found as PMD's `ResourceLoader` finds it with the class path
+  of the wrapper (`resources.go`): a file by an absolute path, else an
+  `http` or `https` URL (5 s timeouts), else a resource of the class path:
+  the vendored rulesets (the jars of the engine), then the entries of the
+  jars of `java_classpath_entries` in order, where a folder entry adds the
+  jars in the folder, sorted by name (the class path entry `<folder>/*`).
+  A relative path is not looked up on disk: code-analyzer-engine-api runs
+  Java in the folder of its installation (`JavaCommandExecutor`), so
+  upstream finds no file of the user by a relative path either (checked
+  with a reference `other.xml/Other` next to the referring ruleset).
+- A rule element is a definition (`class`, `name`, `language`,
+  `minimumLanguageVersion`, `maximumLanguageVersion`, `message`,
+  `externalInfoUrl`, `deprecated`, and the elements `description`,
+  `example`, `priority` and `properties`), a reference to a rule
+  (`ref="<ruleset>/<rule>"`, or a rule name of the same ruleset, with
+  `name`, `message`, `externalInfoUrl`, `deprecated`, `description`,
+  `priority` and `properties` overriding the rule's), or a reference to a
+  whole ruleset (`ref="<ruleset>"`, with `exclude` and `priority`
+  children; the deprecated rules of the ruleset are left out unless all
+  are). A reference loads only the rule elements of its rule's name from
+  the referenced ruleset. The `include-pattern` and `exclude-pattern`
+  elements of a ruleset are regular expressions (compiled with regexp2)
+  that must match the whole path of a file, with `/` as separator; an
+  include pattern wins over an exclude pattern.
+- A class must be `XPathRule`, a rule class of the engine's jars (the
+  classes the vendored rulesets name, `DomXPathRule` and
+  `UnnecessaryPmdSuppressionRule`), or a class of a jar of
+  `java_classpath_entries` (a `<package path>/<name>.class` entry).
+  Otherwise the load fails with the `ClassNotFoundException` PMD gets,
+  whose message is the class name. `language` must be one of the languages
+  of the wrapper's jars (`apex`, `ecmascript`, `html`, `pom`,
+  `visualforce`, `wsdl`, `xml`, `xsl`); the versions are those of PMD's
+  language modules (`properties.go`).
+- A property element with a `type` defines a property (`Boolean`,
+  `String`, `Character`, `Regex`, `Integer`, `Long`, `Double` and the
+  `List[...]` types of `PropertyTypeId`, with `min` and `max` for numbers);
+  without one it sets a property the rule defines or its class declares:
+  `xpath` of `XPathRule` and `DomXPathRule`, `defaultNsUri` of
+  `DomXPathRule`, the properties of the ported Apex Java classes, and
+  `violationSuppressRegex` and `violationSuppressXPath` of every rule.
+  Values are parsed as PMD's value syntaxes parse them: strings and
+  numbers are trimmed, lists are split at commas with `\` as escape, a
+  number outside `min` and `max` fails. The properties a class of a jar of
+  `java_classpath_entries` declares are not known, so any property can be
+  set on such a rule.
+- Rules are listed as upstream lists them: a rule of a custom ruleset that
+  is not in `RULE_MAPPINGS` gets the severity of its priority and the tags
+  `Recommended`, the ruleset names (without spaces), the language and
+  `Custom`; a rule of `RULE_MAPPINGS` that a custom ruleset defines or
+  references gets the severity of its (possibly overridden) priority and
+  the tags of `RULE_MAPPINGS` followed by the custom ruleset names. The
+  first ruleset that lists a rule (by language and name) gives its
+  description, priority, link and definition; a reference with `name`
+  lists the rule under the new name. Rules of `pom`, `wsdl` and `xsl` are
+  not listed. Rules with Java classes from jars are listed like the others.
+
+PMD reports problems of a ruleset to the wrapper's `PmdErrorListener`,
+which fails the describe for every error and warning except the warnings
+about rules scheduled for removal ("Discontinue using Rule name ..."),
+which become Warn logs (upstream prefixes them with `[JAVA StdOut]: `; the
+port does not, as no Java runs). The messages are PMD's: for a problem at
+an element or attribute, nice-xml-messages' format (`rulesetxml.go`):
+"Error at <file>:<line>:<column>" or "Warning at ...", up to two lines
+before and after with their numbers, and under the line a row of `^` as
+long as the element's name with `<` or the attribute's name, and the
+message. The positions are found as `NewOffsetScanner` finds them: each
+node starts at the first `<` after the end of the node before it, an
+attribute at the first match of `<name>\s*=` in its element's start tag,
+in UTF-16 code units of the text. A problem with a cause (a class not
+found, a property value that does not parse, a document that is not
+well-formed, which gives Xerces's message from the port's XML parser, or
+a document type declaration) gives the cause's message. The describe's
+error is then "PMD errored when attempting to load a custom ruleset
+"<ruleset>". Make sure the resource is a valid ruleset file on disk or on
+the Java classpath." and "PMD Exception: " with the lines of "Cannot load
+ruleset <reference>: ..." after `  | `.
+
+The jar files of the class path are read with `archive/zip` and closed
+after the describe. `sfca/rulesets/examples.xml` can be listed in
+`custom_rulesets`, as upstream's test does; its ExampleJavaBasedRule is
+ported (`apex/rules/examplejavabasedrule.go`, with its rule test of
+`pmd-rules`).
 
 ### Upstream bugs not reproduced
 
@@ -2022,6 +2173,87 @@ upstream maps the wrapper's `[Progress]` lines), and 93.35, 98 and 100.
     nextIndex)`. The port ends an element closed by its own end tag at the
     end of that end tag. Tests: as bug 32 (`lwc/rules/rules.html` line 8).
 
+38. **The include and exclude patterns of a custom ruleset are not
+    applied.** With `<exclude-pattern>.*/generated/.*</exclude-pattern>`
+    in a custom ruleset, sf reports its rule PublicField in
+    `generated/Generated.cls`. Cause: for a run, `createRuleSetFileContentsFor`
+    (`src/pmd-wrapper.ts`) writes a new ruleset that references each
+    selected rule (`<rule ref="<ruleset file>/<rule name>"/>`), and
+    `PmdRunner.runLanguage` runs that ruleset. PMD applies the patterns of
+    the ruleset that lists a rule (`RuleSets.apply`, `RuleSet.applies`),
+    which is the written ruleset, and a reference to a single rule does not
+    take the patterns of the referenced ruleset. The port applies the
+    patterns of the custom ruleset a rule comes from, as PMD applies them
+    when it runs the custom ruleset itself. Tests:
+    `TestRunRules_applies_the_exclude_and_include_patterns_of_a_custom_ruleset`,
+    `TestRuleset_applies_include_patterns_over_exclude_patterns`,
+    `TestRunRules_matches_code_analyzer_on_the_custom_rulesets_workspace`.
+39. **The lines of PMD's message in the error of a custom ruleset are
+    joined with the letter n.** sf reports "Cannot load ruleset ...: PMD
+    threw an unexpected exception:n  | Error at ...:4:1n  |  2| <ruleset
+    ...". Cause: `PmdErrorListener.handleThrowable`
+    (`pmd-cpd-wrappers/src/main/java/com/salesforce/sfca/pmdwrapper/PmdRuleDescriber.java`)
+    collects the lines with `Collectors.joining("n")`. The port joins them
+    with line breaks. Test:
+    `TestDescribeRules_matches_code_analyzer_on_invalid_custom_rulesets`.
+40. **A custom ruleset without rules fails with the failure of the Java
+    command.** sf reports "The following call to 'java' exited with
+    non-zero exit code.", the command line with its temporary files, the
+    exit code and the Java stack trace of "java.lang.RuntimeException: PMD
+    threw an unexpected exception: No rules found in ruleset <file>".
+    Cause: after loading a ruleset, PMD's
+    `RuleSetLoader.printRulesInDebug` warns about a ruleset without rules;
+    `PmdErrorListener.logEx` throws for the warning outside the code that
+    turns ruleset errors into the wrapper's message, and the Java process
+    ends with the exception. The port reports "PMD threw an unexpected
+    exception:" and "No rules found in ruleset <file>"; the describe still
+    fails. Test: `TestDescribeRules_matches_code_analyzer_on_invalid_custom_rulesets`
+    (`no-rules`).
+41. **The error for an unexpected element of a rule definition does not
+    name the element.** For `<rule name="Unexp" ...><banana/>...` sf
+    reports "Unexpected element 'rule Unexp' in {1}". Cause:
+    `RuleFactory.buildRule`
+    (`pmd-core/src/main/java/net/sourceforge/pmd/lang/rule/RuleFactory.java`)
+    passes only "rule " + the name to `ERR__UNEXPECTED_ELEMENT_IN`
+    ("Unexpected element ''{0}'' in {1}"); `decorateRule` passes the tag
+    name and "rule " + the name. The port reports "Unexpected element
+    'banana' in rule Unexp", at the same position. Test:
+    `TestDescribeRules_names_the_unexpected_element_of_a_rule`.
+42. **A ruleset with a processing instruction before its root element
+    fails to load.** For a valid ruleset that starts with
+    `<?xml-stylesheet href="x"?>` after the XML declaration, sf reports
+    "Cannot load ruleset <file>: Unhandled node type 7 ([xml-stylesheet:
+    href="x"])". Cause: `NewOffsetScanner.endOffsetImpl` of
+    nice-xml-messages 3.1 has no case for processing instructions and
+    throws `IllegalStateException`; `FullFilePositioner`, which
+    `OoxmlFacade.parse` creates in `RuleSetFactory.readDocument`, computes
+    the position of the root element from the end of the node before it.
+    The port ends a processing instruction at its `?>` and loads the
+    ruleset. Test: `TestDescribeRules_loads_a_ruleset_with_a_processing_instruction`.
+43. **A rule that a ruleset lists twice has the ruleset's tag twice.** For
+    two rules named Dup in the ruleset Probe, sf lists Dup with the tags
+    "Recommended, Probe, Probe, Apex, Custom". Cause:
+    `PmdRuleDescriber.describeRulesFor` adds the name of the ruleset of
+    each later rule of the same language and name to the first rule's
+    rulesets, also when it is the same ruleset, and `toRuleDescription`
+    (`src/pmd-engine.ts`) makes a tag of each. The port adds each ruleset
+    name once. Like PMD, it runs the first of the two rules. Test:
+    `TestDescribeRules_matches_code_analyzer_on_invalid_custom_rulesets`
+    (`duplicate-rule-names`).
+44. **XPath rules whose expression is missing or does not compile are not
+    run, and nothing says so.** sf lists such a rule, and when it is
+    selected reports no violation, no warning and no error. Cause:
+    `PmdRunner.runLanguage` creates its `PMDConfiguration` without a
+    reporter; PMD reports "Removed misconfigured rule: <name> cause:
+    Missing XPath expression" (`PmdAnalysis.removeBrokenRules`) and
+    "Exception while initializing rule <name>, the rule will not be run"
+    (`RuleSets.initializeRules`) to the default reporter, which logs with
+    slf4j, and code-analyzer's `slf4j-nop` discards the logs. The port
+    lists the rule as upstream does and, when it is selected, logs a
+    warning that names it with the reason (see "runRules"). Test:
+    `TestRunRules_matches_code_analyzer_on_the_custom_rulesets_workspace`
+    (BrokenXPath, MissingXPath).
+
 ### Other differences
 
 - Java is not run. `java_command` must be a command name or an absolute
@@ -2029,12 +2261,31 @@ upstream maps the wrapper's `[Progress]` lines), and 93.35, 98 and 100.
   run, so a missing command or an old Java is not reported, and the
   resolved `java_command` is the configured value or null where upstream
   gives the command it found. `java_classpath_entries` is validated as
-  upstream validates it and not used. The descriptions of both fields say
-  so (`code-analyzer config` shows them).
-- `custom_rulesets` is validated and resolved as upstream does, but a
-  describe or run of a workspace with files of a rule language fails with
-  "This version of the pmd engine cannot load custom rulesets yet ...",
-  so that the user's rules are not left out without notice.
+  upstream validates it; its jar files are read for rulesets and rule
+  classes, whose Java is not run. The descriptions of both fields say so
+  (`code-analyzer config` shows them).
+- The rules of a custom ruleset whose classes come from jars of
+  `java_classpath_entries` are listed as upstream lists them, and not run:
+  a warning names each one that is selected (see "runRules"). The
+  properties such a class declares are not known, so a ruleset can set any
+  property on its rules without the error PMD would report for a property
+  the class does not declare. `DomXPathRule` and
+  `UnnecessaryPmdSuppressionRule` are counted with the rules that are not
+  ported.
+- The warnings about rules scheduled for removal do not start with
+  `[JAVA StdOut]: `, which upstream adds to the lines of its Java command.
+- The message of a regular expression that does not compile (an
+  `include-pattern`, `exclude-pattern` or `Regex` property) comes from
+  regexp2 ("error parsing regexp: unterminated [] set in `([`") where
+  upstream gives `PatternSyntaxException`'s ("Unclosed character class
+  near index 1" with the pattern and a caret). The patterns are compiled
+  with regexp2, whose syntax agrees with Java's for common constructs.
+- A rule without a message gives one processing error per file, with the
+  node described under "runRules"; PMD gives one for each node its rule
+  chain applies the rule to that has a violation.
+- A run uses the rule of the describe; upstream's written ruleset refers
+  to each rule by its ruleset and name, and PMD takes the first rule of
+  that name in the ruleset, whatever its language.
 - The Fine logs of upstream's java commands (command line, arguments,
   durations, `[JAVA StdOut]` lines) are not emitted; a Fine log names the
   number of files of each language run.
@@ -2065,8 +2316,27 @@ upstream maps the wrapper's `[Progress]` lines), and 93.35, 98 and 100.
 - `engine_test.go`: `pmd-engine.test.ts` and `pmd-rule-mappings.test.ts`.
   The describe tests compare with upstream's goldfiles
   (`testdata/pmdGoldfiles`). Run tests that select rules that are not
-  ported select the Visualforce rules instead and check the warning; the
-  custom ruleset and classpath tests check the error the port reports.
+  ported select the Visualforce rules instead and check the warning. The
+  custom ruleset and classpath tests run upstream's cases with its
+  rulesets and jar files (`testdata/custom rules`): severities and tags of
+  references, rules from disk, from `sfca/rulesets/examples.xml`, from
+  jars and from a folder of jars, a missing ruleset, the violations of
+  custom rules and the processing error of a rule without a message.
+- `customrulesets_test.go`: the rules and a run of
+  `testdata/customRulesetsWorkspace` compared with sf's
+  (`testdata/sf_rules_customRulesetsWorkspace.json` and
+  `testdata/sf_run_customRulesetsWorkspace.json`, captured with
+  code-analyzer 5.16.0 by `sf code-analyzer rules` and `run` with
+  `-w force-app` and the selectors of `customRulesetsWorkspaceRules` in the
+  workspace, with the processing errors and warnings of the log), the
+  differences listed with their reasons in
+  `customRulesetsWorkspaceDifferences`; the 22 cases of
+  `testdata/customRulesetErrors` (each a folder with a `code-analyzer.yml`,
+  a ruleset, an Apex file and `sf.txt`, the error, warnings and rules sf
+  logged for `sf code-analyzer rules -w .` in it); upstream bugs 38 to 44;
+  reference parsing, rule chain nodes, property values, language
+  versions, the suppression properties for each language and rulesets
+  from URLs.
 - `run_test.go`: a run of eight rules on `testdata/runWorkspace` compared
   with sf's results (`testdata/sf_run_runWorkspace.json`, captured with
   code-analyzer 5.16.0): `NOPMD` comments in several forms,
@@ -2128,6 +2398,12 @@ XML rule tests of `pmd-rules` at `e2ac4f9` (BSD-3-Clause);
 `xml/testdata/ast` holds PMD's XML parser test files. The files of
 `testdata/xmlWorkspace`, `xml/testdata/trees`, `testdata/jsWorkspace`
 and `testdata/htmlWorkspace` are self-written; the `.pmd.txt` files are PMD's output for them.
+`testdata/customRulesetsWorkspace` and `testdata/customRulesetErrors` are
+self-written; `customRulesetsWorkspace/lib/custom-rules.jar` holds the
+ruleset `lib/resources/category/customjar/jarrules.xml` and the class
+`com.example.pmd.NamedVariableRule` compiled from `lib/src` against PMD
+7.26.0 by `lib/build.sh`. `apex/rules/testdata/ExampleJavaBasedRule.xml`
+is the rule test of `pmd-rules` at `e2ac4f9` (BSD-3-Clause).
 
 ### Parity
 
@@ -2161,6 +2437,11 @@ and `testdata/htmlWorkspace` are self-written; the `.pmd.txt` files are PMD's ou
 | as above: `run` (table, detail, threshold), JSON, CSV and SARIF results | the violations of the next table; apart from them and the eslint engine's lines named above, identical, and the output of `run` with result files names each tool's own output folder |
 | `run -r pmd:HTML --workspace .` on aura, lwc, nppatch, flyingsaucer, hugo and salesforcedx-vscode (violations of the JSON results) | the next table |
 | `run -r pmd` (all PMD rules) on the seven projects | the violations of the HTML rules as in the next table; the violations of the other rules identical, in every field and order, to those of the port built from the commit before the HTML rules |
+| `rules` (table, `--view detail`, JSON) of `testdata/customRulesetsWorkspace` with `-w force-app` and its seven custom rulesets (XPath rules of Apex, XML, JavaScript and HTML with typed properties, references with overridden messages, priorities, descriptions, links, names and properties, whole categories with excludes and a priority, include and exclude patterns, a jar ruleset with an XPath rule and a Java rule, `sfca/rulesets/examples.xml`, a rule with a PMD rule's name, a deprecated rule) | identical, 29 rules; standard error differs only by the `[JAVA StdOut]: ` of the deprecation warning |
+| `run` of the same 29 rules (table, detail, JSON, CSV, SARIF, XML and HTML results) | 36 violations in sf, 34 in the port: the differences of `customRulesetsWorkspaceDifferences` (VfUnescapeEl not ported, the jar's Java rule not run, bugs 38, 18, 31 and 17); the processing error of the rule without a message identical; the port's standard error adds the warnings about the four rules it does not run, and its standard output a blank line for each; everything else identical |
+| `rules` with 22 invalid or unusual custom rulesets (`testdata/customRulesetErrors`) and about 50 more cases in scratch folders: missing files and resources, invalid XML, a document type, unknown rule and ruleset references, unknown classes, languages and properties, invalid priorities, versions, property types, values and bounds, blank attributes, unexpected elements, duplicate properties and values, comma and empty references, same-ruleset references, deprecated and renamed rules, excludes without a match, references listed twice, missing descriptions and names, CRLF line endings, characters outside the BMP, rulesets in jars with errors in nested references, rulesets from an `http` URL, a folder as ruleset | identical messages (positions, context lines and carets) after bug 39, except an invalid regular expression (regexp2's message), a ruleset without rules (bug 40), an unexpected element (bug 41) and a processing instruction (bug 42); the rules of the cases that load identical except bug 43 |
+| `run` of rules without messages, with language version bounds, referenced under other names, from URLs | identical violations and processing errors, except the node of the processing error of a Java rule applied to the root node |
+| `rules -r pmd` and `run -w . -r pmd` (all PMD rules) on sf-plugin-use-example, Nonprofit-Success-Pack, declarative-lookup-rollup-summaries and lwc-recipes, compared with the port before custom rulesets | identical rules and violations (59, 39,987, 14,474 and 3,900) |
 
 Runs of the 5 HTML rules. "Other end" counts the violations that sf and
 the port report with the same rule, file, begin and message and another

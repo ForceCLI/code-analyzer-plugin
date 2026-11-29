@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="Other Languages"
+         xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+    <description>XPath rules for XML, JavaScript and HTML.</description>
+
+    <rule name="InactiveFlowVersion"
+          language="xml"
+          message="The element {0} sets the status ${status}"
+          class="net.sourceforge.pmd.lang.rule.xpath.XPathRule">
+        <description>Reports metadata whose status is the property status.</description>
+        <priority>3</priority>
+        <properties>
+            <property name="status" type="String" value=" Draft " description="The status to report"/>
+            <property name="xpath">
+                <value><![CDATA[
+//status[text[@Text = $status]]
+]]></value>
+            </property>
+        </properties>
+    </rule>
+
+    <rule name="NoAlert"
+          language="ecmascript"
+          message="Avoid calling {0}"
+          class="net.sourceforge.pmd.lang.rule.xpath.XPathRule">
+        <description>Reports calls of alert.</description>
+        <priority>2</priority>
+        <properties>
+            <property name="xpath">
+                <value><![CDATA[
+//FunctionCall/Name[@Identifier = 'alert']
+]]></value>
+            </property>
+        </properties>
+    </rule>
+
+    <rule name="NoCenterElement"
+          language="html"
+          message="Avoid the center element"
+          class="net.sourceforge.pmd.lang.rule.xpath.XPathRule">
+        <description>Reports center elements.</description>
+        <priority>4</priority>
+        <properties>
+            <property name="xpath">
+                <value>//center</value>
+            </property>
+        </properties>
+    </rule>
+
+    <rule name="PomRule"
+          language="pom"
+          message="Not described: pom is not a language of the engine"
+          class="net.sourceforge.pmd.lang.rule.xpath.XPathRule">
+        <properties>
+            <property name="xpath">
+                <value>//project</value>
+            </property>
+        </properties>
+    </rule>
+</ruleset>

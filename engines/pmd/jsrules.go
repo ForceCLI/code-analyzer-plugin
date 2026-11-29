@@ -20,64 +20,79 @@ const consistentReturnClass = "net.sourceforge.pmd.lang.ecmascript.rule.bestprac
 // PMD analyzes the tree Rhino builds even when Rhino reports syntax
 // errors; the port reports a file that skyfire cannot parse as a
 // processing error (see "Upstream bugs not reproduced" in PORT_NOTES.md).
-func runJSFile(file string, rules []*rule) (violations []pmdViolation, perr *processingError) {
+func runJSFile(file string, rules []*rule) (violations []pmdViolation, perrs []processingError) {
 	defer func() {
 		if r := recover(); r != nil {
 			violations = nil
-			perr = &processingError{File: file, Message: fmt.Sprintf("Exception: %v", r)}
+			perrs = []processingError{{File: file, Message: fmt.Sprintf("Exception: %v", r)}}
 		}
 	}()
 	data, err := os.ReadFile(file)
 	if err != nil {
-		return nil, &processingError{File: file, Message: "IOException: " + err.Error()}
+		return nil, []processingError{{File: file, Message: "IOException: " + err.Error()}}
 	}
 	tree, err := js.Parse(decodeUTF8(data), js.Options{})
 	if err != nil {
-		return nil, &processingError{File: file, Message: "ParseException: Parse exception: " + err.Error()}
+		return nil, []processingError{{File: file, Message: "ParseException: Parse exception: " + err.Error()}}
 	}
 	nopmd := jsSuppressionLines(tree)
 	var doc *xpath.Document[*js.Node]
-	add := func(r *rule, n *js.Node, arg string) *processingError {
-		if nopmd[n.BeginLine] {
-			return nil
+	document := func() *xpath.Document[*js.Node] {
+		if doc == nil {
+			doc = js.NewXPathDocument(tree.Root, filepath.Base(file))
 		}
-		message, err := r.message([]string{arg})
-		if err != nil {
-			return &processingError{File: file, Message: err.Error()}
-		}
-		violations = append(violations, pmdViolation{
-			Rule:        r.info.Name,
-			Message:     message,
-			File:        file,
-			BeginLine:   n.BeginLine,
-			BeginColumn: n.BeginColumn,
-			EndLine:     n.EndLine,
-			EndColumn:   n.EndColumn,
-		})
-		return nil
+		return doc
 	}
 	for _, r := range rules {
+		var ruleViolations []pmdViolation
+		errNode := ""
+		add := func(n *js.Node, arg string) error {
+			if nopmd[n.BeginLine] {
+				return nil
+			}
+			message, err := r.message([]string{arg})
+			if err != nil {
+				errNode = n.Kind
+				return err
+			}
+			suppressed, err := r.suppressedByProperties(message, func(q *xpath.Query) (bool, error) {
+				return xpath.Matches(q, document(), n)
+			})
+			if err != nil || suppressed {
+				return err
+			}
+			ruleViolations = append(ruleViolations, pmdViolation{
+				Rule:        r.info.Name,
+				Message:     message,
+				File:        file,
+				BeginLine:   n.BeginLine,
+				BeginColumn: n.BeginColumn,
+				EndLine:     n.EndLine,
+				EndColumn:   n.EndColumn,
+			})
+			return nil
+		}
 		var nodes []*js.Node
+		var ruleErr error
 		if r.query == nil {
 			// ConsistentReturnRule adds its violations with the
 			// rule's message and no argument.
 			nodes = js.ConsistentReturn(tree.Root)
-		} else {
-			if doc == nil {
-				doc = js.NewXPathDocument(tree.Root, filepath.Base(file))
-			}
-			nodes, err = xpath.Select(r.query, doc)
-			if err != nil {
-				return nil, &processingError{File: file, Message: fmt.Sprintf("PmdXPathException: rule %s: %v", r.info.Name, err)}
-			}
+		} else if nodes, err = xpath.Select(r.query, document()); err != nil {
+			ruleErr = fmt.Errorf("PmdXPathException: rule %s: %v", r.info.Name, err)
 		}
 		for _, n := range nodes {
-			if perr := add(r, n, jsMessageArg(n)); perr != nil {
-				return nil, perr
+			if ruleErr = add(n, jsMessageArg(n)); ruleErr != nil {
+				break
 			}
 		}
+		if ruleErr != nil {
+			perrs = append(perrs, r.ruleError(file, tree.Root.Kind, errNode, ruleErr))
+			continue
+		}
+		violations = append(violations, ruleViolations...)
 	}
-	return violations, nil
+	return violations, perrs
 }
 
 // jsSuppressionLines returns the lines of the comments that contain the

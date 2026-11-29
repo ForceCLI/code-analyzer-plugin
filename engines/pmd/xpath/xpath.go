@@ -16,6 +16,7 @@ import (
 	"fmt"
 	"slices"
 	"strconv"
+	"sync"
 
 	"github.com/knroy/go-xml/v2/xdm"
 	gx "github.com/knroy/go-xml/v2/xpath"
@@ -94,6 +95,10 @@ type Document[N comparable] struct {
 	// rootElement is the element of the syntax tree's root node, the
 	// context item of every evaluation.
 	rootElement *xdm.Node
+
+	// index maps the syntax tree nodes to their XDM index, for Matches.
+	indexOnce sync.Once
+	index     map[N]int
 }
 
 // Namespaces declared in every expression: the standard XPath 3.1 prefixes,
@@ -429,6 +434,33 @@ func Select[N comparable](q *Query, d *Document[N]) ([]N, error) {
 		out[k] = d.nodes[i]
 	}
 	return out, nil
+}
+
+// Matches evaluates the query with a node of the tree as context item and
+// reports whether the result is not empty, as PMD evaluates a rule's
+// violationSuppressXPath on the node of a violation.
+func Matches[N comparable](q *Query, d *Document[N], n N) (bool, error) {
+	d.indexOnce.Do(func() {
+		d.index = make(map[N]int, len(d.nodes))
+		for i, node := range d.nodes {
+			if _, ok := d.index[node]; !ok {
+				d.index[node] = i
+			}
+		}
+	})
+	i, ok := d.index[n]
+	if !ok {
+		return false, fmt.Errorf("the node is not in the tree")
+	}
+	item := d.tree.NodeAt(i)
+	if n == d.root {
+		item = d.rootElement
+	}
+	seq, err := q.eval(d.funcs, item)
+	if err != nil {
+		return false, err
+	}
+	return len(seq) > 0, nil
 }
 
 // Strings evaluates the query like Select and returns the string value of

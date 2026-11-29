@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="Jar Rules"
+         xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+    <description>Rules of a jar on the Java classpath.</description>
+
+    <rule name="JarNamedVariable"
+          language="apex"
+          message="The variable ''{0}'' has the name this rule reports."
+          class="com.example.pmd.NamedVariableRule">
+        <description>A Java rule from this jar: reports variables named by its variableName property.</description>
+        <priority>2</priority>
+        <properties>
+            <property name="variableName" value="baz"/>
+        </properties>
+    </rule>
+
+    <rule name="JarSoqlInLoop"
+          language="apex"
+          message="Avoid SOQL queries in loops ({0})."
+          class="net.sourceforge.pmd.lang.rule.xpath.XPathRule"
+          externalInfoUrl="https://example.com/rules/jar-soql-in-loop">
+        <description>An XPath rule from this jar: reports SOQL queries inside loops.</description>
+        <priority>3</priority>
+        <properties>
+            <property name="xpath">
+                <value><![CDATA[
+//SoqlExpression[ancestor::ForEachStatement or ancestor::ForLoopStatement or ancestor::WhileLoopStatement]
+]]></value>
+            </property>
+        </properties>
+    </rule>
+</ruleset>

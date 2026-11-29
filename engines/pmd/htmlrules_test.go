@@ -18,7 +18,7 @@ import (
 // copied to html/testdata/rules: 10 cases. An expected line "2-2" gives
 // the begin and end line.
 func TestHTMLRules_pass_their_rule_tests(t *testing.T) {
-	infos, err := describeRulesFor(sfcaRulesetsToMakeAvailable, []string{"html"})
+	infos, err := describeBuiltIn(sfcaRulesetsToMakeAvailable, []string{"html"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -44,7 +44,7 @@ func TestHTMLRules_pass_their_rule_tests(t *testing.T) {
 			}
 			for _, tc := range rt.Tests {
 				ran++
-				r, err := compileRule(info)
+				r, err := compileRuleForTest(info)
 				if err != nil {
 					t.Fatal(err)
 				}
@@ -52,9 +52,9 @@ func TestHTMLRules_pass_their_rule_tests(t *testing.T) {
 				if err := os.WriteFile(file, []byte(pmdTestCode(tc.Code)), 0o644); err != nil {
 					t.Fatal(err)
 				}
-				violations, perr := runHTMLFile(file, []*rule{r})
-				if perr != nil {
-					t.Errorf("%s: %s", tc.Description, perr.Message)
+				violations, perrs := runHTMLFile(file, []*rule{r})
+				if len(perrs) != 0 {
+					t.Errorf("%s: %s", tc.Description, perrs[0].Message)
 					continue
 				}
 				if len(violations) != tc.ExpectedProblems {
@@ -92,11 +92,11 @@ func TestHTMLRules_pass_their_rule_tests(t *testing.T) {
 
 func runHTMLRule(t *testing.T, name, code string) []pmdViolation {
 	t.Helper()
-	infos, err := describeRulesFor(sfcaRulesetsToMakeAvailable, []string{"html"})
+	infos, err := describeBuiltIn(sfcaRulesetsToMakeAvailable, []string{"html"})
 	if err != nil {
 		t.Fatal(err)
 	}
-	r, err := compileRule(fetchRuleInfoByRuleName(infos, name))
+	r, err := compileRuleForTest(fetchRuleInfoByRuleName(infos, name))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -104,9 +104,9 @@ func runHTMLRule(t *testing.T, name, code string) []pmdViolation {
 	if err := os.WriteFile(file, []byte(code), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	violations, perr := runHTMLFile(file, []*rule{r})
-	if perr != nil {
-		t.Fatal(perr.Message)
+	violations, perrs := runHTMLFile(file, []*rule{r})
+	if len(perrs) != 0 {
+		t.Fatal(perrs[0].Message)
 	}
 	sortPMDViolations(violations)
 	return violations

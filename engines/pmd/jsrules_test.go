@@ -82,7 +82,7 @@ func pmdTestCode(code string) string {
 // sfca-pmd-rules (pmd-rules/src/test/resources/sfca/rulesets/
 // appexchange_javascript/xml), copied to js/testdata/rules.
 func TestJavaScriptRules_pass_their_rule_tests(t *testing.T) {
-	infos, err := describeRulesFor(sfcaRulesetsToMakeAvailable, []string{"ecmascript"})
+	infos, err := describeBuiltIn(sfcaRulesetsToMakeAvailable, []string{"ecmascript"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -112,7 +112,7 @@ func TestJavaScriptRules_pass_their_rule_tests(t *testing.T) {
 					continue
 				}
 				ran++
-				r, err := compileRule(withProperties(info, tc.Properties))
+				r, err := compileRuleForTest(withProperties(info, tc.Properties))
 				if err != nil {
 					t.Fatal(err)
 				}
@@ -120,9 +120,9 @@ func TestJavaScriptRules_pass_their_rule_tests(t *testing.T) {
 				if err := os.WriteFile(file, []byte(pmdTestCode(tc.Code)), 0o644); err != nil {
 					t.Fatal(err)
 				}
-				violations, perr := runJSFile(file, []*rule{r})
-				if perr != nil {
-					t.Errorf("%s: %s", tc.Description, perr.Message)
+				violations, perrs := runJSFile(file, []*rule{r})
+				if len(perrs) != 0 {
+					t.Errorf("%s: %s", tc.Description, perrs[0].Message)
 					continue
 				}
 				if len(violations) != tc.ExpectedProblems {
@@ -187,7 +187,7 @@ func withProperties(info *ruleInfo, props []struct {
 // vendored rule; when a refresh of the rulesets changes that expression,
 // the override no longer applies and this test fails.
 func TestXPathOverrides_apply_to_the_vendored_rules(t *testing.T) {
-	infos, err := describeRulesFor(sfcaRulesetsToMakeAvailable, []string{"apex", "ecmascript", "html", "visualforce", "xml"})
+	infos, err := describeBuiltIn(sfcaRulesetsToMakeAvailable, []string{"apex", "ecmascript", "html", "visualforce", "xml"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -209,11 +209,11 @@ func TestXPathOverrides_apply_to_the_vendored_rules(t *testing.T) {
 
 func runJSRule(t *testing.T, name, code string) []pmdViolation {
 	t.Helper()
-	infos, err := describeRulesFor(nil, []string{"ecmascript"})
+	infos, err := describeBuiltIn(nil, []string{"ecmascript"})
 	if err != nil {
 		t.Fatal(err)
 	}
-	r, err := compileRule(fetchRuleInfoByRuleName(infos, name))
+	r, err := compileRuleForTest(fetchRuleInfoByRuleName(infos, name))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -221,9 +221,9 @@ func runJSRule(t *testing.T, name, code string) []pmdViolation {
 	if err := os.WriteFile(file, []byte(code), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	violations, perr := runJSFile(file, []*rule{r})
-	if perr != nil {
-		t.Fatal(perr.Message)
+	violations, perrs := runJSFile(file, []*rule{r})
+	if len(perrs) != 0 {
+		t.Fatal(perrs[0].Message)
 	}
 	return violations
 }

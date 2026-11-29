@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="Custom Apex"
+         xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+    <description>XPath rules for Apex with properties, priorities and messages.</description>
+
+    <rule name="MethodNameTooShort"
+          language="apex"
+          since="1.0"
+          message="The method name ''{0}'' is shorter than ${minimumLength} characters"
+          class="net.sourceforge.pmd.lang.rule.xpath.XPathRule"
+          externalInfoUrl="https://example.com/rules/method-name-too-short">
+        <description>
+            Reports methods whose names are shorter than the [minimum length](https://example.com/length).
+            The minimum is the property `minimumLength`.
+        </description>
+        <priority>1</priority>
+        <properties>
+            <property name="minimumLength" type="Integer" value="4" min="1" max="100" description="The minimum length of a method name"/>
+            <property name="xpath">
+                <value><![CDATA[
+//Method[string-length(@Image) < $minimumLength][not(@Image = ('<init>', '<clinit>', 'clone'))]
+]]></value>
+            </property>
+        </properties>
+    </rule>
+
+    <rule name="ForbiddenClassName"
+          language="apex"
+          message="The class name {0} is one of ${forbiddenNames}"
+          class="net.sourceforge.pmd.lang.rule.xpath.XPathRule">
+        <description>Reports classes whose names are in the list property forbiddenNames.</description>
+        <priority>2</priority>
+        <properties>
+            <property name="forbiddenNames" type="List[String]" value="Util,Helper , Manager" description="Forbidden class names"/>
+            <property name="checkInner" type="Boolean" value="false" description="Whether inner classes are checked"/>
+            <property name="xpath">
+                <value><![CDATA[
+//UserClass[@SimpleName = $forbiddenNames][$checkInner or not(ancestor::UserClass)]
+]]></value>
+            </property>
+        </properties>
+    </rule>
+
+    <rule name="DebugWithLevel"
+          language="apex"
+          message="System.debug with the level {0}"
+          class="net.sourceforge.pmd.lang.rule.xpath.XPathRule">
+        <description>Reports System.debug calls with a logging level, except those that violationSuppressRegex and violationSuppressXPath suppress.</description>
+        <priority>4</priority>
+        <properties>
+            <property name="violationSuppressRegex" value=".*level FINEST"/>
+            <property name="violationSuppressXPath" value="./ancestor::Method[@Image = 'quiet']"/>
+            <property name="xpath">
+                <value><![CDATA[
+//MethodCallExpression[lower-case(@FullMethodName) = 'system.debug'][count(*) = 3]/VariableExpression[1]
+]]></value>
+            </property>
+        </properties>
+    </rule>
+
+    <rule name="NoMessageRule"
+          language="apex"
+          class="net.sourceforge.pmd.lang.rule.xpath.XPathRule">
+        <priority>5</priority>
+        <properties>
+            <property name="xpath">
+                <value>//UserClass[@SimpleName = 'NoMessage']</value>
+            </property>
+        </properties>
+    </rule>
+
+    <rule name="HighCostOperationInLoop"
+          language="apex"
+          message="Avoid operations in loops that may impact performances"
+          class="net.sourceforge.pmd.lang.apex.rule.performance.OperationWithHighCostInLoopRule">
+        <description>A PMD Java rule class under another name.</description>
+        <priority>3</priority>
+    </rule>
+
+    <rule name="EmptyCatchBlock"
+          language="apex"
+          message="This custom rule reports the empty catch blocks"
+          class="net.sourceforge.pmd.lang.rule.xpath.XPathRule">
+        <description>A custom rule with the name of a PMD rule.</description>
+        <priority>1</priority>
+        <properties>
+            <property name="xpath">
+                <value>//CatchBlockStatement[BlockStatement[count(*) = 0]]</value>
+            </property>
+        </properties>
+    </rule>
+
+    <rule name="BrokenXPath"
+          language="apex"
+          message="Never reported"
+          class="net.sourceforge.pmd.lang.rule.xpath.XPathRule">
+        <description>A rule whose XPath expression does not compile.</description>
+        <properties>
+            <property name="xpath">
+                <value>//Method[</value>
+            </property>
+        </properties>
+    </rule>
+
+    <rule name="MissingXPath"
+          language="apex"
+          message="Never reported"
+          class="net.sourceforge.pmd.lang.rule.xpath.XPathRule">
+        <description>A rule without an XPath expression.</description>
+    </rule>
+</ruleset>

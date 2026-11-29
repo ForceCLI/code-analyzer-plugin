@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-	"strconv"
+	"regexp"
 	"strings"
 
 	"github.com/ForceCLI/code-analyzer-plugin/engines/pmd/apex"
@@ -44,6 +44,14 @@ type rule struct {
 	// propertyStrings are the rule's property values as String.valueOf
 	// gives them, for "${name}" in messages.
 	propertyStrings map[string]string
+	// suppressRegex and suppressXPath are the compiled values of the
+	// properties violationSuppressRegex and violationSuppressXPath.
+	suppressRegex *rules.Regex
+	suppressXPath *xpath.Query
+	// appliedNode is the name of the node PMD applies an XPath rule to when
+	// its expression starts with "//Name" in every branch (the rule chain),
+	// or "" for the root node.
+	appliedNode string
 }
 
 // isPortedRule reports whether the port runs the rule: the XPath rules of
@@ -67,45 +75,160 @@ func isPortedRule(info *ruleInfo) bool {
 	return false
 }
 
-// compileRule prepares a ported rule.  The expression of an XPath rule is
+// errMessageNull is the NullPointerException of RuleContext.addViolation
+// for a rule without a message.
+var errMessageNull = errors.New("java.lang.NullPointerException: Message was null")
+
+// compileRule prepares a ported rule. The expression of an XPath rule is
 // compiled with the rule's properties as variables, converted as PMD's
-// DomainConversion converts them.
-func compileRule(info *ruleInfo) (*rule, error) {
-	if info.LanguageID == LanguageApex && !info.Def.IsXPath() {
-		return compileApexRule(info)
-	}
+// DomainConversion converts them. An XPath rule without an expression, or
+// whose expression does not compile, is not run: notRun gives the warning.
+func compileRule(info *ruleInfo) (r *rule, notRun string, err error) {
+	def := info.Def
 	vars := map[string]any{}
 	strs := map[string]string{}
-	for _, p := range info.Def.Properties {
-		value, str, err := propertyValue(p)
-		if err != nil {
-			return nil, fmt.Errorf("rule %s: %w", info.Name, err)
+	for _, p := range def.Properties {
+		typ := propertyTypeByName(p.Type)
+		if typ == nil {
+			strs[p.Name] = p.Value
+			continue
 		}
-		vars[p.Name] = value
-		strs[p.Name] = str
+		value, err := typ.parse(p.Value)
+		if err != nil {
+			return nil, "", fmt.Errorf("rule %s: property %s: %w", info.Name, p.Name, err)
+		}
+		vars[p.Name] = xpathValue(value)
+		strs[p.Name] = propertyString(value)
 	}
-	if !info.Def.IsXPath() {
-		return &rule{info: info, propertyStrings: strs}, nil
+	if info.LanguageID == LanguageApex && !def.IsXPath() {
+		r, err = compileApexRule(info)
+		if err != nil {
+			return nil, "", err
+		}
+	} else {
+		r = &rule{info: info, propertyStrings: strs}
 	}
-	strs["xpath"] = info.Def.XPath
-	q, err := xpath.Compile(ruleXPath(info.Def), vars)
-	if err != nil {
-		return nil, fmt.Errorf("rule %s: %w", info.Name, err)
+	if def.SuppressRegex != "" {
+		if r.suppressRegex, err = rules.CompileRegex(def.SuppressRegex); err != nil {
+			return nil, "", fmt.Errorf("rule %s: property %s: %w", info.Name, violationSuppressRegexProperty, err)
+		}
 	}
-	return &rule{info: info, query: q, propertyStrings: strs}, nil
+	if def.SuppressXPath != "" {
+		if r.suppressXPath, err = xpath.Compile(def.SuppressXPath, vars); err != nil {
+			return nil, getMessage("RuleNotRunInvalidXPath", info.Name, err.Error()), nil
+		}
+	}
+	if !def.IsXPath() {
+		return r, "", nil
+	}
+	if strings.TrimSpace(def.XPath) == "" {
+		return nil, getMessage("RuleNotRunMissingXPath", info.Name), nil
+	}
+	r.propertyStrings["xpath"] = def.XPath
+	expr := ruleXPath(def)
+	if r.query, err = xpath.Compile(expr, vars); err != nil {
+		return nil, getMessage("RuleNotRunInvalidXPath", info.Name, err.Error()), nil
+	}
+	r.appliedNode = ruleChainNode(expr)
+	return r, "", nil
+}
+
+var ruleChainBranch = regexp.MustCompile(`^\s*//\s*([A-Za-z_][\w.-]*)\s*(?:\[|/|$)`)
+
+// ruleChainNode returns the name of the nodes PMD's rule chain applies an
+// expression to: the name after "//" when every branch of a union starts
+// with "//" and the same name, or "" (the root node).
+func ruleChainNode(expr string) string {
+	name := ""
+	depth := 0
+	start := 0
+	branches := []string{}
+	for i, c := range expr {
+		switch c {
+		case '[', '(':
+			depth++
+		case ']', ')':
+			depth--
+		case '|':
+			if depth == 0 {
+				branches = append(branches, expr[start:i])
+				start = i + 1
+			}
+		}
+	}
+	branches = append(branches, expr[start:])
+	for _, b := range branches {
+		m := ruleChainBranch.FindStringSubmatch(b)
+		if m == nil || (name != "" && m[1] != name) {
+			return ""
+		}
+		name = m[1]
+	}
+	return name
+}
+
+// ruleError is the processing error of a rule that failed on a file. A
+// rule without a message fails on the first violation it reports, with
+// the node PMD applied the rule to: for an XPath rule the node its rule
+// chain visits or the root node (rootName), for a Java rule the node of
+// the violation (violationNode), which is the node of the rule's target
+// selector for the ported rules.
+func (r *rule) ruleError(file, rootName, violationNode string, err error) processingError {
+	if !errors.Is(err, errMessageNull) {
+		return processingError{File: file, Message: err.Error()}
+	}
+	node := violationNode
+	if r.query != nil {
+		node = r.appliedNode
+		if node == "" {
+			node = rootName
+		}
+	}
+	return processingError{File: file, Message: "ContextedRuntimeException: " + errMessageNull.Error() +
+		"\nException Context:\n\t[1:Rule applied on node=" + node + "]\n---------------------------------"}
+}
+
+// suppressedByProperties reports whether violationSuppressRegex matches
+// the message or violationSuppressXPath selects anything from the node
+// (ViolationSuppressor.REGEX_SUPPRESSOR and XPATH_SUPPRESSOR); matches
+// evaluates the expression with the node as context item.
+func (r *rule) suppressedByProperties(message string, matches func(*xpath.Query) (bool, error)) (bool, error) {
+	if r.suppressRegex != nil && r.suppressRegex.Matches(message) {
+		return true, nil
+	}
+	if r.suppressXPath != nil {
+		return matches(r.suppressXPath)
+	}
+	return false, nil
 }
 
 // compileApexRule creates the Go port of a Java rule of Apex with the
 // properties the ruleset sets and the class's defaults for the others.
 func compileApexRule(info *ruleInfo) (*rule, error) {
 	def := rules.Lookup(info.Def.Class)
+	declared := map[string]bool{}
+	for _, p := range def.Properties {
+		declared[p.Name] = true
+	}
 	values := map[string]string{}
 	for _, p := range info.Def.Properties {
-		values[p.Name] = p.Value
+		if declared[p.Name] && !p.Defined {
+			values[p.Name] = p.Value
+		}
 	}
 	props, strs, err := def.ResolveProperties(values)
 	if err != nil {
 		return nil, fmt.Errorf("rule %s: %w", info.Name, err)
+	}
+	for _, p := range info.Def.Properties {
+		if !declared[p.Name] {
+			strs[p.Name] = p.Value
+			if typ := propertyTypeByName(p.Type); typ != nil {
+				if v, err := typ.parse(p.Value); err == nil {
+					strs[p.Name] = propertyString(v)
+				}
+			}
+		}
 	}
 	r, err := def.New(props)
 	if err != nil {
@@ -114,125 +237,105 @@ func compileApexRule(info *ruleInfo) (*rule, error) {
 	return &rule{info: info, apexRule: r, propertyStrings: strs}, nil
 }
 
-// propertyValue converts the value of a property of a ruleset to its Go
-// value for XPath and to its string value.
-func propertyValue(p ruleProperty) (any, string, error) {
-	v := p.Value
-	switch p.Type {
-	case "Boolean":
-		b := strings.TrimSpace(v) == "true"
-		return b, strconv.FormatBool(b), nil
-	case "Integer", "Long":
-		n, err := strconv.Atoi(strings.TrimSpace(v))
-		if err != nil {
-			return nil, "", fmt.Errorf("property %s: %q is not an integer", p.Name, v)
-		}
-		return n, strconv.Itoa(n), nil
-	case "Double":
-		f, err := strconv.ParseFloat(strings.TrimSpace(v), 64)
-		if err != nil {
-			return nil, "", fmt.Errorf("property %s: %q is not a number", p.Name, v)
-		}
-		return f, v, nil
-	case "List[String]":
-		items := []string{}
-		for _, item := range strings.Split(v, ",") {
-			if item = strings.TrimSpace(item); item != "" {
-				items = append(items, item)
-			}
-		}
-		return items, "[" + strings.Join(items, ", ") + "]", nil
-	}
-	// String, Regex (an xs:string in XPath) and the properties that set a
-	// value of a property the rule class declares.
-	return v, v, nil
-}
-
 // runApexFile runs the rules on one Apex file and returns the violations
-// that are not suppressed, or the processing error PMD would report.
-func runApexFile(file string, apexRules []*rule) (violations []pmdViolation, perr *processingError) {
+// that are not suppressed, and the processing errors PMD would report: one
+// for a file that does not parse, or one for each rule that fails.
+func runApexFile(file string, apexRules []*rule) (violations []pmdViolation, perrs []processingError) {
 	defer func() {
 		if r := recover(); r != nil {
 			violations = nil
-			perr = &processingError{File: file, Message: fmt.Sprintf("Exception: %v", r)}
+			perrs = []processingError{{File: file, Message: fmt.Sprintf("Exception: %v", r)}}
 		}
 	}()
 	data, err := os.ReadFile(file)
 	if err != nil {
-		return nil, &processingError{File: file, Message: "IOException: " + err.Error()}
+		return nil, []processingError{{File: file, Message: "IOException: " + err.Error()}}
 	}
 	root, err := apex.ParseWithOptions(decodeUTF8(data), file, apex.ParseOptions{SuppressMarker: apex.DefaultSuppressMarker})
 	if err != nil {
-		return nil, &processingError{File: file, Message: "ParseException: " + apexParseErrorMessage(err)}
+		return nil, []processingError{{File: file, Message: "ParseException: " + apexParseErrorMessage(err)}}
 	}
 	nopmdLines := rules.NOPMDLines(root)
 	var doc *xpath.Document[*apex.Node]
+	document := func() *xpath.Document[*apex.Node] {
+		if doc == nil {
+			doc = apex.NewXPathDocument(root, filepath.Base(file))
+		}
+		return doc
+	}
 	for _, r := range apexRules {
+		var ruleViolations []pmdViolation
+		errNode := ""
+		add := func(n *apex.Node, pattern string, args []string, beginLine, beginColumn, endLine, endColumn int) error {
+			if rules.Suppressed(n, beginLine, nopmdLines, r.info.Name) {
+				return nil
+			}
+			message, err := r.format(pattern, args)
+			if err != nil {
+				errNode = n.Kind
+				return err
+			}
+			suppressed, err := r.suppressedByProperties(message, func(q *xpath.Query) (bool, error) {
+				return xpath.Matches(q, document(), n)
+			})
+			if err != nil || suppressed {
+				return err
+			}
+			ruleViolations = append(ruleViolations, pmdViolation{
+				Rule:        r.info.Name,
+				Message:     message,
+				File:        file,
+				BeginLine:   beginLine,
+				BeginColumn: beginColumn,
+				EndLine:     endLine,
+				EndColumn:   endColumn,
+			})
+			return nil
+		}
+		var ruleErr error
 		if r.apexRule != nil {
 			ctx := rules.NewContext(file, r.info.Name)
 			r.apexRule.Apply(root, ctx)
 			for _, v := range ctx.Violations() {
-				if rules.Suppressed(v.Node, v.BeginLine, nopmdLines, r.info.Name) {
-					continue
+				if ruleErr = add(v.Node, v.Message, v.Args, v.BeginLine, v.BeginColumn, v.EndLine, v.EndColumn); ruleErr != nil {
+					break
 				}
-				pattern := v.Message
-				if pattern == "" {
-					pattern = r.info.Def.Message
-				}
-				message, err := r.format(pattern, v.Args)
-				if err != nil {
-					return nil, &processingError{File: file, Message: err.Error()}
-				}
-				violations = append(violations, pmdViolation{
-					Rule:        r.info.Name,
-					Message:     message,
-					File:        file,
-					BeginLine:   v.BeginLine,
-					BeginColumn: v.BeginColumn,
-					EndLine:     v.EndLine,
-					EndColumn:   v.EndColumn,
-				})
 			}
+		} else {
+			nodes, err := xpath.Select(r.query, document())
+			if err != nil {
+				ruleErr = fmt.Errorf("PmdXPathException: rule %s: %v", r.info.Name, err)
+			}
+			for _, n := range nodes {
+				if ruleErr = add(n, "", []string{messageArg(n)}, n.BeginLine, n.BeginColumn, n.EndLine, n.EndColumn); ruleErr != nil {
+					break
+				}
+			}
+		}
+		if ruleErr != nil {
+			perrs = append(perrs, r.ruleError(file, root.Kind, errNode, ruleErr))
 			continue
 		}
-		if doc == nil {
-			doc = apex.NewXPathDocument(root, filepath.Base(file))
-		}
-		nodes, err := xpath.Select(r.query, doc)
-		if err != nil {
-			return nil, &processingError{File: file, Message: fmt.Sprintf("PmdXPathException: rule %s: %v", r.info.Name, err)}
-		}
-		for _, n := range nodes {
-			if rules.Suppressed(n, n.BeginLine, nopmdLines, r.info.Name) {
-				continue
-			}
-			message, err := r.message([]string{messageArg(n)})
-			if err != nil {
-				return nil, &processingError{File: file, Message: err.Error()}
-			}
-			violations = append(violations, pmdViolation{
-				Rule:        r.info.Name,
-				Message:     message,
-				File:        file,
-				BeginLine:   n.BeginLine,
-				BeginColumn: n.BeginColumn,
-				EndLine:     n.EndLine,
-				EndColumn:   n.EndColumn,
-			})
-		}
+		violations = append(violations, ruleViolations...)
 	}
-	return violations, nil
+	return violations, perrs
 }
 
 // message formats the rule's message with the arguments as PMD's
 // RuleContext.makeMessage does.
 func (r *rule) message(args []string) (string, error) {
-	return r.format(r.info.Def.Message, args)
+	return r.format("", args)
 }
 
-// format formats a message with the arguments and the rule's
-// properties.
+// format formats a message with the arguments and the rule's properties;
+// an empty message stands for the rule's message.
 func (r *rule) format(message string, args []string) (string, error) {
+	if message == "" {
+		if !r.info.Def.HasMessage {
+			return "", errMessageNull
+		}
+		message = r.info.Def.Message
+	}
 	return makeMessage(message, args, func(name string) (string, bool) {
 		s, ok := r.propertyStrings[name]
 		return s, ok

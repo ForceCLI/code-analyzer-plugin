@@ -1,0 +1,40 @@
+warning:
+[JAVA StdOut]: Warning at {DIR}/rs.xml:4:1
+ 2| <ruleset name="Probe" xmlns="http://pmd.sourceforge.net/ruleset/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+ 3| <description>Probe rules</description>
+ 4| <rule ref="category/apex/design.xml/ExcessiveClassLength"/>
+    ^^^^^ Discontinue using Rule name category/apex/design.xml/ExcessiveClassLength as it is scheduled for removal from PMD. PMD 8.0.0 will remove support for this Rule.
+
+ 5| </ruleset>
+
+rules:
+[
+  {
+    "name": "ExcessiveClassLength",
+    "description": "Excessive class file lengths are usually indications that the class may be burdened with excessive responsibilities that could be provided by external classes or functions. In breaking these methods apart the code becomes more manageable and ripe for reuse. **Deprecated:** This rule is deprecated since PMD 7.19.0 and will be removed with PMD 8.0.0. Use {%rule NcssCount %} to find big classes.",
+    "engine": "pmd",
+    "severity": 3,
+    "tags": [
+      "Design",
+      "Apex",
+      "Probe"
+    ],
+    "resources": [
+      "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_design.html#excessiveclasslength"
+    ]
+  },
+  {
+    "name": "NcssCount",
+    "description": "This rule uses the NCSS (Non-Commenting Source Statements) metric to determine the number of lines of code in a class, method or constructor. NCSS ignores comments, blank lines, and only counts actual statements. For more details on the calculation, see the documentation {% jdoc apex::lang.apex.metrics.ApexMetrics#NCSS %}.",
+    "engine": "pmd",
+    "severity": 3,
+    "tags": [
+      "Recommended",
+      "Apex",
+      "Custom"
+    ],
+    "resources": [
+      "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_design.html#ncsscount"
+    ]
+  }
+]

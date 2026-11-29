@@ -1,10 +1,10 @@
 package pmd
 
 // Tests transcribed from test/pmd-engine.test.ts and
-// test/pmd-rule-mappings.test.ts of code-analyzer-pmd-engine 0.46.0.
-// Tests of custom rulesets and Java classpath entries, of rules that are
-// not ported, and of the Java command logs are adapted or left out; each
-// test says how.
+// test/pmd-rule-mappings.test.ts of code-analyzer-pmd-engine 0.46.0, with
+// upstream's custom rulesets and jar files (testdata/custom rules). Tests
+// of rules that are not ported and of the Java command logs are adapted
+// or left out; each test says how.
 
 import (
 	"context"
@@ -137,15 +137,155 @@ func TestDescribeRules_with_txt_files_associated_with_javascript_returns_javascr
 	expectDescriptions(t, describe(t, NewEngine(config), workspace), expected.javascript)
 }
 
-// Upstream loads custom rulesets with PMD; the port cannot load them yet
-// and reports an error instead of leaving the user's rules out.
-func TestDescribeRules_with_custom_rulesets_errors(t *testing.T) {
+func customRulesPath(parts ...string) string {
+	return testDataPath(append([]string{"custom rules"}, parts...)...)
+}
+
+func expectTags(t *testing.T, d engineapi.RuleDescription, want ...string) {
+	t.Helper()
+	if !slices.Equal(d.Tags, want) {
+		t.Errorf("%s: tags = %v, want %v", d.Name, d.Tags, want)
+	}
+}
+
+func expectSeverity(t *testing.T, d engineapi.RuleDescription, want engineapi.SeverityLevel) {
+	t.Helper()
+	if d.SeverityLevel != want {
+		t.Errorf("%s: severity = %v, want %v", d.Name, d.SeverityLevel, want)
+	}
+}
+
+func TestDescribeRules_with_a_custom_ruleset_overriding_the_priority_of_standard_rules_uses_the_overridden_severity(t *testing.T) {
 	config := DefaultConfig()
-	config.CustomRulesets = []string{testDataPath("custom rules", "somecat3.xml"), "sfca/rulesets/examples.xml"}
+	config.RuleLanguages = []string{LanguageApex}
+	config.CustomRulesets = []string{customRulesPath("custom-sevs.xml")}
+	descriptions := describe(t, NewEngine(config), nil)
+
+	// Priority 3 overridden with 1.
+	d := ruleNamed(t, descriptions, "ApexDangerousMethods")
+	expectSeverity(t, d, engineapi.SeverityHigh)
+	expectTags(t, d, "Recommended", "Security", "Apex", "SeverityOverrides")
+	// Priority 5 overridden with 1, which replaces the severity of
+	// RULE_MAPPINGS.
+	d = ruleNamed(t, descriptions, "UnusedLocalVariable")
+	expectSeverity(t, d, engineapi.SeverityHigh)
+	expectTags(t, d, "Recommended", "BestPractices", "Apex", "SeverityOverrides")
+	// Referenced without an override: its own priority 1 replaces the
+	// severity of RULE_MAPPINGS.
+	d = ruleNamed(t, descriptions, "OneDeclarationPerLine")
+	expectSeverity(t, d, engineapi.SeverityHigh)
+	expectTags(t, d, "Recommended", "CodeStyle", "Apex", "SeverityOverrides")
+}
+
+func TestDescribeRules_with_custom_rulesets_from_disk_adds_their_rules(t *testing.T) {
+	config := DefaultConfig()
+	config.RuleLanguages = []string{LanguageApex, LanguageJavaScript}
+	config.CustomRulesets = []string{customRulesPath("somecat3.xml"), customRulesPath("subfolder", "somecat4.xml")}
+	descriptions := describe(t, NewEngine(config), nil)
+
+	d := ruleNamed(t, descriptions, "fakerule7")
+	expectSeverity(t, d, engineapi.SeverityLow)
+	expectTags(t, d, "Recommended", "SomeCat3", "Apex", "Custom")
+	if !slices.Equal(d.ResourceURLs, []string{"https://docs.pmd-code.org/pmd-doc-7.0.0/pmd_rules_apex_performance.html#avoiddebugstatements"}) {
+		t.Errorf("resource URLs = %v", d.ResourceURLs)
+	}
+	if !strings.Contains(d.Description, "Debug statements contribute") {
+		t.Errorf("description = %q", d.Description)
+	}
+	ruleNamed(t, descriptions, "fakerule8")
+	ruleNamed(t, descriptions, "fakerule9")
+	d = ruleNamed(t, descriptions, "fakerule10")
+	// Without a priority, a description and an externalInfoUrl.
+	expectSeverity(t, d, engineapi.SeverityLow)
+	if d.Description != "" || len(d.ResourceURLs) != 0 {
+		t.Errorf("fakerule10 = %+v", d)
+	}
+	expectTags(t, d, "Recommended", "SomeCat4", "Javascript", "Custom")
+	for _, name := range []string{"fakerule11", "fakerule12", "fakerule13", "fakerule14"} {
+		ruleNamed(t, descriptions, name)
+	}
+
+	// A standard rule that a custom ruleset references gets the tag of the
+	// custom ruleset's name.
+	expectTags(t, ruleNamed(t, descriptions, "DebugsShouldUseLoggingLevel"), "Recommended", "BestPractices", "Apex", "SomeCat3")
+}
+
+func TestDescribeRules_with_the_example_ruleset_of_sfca_pmd_rules_adds_its_rules(t *testing.T) {
+	config := DefaultConfig()
+	config.CustomRulesets = []string{"sfca/rulesets/examples.xml"}
+	descriptions := describe(t, NewEngine(config), nil)
+
+	d := ruleNamed(t, descriptions, "ExampleJavaBasedRule")
+	if d.Description != `Example Java Based Rule - Detects when a variable is called "foo".` {
+		t.Errorf("description = %q", d.Description)
+	}
+	expectSeverity(t, d, engineapi.SeverityModerate)
+	expectTags(t, d, "Recommended", "ExampleRules", "Apex", "Custom")
+	d = ruleNamed(t, descriptions, "ExampleXPathBasedRule")
+	if d.Description != `Example XPath Based Rule - Detects when a variable is called "bar".` {
+		t.Errorf("description = %q", d.Description)
+	}
+	expectSeverity(t, d, engineapi.SeverityLow)
+	expectTags(t, d, "Recommended", "ExampleRules", "Apex", "Custom")
+}
+
+func TestDescribeRules_with_jar_files_on_the_classpath_and_their_rulesets_adds_their_rules(t *testing.T) {
+	config := DefaultConfig()
+	config.JavaClasspathEntries = []string{customRulesPath("rulesets_apex_rules1.jar"), customRulesPath("category_joshapex_somecat2.jar")}
+	config.CustomRulesets = []string{"rulesets/apex/rules1.xml", "category/joshapex/somecat2.xml"}
+	descriptions := describe(t, NewEngine(config), nil)
+
+	d := ruleNamed(t, descriptions, "fakerule1")
+	expectSeverity(t, d, engineapi.SeverityModerate)
+	expectTags(t, d, "Recommended", "Rulesets1", "Apex", "Custom")
+	ruleNamed(t, descriptions, "fakerule2")
+	ruleNamed(t, descriptions, "fakerule3")
+	d = ruleNamed(t, descriptions, "fakerule4")
+	expectSeverity(t, d, engineapi.SeverityModerate)
+	expectTags(t, d, "Recommended", "SomeCat2", "Apex", "Custom")
+	ruleNamed(t, descriptions, "fakerule5")
+	ruleNamed(t, descriptions, "fakerule6")
+}
+
+func TestDescribeRules_with_a_jar_file_on_the_classpath_but_not_its_ruleset_does_not_add_its_rules(t *testing.T) {
+	config := DefaultConfig()
+	config.JavaClasspathEntries = []string{customRulesPath("rulesets_apex_rules1.jar"), customRulesPath("category_joshapex_somecat2.jar")}
+	config.CustomRulesets = []string{"category/joshapex/somecat2.xml"}
+	descriptions := describe(t, NewEngine(config), nil)
+	for _, d := range descriptions {
+		if slices.Contains([]string{"fakerule1", "fakerule2", "fakerule3"}, d.Name) {
+			t.Errorf("found %s", d.Name)
+		}
+	}
+	for _, name := range []string{"fakerule4", "fakerule5", "fakerule6"} {
+		ruleNamed(t, descriptions, name)
+	}
+}
+
+// Upstream resolves somecat3.xml and subfolder/somecat4.xml against the
+// folder of the classpath entry and finds the rulesets of the jar files in
+// the folder.
+func TestDescribeRules_with_a_folder_on_the_classpath_finds_its_rulesets_and_those_of_its_jar_files(t *testing.T) {
+	resolved := mustCreateEngineConfig(t, engineapi.ObjectOf(
+		"rule_languages", []any{"apex", "javascript"},
+		"java_classpath_entries", []any{customRulesPath()},
+		"custom_rulesets", []any{"somecat3.xml", "subfolder/somecat4.xml", "rulesets/apex/rules1.xml", "category/joshapex/somecat2.xml"},
+	), testFolder)
+	descriptions := describe(t, NewEngine(configFromObject(resolved)), nil)
+	for i := 1; i <= 14; i++ {
+		ruleNamed(t, descriptions, "fakerule"+itoa(i))
+	}
+}
+
+func TestDescribeRules_with_a_custom_ruleset_that_cannot_be_found_errors(t *testing.T) {
+	config := DefaultConfig()
+	config.CustomRulesets = []string{"does/not/exist.xml"}
 	_, err := NewEngine(config).DescribeRules(context.Background(), describeOptions(t, nil))
-	want := getMessage("CustomRulesetsNotSupported", "engines.pmd.custom_rulesets",
-		`["`+testDataPath("custom rules", "somecat3.xml")+`","sfca/rulesets/examples.xml"]`)
-	expectError(t, err, want)
+	want := "PMD errored when attempting to load a custom ruleset \"does/not/exist.xml\". " +
+		"Make sure the resource is a valid ruleset file on disk or on the Java classpath.\n\nPMD Exception:"
+	if err == nil || !strings.HasPrefix(err.Error(), want) {
+		t.Errorf("err = %v", err)
+	}
 
 	// Without files of any rule language, upstream does not load them.
 	if got := describe(t, NewEngine(config), newWorkspace(testDataPath("samplePmdWorkspace", "dummy.txt"))); len(got) != 0 {
@@ -303,6 +443,34 @@ func TestRunRules_with_txt_files_associated_with_javascript_runs_the_javascript_
 	if len(got) != 1 || got[0].RuleName != "WhileLoopsMustUseBraces-javascript" ||
 		got[0].CodeLocations[0].File != testDataPath("samplePmdWorkspace", "sampleViolations", "WhileLoopsMustUseBraces.txt") {
 		t.Errorf("got %s", formatViolations(got))
+	}
+}
+
+func TestRunRules_with_custom_rules_that_report_violations_returns_them(t *testing.T) {
+	config := DefaultConfig()
+	config.JavaClasspathEntries = []string{customRulesPath("rulesets_apex_rules1.jar")}
+	config.CustomRulesets = []string{"rulesets/apex/rules1.xml", customRulesPath("somecat3.xml")}
+	got := run(t, NewEngine(config), []string{"fakerule1", "fakerule2", "fakerule7", "fakerule8"}, newWorkspace(testDataPath("samplePmdWorkspace")))
+	// fakerule1 and fakerule7 have the expression of AvoidDebugStatements.
+	if len(got) != 2 {
+		t.Errorf("got %s", formatViolations(got))
+	}
+	for _, rule := range []string{"fakerule1", "fakerule7"} {
+		expectContainsViolation(t, got, sampleViolation(rule, "Avoid debug statements since they impact on performance",
+			"AvoidDebugStatements.cls", 4, 9, 4, 27))
+	}
+}
+
+func TestRunRules_with_a_custom_rule_without_a_message_reports_a_processing_error(t *testing.T) {
+	config := DefaultConfig()
+	config.RuleLanguages = []string{LanguageJavaScript}
+	config.CustomRulesets = []string{customRulesPath("subfolder", "somecat4.xml")}
+	engine := NewEngine(config)
+	events := collectEvents(engine)
+	run(t, engine, []string{"fakerule10"}, newWorkspace(testDataPath("samplePmdWorkspace", "sampleViolations", "fakerule10.js")))
+	errorLogs := events.logEvents(engineapi.LogLevelError)
+	if len(errorLogs) != 1 || !strings.Contains(errorLogs[0].Message, "Message was null") {
+		t.Errorf("error logs = %v", errorLogs)
 	}
 }
 

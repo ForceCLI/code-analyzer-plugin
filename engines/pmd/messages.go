@@ -33,6 +33,12 @@ var messageCatalog = engineapi.MessageCatalog{
 
 	"ProcessingErrorForFile": "%s issued a processing error for file '%s':\n%s",
 
+	// The message of PmdErrorListener (PmdRuleDescriber.java) for a ruleset
+	// that does not load.
+	"CustomRulesetLoadError": "PMD errored when attempting to load a custom ruleset \"%s\". " +
+		"Make sure the resource is a valid ruleset file on disk or on the Java classpath.\n\n" +
+		"PMD Exception: \n%s",
+
 	"InvalidFileExtensionDueToItBeingListedTwice": "The '%s' configuration object is invalid. The file extension '%s' is currently listed under more than one language: %s",
 
 	// Messages of this port.
@@ -40,16 +46,22 @@ var messageCatalog = engineapi.MessageCatalog{
 	"ConfigFieldDescription_java_command_unused": "Accepted for compatibility with configurations written for the Java-based PMD engine. " +
 		"This engine does not run Java, so the value is not used.",
 
-	"PmdConfigFieldDescription_java_classpath_entries_unused": "List of jar files and/or folders that the Java-based PMD engine adds to the Java classpath.\n" +
+	"PmdConfigFieldDescription_java_classpath_entries_port": "List of jar files and/or folders that the Java-based PMD engine adds to the Java classpath.\n" +
 		"Each entry may be given as an absolute path or a relative path to 'config_root'.\n" +
-		"Accepted for compatibility: this engine does not run Java, so the entries are checked but not used.",
-
-	"CustomRulesetsNotSupported": "This version of the pmd engine cannot load custom rulesets yet, so the rules of the '%s' configuration value (%s) cannot be described or run. " +
-		"Remove the value to use the rules of PMD and the AppExchange rules.",
+		"This engine does not run Java: it reads the rulesets of 'custom_rulesets' from these jar files (and from the jar files in these folders),\n" +
+		"and lists the rules of the Java classes in them without running them.",
 
 	"RulesNotPorted": "%d of the %d selected pmd rules are not ported to this version of the pmd engine and were not run, so their violations are not reported.",
 
 	"RulesNotPortedList": "The selected pmd rules that were not run: %s",
+
+	"NoRulesInRuleset": "PMD threw an unexpected exception:\nNo rules found in ruleset %s",
+
+	"JavaRuleNotRun": "The pmd rule '%s' was not run: its class %s comes from the jar files of 'engines.pmd.java_classpath_entries', and this version of the pmd engine does not run Java. Its violations are not reported.",
+
+	"RuleNotRunMissingXPath": "The pmd rule '%s' was not run: it has no XPath expression.",
+
+	"RuleNotRunInvalidXPath": "The pmd rule '%s' was not run: its XPath expression is invalid: %s",
 }
 
 func getMessage(msgID string, args ...any) string {

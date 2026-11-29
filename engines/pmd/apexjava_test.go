@@ -15,7 +15,7 @@ import (
 // describes.
 func apexRuleNames(t *testing.T) []string {
 	t.Helper()
-	infos, err := describeRulesFor(sfcaRulesetsToMakeAvailable, []string{"apex"})
+	infos, err := describeBuiltIn(sfcaRulesetsToMakeAvailable, []string{"apex"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -30,7 +30,7 @@ func apexRuleNames(t *testing.T) []string {
 // that MessageFormat removes (upstream bug 1).
 func quotedMessageRules(t *testing.T) map[string]bool {
 	t.Helper()
-	infos, err := describeRulesFor(sfcaRulesetsToMakeAvailable, []string{"apex"})
+	infos, err := describeBuiltIn(sfcaRulesetsToMakeAvailable, []string{"apex"})
 	if err != nil {
 		t.Fatal(err)
 	}

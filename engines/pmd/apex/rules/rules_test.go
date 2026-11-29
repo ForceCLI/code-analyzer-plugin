@@ -54,14 +54,15 @@ type rulesetRule struct {
 }
 
 // loadRulesetRules reads the Java rules of PMD's Apex category rulesets
-// and of the AppExchange Apex ruleset, as the engine loads them.
+// and of the AppExchange Apex ruleset and sfca/rulesets/examples.xml, as
+// the engine loads them.
 func loadRulesetRules(t *testing.T) map[string]rulesetRule {
 	t.Helper()
 	files, err := filepath.Glob("../../rulesets/category/apex/*.xml")
 	if err != nil {
 		t.Fatal(err)
 	}
-	files = append(files, "../../rulesets/sfca/rulesets/AppExchange_apex.xml")
+	files = append(files, "../../rulesets/sfca/rulesets/AppExchange_apex.xml", "../../rulesets/sfca/rulesets/examples.xml")
 	out := map[string]rulesetRule{}
 	for _, f := range files {
 		data, err := os.ReadFile(f)

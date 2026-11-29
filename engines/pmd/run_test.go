@@ -126,7 +126,7 @@ func mustObject(t *testing.T, object *engineapi.ConfigObject, key string) *engin
 }
 
 func TestRunRules_reports_the_quotes_of_rule_messages(t *testing.T) {
-	infos, err := describeRulesFor(nil, []string{"apex"})
+	infos, err := describeBuiltIn(nil, []string{"apex"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -185,7 +185,7 @@ var portedApexJavaRules = slices.Concat([]string{"AvoidGlobalModifier", "AvoidLo
 		"AvoidUnsafePasswordManagementUse"})
 
 func TestRunRules_runs_the_ported_rules(t *testing.T) {
-	infos, err := describeRulesFor(sfcaRulesetsToMakeAvailable, []string{"apex", "ecmascript", "html", "visualforce", "xml"})
+	infos, err := describeBuiltIn(sfcaRulesetsToMakeAvailable, []string{"apex", "ecmascript", "html", "visualforce", "xml"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -193,7 +193,7 @@ func TestRunRules_runs_the_ported_rules(t *testing.T) {
 	for _, info := range infos {
 		if isPortedRule(info) {
 			ported = append(ported, info.Name)
-			if _, err := compileRule(info); err != nil {
+			if _, err := compileRuleForTest(info); err != nil {
 				t.Error(err)
 			}
 		}
@@ -306,7 +306,7 @@ func TestLimitedDescription_clips_long_descriptions_at_a_space(t *testing.T) {
 
 func TestDescribeRulesFor_matches_the_rule_count_of_each_language(t *testing.T) {
 	counts := map[string]int{}
-	infos, err := describeRulesFor(sfcaRulesetsToMakeAvailable, []string{"apex", "ecmascript", "html", "visualforce", "xml"})
+	infos, err := describeBuiltIn(sfcaRulesetsToMakeAvailable, []string{"apex", "ecmascript", "html", "visualforce", "xml"})
 	if err != nil {
 		t.Fatal(err)
 	}

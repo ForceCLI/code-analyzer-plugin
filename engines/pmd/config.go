@@ -24,7 +24,8 @@ type Config struct {
 	// removed).
 	FileExtensions map[string][]string
 	// JavaClasspathEntries are absolute paths of jar files and folders.
-	// The port does not use them.
+	// The port reads the rulesets in the jar files (and in the jar files of
+	// the folders) and does not run their Java classes.
 	JavaClasspathEntries []string
 	// CustomRulesets are the custom ruleset files: absolute paths of the
 	// files found on disk, the others as given.
@@ -58,14 +59,14 @@ var fileExtPattern = regexp.MustCompile(`^[.][a-zA-Z0-9]+$`)
 // ConfigDescription describes the configuration of the pmd engine.  The
 // fields are upstream's; rule_languages stays hidden as upstream keeps it.
 // The descriptions of java_command and java_classpath_entries say that the
-// port does not use them.
+// port runs no Java.
 func ConfigDescription() engineapi.ConfigDescription {
 	return engineapi.ConfigDescription{
 		Overview: getMessage("PmdConfigOverview"),
 		FieldDescriptions: []engineapi.ConfigFieldDescription{
 			{Field: "java_command", DescriptionText: getMessage("ConfigFieldDescription_java_command_unused"), ValueType: "string", DefaultValue: nil},
 			{Field: "file_extensions", DescriptionText: getMessage("SharedConfigFieldDescription_file_extensions"), ValueType: "object", DefaultValue: fileExtensionsObject(DefaultFileExtensions())},
-			{Field: "java_classpath_entries", DescriptionText: getMessage("PmdConfigFieldDescription_java_classpath_entries_unused"), ValueType: "array", DefaultValue: []any{}},
+			{Field: "java_classpath_entries", DescriptionText: getMessage("PmdConfigFieldDescription_java_classpath_entries_port"), ValueType: "array", DefaultValue: []any{}},
 			{Field: "custom_rulesets", DescriptionText: getMessage("PmdConfigFieldDescription_custom_rulesets"), ValueType: "array", DefaultValue: []any{}},
 		},
 	}

@@ -9,66 +9,85 @@ import (
 	"github.com/ForceCLI/code-analyzer-plugin/engines/pmd/xpath"
 )
 
-// runXMLFile runs the rules on one XML file and returns the violations, or
-// the processing error PMD would report.  PMD suppresses no violation of
-// XML files: the XML parser records no NOPMD comments and XML has no
-// annotations.
-func runXMLFile(file string, rules []*rule) (violations []pmdViolation, perr *processingError) {
+// runXMLFile runs the rules on one XML file and returns the violations,
+// and the processing errors PMD would report. PMD suppresses no violation
+// of XML files with NOPMD comments: the XML parser records none and XML
+// has no annotations.
+func runXMLFile(file string, rules []*rule) (violations []pmdViolation, perrs []processingError) {
 	defer func() {
 		if r := recover(); r != nil {
 			violations = nil
-			perr = &processingError{File: file, Message: fmt.Sprintf("Exception: %v", r)}
+			perrs = []processingError{{File: file, Message: fmt.Sprintf("Exception: %v", r)}}
 		}
 	}()
 	data, err := os.ReadFile(file)
 	if err != nil {
-		return nil, &processingError{File: file, Message: "IOException: " + err.Error()}
+		return nil, []processingError{{File: file, Message: "IOException: " + err.Error()}}
 	}
 	root, err := pmdxml.Parse(decodeUTF8(data))
 	if err != nil {
-		return nil, &processingError{File: file, Message: "ParseException: Parse exception: " + err.Error()}
+		return nil, []processingError{{File: file, Message: "ParseException: Parse exception: " + err.Error()}}
 	}
 	var doc *xpath.Document[*pmdxml.Node]
-	add := func(r *rule, n *pmdxml.Node, message string) {
-		violations = append(violations, pmdViolation{
-			Rule:        r.info.Name,
-			Message:     message,
-			File:        file,
-			BeginLine:   n.BeginLine,
-			BeginColumn: n.BeginColumn,
-			EndLine:     n.EndLine,
-			EndColumn:   n.EndColumn,
-		})
+	document := func() *xpath.Document[*pmdxml.Node] {
+		if doc == nil {
+			doc = pmdxml.NewXPathDocument(root, filepath.Base(file))
+		}
+		return doc
 	}
 	for _, r := range rules {
+		var ruleViolations []pmdViolation
+		errNode := ""
+		add := func(n *pmdxml.Node, pattern string, args []string) error {
+			message, err := r.format(pattern, args)
+			if err != nil {
+				errNode = n.XPathName()
+				return err
+			}
+			suppressed, err := r.suppressedByProperties(message, func(q *xpath.Query) (bool, error) {
+				return xpath.Matches(q, document(), n)
+			})
+			if err != nil || suppressed {
+				return err
+			}
+			ruleViolations = append(ruleViolations, pmdViolation{
+				Rule:        r.info.Name,
+				Message:     message,
+				File:        file,
+				BeginLine:   n.BeginLine,
+				BeginColumn: n.BeginColumn,
+				EndLine:     n.EndLine,
+				EndColumn:   n.EndColumn,
+			})
+			return nil
+		}
+		var ruleErr error
 		if r.query == nil {
 			// ProtectSensitiveData reports its own messages on the root
 			// node (RuleContext.addViolationWithMessage).
 			for _, m := range detectSecretsInCustomObjects(file, root) {
-				message, err := r.format(m, nil)
-				if err != nil {
-					return nil, &processingError{File: file, Message: err.Error()}
+				if ruleErr = add(root, m, nil); ruleErr != nil {
+					break
 				}
-				add(r, root, message)
 			}
+		} else {
+			nodes, err := xpath.Select(r.query, document())
+			if err != nil {
+				ruleErr = fmt.Errorf("PmdXPathException: rule %s: %v", r.info.Name, err)
+			}
+			for _, n := range nodes {
+				if ruleErr = add(n, "", []string{xmlMessageArg(n)}); ruleErr != nil {
+					break
+				}
+			}
+		}
+		if ruleErr != nil {
+			perrs = append(perrs, r.ruleError(file, root.XPathName(), errNode, ruleErr))
 			continue
 		}
-		if doc == nil {
-			doc = pmdxml.NewXPathDocument(root, filepath.Base(file))
-		}
-		nodes, err := xpath.Select(r.query, doc)
-		if err != nil {
-			return nil, &processingError{File: file, Message: fmt.Sprintf("PmdXPathException: rule %s: %v", r.info.Name, err)}
-		}
-		for _, n := range nodes {
-			message, err := r.message([]string{xmlMessageArg(n)})
-			if err != nil {
-				return nil, &processingError{File: file, Message: err.Error()}
-			}
-			add(r, n, message)
-		}
+		violations = append(violations, ruleViolations...)
 	}
-	return violations, nil
+	return violations, perrs
 }
 
 // xmlMessageArg is the argument XPathRule gives the rule's message: XML

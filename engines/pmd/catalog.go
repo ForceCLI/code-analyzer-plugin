@@ -1,6 +1,8 @@
 package pmd
 
 import (
+	"errors"
+	"fmt"
 	"regexp"
 	"slices"
 	"strings"
@@ -95,56 +97,56 @@ type ruleInfo struct {
 	RuleSets        []string
 	Priority        string
 	RuleSetFile     string
-	Def             *ruleDef
+	// TopRuleSet is the ruleset of RuleSetFile, whose patterns decide the
+	// files the rule runs on.
+	TopRuleSet *ruleset
+	Def        *ruleDef
 }
 
-var loadedRulesets struct {
-	sync.Mutex
-	byFile map[string]*ruleset
-}
-
-// rulesetFor returns the vendored ruleset file, read once.
-func rulesetFor(file string) (*ruleset, error) {
-	loadedRulesets.Lock()
-	defer loadedRulesets.Unlock()
-	if rs, ok := loadedRulesets.byFile[file]; ok {
-		return rs, nil
-	}
-	rs, err := loadRuleset(file)
-	if err != nil {
-		return nil, err
-	}
-	if loadedRulesets.byFile == nil {
-		loadedRulesets.byFile = map[string]*ruleset{}
-	}
-	loadedRulesets.byFile[file] = rs
-	return rs, nil
-}
-
-// describeRulesFor is PmdRuleDescriber.describeRulesFor with the vendored
-// rulesets: the rules of the given rulesets, then of the standard rulesets
-// of the languages, that belong to one of the languages (PMD language
-// ids).  A rule whose language and name were seen before is not added
-// again; the name of its ruleset is added to the first one's.
-func describeRulesFor(rulesetFileNames []string, languages []string) ([]*ruleInfo, error) {
+// describeRulesFor is PmdRuleDescriber.describeRulesFor: the rules of the
+// given rulesets (the AppExchange rulesets and the custom rulesets), then
+// of the standard rulesets of the languages, that belong to one of the
+// languages (PMD language ids). A rule whose language and name were seen
+// before is not added again; the name of its ruleset is added to the first
+// one's, and fine receives the message the wrapper prints. The errors are
+// those of the describe command (see describeError).
+func describeRulesFor(loader *rulesetLoader, rulesetFileNames []string, languages []string, fine func(string)) ([]*ruleInfo, error) {
 	files := append([]string{}, rulesetFileNames...)
 	for _, lang := range languages {
 		files = append(files, languageToStandardRulesets[lang]...)
 	}
+	var sets []*ruleset
+	for _, file := range files {
+		rs, err := loader.loadFromResource(file)
+		if err != nil {
+			return nil, describeError(err)
+		}
+		if len(rs.Rules) == 0 {
+			// RuleSetLoader.printRulesInDebug warns, and PmdErrorListener
+			// throws outside of the ruleset loading.
+			return nil, errors.New(getMessage("NoRulesInRuleset", file))
+		}
+		sets = append(sets, rs)
+	}
 	var infos []*ruleInfo
 	byKey := map[string]*ruleInfo{}
-	for _, file := range files {
-		rs, err := rulesetFor(file)
-		if err != nil {
-			return nil, err
-		}
+	for _, rs := range sets {
 		for _, r := range rs.Rules {
 			if !slices.Contains(languages, r.Language) {
 				continue
 			}
 			key := r.Language + "::" + r.Name
 			if existing, ok := byKey[key]; ok {
-				existing.RuleSets = append(existing.RuleSets, rs.Name)
+				if fine != nil {
+					fine(fmt.Sprintf("Skipping rule \"%s\" for language \"%s\" from ruleset \"%s\" because we already added a rule with the same name and language from ruleset \"%s\".",
+						r.Name, r.Language, rs.File, existing.RuleSetFile))
+				}
+				// The wrapper adds the ruleset name again when a
+				// ruleset lists a rule twice; the port keeps each name
+				// once (see PORT_NOTES.md).
+				if !slices.Contains(existing.RuleSets, rs.Name) {
+					existing.RuleSets = append(existing.RuleSets, rs.Name)
+				}
 				continue
 			}
 			info := &ruleInfo{
@@ -155,6 +157,7 @@ func describeRulesFor(rulesetFileNames []string, languages []string) ([]*ruleInf
 				RuleSets:        []string{rs.Name},
 				Priority:        r.PriorityName(),
 				RuleSetFile:     rs.File,
+				TopRuleSet:      rs,
 				Def:             r,
 			}
 			byKey[key] = info
@@ -162,6 +165,39 @@ func describeRulesFor(rulesetFileNames []string, languages []string) ([]*ruleInf
 		}
 	}
 	return infos, nil
+}
+
+var loadRulesetPattern = regexp.MustCompile(`Cannot load ruleset (.+?): `)
+
+// describeError is the error of the describe command for a ruleset that
+// does not load: PmdErrorListener's message for a RuleSetLoadException,
+// with the lines of PMD's message after "  | ". (The wrapper joins these
+// lines with the letter n; see PORT_NOTES.md.)
+func describeError(err error) error {
+	e, ok := err.(*ruleSetLoadException)
+	if !ok || !strings.Contains(e.message, "Cannot load ruleset ") {
+		return err
+	}
+	name := "<unknown>"
+	if m := loadRulesetPattern.FindStringSubmatch(e.message); m != nil {
+		name = javaTrim(m[1])
+	}
+	lines := javaLines(e.message)
+	for i, l := range lines {
+		lines[i] = "  | " + l
+	}
+	return errors.New(getMessage("CustomRulesetLoadError", name, strings.Join(lines, "\n")))
+}
+
+// javaLines splits a text into lines as String.lines does.
+func javaLines(s string) []string {
+	s = strings.ReplaceAll(s, "\r\n", "\n")
+	s = strings.ReplaceAll(s, "\r", "\n")
+	lines := strings.Split(s, "\n")
+	if len(lines) > 0 && lines[len(lines)-1] == "" {
+		lines = lines[:len(lines)-1]
+	}
+	return lines
 }
 
 var (
