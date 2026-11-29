@@ -53,7 +53,8 @@ func stringField(t *testing.T, object *engineapi.ConfigObject, key string) []str
 }
 
 func TestPlugin_getAvailableEngineNames_returns_pmd(t *testing.T) {
-	// Upstream also returns "cpd", which is not ported yet.
+	// Upstream also returns "cpd", which the cpd package's plugin creates
+	// in this port.
 	if names := NewPlugin().AvailableEngineNames(); !slices.Equal(names, []string{"pmd"}) {
 		t.Errorf("names = %v", names)
 	}

@@ -270,9 +270,11 @@ JavaScript 1, the Apex example 1) compile. The 18 XML-family rules pass all
 `cdata-section` elements with `@Text`, `comment` elements); the 14 XML
 rules the engine runs now run on `engines/pmd/xml` (see "XML tree"), and the
 18 ECMAScript and AppExchange JavaScript XPath rules on `engines/pmd/js`
-(see "JavaScript rules"). The HTML and Visualforce rules return the
+(see "JavaScript rules"). The HTML and Visualforce rules returned the
 expected counts on hand-built trees with PMD's node names, and the Apex
-example rule passes its test.
+example rule passes its test; the HTML and Visualforce XPath rules now run
+on `engines/pmd/html` and `engines/pmd/vf` (see "HTML rules" and
+"Visualforce rules").
 
 Known differences from Saxon:
 
@@ -1149,6 +1151,325 @@ code-analyzer-core `e2ac4f9` (BSD-3-Clause). The files of
 `testdata/htmlWorkspace`, are self-written; the `.pmd.txt` files are PMD's
 output for them.
 
+## Visualforce tree (`engines/pmd/vf`)
+
+PMD 7.26.0 parses Visualforce pages and components (`.page`,
+`.component`) with a parser that JavaCC 5.0 and JJTree generate from
+`pmd-visualforce/src/main/javacc/Vf.jjt` (`VfParserImpl`,
+`VfParserImplTokenManager`, with PMD's changes to the generated code in
+`javacc-wrapper.xml`). After the parse, `VfExpressionTypeVisitor` gives
+identifiers and literals of EL expressions a data type from the page's
+Apex controller and extensions and from the metadata of the standard
+controller's object. The package ports both and builds the same tree.
+
+```go
+root, err := vf.Parse(vf.NormalizeText(text))     // *vf.Node of kind CompilationUnit; err is a *vf.LexError or *vf.ParseError
+err = vf.ResolveTypes(root, file, vf.TypeOptions{}) // data types; err is a *vf.ResolutionError
+n.Kind, n.Name, n.Image, n.Children, n.DataType     // the AST node's fields
+n.BeginLine, n.BeginColumn, n.EndLine, n.EndColumn
+n.Getters(), n.XPathAttributes()                    // what XPath sees
+vf.NewXPathDocument(root, "Foo.page")               // tree for package xpath
+vf.CPDTokens(text, record, pmdQuirks)               // the tokens of VfCpdLexer (engines/cpd)
+err.(vf.FileError).ProcessingError(file)            // PMD's processing error
+```
+
+### Lexer
+
+`lexer.go` ports the token manager. Each of the 21 lexical states has a
+set of regular expression productions (`tokenDefs`, in the order of the
+grammar, which gives each token kind its ordinal); the port compiles the
+expressions of each state into one nondeterministic automaton over UTF-16
+code units (Java chars) and runs it from each token start. As in JavaCC,
+the longest match wins, and of matches of the same length the one defined
+first; a skipped token (white space in `DEFAULT`) is dropped, a special
+token (white space in the other states that define it) is kept before the
+next token. `IGNORE_CASE` makes each ASCII letter of a string literal
+match in either case (`<SCRIPT`, `NOT`, `Null`); the letter ranges of
+`ALPHA_CHAR` (`$`, `A`-`Z`, `_`, `a`-`z`, `À`-`Ö`, `Ø`-`ö`, `ø`-`ÿ`) are
+closed under case, so it adds nothing to them (checked for every char).
+The lexical action of `NO_QUOTE_NO_WHITESPACE` backs up one char, so the
+next token reads that char again. A position where no expression matches
+is a lexical error with JavaCC's message: the position of the last char
+read, the char, the chars read before it and the lexical state; when the
+last char read is the last char of the text, the message names the end of
+the text instead, one column further.
+
+Behavior of the grammar that the port reproduces because it is how PMD
+reads Visualforce:
+
+- Text before the first tag is a lexical error (`DEFAULT` has no text
+  token); white space between tags is a special token, so it makes no
+  `Text` node.
+- An unquoted attribute value reads every char except `{` and space, `>`
+  and line breaks included (`<a b=c>d</a >` has the value `c>d</a`), up to
+  a space.
+- In script content (after the `>` of a `<script` tag, where the parser
+  switches the lexer to `HtmlScriptContentState`), each char is a token
+  and white space is a special token, so the image of the script's `Text`
+  is its content without white space (`var x = 1;` gives `varx=1;`). The
+  end tag must be written `</script>` (any case), without white space.
+- `{` followed by any char other than `!` is text, so `{{!x}` is text and
+  `x{<b/>` takes the `<` into the text.
+
+### Parser
+
+`productions.go` has the productions of the grammar as the generated
+`VfParserImpl` has them, with the indices of its `jj_la1` table;
+`lookahead.go` is the syntactic lookahead (`jj_3R_*` methods), transliterated
+from the generated code by a script, with JavaCC's names; `la1.go` holds
+the generated `jj_la1_0` to `jj_la1_3` tables. With these, a parse error
+lists the expected tokens that PMD lists (`generateParseException`,
+`jj_rescan_token` and `jj_add_error_token`, including its behavior of
+adding a sequence only when it equals one listed before), and PMD's
+`ParseException.makeMessage` formats it. JJTree's node stack
+(`JjtreeBuilder`) gives each node the next token as its first token when
+it opens and the current token as its last token when it closes; a node
+that consumed no token gets an implicit token of length zero before the
+next token (an empty `Content` is at the start of the token that follows
+it). `OpenTagRegister` marks elements `Empty` and `Unclosed` as end tags
+are read, by name and case-sensitively; an end tag ends the innermost open
+element of the tree whatever its name. The text is normalized as for the
+other languages (`NormalizeText`: byte order mark removed, line endings
+`\n`), and coordinates are those of `SourceCodePositioner`, in UTF-16 code
+units.
+
+The XPath name of a node is its class name without `AST`
+(`CompilationUnit`, `Content`, `Element`, `Attribute`, `AttributeValue`,
+`Text`, `ElExpression`, `Expression`, `Identifier`, `Literal`,
+`DotExpression`, `Arguments`, `NegationExpression`, `CData`,
+`HtmlScript`, `Declaration`, `DoctypeDeclaration`, `DoctypeExternalId`).
+No Visualforce node is an XPath text or comment node. The attributes are
+the getters `AttributeAxisIterator` finds: the coordinates and `Image`
+(null except for `Text`, `CData`, `Literal` and `Identifier`) of every
+node; `Name`, `Empty`, `Unclosed`, `HasNamespacePrefix`,
+`NamespacePrefix` and `LocalName` of an `Element`; `Name`,
+`HasNamespacePrefix`, `NamespacePrefix` and `LocalName` of an
+`Attribute`; `Name` of a `Declaration` and a `DoctypeDeclaration`;
+`HasPublicId`, `PublicId` and `Uri` of a `DoctypeExternalId`; and
+`DataType` (the enum's name, such as `TEXT` or `DATE_TIME`, or null) of an
+`Identifier` and a `Literal`.
+
+PMD records no suppression comments for Visualforce (the parser passes
+none to its `AstInfo`), so `NOPMD` suppresses nothing (checked with sf).
+
+### Data types
+
+`types.go` ports `VfExpressionTypeVisitor`, `ApexClassPropertyTypes`,
+`ApexClassPropertyTypesVisitor`, `ObjectFieldTypes` and
+`SalesforceFieldTypes`; `datatype.go` ports `DataType`.
+
+- The directories are the language properties `apexDirectories` and
+  `objectsDirectories`, `../classes` and `../objects` by default, relative
+  to the folder of the page unless absolute. Code Analyzer's wrapper sets
+  no language property, so PMD takes them from the environment variables
+  `PMD_VISUALFORCE_APEX_DIRECTORIES` and `PMD_VISUALFORCE_OBJECTS_DIRECTORIES`
+  when they are set (`LanguageProcessorRegistry.readLanguagePropertiesFromEnv`;
+  PMD's documentation names them `PMD_VF_...`, which PMD does not read),
+  as comma separated lists. The engine reads the same variables. With both
+  lists empty, no types are resolved.
+- Each `apex:page` element (any case) adds the classes of its
+  `extensions` attribute (split at commas, trimmed) and of its
+  `controller` attribute (first, and the search of the element's
+  attributes stops there), and its `standardController` attribute names
+  the object.
+- For each identifier of an expression of an EL expression, with the
+  `DotExpression`s that follow it (`ASTExpression.getDataNodes`: an
+  expression with array notation gives none), the name `a.b.c` is looked
+  up in each class in turn: the class `<dir>/<class>.cls` is parsed with
+  the port's Apex parser (`engines/pmd/apex`), and each method without
+  parameters that is public or global, does not return `void` and is in
+  the source or is a property's accessor gives the name of its enclosing
+  classes and its name without `get` and `__sfdc_`, with
+  `DataType.fromTypeName` of its return type; a name with two types is
+  `UNKNOWN`. Otherwise, for `<object>.<field>` of the standard controller,
+  the object's system fields (`Id`, `Name`, `CreatedDate`, ...) and the
+  field's file of the source format
+  (`<dir>/<object>/fields/<field>.field-meta.xml`, its `type`, or for a
+  file without a type the type of the field in Salesforce's definition of
+  the object) or the `__c` fields of the object's file of the metadata
+  API format (`<dir>/<object>.object`) give the type. Names are compared
+  ignoring case; each name is looked up once per file.
+- The definitions of Salesforce's objects come, in PMD, from the classes
+  of `sobject-types` 65.0.0 on the class path (`ClassPath` and reflection
+  on their fields). `sobjects.txt.gz` holds the data types of their fields,
+  written by `internal/sobjects/SObjectFields.java` with that jar.
+- Metadata files are read with the port's XML parser (`engines/pmd/xml`)
+  without namespaces. A file that is not well-formed is PMD's
+  `ContextedRuntimeException` with the `SAXParseException` (system id the
+  file's URI) and the context; an Apex class that does not parse is PMD's
+  `ParseException` with the context of the expression; a field of a
+  metadata API object without `fullName`, or a `__c` field without
+  `type`, and a field with two types are PMD's `RuntimeException`s. Each
+  makes the page a processing error, as in PMD. An Apex class is parsed
+  once per run (PMD parses it again for each name it does not have; the
+  result is the same).
+
+### Differences
+
+- Upstream bugs 45 and 46 (below) are not reproduced: a controller,
+  extensions or standard controller attribute without text names nothing,
+  and a field file without `fullName` stands for the field its file name
+  names.
+
+### Tests
+
+- `tree_test.go`: the tree, with data types, or the error of each `.page`
+  and `.component` of `testdata` compared with PMD's (`<file>.pmd.txt`,
+  written by `internal/refdump/VfRefDump.java` with the PMD jars of
+  code-analyzer 5.16.0): 46 sources of PMD's parser tests
+  (`VfDocStyleTest`, `VfPageStyleTest`, `VfParserTest`; `trees/pmd_*`),
+  40 self-written sources for the lexical states, the parser's choices,
+  the tag register, parse and lexical errors, a byte order mark with CRLF
+  line endings and characters outside the BMP (`trees`), the pages of
+  PMD's type resolution tests with their classes and objects
+  (`metadata/ApexClassPropertyTypes`, `ObjectFieldTypes`,
+  `VfExpressionTypeVisitor`, `VfUnescapeEl`) and self-written projects
+  for the type resolution and its errors (`metadata/Resolution`). The
+  four files listed in `portDifferences` have the port's output in
+  `<file>.port.txt` (bugs 45 and 46, and the expected tokens of an Apex
+  syntax error, which come from apexfmt's grammar).
+- `types_test.go`: PMD's `DataTypeTest`, `ASTExpressionTest`,
+  `ApexClassPropertyTypesVisitorTest` and
+  `VfHtmlXssStyleTagUrlPatternMatchingTest`; `tagregister_test.go`:
+  PMD's `OpenTagRegisterTest`.
+- `internal/vfdump` writes the port's trees and tokens in VfRefDump's
+  formats, for comparing corpora and random sources (VfRefDump's `-lines`
+  modes read one escaped source per line).
+
+### Parity
+
+`VfRefDump` and `vfdump` dumped the tree with data types, the tokens of
+the parse, the tokens of the token manager and the tokens of `VfCpdLexer`
+of every `.page` and `.component` file of `~/git` outside `node_modules`
+and `.git`: 669 files of 44 projects (Nonprofit-Success-Pack, nppatch,
+declarative-lookup-rollup-summaries, NebulaLogger, managed package mocks,
+gists and others). All four dumps are identical for all 669 files; PMD
+parses all of them and resolves 2,944 data types in them (1,130 TEXT, 946
+UNKNOWN, 377 CHECKBOX, 173 LOOKUP, ...).
+
+Random sources, compared the same way (`-lines` modes):
+
+| Sources | Dump | Identical |
+|---|---|---|
+| each char of the BMP except surrogates and CR in 17 contexts, one for each lexical state (1,079,279) | token manager | all |
+| random sequences of grammar fragments (100,000) | token manager | all |
+| random sequences of grammar fragments (100,000) | `VfCpdLexer` (with unicode escapes) | all, with `pmdQuirks` (upstream bug 10 of engines/cpd) |
+| random sequences of grammar fragments (200,000) | tree or error | all |
+| documents generated from the grammar, half of them with one or two edits (50,000) | tree or error | all but 295, which PMD fails on with bug 45 |
+| the same kind of documents (30,000) | tokens of the parse | all but 169 of bug 45 |
+
+## Visualforce rules
+
+code-analyzer maps 11 Visualforce rules: PMD's Java rules VfCsrf,
+VfHtmlStyleTagXss and VfUnescapeEl (`category/visualforce/security.xml`),
+and the rules of `sfca/rulesets/AppExchange_visualforce.xml`: the XPath
+rules AvoidUnauthorizedApiSessionIdInVisualforce and
+AvoidUnauthorizedGetSessionIdInVisualforce, and the Java rules
+AvoidCreateElementScriptLinkTag, AvoidHardcodedSecretsInVFAttrs,
+LoadCSSApexStylesheet, LoadCSSLinkHref, LoadJavaScriptHtmlScript and
+LoadJavaScriptIncludeScript. They run on the tree of `engines/pmd/vf`
+(`vfrules.go`).
+
+- VfCsrf (`vf/rules.go`, from `VfCsrfRule.java`): an `apex:page` (any
+  case) with a `controller` attribute whose `action` attribute holds an EL
+  expression with an identifier; the first EL expression of the last such
+  `action` is reported.
+- VfHtmlStyleTagXss (`vf/rules.go`, from `VfHtmlStyleTagXssRule.java`): an
+  EL expression in the content of an element whose local name is `style`
+  (any case) and whose prefix is not `apex`, that does not start with a
+  safe resource and has an identifier that is not escaped: after an open
+  `url(` (`URL_METHOD_PATTERN`, ASCII letters in any case) only URLENCODE
+  and JSINHTMLENCODE escape, elsewhere any escaping function.
+- VfUnescapeEl (`vf/rules.go`, from `VfUnescapeElRule.java`, and
+  `vf/escape.go`, from `ElEscapeDetector.java`): the EL expressions of
+  script content that are not escaped with JSENCODE or JSINHTMLENCODE
+  (recursively, with the arguments of `CASE`, `IF`, `LEFT`, `LPAD` and the
+  other functions ElEscapeDetector knows); in `apex:outputText`,
+  `apex:pageMessage`, `apex:pageMessages` and `apex:selectOption` with
+  `escape` or `itemEscaped` `false`, the unescaped EL expressions of
+  `value` and `itemValue`, and with a placeholder value (`{0}`) those of
+  the `apex:param` children; the unescaped EL expressions of `href` and
+  `src` of `a`, `iframe` and `apex:iframe` that do not start a URL; and of
+  the `on*` attributes of the other elements. Data types of safe types
+  (numbers, dates, checkboxes, ids, ...) need no escaping.
+- AvoidCreateElementScriptLinkTag (`vfrules.go`, from
+  `DetectCreateElementScriptTag.java`): a script whose source text, from
+  `<script` to its end tag, has `createElement` followed by `'script`,
+  `"script`, `'link` or `"link` (ASCII letters in any case), once per
+  script.
+- AvoidHardcodedSecretsInVFAttrs (from
+  `DetectHardcodedSecretsInAttributes.java`): each attribute of an element
+  whose name starts with `c:` (any case) whose name is a potential secret
+  (`SecretsInPackageUtils`, see `secrets.go`), and the `default` attribute
+  of an `apex:attribute` without a `type` or with `type="String"` (double
+  quotes, any case) whose `name` is a potential secret.
+- LoadCSSApexStylesheet, LoadCSSLinkHref, LoadJavaScriptHtmlScript and
+  LoadJavaScriptIncludeScript (`staticResourceRule`, from
+  `CSSNotInStaticResourcesApexStylesheet.java`,
+  `CSSNotInStaticResourcesUsingLinkRel.java`,
+  `JsNotInStaticResourceHtmlScript.java` and
+  `JsNotInStaticResourceIncludeScript.java`): the `value` of
+  `apex:stylesheet`, the `href` of a `link` with `rel` `stylesheet`, the
+  `src` of a script and the `value` of `apex:includeScript` (attribute
+  names case-sensitive, element names in any case) are reported when they
+  are a text other than a path of the same host (`/` but not `//`, or
+  `../`) or, for scripts, a Google Maps URL, or start with an EL
+  expression whose first expression starts with an identifier other than
+  `URLFOR` or `$Resource`.
+- AvoidUnauthorizedApiSessionIdInVisualforce and
+  AvoidUnauthorizedGetSessionIdInVisualforce: XPath, unchanged.
+
+As for the other languages, a violation's message goes through
+`MessageFormat`, an XPath rule's message argument is the node's image (or
+`Name`), and the suppression properties apply; `NOPMD` suppresses nothing.
+A file that does not parse, or whose type resolution fails, is a
+processing error with PMD's message (`LexException`, `ParseException`,
+`ContextedRuntimeException`, `RuntimeException`), and no rule runs on it.
+XPath rules of custom rulesets for the language `visualforce` run on the
+same tree, with the data types.
+
+### Tests
+
+`engines/pmd/vfrules_test.go` runs the 11 rules, read from the vendored
+rulesets, on their rule tests (`vf/testdata/rules`): PMD 7.26.0's tests of
+the 3 PMD rules (67 cases) and `pmd-rules`' tests of the 8 AppExchange
+rules (8 cases); all 75 cases pass. It also ports PMD's `VfUnescapeElTest`
+(pages with Apex controllers, extensions and objects of both metadata
+formats), and tests the environment variables of the directories, a
+custom XPath rule of Visualforce with properties, a message argument and
+`violationSuppressXPath`, `NOPMD`, and bugs 47 to 49.
+
+`engines/pmd/vfworkspace_test.go` compares a run of the 11 rules on
+`testdata/vfWorkspace` with sf's (`testdata/sf_run_vfWorkspace.json`,
+captured with code-analyzer 5.16.0 by `sf code-analyzer run -w . -r pmd:Visualforce`
+in the workspace, with the processing errors of its log): data types
+from an extension with properties, getters and an inner class, from
+standard fields without a type and from custom objects; the processing
+errors of malformed metadata, an Apex class that does not parse, a
+metadata API field without a full name or a type, a field with two types,
+a parse error and a lexical error; and each rule with its edge cases. The
+differences, all from bugs 45 to 49, are listed in
+`vfWorkspaceDifferences` and `vfWorkspaceErrorsNotReported`.
+
+Files copied: `vf/testdata/rules/VfCsrf.xml`, `VfHtmlStyleTagXss.xml` and
+`VfUnescapeEl.xml` from PMD 7.26.0
+`pmd-visualforce/src/test/resources/net/sourceforge/pmd/lang/visualforce/rule/security/xml/`,
+the pages, classes and objects of `vf/testdata/metadata/ApexClassPropertyTypes`,
+`ApexClassPropertyTypesVisitor`, `ObjectFieldTypes`, `VfExpressionTypeVisitor`
+and `VfUnescapeEl` from `pmd-visualforce/src/test/resources/.../ast/` and
+`.../rule/security/`, and the sources `vf/testdata/trees/pmd_*.page`
+taken from the strings of PMD's `VfDocStyleTest`, `VfPageStyleTest` and
+`VfParserTest` (BSD-style); the 8 other files of `vf/testdata/rules` from
+`pmd-rules/src/test/resources/sfca/rulesets/appexchange_visualforce/xml`
+of code-analyzer-core `e2ac4f9` (BSD-3-Clause). The other files of
+`vf/testdata` and `testdata/vfWorkspace` are self-written; the `.pmd.txt`
+files are PMD's output for them. `vf/sobjects.txt.gz` is derived from
+`sobject-types` 65.0.0 (BSD-3-Clause). PMD's grammar and generated parser
+were read to write the lexer and the parser; the expected-token tables
+(`la1.go`), the token names (`tokens.go`) and the lookahead methods
+(`lookahead.go`) are taken from the parser JavaCC 5.0 generates from
+`Vf.jjt`.
+
 ## AST dump (`astdump.go`)
 
 `GenerateAST(language, file)` is `PmdEngine.generateAst` of
@@ -1156,12 +1477,14 @@ code-analyzer-pmd-engine 0.46.0, which `sf code-analyzer ast-dump` calls.
 Upstream runs the `ast-dump` command of the PMD wrapper jar
 (`PmdAstDumper.java`): it looks the language up in PMD's registry and runs
 PMD's `TreeExporter` with the XML renderer. The port builds PMD's tree for
-Apex only:
+Apex and Visualforce; `GenerateAST` returns an `AST`, whose `DumpXML` and
+`DumpJSON` write the two formats (`engines/pmd/treedump`, PMD's
+`XmlTreeRenderer` and code-analyzer's conversion of its XML):
 
 | Language | Upstream 5.16.0 | Port |
 |---|---|---|
-| `apex` | the tree | `*apex.Node`; `apex.DumpXML` writes PMD's text |
-| `visualforce` | the tree | `*UnsupportedLanguageError`: the port has no parser that builds PMD's Visualforce tree |
+| `apex` | the tree | the tree of `engines/pmd/apex` |
+| `visualforce` | the tree, with the data types of the page's controllers (`TreeExporter` resolves them as a run does) | the tree of `engines/pmd/vf`, with the data types |
 | `html` | always fails (bug 2 below) | `*UnsupportedLanguageError`: the port builds PMD's HTML tree for the rules (`engines/pmd/html`) but does not render it yet |
 | `xml` | always fails (bug 3 below) | `*UnsupportedLanguageError`: the port builds PMD's XML tree for the rules (`engines/pmd/xml`) but does not render it yet |
 | `javascript` | always fails (bug 4 below) | `*UnsupportedLanguageError`: the port builds PMD's JavaScript tree for the rules (`engines/pmd/js`) but does not render it yet |
@@ -1176,6 +1499,14 @@ gives one U+FFFD for each byte. An encoded surrogate (`ED A0 80`) is one
 sequence of three bytes for Java. The cases were checked against
 `sf code-analyzer ast-dump`. The engine's run, once ported, needs the
 same decoding.
+
+For a Visualforce file that does not parse, or whose type resolution
+fails, the error is "Failed to parse AST: " and the message of PMD's
+exception (`PmdAstDumper` writes `getMessage`), for example
+"Failed to parse AST: Parse exception in file '<file>' at line 2, column
+19: Encountered <TAG_SLASHEND: "/>">." followed by the expected tokens.
+Upstream's NullPointerException of bug 45 below ("Failed to parse AST:
+NullPointerException") is not reproduced.
 
 For an Apex file that does not parse, the error is PMD's
 `Parse exception: com.google.summit.SummitAST$ParseException: Failed to
@@ -1262,6 +1593,16 @@ format are those of bug 1; their xml dumps are identical.
 files: the written files, stdout, stderr and exit status are identical,
 except for MapEntryNode hash codes in two files.
 
+`sf code-analyzer ast-dump -l visualforce --file <file> --format xml|json`
+and the port's command were run on the Visualforce files of
+sf-plugin-use-example, declarative-lookup-rollup-summaries, NebulaLogger
+and the first of Nonprofit-Success-Pack (the run was stopped after 106
+files for xml and 105 for json, of 150, because each sf call takes about 5
+seconds): stdout, stderr and the exit status are identical for all of
+them. `cmd/testdata/astdump` holds sf's captures of a Visualforce page in
+both formats, with `--output-file` and `--json`, and of a parse error and
+a lexical error, which the port's output equals.
+
 ## Engine
 
 The engine ports `PmdEngine` of code-analyzer-pmd-engine 0.46.0 and the
@@ -1282,9 +1623,9 @@ the rules that run are evaluated in Go.
       by workspace languages and `rule_languages`, cached per workspace
 - [x] `runRules`: the 84 Apex rules (17 XPath, 54 PMD Java, 13
       AppExchange Java) on the Apex tree, the 15 XML rules on the XML
-      tree, the 19 JavaScript rules on the JavaScript tree and the 5 HTML
-      rules on the HTML tree; the Visualforce rules are not run and a
-      warning gives their number
+      tree, the 19 JavaScript rules on the JavaScript tree, the 5 HTML
+      rules on the HTML tree and the 11 Visualforce rules on the
+      Visualforce tree
 - [x] Violations: rule names, PMD's message formatting with rule
       properties, locations, PMD's order
 - [x] Suppression: `NOPMD` comments and `@SuppressWarnings` annotations
@@ -1303,8 +1644,10 @@ the rules that run are evaluated in Go.
 - [x] HTML rules (1 PMD XPath, 2 PMD Java, 2 AppExchange Java): PMD's
       HTML tree (`engines/pmd/html`, a port of jsoup's tokenizer, of
       `XmlTreeBuilder` and of `LineNumbers`), the Java rules in Go
-- [ ] Visualforce rules (3 PMD Java, 6 AppExchange Java, 2 AppExchange
-      XPath): they need a Visualforce parser
+- [x] Visualforce rules (3 PMD Java, 6 AppExchange Java, 2 AppExchange
+      XPath): PMD's Visualforce tree (`engines/pmd/vf`, a port of the
+      parser JavaCC generates from `Vf.jjt` and of the type resolution
+      from Apex classes and object metadata), the Java rules in Go
 - [x] Custom rulesets (see "Custom rulesets"): files, http and https
       URLs and resources of the class path (the engine's jars and the jars
       of `java_classpath_entries`); rule definitions, references with
@@ -1343,6 +1686,10 @@ the rules that run are evaluated in Go.
 | PMD `pmd-xml` (`XmlParserImpl`, `XmlNodeWrapper`, `DOMLineNumbers`) | `xml/` (see "XML tree") |
 | PMD `pmd-html` (`HtmlParser`, `HtmlTreeBuilder`, `LineNumbers`, the `AST*` classes), jsoup 1.22.2 (`TokeniserState`, `Tokeniser`, `CharacterReader`, `Token`, `XmlTreeBuilder`, `EntitiesData`) | `html/` (see "HTML tree") |
 | PMD `pmd-html/.../rule/bestpractices/*Rule.java` | `html/rules.go` |
+| PMD `pmd-visualforce` (`Vf.jjt` and the parser JavaCC 5.0 generates from it, the `AST*` node classes, `OpenTagRegister`, `VfExpressionTypeVisitor`, `ApexClassPropertyTypes`, `ApexClassPropertyTypesVisitor`, `ObjectFieldTypes`, `SalesforceFieldTypes`, `DataType`, `VfCpdLexer`, `JavaEscapeTranslator` of pmd-core) | `vf/` (see "Visualforce tree") |
+| PMD `pmd-visualforce/.../rule/security/*Rule.java`, `ElEscapeDetector` | `vf/rules.go`, `vf/escape.go` |
+| `pmd-rules/.../visualforce/*.java` | `vfrules.go` |
+| PMD `XmlTreeRenderer` (attributes, escaping) | `treedump/` |
 | `pmd-rules/.../html/DetectHardCodedCredentialsInAura.java`, `DetectUnescapedHtmlInAura.java`, `.../utils/SecretsInPackageUtils.isAPotentialSecret` | `htmlrules.go`, `secrets.go` |
 | The expression of AvoidInlineStyles in `category/html/bestpractices.xml` (bug 36) | `xpathoverrides.go` |
 | `pmd-rules/.../xml/DetectSecretsInCustomObjects.java`, `.../utils/SecretsInPackageUtils.java` | `secrets.go` |
@@ -1417,12 +1764,14 @@ wrapper's steps give upstream.
 3. The rules of Apex (17 XPath rules and the 67 Java rules of package
    `apex/rules`), the rules of XML (14 XPath rules and
    ProtectSensitiveData), the rules of JavaScript (18 XPath rules and
-   ConsistentReturn) and the rules of HTML (AvoidInlineStyles and the
-   four Java rules) run, as do the XPath rules and the ported Java classes
-   of custom rulesets. Every other selected rule of a language with files
-   is not run:
-   - the rules of Visualforce and the PMD classes that are not ported
-     (`DomXPathRule`, `UnnecessaryPmdSuppressionRule`): when there are any,
+   ConsistentReturn), the rules of HTML (AvoidInlineStyles and the four
+   Java rules) and the rules of Visualforce (2 XPath rules and 9 Java
+   rules) run, as do the XPath rules and the ported Java classes of custom
+   rulesets. Every other selected rule of a language with files is not
+   run:
+   - the PMD classes that are not ported (`DomXPathRule`,
+     `UnnecessaryPmdSuppressionRule`, which only custom rulesets can
+     name): when there are any,
      a warning "N of the M selected pmd rules are not ported to this
      version of the pmd engine and were not run, so their violations are
      not reported." is logged (M counts every selected rule) and a Debug
@@ -1474,7 +1823,13 @@ wrapper's steps give upstream.
    Each HTML file (`.html`, `.htm`, `.xhtml`, `.xht`, `.shtml`, `.cmp`) is
    read the same way and parsed as described under "HTML tree", which
    does not fail; its Java rules run once per file on the root node and
-   visit every element.
+   visit every element. Each Visualforce file (`.page`, `.component`) is
+   read the same way, parsed and given its data types as described under
+   "Visualforce tree"; a file that does not parse or whose type resolution
+   fails is a processing error with PMD's message (`LexException`,
+   `ParseException`, `ContextedRuntimeException`, `RuntimeException`).
+   Its Java rules run once per file on the root node. The Apex classes
+   the type resolution parses are kept for the files of the run.
 6. A Java rule of Apex runs once per file on the root node, as described
    under "Apex Java rules", and reports its violations with its message
    pattern and arguments.
@@ -1493,8 +1848,8 @@ wrapper's steps give upstream.
      commas and trimmed, has `PMD`, `PMD.<rule name>` or `all`
      (case-sensitive).
 
-   PMD suppresses no violation of an XML or HTML rule: its XML and HTML
-   parsers record no `NOPMD` comments. A violation of a JavaScript rule is suppressed when a
+   PMD suppresses no violation of an XML, HTML or Visualforce rule: its
+   parsers of these languages record no `NOPMD` comments. A violation of a JavaScript rule is suppressed when a
    comment that starts on its begin line contains `NOPMD` anywhere
    (`EcmascriptParser.parse`).
 
@@ -2254,6 +2609,71 @@ ported (`apex/rules/examplejavabasedrule.go`, with its rule test of
     `TestRunRules_matches_code_analyzer_on_the_custom_rulesets_workspace`
     (BrokenXPath, MissingXPath).
 
+45. **A Visualforce page whose `apex:page` has a controller attribute
+    without text fails.** For `<apex:page controller="">`,
+    `controller="{!x}"` or `controller= ` (and likewise `extensions` and
+    `standardController`), sf reports the processing error
+    "NullPointerException: null" and no violation of the page, and
+    `ast-dump` fails with "Failed to parse AST: NullPointerException".
+    Cause: `VfExpressionTypeVisitor.getAttrValue`
+    (`pmd-visualforce/src/main/java/net/sourceforge/pmd/lang/visualforce/ast/VfExpressionTypeVisitor.java`)
+    returns `attr.firstChild(ASTAttributeValue.class).firstChild(ASTText.class).getImage()`,
+    and an attribute value without text has no `ASTText` child. The visitor
+    runs as part of the parse, so the whole file fails. The port takes such
+    an attribute to name no class or object. Tests: `TestTrees_match_PMD`
+    (`metadata/Resolution/c7`, `metadata/Resolution/sfdx/pages/emptyctrl.page`),
+    `TestRunRules_matches_code_analyzer_on_the_visualforce_workspace`.
+46. **A page whose standard controller's object has a field file without
+    `fullName` fails.** For a field file of the source format
+    (`objects/Account/fields/Industry.field-meta.xml`) without a
+    `<fullName>` element, sf reports "NullPointerException: null" for each
+    page that refers to the field through its standard controller.
+    Cause: `ObjectFieldTypes.parseSfdxCustomField`
+    (`.../visualforce/ast/ObjectFieldTypes.java`) builds the field's name
+    from `fullNameNode.getNodeValue()`, and the XPath
+    `/CustomField/fullName/text()` gives null; the exception is not one it
+    catches. The source format names a field by its file name, which the
+    port uses when the file has no full name. Tests: `TestTrees_match_PMD`
+    (`metadata/Resolution/c1`),
+    `TestRunRules_matches_code_analyzer_on_the_visualforce_workspace`.
+47. **VfUnescapeEl fails on `IF` with fewer than three arguments.** For
+    `<script>var a = "{!IF(x, y)}";</script>`, sf reports the processing
+    error "ContextedRuntimeException:
+    java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for
+    length 2" and loses every violation of VfUnescapeEl in the file. Cause:
+    `ElEscapeDetector.getXssableArguments`
+    (`.../visualforce/rule/security/internal/ElEscapeDetector.java`)
+    checks the arguments 1 and 2 of `IF` and calls `arguments.getChild(i)`
+    without checking that the call has that many arguments; PMD's
+    `AbstractNode.getChild` indexes its array. The port checks the
+    arguments the call has. Test:
+    `TestVfUnescapeEl_checks_IF_with_fewer_than_three_arguments`.
+48. **AvoidHardcodedSecretsInVFAttrs fails on an `apex:attribute` without
+    a usable name.** For an `apex:attribute` with a non-empty `default`
+    and a type of String or none, but without a `name` attribute, or whose
+    `name` value is empty or an EL expression, sf reports the processing
+    error "ContextedRuntimeException: java.lang.NullPointerException" and
+    loses every violation of the rule in the file. Cause:
+    `DetectHardcodedSecretsInAttributes.processASTAttribute`
+    (code-analyzer-core `pmd-rules/src/main/java/com/salesforce/security/pmd/visualforce/DetectHardcodedSecretsInAttributes.java`)
+    calls `nameAttr.getFirstChild().getFirstChild().getImage()` without
+    checking for a missing attribute, a value without children or an
+    `ElExpression`, whose image is null. The port takes such an attribute
+    to have no secret name, as for bug 35. Tests:
+    `TestAvoidHardcodedSecretsInVFAttrs_goes_on_after_an_attribute_without_a_name`,
+    `TestRunRules_matches_code_analyzer_on_the_visualforce_workspace`.
+49. **The four static resource rules fail on an EL expression that holds
+    only a comment.** For `<apex:includeScript value="{!/* c */}"/>`
+    (and the same in `apex:stylesheet`, `link` and `script`), sf reports a
+    processing error "ContextedRuntimeException:
+    java.lang.NullPointerException" for the element. Cause:
+    `handleExpression` of LoadCSSApexStylesheet, LoadCSSLinkHref,
+    LoadJavaScriptHtmlScript and LoadJavaScriptIncludeScript
+    (`pmd-rules/.../visualforce/*.java`) calls `getClass()` on the first
+    child of the first expression, and an expression of only a comment
+    has none. The port reports nothing for such a value. Test:
+    `TestStaticResourceRules_skip_an_EL_expression_that_holds_only_a_comment`.
+
 ### Other differences
 
 - Java is not run. `java_command` must be a command name or an absolute
@@ -2308,6 +2728,14 @@ ported (`apex/rules/examplejavabasedrule.go`, with its rule test of
 - The HTML tree differs from jsoup's for a document type with an unusual
   keyword after `SYSTEM` and a numeric reference to a surrogate (see "HTML
   tree").
+- The type resolution of Visualforce parses each Apex class once per run;
+  PMD parses it again for each name the class does not have. An Apex
+  class that does not parse gives the Visualforce file the processing
+  error PMD gives it, with the expected tokens of apexfmt's grammar.
+- PMD logs the debug and warning messages of the type resolution
+  ("Conflicting types for ...", "Couldn't determine data type ..."),
+  which code-analyzer's `slf4j-nop` discards; the port logs nothing for
+  them.
 
 ### Tests
 
@@ -2315,9 +2743,7 @@ ported (`apex/rules/examplejavabasedrule.go`, with its rule test of
   discovery and version tests.
 - `engine_test.go`: `pmd-engine.test.ts` and `pmd-rule-mappings.test.ts`.
   The describe tests compare with upstream's goldfiles
-  (`testdata/pmdGoldfiles`). Run tests that select rules that are not
-  ported select the Visualforce rules instead and check the warning. The
-  custom ruleset and classpath tests run upstream's cases with its
+  (`testdata/pmdGoldfiles`). The custom ruleset and classpath tests run upstream's cases with its
   rulesets and jar files (`testdata/custom rules`): severities and tags of
   references, rules from disk, from `sfca/rulesets/examples.xml`, from
   jars and from a folder of jars, a missing ruleset, the violations of
@@ -2378,6 +2804,13 @@ ported (`apex/rules/examplejavabasedrule.go`, with its rule test of
   JavaScript rule on `.txt` files.
 - `htmlrules_test.go`, `htmlworkspace_test.go`, `html/tree_test.go`: see
   "HTML rules" and "HTML tree".
+- `vfrules_test.go`, `vfworkspace_test.go`, `vf/*_test.go`: see
+  "Visualforce rules" and "Visualforce tree". `engine_test.go` runs
+  OperationWithLimitsInLoop and VfUnescapeEl on upstream's sample
+  workspace as upstream's test does, with its two VfUnescapeEl
+  violations; `run_test.go` checks the warning about rules that are not
+  ported with the two classes of the engine's jars that only custom
+  rulesets name.
 - `apexjava_test.go`: a run of all 84 Apex rules on
   `testdata/apexJavaRulesWorkspace` compared with sf's violations
   (`testdata/sf_run_apexJavaRulesWorkspace.json`, captured with
@@ -2438,10 +2871,14 @@ is the rule test of `pmd-rules` at `e2ac4f9` (BSD-3-Clause).
 | `run -r pmd:HTML --workspace .` on aura, lwc, nppatch, flyingsaucer, hugo and salesforcedx-vscode (violations of the JSON results) | the next table |
 | `run -r pmd` (all PMD rules) on the seven projects | the violations of the HTML rules as in the next table; the violations of the other rules identical, in every field and order, to those of the port built from the commit before the HTML rules |
 | `rules` (table, `--view detail`, JSON) of `testdata/customRulesetsWorkspace` with `-w force-app` and its seven custom rulesets (XPath rules of Apex, XML, JavaScript and HTML with typed properties, references with overridden messages, priorities, descriptions, links, names and properties, whole categories with excludes and a priority, include and exclude patterns, a jar ruleset with an XPath rule and a Java rule, `sfca/rulesets/examples.xml`, a rule with a PMD rule's name, a deprecated rule) | identical, 29 rules; standard error differs only by the `[JAVA StdOut]: ` of the deprecation warning |
-| `run` of the same 29 rules (table, detail, JSON, CSV, SARIF, XML and HTML results) | 36 violations in sf, 34 in the port: the differences of `customRulesetsWorkspaceDifferences` (VfUnescapeEl not ported, the jar's Java rule not run, bugs 38, 18, 31 and 17); the processing error of the rule without a message identical; the port's standard error adds the warnings about the four rules it does not run, and its standard output a blank line for each; everything else identical |
+| `run` of the same 29 rules (table, detail, JSON, CSV, SARIF, XML and HTML results) | 36 violations in sf, 34 in the port: the differences of `customRulesetsWorkspaceDifferences` (VfUnescapeEl, which was not ported then and now reports sf's violation, the jar's Java rule not run, bugs 38, 18, 31 and 17); the processing error of the rule without a message identical; the port's standard error adds the warnings about the four rules it does not run, and its standard output a blank line for each; everything else identical |
 | `rules` with 22 invalid or unusual custom rulesets (`testdata/customRulesetErrors`) and about 50 more cases in scratch folders: missing files and resources, invalid XML, a document type, unknown rule and ruleset references, unknown classes, languages and properties, invalid priorities, versions, property types, values and bounds, blank attributes, unexpected elements, duplicate properties and values, comma and empty references, same-ruleset references, deprecated and renamed rules, excludes without a match, references listed twice, missing descriptions and names, CRLF line endings, characters outside the BMP, rulesets in jars with errors in nested references, rulesets from an `http` URL, a folder as ruleset | identical messages (positions, context lines and carets) after bug 39, except an invalid regular expression (regexp2's message), a ruleset without rules (bug 40), an unexpected element (bug 41) and a processing instruction (bug 42); the rules of the cases that load identical except bug 43 |
 | `run` of rules without messages, with language version bounds, referenced under other names, from URLs | identical violations and processing errors, except the node of the processing error of a Java rule applied to the root node |
 | `rules -r pmd` and `run -w . -r pmd` (all PMD rules) on sf-plugin-use-example, Nonprofit-Success-Pack, declarative-lookup-rollup-summaries and lwc-recipes, compared with the port before custom rulesets | identical rules and violations (59, 39,987, 14,474 and 3,900) |
+| `run -w . -r pmd:Visualforce` (the 11 Visualforce rules) on sf-plugin-use-example, declarative-lookup-rollup-summaries, dlrs-2.24, NebulaLogger, Nonprofit-Success-Pack, nppatch, aer-AcctSeed-mock, aer-AcctSeedERP-mock, aer-box-mock, Portwood, apex-mdapi and MobileComponents (JSON results) | identical: 2, 14, 14, 0, 104, 74, 65, 6, 20, 0, 15 and 8 violations, every field and the order; no processing errors in either. On NebulaLogger the port's results also hold the error of its eslint engine for the project's ESLint configuration file (engines/eslint/PORT_NOTES.md). sf 7 s to 10 s, the port 1.0 s to 1.4 s |
+| `run -w . -r pmd` (all PMD rules) on sf-plugin-use-example, declarative-lookup-rollup-summaries and Nonprofit-Success-Pack, compared with the port before the Visualforce rules | the violations of the other languages identical, every field and the order; 2, 14 and 104 Visualforce violations added |
+| `run -w . -r pmd:Visualforce` on `testdata/vfWorkspace` | 39 violations in sf, 50 in the port: the 11 more are those that sf loses to the processing errors of bugs 45 to 48; the 39 others equal and in sf's order; sf's 16 processing errors are the port's 7 and the 9 of bugs 45 to 49 |
+| a custom ruleset with an XPath rule of Visualforce (a typed property in the expression and the message, a message argument, `violationSuppressXPath`) | identical violations |
 
 Runs of the 5 HTML rules. "Other end" counts the violations that sf and
 the port report with the same rule, file, begin and message and another

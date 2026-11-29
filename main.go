@@ -11,6 +11,7 @@ import (
 	"github.com/ForceCLI/code-analyzer-plugin/cmd"
 	"github.com/ForceCLI/code-analyzer-plugin/engineapi"
 	"github.com/ForceCLI/code-analyzer-plugin/engines/apexguru"
+	"github.com/ForceCLI/code-analyzer-plugin/engines/cpd"
 	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint"
 	"github.com/ForceCLI/code-analyzer-plugin/engines/flow"
 	"github.com/ForceCLI/code-analyzer-plugin/engines/pmd"
@@ -26,8 +27,8 @@ import (
 // for Java or Python (flow, sfge) come after the others:
 // retire-js, regex, uibundle, eslint, apexguru, flow, pmd, cpd, sfge.  The
 // core of this port adds plugins one at a time in the order given here.
-// The CPD engine is not ported yet, and the ESLint and PMD engines run
-// only the rules that have a Go implementation.
+// The ESLint, PMD and CPD engines run only the rules that have a Go
+// implementation.
 func enginePlugins(orgs apexguru.OrgProvider) []engineapi.EnginePlugin {
 	return []engineapi.EnginePlugin{
 		retirejs.NewPlugin(),
@@ -37,6 +38,7 @@ func enginePlugins(orgs apexguru.OrgProvider) []engineapi.EnginePlugin {
 		apexguru.NewPlugin(orgs),
 		flow.NewPlugin(),
 		pmd.NewPlugin(),
+		cpd.NewPlugin(),
 		sfge.NewPlugin(),
 	}
 }

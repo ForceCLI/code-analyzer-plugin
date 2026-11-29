@@ -4,12 +4,12 @@ package cmd
 // test/lib/actions/AstDumpAction.test.ts of the code-analyzer sf plugin
 // 5.16.0, golden tests against captures of the real sf 2.138.6 with
 // code-analyzer 5.16.0 (testdata/astdump), and tests of what the port does
-// differently: Visualforce, which is not ported, and Apex parse errors.
+// differently: Apex parse errors.
 //
 // Differences in the transcription:
 //   - AstDumpAction.test.ts mocks PmdEngine.generateAst with an XML string
 //     and checks the JSON nodes parsed from it.  The port's generateAst
-//     returns the Apex tree, so the JSON tests dump a real Apex class.
+//     returns a tree, so the JSON tests dump a real Apex class.
 //   - "Uses explicitly provided language over auto-detection" expects the
 //     mock to dump an Apex class as Visualforce; the port's stub records
 //     the language and returns an Apex tree.
@@ -215,7 +215,13 @@ func TestAstDumpOutputDisplay(t *testing.T) {
 func cliStubGenerateAst(t *testing.T, stub func(language, file string) (*apex.Node, error)) {
 	t.Helper()
 	saved := generateAst
-	generateAst = stub
+	generateAst = func(language, file string) (pmd.AST, error) {
+		root, err := stub(language, file)
+		if root == nil {
+			return nil, err
+		}
+		return pmd.NewApexAST(root), err
+	}
 	t.Cleanup(func() { generateAst = saved })
 }
 
@@ -472,35 +478,6 @@ func TestAstDumpActionErrorHandling(t *testing.T) {
 	})
 }
 
-func TestAstDumpVisualforceIsNotPorted(t *testing.T) {
-	dir := t.TempDir()
-	cliWriteFiles(t, dir, "P.page", "<apex:page>\n<p>hi</p>\n</apex:page>\n")
-	t.Chdir(dir)
-	want := "This port of Code Analyzer cannot dump the AST of Visualforce files: it has no parser that builds PMD's Visualforce tree."
-	for _, args := range [][]string{
-		{"--file", "P.page", "--language", "visualforce"},
-		{"--file", "P.page", "-l", "visualforce", "--format", "json"},
-		{"--file", "P.page", "-l", "visualforce", "--output-file", "out.xml"},
-	} {
-		r := cliRun(t, append([]string{"code-analyzer", "ast-dump"}, args...)...)
-		if r.code != 1 || r.stdout != "" || r.stderr != "\x1b[1m\x1b[31mError (1):\x1b[39m\x1b[22m "+want+"\n\n\n" {
-			t.Errorf("%v: exit code %d, stdout %q, stderr %q", args, r.code, r.stdout, r.stderr)
-		}
-	}
-	if _, err := os.Stat(filepath.Join(dir, "out.xml")); err == nil {
-		t.Error("an output file was written")
-	}
-	r := cliRun(t, "code-analyzer", "ast-dump", "--file", "P.page", "-l", "visualforce", "--json")
-	wantJSON := "{\n  \"name\": \"Error\",\n  \"message\": \"" + want + "\",\n  \"exitCode\": 1,\n  \"context\": \"AstDumpCommand\",\n  \"warnings\": [],\n  \"code\": \"1\",\n  \"status\": 1,\n  \"commandName\": \"AstDumpCommand\"\n}\n"
-	if r.code != 1 || r.stdout != wantJSON || r.stderr != "" {
-		t.Errorf("--json: exit code %d, stdout %q, stderr %q", r.code, r.stdout, r.stderr)
-	}
-	var unsupported *pmd.UnsupportedLanguageError
-	if _, err := pmd.GenerateAST("visualforce", filepath.Join(dir, "P.page")); !errors.As(err, &unsupported) {
-		t.Errorf("GenerateAST error %v", err)
-	}
-}
-
 // TestAstDumpApexParseError checks the parts of a parse error that match
 // PMD's: the wrapping, the file, and the position and offending token of
 // each syntax error.  The lists of expected tokens come from apexfmt's
@@ -529,6 +506,12 @@ var cliAstDumpCaptureFiles = []string{
 	"T.trigger", "trigger T on Account (before insert) {\n    for (Account a : Trigger.new) { a.Name = a.Name + '<&>'; }\n}\n",
 	"Bad.cls", "public class B {\n  void m( {\n}\n",
 	"P.page", "<apex:page>\n<p>hi</p>\n</apex:page>\n",
+	"Bad.page", "<apex:page>\n  <c:comp a=\"x\" b />\n</apex:page>\n",
+	"Lex.page", "hello <apex:page/>\n",
+	"V.page", "<?xml version=\"1.0\"?>\n<!DOCTYPE html>\n<apex:page controller=\"C\" action=\"{!init}\">\n  <!-- c -->\n" +
+		"  <script>var x = {!a.b} < 1; </script>\n" +
+		"  <div style='color:red' onclick=\"{!JSENCODE(x) & '<&>'}\">hi {!$Api.Session_ID} &amp;<![CDATA[ x ]]></div>\n" +
+		"  <c:comp a=b />\n</apex:page>\n",
 	"h.html", "<html><body><p class=\"x\">hi</p></body></html>\n",
 	"x.xml", "<?xml version=\"1.0\"?>\n<a b=\"c\"><d>text</d></a>\n",
 	"bad.xml", "<a><b></a>\n",

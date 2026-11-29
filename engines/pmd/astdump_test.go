@@ -6,8 +6,6 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
-
-	"github.com/ForceCLI/code-analyzer-plugin/engines/pmd/apex"
 )
 
 func writeFile(t *testing.T, name, content string) string {
@@ -29,7 +27,7 @@ func TestGenerateASTApex(t *testing.T) {
 		t.Fatal(err)
 	}
 	var got strings.Builder
-	if err := apex.DumpXML(&got, root, apex.DumpOptions{}); err != nil {
+	if err := root.DumpXML(&got); err != nil {
 		t.Fatal(err)
 	}
 	want, err := os.ReadFile(filepath.Join("apex", "testdata", "ast", "Comments.xml"))
@@ -66,7 +64,6 @@ func TestGenerateASTUnportedLanguages(t *testing.T) {
 	cases := []struct {
 		language, name, content, want string
 	}{
-		{"visualforce", "P.page", "<apex:page>\n</apex:page>\n", "This port of Code Analyzer cannot dump the AST of Visualforce files: it has no parser that builds PMD's Visualforce tree."},
 		{"html", "h.html", "<html><body><p class=\"x\">hi</p></body></html>\n", "This port of Code Analyzer cannot dump the AST of HTML files: it does not render PMD's HTML tree yet."},
 		{"html", "empty.html", "", "This port of Code Analyzer cannot dump the AST of HTML files: it does not render PMD's HTML tree yet."},
 		{"xml", "x.xml", "<?xml version=\"1.0\"?>\n<a b=\"c\"><d>text</d></a>\n", "This port of Code Analyzer cannot dump the AST of XML files: it does not render PMD's XML tree yet."},

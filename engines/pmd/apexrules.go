@@ -59,8 +59,10 @@ type rule struct {
 // the tree of engines/pmd/apex, the XPath rules and the Java rule
 // ProtectSensitiveData of XML, which run on the tree of engines/pmd/xml,
 // the XPath rules and the Java rule ConsistentReturn of JavaScript, which
-// run on the tree of engines/pmd/js, and the XPath rule and the four Java
-// rules of HTML, which run on the tree of engines/pmd/html.
+// run on the tree of engines/pmd/js, the XPath rule and the four Java
+// rules of HTML, which run on the tree of engines/pmd/html, and the XPath
+// rules and the nine Java rules of Visualforce, which run on the tree of
+// engines/pmd/vf.
 func isPortedRule(info *ruleInfo) bool {
 	switch info.LanguageID {
 	case LanguageApex:
@@ -71,6 +73,8 @@ func isPortedRule(info *ruleInfo) bool {
 		return info.Def.IsXPath() || info.Def.Class == consistentReturnClass
 	case LanguageHTML:
 		return info.Def.IsXPath() || htmlJavaRules[info.Def.Class]
+	case LanguageVisualforce:
+		return info.Def.IsXPath() || vfJavaRules[info.Def.Class]
 	}
 	return false
 }

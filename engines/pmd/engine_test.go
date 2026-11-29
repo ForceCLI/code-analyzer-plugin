@@ -347,18 +347,20 @@ func TestRunRules_with_rules_not_relevant_to_the_workspace_returns_zero_violatio
 	}
 }
 
-// Upstream also expects the two violations of VfUnescapeEl, which is not
-// ported; the port's version checks the warning about it instead.
 func TestRunRules_with_relevant_files_containing_violations_returns_the_violations(t *testing.T) {
 	engine := NewEngine(DefaultConfig())
 	events := collectEvents(engine)
 	workspace := newWorkspace(testDataPath("samplePmdWorkspace"))
 	got := run(t, engine, []string{"OperationWithLimitsInLoop", "VfUnescapeEl"}, workspace)
-	if len(got) != 1 {
+	if len(got) != 3 {
 		t.Errorf("got %s", formatViolations(got))
 	}
 	expectContainsViolation(t, got, sampleViolation("OperationWithLimitsInLoop", "Avoid operations in loops that may hit governor limits",
 		"OperationWithLimitsInLoop.cls", 4, 38, 4, 62))
+	expectContainsViolation(t, got, sampleViolation("VfUnescapeEl", "Avoid unescaped user controlled content in EL",
+		"VfUnescapeEl.page", 3, 19, 3, 26))
+	expectContainsViolation(t, got, sampleViolation("VfUnescapeEl", "Avoid unescaped user controlled content in EL",
+		"VfUnescapeEl.page", 5, 19, 5, 38))
 
 	// PMD cannot parse the empty Apex files.
 	errorLogs := events.logEvents(engineapi.LogLevelError)
@@ -374,17 +376,11 @@ func TestRunRules_with_relevant_files_containing_violations_returns_the_violatio
 			t.Errorf("error log %d = %q\nwant prefix %q", i, errorLogs[i].Message, want)
 		}
 	}
-	warnings := events.logEvents(engineapi.LogLevelWarn)
-	if len(warnings) != 1 || warnings[0].Message != getMessage("RulesNotPorted", 1, 2) {
+	if warnings := events.logEvents(engineapi.LogLevelWarn); len(warnings) != 0 {
 		t.Errorf("warnings = %v", warnings)
 	}
-	if debug := events.logEvents(engineapi.LogLevelDebug); len(debug) != 1 || debug[0].Message != getMessage("RulesNotPortedList", "VfUnescapeEl") {
-		t.Errorf("debug logs = %v", debug)
-	}
 
-	// Four Apex files run; the Visualforce files do not, since their rule
-	// is not ported.
-	want := []float64{2, 2.3, 4.4, 4.7, 5, 6.86, 10.58, 14.3, 32.9, 51.5, 70.1, 88.7, 93.35, 98, 100}
+	want := []float64{2, 2.3, 4.4, 4.7, 5, 6.86, 10.58, 14.3, 26.7, 39.1, 51.5, 63.9, 76.3, 88.7, 93.35, 98, 100}
 	if got := events.runProgress(); !slices.Equal(got, want) {
 		t.Errorf("progress = %v\nwant       %v", got, want)
 	}

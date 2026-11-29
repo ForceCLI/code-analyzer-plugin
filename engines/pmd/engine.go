@@ -14,13 +14,14 @@ import (
 	"golang.org/x/text/language"
 
 	"github.com/ForceCLI/code-analyzer-plugin/engineapi"
+	"github.com/ForceCLI/code-analyzer-plugin/engines/pmd/vf"
 )
 
 // Engine is the pmd engine.  It describes the rules of PMD 7.26.0, of the
 // AppExchange rulesets and of the custom rulesets for the languages of the
 // workspace, as code-analyzer-pmd-engine 0.46.0 does, and runs the rules
-// that are ported to Go: the rules of Apex, XML, JavaScript and HTML, and
-// the XPath rules of custom rulesets.
+// that are ported to Go: the rules of Apex, XML, JavaScript, HTML and
+// Visualforce, and the XPath rules of custom rulesets.
 type Engine struct {
 	engineapi.EventEmitter
 	config        Config
@@ -292,7 +293,7 @@ func (e *Engine) RunRules(ctx context.Context, ruleNames []string, options engin
 	for _, lang := range runLanguages {
 		files := languageFiles[lang]
 		e.EmitLogEvent(engineapi.LogLevelFine, "Running PMD rules for language '"+toPmdLanguageID(lang)+"' with "+strconv.Itoa(len(files))+" file(s) to scan.")
-		violations, errs := runLanguage(ctx, files, rulesByLanguage[lang], languageRunners[lang], func(fileCount int) {
+		violations, errs := runLanguage(ctx, files, rulesByLanguage[lang], runnerFor(lang), func(fileCount int) {
 			progress.fileStarted(lang, fileCount)
 		})
 		sortPMDViolations(violations)
@@ -327,6 +328,18 @@ var languageRunners = map[string]fileRunner{
 	LanguageXML:        runXMLFile,
 	LanguageJavaScript: runJSFile,
 	LanguageHTML:       runHTMLFile,
+}
+
+// runnerFor returns the file runner of a language. The Visualforce runner
+// keeps the Apex classes it parses for the files of the run.
+func runnerFor(lang string) fileRunner {
+	if lang == LanguageVisualforce {
+		classes := vf.NewClassCache()
+		return func(file string, rules []*rule) ([]pmdViolation, []processingError) {
+			return runVFFile(file, rules, classes)
+		}
+	}
+	return languageRunners[lang]
 }
 
 // rulesForFile returns the rules whose ruleset applies to the file, by

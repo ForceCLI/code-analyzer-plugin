@@ -139,11 +139,44 @@ func TestRunRules_reports_the_quotes_of_rule_messages(t *testing.T) {
 	}
 }
 
+// The rules of PMD's built-in rulesets and of the AppExchange rulesets are
+// all ported; a custom ruleset can name the two rule classes of the
+// engine's jars that are not, DomXPathRule and UnnecessaryPmdSuppressionRule.
 func TestRunRules_with_only_rules_that_are_not_ported_warns_and_reports_nothing(t *testing.T) {
-	engine := NewEngine(DefaultConfig())
+	dir := t.TempDir()
+	ruleset := filepath.Join(dir, "unported.xml")
+	if err := os.WriteFile(ruleset, []byte(`<?xml version="1.0"?>
+<ruleset name="Unported" xmlns="http://pmd.sourceforge.net/ruleset/2.0.0">
+    <description>Rules whose classes are not ported</description>
+    <rule name="DomRule" language="xml" message="m" class="net.sourceforge.pmd.lang.xml.rule.DomXPathRule">
+        <description>d</description>
+        <priority>3</priority>
+        <properties>
+            <property name="xpath" value="/a"/>
+        </properties>
+    </rule>
+    <rule name="NoUnnecessarySuppression" language="apex" message="m" class="net.sourceforge.pmd.lang.rule.impl.UnnecessaryPmdSuppressionRule">
+        <description>d</description>
+        <priority>3</priority>
+    </rule>
+</ruleset>
+`), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	src := filepath.Join(dir, "src")
+	if err := os.Mkdir(src, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	for name, content := range map[string]string{"a.xml": "<a/>\n", "A.cls": "public class A {}\n"} {
+		if err := os.WriteFile(filepath.Join(src, name), []byte(content), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	config := DefaultConfig()
+	config.CustomRulesets = []string{ruleset}
+	engine := NewEngine(config)
 	events := collectEvents(engine)
-	got := run(t, engine, []string{"VfUnescapeEl", "VfCsrf", "AvoidDebugStatements-javascript"},
-		newWorkspace(testDataPath("samplePmdWorkspace", "sampleViolations")))
+	got := run(t, engine, []string{"DomRule", "NoUnnecessarySuppression", "AvoidDebugStatements-javascript"}, newWorkspace(src))
 	if len(got) != 0 {
 		t.Errorf("got %s", formatViolations(got))
 	}
@@ -153,7 +186,7 @@ func TestRunRules_with_only_rules_that_are_not_ported_warns_and_reports_nothing(
 		t.Errorf("warnings = %v", warnings)
 	}
 	debug := events.logEvents(engineapi.LogLevelDebug)
-	if len(debug) != 1 || debug[0].Message != getMessage("RulesNotPortedList", "VfUnescapeEl, VfCsrf") {
+	if len(debug) != 1 || debug[0].Message != getMessage("RulesNotPortedList", "DomRule, NoUnnecessarySuppression") {
 		t.Errorf("debug = %v", debug)
 	}
 	if len(events.logEvents(engineapi.LogLevelError)) != 0 {
@@ -210,6 +243,7 @@ func TestRunRules_runs_the_ported_rules(t *testing.T) {
 		want = append(want, strings.TrimSuffix(r, "-javascript"))
 	}
 	want = append(want, htmlRules...)
+	want = append(want, vfRules...)
 	slices.Sort(want)
 	if !slices.Equal(ported, want) {
 		t.Errorf("ported = %v", ported)

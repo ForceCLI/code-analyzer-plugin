@@ -12,7 +12,6 @@ import (
 	"github.com/ForceCLI/force/sfplugin"
 
 	"github.com/ForceCLI/code-analyzer-plugin/engines/pmd"
-	"github.com/ForceCLI/code-analyzer-plugin/engines/pmd/apex"
 )
 
 var astDumpLanguages = []string{"apex", "visualforce", "html", "xml", "javascript"}
@@ -130,15 +129,15 @@ func executeAstDump(_ context.Context, input AstDumpInput) (*AstDumpOutput, erro
 	}
 	var content strings.Builder
 	if input.Format == "xml" {
-		err = apex.DumpXML(&content, root, apex.DumpOptions{})
+		err = root.DumpXML(&content)
 	} else {
-		err = apex.DumpJSON(&content, root, filePath)
+		err = root.DumpJSON(&content, filePath)
 	}
 	if err != nil {
 		return nil, newPlainError(err.Error())
 	}
 	output := &AstDumpOutput{File: filePath, Language: language, Content: content.String()}
-	// apex.DumpJSON ends the JSON with the newline that this.log adds.
+	// DumpJSON ends the JSON with the newline that this.log adds.
 	if input.Format != "xml" {
 		output.Content = strings.TrimSuffix(output.Content, "\n")
 	}

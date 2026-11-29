@@ -85,8 +85,6 @@ var customRulesetsWorkspaceRules = []string{"AvoidInlineStyles", "AvoidNonRestri
 // that the port reports differently from sf (Sf) or that only one of them
 // reports, with the reason.
 var customRulesetsWorkspaceDifferences = []struct{ Sf, Port, Reason string }{
-	{"VfUnescapeEl force-app/main/default/pages/Hello.page:2:22-2:53 Avoid unescaped user controlled content in EL", "",
-		"the Visualforce rules are not ported; a warning counts them"},
 	{"JarNamedVariable force-app/main/default/classes/Util.cls:8:16-8:25 The variable 'baz' has the name this rule reports.", "",
 		"a Java rule class from a jar of java_classpath_entries is not run; a warning names it"},
 	{"PublicField force-app/main/default/generated/Generated.cls:2:19-2:24 Public field value", "",
@@ -242,7 +240,6 @@ func TestRunRules_matches_code_analyzer_on_the_custom_rulesets_workspace(t *test
 		getMessage("RuleNotRunInvalidXPath", "BrokenXPath", `XPST0003: unexpected "" (at offset 9 in "//Method[")`),
 		getMessage("JavaRuleNotRun", "JarNamedVariable", "com.example.pmd.NamedVariableRule"),
 		getMessage("RuleNotRunMissingXPath", "MissingXPath"),
-		getMessage("RulesNotPorted", 1, len(customRulesetsWorkspaceRules)),
 	}
 	if !slices.Equal(warnings, wantWarnings) {
 		t.Errorf("warnings:\n%s\nwant\n%s", strings.Join(warnings, "\n"), strings.Join(wantWarnings, "\n"))

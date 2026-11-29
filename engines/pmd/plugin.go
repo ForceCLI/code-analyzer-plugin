@@ -18,7 +18,7 @@ const EngineVersion = "0.46.0"
 const PMDVersion = "7.26.0"
 
 // Plugin creates the pmd engine.  Upstream's PmdCpdEnginesPlugin also
-// creates the cpd engine, which is not ported yet.
+// creates the cpd engine, which this port's engines/cpd package creates.
 type Plugin struct{}
 
 // NewPlugin returns the pmd engine plugin.
