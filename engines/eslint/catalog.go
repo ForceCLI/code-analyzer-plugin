@@ -128,6 +128,9 @@ func (r RuleInfo) IsRecommended() bool {
 type ruleEntry struct {
 	Severity int
 	Options  []json.RawMessage
+	// fromUser is set when the options come from the user's
+	// configuration file, so that ESLint validates them.
+	fromUser bool
 }
 
 func (e *ruleEntry) UnmarshalJSON(data []byte) error {

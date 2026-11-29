@@ -2,6 +2,7 @@ package eslint
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"os"
 	"path/filepath"
@@ -13,6 +14,7 @@ import (
 	"golang.org/x/text/language"
 
 	"github.com/ForceCLI/code-analyzer-plugin/engineapi"
+	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/flatconfig"
 	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/linter"
 )
 
@@ -35,6 +37,8 @@ type Engine struct {
 	mu              sync.Mutex
 	userConfigInfos map[string]*userConfigInfo
 	contexts        map[string]*eslintContext
+	// userConfigs caches the evaluated flat configuration files.
+	userConfigs map[string]*loadedUserConfig
 	// normalized caches the validated options of base configuration
 	// entries (normalizedOptions).
 	normalized sync.Map
@@ -42,7 +46,7 @@ type Engine struct {
 
 // NewEngine creates the eslint engine with a resolved configuration.
 func NewEngine(config Config) *Engine {
-	return &Engine{config: config, userConfigInfos: map[string]*userConfigInfo{}, contexts: map[string]*eslintContext{}}
+	return &Engine{config: config, userConfigInfos: map[string]*userConfigInfo{}, contexts: map[string]*eslintContext{}, userConfigs: map[string]*loadedUserConfig{}}
 }
 
 func (e *Engine) Name() string {
@@ -64,6 +68,7 @@ type eslintContext struct {
 	baseDirectory string
 	filesToScan   []string
 	ruleStatus    map[string]int
+	configs       *configArray
 }
 
 // DescribeRules returns the rules that the base configurations turn on for
@@ -76,10 +81,15 @@ func (e *Engine) DescribeRules(ctx context.Context, options engineapi.DescribeOp
 	if err := userConfigError(e.config, userConfig); err != nil {
 		return nil, err
 	}
-	if discovered := userConfig.DiscoveredConfigFile(); discovered != "" {
+	if file := userConfig.ChosenUserConfigFile(); file != "" {
+		e.EmitLogEvent(engineapi.LogLevelDebug, getMessage("ApplyingFlatConfigFile", file))
+	} else if discovered := userConfig.DiscoveredConfigFile(); discovered != "" {
 		cwd, _ := os.Getwd()
 		e.EmitLogEvent(engineapi.LogLevelInfo, getMessage("UnusedESLintConfigFile",
 			makeRelativeTo(cwd, discovered), makeRelativeTo(e.config.ConfigRoot, discovered)))
+	}
+	if ignoreFile := userConfig.ChosenUserIgnoreFile(); ignoreFile != "" {
+		e.EmitLogEvent(engineapi.LogLevelWarn, getMessage("IgnoringLegacyIgnoreFile", ignoreFile))
 	}
 
 	e.EmitDescribeRulesProgressEvent(10)
@@ -135,7 +145,7 @@ func (e *Engine) RunRules(ctx context.Context, ruleNames []string, options engin
 		e.EmitLogEvent(engineapi.LogLevelWarn, getMessage("RulesNotPorted", len(unported), len(ruleNames)))
 		e.EmitLogEvent(engineapi.LogLevelDebug, getMessage("RulesNotPortedList", strings.Join(unported, ", ")))
 	}
-	results := e.runFiles(eslintCtx.filesToScan, ruleNames)
+	results := e.runFiles(eslintCtx, ruleNames)
 	for _, result := range results {
 		if result.err != nil {
 			if re, ok := result.err.(*linter.RuleError); ok {
@@ -173,12 +183,12 @@ func (e *Engine) userConfigInfo(workspace *engineapi.Workspace) *userConfigInfo 
 	return info
 }
 
-// userConfigError returns the error that a user ESLint configuration or
-// legacy ignore file applies.  Those need Node.js: ESLint configuration
-// files are JavaScript modules or name plugins that are, and upstream
-// applies legacy configuration and ignore files with ESLint v8.
+// userConfigError returns the error that a legacy configuration or
+// ignore file applies, for which upstream delegates to its ESLint v8
+// engine, which this port does not include. A flat configuration file is
+// applied (see loadUserConfig).
 func userConfigError(config Config, info *userConfigInfo) error {
-	if info.State() == NoUserConfig {
+	if info.State() != LegacyUserConfig {
 		return nil
 	}
 	if file := info.ChosenUserConfigFile(); file != "" {
@@ -186,13 +196,106 @@ func userConfigError(config Config, info *userConfigInfo) error {
 		if config.ESLintConfigFile != "" {
 			advice = getMessage("RemoveConfigFieldToUseBaseConfig", "eslint_config_file")
 		}
-		return errors.New(getMessage("UserConfigFileNotSupported", file, advice))
+		return errors.New(getMessage("LegacyConfigFileNotSupported", file, advice))
 	}
 	advice := getMessage("TurnOffAutoDiscoveryToUseBaseConfig")
 	if config.ESLintIgnoreFile != "" {
 		advice = getMessage("RemoveConfigFieldToUseBaseConfig", "eslint_ignore_file")
 	}
 	return errors.New(getMessage("LegacyIgnoreFileNotSupported", info.ChosenUserIgnoreFile(), advice))
+}
+
+type loadedUserConfig struct {
+	once   sync.Once
+	config *userFlatConfig
+	err    error
+}
+
+// loadUserConfig evaluates the flat configuration file that applies, once
+// per engine, as upstream's createESLintOptions loads it. It returns nil
+// when no file applies. The error is the engine error: Node.js's message
+// for an error that loading the file gives upstream too, or
+// UserConfigFileNotSupported for a construct the port does not apply.
+func (e *Engine) loadUserConfig(info *userConfigInfo) (*userFlatConfig, error) {
+	file := info.ChosenUserConfigFile()
+	if file == "" || info.State() != FlatUserConfig {
+		return nil, nil
+	}
+	e.mu.Lock()
+	loaded, ok := e.userConfigs[file]
+	if !ok {
+		loaded = &loadedUserConfig{}
+		e.userConfigs[file] = loaded
+	}
+	e.mu.Unlock()
+	loaded.once.Do(func() {
+		loaded.config, loaded.err = loadUserFlatConfig(file)
+		if loaded.err != nil {
+			loaded.err = e.userConfigLoadError(file, loaded.err)
+		}
+	})
+	return loaded.config, loaded.err
+}
+
+func (e *Engine) userConfigLoadError(file string, err error) error {
+	var moduleErr *flatconfig.ModuleError
+	if errors.As(err, &moduleErr) {
+		return errors.New(moduleErr.Message)
+	}
+	return e.unsupportedUserConfig(file, err)
+}
+
+func (e *Engine) unsupportedUserConfig(file string, err error) error {
+	advice := getMessage("TurnOffAutoDiscoveryToUseBaseConfig")
+	if e.config.ESLintConfigFile != "" {
+		advice = getMessage("RemoveConfigFieldToUseBaseConfig", "eslint_config_file")
+	}
+	return errors.New(getMessage("UserConfigFileNotSupported", file, err.Error(), advice))
+}
+
+// newConfigArray returns the configuration array of a workspace: ESLint's
+// defaults, the base configuration and the user's objects.
+func (e *Engine) newConfigArray(baseDirectory string, elements []configElement, user *userFlatConfig) *configArray {
+	configs := newConfigArray(baseDirectory, elements, user)
+	configs.cssLanguage = func(file string) bool {
+		return !e.config.DisableSLDSBaseConfig && e.fileKind(file) == kindCSS
+	}
+	configs.validateOptions = e.validateUserOptions
+	return configs
+}
+
+// validateUserOptions validates the options that the user's configuration
+// gives a rule that is on, as ESLint's validateRulesConfig validates the
+// options of every rule that is on.
+func (e *Engine) validateUserOptions(name string, entry ruleEntry) error {
+	rule := ruleDefinition(name)
+	if rule == nil {
+		return nil
+	}
+	var options []any
+	for _, raw := range entry.Options {
+		var v any
+		if err := json.Unmarshal(raw, &v); err == nil {
+			options = append(options, v)
+		}
+	}
+	if _, err := e.normalizedOptions(name, rule, entry, options); err != nil {
+		return &configError{"Error", err.Error()}
+	}
+	return nil
+}
+
+// configLookupError converts an error of the configuration lookup of a
+// file to the engine error.
+func (e *Engine) configLookupError(err error, file string, configs *configArray) error {
+	var ce *configError
+	if errors.As(err, &ce) {
+		return errors.New(configs.explainConfigError(ce, file))
+	}
+	if configs.user != nil {
+		return e.unsupportedUserConfig(configs.user.file, err)
+	}
+	return err
 }
 
 // eslintContext ports ESLintContextFactory.calculateESLintContext,
@@ -213,28 +316,44 @@ func (e *Engine) eslintContext(workspace *engineapi.Workspace, emitProgress func
 		return nil, err
 	}
 	elements := createBaseConfigArray(e.config)
-	emitProgress(5)
-
-	files, err := filesToScan(ws)
+	user, err := e.loadUserConfig(userConfig)
 	if err != nil {
 		return nil, err
 	}
-	result := &eslintContext{baseDirectory: baseDirectory, filesToScan: files, ruleStatus: map[string]int{}}
-	emitProgress(10)
+	configs := e.newConfigArray(baseDirectory, elements, user)
+	emitProgress(5)
 
-	if len(files) > 0 {
+	preIgnored, err := ws.preIgnoredFilesToScan()
+	if err != nil {
+		return nil, err
+	}
+	if len(preIgnored) > 0 {
 		if index := emptyFilesIndex(elements); index >= 0 {
-			encoded, _ := engineapi.MarshalJSONNoEscape(files[0])
+			encoded, _ := engineapi.MarshalJSONNoEscape(preIgnored[0])
 			return nil, errors.New(getMessage("InvalidConfigArrayFiles", string(encoded), index))
 		}
 	}
-	for i, file := range files {
-		rules, configured := calculateRulesForFile(elements, file)
-		emitProgress(10 + 75*(float64(i+1)/float64(len(files))))
-		if !configured {
-			continue
+	// ESLint's isPathIgnored looks up the configuration of each file: a
+	// file that is ignored, outside the base directory or that no element
+	// with files patterns matches is not scanned.
+	var files []string
+	fileConfigs := map[string]*fileConfiguration{}
+	for _, file := range preIgnored {
+		config, status, err := configs.configFor(file)
+		if err != nil {
+			return nil, e.configLookupError(err, file, configs)
 		}
-		for name, entry := range rules {
+		if status == statusMatched {
+			files = append(files, file)
+			fileConfigs[file] = config
+		}
+	}
+	result := &eslintContext{baseDirectory: baseDirectory, filesToScan: files, ruleStatus: map[string]int{}, configs: configs}
+	emitProgress(10)
+
+	for i, file := range files {
+		emitProgress(10 + 75*(float64(i+1)/float64(len(files))))
+		for name, entry := range fileConfigs[file].rules {
 			if existing, ok := result.ruleStatus[name]; !ok || existing < entry.Severity {
 				result.ruleStatus[name] = entry.Severity
 			}

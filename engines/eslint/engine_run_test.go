@@ -168,13 +168,12 @@ func TestRunRules_on_a_workspace_with_a_babel_configuration_file_ignores_it_with
 }
 
 // Upstream's "When using custom plugin rules, then violations from custom
-// rules are returned", "When custom rules only apply to file extensions
-// that are not javascript, typescript, or html based, then when
-// specifying file extensions, the rules run" and "When runRules is called
-// on workspace with a config that ignores files, then those files are
-// ignored" apply an eslint_config_file, which this port reports that it
-// cannot do.
-func TestRunRules_with_an_eslint_config_file_errors(t *testing.T) {
+// rules are returned" and "When custom rules only apply to file
+// extensions that are not javascript, typescript, or html based, then
+// when specifying file extensions, the rules run" apply a configuration
+// file that registers a plugin of the workspace's node_modules folder,
+// which this port does not run.
+func TestRunRules_with_a_config_file_that_registers_an_unknown_plugin_errors(t *testing.T) {
 	newRules := testDataPath(t, "workspaceWithFlatConfigWithNewRules")
 	for _, c := range []struct {
 		name, configFile string
@@ -184,8 +183,6 @@ func TestRunRules_with_an_eslint_config_file_errors(t *testing.T) {
 	}{
 		{"custom plugin rules", filepath.Join(newRules, "eslint.config.js"), nil, []string{"dummy/my-rule-1", "dummy/my-rule-2"}, filepath.Join(newRules, "dummy1.js")},
 		{"custom rules for other extensions", filepath.Join(newRules, "eslint-config-only-for-other-files.js"), []string{".other"}, []string{"dummy/my-rule-1"}, newRules},
-		{"config that ignores files", testDataPath(t, "workspaceWithFlatConfigJs", "a-config-file-that-uses-ignores.js"), nil,
-			[]string{"no-invalid-regexp", "@typescript-eslint/no-wrapper-object-types", "@salesforce-ux/slds/enforce-bem-usage"}, testDataPath(t, "workspaceWithFlatConfigJs")},
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			config := defaultConfigForTesting(t)
@@ -195,8 +192,28 @@ func TestRunRules_with_an_eslint_config_file_errors(t *testing.T) {
 			}
 			engine := createEngineFromPlugin(t, config)
 			_, err := engine.RunRules(context.Background(), c.rules, runOptions(t, newWorkspace(c.workspace)))
-			expectError(t, err, getMessage("UserConfigFileNotSupported", c.configFile, getMessage("RemoveConfigFieldToUseBaseConfig", "eslint_config_file")))
+			expectError(t, err, getMessage("UserConfigFileNotSupported", c.configFile, "the package 'eslint-plugin-dummy' at line 4, column 22",
+				getMessage("RemoveConfigFieldToUseBaseConfig", "eslint_config_file")))
 		})
+	}
+}
+
+func TestRunRules_with_a_config_that_ignores_files_ignores_them(t *testing.T) {
+	config := defaultConfigForTesting(t)
+	config.ESLintConfigFile = testDataPath(t, "workspaceWithFlatConfigJs", "a-config-file-that-uses-ignores.js")
+	engine := createEngineFromPlugin(t, config)
+	results, err := engine.RunRules(context.Background(), []string{"no-invalid-regexp", "@typescript-eslint/no-wrapper-object-types", "@salesforce-ux/slds/enforce-bem-usage"},
+		runOptions(t, newWorkspace(testDataPath(t, "workspaceWithFlatConfigJs"))))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(results.Violations) != 2 {
+		t.Fatalf("violations %+v", results.Violations)
+	}
+	for _, v := range results.Violations {
+		if filepath.Ext(v.CodeLocations[0].File) != ".ts" {
+			t.Errorf("violation %+v", v)
+		}
 	}
 }
 

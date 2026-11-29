@@ -7,15 +7,22 @@ import (
 	"strings"
 )
 
-// configElement is one element of the base configuration array that
-// upstream's base-config.ts gives ESLint, reduced to what decides which
-// rules apply to a file: the file name patterns and the rules.
+// configElement is one element of the configuration array that ESLint
+// gets: an element of ESLint's default configuration or of the base
+// configuration that upstream's base-config.ts gives ESLint, reduced to
+// what decides which rules apply to a file (the file name patterns, the
+// plugin namespaces and the rules), or an object of the user's
+// configuration file.
 type configElement struct {
-	// files are the extensions of the "**/*<ext>" patterns of the element;
-	// nil when the element applies to every file.  An empty, non-nil list
-	// is an error in ESLint.
-	files []string
-	rules map[string]ruleEntry
+	// files are the extensions of the "**/*<ext>" patterns of a base
+	// element; nil when the element applies to every file.  An empty,
+	// non-nil list is an error in ESLint.
+	files   []string
+	rules   map[string]ruleEntry
+	plugins []string
+	// user is set for an object of the user's configuration file, whose
+	// files and ignores are patterns.
+	user *userElement
 }
 
 // matches reports whether the "**/*<ext>" patterns of the element match
@@ -80,7 +87,7 @@ func createBaseConfigArray(config Config) []configElement {
 func withFiles(blocks []configBlock, files []string) []configElement {
 	elements := make([]configElement, len(blocks))
 	for i, block := range blocks {
-		elements[i] = configElement{files: files, rules: block.Rules}
+		elements[i] = configElement{files: files, rules: block.Rules, plugins: block.Plugins}
 	}
 	return elements
 }
@@ -92,7 +99,7 @@ func rawLWCConfigArray() []configElement {
 	blocks := loadCatalog().Configs.LWCRecommended
 	elements := make([]configElement, len(blocks))
 	for i, block := range blocks {
-		elements[i] = configElement{rules: maps.Clone(block.Rules)}
+		elements[i] = configElement{rules: maps.Clone(block.Rules), plugins: block.Plugins}
 	}
 	return elements
 }
@@ -165,6 +172,7 @@ func createTypeScriptConfigArray(exts FileExtensions, parserOnly bool) []configE
 		elements[i] = configElement{files: exts.TypeScript}
 		if !parserOnly {
 			elements[i].rules = block.Rules
+			elements[i].plugins = block.Plugins
 		}
 	}
 	return elements
@@ -186,10 +194,12 @@ func createReactConfigArray(exts FileExtensions) []configElement {
 	}
 	configs := loadCatalog().Configs
 	return []configElement{
-		{files: reactExtensions, rules: configs.ReactAll.Rules},
-		{files: reactExtensions, rules: configs.ReactJSXRuntime.Rules},
-		{files: reactExtensions, rules: configs.ReactHooks.Rules},
-		{files: reactExtensions, rules: configs.JSXA11yStrict.Rules},
+		{files: reactExtensions, rules: configs.ReactAll.Rules, plugins: configs.ReactAll.Plugins},
+		// eslint-plugin-react's flat jsx-runtime configuration registers
+		// the react plugin too.
+		{files: reactExtensions, rules: configs.ReactJSXRuntime.Rules, plugins: []string{"react"}},
+		{files: reactExtensions, rules: configs.ReactHooks.Rules, plugins: configs.ReactHooks.Plugins},
+		{files: reactExtensions, rules: configs.JSXA11yStrict.Rules, plugins: configs.JSXA11yStrict.Plugins},
 	}
 }
 
@@ -205,29 +215,14 @@ func emptyFilesIndex(elements []configElement) int {
 }
 
 // calculateRulesForFile returns the rules ESLint's calculateConfigForFile
-// would give a file, and false when no element with file patterns matches
-// the file, for which ESLint returns no configuration.  As in ESLint, a
-// later element's entry replaces an earlier one, except that an entry
-// with only a severity keeps the earlier entry's options.
+// would give a file with the base configuration elements, and false when
+// no element with file patterns matches the file, for which ESLint
+// returns no configuration (see configArray.configFor).
 func calculateRulesForFile(elements []configElement, file string) (map[string]ruleEntry, bool) {
-	configured := false
-	rules := map[string]ruleEntry{}
-	for _, element := range elements {
-		if !element.matches(file) {
-			continue
-		}
-		if element.hasFilesPattern() {
-			configured = true
-		}
-		for name, entry := range element.rules {
-			if previous, ok := rules[name]; ok && len(entry.Options) == 0 {
-				entry = ruleEntry{Severity: entry.Severity, Options: previous.Options}
-			}
-			rules[name] = entry
-		}
-	}
-	if !configured {
+	a := &configArray{elements: elements, dirCache: map[string]bool{}}
+	config, status, err := a.configFor(file)
+	if err != nil || status != statusMatched {
 		return nil, false
 	}
-	return rules, true
+	return config.rules, true
 }

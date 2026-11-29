@@ -1,0 +1,2 @@
+debugger;
+var a = b;

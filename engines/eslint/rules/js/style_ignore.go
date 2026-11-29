@@ -2,6 +2,7 @@ package js
 
 import (
 	"strings"
+	"sync"
 
 	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/linter/jsvalue"
 	"github.com/ForceCLI/code-analyzer-plugin/engines/regex/jsregex"
@@ -17,17 +18,20 @@ type ignoreReplacer struct {
 }
 
 var (
-	ignoreBlankLine              = jsregex.MustNew(`^\s+$`, "")
-	ignoreInvalidTrailingSlash   = jsregex.MustNew(`(?:[^\\]|^)\\$`, "")
-	ignoreLeadingEscapedBang     = jsregex.MustNew(`^\\!`, "")
-	ignoreLeadingEscapedHash     = jsregex.MustNew(`^\\#`, "")
-	ignoreSplitCRLF              = jsregex.MustNew(`\r?\n`, "g")
-	ignoreRegexpRange            = jsregex.MustNew(`([0-z])-([0-z])`, "g")
-	ignoreSlashNotAtEnd          = jsregex.MustNew(`\/(?!$)`, "")
-	ignoreEndsWithSlash          = jsregex.MustNew(`\/$`, "")
-	ignoreEscapedStar            = jsregex.MustNew(`\\\*`, "g")
-	ignoreReplacers              []ignoreReplacer
-	ignoreRegexCache             = map[string]string{}
+	ignoreBlankLine            = jsregex.MustNew(`^\s+$`, "")
+	ignoreInvalidTrailingSlash = jsregex.MustNew(`(?:[^\\]|^)\\$`, "")
+	ignoreLeadingEscapedBang   = jsregex.MustNew(`^\\!`, "")
+	ignoreLeadingEscapedHash   = jsregex.MustNew(`^\\#`, "")
+	ignoreSplitCRLF            = jsregex.MustNew(`\r?\n`, "g")
+	ignoreRegexpRange          = jsregex.MustNew(`([0-z])-([0-z])`, "g")
+	ignoreSlashNotAtEnd        = jsregex.MustNew(`\/(?!$)`, "")
+	ignoreEndsWithSlash        = jsregex.MustNew(`\/$`, "")
+	ignoreEscapedStar          = jsregex.MustNew(`\\\*`, "g")
+	ignoreReplacers            []ignoreReplacer
+	ignoreRegexCache           = map[string]string{}
+	// ignoreRegexCacheMu guards ignoreRegexCache, which rules running on
+	// several files at once share.
+	ignoreRegexCacheMu           sync.Mutex
 	ignoreCleanRangeBackSlash    = func(s string) string { return s[:len(s)-len(s)%2] }
 	ignoreSanitizeRangeReplacers = func(r string) string {
 		return jsReplaceFunc(ignoreRegexpRange, r, func(g []string, _ []bool, _ int) string {
@@ -120,6 +124,8 @@ func newIgnoreMatcher(ignoreCase bool) *ignoreMatcher {
 }
 
 func ignoreMakeRegex(pattern string, ignoreCase bool) *jsregex.RegExp {
+	ignoreRegexCacheMu.Lock()
+	defer ignoreRegexCacheMu.Unlock()
 	source, ok := ignoreRegexCache[pattern]
 	if !ok {
 		source = pattern

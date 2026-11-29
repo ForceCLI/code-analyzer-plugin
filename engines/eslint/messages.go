@@ -111,8 +111,11 @@ var messageCatalog = engineapi.MessageCatalog{
 
 	// The messages below belong to this port.
 
-	"UserConfigFileNotSupported": "The ESLint configuration file '%s' cannot be applied. This port of the eslint engine runs without Node.js, " +
-		"so it cannot load ESLint configuration files or the ESLint plugins they name.\n%s",
+	"UserConfigFileNotSupported": "The ESLint configuration file '%s' cannot be applied. This port of the eslint engine reads flat configuration files without running them, " +
+		"and it does not support %s.\n%s",
+
+	"LegacyConfigFileNotSupported": "The legacy ESLint configuration file '%s' cannot be applied. Code Analyzer applies legacy configuration files with ESLint v8, " +
+		"which this port of the eslint engine does not include.\n%s",
 
 	"LegacyIgnoreFileNotSupported": "The legacy ESLint ignore file '%s' cannot be applied. Code Analyzer applies legacy ignore files with ESLint v8, " +
 		"which this port of the eslint engine does not include.\n%s",

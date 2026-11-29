@@ -146,6 +146,23 @@ func (e *Engine) fileKind(file string) fileKind {
 // elements.
 func (e *Engine) languageOptionsFor(file string, kind fileKind) linter.LanguageOptions {
 	switch kind {
+	case kindOther:
+		// A file of the other extensions that a user's object configures:
+		// ESLint's JavaScript language with its default options (espree,
+		// the latest ecmaVersion, sourceType "module", or "commonjs" for
+		// .cjs files as ESLint's default configuration sets) and the
+		// globals of the base configuration's first element.
+		sourceType := "module"
+		if strings.HasSuffix(file, ".cjs") {
+			sourceType = "commonjs"
+		}
+		return linter.LanguageOptions{
+			EcmaVersion: loadLanguageOptions()[".js"].EcmaVersion,
+			SourceType:  sourceType,
+			Globals:     scope.EngineBaseConfigGlobals,
+			ParserName:  "espree",
+			Parser:      estree.Options{Flavor: estree.FlavorESTree, SourceType: sourceType},
+		}
 	case kindCSS:
 		// The SLDS CSS element: language "css/css" with tolerant parsing.
 		return linter.LanguageOptions{Language: linter.LanguageCSS, Globals: scope.EngineBaseConfigGlobals}
@@ -225,17 +242,24 @@ func (e *Engine) languageOptionsFor(file string, kind fileKind) linter.LanguageO
 }
 
 // fileConfig returns the linter configuration of a file: the rules the
-// base configuration turns on for it, with their options merged with the
-// rules' default options, in rule name order. The options of the rules
-// that run are validated against the rules' schemas, as ESLint validates
-// those of every rule that is on, which assigns the schemas' defaults;
-// the base configuration's options of the other rules are valid
-// (TestBaseConfig_rule_options_match_the_rule_schemas).
-func (e *Engine) fileConfig(elements []configElement, file string, kind fileKind, runs func(ruleID string, severity int) bool) (*linter.Config, bool, error) {
-	ruleEntries, configured := calculateRulesForFile(elements, file)
-	if !configured {
+// configuration array turns on for it, with their options merged with the
+// rules' default options, in rule name order, and the settings, globals
+// and linter options of the base configuration with those of the user's
+// objects. The options of the rules that run are validated against the
+// rules' schemas, as ESLint validates those of every rule that is on,
+// which assigns the schemas' defaults; the base configuration's options of
+// the other rules are valid
+// (TestBaseConfig_rule_options_match_the_rule_schemas), and the user's are
+// validated by the configuration lookup.
+func (e *Engine) fileConfig(configs *configArray, file string, kind fileKind, runs func(ruleID string, severity int) bool) (*linter.Config, bool, error) {
+	fileConfiguration, status, err := configs.configFor(file)
+	if err != nil {
+		return nil, true, e.configLookupError(err, file, configs)
+	}
+	if status != statusMatched {
 		return nil, false, nil
 	}
+	ruleEntries := fileConfiguration.rules
 	names := make([]string, 0, len(ruleEntries))
 	for name := range ruleEntries {
 		names = append(names, name)
@@ -250,10 +274,25 @@ func (e *Engine) fileConfig(elements []configElement, file string, kind fileKind
 	switch kind {
 	case kindCSS:
 		config.Settings = sldsCSSSettings()
-	case kindHTML:
+	case kindHTML, kindOther:
 		config.Settings = map[string]any{}
 	default:
 		config.Settings = loadLanguageOptions()[".js"].Settings
+	}
+	if users := fileConfiguration.userElements; len(users) > 0 {
+		config.Settings = settingsFor(config.Settings, users)
+		linterOptionsFor(users, &config.NoInlineConfig, &config.ReportUnusedDisableDirectives, &config.ReportUnusedInlineConfigs)
+		if globals := userGlobals(users); len(globals) > 0 {
+			added := make([]scope.Global, 0, len(globals))
+			for _, g := range globals {
+				value, err := scope.NormalizeConfigGlobal(g.value)
+				if err != nil {
+					return nil, true, err
+				}
+				added = append(added, scope.Global{Name: g.name, Value: value})
+			}
+			config.LanguageOptions.Globals = scope.MergeGlobals(config.LanguageOptions.Globals, added)
+		}
 	}
 	for _, name := range names {
 		entry := ruleEntries[name]
@@ -331,12 +370,13 @@ type lintResult struct {
 
 // runFiles lints the files to scan with the selected rules that are
 // ported, emitting progress from 30% to 95% as each file is parsed.
-func (e *Engine) runFiles(files []string, ruleNames []string) []lintResult {
+func (e *Engine) runFiles(eslintCtx *eslintContext, ruleNames []string) []lintResult {
+	files := eslintCtx.filesToScan
 	selected := map[string]bool{}
 	for _, name := range ruleNames {
 		selected[name] = true
 	}
-	elements := createBaseConfigArray(e.config)
+	configs := eslintCtx.configs
 	cwd, _ := os.Getwd()
 	l := &linter.Linter{Cwd: cwd}
 
@@ -360,7 +400,7 @@ func (e *Engine) runFiles(files []string, ruleNames []string) []lintResult {
 		go func() {
 			defer wg.Done()
 			for i := range jobs {
-				results[i] = e.lintFile(l, elements, files[i], ruleFilter, fileScanned)
+				results[i] = e.lintFile(l, configs, files[i], ruleFilter, fileScanned)
 			}
 		}()
 	}
@@ -372,35 +412,24 @@ func (e *Engine) runFiles(files []string, ruleNames []string) []lintResult {
 	return results
 }
 
-func (e *Engine) lintFile(l *linter.Linter, elements []configElement, file string, ruleFilter func(string, int) bool, fileScanned func()) lintResult {
+func (e *Engine) lintFile(l *linter.Linter, configs *configArray, file string, ruleFilter func(string, int) bool, fileScanned func()) lintResult {
 	result := lintResult{file: file}
 	kind := e.fileKind(file)
-	if kind == kindOther {
-		fileScanned()
-		return result
-	}
 	content, err := os.ReadFile(file)
 	if err != nil {
 		result.err = err
 		return result
 	}
 	result.source = string(content)
-	config, ok, err := e.fileConfig(elements, file, kind, ruleFilter)
+	config, ok, err := e.fileConfig(configs, file, kind, ruleFilter)
 	if err != nil {
 		result.err = err
 		return result
 	}
-	if !ok && (kind == kindHTML || kind == kindCSS) {
-		// Only the SLDS elements configure HTML and CSS files; without
-		// them, ESLint's isPathIgnored leaves the files out of the files
-		// to scan.
-		fileScanned()
-		return result
-	}
 	if !ok {
-		// ESLint warns about a file that no configuration element with
-		// file patterns matches.
-		result.messages = []linter.Message{{Severity: 1, Message: "File ignored because no matching configuration was supplied."}}
+		// The files to scan are the files the configuration array
+		// configures.
+		fileScanned()
 		return result
 	}
 	if kind == kindTypeScript && !e.config.DisableTypeScriptBaseConfig {

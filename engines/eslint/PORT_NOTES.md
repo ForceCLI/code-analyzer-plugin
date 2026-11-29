@@ -14,14 +14,15 @@ path analysis of `codepath/`. Rules are ported one by one (`rules/`).
 | `plugin.ts` | `plugin.go` | Ported, without the ESLint v8 delegate engine |
 | `config.ts` | `config.go` | Ported: fields, defaults, validation, descriptions |
 | `messages.ts` | `messages.go` | Ported, plus the messages of this port at the end |
-| `user-config-info.ts` | `user_config_info.go` | Ported, except one warning (see below) |
+| `user-config-info.ts` | `user_config_info.go` | Ported, except one warning (see User ESLint Configuration Files) |
+| `eslint-wrapper.ts` (`loadUserConfigFile`, `resolvePluginsFor`, `wrapESLintError`) | `flatconfig/`, `user_config.go`, `config_array.go` | Evaluated without running the file (see User ESLint Configuration Files) |
 | `workspace.ts` | `workspace.go` | Ported, with ESLint's default ignore patterns |
 | `base-config.ts` | `base_config.go` | Ported for rule selection: which rules each configuration element turns on for which files. Parser settings are left out. |
 | `eslint-context.ts` | `engine.go` (`eslintContext`) | Ported, with `calculateRulesForFile` in place of `ESLint.calculateConfigForFile` |
 | `engine.ts` | `engine.go`, `run.go` | Ported: `describeRules`, `runRules`, `toViolations`, fixes and suggestions |
 | `rule-mappings/*.ts` | `catalog.json` | Extracted with the rule metadata |
 | `run-eslint-worker-task.ts` | `run.go` | Ported: rule filter, progress from 30% to 95% per file |
-| `eslint-wrapper.ts`, `worker-task.ts`, `utils.ts` | - | Not ported: they configure ESLint and its worker thread |
+| `worker-task.ts`, `utils.ts`, the rest of `eslint-wrapper.ts` | - | Not ported: they configure ESLint and its worker thread |
 
 ESLint itself, in `linter/`:
 
@@ -56,27 +57,219 @@ their `files` list is empty.
 
 ## User ESLint Configuration Files
 
-Upstream applies a user ESLint configuration file given in
-`eslint_config_file`, or found by `auto_discover_eslint_config`, by loading
-it in Node.js. Flat configuration files are JavaScript modules, and every
-configuration file can name plugins, which are npm packages. Legacy eslintrc
-configuration files and `.eslintignore` files make upstream delegate to its
-ESLint v8 engine, which has its own rule set (390 rules).
+### What Upstream Does
 
-This port reports an error from `DescribeRules` and `RunRules` whenever a
-user configuration file or legacy ignore file applies
-(`UserConfigFileNotSupported`, `LegacyIgnoreFileNotSupported`). The message
-names the file and says which field to remove, or to turn off
-auto-discovery, to analyze with the base configuration only. Code analyzer
-then reports the eslint engine as failed, with its instructions to disable
-the engine, and runs the other engines.
+`user-config-info.ts` decides which file applies: `eslint_config_file`,
+or with `auto_discover_eslint_config` the first of `eslint.config.js`,
+`eslint.config.cjs`, `eslint.config.mjs` and the legacy eslintrc names in
+the workspace root, the config root or the current folder. A flat
+configuration file must end in `.js`, `.cjs` or `.mjs` (`config.ts`
+rejects the TypeScript names), and every flat configuration file is
+executable: one that auto-discovery finds is not applied, with the
+`SkippedAutoDiscoveredExecutableConfigFile` warning, and analysis uses the
+base configuration. An explicit file gives the
+`ExplicitExecutableConfigFileWillExecute` warning and is applied. Legacy
+eslintrc files and `.eslintignore` files without a flat file make
+upstream delegate to its ESLint v8 engine; with a flat file, an
+`.eslintignore` that applies gives `IgnoringLegacyIgnoreFile` and is not
+used. `describeRules` logs `ApplyingFlatConfigFile` at debug level.
 
-The reason for an error instead of a warning: a user who sets
-`eslint_config_file` expects the rules it turns off to stay off, its
-options to apply and its plugins' rules to be selectable. Analyzing with the
-base configuration would report violations the user's configuration
-suppresses and would leave out rules it adds, and a warning in the log is
-easy to miss in a CI run. The error stops the eslint engine only.
+`eslint-wrapper.ts` loads the file with `import()`: the value is the
+default export, or the module namespace object when there is none
+(`pluginModule.default ?? pluginModule`), and an array is the list of
+configuration objects while any other value is one object. Node.js
+resolves the file's imports from the file's folder, so packages come from
+the project's `node_modules`, not from the packages that upstream
+bundles. `resolvePluginsFor` then gives each plugin namespace the plugin
+with the highest version among the base configuration and the user's
+objects. ESLint gets the base configuration as `baseConfig`, the user's
+objects as `overrideConfig`, `overrideConfigFile: true` and the base
+directory as `cwd`.
+
+ESLint 9.39.5 builds one configuration array: its default configuration
+(the core rules plugin, `**/node_modules/` and `.git/` as global ignores,
+and `**/*.js`, `**/*.mjs` and `**/*.cjs` as linted files), the base
+configuration, then the user's objects. For each file,
+`@eslint/config-array` 0.21.2's `getConfigWithStatus`:
+
+- gives no configuration to a file outside the base directory, in a
+  folder that a global ignore pattern matches (a pattern ending in `/`
+  matches folders; a file in an ignored folder cannot be unignored), or
+  that the global ignores match (objects whose only key besides `name`
+  and `basePath` is `ignores`; `!` patterns unignore earlier matches);
+- applies an object without `files` to every file (one with `ignores`
+  except the files they match), and one with `files` to the files a
+  pattern matches (an array entry needs every pattern of it) and its
+  `ignores` do not; patterns are minimatch patterns with `dot: true`,
+  relative to the base directory, with a leading `./` removed;
+- gives no configuration when no object with a `files` pattern that is
+  not universal (`*`, `!...`, or ending in `/*` or `/**`) matches the
+  file;
+- merges the objects that apply in order: a later `rules` entry replaces
+  an earlier one, except that an entry with only a severity keeps the
+  earlier options; `settings` and `languageOptions` merge deeply; a later
+  `linterOptions` value replaces an earlier one; a plugin namespace
+  defined twice with different objects is an error;
+- validates each object as it merges it (unknown keys, eslintrc keys,
+  severities other than `"off"`, `"warn"`, `"error"`, 0, 1 and 2) and
+  then the merged result (`lib/config/config.js`): the language options
+  of the file's language (for JavaScript and HTML files, `globals`
+  names and values and no unknown keys; CSS files use @eslint/css, which
+  accepts them), and for every rule that is not off, that its plugin is
+  in the merged configuration, that the plugin has the rule (with
+  ESLint's "Could not find ...", "Did you mean ...?" and "was removed and
+  replaced by" messages) and that its options pass the rule's schema.
+  Rules that are off are not checked, so `'no-conditional-expect': 'off'`
+  in NebulaLogger's file (a jest rule named without its `jest/` prefix,
+  which ESLint 9 does not have) has no effect.
+
+`isPathIgnored` is true for a file without a configuration, so such
+files are not scanned. `describeRules` describes the rules whose highest
+severity over the files is not off and that have metadata and are not
+deprecated; a user's `warn` makes a rule that is not in the rule
+mappings Info. An exception of the configuration lookup becomes
+`ESLintThrewExceptionWithUnknownMessage` after `wrapESLintError` first
+looks up `dummy.js` with the user's objects alone: when that throws, its
+error is reported for `ESLint.calculateConfigForFile`, otherwise the
+original error for `ESLint.calculateConfigForFile("<file>")`. An
+exception of loading the file (a missing package, a ReferenceError) is
+the engine error as Node.js gives it.
+
+### What the Port Does
+
+`flatconfig` evaluates the file without running it. It parses it with
+skyfire as an ES module (`.mjs`; `.js` in a package whose nearest
+`package.json` sets `"type": "module"`, or without a type when the file
+only parses as a module) or as CommonJS, and interprets:
+
+- `export default <expression>`, `module.exports = <expression>` and
+  `module["exports"] = ...`, directives, and top-level `const`, `let` and
+  `var` bindings, with object destructuring of names;
+- strings, numbers (also negated), booleans, `null`, `undefined`,
+  `void <literal>`, template literals without substitutions, arrays,
+  objects (computed keys, shorthand properties), spreads of arrays into
+  arrays and arguments and of objects into objects, member access
+  (also optional chaining) on objects and arrays (indices, `length`);
+- imports (`import x from`, `import {a} from`, `require`) of the packages
+  below, found in `node_modules` folders as Node.js finds them, from the
+  file's real folder upward (for `require` also `NODE_PATH`,
+  `~/.node_modules` and `~/.node_libraries`):
+  - `globals`, any version whose main module only exports `globals.json`:
+    its data is read from the installed package;
+  - `@eslint/js` 9.39.5: `configs.recommended` and `configs.all` (from
+    the catalog), and the module as a plugin;
+  - `eslint/config` of ESLint 9.39.5 with `@eslint/config-helpers` 0.4.2:
+    `defineConfig` (with `extends` of objects, arrays and `"js/<config>"`
+    strings of a registered @eslint/js) and `globalIgnores`, ported from
+    config-helpers;
+  - the plugins of the base configuration at the versions upstream
+    bundles (`@lwc/eslint-plugin-lwc` 3.5.0, `@lwc/eslint-plugin-lwc-platform`
+    6.3.0, `@salesforce/eslint-plugin-lightning` 2.0.0,
+    `@salesforce-ux/eslint-plugin-slds` 1.2.1,
+    `@typescript-eslint/eslint-plugin` 8.68.0, `eslint-plugin-import`
+    2.32.0, `eslint-plugin-jest` 29.16.0, `eslint-plugin-jsx-a11y` 6.10.2,
+    `eslint-plugin-react` 7.37.5, `eslint-plugin-react-hooks` 7.1.1), as
+    values of `plugins` under the namespace the base configuration uses.
+    Upstream then uses its own copy for that namespace, which has the
+    rules the port has.
+
+Any other construct is an `UnsupportedError` that names it with its line
+and column: calls of other functions, operators, conditionals,
+functions, classes, statements other than the ones above, identifiers the
+file does not declare (`process`, `__dirname`), regular expressions,
+template literals with substitutions, mutations, named exports, dynamic
+imports, local files, Node.js modules, other packages, other versions of
+the packages above, other subpaths, namespace imports, named imports of
+CommonJS packages, properties of plugins other than @eslint/js's
+`configs` and `meta`, and `extends` strings of other plugins. Errors that
+Node.js gives as well have Node.js's message: a missing package (`Cannot
+find package '<name>' imported from <file>` for an ES module, `Cannot find
+module '<specifier>'\nRequire stack:\n- <file>` for CommonJS),
+`module`, `require` or `exports` in an ES module (`... is not defined in
+ES module scope`), a binding read before its declaration, a property of
+`undefined` or `null`, and the TypeErrors of `defineConfig` and
+`globalIgnores`. Nothing in the file or in a package runs.
+
+`user_config.go` converts the value as FlatConfigArray normalizes it
+(the errors of nested arrays, `null`, non-objects and invalid `files` and
+`ignores`, with ESLint's "at user-defined index N"), and keeps the
+validation errors of each object for the lookup of a file it applies to.
+These keys are applied: `name`, `files`, `ignores`, `rules`, `settings`,
+`linterOptions` (`noInlineConfig`, `reportUnusedDisableDirectives`,
+`reportUnusedInlineConfigs`), `languageOptions.globals` and `plugins`
+(the packages above). `basePath`, `language`, `processor` and the
+language options `ecmaVersion`, `sourceType`, `parser`, `parserOptions`,
+`tolerant` and `customSyntax` are rejected, since they change parsing or
+the language; rule options and settings that hold a function, a plugin
+or `undefined` are rejected too.
+
+`config_array.go` ports the lookup above (`configArray.configFor`, which
+`calculateRulesForFile` and the files to scan use) over ESLint's default
+elements, the base elements and the user's objects. Patterns are matched
+with `rules/minimatch` with `dot: true`. The rule check knows the rules of
+the catalog and the 86 deprecated core rules that the catalog does not
+describe (`core_rules.go`, with `conf/replacements.json`); a rule that is
+on and belongs to a base plugin but is not in the catalog is rejected,
+since the port neither knows whether upstream's plugin has it nor has its
+metadata, and so are options for a deprecated core rule outside the
+catalog, whose schema the port does not have. Rules the user's file
+turns on that have no Go implementation are described and selected as
+other rules that are not ported (`RulesNotPorted`). The user's options
+are validated for every rule that is on, as the base configuration's are
+for the rules that run; settings are merged into the base settings, the
+user's globals are added to the base globals, and the linter options
+replace the base configuration's. A file of the `other` extensions that a
+user's object configures is linted with ESLint's JavaScript defaults
+(espree, the latest ecmaVersion, sourceType `module`, `commonjs` for
+`.cjs`).
+
+The engine error for a construct the port does not apply is
+`UserConfigFileNotSupported`, which names the construct and its place and
+says which field to remove (or to turn off auto-discovery) to analyze
+with the base configuration only. Legacy configuration files and legacy
+ignore files without a flat file keep their errors
+(`LegacyConfigFileNotSupported`, `LegacyIgnoreFileNotSupported`).
+
+### Parity
+
+Compared with `sf code-analyzer` 5.16.0 (`rules`, `rules --view
+detail`, `config`, `run` in table, detail and threshold views, and the
+JSON, CSV and SARIF results files), apart from the
+`ExplicitExecutableConfigFileWillExecute` warning and its blank line, the
+stack trace and ESLint options of configuration errors, and the
+violations of the typescript-eslint rules that need type information:
+
+- NebulaLogger with its `code-analyzer.yml` (`eslint_config_file:
+  eslint.config.mjs`, `disable_javascript_base_config: true`,
+  `disable_typescript_base_config: true`): `-r eslint -w .` gives the
+  same 206 rules (217 without a workspace) and the same 68 violations, with the same JSON, CSV and SARIF
+  files; `-r cpd` and the default selection give the same eslint output
+  and the same 68 eslint violations (the differences of those runs are
+  in the cpd and pmd engines).
+- The 15 cases of `testdata/userFlatConfigs/sf_results.json` on the
+  workspaces of `testdata/userFlatConfigs` (sf ran on copies whose
+  `node_modules` link `@eslint/js`, `eslint` and `@lwc/eslint-plugin-lwc`
+  to the packages upstream installs): files and ignores, global ignores
+  with negated patterns, universal patterns, severity overrides (strings,
+  numbers, arrays with options), rules from `@eslint/js` configurations
+  through `defineConfig` and `extends`, `globals`, a plugin of the base
+  configuration, rules that are off by default, the
+  `disable_javascript_base_config` and `disable_lwc_base_config`
+  combinations, settings, `linterOptions` and `languageOptions.globals`,
+  rules turned off that ESLint does not have, and auto-discovery. Rules
+  and violations are equal; the five cases in which upstream fails (an
+  unknown rule that is on, a plugin missing for some files, invalid
+  options, an invalid severity) give the same error up to the stack
+  trace. The case with `process.env` is rejected by the port, where
+  upstream applies the file.
+- The other flat configuration files of the corpus fail upstream as in
+  the port, with the same message: lwc-recipes, dreamhouse-lwc and
+  ebikes-lwc (`Cannot find module 'eslint/config'`, no `node_modules`),
+  lwc (`Cannot find package '@lwc/eslint-plugin-lwc-internal'`) and
+  salesforcedx-vscode's project templates (`Cannot find module
+  '@salesforce/eslint-config-lwc'`). salesforcedx-vscode's own file,
+  whose packages are installed, is rejected by the port
+  (`@typescript-eslint/eslint-plugin` 8.72.0); upstream runs it.
 
 Unchanged from upstream:
 
@@ -90,9 +283,29 @@ Unchanged from upstream:
 - A configuration file found while `auto_discover_eslint_config` is false
   gives upstream's `UnusedESLintConfigFile` information message.
 
-Left out: upstream's `ExplicitExecutableConfigFileWillExecute` warning,
-which says that the top-level code of an explicitly configured executable
-file will run. This port never runs it.
+Differences:
+
+- Upstream's `ExplicitExecutableConfigFileWillExecute` warning, which
+  says that the top-level code of an explicitly configured executable
+  file will run, is left out, since this port never runs it. sf prints
+  the warning on stderr and one more blank line on stdout.
+- Configuration errors are reproduced without the stack trace and the
+  dump of the ESLint options, as other ESLint exceptions are.
+- The "Did you mean" suggestion of an unknown rule looks for the rule in
+  the rules of the catalog, and the plugins of the merged configuration
+  are checked in sorted order after the core rules; ESLint checks every
+  rule of each plugin in the order the configuration adds them. When
+  several rules fail the check, the port reports the first in the order
+  the user's objects name them.
+- `@eslint/config-array` matches with minimatch 3.1.5; `rules/minimatch`
+  ports minimatch 9, which differs from it for POSIX classes and `.` and
+  `..` segments.
+- Syntax errors of the file have skyfire's message. Node.js's warning
+  about a `.js` file with ES module syntax in a package without a
+  `"type"` (`MODULE_TYPELESS_PACKAGE_JSON`), which Node.js prints itself,
+  is not printed, and `require` does not search `$PREFIX/lib/node`.
+- The debug message `ConfigResolutionReplacedPlugin` of
+  `resolvePluginsFor` is not logged.
 
 ## Running Rules
 
@@ -654,8 +867,12 @@ Transcribed from upstream `test/`:
 - `plugin.test.ts`: all cases (`plugin_test.go`).
 - `engine.test.ts`: getName, every `describeRules` case, getEngineVersion,
   the describe progress events, the React hooks and Fixable tag cases
-  (`engine_test.go`). Cases that apply a user configuration file expect
-  this port's error.
+  (`engine_test.go`). The cases with workspaceWithFlatConfigCjs,
+  workspaceWithFlatConfigMjs and the configuration that ignores files
+  apply the file; workspaceWithFlatConfigJs/eslint.config.js requires
+  `eslint/config`, which the test data does not have, and expects Node.js's
+  "Cannot find module" error; the invalid file expects upstream's error;
+  legacy files expect this port's error.
 - `user-config-info.test.ts`: all cases, as a table
   (`user_config_info_test.go`); the `ExplicitExecutableConfigFileWillExecute`
   cases expect no warning.
@@ -674,6 +891,13 @@ Parity tests:
 - `TestDescribeRules_matches_the_sf_rule_listing`: the 540 rules of
   `sf code-analyzer rules -r eslint -f sf_rules_eslint.json` of code
   analyzer 5.16.0, field by field and in order.
+- `TestUserFlatConfigs_match_code_analyzer`: the rules and violations of
+  `sf code-analyzer rules` and `run -r eslint` on the workspaces of
+  `testdata/userFlatConfigs` with the configurations of
+  `testdata/userFlatConfigs/sf_results.json` (see Parity below).
+- `config_array_test.go` and `flatconfig/eval_test.go`: the lookup, the
+  merge and ESLint's errors, and each supported and rejected construct of
+  the evaluator.
 - `TestDescribeRules_matches_the_sf_rule_listing_of_a_workspace`: the 327
   rules of the same command with `-w ws -c code-analyzer.yml` in
   `testdata/sfProject`.
@@ -687,14 +911,15 @@ ESLint configuration file expect this port's error:
 
 - `engine.test.ts`, the 28 cases of "Typical tests for the runRules
   method", the run events and "Tests for fixes and suggestions in
-  runRules": 27 pass (4 of them expect the user configuration error:
-  custom plugin rules, custom rules for other extensions, a
-  configuration with ignores, a legacy ignore file), including the
+  runRules": 27 pass (3 of them expect this port's error: custom plugin
+  rules and custom rules for other extensions, whose file requires a
+  plugin of the workspace, and a legacy ignore file), including the
   defaults case, with its dummy1.html violation, and the HTML-only case;
   the case of a workspace
   whose configuration installs other versions of the base plugins is not
   transcribed: it unzips a 20 MB workspace with node_modules and applies
-  its eslint.config.mjs, which gives the user configuration error. The
+  its eslint.config.mjs, whose plugins are other versions of the base
+  plugins, which gives this port's error. The
   unparsable file case passes except for Babel's message, whose
   assertion is a pending test of its own (skyfire's parsing error
   messages differ). The two includeFixes false cases are one test, since
@@ -704,8 +929,9 @@ ESLint configuration file expect this port's error:
   JavaScript and TypeScript assertions are also a test of their own. The legacy
   configuration case expects the user configuration error. The
   auto-discovered malicious configuration is not executed, with
-  upstream's warning; the explicit one is not executed either and gives
-  the user configuration error, where upstream executes it.
+  upstream's warning; the explicit one is not executed either: its
+  `require('node:fs')` gives this port's error, where upstream executes
+  it.
 - `parser-selection.test.ts`, 33 cases: all pass. Upstream looks for
   "Parsing error" in violation messages, which never holds one; the tests
   also check that no error event is emitted.
@@ -898,8 +1124,10 @@ installed `@salesforce-ux/eslint-plugin-slds` 1.2.1 (`build/`).
 
 ## Differences From Upstream
 
-- User configuration files and legacy ignore files give an error (see
-  above).
+- User flat configuration files are evaluated without running them; a
+  construct outside the supported subset, legacy configuration files and
+  legacy ignore files give an error (see User ESLint Configuration
+  Files).
 - Errors that ESLint throws are reproduced without the stack trace and the
   dump of the ESLint options.
 - Only ported rules run (see Running Rules).

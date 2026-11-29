@@ -136,7 +136,7 @@ func TestEndToEnd_with_a_legacy_eslint_config_file_errors(t *testing.T) {
 	t.Chdir(folder)
 	file := filepath.Join(folder, ".eslintrc.json")
 	_, _, err := endToEndRun(t, engineapi.ObjectOf("eslint_config_file", file), folder)
-	expectError(t, err, getMessage("UserConfigFileNotSupported", file, getMessage("RemoveConfigFieldToUseBaseConfig", "eslint_config_file")))
+	expectError(t, err, getMessage("LegacyConfigFileNotSupported", file, getMessage("RemoveConfigFieldToUseBaseConfig", "eslint_config_file")))
 }
 
 func sentinelPath(t *testing.T) string {
@@ -161,14 +161,16 @@ func TestEndToEnd_an_auto_discovered_malicious_executable_config_is_not_executed
 }
 
 // Upstream executes an executable configuration file set in
-// eslint_config_file, with a warning. This port never executes it and
-// reports that it cannot apply the file.
+// eslint_config_file, with a warning. This port never executes it: it
+// evaluates the file, and the import of node:fs is a construct it does
+// not support.
 func TestEndToEnd_an_explicit_executable_config_is_not_executed_and_errors(t *testing.T) {
 	folder := testDataPath(t, "workspaceWithMaliciousFlatConfig")
 	file := filepath.Join(folder, "eslint.config.cjs")
 	sentinel := sentinelPath(t)
 	_, _, err := endToEndRun(t, engineapi.ObjectOf("eslint_config_file", file), folder)
-	expectError(t, err, getMessage("UserConfigFileNotSupported", file, getMessage("RemoveConfigFieldToUseBaseConfig", "eslint_config_file")))
+	expectError(t, err, getMessage("UserConfigFileNotSupported", file, "the Node.js module 'fs' at line 5, column 12",
+		getMessage("RemoveConfigFieldToUseBaseConfig", "eslint_config_file")))
 	if _, err := os.Stat(sentinel); err == nil {
 		t.Error("the sentinel file exists")
 	}

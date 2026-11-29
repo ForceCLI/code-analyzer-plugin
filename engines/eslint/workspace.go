@@ -26,42 +26,6 @@ func newESLintWorkspace(workspace *engineapi.Workspace, configRoot string, exts 
 	return &unspecifiedWorkspace{configRoot: configRoot, exts: exts, eslintConfigFile: eslintConfigFile}
 }
 
-// filesToScan returns the relevant files of the workspace that ESLint does
-// not ignore.
-func filesToScan(w eslintWorkspace) ([]string, error) {
-	files, err := w.preIgnoredFilesToScan()
-	if err != nil {
-		return nil, err
-	}
-	baseDirectory, err := w.BaseDirectory()
-	if err != nil {
-		return nil, err
-	}
-	var result []string
-	for _, file := range files {
-		if !isPathIgnored(baseDirectory, file) {
-			result = append(result, file)
-		}
-	}
-	return result, nil
-}
-
-// isPathIgnored applies the default ignore patterns of ESLint 9,
-// "**/node_modules/" and ".git/", to a file, relative to the base
-// directory.  ESLint also ignores files outside the base directory.  The
-// base configurations add no ignore patterns.
-func isPathIgnored(baseDirectory, file string) bool {
-	relative, err := filepath.Rel(baseDirectory, file)
-	if err != nil || relative == ".." || strings.HasPrefix(relative, ".."+string(filepath.Separator)) {
-		return true
-	}
-	folders := strings.Split(filepath.ToSlash(filepath.Dir(relative)), "/")
-	if len(folders) > 0 && folders[0] == ".git" {
-		return true
-	}
-	return slices.Contains(folders, "node_modules")
-}
-
 type specifiedWorkspace struct {
 	workspace        *engineapi.Workspace
 	configRoot       string

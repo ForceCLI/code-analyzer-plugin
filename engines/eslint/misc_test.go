@@ -76,8 +76,9 @@ func TestConfigFileWarningMessages_contain_the_file(t *testing.T) {
 	}
 }
 
-func TestIsPathIgnored_applies_the_default_ignore_patterns_of_ESLint(t *testing.T) {
+func TestConfigArray_applies_the_default_ignore_patterns_of_ESLint(t *testing.T) {
 	base := filepath.FromSlash("/project")
+	configs := newConfigArray(base, createBaseConfigArray(DefaultConfig()), nil)
 	for _, c := range []struct {
 		file string
 		want bool
@@ -91,8 +92,8 @@ func TestIsPathIgnored_applies_the_default_ignore_patterns_of_ESLint(t *testing.
 		{"/project/src/.git/a.js", false},
 		{"/other/a.js", true},
 	} {
-		if got := isPathIgnored(base, filepath.FromSlash(c.file)); got != c.want {
-			t.Errorf("isPathIgnored(%s) = %v, want %v", c.file, got, c.want)
+		if got := configs.status(filepath.FromSlash(c.file)) != statusMatched; got != c.want {
+			t.Errorf("ignored(%s) = %v, want %v", c.file, got, c.want)
 		}
 	}
 }

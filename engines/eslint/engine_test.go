@@ -2,7 +2,7 @@ package eslint
 
 // Tests transcribed from test/engine.test.ts of the upstream engine: the
 // tests of getName, describeRules, getEngineVersion, the events of
-// describeRules and the Fixable tag.  Upstream tests that apply a user
+// describeRules and the Fixable tag.  Upstream tests that apply a legacy
 // ESLint configuration file expect here the error this port reports for
 // those files.  The tests of runRules are in engine_run_test.go.
 
@@ -75,33 +75,93 @@ func TestDescribeRules_with_no_customizations_returns_the_default_rules(t *testi
 	})
 }
 
+// withoutRule returns the descriptions without the named rule.
+func withoutRule(descriptions []engineapi.RuleDescription, name string) []engineapi.RuleDescription {
+	return filterDescriptions(descriptions, func(d engineapi.RuleDescription) bool { return d.Name != name })
+}
+
 // The other two scenarios of upstream's testScenarios apply an
-// eslint_config_file.  This port reports that it cannot.
-func TestDescribeRules_with_an_explicit_eslint_config_file_errors(t *testing.T) {
-	for _, file := range []string{
-		testDataPath(t, "workspaceWithFlatConfigCjs", "eslint.config.cjs"),
-		testDataPath(t, "workspaceWithFlatConfigJs", "eslint.config.js"),
-		testDataPath(t, "workspaceWithFlatConfigJs", "a-config-file-that-uses-ignores.js"),
-		testDataPath(t, "workspaceWithFlatConfigMjs", "eslint.config.mjs"),
-		testDataPath(t, "workspaceWithInvalidFlatConfig", "eslint.invalid.config.js"),
-		testDataPath(t, "workspaceWithLegacyConfigJson", ".eslintrc.json"),
+// eslint_config_file: the configuration that modifies existing rules
+// turns no-useless-escape off, which removes it.
+func TestDescribeRules_with_an_explicit_flat_config_file_applies_it(t *testing.T) {
+	g := loadGoldfiles(t)
+	modified := withoutRule(g.defaults, "no-useless-escape")
+	for _, c := range []struct {
+		file string
+		want []engineapi.RuleDescription
+	}{
+		{testDataPath(t, "workspaceWithFlatConfigCjs", "eslint.config.cjs"), modified},
+		{testDataPath(t, "workspaceWithFlatConfigMjs", "eslint.config.mjs"), modified},
+		// No JavaScript files after the ignores means no JavaScript rules,
+		// and the React rules apply to the TypeScript file.
+		{testDataPath(t, "workspaceWithFlatConfigJs", "a-config-file-that-uses-ignores.js"), makeUniqueAndSorted(g.ts, g.slds, g.react, g.reactA11y)},
 	} {
 		for _, autoDiscover := range []bool{false, true} {
 			config := defaultConfigForTesting(t)
-			config.ESLintConfigFile = file
+			config.ESLintConfigFile = c.file
 			config.AutoDiscoverESLintConfig = autoDiscover
 			engine := createEngineFromPlugin(t, config)
 			events := collectEvents(engine)
-			_, err := engine.DescribeRules(context.Background(), describeOptions(t, newWorkspace(filepath.Dir(file))))
-			expectError(t, err, getMessage("UserConfigFileNotSupported", file,
-				getMessage("RemoveConfigFieldToUseBaseConfig", "eslint_config_file")))
-			if warnings := events.logEvents(engineapi.LogLevelWarn); len(warnings) != 0 {
-				t.Errorf("%s: warnings %v", file, warnings)
+			expectDescriptions(t, describe(t, engine, newWorkspace(filepath.Dir(c.file))), c.want)
+			if !events.hasLog(engineapi.LogLevelDebug, getMessage("ApplyingFlatConfigFile", c.file)) {
+				t.Errorf("%s: debug logs: %s", c.file, events.logMessages(engineapi.LogLevelDebug))
 			}
-			_, err = engine.RunRules(context.Background(), []string{"no-unused-vars"}, runOptions(t, newWorkspace(filepath.Dir(file))))
-			expectError(t, err, getMessage("UserConfigFileNotSupported", file,
-				getMessage("RemoveConfigFieldToUseBaseConfig", "eslint_config_file")))
+			if warnings := events.logEvents(engineapi.LogLevelWarn); len(warnings) != 0 && !autoDiscover {
+				t.Errorf("%s: warnings %v", c.file, warnings)
+			}
 		}
+	}
+}
+
+// Upstream loads workspaceWithFlatConfigJs/eslint.config.js with the
+// eslint package of its repository; the test data has no node_modules
+// folder, so Node.js's error is the engine error.
+func TestDescribeRules_with_a_flat_config_file_that_requires_a_missing_package_errors(t *testing.T) {
+	file := testDataPath(t, "workspaceWithFlatConfigJs", "eslint.config.js")
+	config := defaultConfigForTesting(t)
+	config.ESLintConfigFile = file
+	engine := createEngineFromPlugin(t, config)
+	_, err := engine.DescribeRules(context.Background(), describeOptions(t, newWorkspace(filepath.Dir(file))))
+	expectError(t, err, "Cannot find module 'eslint/config'\nRequire stack:\n- "+file)
+	_, err = engine.RunRules(context.Background(), []string{"no-unused-vars"}, runOptions(t, newWorkspace(filepath.Dir(file))))
+	expectError(t, err, "Cannot find module 'eslint/config'\nRequire stack:\n- "+file)
+}
+
+func TestDescribeRules_with_an_invalid_flat_config_file_errors(t *testing.T) {
+	config := defaultConfigForTesting(t)
+	config.ESLintConfigFile = testDataPath(t, "workspaceWithInvalidFlatConfig", "eslint.invalid.config.js")
+	engine := createEngineFromPlugin(t, config)
+	_, err := engine.DescribeRules(context.Background(), describeOptions(t, nil))
+	expectError(t, err, "The eslint engine encountered an unexpected error thrown from 'ESLint.calculateConfigForFile':\n"+
+		"  | TypeError: Config (unnamed): Unexpected non-object config at user-defined index 0.")
+}
+
+// Upstream delegates to its ESLint v8 engine for a legacy configuration
+// file. This port reports that it cannot.
+func TestDescribeRules_with_an_explicit_legacy_config_file_errors(t *testing.T) {
+	file := testDataPath(t, "workspaceWithLegacyConfigJson", ".eslintrc.json")
+	config := defaultConfigForTesting(t)
+	config.ESLintConfigFile = file
+	engine := createEngineFromPlugin(t, config)
+	_, err := engine.DescribeRules(context.Background(), describeOptions(t, newWorkspace(filepath.Dir(file))))
+	expectError(t, err, getMessage("LegacyConfigFileNotSupported", file, getMessage("RemoveConfigFieldToUseBaseConfig", "eslint_config_file")))
+	_, err = engine.RunRules(context.Background(), []string{"no-unused-vars"}, runOptions(t, newWorkspace(filepath.Dir(file))))
+	expectError(t, err, getMessage("LegacyConfigFileNotSupported", file, getMessage("RemoveConfigFieldToUseBaseConfig", "eslint_config_file")))
+}
+
+func TestDescribeRules_with_a_flat_config_file_and_an_auto_discovered_eslintignore_warns_that_it_ignores_it(t *testing.T) {
+	g := loadGoldfiles(t)
+	file := testDataPath(t, "workspaceWithFlatConfigCjs", "eslint.config.cjs")
+	ignoreFolder := testDataPath(t, "workspaceWithLegacyIgnoreFile")
+	t.Chdir(ignoreFolder)
+	config := defaultConfigForTesting(t)
+	config.AutoDiscoverESLintConfig = true
+	config.ESLintConfigFile = file
+	engine := createEngineFromPlugin(t, config)
+	events := collectEvents(engine)
+	expectDescriptions(t, describe(t, engine, newWorkspace(ignoreFolder)), withoutRule(g.defaults, "no-useless-escape"))
+	if !events.hasLog(engineapi.LogLevelWarn, getMessage("IgnoringLegacyIgnoreFile", filepath.Join(ignoreFolder, ".eslintignore"))) {
+		t.Errorf("warnings: %s", events.logMessages(engineapi.LogLevelWarn))
 	}
 }
 
@@ -246,7 +306,7 @@ func TestDescribeRules_with_an_auto_discovered_legacy_config_errors(t *testing.T
 	engine := createEngineFromPlugin(t, config)
 	events := collectEvents(engine)
 	_, err := engine.DescribeRules(context.Background(), describeOptions(t, nil))
-	expectError(t, err, getMessage("UserConfigFileNotSupported", filepath.Join(folder, ".eslintrc.json"),
+	expectError(t, err, getMessage("LegacyConfigFileNotSupported", filepath.Join(folder, ".eslintrc.json"),
 		getMessage("TurnOffAutoDiscoveryToUseBaseConfig")))
 	if warnings := events.logEvents(engineapi.LogLevelWarn); len(warnings) != 0 {
 		t.Errorf("warnings %v", warnings)
