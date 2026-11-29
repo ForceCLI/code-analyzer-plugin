@@ -4,10 +4,12 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strings"
 	"sync"
 	"time"
+	"unicode/utf8"
 
 	"github.com/bmatcuk/doublestar/v4"
 )
@@ -41,6 +43,9 @@ type Workspace struct {
 	rootExists         bool
 	cachedIgnoreGlobs  []ignoreGlob
 	ignoreGlobsCompile bool
+	// explicitFolders holds, for folders that are exclude candidates,
+	// whether the folder or an enclosing candidate was given explicitly.
+	explicitFolders map[string]bool
 }
 
 // NewWorkspace creates a workspace.  The paths must be absolute and
@@ -123,7 +128,7 @@ func (w *Workspace) WorkspaceFiles() ([]string, error) {
 
 func (w *Workspace) workspaceFilesLocked() ([]string, error) {
 	if w.cachedWorkspace == nil {
-		all, err := ExpandToListAllFiles(w.rawFilesLocked())
+		all, err := expandFiles(w.rawFilesLocked(), w.folderIsLeftOut)
 		if err != nil {
 			return nil, err
 		}
@@ -158,7 +163,7 @@ func (w *Workspace) TargetedFiles() ([]string, error) {
 				}
 			}
 		} else {
-			all, err := ExpandToListAllFiles(targets)
+			all, err := expandFiles(targets, w.folderIsLeftOut)
 			if err != nil {
 				return nil, err
 			}
@@ -171,6 +176,32 @@ func (w *Workspace) TargetedFiles() ([]string, error) {
 		w.cachedTargeted = files
 	}
 	return w.cachedTargeted, nil
+}
+
+// folderIsLeftOut reports whether every file in the folder is excluded from
+// the workspace, so that listing the files does not need to enter it: the
+// folder is a node_modules folder or a dot folder, or lies in one, and no
+// workspace path or target is the folder, an enclosing excluded folder, or
+// inside the folder.  Upstream lists these files and then leaves them out,
+// so a broken symbolic link in such a folder fails upstream's listing and
+// not this one.  The caller holds w.mu.
+func (w *Workspace) folderIsLeftOut(folder string) bool {
+	// A file directly in the folder is excluded exactly when every file in
+	// the folder is: the folder's own part of the path decides, and the
+	// name "x" matches no excluded file name.
+	probe := filepath.Join(folder, "x")
+	if !w.shouldExcludeFromWorkspace(probe) {
+		return false
+	}
+	inside := folder + string(filepath.Separator)
+	for _, paths := range [][]string{w.rawFiles, w.rawTargets} {
+		for _, p := range paths {
+			if strings.HasPrefix(p, inside) {
+				return false
+			}
+		}
+	}
+	return true
 }
 
 func (w *Workspace) shouldExcludeFromWorkspace(path string) bool {
@@ -268,10 +299,20 @@ func (w *Workspace) excludeCandidateWasExplicitlyProvided(path string) bool {
 		return true
 	}
 	parent := filepath.Dir(path)
-	if parent != path && w.isExcludeCandidate(parent) {
-		return w.excludeCandidateWasExplicitlyProvided(parent)
+	if parent == path || !w.isExcludeCandidate(parent) {
+		return false
 	}
-	return false
+	// Many files share a parent folder, so the answer for each folder is
+	// kept.  The caller holds w.mu.
+	if provided, ok := w.explicitFolders[parent]; ok {
+		return provided
+	}
+	provided := w.excludeCandidateWasExplicitlyProvided(parent)
+	if w.explicitFolders == nil {
+		w.explicitFolders = map[string]bool{}
+	}
+	w.explicitFolders[parent] = provided
+	return provided
 }
 
 func (w *Workspace) makeRelativeToWorkspaceRoot(path string) string {
@@ -334,72 +375,139 @@ func mapStrings(values []string, f func(string) string) []string {
 }
 
 // ExpandToListAllFiles returns the files among paths and every file inside
-// the folders among paths, without duplicates, sorted.
+// the folders among paths, without duplicates, sorted.  Symbolic links are
+// followed, as upstream's fs.promises.stat follows them.
 func ExpandToListAllFiles(paths []string) ([]string, error) {
-	set := map[string]bool{}
-	var visit func(path string) error
-	visit = func(path string) error {
-		info, err := os.Stat(path)
-		if err != nil {
-			return err
-		}
-		if !info.IsDir() {
-			set[path] = true
-			return nil
-		}
+	return expandFiles(paths, nil)
+}
+
+// expandFiles lists files as ExpandToListAllFiles does, without entering
+// the folders for which skipFolder, when not nil, returns true.
+func expandFiles(paths []string, skipFolder func(path string) bool) ([]string, error) {
+	var files []string
+	var visitFolder func(path string) error
+	visitFolder = func(path string) error {
 		entries, err := os.ReadDir(path)
 		if err != nil {
 			return err
 		}
 		for _, entry := range entries {
-			if err := visit(filepath.Join(path, entry.Name())); err != nil {
-				return err
+			child := filepath.Join(path, entry.Name())
+			isDir := entry.IsDir()
+			if entry.Type()&os.ModeSymlink != 0 {
+				info, err := os.Stat(child)
+				if err != nil {
+					return err
+				}
+				isDir = info.IsDir()
+			}
+			if isDir {
+				if skipFolder != nil && skipFolder(child) {
+					continue
+				}
+				if err := visitFolder(child); err != nil {
+					return err
+				}
+			} else {
+				files = append(files, child)
 			}
 		}
 		return nil
 	}
 	for _, p := range paths {
-		if err := visit(p); err != nil {
+		info, err := os.Stat(p)
+		if err != nil {
+			return nil, err
+		}
+		if !info.IsDir() {
+			files = append(files, p)
+		} else if err := visitFolder(p); err != nil {
 			return nil, err
 		}
 	}
-	files := make([]string, 0, len(set))
-	for f := range set {
-		files = append(files, f)
-	}
 	SortStrings(files)
-	return files, nil
+	return slices.Compact(files), nil
 }
 
 // SortStrings sorts as JavaScript's Array.prototype.sort does without a
-// compare function: by UTF-16 code units.
+// compare function: by UTF-16 code units.  Strings that are not valid
+// UTF-8 can compare equal by code units; they are ordered by their bytes.
 func SortStrings(values []string) {
-	sort.SliceStable(values, func(i, j int) bool { return CompareUTF16(values[i], values[j]) < 0 })
+	if allSortByBytes(values) {
+		slices.Sort(values)
+		return
+	}
+	slices.SortFunc(values, func(a, b string) int {
+		if c := CompareUTF16(a, b); c != 0 {
+			return c
+		}
+		return strings.Compare(a, b)
+	})
 }
 
 // CompareUTF16 compares two strings by their UTF-16 code units, the order
-// JavaScript compares strings in.
+// JavaScript compares strings in.  Bytes that are not valid UTF-8 count as
+// U+FFFD.
 func CompareUTF16(a, b string) int {
-	ra, rb := []rune(a), []rune(b)
-	for i := 0; i < len(ra) && i < len(rb); i++ {
-		if ra[i] == rb[i] {
+	ia, ib := 0, 0
+	for ia < len(a) && ib < len(b) {
+		ca, cb := a[ia], b[ib]
+		if ca < utf8.RuneSelf && cb < utf8.RuneSelf {
+			if ca != cb {
+				return cmpInt(int(ca), int(cb))
+			}
+			ia++
+			ib++
 			continue
 		}
-		ua, ub := utf16Key(ra[i]), utf16Key(rb[i])
-		if ua < ub {
-			return -1
+		ra, sa := utf8.DecodeRuneInString(a[ia:])
+		rb, sb := utf8.DecodeRuneInString(b[ib:])
+		ia += sa
+		ib += sb
+		if ra == rb {
+			continue
 		}
-		if ua > ub {
-			return 1
+		if ua, ub := utf16Key(ra), utf16Key(rb); ua != ub {
+			return cmpInt(int(ua), int(ub))
 		}
+		// Two code points with the same high surrogate: their low
+		// surrogates are in code point order.
+		return cmpInt(int(ra), int(rb))
 	}
 	switch {
-	case len(ra) < len(rb):
-		return -1
-	case len(ra) > len(rb):
+	case ia < len(a):
 		return 1
+	case ib < len(b):
+		return -1
 	}
 	return 0
+}
+
+// allSortByBytes reports whether every value is valid UTF-8 without a code
+// point from U+E000 up.  The byte order of such strings is their code point
+// order and their UTF-16 order, so they sort faster by bytes.  Code points
+// from U+E000 to U+FFFF are one UTF-16 code unit and code points above
+// U+FFFF are two units starting below U+E000, so their orders differ.
+func allSortByBytes(values []string) bool {
+	for _, v := range values {
+		for i := 0; i < len(v); i++ {
+			// The first byte of the UTF-8 encoding of U+E000 is 0xEE.
+			if v[i] >= 0xEE {
+				return false
+			}
+		}
+		if !utf8.ValidString(v) {
+			return false
+		}
+	}
+	return true
+}
+
+func cmpInt(a, b int) int {
+	if a < b {
+		return -1
+	}
+	return 1
 }
 
 // utf16Key returns the first UTF-16 code unit of r, which decides the order
