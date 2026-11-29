@@ -50,8 +50,9 @@ type rule struct {
 // Apex and the Java rules of Apex that package rules ports, which run on
 // the tree of engines/pmd/apex, the XPath rules and the Java rule
 // ProtectSensitiveData of XML, which run on the tree of engines/pmd/xml,
-// and the XPath rules and the Java rule ConsistentReturn of JavaScript,
-// which run on the tree of engines/pmd/js.
+// the XPath rules and the Java rule ConsistentReturn of JavaScript, which
+// run on the tree of engines/pmd/js, and the XPath rule and the four Java
+// rules of HTML, which run on the tree of engines/pmd/html.
 func isPortedRule(info *ruleInfo) bool {
 	switch info.LanguageID {
 	case LanguageApex:
@@ -60,6 +61,8 @@ func isPortedRule(info *ruleInfo) bool {
 		return info.Def.IsXPath() || info.Def.Class == detectSecretsInCustomObjectsClass
 	case "ecmascript":
 		return info.Def.IsXPath() || info.Def.Class == consistentReturnClass
+	case LanguageHTML:
+		return info.Def.IsXPath() || htmlJavaRules[info.Def.Class]
 	}
 	return false
 }

@@ -67,8 +67,8 @@ func TestGenerateASTUnportedLanguages(t *testing.T) {
 		language, name, content, want string
 	}{
 		{"visualforce", "P.page", "<apex:page>\n</apex:page>\n", "This port of Code Analyzer cannot dump the AST of Visualforce files: it has no parser that builds PMD's Visualforce tree."},
-		{"html", "h.html", "<html><body><p class=\"x\">hi</p></body></html>\n", "This port of Code Analyzer cannot dump the AST of HTML files: it does not build PMD's HTML tree yet."},
-		{"html", "empty.html", "", "This port of Code Analyzer cannot dump the AST of HTML files: it does not build PMD's HTML tree yet."},
+		{"html", "h.html", "<html><body><p class=\"x\">hi</p></body></html>\n", "This port of Code Analyzer cannot dump the AST of HTML files: it does not render PMD's HTML tree yet."},
+		{"html", "empty.html", "", "This port of Code Analyzer cannot dump the AST of HTML files: it does not render PMD's HTML tree yet."},
 		{"xml", "x.xml", "<?xml version=\"1.0\"?>\n<a b=\"c\"><d>text</d></a>\n", "This port of Code Analyzer cannot dump the AST of XML files: it does not render PMD's XML tree yet."},
 		{"xml", "bad.xml", "<a><b></a>\n", "This port of Code Analyzer cannot dump the AST of XML files: it does not render PMD's XML tree yet."},
 		{"javascript", "j.js", "var x = 1;\n", "This port of Code Analyzer cannot dump the AST of JavaScript files: it does not render PMD's JavaScript tree yet."},

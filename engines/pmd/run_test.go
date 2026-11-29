@@ -209,6 +209,7 @@ func TestRunRules_runs_the_ported_rules(t *testing.T) {
 	for _, r := range jsRules {
 		want = append(want, strings.TrimSuffix(r, "-javascript"))
 	}
+	want = append(want, htmlRules...)
 	slices.Sort(want)
 	if !slices.Equal(ported, want) {
 		t.Errorf("ported = %v", ported)

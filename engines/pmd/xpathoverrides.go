@@ -17,6 +17,14 @@ type xpathOverride struct {
 // xpathOverrides are the replaced expressions, all of them.
 var xpathOverrides = []xpathOverride{
 	{
+		// Bug 36: HTML attribute names do not depend on case; PMD keeps
+		// them as written, so @style misses STYLE="...".
+		Language:    "html",
+		Rule:        "AvoidInlineStyles",
+		Original:    `//*[@style]`,
+		Replacement: `//*[@*[lower-case(local-name()) = 'style']]`,
+	},
+	{
 		// Bug 28: the expression selects an assignment with a global
 		// name on either side; the rule is about the assigned name.
 		Language:    "ecmascript",

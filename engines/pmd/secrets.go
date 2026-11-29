@@ -30,7 +30,19 @@ var (
 		"AUTHORIZATION", "AUTHENTICATION", "AUTHENTICATE", "BEARER", "CRED", "REFRESH", "CERT",
 		"PRIVATE", "PUBLIC", "JWT",
 	}
+	potentialSecretVarsList = []string{
+		"APIKEY", "API_KEY", "API-KEY", "PASSWORD", "PASSWD", "ENCRYPT", "TOKEN", "HASH", "SECRET",
+		"SIGNATURE", "AUTHN", "AUTHZ", "OAUTH", "AUTHORIZATION", "AUTHENTICATION", "AUTHENTICATE",
+		"BEARER", "CREDS", "CREDENTIAL", "REFRESHTOKEN", "REFRESH_TOKEN", "CERT", "PRIVATE",
+		"SYMMETRICKEY", "SYMMETRIC_KEY", "ASYMMETRIC_KEY", "ASYMMETRICKEY", "JWT", "SALT", "COOKIE",
+		"SESSIONID", "SESSION_ID", "CREDITCARD", "CREDIT_CARD",
+	}
 )
+
+// isAPotentialSecret is SecretsInPackageUtils.isAPotentialSecret.
+func isAPotentialSecret(name string) bool {
+	return isAPartialMatchInList(name, potentialSecretVarsList)
+}
 
 // javaUpperCase is String.toUpperCase: full case mapping, so that "ß"
 // becomes "SS".

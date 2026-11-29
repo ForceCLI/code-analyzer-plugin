@@ -900,6 +900,255 @@ from PMD's `pmd-javascript/src/test/resources/net/sourceforge/pmd/lang/ecmascrip
 The `.pmd.txt` files are PMD's output for the sources. Rhino's source was
 read to write the translation; no Rhino code is copied.
 
+## HTML tree (`engines/pmd/html`)
+
+PMD 7.26.0 parses HTML with jsoup 1.22.2's XML parser
+(`pmd-html/.../ast/HtmlParser.java`: `Parser.xmlParser().parseInput`),
+not with jsoup's HTML5 tree builder. `HtmlTreeBuilder` wraps each jsoup
+node in a PMD node (`ASTHtmlDocument`, `ASTHtmlElement`, `ASTHtmlTextNode`,
+`ASTHtmlComment`, `ASTHtmlCDataNode`, `ASTHtmlDocumentType`,
+`ASTHtmlXmlDeclaration`) and `LineNumbers` gives each node its text
+region. The package ports the parts of jsoup that this uses and builds
+the same tree.
+
+```go
+root := html.Parse(text)                    // *html.Node of type DocumentNode; reading HTML does not fail
+n.Type, n.Name, n.Attrs, n.Text, n.Children // jsoup's node
+n.Attribute("rel"), n.HasAttribute("alt")   // ASTHtmlElement.getAttribute, hasAttribute (names ignoring case)
+n.BeginLine, n.BeginColumn, n.EndLine, n.EndColumn
+html.NewXPathDocument(root, "Foo.html")     // tree for package xpath
+html.ParseWithOptions(text, html.Options{Quirks: true}) // PMD's tree and regions, for comparing trees
+html.Dump(root)                             // the format of internal/refdump/HtmlRefDump.java
+```
+
+### What jsoup's XML parser does
+
+`XmlTreeBuilder` keeps the case of names (`ParseSettings.preserveCase`)
+and has an empty `TagSet`, so jsoup knows no HTML element: there are no
+implied `html`, `head` or `body` elements, no foster parenting and no
+adoption agency, no void elements and no elements whose content is text.
+Its tree construction is four rules: a start tag's element is appended to
+the current element and opened unless the tag ends in `/>`; an end tag
+closes the nearest open element of the same name (case-sensitive, among
+the 256 most recently opened) and the elements opened after it; an end tag
+without such an element is ignored; the elements still open at the end of
+the text stay open.
+
+The tokenizer is jsoup's HTML5 tokenizer with its XML syntax:
+`<?name ...>` and `<!NAME ...>` are XML declarations (`#declaration`);
+`<![CDATA[...]]>` is a CDATA section (`#cdata`); a document type may have
+an internal subset in brackets; character references are decoded in text
+and attribute values; `<` followed by anything but a letter, `/`, `!` or
+`?` is text; `</>` is ignored and `</` followed by anything but a letter
+starts a bogus comment, as does `<?` followed by anything but a letter;
+an end of the text inside a tag drops the tag. Attribute names may
+contain `"`, `'` and `<`; an unquoted value ends only at white space or
+`>`, so `src={x}/>` has the value `{x}/` and does not close the element.
+Duplicate attributes are removed, keeping the first (case-sensitive).
+
+### Port
+
+- `scan.go` and `tokenizer.go` port the states of jsoup's
+  `TokeniserState` that the XML parser reaches (Data, TagOpen,
+  EndTagOpen, MarkupDeclarationOpen, MarkupProcessingOpen, TagName, the
+  attribute states, SelfClosingStartTag, BogusComment, the comment
+  states, the document type states with DoctypeInternalSubset, and
+  CdataSection), `Tokeniser.consumeCharacterReference` (numeric references
+  with the Windows-1252 table, named references, jsoup's prefix matching
+  of the 106 base entities in text, the attribute rules) and the parts of
+  `CharacterReader` and `Token.Tag` they use. The names of jsoup's base
+  entities are copied from `EntitiesData`; the other named references come
+  from the table of Go's `html` package (HTML5's table, as jsoup's
+  extended entities).
+- `tree.go` ports `XmlTreeBuilder` (insertElementFor, popStackToClose and
+  the insert methods) and the node classes PMD wraps.
+- `linenumbers.go` ports `LineNumbers.determineLocation` and PMD's
+  conversion of offsets to lines and columns (UTF-16 code units, as for the
+  other languages).
+- The file is read as Java's UTF-8 decoder reads it (`decodeUTF8`) and
+  normalized as PMD's `TextDocument` normalizes it (byte order mark
+  removed, line endings `\n`). PMD's HTML parser never fails, and neither
+  does the port.
+
+Without `Options.Quirks` the port does not reproduce upstream bugs 30 to
+34 and 37 (see "Upstream bugs not reproduced" under "Engine"):
+
+- the content of `script` and `style` elements (any case) is one text
+  node up to the element's end tag (`</script` in any case followed by
+  white space, `/` or `>`), as HTML reads it, and that end tag closes the
+  element; `<script/>` is an empty element;
+- the void elements of HTML (`area`, `base`, `br`, `col`, `embed`, `hr`,
+  `img`, `input`, `keygen`, `link`, `meta`, `param`, `source`, `track`,
+  `wbr`, any case) have no content; an end tag of the same name right
+  after the start tag (`<img ...></img>`) is the element's end tag;
+- each node has the region of its source: an element from its `<` to the
+  `>` of its start tag, or to the end of the end tag that closed it,
+  written in any form (`</p >`, `</p` and `>` on the next line); an
+  element closed by the end tag of an enclosing element, or by none, ends
+  where its last child ends, as in PMD; text nodes, comments, CDATA
+  sections, document types and declarations cover their source. The end
+  of an element is the position of its last `>`; PMD gives the same
+  position except for a `>` that starts a line, which PMD reports as the
+  end of the line before.
+
+`Options.Quirks` reproduces PMD: content of `script` and `style` read as
+markup, void elements holding the nodes that follow them, and
+`LineNumbers`' regions (searches for `<name`, `<!--`, `<![CDATA[` and
+`<?`, a start tag ending at its first `>`, texts measured by their decoded
+length, an element's end tag recognized only as `</name>` at the place
+LineNumbers reached, regions PMD rejects reported as LOCERR). The engine
+does not use it.
+
+### Tree and XPath
+
+Each node is named by jsoup's node name: the tag name as written,
+`#document`, `#text`, `#comment`, `#cdata`, `#doctype` and
+`#declaration`. Text nodes and comments are XPath text and comment nodes
+(`ASTHtmlTextNode` and `ASTHtmlComment` implement PMD's `TextNode` and
+`CommentNode`); the string value of a text node is its normalized text
+(`TextNode.text`: each run of white space and no-break spaces one space,
+zero-width spaces and soft hyphens removed). The other nodes are elements
+whose XPath attributes are the getters `AttributeAxisIterator` finds
+(`BeginLine`, `BeginColumn`, `EndLine`, `EndColumn`, `Image` (null),
+`NodeName`; `Text` and `WholeText` of a text node, `Data` of a comment,
+`Text` of a CDATA section, `Name`, `PublicId` and `SystemId` of a document
+type, `Name` of a declaration) followed, for an element, by its attributes
+as strings (`ASTHtmlElement.getXPathAttributesIterator`).
+
+PMD records no suppression comments for HTML (`HtmlParser` passes an
+empty suppression map), so `NOPMD` does not suppress violations of HTML
+rules (checked with sf).
+
+### Differences
+
+- `ast-dump --language html` is not ported: upstream always fails (bug 2
+  under "AST dump"), so there is no output to match.
+- jsoup's `AfterDoctypeSystemKeyword` emits the document type and stays
+  in that state for a character other than white space, a quote or `>`
+  after `SYSTEM`; the port reads the rest as a bogus document type.
+- A numeric reference to a surrogate gives U+FFFD, since a Go string
+  cannot hold a lone surrogate; jsoup keeps the code unit.
+
+### Tests
+
+- `html/tree_test.go`: the trees of `html/testdata/trees` built with
+  `Options.Quirks` are compared with PMD's (`<name>.pmd.txt`, written by
+  `html/internal/refdump/HtmlRefDump.java` with code-analyzer's PMD jars):
+  17 self-written files for the tokenizer's states and the four files of
+  PMD's `pmd-html/src/test/resources/.../html/ast/testdata`
+  (`pmd_*.html`), all identical. PMD's `HtmlTreeDumpTest` and
+  `PositionTest` with their expected dumps (`html/testdata/ast`, printed
+  as PMD's `RelevantAttributePrinter` and `CoordinatesPrinter` print them),
+  with and without quirks; PMD's `HtmlXPathRuleTest` and
+  `HtmlJavaRuleTest`; the regions without and with quirks; character
+  references.
+- `html/internal/htmldump` writes the port's trees in HtmlRefDump's
+  format, for comparing corpora.
+
+### Parity
+
+`HtmlRefDump` and `htmldump -quirks` dumped every node (name,
+coordinates, getters and attributes) of every file with an extension of
+the HTML language (`.html`, `.htm`, `.xhtml`, `.xht`, `.shtml`, `.cmp`)
+outside `node_modules` and `.git` of these corpora:
+
+| Corpus | Files | Identical |
+|---|---|---|
+| lwc-recipes, dreamhouse-lwc, ebikes-lwc, NebulaLogger, Nonprofit-Success-Pack, declarative-lookup-rollup-summaries, sf-plugin-use-example | 350 | 350 |
+| aura (Aura components and the CKEditor samples) | 970 | 970 |
+| lwc (LWC's templates and test fixtures) | 2,885 | 2,885 |
+| nppatch, salesforcedx-vscode | 437 | 437 |
+| flyingsaucer (XHTML), hugo (templates) | 561 | 561 |
+| total | 5,203 | 5,203 |
+
+The files include 30 whose PMD tree has elements in `script` or `style`
+content (bug 30), 45 empty files of lwc whose document region PMD rejects
+and Nonprofit-Success-Pack's `NPSP_Robot_Library.html`, with four comments
+that LineNumbers does not find (bug 34); the dumps are equal for these
+too.
+
+## HTML rules
+
+code-analyzer maps 5 HTML rules: PMD's XPath rule AvoidInlineStyles, PMD's
+Java rules UnnecessaryTypeAttribute and UseAltAttributeForImages
+(`category/html/bestpractices.xml`), and the AppExchange Java rules
+AvoidHardCodedCredentialsInAura and AvoidUnescapedHtmlInAura
+(`sfca/rulesets/AppExchange_html.xml`). They run on the tree of
+`engines/pmd/html` (`htmlrules.go`).
+
+- AvoidInlineStyles: `//*[@style]`, replaced by
+  `//*[@*[lower-case(local-name()) = 'style']]` in `xpathOverrides`
+  (bug 36).
+- UnnecessaryTypeAttribute (`html/rules.go`, from
+  `UnnecessaryTypeAttributeRule.java`): a `script` element with a `type`
+  attribute, and a `link` element with a `type` attribute and `rel`
+  `stylesheet`, names and `rel` compared ignoring case, as upstream does.
+- UseAltAttributeForImages (`html/rules.go`, from
+  `UseAltAttributeForImagesRule.java`): an `img` element without an `alt`
+  attribute; `img` in any case where upstream selects only `img` (bug 36).
+- AvoidHardCodedCredentialsInAura (`htmlrules.go`, from
+  `DetectHardCodedCredentialsInAura.java`): an `aura:attribute` (any case)
+  whose `type` is absent, String or List (ignoring case), whose `default`
+  is not empty and whose `name` contains one of
+  `SecretsInPackageUtils.POTENTIAL_SECRET_VARS_LIST` (compared in upper
+  case), and each attribute of an element whose name starts with `c:` (any
+  case) whose name contains one of them. The message is
+  `Detected a potential hard coded secret in aura:attribute "<name>"`,
+  also for the attributes of a `c:` component, as upstream writes it; it
+  goes through MessageFormat as `addViolationWithMessage` does (bug 1). An
+  `aura:attribute` without a name is not a secret (bug 35).
+- AvoidUnescapedHtmlInAura (`htmlrules.go`, from
+  `DetectUnescapedHtmlInAura.java`): each `aura:unescapedHtml` element (any
+  case), with the rule's message.
+
+The fifth rule of `AppExchange_html.xml`, DetectUseLwcDomManual, is
+commented out upstream and not described. The Java rules visit every
+element once, as upstream's visitors do; the violations are sorted as for
+the other languages. No violation is suppressed (see "HTML tree").
+
+### Tests
+
+`engines/pmd/htmlrules_test.go` runs the 5 rules, read from the vendored
+rulesets, on their rule tests (`html/testdata/rules`): PMD 7.26.0's tests
+of the 3 PMD rules (5 cases, among them the one that expects the begin and
+end line of an image's violation) and `pmd-rules`'s tests of the 2
+AppExchange rules (5 cases; its file for DetectUseLwcDomManual has none);
+all 10 cases pass. It also tests bugs 30 to 33, 35, 36 and 37 and that
+`NOPMD` does not suppress.
+
+`engines/pmd/htmlworkspace_test.go` compares a run of the 5 rules on
+`testdata/htmlWorkspace` with sf's (`testdata/sf_run_htmlWorkspace.json`,
+captured with code-analyzer 5.16.0 by `sf code-analyzer run -w . -r pmd:HTML`
+in the workspace, with the processing errors of its log): an LWC template
+for each rule, with upper case names, an expression with `>`, an end tag
+broken over two lines, a text with character references and images with
+and without `/>` (`lwc/rules`); void elements and `<img></img>`
+(`lwc/voids`); Aura components with every kind of `aura:attribute`, `c:`
+components (one with a quote in an attribute name) and
+`aura:unescapedHtml` (`aura/creds`); an `aura:attribute` without a name
+(`aura/noName`); an HTML page with an XML declaration, a document type,
+links, scripts and styles with markup in their content, a bogus comment, a
+`--!>` comment, a CDATA section and a character outside the BMP, written
+with CRLF line endings, once with a byte order mark (`static/page.html`,
+`static/bom.html`); an unclosed script and misnested elements
+(`static/malformed.html`); a declaration `<!x>` that makes LineNumbers
+lose an element (`static/declaration.html`); and a file of each other HTML
+extension, one in upper case (`ext`). Each difference from sf is listed
+with its bug in `htmlWorkspaceDifferences`; the other violations are equal
+and in sf's order.
+
+Files copied: `html/testdata/rules/AvoidInlineStyles.xml`,
+`UnnecessaryTypeAttribute.xml` and `UseAltAttributeForImages.xml` from PMD
+7.26.0 `pmd-html/src/test/resources/net/sourceforge/pmd/lang/html/rule/bestpractices/xml/`
+and `html/testdata/ast/*` from `pmd-html/src/test/resources/net/sourceforge/pmd/lang/html/ast/testdata/`
+(BSD-style); `html/testdata/rules/AvoidHardCodedCredentialsInAura.xml` and
+`AvoidUnescapedHtmlInAura.xml` from
+`pmd-rules/src/test/resources/sfca/rulesets/appexchange_html/xml` of
+code-analyzer-core `e2ac4f9` (BSD-3-Clause). The files of
+`html/testdata/trees` other than `pmd_*.html`, and of
+`testdata/htmlWorkspace`, are self-written; the `.pmd.txt` files are PMD's
+output for them.
+
 ## AST dump (`astdump.go`)
 
 `GenerateAST(language, file)` is `PmdEngine.generateAst` of
@@ -913,7 +1162,7 @@ Apex only:
 |---|---|---|
 | `apex` | the tree | `*apex.Node`; `apex.DumpXML` writes PMD's text |
 | `visualforce` | the tree | `*UnsupportedLanguageError`: the port has no parser that builds PMD's Visualforce tree |
-| `html` | always fails (bug 2 below) | `*UnsupportedLanguageError`: the port does not build PMD's HTML tree yet |
+| `html` | always fails (bug 2 below) | `*UnsupportedLanguageError`: the port builds PMD's HTML tree for the rules (`engines/pmd/html`) but does not render it yet |
 | `xml` | always fails (bug 3 below) | `*UnsupportedLanguageError`: the port builds PMD's XML tree for the rules (`engines/pmd/xml`) but does not render it yet |
 | `javascript` | always fails (bug 4 below) | `*UnsupportedLanguageError`: the port builds PMD's JavaScript tree for the rules (`engines/pmd/js`) but does not render it yet |
 
@@ -962,7 +1211,7 @@ output; the `.port.*` files next to them hold the port's.
    `checkValidName`) rejects names that are not valid XML names. The
    wrapper always selects that renderer (`PmdAstDumper.java`,
    `config.setFormat("xml")`). The port reports that it cannot dump HTML
-   files yet.
+   files yet: a dump of its tree could not be compared with sf's output.
 3. **XML always fails.** Upstream prints "Failed to parse AST: XmlEncoding
    is not a valid XML name" for every well-formed XML file, and the JDK
    parser's `SAXParseException` for the others. Cause: the root node of
@@ -1033,8 +1282,9 @@ the rules that run are evaluated in Go.
       by workspace languages and `rule_languages`, cached per workspace
 - [x] `runRules`: the 84 Apex rules (17 XPath, 54 PMD Java, 13
       AppExchange Java) on the Apex tree, the 15 XML rules on the XML
-      tree and the 19 JavaScript rules on the JavaScript tree; the other
-      selected rules are not run and a warning gives their number
+      tree, the 19 JavaScript rules on the JavaScript tree and the 5 HTML
+      rules on the HTML tree; the Visualforce rules are not run and a
+      warning gives their number
 - [x] Violations: rule names, PMD's message formatting with rule
       properties, locations, PMD's order
 - [x] Suppression: `NOPMD` comments and `@SuppressWarnings` annotations
@@ -1050,9 +1300,11 @@ the rules that run are evaluated in Go.
       skyfire's ESTree translated to PMD's Rhino tree (`engines/pmd/js`),
       ConsistentReturn in Go; files skyfire cannot parse are processing
       errors
-- [ ] HTML rules (1 PMD XPath, 2 PMD Java, 2 AppExchange Java); the
-      Visualforce rules (3 PMD Java, 6 AppExchange Java, 2 AppExchange
-      XPath) need a Visualforce parser
+- [x] HTML rules (1 PMD XPath, 2 PMD Java, 2 AppExchange Java): PMD's
+      HTML tree (`engines/pmd/html`, a port of jsoup's tokenizer, of
+      `XmlTreeBuilder` and of `LineNumbers`), the Java rules in Go
+- [ ] Visualforce rules (3 PMD Java, 6 AppExchange Java, 2 AppExchange
+      XPath): they need a Visualforce parser
 - [ ] Custom rulesets: XPath rules from user ruleset files, rule
       references with overridden properties and priorities; Java rule
       classes reported
@@ -1078,6 +1330,10 @@ the rules that run are evaluated in Go.
 | PMD `XPathRule.apply`, `RuleContext.makeMessage`, `ApexAnnotationSuppressor`, `AbstractAnnotationSuppressor`, `ViolationSuppressor.NOPMD_COMMENT_SUPPRESSOR`, `RuleViolation.DEFAULT_COMPARATOR` | `apexrules.go`, `xmlrules.go`, `messageformat.go`, `engine.go` (`sortPMDViolations`) |
 | The expressions of GlobalVariable and UnreachableCode in `category/ecmascript/*.xml` (bugs 28 and 29) | `xpathoverrides.go` |
 | PMD `pmd-xml` (`XmlParserImpl`, `XmlNodeWrapper`, `DOMLineNumbers`) | `xml/` (see "XML tree") |
+| PMD `pmd-html` (`HtmlParser`, `HtmlTreeBuilder`, `LineNumbers`, the `AST*` classes), jsoup 1.22.2 (`TokeniserState`, `Tokeniser`, `CharacterReader`, `Token`, `XmlTreeBuilder`, `EntitiesData`) | `html/` (see "HTML tree") |
+| PMD `pmd-html/.../rule/bestpractices/*Rule.java` | `html/rules.go` |
+| `pmd-rules/.../html/DetectHardCodedCredentialsInAura.java`, `DetectUnescapedHtmlInAura.java`, `.../utils/SecretsInPackageUtils.isAPotentialSecret` | `htmlrules.go`, `secrets.go` |
+| The expression of AvoidInlineStyles in `category/html/bestpractices.xml` (bug 36) | `xpathoverrides.go` |
 | `pmd-rules/.../xml/DetectSecretsInCustomObjects.java`, `.../utils/SecretsInPackageUtils.java` | `secrets.go` |
 | PMD `pmd-apex/.../rule/**/*Rule.java`, `rule/internal/Helper.java`, `AbstractCounterCheckRule`, `metrics/**` | `apex/rules/` (see "Apex Java rules") |
 | `pmd-rules/.../apex/*.java`, `.../apex/utils/PMDApexUtils.java` | `apex/rules/` (see "Apex Java rules") |
@@ -1141,9 +1397,10 @@ wrapper's steps give upstream.
    with files.
 3. The rules of Apex (17 XPath rules and the 67 Java rules of package
    `apex/rules`), the rules of XML (14 XPath rules and
-   ProtectSensitiveData) and the rules of JavaScript (18 XPath rules and
-   ConsistentReturn) run; every other selected rule of a language with
-   files is not run. When there are any, a warning
+   ProtectSensitiveData), the rules of JavaScript (18 XPath rules and
+   ConsistentReturn) and the rules of HTML (AvoidInlineStyles and the
+   four Java rules) run; every other selected rule of a language with
+   files (those of Visualforce) is not run. When there are any, a warning
    "N of the M selected pmd rules are not ported to this version of the
    pmd engine and were not run, so their violations are not reported." is
    logged (M counts every selected rule) and a Debug log lists them.
@@ -1175,6 +1432,10 @@ wrapper's steps give upstream.
    error with the message
    `ParseException: Parse exception: SyntaxError at line <line>, column <column>: <skyfire's message>`
    (bug 17). ConsistentReturn runs once per file on the root node.
+   Each HTML file (`.html`, `.htm`, `.xhtml`, `.xht`, `.shtml`, `.cmp`) is
+   read the same way and parsed as described under "HTML tree", which
+   does not fail; its Java rules run once per file on the root node and
+   visit every element.
 6. A Java rule of Apex runs once per file on the root node, as described
    under "Apex Java rules", and reports its violations with its message
    pattern and arguments.
@@ -1193,8 +1454,8 @@ wrapper's steps give upstream.
      commas and trimmed, has `PMD`, `PMD.<rule name>` or `all`
      (case-sensitive).
 
-   PMD suppresses no violation of an XML rule: its XML parser records no
-   `NOPMD` comments. A violation of a JavaScript rule is suppressed when a
+   PMD suppresses no violation of an XML or HTML rule: its XML and HTML
+   parsers record no `NOPMD` comments. A violation of a JavaScript rule is suppressed when a
    comment that starts on its begin line contains `NOPMD` anywhere
    (`EcmascriptParser.parse`).
 8. Violations are sorted per language as PMD's report keeps them
@@ -1220,8 +1481,9 @@ upstream maps the wrapper's `[Progress]` lines), and 93.35, 98 and 100.
    rules, and among the others "This Queueable doesnt attach a Finalizer"
    (QueueableWithoutFinalizer), "Hardcoding Ids is bound to break"
    (AvoidHardcodingId), "Avoid using with - its bad news"
-   (AvoidWithStatement) and the quotes of ConsistentReturn,
-   EqualComparison and ScopeForInVariable. Cause: `RuleContext.makeMessage`
+   (AvoidWithStatement) the quotes of ConsistentReturn,
+   EqualComparison and ScopeForInVariable, and those of an attribute name
+   in AvoidHardCodedCredentialsInAura's message (`it's_a_token`). Cause: `RuleContext.makeMessage`
    (`pmd-core/src/main/java/net/sourceforge/pmd/reporting/RuleContext.java`)
    formats every message with `java.text.MessageFormat`, where a single
    quote starts a quoted section and is removed, and these messages in
@@ -1646,6 +1908,120 @@ upstream maps the wrapper's `[Progress]` lines), and 93.35, 98 and 100.
     `TestRunRules_matches_code_analyzer_on_the_javascript_workspace`
     (`es5/rules.js` line 46).
 
+30. **PMD reads the content of `script` and `style` elements as markup.**
+    For `<script>var s = "<img src=q>";</script>` sf reports
+    UseAltAttributeForImages for the `img` inside the string; markup in a
+    JavaScript string or a CSS comment gives elements with
+    AvoidInlineStyles violations, `</script>` written inside a string
+    ends up as an attribute of such an element, and a script then holds
+    the scripts that follow it (Nonprofit-Success-Pack's
+    `NPSP_Robot_Library.html`: UnnecessaryTypeAttribute for a script from
+    line 317 to line 516). Cause: `HtmlParser.parse`
+    (`pmd-html/.../lang/html/ast/HtmlParser.java`) parses with
+    `Parser.xmlParser()`, and jsoup's `XmlTreeBuilder.defaultTagSet`
+    (`org/jsoup/parser/XmlTreeBuilder.java`) is an empty `TagSet`, so
+    `Tag.textState()` is null for every tag and the tokenizer stays in the
+    Data state. Aura and LWC templates cannot contain these elements; 30
+    of the 5,203 files of the corpora under "HTML tree" (static resources
+    and CKEditor samples) have such markup. The port reads the content as
+    text (see "HTML tree"). Tests:
+    `TestParse_gives_nodes_the_regions_of_their_source`,
+    `TestHTMLRules_report_the_regions_of_the_source`,
+    `TestRunRules_matches_code_analyzer_on_the_html_workspace`
+    (`static/page.html`, `static/bom.html`, `static/malformed.html`).
+31. **A void element without `/>` holds the nodes that follow it.** For
+    `<img src="noalt.png">` followed by other elements, sf reports
+    UseAltAttributeForImages from the `img` to the end tag of the
+    enclosing element (`lwc/rules/rules.html` 13:9-15:4 for a tag that
+    ends at 13:29); sf-plugin-use-example's `eslintExamples.html` ends at
+    3:30 instead of 3:29 (the line break after the tag). In LWC templates
+    `src={url}/>` is an unquoted value `{url}/`, so the tag does not end
+    with `/>` and the image holds the rest of its parent. Cause: the empty
+    `TagSet` of `XmlTreeBuilder` (bug 30) has no void elements, so
+    `insertElementFor` opens every element whose start tag is not
+    self-closing, and `LineNumbers.determineLocation`
+    (`pmd-html/.../ast/LineNumbers.java`) ends the element after its
+    children. PMD's own test "Github issue #3951 - violation should only
+    cover <img> tag" (`UseAltAttributeForImages.xml`) expects the
+    violation to cover the tag; it passes because its image is the last
+    child. The port gives HTML's void elements no content. Tests:
+    `TestParse_gives_nodes_the_regions_of_their_source`,
+    `TestHTMLRules_report_the_regions_of_the_source`,
+    `TestRunRules_matches_code_analyzer_on_the_html_workspace`
+    (`lwc/rules/rules.html`, `lwc/voids/voids.html`).
+32. **LineNumbers measures a text by its decoded length.** For
+    `<p style="margin: 0">a &amp; b &lt; c</p>` sf reports the element at
+    6:9-6:38; it ends at 6:49. The text that follows starts too early.
+    Cause: `LineNumbers.determineLocation` adds
+    `getWholeText().length()`, the length after jsoup decoded the
+    character references, to the offset. The port gives each text its
+    source region. Tests: `TestParse_gives_nodes_the_regions_of_their_source`,
+    `TestHTMLRules_report_the_regions_of_the_source`,
+    `TestRunRules_matches_code_analyzer_on_the_html_workspace`
+    (`lwc/rules/rules.html` line 6, `lwc/voids/voids.html` line 9).
+33. **LineNumbers ends a start tag at its first `>`.** For
+    `<span class="{!v.count > 3}" style="font-weight: bold"></span>` sf
+    reports 7:9-7:32 (the `>` inside the Aura expression); the element
+    ends at 7:70. Cause: `determineLocation` sets the start tag's length
+    to `htmlString.indexOf(">", nextIndex) - nextIndex + 1`. Aura
+    expressions with `>` in attribute values are common. The port ends
+    the start tag at its own `>`. Tests: as bug 32 (`lwc/rules/rules.html`
+    line 7).
+34. **LineNumbers searches for the markup of comments and declarations
+    and computes their length.** A comment starts at the next `<!--` and
+    ends 7 characters after its data, a CDATA section at the next
+    `<![CDATA[`, a declaration (`<?xml ...?>`, and `<!NAME ...>`, which
+    jsoup's XML syntax reads as a declaration) at the next `<?` and ends
+    after the next `?>`. A bogus comment (`<!x>`, `</ x>`, `<? x>`), a
+    comment ending in `--!>`, an unterminated comment or a `<!NAME>`
+    declaration therefore gets the region of a later node, -1 (PMD's
+    `FileLocation` rejects it: the four LOCERR comments of
+    `NPSP_Robot_Library.html`) or a region that ends early, and the text
+    after it starts at the wrong place. No rule reports these nodes, but
+    an element whose start LineNumbers then does not find gets -1 and a
+    processing error when a rule reports it. Cause:
+    `LineNumbers.determineLocation`. The port gives these nodes their
+    source regions. Tests: `TestParse_gives_nodes_the_regions_of_their_source`,
+    `TestParse_builds_the_trees_of_pmd` (the quirks regions of `bogus.html`
+    and `comments.html`).
+35. **AvoidHardCodedCredentialsInAura fails on an `aura:attribute` without
+    a name.** For `<aura:attribute type="String" default="x"/>` sf logs
+    the processing error `ContextedRuntimeException:
+    java.lang.NullPointerException` and reports none of the rule's
+    violations in the file. Cause:
+    `DetectHardCodedCredentialsInAura.detectSecretsInAuraAttrs`
+    (`pmd-rules/src/main/java/com/salesforce/security/pmd/html/DetectHardCodedCredentialsInAura.java`)
+    passes `getAttribute("name")`, null, to
+    `SecretsInPackageUtils.isAPotentialSecret`, whose
+    `isAPartialMatchInList` calls `toUpperCase()` on it. The port treats
+    an attribute without a name as no secret. Tests:
+    `TestAvoidHardCodedCredentialsInAura_goes_on_after_an_attribute_without_a_name`,
+    `TestRunRules_matches_code_analyzer_on_the_html_workspace`
+    (`aura/noName/noName.cmp`).
+36. **UseAltAttributeForImages and AvoidInlineStyles match names in lower
+    case only.** sf reports nothing for `<IMG SRC="upper.png">` and
+    `<p STYLE="color: green">`. HTML names do not depend on case, and the
+    other rules compare them ignoring case (`UnnecessaryTypeAttributeRule`
+    with `equalsIgnoreCase`, `ASTHtmlElement.hasAttribute` and
+    `getAttribute`, the AppExchange rules). Cause: jsoup's XML parser keeps
+    names as written, `UseAltAttributeForImagesRule.buildTargetSelector`
+    selects the XPath name `img`, and AvoidInlineStyles' expression
+    `//*[@style]` (`category/html/bestpractices.xml`) tests the attribute
+    name `style`. The port selects images in any case and evaluates
+    `//*[@*[lower-case(local-name()) = 'style']]` (`xpathOverrides`).
+    Tests: `TestHTMLRules_match_names_in_any_case`,
+    `TestXPathOverrides_apply_to_the_vendored_rules`,
+    `TestRunRules_matches_code_analyzer_on_the_html_workspace`
+    (`lwc/rules/rules.html` lines 11 and 12).
+37. **LineNumbers recognizes an end tag only as `</name>`.** For
+    `<span style="color: blue"\n>wrapped</span\n>` (a format Prettier
+    writes for LWC templates) sf reports the element at 8:9-9:20, ending
+    at its text; the end tag ends at 10:9. Likewise `</p >`, and an end
+    tag after an ignored end tag (`<u>e</x></u>`). Cause:
+    `determineLocation` checks `htmlString.startsWith("</" + name + ">",
+    nextIndex)`. The port ends an element closed by its own end tag at the
+    end of that end tag. Tests: as bug 32 (`lwc/rules/rules.html` line 8).
+
 ### Other differences
 
 - Java is not run. `java_command` must be a command name or an absolute
@@ -1678,6 +2054,9 @@ upstream maps the wrapper's `[Progress]` lines), and 93.35, 98 and 100.
   since it does not run Rhino.
 - The JavaScript tree has no `JsDoc` values and counts every comment in
   `NumComments` (see "JavaScript tree").
+- The HTML tree differs from jsoup's for a document type with an unusual
+  keyword after `SYSTEM` and a numeric reference to a surrogate (see "HTML
+  tree").
 
 ### Tests
 
@@ -1727,6 +2106,8 @@ upstream maps the wrapper's `[Progress]` lines), and 93.35, 98 and 100.
   "JavaScript tree". `engine_test.go` runs ConsistentReturn and
   WhileLoopsMustUseBraces-javascript as upstream's test does, and a
   JavaScript rule on `.txt` files.
+- `htmlrules_test.go`, `htmlworkspace_test.go`, `html/tree_test.go`: see
+  "HTML rules" and "HTML tree".
 - `apexjava_test.go`: a run of all 84 Apex rules on
   `testdata/apexJavaRulesWorkspace` compared with sf's violations
   (`testdata/sf_run_apexJavaRulesWorkspace.json`, captured with
@@ -1745,8 +2126,8 @@ at `e2ac4f9` (BSD-3-Clause). `xml/testdata/rules` holds PMD's rule tests
 of `MissingEncoding` and `MistypedCDATASection` (BSD-style) and the 12
 XML rule tests of `pmd-rules` at `e2ac4f9` (BSD-3-Clause);
 `xml/testdata/ast` holds PMD's XML parser test files. The files of
-`testdata/xmlWorkspace`, `xml/testdata/trees` and `testdata/jsWorkspace`
-are self-written; the `.pmd.txt` files are PMD's output for them.
+`testdata/xmlWorkspace`, `xml/testdata/trees`, `testdata/jsWorkspace`
+and `testdata/htmlWorkspace` are self-written; the `.pmd.txt` files are PMD's output for them.
 
 ### Parity
 
@@ -1773,8 +2154,44 @@ are self-written; the `.pmd.txt` files are PMD's output for them.
 | `compare_all.sh` with `-r pmd:JavaScript` (the 19 JavaScript rules) on sf-plugin-use-example, lwc-recipes, declarative-lookup-rollup-summaries and Nonprofit-Success-Pack (`--workspace .`): `rules`, `rules --view detail` | identical, 19 rules; sf's standard error also has Node.js's `ESLintIgnoreWarning` on declarative-lookup-rollup-summaries, and the eslint engine's log lines carry the time of each run |
 | as above: `config` | differs as above |
 | as above: `run` (table, detail, threshold), JSON, CSV and SARIF results | the violations differ as the next table shows (with the table's column widths and the counts), and the output of `run` with result files names each tool's own output folder; all other output identical |
-| `run -r pmd` (all PMD rules) on the seven projects of "JavaScript tree" | outside JavaScript files the violations sf reports and the port does not are those of the HTML and Visualforce rules, which are not ported, and those of bugs 1, 4, 11 and 13; in JavaScript files the results are those of the next table |
+| `run -r pmd` (all PMD rules) on the seven projects of "JavaScript tree" | outside JavaScript files the violations sf reports and the port does not are those of the HTML and Visualforce rules, which were not ported then, and those of bugs 1, 4, 11 and 13; in JavaScript files the results are those of the next table |
 | `run` of the 19 rules on `testdata/jsWorkspace` | 67 violations in sf, 61 in the port; each difference is listed with its upstream bug in `jsworkspace_test.go`; sf reports 3 processing errors (bugs 24, 25, 27), the port 1 (a file that is not JavaScript) |
+| `compare_all.sh` with `-r pmd:HTML` (the 5 HTML rules) on sf-plugin-use-example, lwc-recipes, dreamhouse-lwc, ebikes-lwc, NebulaLogger, declarative-lookup-rollup-summaries, Nonprofit-Success-Pack and `testdata/htmlWorkspace` (`--workspace .`): `rules`, `rules --view detail` | identical; the eslint engine's log lines carry the time of each run, sf's standard error also has Node.js's `ESLintIgnoreWarning` on declarative-lookup-rollup-summaries, and NebulaLogger configures an ESLint configuration file, which the port's eslint engine reports as an error (see engines/eslint/PORT_NOTES.md) |
+| as above: `config` | differs as above |
+| as above: `run` (table, detail, threshold), JSON, CSV and SARIF results | the violations of the next table; apart from them and the eslint engine's lines named above, identical, and the output of `run` with result files names each tool's own output folder |
+| `run -r pmd:HTML --workspace .` on aura, lwc, nppatch, flyingsaucer, hugo and salesforcedx-vscode (violations of the JSON results) | the next table |
+| `run -r pmd` (all PMD rules) on the seven projects | the violations of the HTML rules as in the next table; the violations of the other rules identical, in every field and order, to those of the port built from the commit before the HTML rules |
+
+Runs of the 5 HTML rules. "Other end" counts the violations that sf and
+the port report with the same rule, file, begin and message and another
+end; all other violations are equal in every field, and both lists come in
+the same order.
+
+| Corpus | sf | port | equal | other end | only sf | only port |
+|---|---|---|---|---|---|---|
+| sf-plugin-use-example | 3 | 3 | 2 | 1 (bug 31) | 0 | 0 |
+| lwc-recipes | 1 | 1 | 1 | 0 | 0 | 0 |
+| dreamhouse-lwc | 2 | 2 | 2 | 0 | 0 | 0 |
+| ebikes-lwc | 0 | 0 | 0 | 0 | 0 | 0 |
+| NebulaLogger | 9 | 9 | 9 | 0 | 0 | 0 |
+| declarative-lookup-rollup-summaries | 8 | 8 | 7 | 1 (bug 37) | 0 | 0 |
+| Nonprofit-Success-Pack | 65 | 65 | 48 | 17 (12 bug 31, 5 bug 30) | 0 | 0 |
+| aura | 914 | 914 | 867 | 47 (35 bug 32, 9 bug 31, 3 bug 37) | 0 | 0 |
+| lwc | 280 | 280 | 275 | 5 (bug 31) | 0 | 0 |
+| nppatch | 15 | 15 | 15 | 0 | 0 | 0 |
+| flyingsaucer | 426 | 426 | 408 | 18 (10 bug 32, 8 bug 31) | 0 | 0 |
+| hugo | 40 | 40 | 36 | 4 (1 bug 32, 3 bug 31) | 0 | 0 |
+| salesforcedx-vscode | 6 | 6 | 6 | 0 | 0 | 0 |
+| `testdata/htmlWorkspace` | 56 | 55 | 31 | 19 | 6 | 5 |
+
+The differences of `testdata/htmlWorkspace` are listed with their bugs in
+`htmlWorkspaceDifferences`; sf also reports the processing errors of bugs
+34 and 35 there, and the port none. None of the projects and corpora has
+a violation that bugs 30 (in a script's content), 34, 35 or 36 add or
+remove. The runs took 11 s to 13 s with sf and 0.3 s to 2.5 s with the
+port, except salesforcedx-vscode (92 s and 124 s), where both spend the
+time listing the files of the workspace (`.nx` caches and `node_modules`);
+the port's pmd engine ran for 12 ms.
 
 `run -r pmd:JavaScript --workspace .` on the seven projects. "Rhino-clean"
 are the 223 files that Rhino parses without errors; sf's repetitions are

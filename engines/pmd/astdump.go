@@ -52,7 +52,7 @@ func GenerateAST(language, file string) (*apex.Node, error) {
 	case "visualforce":
 		return nil, unsupported(language, "Visualforce", "it has no parser that builds PMD's Visualforce tree")
 	case "html":
-		return nil, unsupported(language, "HTML", "it does not build PMD's HTML tree yet")
+		return nil, unsupported(language, "HTML", "it does not render PMD's HTML tree yet")
 	case "xml":
 		return nil, unsupported(language, "XML", "it does not render PMD's XML tree yet")
 	case "javascript":
