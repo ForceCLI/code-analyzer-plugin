@@ -154,7 +154,7 @@ func TestReadMessages_merge_levels_by_object_and_skip_protected_subqueries(t *te
 		"R": {"FLS validation is missing for [READ] operation on [Account]. Confirm that the objects and fields involved in these segments have FLS checks: [Parent__r.Name]."},
 	}
 	for query, want := range cases {
-		if got := readMessages(d, query); strings.Join(got, "\n") != strings.Join(want, "\n") {
+		if got := readMessages(d, query, nil); strings.Join(got, "\n") != strings.Join(want, "\n") {
 			t.Errorf("%s: got %q, want %q", query, got, want)
 		}
 	}
@@ -187,8 +187,40 @@ func TestWriteMessage_names_fields_for_writes_and_only_the_object_for_deletes(t 
 		{validationTypes["delete"], "", nil, "Salesforce Graph Engine couldn't resolve the parameter passed to [DELETE] operation. Confirm that this operation has the necessary CRUD checks."},
 	}
 	for _, c := range cases {
-		if got := writeMessage(c.vt, c.object, c.fields); got != c.want {
-			t.Errorf("got %q, want %q", got, c.want)
+		if got, ok := writeMessage(c.vt, c.object, c.fields, nil); !ok || got != c.want {
+			t.Errorf("got %q (%v), want %q", got, ok, c.want)
+		}
+	}
+}
+
+func TestWriteMessage_matches_describe_checks_by_kind_level_object_and_field(t *testing.T) {
+	nameCreateable := describeCheck{"iscreateable", "account", "name"}
+	phoneCreateable := describeCheck{"iscreateable", "account", "phone"}
+	accountDeletable := describeCheck{"isdeletable", "account", ""}
+	cases := []struct {
+		name     string
+		vt       validationType
+		fields   []string
+		contexts [][]describeCheck
+		want     string
+	}{
+		{"every field checked", validationTypes["insert"], []string{"Name", "Phone"}, [][]describeCheck{{nameCreateable, phoneCreateable}}, ""},
+		{"one field unchecked", validationTypes["insert"], []string{"Name", "Phone"}, [][]describeCheck{{nameCreateable}}, "FLS validation is missing for [INSERT] operation on [Account] with field(s) [Phone]."},
+		{"unchecked in one context", validationTypes["insert"], []string{"Name"}, [][]describeCheck{{nameCreateable}, nil}, "FLS validation is missing for [INSERT] operation on [Account] with field(s) [Name]."},
+		{"no fields and a field check", validationTypes["insert"], nil, [][]describeCheck{{nameCreateable}}, ""},
+		{"check of another kind", validationTypes["update"], []string{"Name"}, [][]describeCheck{{nameCreateable}}, "FLS validation is missing for [UPDATE] operation on [Account] with field(s) [Name]."},
+		{"check of another object", validationTypes["insert"], []string{"Name"}, [][]describeCheck{{{"iscreateable", "contact", "name"}}}, "FLS validation is missing for [INSERT] operation on [Account] with field(s) [Name]."},
+		{"object check for an insert", validationTypes["insert"], []string{"Name"}, [][]describeCheck{{{"iscreateable", "account", ""}}}, "FLS validation is missing for [INSERT] operation on [Account] with field(s) [Name]."},
+		{"object check for a delete", validationTypes["delete"], nil, [][]describeCheck{{accountDeletable}}, ""},
+		{"field check for a delete", validationTypes["delete"], nil, [][]describeCheck{{{"isdeletable", "account", "name"}}}, "CRUD validation is missing for [DELETE] operation on [Account]."},
+	}
+	for _, c := range cases {
+		got, ok := writeMessage(c.vt, "Account", c.fields, c.contexts)
+		if !ok {
+			got = ""
+		}
+		if got != c.want {
+			t.Errorf("%s: got %q, want %q", c.name, got, c.want)
 		}
 	}
 }

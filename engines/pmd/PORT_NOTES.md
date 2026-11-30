@@ -1821,7 +1821,8 @@ the rules that run are evaluated in Go.
 - [x] `violationSuppressRegex` and `violationSuppressXPath`
 - [x] ExampleJavaBasedRule of `sfca/rulesets/examples.xml` (in
       `apex/rules`)
-- [ ] CPD engine
+- [x] CPD engine: a separate engine in `engines/cpd`; see
+      [engines/cpd/PORT_NOTES.md](../cpd/PORT_NOTES.md)
 
 ### Files
 

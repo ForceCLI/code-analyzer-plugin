@@ -1,7 +1,8 @@
 # out_npe(E,X): 0 facts
 
-# out_fls_read(E,Q): 1 facts
+# out_fls_read(E,Q): 2 facts
 out_fls_read("ApexMethod:IndustryController.getAccounts","SoqlQuery:IndustryController.getAccounts:5:16")
+out_fls_read("ApexMethod:SecureAccountService.getAccounts","SoqlQuery:SecureAccountService.getAccounts:7:10")
 
 # out_fls_strip(E,Q,S): 0 facts
 
@@ -10,6 +11,15 @@ out_fls_dml("ApexMethod:StripTypes.deleteStripped","DmlStatement:StripTypes.dele
 out_fls_dml("ApexMethod:StripTypes.insertReadable","DmlStatement:StripTypes.insertReadable:4:3","insert")
 
 # out_fls_dbquery(E,Op): 0 facts
+
+# out_fls_context(E,Op,X): 4 facts
+out_fls_context("ApexMethod:IndustryController.getAccounts","SoqlQuery:IndustryController.getAccounts:5:16","Context:ApexMethod:IndustryController.getAccounts")
+out_fls_context("ApexMethod:SecureAccountService.getAccounts","SoqlQuery:SecureAccountService.getAccounts:7:10","Context:ApexMethod:SecureAccountService.getAccounts")
+out_fls_context("ApexMethod:StripTypes.deleteStripped","DmlStatement:StripTypes.deleteStripped:13:3","Context:ApexMethod:StripTypes.deleteStripped")
+out_fls_context("ApexMethod:StripTypes.insertReadable","DmlStatement:StripTypes.insertReadable:4:3","Context:ApexMethod:StripTypes.insertReadable")
+
+# out_fls_check(E,Op,X,C): 1 facts
+out_fls_check("ApexMethod:SecureAccountService.getAccounts","SoqlQuery:SecureAccountService.getAccounts:7:10","Context:ApexMethod:SecureAccountService.getAccounts","DescribeCheck:ApexMethod:SecureAccountService.getAccounts_isaccessible_d:o:account")
 
 # out_db_loop(E,Op,L): 0 facts
 
@@ -28,19 +38,25 @@ out_null_check("ApexMethod:IndustryController.getAccounts","SoqlBind:IndustryCon
 
 # out_unimplemented(T,Kind): 0 facts
 
-# out_location(X,File,Line,Column): 7 facts
+# out_location(X,File,Line,Column): 9 facts
 out_location("ApexMethod:IndustryController.getAccounts","{{TESTDATA}}/samples/regressions/IndustryController.cls",3,33)
+out_location("ApexMethod:SecureAccountService.getAccounts","{{TESTDATA}}/samples/regressions/SecureAccountService.cls",3,30)
 out_location("ApexMethod:StripTypes.deleteStripped","{{TESTDATA}}/samples/regressions/StripTypes.cls",11,21)
 out_location("ApexMethod:StripTypes.insertReadable","{{TESTDATA}}/samples/regressions/StripTypes.cls",3,21)
 out_location("DmlStatement:StripTypes.deleteStripped:13:3","{{TESTDATA}}/samples/regressions/StripTypes.cls",13,3)
 out_location("DmlStatement:StripTypes.insertReadable:4:3","{{TESTDATA}}/samples/regressions/StripTypes.cls",4,3)
 out_location("SoqlBind:IndustryController.getAccounts:5:74","{{TESTDATA}}/samples/regressions/IndustryController.cls",5,74)
 out_location("SoqlQuery:IndustryController.getAccounts:5:16","{{TESTDATA}}/samples/regressions/IndustryController.cls",5,16)
+out_location("SoqlQuery:SecureAccountService.getAccounts:7:10","{{TESTDATA}}/samples/regressions/SecureAccountService.cls",7,10)
 
-# out_attr(X,Name,Value): 13 facts
+# out_attr(X,Name,Value): 22 facts
 out_attr("ApexMethod:IndustryController.getAccounts","type","AuraEnabledMethod")
+out_attr("ApexMethod:SecureAccountService.getAccounts","type","AuraEnabledMethod")
 out_attr("ApexMethod:StripTypes.deleteStripped","type","AuraEnabledMethod")
 out_attr("ApexMethod:StripTypes.insertReadable","type","AuraEnabledMethod")
+out_attr("DescribeCheck:ApexMethod:SecureAccountService.getAccounts_isaccessible_d:o:account","checkMethod","isaccessible")
+out_attr("DescribeCheck:ApexMethod:SecureAccountService.getAccounts_isaccessible_d:o:account","checkObject","account")
+out_attr("DescribeCheck:ApexMethod:SecureAccountService.getAccounts_isaccessible_d:o:account","type","DescribeCheck")
 out_attr("DmlStatement:StripTypes.deleteStripped:13:3","recordType","Account")
 out_attr("DmlStatement:StripTypes.deleteStripped:13:3","type","DmlStatement")
 out_attr("DmlStatement:StripTypes.insertReadable:4:3","recordType","SObject")
@@ -51,11 +67,17 @@ out_attr("SoqlQuery:IndustryController.getAccounts:5:16","selectsField","Id")
 out_attr("SoqlQuery:IndustryController.getAccounts:5:16","selectsField","Industry")
 out_attr("SoqlQuery:IndustryController.getAccounts:5:16","selectsField","Name")
 out_attr("SoqlQuery:IndustryController.getAccounts:5:16","type","SoqlQuery")
+out_attr("SoqlQuery:SecureAccountService.getAccounts:7:10","accessMode","user")
+out_attr("SoqlQuery:SecureAccountService.getAccounts:7:10","fromObject","Account")
+out_attr("SoqlQuery:SecureAccountService.getAccounts:7:10","selectsField","Id")
+out_attr("SoqlQuery:SecureAccountService.getAccounts:7:10","selectsField","Name")
+out_attr("SoqlQuery:SecureAccountService.getAccounts:7:10","type","SoqlQuery")
 
-# out_class(X,Class): 4 facts
+# out_class(X,Class): 5 facts
 out_class("DmlStatement:StripTypes.deleteStripped:13:3","ApexClass:StripTypes")
 out_class("DmlStatement:StripTypes.insertReadable:4:3","ApexClass:StripTypes")
 out_class("SoqlBind:IndustryController.getAccounts:5:74","ApexClass:IndustryController")
 out_class("SoqlQuery:IndustryController.getAccounts:5:16","ApexClass:IndustryController")
+out_class("SoqlQuery:SecureAccountService.getAccounts:7:10","ApexClass:SecureAccountService")
 
 # out_custom_setting(Name): 0 facts

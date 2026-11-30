@@ -6,14 +6,14 @@
 # declarations (sourceFile, line, column, returnType, hasParameter); and the
 # code occurrences SoqlQuery, DmlStatement, MethodCall, PropertyAccess and
 # Loop with occursIn, invokes, accessesProperty, inLoop, argumentOf,
-# receiverOf, subqueryOf, methodName, calledAs, dmlOperation, accessMode,
+# receiverOf, subqueryOf, methodName, calledAs, receiverName, dmlOperation, accessMode,
 # accessType, recordType, setsField, assignsLocal, passesLocal, fromObject,
 # sObjectTypeFilter, selectsField and selectsAllFields; accessorBody of
 # properties and instantiates of code; the SoqlBind
 # entities of bind variables with boundIn, bindsVariable and nullChecked; and
-# the value analysis: contexts (rootContext, contextOf, and ContextCall
-# entities with callFrom, callOf and callTo), unreachableIn, endsInThrow,
-# nullDereference and operator.
+# the value analysis: contexts (rootContext, constructedContext, contextOf,
+# and ContextCall entities with callFrom, callOf and callTo), unreachableIn,
+# endsInThrow, nullDereference, operator, nullBind and knownBind.
 #
 # The engine appends sf_target_file(File) for each targeted file.
 #
@@ -106,8 +106,13 @@ entry(P) :- entry_property(P), belongsTo(P, C), vf_controller(C), exposed_method
 
 target_entry(E) :- entry(E), sourceFile(E, F), sf_target_file(F).
 
-# Calls and the methods and constructors they invoke.
-site_callee(S, M, C) :- type(S, "MethodCall"), occursIn(S, M), invokes(S, C).
+# Calls and the methods and constructors they run: the one a call resolves
+# to, and, for a call on an object whose class the value analysis knows (an
+# interface method, or a method a subclass overrides), the method of that
+# class, as SFGE runs the method of the instance's class.
+call_target(S, C) :- type(S, "MethodCall"), invokes(S, C).
+call_target(S, C) :- callOf(K, S), type(S, "MethodCall"), callTo(K, X), contextOf(X, C).
+site_callee(S, M, C) :- type(S, "MethodCall"), occursIn(S, M), call_target(S, C).
 # Reading or writing a property whose accessor has a body runs the accessor,
 # as SFGE runs it.
 site_callee(S, M, C) :- type(S, "PropertyAccess"), occursIn(S, M), accessesProperty(S, C).
@@ -139,7 +144,13 @@ entry_root(E, C) :- target_entry(E), belongsTo(E, C).
 # ContextCall, and unreachableIn lists the queries, DML and calls that cannot
 # run in it.  SFGE excludes the same paths.
 ctx_call(X, S, X2) :- callFrom(K, X), callOf(K, S), callTo(K, X2).
-entry_context(E, X) :- entry_root(E, R), rootContext(R, X).
+entry_context(E, X) :- entry_root(E, R), R != E, rootContext(R, X).
+entry_context(E, X) :- target_entry(E), !instance_entry(E), rootContext(E, X).
+# An instance entry point runs on an object one of its class's constructors
+# has just created, with the field values that constructor and the instance
+# field initializers leave (constructedContext).  When every constructor
+# throws, it never runs.
+entry_context(E, X) :- instance_entry(E), constructedContext(E, X).
 
 # As in SFGE, the paths of the entry point that end in a throw are not
 # followed (in Apex the exception also undoes the transaction's DML).
@@ -261,12 +272,16 @@ out_schema_loop(E, Y, L) :- loop_context(E, X, L), L != "", contextOf(X, M), sch
 
 reaches_schema(M, X) :- schema_call(X, M).
 reaches_schema(M, X) :- site_callee(_, M, C), reaches_schema(C, X).
+# The schema calls that can run in a context or in the contexts its calls
+# run in.
+ctx_schema(X, Y) :- schema_call(Y, M), contextOf(X, M), !unreachableIn(X, Y).
+ctx_schema(X, Y) :- ctx_call(X, _, X2), ctx_schema(X2, Y).
 
 # A point that can run in context X, at a line and column, that leads to the
 # schema call Y: the call itself or a call of a method that reaches it.  Y
 # runs before the sink when its point comes first in the same context.
 live_event(E, X, L, Col, Y) :- ctx_reach(E, X), contextOf(X, M), schema_call(Y, M), !unreachableIn(X, Y), !thrown(E, X, Y), line(Y, L), column(Y, Col).
-live_event(E, X, L, Col, Y) :- ctx_reach(E, X), ctx_call(X, S, X2), !thrown(E, X, S), contextOf(X2, C), reaches_schema(C, Y), line(S, L), column(S, Col).
+live_event(E, X, L, Col, Y) :- ctx_reach(E, X), ctx_call(X, S, X2), !thrown(E, X, S), ctx_schema(X2, Y), line(S, L), column(S, Col).
 out_schema_preceded(E, Sink, Y) :- live_event(E, X, L1, _, Y), live_event(E, X, L2, _, Sink), L1 < L2, Y != Sink.
 out_schema_preceded(E, Sink, Y) :- live_event(E, X, L, C1, Y), live_event(E, X, L, C2, Sink), C1 < C2, Y != Sink.
 
@@ -284,21 +299,19 @@ runs_twice(E, M) :- called_from(E, M, S1), called_from(E, M, S2), S1 != S2.
 runs_twice(E, M) :- runs_twice(E, N), site_callee(_, N, M), schema_reaching(M).
 out_schema_call_repeat(E, Sink, C, S) :- schema_call_site(E, Sink, C, S), occursIn(S, N), runs_twice(E, N).
 
-# ApexFlsViolation.  A describe check anywhere on the paths from the entry
-# point counts as sanitizing the operations the entry point reaches.
-check_name("isAccessible", "isaccessible").
-check_name("isaccessible", "isaccessible").
-check_name("isCreateable", "iscreateable").
-check_name("iscreateable", "iscreateable").
-check_name("isUpdateable", "isupdateable").
-check_name("isupdateable", "isupdateable").
-check_name("isDeletable", "isdeletable").
-check_name("isdeletable", "isdeletable").
-check_name("isUndeletable", "isundeletable").
-check_name("isundeletable", "isundeletable").
-check_name("isMergeable", "ismergeable").
-check_name("ismergeable", "ismergeable").
-entry_has_check(E, Check) :- reach(E, M), occursIn(S, M), methodName(S, Name), check_name(Name, Check).
+# ApexFlsViolation.  As in SFGE, a describe check (isAccessible,
+# isCreateable, ...) sanitizes an operation when a condition on the path
+# before the operation found it true.  aer gives, for each context, the
+# DescribeCheck entities that hold where an occurrence runs, on every path of
+# the context to it (checkHoldsAt the occurrence), or where the code ends
+# (checkHoldsAt the code), with checkMethod, checkObject and, for a field,
+# checkField.  A check that holds at a call holds in the code the call runs,
+# on the paths from the entry point through the call.  The engine matches the
+# checks with the object, the fields and the kind of each operation
+# (fls.go).
+check_at(X, Y, C) :- checkHoldsAt(C, Y), checkContext(C, X).
+guard_in(E, X2, C) :- check_at(X, S, C), ctx_call(X, S, X2), ctx_reach(E, X), !thrown(E, X, S).
+guard_in(E, X2, C) :- guard_in(E, X, C), ctx_call(X, S, X2), !thrown(E, X, S).
 
 # stripInaccessible with its AccessType, which must match the operation as
 # in SFGE: READABLE for reads, CREATABLE for inserts, UPDATABLE for updates
@@ -315,7 +328,7 @@ strip_of(Q, S) :- read_query(Q), argumentOf(Q, S), strip_call(S, "READABLE").
 strip_of(Q, S) :- read_query(Q), assignsLocal(Q, V), occursIn(Q, M), occursIn(S, M), passesLocal(S, V), strip_call(S, "READABLE").
 has_strip(Q) :- strip_of(Q, _).
 
-out_fls_read(E, Q) :- live_op(E, Q), read_query(Q), !has_strip(Q), !entry_has_check(E, "isaccessible").
+out_fls_read(E, Q) :- live_op(E, Q), read_query(Q), !has_strip(Q).
 out_fls_strip(E, Q, S) :- live_op(E, Q), read_query(Q), strip_of(Q, S).
 
 dml_kind(Op, K) :- type(Op, "DmlStatement"), dmlOperation(Op, K).
@@ -325,14 +338,6 @@ dml_kind(Op, "upsert") :- invokes(Op, "ApexMethod:System.Database.upsert").
 dml_kind(Op, "delete") :- invokes(Op, "ApexMethod:System.Database.delete").
 dml_kind(Op, "undelete") :- invokes(Op, "ApexMethod:System.Database.undelete").
 dml_kind(Op, "merge") :- invokes(Op, "ApexMethod:System.Database.merge").
-
-check_for("insert", "iscreateable").
-check_for("update", "isupdateable").
-check_for("upsert", "iscreateable").
-check_for("upsert", "isupdateable").
-check_for("delete", "isdeletable").
-check_for("undelete", "isundeletable").
-check_for("merge", "ismergeable").
 
 strip_type_for("insert", "CREATABLE").
 strip_type_for("update", "UPDATABLE").
@@ -345,9 +350,16 @@ strip_type_for("upsert", "UPSERTABLE").
 user_mode(Op) :- dml_kind(Op, _), accessMode(Op, "user").
 dml_stripped(Op) :- dml_kind(Op, K), strip_type_for(K, T), argumentOf(X, Op), strip_value(X, T).
 dml_stripped(Op) :- dml_kind(Op, K), strip_type_for(K, T), passesLocal(Op, V), occursIn(Op, M), local_from_strip(M, V, T).
-dml_unchecked(E, Op) :- live_op(E, Op), dml_kind(Op, K), check_for(K, Check), !entry_has_check(E, Check).
+out_fls_dml(E, Op, K) :- live_op(E, Op), dml_kind(Op, K), !user_mode(Op), !dml_stripped(Op).
 
-out_fls_dml(E, Op, K) :- dml_unchecked(E, Op), dml_kind(Op, K), !user_mode(Op), !dml_stripped(Op).
+# The contexts in which a reported read or DML runs for an entry point, and
+# the checks that hold there.  The operation is sanitized when the checks
+# of every context cover it.
+fls_context(E, Op, X) :- out_fls_read(E, Op), live_in(E, X, Op).
+fls_context(E, Op, X) :- out_fls_dml(E, Op, _), live_in(E, X, Op).
+out_fls_context(E, Op, X) :- fls_context(E, Op, X).
+out_fls_check(E, Op, X, C) :- fls_context(E, Op, X), check_at(X, Op, C).
+out_fls_check(E, Op, X, C) :- fls_context(E, Op, X), guard_in(E, X, C).
 
 # Database.query.  A string literal, or a local variable the code assigns
 # only that literal, is parsed and checked as an inline query is (aer gives
@@ -378,7 +390,7 @@ out_fls_dbquery(E, Op) :- live_op(E, Op), unresolved_query(Op).
 # bind of a field path such as acc.Name binds such a value when its variable
 # does.  The violation is at the variable, as SFGE reports it.
 open_value(E, R, V) :- entry_root(E, R), hasParameter(R, V).
-open_value(E, M, V) :- open_argument(E, S, I), invokes(S, M), parameterOf(P, M), position(P, I), parameterName(P, V).
+open_value(E, M, V) :- open_argument(E, S, I), call_target(S, M), parameterOf(P, M), position(P, I), parameterName(P, V).
 open_argument(E, S, I) :- ctx_reach(E, X), ctx_call(X, S, _), argumentOf(A, S), type(A, "Argument"), expressionKind(A, "Null"), position(A, I).
 open_argument(E, S, I) :- open_value(E, M, V), contextOf(X, M), ctx_call(X, S, _), ctx_reach(E, X), argumentOf(A, S), type(A, "Argument"), variableName(A, V), !nullChecked(A, V),
     position(A, I).
@@ -395,9 +407,16 @@ this_bind(B) :- bindsVariable(B, V), :string:matches(V, "(?i)^this\\.").
 null_field_bind(B) :- this_bind(B), bindsRoot(B, R), occursIn(B, M), belongsTo(M, C), null_field(C, R).
 query_bind(Q, B) :- boundIn(B, Q), top_query(Q).
 query_bind(Q, B) :- boundIn(B, S), subqueryOf(S, Q).
+# A bind whose value the value analysis knows to be a String or number
+# wherever the query runs (knownBind, such as X.class.getName()) is not open.
+unknown_bind(E, B) :- live_in(E, X, Q), query_bind(Q, B), !knownBind(X, B).
 out_null_check(E, B, V) :- live_op(E, Q), query_bind(Q, B), occursIn(B, M), bindsRoot(B, R), open_value(E, M, R), !this_bind(B), bindsVariable(B, V),
-    !nullChecked(B, V).
+    !nullChecked(B, V), unknown_bind(E, B).
 out_null_check(E, B, V) :- live_op(E, Q), query_bind(Q, B), null_field_bind(B), bindsVariable(B, V), !nullChecked(B, V).
+# A bind whose value the value analysis finds can be null where the query
+# runs: a field of a record created with that field set to null, or a value
+# in the then branch of a check that it is null.
+out_null_check(E, B, V) :- live_in(E, X, Q), query_bind(Q, B), nullBind(X, B), bindsVariable(B, V), !nullChecked(B, V).
 
 # ApexNullPointerException: a call on a local variable or parameter, an
 # arithmetic operand, or an Integer.valueOf-style argument whose value is
@@ -439,6 +458,7 @@ reported(X) :- out_fls_strip(_, X, _).
 reported(X) :- out_fls_strip(_, _, X).
 reported(E) :- out_fls_dml(E, _, _).
 reported(X) :- out_fls_dml(_, X, _).
+reported(C) :- out_fls_check(_, _, _, C).
 reported(E) :- out_fls_dbquery(E, _).
 reported(X) :- out_fls_dbquery(_, X).
 reported(E) :- out_null_check(E, _, _).
@@ -461,6 +481,18 @@ out_attr(X, "recordType", V) :- reported(X), recordType(X, V).
 out_attr(X, "setsField", V) :- reported(X), setsField(X, V).
 out_attr(X, "calledAs", V) :- reported(X), calledAs(X, V).
 out_attr(X, "operator", V) :- reported(X), operator(X, V).
+out_attr(X, "checkMethod", V) :- reported(X), checkMethod(X, V).
+out_attr(X, "checkObject", V) :- reported(X), checkObject(X, V).
+out_attr(X, "checkField", V) :- reported(X), checkField(X, V).
 
-# The custom settings, which SFGE requires no CRUD or FLS check for.
+# The custom settings, which SFGE requires no CRUD or FLS check for: those
+# the metadata declares, and, as SFGE also finds them in the code
+# (AbstractMetadataInfoImpl.findCustomSettings), each name ending in __c on
+# which the code calls getInstance or getValues with at most one argument, or
+# getOrgDefaults or getAll with none (X__c.getInstance()).
 out_custom_setting(N) :- type(X, "CustomSetting"), apiName(X, N).
+call_has_argument(S, I) :- argumentOf(A, S), type(A, "Argument"), position(A, I).
+out_custom_setting(N) :- receiverName(S, N), :string:matches(N, "(?i)__c$"), methodName(S, M), :string:matches(M, "(?i)^(getinstance|getvalues)$"),
+    !call_has_argument(S, 1).
+out_custom_setting(N) :- receiverName(S, N), :string:matches(N, "(?i)__c$"), methodName(S, M), :string:matches(M, "(?i)^(getorgdefaults|getall)$"),
+    !call_has_argument(S, 0).

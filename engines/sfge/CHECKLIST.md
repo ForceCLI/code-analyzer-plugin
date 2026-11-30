@@ -32,18 +32,35 @@ e2ac4f9).
 - [x] Value-dependent path exclusion: aer contexts (`rootContext`,
       `callFrom`/`callOf`/`callTo`, `unreachableIn`, `endsInThrow`); rules
       follow only calls and report only operations that can run
-- [ ] Field values, collection sizes and method-returned strings are not
-      tracked
+- [x] Field values, collection sizes and method-returned strings: aer
+      tracks static and instance fields (with `constructedContext` for
+      instance entry points), objects created with `new`, record fields,
+      collection sizes, method results, `Test.isRunningTest()`, String
+      concatenation and `String.format`; `nullBind`/`knownBind` for
+      MissingNullCheckOnSoqlVariable; samples `fieldvalues`, `collections`,
+      `methodvalues`
 
 ## 3. Approximations in the README table
 
-- [ ] Describe checks per object and field, only in conditions, only before
-      the operation: needs facts naming the object and field of a check and
-      the conditions it is in, and path order
+- [x] Describe checks per object and field, only in conditions, only before
+      the operation: aer `DescribeCheck` facts (`checkContext`,
+      `checkHoldsAt`, `checkMethod`, `checkObject`, `checkField`) from
+      describe values the value analysis tracks; rules.mg carries checks
+      into callees; fls.go matches kind, level, object and fields (sample
+      `describechecks`). A check at a call counts in everything the call
+      reaches from the entry point (not per path); describe results cached
+      by `SObjectType` are not resolved
 - [x] `Database` DML calls with more arguments than records plus one (SFGE
       bug; checked, see section 8)
-- [ ] "Preceded by" ordering across methods: not changed
-- [ ] Fields written in other methods: needs value flow
+- [ ] "Preceded by" ordering across methods: aer gives no control-flow order
+      of occurrences, only line and column; needs a fact relating two
+      occurrences of a code unit when the second can run after the first on
+      one path. Lookups are now counted only when they can run in the
+      contexts the calls run in (`ctx_schema`)
+- [x] Fields written in other methods: a callee's field values reach the
+      caller after the call
+- [ ] SObject fields set on records in other methods (`setsField`), and
+      fields of queried records read through variables
 - [x] Field-access records, generic SObject; DML on for-each loop variables
       is checked (SFGE bug, see section 8)
 
@@ -106,12 +123,36 @@ e2ac4f9).
       (`statics`), `webService` methods as entry points (`types`), upsert
       checked as INSERT and UPDATE (`dml`), `RecordType` queries filtered by
       `SObjectType` checked as that object (`fls`)
-- [ ] Value tracking (fields, collection sizes, method results): counted in
-      the README, not built
-- [ ] Describe checks matched by object, field and path: 9 NPSP SFGE-only
-      violations
-- [ ] 51 NPSP and 8 DLRS engine-only violations in groups of 1 to 6 without a
-      determined cause
+- [x] Value tracking (fields, collection sizes, method results): built;
+      NPSP engine-only 2372 -> 2305, DLRS 85 -> 68, Common unchanged
+- [x] SFGE bugs found while tracking values: `sfge-bug-tested-boolean-becomes-null`
+      (NPSP `ADV_Adapter`), `sfge-bug-foreach-runs-once`;
+      `sfge-bug-untyped-argument` extended (catch variable in NPSP
+      `STG_InstallScript`, property argument in DLRS `RollupService`)
+- [ ] 89 NPSP and 1 DLRS engine-only violations still excluded by SFGE at a
+      condition on values the engine does not decide
+- [x] Describe checks matched by object, field and path: 8 of the 9 NPSP
+      SFGE-only violations now common; the ninth is
+      `sfge-bug-dml-unresolved-records`
+- [x] Undetermined differences classified (investigation in the scratchpad
+      `sfgeundet`): E1 (property reads run only the getter, writes only the
+      setter; sample `properties`), E2 (custom settings found by use: aer
+      `receiverName`, sample `customsettings`), E3 (calls on an object whose
+      class is known run that class's method: aer value analysis, sample
+      `interfaces`); new SFGE bugs `sfge-bug-ternary-condition`,
+      `sfge-bug-soql-where-parenthesis`, `sfge-bug-this-value`,
+      `sfge-bug-dml-unresolved-records`, `sfge-bug-while-false-condition`,
+      `sfge-bug-list-contains-unknown`, `sfge-bug-describe-result-fields`,
+      `sfge-bug-sobjecttype-chain-without-schema` with samples; additions to
+      `sfge-bug-untyped-argument`, `sfge-bug-property-in-chain` and
+      `sfge-bug-unknown-query-string` (samples `indexargs`, `propertychains`,
+      `querystrings`)
+- [x] Static initializations in the cause chains (the 8 differences without
+      a call chain); `String.isBlank` of null decided (removes the one NPSP
+      ApexNullPointerException difference)
+- [ ] 4 NPSP engine-only violations from describe checks aer does not
+      resolve (`UTIL_Describe.getObjectDescribe(SObjectType)` caches by
+      `SObjectType`), 1 from "preceded by" by source position
 
 ## 7. Parity runs
 

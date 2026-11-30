@@ -59,8 +59,9 @@ type queryLevel struct {
 // USER_MODE or WITH SECURITY_ENFORCED and with a field other than Id, other
 // than the objects SFGE requires no check to read (needsReadCheck).  WITH
 // USER_MODE and WITH SECURITY_ENFORCED on a query also protect its
-// subqueries.
-func readMessages(d *deduced, query string) []string {
+// subqueries.  The message names the fields the describe checks of some
+// context do not cover; an object they cover in every context has none.
+func readMessages(d *deduced, query string, contexts [][]describeCheck) []string {
 	var levels []queryLevel
 	var visit func(id string, protected bool)
 	visit = func(id string, protected bool) {
@@ -87,6 +88,12 @@ func readMessages(d *deduced, query string) []string {
 		fields := withoutAlwaysAccessible(level.fields)
 		if len(fields) == 0 && !level.allFields {
 			continue
+		}
+		if !level.allFields {
+			var ok bool
+			if fields, ok = uncheckedFields(contexts, "isaccessible", level.object, fields); !ok {
+				continue
+			}
 		}
 		object := level.object
 		if object == "" {
@@ -135,23 +142,159 @@ func mergeLevel(levels []queryLevel, level queryLevel) []queryLevel {
 }
 
 // writeMessage returns the message of a DML statement or Database DML call
-// on records of recordType with the fields set on them.
-func writeMessage(vt validationType, recordType string, fields []string) string {
+// on records of recordType with the fields set on them, and false when the
+// describe checks of every context sanitize it: for a delete, undelete or
+// merge an object check of the kind, and for an insert or update field
+// checks of the kind that cover the fields set (any one when the code sets
+// none).  The message names the fields left unchecked.
+func writeMessage(vt validationType, recordType string, fields []string, contexts [][]describeCheck) (string, bool) {
 	if recordType == "" {
-		return unresolvedMessage(vt)
+		return unresolvedMessage(vt), true
 	}
+	method := checkMethods[vt.name]
 	level, fieldInfo := "CRUD", ""
 	if vt.fieldLevel {
 		level = "FLS"
 		fields = withoutAlwaysAccessible(sortedFoldSet(fields))
+		var ok bool
+		if fields, ok = uncheckedFields(contexts, method, recordType, fields); !ok {
+			return "", false
+		}
 		if len(fields) == 0 {
 			fields = []string{unknownName}
 		}
 		fieldInfo = flsFieldInformation(fields, false, recordType)
-	} else if hasUnhandledSegment(recordType) {
-		fieldInfo = flsFieldInformation(nil, false, recordType)
+	} else {
+		if objectChecked(contexts, method, recordType) {
+			return "", false
+		}
+		if hasUnhandledSegment(recordType) {
+			fieldInfo = flsFieldInformation(nil, false, recordType)
+		}
 	}
-	return fmt.Sprintf(missingCrudFlsTemplate, level, vt.name, recordType, fieldInfo)
+	return fmt.Sprintf(missingCrudFlsTemplate, level, vt.name, recordType, fieldInfo), true
+}
+
+// checkMethods gives the describe method that checks each operation
+// (FlsConstants.FlsValidationType).
+var checkMethods = map[string]string{
+	"READ":     "isaccessible",
+	"INSERT":   "iscreateable",
+	"UPDATE":   "isupdateable",
+	"DELETE":   "isdeletable",
+	"UNDELETE": "isundeletable",
+	"MERGE":    "ismergeable",
+}
+
+// describeCheck is a describe check that holds where an operation runs:
+// its method, in lowercase, and the object and field it checks (field is ""
+// for an object check).
+type describeCheck struct {
+	method, object, field string
+}
+
+// flsCheckSet holds, for each entry point and operation, the checks that
+// hold in each context the entry point runs the operation in.
+type flsCheckSet map[[2]string]map[string][]describeCheck
+
+func flsChecks(d *deduced) flsCheckSet {
+	set := flsCheckSet{}
+	add := func(entry, op, context string) map[string][]describeCheck {
+		key := [2]string{entry, op}
+		if set[key] == nil {
+			set[key] = map[string][]describeCheck{}
+		}
+		return set[key]
+	}
+	for _, f := range d.results["out_fls_context"] {
+		contexts := add(f[0], f[1], f[2])
+		if _, ok := contexts[f[2]]; !ok {
+			contexts[f[2]] = nil
+		}
+	}
+	for _, f := range d.results["out_fls_check"] {
+		contexts := add(f[0], f[1], f[2])
+		contexts[f[2]] = append(contexts[f[2]], describeCheck{
+			method: strings.ToLower(d.attr(f[3], "checkMethod")),
+			object: d.attr(f[3], "checkObject"),
+			field:  d.attr(f[3], "checkField"),
+		})
+	}
+	return set
+}
+
+// of returns the checks of each context in which the entry point runs the
+// operation.
+func (s flsCheckSet) of(entry, op string) [][]describeCheck {
+	var result [][]describeCheck
+	contexts := s[[2]string{entry, op}]
+	names := make([]string, 0, len(contexts))
+	for name := range contexts {
+		names = append(names, name)
+	}
+	sort.Strings(names)
+	for _, name := range names {
+		result = append(result, contexts[name])
+	}
+	return result
+}
+
+// uncheckedFields returns the fields of an operation on object that field
+// checks with the method do not cover in some context, and false when they
+// are covered in every context.  As in SFGE (ValidationVerifier), a context
+// with no field check of the method on the object, compared without regard
+// to case, leaves every field unchecked; one with such checks leaves the
+// fields none of them names, and none when the operation has no fields.
+// No contexts stand for one context without checks.
+func uncheckedFields(contexts [][]describeCheck, method, object string, fields []string) ([]string, bool) {
+	if len(contexts) == 0 {
+		contexts = [][]describeCheck{nil}
+	}
+	var unchecked []string
+	for _, checks := range contexts {
+		checked := map[string]bool{}
+		matched := false
+		for _, c := range checks {
+			if c.method == method && c.field != "" && object != "" && strings.EqualFold(c.object, object) {
+				matched = true
+				checked[strings.ToLower(c.field)] = true
+			}
+		}
+		if !matched {
+			if len(fields) == 0 {
+				return fields, true
+			}
+			unchecked = append(unchecked, fields...)
+			continue
+		}
+		for _, f := range fields {
+			if !checked[strings.ToLower(f)] {
+				unchecked = append(unchecked, f)
+			}
+		}
+	}
+	unchecked = sortedFoldSet(unchecked)
+	return unchecked, len(unchecked) > 0
+}
+
+// objectChecked reports whether an object check with the method on the
+// object holds in every context.
+func objectChecked(contexts [][]describeCheck, method, object string) bool {
+	if len(contexts) == 0 {
+		return false
+	}
+	for _, checks := range contexts {
+		found := false
+		for _, c := range checks {
+			if c.method == method && c.field == "" && strings.EqualFold(c.object, object) {
+				found = true
+			}
+		}
+		if !found {
+			return false
+		}
+	}
+	return true
 }
 
 // unresolvedMessage is the message for an operation whose object the facts

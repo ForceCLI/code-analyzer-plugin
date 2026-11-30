@@ -40,7 +40,7 @@ var rules = []rule{
 		category:    "Security",
 		description: "Identifies data read/write operations that may not have CRUD/FLS",
 		url:         "https://developer.salesforce.com/docs/platform/salesforce-code-analyzer/guide/rules-sfge.html#apexflsviolation",
-		queries:     []string{"out_fls_read(E, Q)", "out_fls_strip(E, Q, S)", "out_fls_dml(E, Op, Kind)", "out_fls_dbquery(E, Op)"},
+		queries:     []string{"out_fls_read(E, Q)", "out_fls_strip(E, Q, S)", "out_fls_dml(E, Op, Kind)", "out_fls_dbquery(E, Op)", "out_fls_context(E, Op, X)", "out_fls_check(E, Op, X, C)"},
 		convert:     convertFls,
 	},
 	{
@@ -175,13 +175,14 @@ func loopOccurrence(d *deduced, loop string) string {
 func convertFls(d *deduced, e *Engine) []engineapi.Violation {
 	const ruleName = "ApexFlsViolation"
 	var violations []engineapi.Violation
+	checks := flsChecks(d)
 	for _, f := range d.results["out_fls_read"] {
-		for _, message := range readMessages(d, f[1]) {
+		for _, message := range readMessages(d, f[1], checks.of(f[0], f[1])) {
 			e.addPathViolation(&violations, d, ruleName, message, f[0], f[1])
 		}
 	}
 	for _, f := range d.results["out_fls_strip"] {
-		if len(readMessages(d, f[1])) > 0 {
+		if len(readMessages(d, f[1], nil)) > 0 {
 			e.addPathViolation(&violations, d, ruleName, stripWarningMessage(), f[0], f[1])
 		}
 	}
@@ -194,8 +195,9 @@ func convertFls(d *deduced, e *Engine) []engineapi.Violation {
 			if !ok {
 				continue
 			}
-			message := writeMessage(vt, d.attr(f[1], "recordType"), d.attrValues(f[1], "setsField"))
-			e.addPathViolation(&violations, d, ruleName, message, f[0], f[1])
+			if message, ok := writeMessage(vt, d.attr(f[1], "recordType"), d.attrValues(f[1], "setsField"), checks.of(f[0], f[1])); ok {
+				e.addPathViolation(&violations, d, ruleName, message, f[0], f[1])
+			}
 		}
 	}
 	for _, f := range d.results["out_fls_dbquery"] {

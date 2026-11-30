@@ -24,6 +24,10 @@ global class PropertyEntry {
 	global void rename(String name) {
 		label = name;
 	}
+	global String readLabel() {
+		String current = label;
+		return current;
+	}
 	private Boolean check() {
 		List<Account> accounts = [SELECT Name FROM Account LIMIT 1];
 		return accounts.isEmpty();
