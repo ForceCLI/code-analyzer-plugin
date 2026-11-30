@@ -1,0 +1,6907 @@
+{
+ "rule": "@typescript-eslint/no-unnecessary-type-assertion",
+ "skipped": 0,
+ "skippedReasons": {},
+ "cases": [
+  {
+   "valid": true,
+   "code": "\ntype RecursiveMethod<Options = {}> = (<NewOptions = {}>(\n  options: NewOptions,\n) => RecursiveMethod<Options & NewOptions>) &\n  ((command: string) => Promise<void>);\n\ndeclare const recursiveMethod: RecursiveMethod;\ndeclare const value: object;\n\nvalue as unknown as typeof recursiveMethod;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction castToSubtype<T extends string>(value: string): T {\n  return value as T;\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nimport { TSESTree } from '@typescript-eslint/utils';\ndeclare const member: TSESTree.TSEnumMember;\nif (\n  member.id.type === AST_NODE_TYPES.Literal &&\n  typeof member.id.value === 'string'\n) {\n  const name = member.id as TSESTree.StringLiteral;\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst c = 1;\nlet z = c as number;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst c = 1;\nlet z = c as const;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst c = 1;\nlet z = c as 1;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype Bar = 'bar';\nconst data = {\n  x: 'foo' as 'foo',\n  y: 'bar' as Bar,\n};\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "[1, 2, 3, 4, 5].map(x => [x, 'A' + x] as [number, string]);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nlet x: Array<[number, string]> = [1, 2, 3, 4, 5].map(\n  x => [x, 'A' + x] as [number, string],\n);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let y = 1 as 1;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const foo = 3 as number;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const foo = <number>3;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype Tuple = [3, 'hi', 'bye'];\nconst foo = [3, 'hi', 'bye'] as Tuple;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype PossibleTuple = {};\nconst foo = {} as PossibleTuple;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype PossibleTuple = { hello: 'hello' };\nconst foo = { hello: 'hello' } as PossibleTuple;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype PossibleTuple = { 0: 'hello'; 5: 'hello' };\nconst foo = { 0: 'hello', 5: 'hello' } as PossibleTuple;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nlet bar: number | undefined = x;\nlet foo: number = bar!;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const a: { data?: unknown };\n\nconst x = a.data!;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare function foo(arg?: number): number | void;\nconst bar: number = foo()!;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype Foo = number;\nconst foo = (3 + 5) as Foo;\n      ",
+   "options": [
+    {
+     "typesToIgnore": [
+      "Foo"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const foo = (3 + 5) as any;",
+   "options": [
+    {
+     "typesToIgnore": [
+      "any"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "(Syntax as any).ArrayExpression = 'foo';",
+   "options": [
+    {
+     "typesToIgnore": [
+      "any"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const foo = (3 + 5) as string;",
+   "options": [
+    {
+     "typesToIgnore": [
+      "string"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype Foo = number;\nconst foo = <Foo>(3 + 5);\n      ",
+   "options": [
+    {
+     "typesToIgnore": [
+      "Foo"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nlet bar: number;\nbar! + 1;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nlet bar: undefined | number;\nbar! + 1;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nlet bar: number, baz: number;\nbar! + 1;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction foo<T extends string | undefined>(bar: T) {\n  return bar!;\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype Data<T> = { value?: T };\ntype ValueType<TData> = TData extends Data<infer T> ? T : never;\n\nexport const foo = <TData extends Data<any>>(data: TData) => {\n  const getValue = () => data.value as ValueType<TData> | undefined;\n  const value: ValueType<TData> = getValue()!;\n  return value;\n};\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction bar<T extends any>(value: T | undefined): T {\n  return value!;\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare function nonNull(s: string);\nlet s: string | null = null;\nnonNull(s!);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst x: number | null = null;\nconst y: number = x!;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst x: number | null = null;\nclass Foo {\n  prop: number = x!;\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass T {\n  a = 'a' as const;\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass T {\n  a = 3 as 3;\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst foo = 'foo';\n\nclass T {\n  readonly test = `${foo}` as const;\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass T {\n  readonly a = { foo: 'foo' } as const;\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const y: number | null;\nconsole.log(y!);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare function foo(str?: string): void;\ndeclare const str: string | null;\n\nfoo(str!);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare function a(a: string): any;\ndeclare const b: string | null;\nclass Mx {\n  @a(b!)\n  private prop = 1;\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction testFunction(_param: string | undefined): void {\n  /* noop */\n}\nconst value = 'test' as string | null | undefined;\ntestFunction(value!);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction testFunction(_param: string | null): void {\n  /* noop */\n}\nconst value = 'test' as string | null | undefined;\ntestFunction(value!);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare namespace JSX {\n  interface IntrinsicElements {\n    div: { key?: string | number };\n  }\n}\n\nfunction Test(props: { id?: null | string | number }) {\n  return <div key={props.id!} />;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "react.tsx",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst a = [1, 2];\nconst b = [3, 4];\nconst c = [...a, ...b] as const;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const a = [1, 2] as const;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const a = { foo: 'foo' } as const;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst a = [1, 2];\nconst b = [3, 4];\nconst c = <const>[...a, ...b];\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const a = <const>[1, 2];",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const a = <const>{ foo: 'foo' };",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nlet a: number | undefined;\nlet b: number | undefined;\nlet c: number;\na = b;\nc = b!;\na! -= 1;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nlet a: { b?: string } | undefined;\na!.b = '';\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nlet value: number | undefined;\nlet values: number[] = [];\n\nvalue = values.pop()!;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare function foo(): number | undefined;\nconst a = foo()!;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare function foo(): number | undefined;\nconst a = foo() as number;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare function foo(): number | undefined;\nconst a = <number>foo();\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const arr: (object | undefined)[];\nconst item = arr[0]!;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const arr: (object | undefined)[];\nconst item = arr[0] as object;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const arr: (object | undefined)[];\nconst item = <object>arr[0];\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst array: object[] = [{}];\n\nlet nullish: object | undefined;\nnullish ??= array[1] as object | undefined;\n\nlet falsy: object | undefined;\nfalsy ||= array[1] as object | undefined;\n\nlet truthy: object | undefined = {};\ntruthy &&= array[1] as object | undefined;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction foo(item: string) {}\nfunction bar(items: string[]) {\n  for (let i = 0; i < items.length; i++) {\n    foo(items[i]!);\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.noUncheckedIndexedAccess.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const myString: 'foo';\nconst templateLiteral = `${myString}-somethingElse` as const;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const myString: 'foo';\nconst templateLiteral = `${myString}-somethingElse` as const;\n      ",
+   "options": [
+    {
+     "checkLiteralConstAssertions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const myString: 'foo';\nconst templateLiteral = <const>`${myString}-somethingElse`;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst myString = 'foo';\nconst templateLiteral = `${myString}-somethingElse` as const;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype ValuePath = 'values' | `values.${string}`;\n\ndeclare function apply(paths: ValuePath[]): void;\n\nexport function update(ids: string[]) {\n  apply(ids.map(id => `values.${id}` as ValuePath));\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let a = `a` as const;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const foo: {\n  a?: string;\n};\nconst bar = foo.a as string;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.exactOptionalPropertyTypes.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const foo: {\n  a?: string | undefined;\n};\nconst bar = foo.a as string;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.exactOptionalPropertyTypes.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const foo: {\n  a: string;\n};\nconst bar = foo.a as string | undefined;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.exactOptionalPropertyTypes.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const foo: {\n  a?: string | null | number;\n};\nconst bar = foo.a as string | undefined;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.exactOptionalPropertyTypes.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const foo: {\n  a?: string | number;\n};\nconst bar = foo.a as string | undefined | bigint;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.exactOptionalPropertyTypes.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nif (Math.random()) {\n  {\n    var x = 1;\n  }\n}\nx!;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nenum T {\n  Value1,\n  Value2,\n}\n\ndeclare const a: T.Value1;\nconst b = a as T.Value2;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nenum T {\n  Value1,\n  Value2,\n}\n\ndeclare const a: T.Value1;\nconst b = a as T;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nenum T {\n  Value1 = 0,\n  Value2 = 1,\n}\n\nconst b = 1 as T.Value2;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst foo: unknown = {};\nconst baz: {} = foo!;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst foo: unknown = {};\nconst bar: object = foo!;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare function foo<T extends unknown>(bar: T): T;\nconst baz: unknown = {};\nfoo(baz!);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const a = `a` as const;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const a = 'a' as const;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const a = <const>'a';",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass T {\n  readonly a = 'a' as const;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nenum T {\n  Value1,\n  Value2,\n}\ndeclare const a: T.Value1;\nconst b = a as const;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n(() => {})() as undefined;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst f = () => {};\nf() as undefined;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n(function () {})() as undefined;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ninterface Overloaded {\n  (): undefined;\n  (value: string): void;\n}\n\n((value => {}) as Overloaded)('') as undefined;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ninterface Overloaded {\n  (): void;\n  (value: string): undefined;\n}\n\n((() => {}) as Overloaded)() as undefined;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ninterface GenericOverloaded {\n  <T extends string>(value: T): void;\n  (): undefined;\n}\n((value => {}) as GenericOverloaded)('') as undefined;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ninterface Unioned {\n  (): undefined | void;\n}\n\n((() => {}) as Unioned)() as undefined;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction fn<T>(items: ReadonlyArray<T>) {}\nfn([42] as const);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const a: any;\ndeclare function foo(arg: string): void;\nfoo(a as string);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const a: object;\nconst b = a as { id?: number };\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const array: any[];\nfunction foo(strings: string[]): void {}\nfoo(array as string[]);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const record: Record<string, unknown>;\nconst obj = record as { id?: number };\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const obj: { [key: string]: unknown };\nconst foo = obj as {};\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ninterface Empty {}\ndeclare function getAny(): any;\nconst result = getAny() as Empty;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ninterface Empty {}\ndeclare function getObject(): object;\nconst result = getObject() as Empty;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ninterface Obj {\n  id: number;\n}\ndeclare const obj: Readonly<Obj>;\nconst obj2 = obj as Obj;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const record: Record<string, unknown>;\nconst obj = record as { [additionalProperties: string]: unknown; id?: number };\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ninterface PropsA {\n  a?: number;\n}\ninterface PropsB extends PropsA {\n  b?: string;\n}\ndeclare const propsB: PropsB;\nconst propsA = propsB as PropsA;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ninterface PropsA {\n  a?: number;\n}\ninterface PropsB extends PropsA {\n  b?: string;\n}\ndeclare const propsB: PropsB[];\nconst propsA = propsB as PropsA[];\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Box<T> {\n  value: T;\n}\nclass PairBox<T, U> {\n  value: T;\n}\ndeclare const pairBox: PairBox<string, number>;\nconst box = pairBox as Box<string>;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype ObjectLike = Record<string, unknown>;\ndeclare const result: ObjectLike;\ndeclare const key: string;\nresult[key] = { ...(result[key] as ObjectLike) };\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ninterface AST {\n  comments: string[] | undefined;\n}\nconst ast: AST = {\n  comments: [],\n};\nconst { comments } = ast as { comments: string[] };\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype Tuple = [string | undefined, number];\nconst tuple: Tuple = ['hello', 42];\nconst [first, second] = tuple as [string, number];\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ninterface Wide {\n  name?: string;\n}\ninterface Narrow {\n  name: string;\n}\ndeclare const narrow: Narrow;\nconst obj = { value: narrow as Wide } satisfies Record<string, Wide>;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ninterface Wide {\n  name?: string;\n}\ninterface Narrow {\n  name: string;\n}\ndeclare const narrow: Narrow;\nconst value = narrow as Wide satisfies Wide;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ninterface Wide {\n  name?: string;\n}\ninterface Narrow {\n  name: string;\n}\ndeclare const narrow: Narrow;\ndeclare function identity<T>(x: T): T;\nconst result = identity({ value: narrow as Wide }) satisfies { value: Wide };\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const x: string | number;\nconst result: { tag: string; value: string | number } | { value: number } = {\n  value: x as number,\n};\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const x: string | number;\nfunction fn(): { tag: string; value: string | number } | { value: number } {\n  return {\n    value: x as number,\n  };\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ninterface A {\n  a: string;\n}\ninterface B extends A {\n  b: string;\n}\ndeclare const a: A;\nlet result;\nresult = a as B;\nresult.b;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ninterface A {\n  a: string;\n}\ninterface B extends A {\n  b: string;\n}\ninterface C extends B {\n  c: string;\n}\ndeclare let a: A;\ndeclare let b: B;\nconst c = (a = b as C);\nc.c;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype NumberRecord = { readonly [P in number]: number };\nfunction fn<T extends NumberRecord>(record: T) {\n  for (const key of Object.keys(record)) {\n    const index = +key as keyof T & number;\n    record[index] = record[index] + 1;\n  }\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ninterface ReadonlyMap<K, V> {\n  get(key: K): V | undefined;\n}\ntype T = { get<K>(key: K): K };\ndeclare const x: ReadonlyMap<string, string>;\ndeclare let y: T;\ny = x as T;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare function find<T>(array: readonly T[] | undefined): T | undefined;\ndeclare const array: string[] | number[];\nfind(array as (string | number)[]);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ninterface A {\n  a: string;\n}\ninterface B extends A {\n  b: string;\n}\ndeclare function mapDefined<T>(fn: () => T): T;\ndeclare const b: B;\ndeclare const arrayA: A[];\nconst a = mapDefined(() => b as A);\n[a].concat(arrayA);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ninterface A {\n  a: string;\n}\ninterface B extends A {\n  b: string;\n}\ndeclare function mapDefined<T>(fn: () => T): T;\ndeclare const b: B;\ndeclare const arrayA: A[];\nconst a = mapDefined(() =>\n  Math.random() > 0.5 ? (b as A) : (null as unknown as A),\n);\n[a].concat(arrayA);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ninterface Params {\n  a?: string;\n  b?: string;\n}\ndeclare const params: Omit<Params, 'a'> & { c?: string };\n(params as Params).a = 'c';\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst text: string | null = null as string | null;\nif (text) {\n  text.toLowerCase();\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst text: string | undefined = undefined as string | undefined;\nif (text) {\n  text.toLowerCase();\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype Infer<T> = T extends ObjectConstructor\n  ? never\n  : T extends () => infer V\n    ? V\n    : never;\ndeclare function fn<T>(o: { p: T }): { [K in keyof T]: Infer<T[K]> };\nconst result = fn({ p: { a: Object as () => string } });\nresult.a.toLowerCase();\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype Accessor<T> = () => T;\ndeclare function inner<T>(): Accessor<T>;\nfunction outer<T>(): Accessor<T> {\n  return inner<string>() as Accessor<any>;\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ninterface InjectionConstraint<T> {}\ntype InjectionKey<T> = symbol & InjectionConstraint<T>;\ndeclare function inject<T>(key: InjectionKey<T>): T;\nconst context = Symbol('ctx') as InjectionKey<{ value: string }>;\ninject(context).value;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare function fn<U>(g: (memo: U) => U, initial: U): U;\ndeclare function fn<T>(g: (memo: T) => T): T | undefined;\nenum E {\n  A = 1,\n}\nconst x: E = fn(n => n | 0, 0 as E);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype BasePayload = { id: string };\n\nabstract class AbstractHandler {\n  constructor(_ctx: { token: number }) {}\n}\n\nabstract class AbstractPayloadHandler<\n  TPayload extends BasePayload = BasePayload,\n> extends AbstractHandler {}\n\ntype HandlerCtor = new (ctx: { token: number }) => AbstractHandler;\n\ndeclare const registeredHandlers: HandlerCtor[];\n\nfunction example<TItem extends BasePayload>(\n  handlerClass: typeof AbstractPayloadHandler<TItem>,\n) {\n  registeredHandlers.includes(\n    handlerClass as new (...args: any[]) => AbstractPayloadHandler<TItem>,\n  );\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction fn<T extends { type: string }, K extends string, V>(\n  node: T,\n): T & Record<K, V> {\n  return node as T & Record<K, V>;\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare function fn<T extends boolean>(\n  options: {\n    a: T extends true ? never : unknown;\n  } & {\n    b: T;\n  },\n): void;\n\nfn({\n  a: true,\n  b: true as any,\n});\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const a: number[] | number | undefined;\nconst b: number[] = a ?? ([0] as any);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst context: { meta: Record<string, unknown> | undefined } = { meta: {} };\nconst meta = context.meta as { schema?: object } | undefined;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype Test<T extends Record<string, unknown>> = {};\n\nfunction inferred<T extends Test<never>[]>(_input: {\n  addons?: T;\n}): {\n  options: T extends Test<infer C>[] ? C : never;\n} {\n  return {\n    options: {} as T extends Test<infer C>[] ? C : never,\n  };\n}\n\nconst test = inferred({\n  addons: [{} as Test<{ parameters: { potato: boolean } }>],\n});\n\nconsole.log(test.options.parameters.potato);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const items: string[] | undefined;\n\nconst counts = items?.reduce(\n  (acc, item) => {\n    acc[item] = (acc[item] ?? 0) + 1;\n    return acc;\n  },\n  {} as Record<string, number>,\n);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const o:\n  | {\n      fn<U>(g: (memo: U) => U, initial: U): U;\n      fn<T>(g: (memo: T) => T): T | undefined;\n    }\n  | undefined;\nenum E {\n  A = 1,\n}\nconst x: E | undefined = o?.fn(n => n | 0, 0 as E);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "const foo = <3>3;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 17,
+     "fix": {
+      "range": [
+       12,
+       15
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const foo = 3 as 3;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": {
+      "range": [
+       13,
+       18
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype Foo = 3;\nconst foo = <Foo>3;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 19,
+     "fix": {
+      "range": [
+       27,
+       32
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype Foo = 3;\nconst foo = 3 as Foo;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 21,
+     "fix": {
+      "range": [
+       28,
+       35
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst foo = 3;\nconst bar = foo!;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 17,
+     "fix": {
+      "range": [
+       31,
+       32
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst foo = (3 + 5) as number;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 2,
+     "column": 13,
+     "endLine": 2,
+     "endColumn": 30,
+     "fix": {
+      "range": [
+       20,
+       30
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst foo = <number>(3 + 5);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 2,
+     "column": 13,
+     "endLine": 2,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       13,
+       21
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype Foo = number;\nconst foo = (3 + 5) as Foo;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 27,
+     "fix": {
+      "range": [
+       39,
+       46
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype Foo = number;\nconst foo = <Foo>(3 + 5);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 25,
+     "fix": {
+      "range": [
+       32,
+       37
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nlet bar: number = 1;\nbar! + 1;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 5,
+     "fix": {
+      "range": [
+       25,
+       26
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nlet bar!: number;\nbar! + 1;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 5,
+     "fix": {
+      "range": [
+       22,
+       23
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nlet bar: number | undefined;\nbar = 1;\nbar! + 1;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 4,
+     "column": 1,
+     "endLine": 4,
+     "endColumn": 5,
+     "fix": {
+      "range": [
+       42,
+       43
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const y: number;\nconsole.log(y!);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 15,
+     "fix": {
+      "range": [
+       39,
+       40
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Proxy!;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 7,
+     "fix": {
+      "range": [
+       5,
+       6
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo<T extends string>(bar: T) {\n  return bar!;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 3,
+     "column": 10,
+     "endLine": 3,
+     "endColumn": 14,
+     "fix": {
+      "range": [
+       54,
+       55
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const foo: Foo;\nconst bar = <Foo>foo;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 21,
+     "fix": {
+      "range": [
+       37,
+       42
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare function nonNull(s: string | null);\nlet s: string | null = null;\nnonNull(s!);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since the receiver accepts the original type of the expression.",
+     "line": 4,
+     "column": 9,
+     "endLine": 4,
+     "endColumn": 11,
+     "fix": {
+      "range": [
+       83,
+       84
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst x: number | null = null;\nconst y: number | null = x!;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since the receiver accepts the original type of the expression.",
+     "line": 3,
+     "column": 26,
+     "endLine": 3,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       58,
+       59
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst x: number | null = null;\nclass Foo {\n  prop: number | null = x!;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since the receiver accepts the original type of the expression.",
+     "line": 4,
+     "column": 25,
+     "endLine": 4,
+     "endColumn": 27,
+     "fix": {
+      "range": [
+       69,
+       70
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare function a(a: string): any;\nconst b = 'asdf';\nclass Mx {\n  @a(b!)\n  private prop = 1;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 5,
+     "column": 6,
+     "endLine": 5,
+     "endColumn": 8,
+     "fix": {
+      "range": [
+       72,
+       73
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare namespace JSX {\n  interface IntrinsicElements {\n    div: { key?: string | number };\n  }\n}\n\nfunction Test(props: { id?: string | number }) {\n  return <div key={props.id!} />;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "react.tsx",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since the receiver accepts the original type of the expression.",
+     "line": 9,
+     "column": 20,
+     "endLine": 9,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       176,
+       177
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nlet x: number | undefined;\nlet y: number | undefined;\ny = x!;\ny! = 0;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since the receiver accepts the original type of the expression.",
+     "line": 5,
+     "column": 1,
+     "endLine": 5,
+     "endColumn": 3,
+     "fix": {
+      "range": [
+       64,
+       65
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare function foo(arg?: number): number | void;\nconst bar: number | void = foo()!;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since the receiver accepts the original type of the expression.",
+     "line": 3,
+     "column": 28,
+     "endLine": 3,
+     "endColumn": 34,
+     "fix": {
+      "range": [
+       84,
+       85
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare function foo(): number;\nconst a = foo()!;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 3,
+     "column": 11,
+     "endLine": 3,
+     "endColumn": 17,
+     "fix": {
+      "range": [
+       48,
+       49
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst b = new Date()!;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 2,
+     "column": 11,
+     "endLine": 2,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       21,
+       22
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst b = (1 + 1)!;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 2,
+     "column": 11,
+     "endLine": 2,
+     "endColumn": 19,
+     "fix": {
+      "range": [
+       18,
+       19
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare function foo(): number;\nconst a = foo() as number;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 3,
+     "column": 11,
+     "endLine": 3,
+     "endColumn": 26,
+     "fix": {
+      "range": [
+       48,
+       58
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare function foo(): number;\nconst a = <number>foo();\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 3,
+     "column": 11,
+     "endLine": 3,
+     "endColumn": 24,
+     "fix": {
+      "range": [
+       43,
+       51
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype RT = { log: () => void };\ndeclare function foo(): RT;\n(foo() as RT).log;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 4,
+     "column": 2,
+     "endLine": 4,
+     "endColumn": 13,
+     "fix": {
+      "range": [
+       66,
+       72
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const arr: object[];\nconst item = arr[0]!;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 3,
+     "column": 14,
+     "endLine": 3,
+     "endColumn": 21,
+     "fix": {
+      "range": [
+       49,
+       50
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst foo = (  3 + 5  ) as number;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 2,
+     "column": 13,
+     "endLine": 2,
+     "endColumn": 34,
+     "fix": {
+      "range": [
+       24,
+       34
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst foo = (  3 + 5  ) /*as*/ as number;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 2,
+     "column": 13,
+     "endLine": 2,
+     "endColumn": 41,
+     "fix": {
+      "range": [
+       31,
+       41
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst foo = (  3 + 5\n  ) /*as*/ as //as\n  (\n    number\n  );\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 2,
+     "column": 13,
+     "endLine": 6,
+     "endColumn": 4,
+     "fix": {
+      "range": [
+       32,
+       59
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst foo = (3 + (5 as number) ) as number;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 2,
+     "column": 13,
+     "endLine": 2,
+     "endColumn": 43,
+     "fix": {
+      "range": [
+       33,
+       43
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst foo = 3 + 5/*as*/ as number;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 2,
+     "column": 13,
+     "endLine": 2,
+     "endColumn": 34,
+     "fix": {
+      "range": [
+       24,
+       34
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst foo = 3 + 5/*a*/ /*b*/ as number;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 2,
+     "column": 13,
+     "endLine": 2,
+     "endColumn": 39,
+     "fix": {
+      "range": [
+       29,
+       39
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst foo = <(number)>(3 + 5);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 2,
+     "column": 13,
+     "endLine": 2,
+     "endColumn": 30,
+     "fix": {
+      "range": [
+       13,
+       23
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst foo = < ( number ) >( 3 + 5 );\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 2,
+     "column": 13,
+     "endLine": 2,
+     "endColumn": 36,
+     "fix": {
+      "range": [
+       13,
+       27
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst foo = <number> /* a */ (3 + 5);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 2,
+     "column": 13,
+     "endLine": 2,
+     "endColumn": 37,
+     "fix": {
+      "range": [
+       13,
+       21
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst foo = <number /* a */>(3 + 5);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 2,
+     "column": 13,
+     "endLine": 2,
+     "endColumn": 36,
+     "fix": {
+      "range": [
+       13,
+       29
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo(item: string) {}\nfunction bar(items: string[]) {\n  for (let i = 0; i < items.length; i++) {\n    foo(items[i]!);\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 5,
+     "column": 9,
+     "endLine": 5,
+     "endColumn": 18,
+     "fix": {
+      "range": [
+       122,
+       123
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const foo: {\n  a?: string;\n};\nconst bar = foo.a as string | undefined;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.exactOptionalPropertyTypes.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 5,
+     "column": 13,
+     "endLine": 5,
+     "endColumn": 40,
+     "fix": {
+      "range": [
+       56,
+       78
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const foo: {\n  a?: string | undefined;\n};\nconst bar = foo.a as string | undefined;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.exactOptionalPropertyTypes.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 5,
+     "column": 13,
+     "endLine": 5,
+     "endColumn": 40,
+     "fix": {
+      "range": [
+       68,
+       90
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nvarDeclarationFromFixture!;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 27,
+     "fix": {
+      "range": [
+       26,
+       27
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nvar x = 1;\nx!;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 3,
+     "fix": {
+      "range": [
+       13,
+       14
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nvar x = 1;\n{\n  x!;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 4,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 5,
+     "fix": {
+      "range": [
+       17,
+       18
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass T {\n  readonly a = 3 as 3;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 3,
+     "column": 16,
+     "endLine": 3,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       27,
+       32
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype S = 10;\n\nclass T {\n  readonly a = 10 as S;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 5,
+     "column": 16,
+     "endLine": 5,
+     "endColumn": 23,
+     "fix": {
+      "range": [
+       42,
+       47
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass T {\n  readonly a = (3 + 5) as number;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 3,
+     "column": 16,
+     "endLine": 3,
+     "endColumn": 33,
+     "fix": {
+      "range": [
+       33,
+       43
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst a = '';\nconst b: string | undefined = (a ? undefined : a)!;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since the receiver accepts the original type of the expression.",
+     "line": 3,
+     "column": 31,
+     "endLine": 3,
+     "endColumn": 51,
+     "fix": {
+      "range": [
+       64,
+       65
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nenum T {\n  Value1,\n  Value2,\n}\n\ndeclare const a: T.Value1;\nconst b = a as T.Value1;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 8,
+     "column": 11,
+     "endLine": 8,
+     "endColumn": 24,
+     "fix": {
+      "range": [
+       71,
+       83
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst foo: unknown = {};\nconst bar: unknown = foo!;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since the receiver accepts the original type of the expression.",
+     "line": 3,
+     "column": 22,
+     "endLine": 3,
+     "endColumn": 26,
+     "fix": {
+      "range": [
+       50,
+       51
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo(bar: unknown) {}\nconst baz: unknown = {};\nfoo(baz!);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since the receiver accepts the original type of the expression.",
+     "line": 4,
+     "column": 5,
+     "endLine": 4,
+     "endColumn": 9,
+     "fix": {
+      "range": [
+       63,
+       64
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const a = true as const;",
+   "options": [
+    {
+     "checkLiteralConstAssertions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": {
+      "range": [
+       14,
+       23
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const a = <const>true;",
+   "options": [
+    {
+     "checkLiteralConstAssertions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       10,
+       17
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const a = 1 as const;",
+   "options": [
+    {
+     "checkLiteralConstAssertions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": {
+      "range": [
+       11,
+       20
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const a = <const>1;",
+   "options": [
+    {
+     "checkLiteralConstAssertions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": {
+      "range": [
+       10,
+       17
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const a = 1n as const;",
+   "options": [
+    {
+     "checkLiteralConstAssertions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       12,
+       21
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const a = <const>1n;",
+   "options": [
+    {
+     "checkLiteralConstAssertions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": {
+      "range": [
+       10,
+       17
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const a = `a` as const;",
+   "options": [
+    {
+     "checkLiteralConstAssertions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": {
+      "range": [
+       13,
+       22
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const a = 'a' as const;",
+   "options": [
+    {
+     "checkLiteralConstAssertions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": {
+      "range": [
+       13,
+       22
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const a = <const>'a';",
+   "options": [
+    {
+     "checkLiteralConstAssertions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": {
+      "range": [
+       10,
+       17
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass T {\n  readonly a = 'a' as const;\n}\n      ",
+   "options": [
+    {
+     "checkLiteralConstAssertions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 3,
+     "column": 16,
+     "endLine": 3,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       29,
+       38
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nenum T {\n  Value1,\n  Value2,\n}\n\ndeclare const a: T.Value1;\nconst b = a as const;\n      ",
+   "options": [
+    {
+     "checkLiteralConstAssertions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 8,
+     "column": 11,
+     "endLine": 8,
+     "endColumn": 21,
+     "fix": {
+      "range": [
+       71,
+       80
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n((): undefined => {})() as undefined;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 37,
+     "fix": {
+      "range": [
+       24,
+       37
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n(() => 1)() as number;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       12,
+       22
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Overloaded {\n  (): void;\n  (value: string): undefined;\n}\n\n((value => {}) as Overloaded)('') as undefined;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 7,
+     "column": 1,
+     "endLine": 7,
+     "endColumn": 47,
+     "fix": {
+      "range": [
+       102,
+       115
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction doThing(a: number) {}\ndoThing(5 as any);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since the receiver accepts the original type of the expression.",
+     "line": 3,
+     "column": 9,
+     "endLine": 3,
+     "endColumn": 17,
+     "fix": {
+      "range": [
+       41,
+       48
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface A {\n  required: string;\n  alsoRequired: number;\n}\nfunction doThing(a: A) {}\ndoThing({ required: 'yes', alsoRequired: 1 } as any);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since the receiver accepts the original type of the expression.",
+     "line": 7,
+     "column": 9,
+     "endLine": 7,
+     "endColumn": 52,
+     "fix": {
+      "range": [
+       131,
+       138
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const x = 5 as any as 5;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": {
+      "range": [
+       10,
+       23
+      ],
+      "text": "5"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst v: number = 5;\nconst x = v as unknown as number;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 3,
+     "column": 11,
+     "endLine": 3,
+     "endColumn": 33,
+     "fix": {
+      "range": [
+       32,
+       54
+      ],
+      "text": "v"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst v: number = 5;\nconst x = v as any as number;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 3,
+     "column": 11,
+     "endLine": 3,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       32,
+       50
+      ],
+      "text": "v"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst x = (1 + 1) as any as number;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 2,
+     "column": 11,
+     "endLine": 2,
+     "endColumn": 35,
+     "fix": {
+      "range": [
+       11,
+       35
+      ],
+      "text": "1 + 1"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst x = 2 * ((1 + 1) as any as number);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 2,
+     "column": 16,
+     "endLine": 2,
+     "endColumn": 40,
+     "fix": {
+      "range": [
+       16,
+       40
+      ],
+      "text": "1 + 1"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst v: number = 5;\nconst x = <number>(<any>v);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 3,
+     "column": 11,
+     "endLine": 3,
+     "endColumn": 27,
+     "fix": {
+      "range": [
+       32,
+       48
+      ],
+      "text": "v"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst obj = { id: '' };\nconst obj2 = obj as { id: string };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 3,
+     "column": 14,
+     "endLine": 3,
+     "endColumn": 35,
+     "fix": {
+      "range": [
+       41,
+       59
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst obj = { id: '' };\nconst obj2 = obj as any as { id: string };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 3,
+     "column": 14,
+     "endLine": 3,
+     "endColumn": 42,
+     "fix": {
+      "range": [
+       38,
+       66
+      ],
+      "text": "obj"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst obj = { id: '' };\nconst obj2 = obj as unknown as { id: string };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 3,
+     "column": 14,
+     "endLine": 3,
+     "endColumn": 46,
+     "fix": {
+      "range": [
+       38,
+       70
+      ],
+      "text": "obj"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst array = ['a', 'b'];\nconst array2 = array as any as string[];\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 3,
+     "column": 16,
+     "endLine": 3,
+     "endColumn": 40,
+     "fix": {
+      "range": [
+       42,
+       66
+      ],
+      "text": "array"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst array = ['a', 'b'];\nconst array2 = array as unknown as string[];\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 3,
+     "column": 16,
+     "endLine": 3,
+     "endColumn": 44,
+     "fix": {
+      "range": [
+       42,
+       70
+      ],
+      "text": "array"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype A = 'a';\ntype B = 'b';\ntype AorB = A | B;\nfunction fn(aorb: AorB) {}\nconst a: A = 'a';\nfn(a as AorB);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since the receiver accepts the original type of the expression.",
+     "line": 7,
+     "column": 4,
+     "endLine": 7,
+     "endColumn": 13,
+     "fix": {
+      "range": [
+       97,
+       105
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Props {\n  a: number;\n}\nconst x = { a: 1 } as unknown as Props;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 5,
+     "column": 11,
+     "endLine": 5,
+     "endColumn": 39,
+     "fix": {
+      "range": [
+       44,
+       72
+      ],
+      "text": "{ a: 1 }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Props {\n  a: number;\n}\nconst x = { a: 1 } as Props;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 5,
+     "column": 11,
+     "endLine": 5,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       52,
+       61
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Props {\n  a: number;\n}\nconst fn = (): Props => ({ a: 1 }) as unknown as Props;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 5,
+     "column": 25,
+     "endLine": 5,
+     "endColumn": 55,
+     "fix": {
+      "range": [
+       58,
+       88
+      ],
+      "text": "({ a: 1 })"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare function fn(param: number): void;\nfn(42 as unknown as number);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since the receiver accepts the original type of the expression.",
+     "line": 3,
+     "column": 4,
+     "endLine": 3,
+     "endColumn": 27,
+     "fix": {
+      "range": [
+       46,
+       69
+      ],
+      "text": "42"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare function fn(param: number): void;\nfn(42 as any as number);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since the receiver accepts the original type of the expression.",
+     "line": 3,
+     "column": 4,
+     "endLine": 3,
+     "endColumn": 23,
+     "fix": {
+      "range": [
+       46,
+       65
+      ],
+      "text": "42"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare function fn(params: { param: number });\nfn({ param: 42 as number });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since the receiver accepts the original type of the expression.",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 25,
+     "fix": {
+      "range": [
+       63,
+       73
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare function fn(params: { param: number });\nfn({ param: 42 as any });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since the receiver accepts the original type of the expression.",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       63,
+       70
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype StringOrNumber = string | number;\ndeclare function fn(param: StringOrNumber);\nfn(42 as any as StringOrNumber);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since the receiver accepts the original type of the expression.",
+     "line": 4,
+     "column": 4,
+     "endLine": 4,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       87,
+       114
+      ],
+      "text": "42"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype NumbersRecord = { [key: string]: number };\ndeclare function fn(params: { data: NumbersRecord });\nconst data = { a: 1 };\nfn({ data: data as NumbersRecord });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since the receiver accepts the original type of the expression.",
+     "line": 5,
+     "column": 12,
+     "endLine": 5,
+     "endColumn": 33,
+     "fix": {
+      "range": [
+       141,
+       158
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype NumbersRecord = { [key: string]: number };\ndeclare function fn(params: { data: NumbersRecord });\nfn({\n  data: {\n    a: 1,\n  } as NumbersRecord,\n});\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since the receiver accepts the original type of the expression.",
+     "line": 5,
+     "column": 9,
+     "endLine": 7,
+     "endColumn": 21,
+     "fix": {
+      "range": [
+       131,
+       148
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype Json = string | number | boolean | null | { [key: string]: Json } | Json[];\ntype Tables<T extends 'my_table'> = { my_table: { my_column: Json } }[T];\ndeclare const updatedColumn: Json;\nconst result = updatedColumn as unknown as Tables<'my_table'>['my_column'];\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 5,
+     "column": 16,
+     "endLine": 5,
+     "endColumn": 75,
+     "fix": {
+      "range": [
+       206,
+       265
+      ],
+      "text": "updatedColumn"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface T {\n  a: string;\n}\ndeclare function fn<U extends T>(args: Pick<U, 'a'>): void;\nfn<T>({ a: '' as string });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since the receiver accepts the original type of the expression.",
+     "line": 6,
+     "column": 12,
+     "endLine": 6,
+     "endColumn": 24,
+     "fix": {
+      "range": [
+       103,
+       113
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare function update<T extends string>(value: T): void;\nupdate('hi' as unknown as string);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since the receiver accepts the original type of the expression.",
+     "line": 3,
+     "column": 8,
+     "endLine": 3,
+     "endColumn": 33,
+     "fix": {
+      "range": [
+       67,
+       92
+      ],
+      "text": "'hi'"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare function update<T extends string>(value: T): void;\nupdate('hi' as string);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since the receiver accepts the original type of the expression.",
+     "line": 3,
+     "column": 8,
+     "endLine": 3,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       71,
+       81
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare function fn(param: string): void;\ndeclare const name_: string;\nfn(`hello ${name_}` as string);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 4,
+     "column": 4,
+     "endLine": 4,
+     "endColumn": 30,
+     "fix": {
+      "range": [
+       91,
+       101
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare function fn(x: string[]): void;\nfn(['hello'] as any);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since the receiver accepts the original type of the expression.",
+     "line": 3,
+     "column": 4,
+     "endLine": 3,
+     "endColumn": 20,
+     "fix": {
+      "range": [
+       53,
+       60
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype ChatMessage = { message: string };\ntype Json = string | { [key: string]: Json };\ndeclare function update(values: { chat: Json[] }): void;\ndeclare const chat: ChatMessage[];\nupdate({ chat: chat as Json[] });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since the receiver accepts the original type of the expression.",
+     "line": 6,
+     "column": 16,
+     "endLine": 6,
+     "endColumn": 30,
+     "fix": {
+      "range": [
+       198,
+       208
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype ChatMessage = { message: string };\ntype Json = string | { [key: string]: Json };\ndeclare function update<Row extends { chat: Json[] }>(values: Row): void;\ndeclare const chat: ChatMessage[];\nupdate({ chat: chat as Json[] });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since the receiver accepts the original type of the expression.",
+     "line": 6,
+     "column": 16,
+     "endLine": 6,
+     "endColumn": 30,
+     "fix": {
+      "range": [
+       215,
+       225
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Node {\n  parent: Node;\n}\ndeclare function fn<T extends Node>(node: T): T;\nfunction fn2<T extends Node>(node: T): void {\n  fn(node as NonNullable<T>);\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 7,
+     "column": 6,
+     "endLine": 7,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       140,
+       158
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface A {\n  a: string;\n}\ninterface B extends A {\n  b: string;\n}\ndeclare function fn(a: A): A;\ndeclare function fn(a: A): A | undefined;\ndeclare const a: A;\nfn(a as B);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since the receiver accepts the original type of the expression.",
+     "line": 11,
+     "column": 4,
+     "endLine": 11,
+     "endColumn": 10,
+     "fix": {
+      "range": [
+       165,
+       170
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const a: string[];\ndeclare const b: readonly string[];\nconst fileNames: string[] = a.concat(b as string[]);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since the receiver accepts the original type of the expression.",
+     "line": 4,
+     "column": 38,
+     "endLine": 4,
+     "endColumn": 51,
+     "fix": {
+      "range": [
+       102,
+       114
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare function fn(text: any): void;\ndeclare const value: string | number;\nfn(value as number);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since the receiver accepts the original type of the expression.",
+     "line": 4,
+     "column": 4,
+     "endLine": 4,
+     "endColumn": 19,
+     "fix": {
+      "range": [
+       85,
+       95
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface A {\n  type: 'a';\n  a: string;\n}\ninterface B {\n  type: 'b';\n}\ndeclare const a: '1' | '2';\nconst schema: A | B = {\n  type: 'a',\n  a: a as string,\n};\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since the receiver accepts the original type of the expression.",
+     "line": 12,
+     "column": 6,
+     "endLine": 12,
+     "endColumn": 17,
+     "fix": {
+      "range": [
+       143,
+       153
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface A {\n  type: 'a';\n  a?: string;\n}\ninterface B {\n  type: 'b';\n}\ndeclare const a: '1' | '2';\nconst schema: A | B = {\n  type: 'a',\n  a: a as string,\n};\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since the receiver accepts the original type of the expression.",
+     "line": 12,
+     "column": 6,
+     "endLine": 12,
+     "endColumn": 17,
+     "fix": {
+      "range": [
+       144,
+       154
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare function fn1<T>(fn: () => void): void;\ndeclare function fn2(text: string): void;\nfn1(() => {\n  fn2('hi' as any);\n});\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since the receiver accepts the original type of the expression.",
+     "line": 5,
+     "column": 7,
+     "endLine": 5,
+     "endColumn": 18,
+     "fix": {
+      "range": [
+       112,
+       119
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "[].map(() => <{ a: false; b: false }>{ a: false, b: false });",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since the receiver accepts the original type of the expression.",
+     "line": 1,
+     "column": 14,
+     "endLine": 1,
+     "endColumn": 60,
+     "fix": {
+      "range": [
+       13,
+       59
+      ],
+      "text": "({ a: false, b: false })"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "[].map(() => /* 1 */ <{ a: false; b: false }> /* 2 */ { a: false, b: false } /* 3 */);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since the receiver accepts the original type of the expression.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 77,
+     "fix": {
+      "range": [
+       21,
+       76
+      ],
+      "text": "( /* 2 */ { a: false, b: false })"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "[].map(() => <{ a: false; b: false }>({ a: false, b: false }));",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since the receiver accepts the original type of the expression.",
+     "line": 1,
+     "column": 14,
+     "endLine": 1,
+     "endColumn": 62,
+     "fix": {
+      "range": [
+       13,
+       37
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "[].map(() => (<{ a: false; b: false }>{ a: false, b: false }));",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since the receiver accepts the original type of the expression.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 61,
+     "fix": {
+      "range": [
+       14,
+       38
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "<{ a: string }>{ a: 'foo' };",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       0,
+       27
+      ],
+      "text": "({ a: 'foo' })"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "<{ a: string }>{ a: 'foo' } + 1;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       0,
+       27
+      ],
+      "text": "({ a: 'foo' })"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "<{ a: string }>{ a: 'foo' } && true;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       0,
+       27
+      ],
+      "text": "({ a: 'foo' })"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "<{ a: string }>{ a: 'foo' } ? 1 : 2;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       0,
+       27
+      ],
+      "text": "({ a: 'foo' })"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "<{ a: string }>{ a: 'foo' }, foo();",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       0,
+       27
+      ],
+      "text": "({ a: 'foo' })"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "<{ a: string }>{ a: 'foo' } + 1 + 2;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       0,
+       27
+      ],
+      "text": "({ a: 'foo' })"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "(<{ a: string }>{ a: 'foo' }, 1);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 1,
+     "column": 2,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       1,
+       16
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "1 + <{ a: string }>{ a: 'foo' };",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": {
+      "range": [
+       4,
+       19
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "<number>{ lol: 32 as number }.lol;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": {
+      "range": [
+       0,
+       33
+      ],
+      "text": "({ lol: 32 as number }.lol)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "<number>function Fun() {}.length;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": {
+      "range": [
+       0,
+       32
+      ],
+      "text": "(function Fun() {}.length)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "<number>class Clazz {}.length;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 30,
+     "fix": {
+      "range": [
+       0,
+       29
+      ],
+      "text": "(class Clazz {}.length)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const foo = () => <number>{ lol: 123 as number }.lol + 54321;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 53,
+     "fix": {
+      "range": [
+       18,
+       52
+      ],
+      "text": "({ lol: 123 as number }.lol)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const maybeFn: ((arg: string | number) => void) | undefined;\ndeclare const s: string;\nmaybeFn?.(s as string | number);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since the receiver accepts the original type of the expression.",
+     "line": 4,
+     "column": 11,
+     "endLine": 4,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       106,
+       125
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

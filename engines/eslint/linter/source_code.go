@@ -34,7 +34,9 @@ type SourceCode struct {
 	// VisitorKeys gives, for each node type, the properties that hold
 	// child nodes.
 	VisitorKeys map[string][]string
-	// ParserServices are the services of the parser; empty for skyfire.
+	// ParserServices are the services of the parser: empty for skyfire,
+	// with the typeinfo package's services (key "typeinfo") for a
+	// TypeScript file that a rule requiring type information lints.
 	ParserServices map[string]any
 	// Flavor is the ESTree flavor of the tree, which decides which
 	// properties selectors see.

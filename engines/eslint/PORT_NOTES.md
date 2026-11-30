@@ -329,7 +329,10 @@ Parsing, per file, as upstream's base configuration does:
   sets `projectService`, so a file that no `tsconfig.json` includes fails
   to parse with typescript-eslint's message; this port reads the nearest
   `tsconfig.json` (`files`, `include`, `exclude`; `extends` is not
-  followed).
+  followed). When a selected rule requires type information, the file
+  also gets the parser services of its project's program (see Type
+  Information), and a file that the program does not have (the program
+  follows `extends`) fails with the same message.
 - CSS files (the `css` extensions, `.css` and `.scss` by default):
   skyfire's `csstree` package, which gives the tree of `@eslint/css` 0.9.0
   (CSSTree 3.6.9) with the SLDS element's `tolerant: true`, so a parse
@@ -408,6 +411,10 @@ Parity with code analyzer 5.16.0 (`sf code-analyzer run
   of the 2370 distinct snippets of the recorded test cases without options
   or special parser options, with a `tsconfig.json` that includes them:
   8028 of 8028 violations of 62 rules equal.
+- The 4 typed typescript-eslint rules: see Parity With sf under Type
+  Information (458 of sf's 464 violations equal on eleven workspaces,
+  and 10 more in the port; the 16 differences come from TypeScript 7's
+  lib files).
 - The 132 rules of the `react` and `react-jsx-a11y` rule mappings,
   selected with `-r eslint:React`, on the JavaScript and JSX files of
   design-system-react (1863 files), react-select (22) and
@@ -475,10 +482,12 @@ upstream's exception does.
 mappings that do not require type information
 (`rules/TSESLINT_CHECKLIST.md`) from @typescript-eslint/eslint-plugin
 8.68.0, with the plugin's `dist/util` helpers and the ast-utils of
-@typescript-eslint/utils 8.68.0 (`rules/tseslint/tsutil`). The 61 rules
-with `requiresTypeChecking` are not ported: they need the TypeScript type
-checker. The rules run on the TypeScript files with the scope analysis of
-the `@typescript-eslint/scope-manager` port (`scope/`).
+@typescript-eslint/utils 8.68.0 (`rules/tseslint/tsutil`). Of the 61 rules
+with `requiresTypeChecking`, four are ported as a trial of TypeScript 7's
+type checker (await-thenable, no-floating-promises, no-misused-promises,
+no-unnecessary-type-assertion; see Type Information); the other 57 are
+not. The rules run on the TypeScript files with the scope analysis of the
+`@typescript-eslint/scope-manager` port (`scope/`).
 
 - The rules that typescript-eslint builds on an ESLint core rule
   (`max-params`, `no-dupe-class-members`, `no-empty-function`,
@@ -730,7 +739,8 @@ not give.
 ### Remaining Work
 
 - [ ] The other rules (see the infrastructure table below); the `eslint`
-      plugin rules are done
+      plugin rules are done; 4 of the 61 typed typescript-eslint rules are
+      ported
 - [ ] skyfire ignores ecmaVersion, so 13 recorded cases of the `eslint`
       plugin rules are skipped (`rules/js/*_rules_test.go`): it rejects
       `function f(a = 0) { 'use strict' }`, which espree accepts with
@@ -1027,6 +1037,13 @@ with the installed packages and recording each call and its result
   not recorded. For the 20 Recommended rules: 1322 of 1322 pass.
   Plus 4 cases written for this port (`rules/tseslint/testdata/cases`), 3
   of them documented differences (`rules/tseslint/testdata/differences`).
+- typescript-eslint 8.68.0's tests of the 4 ported rules that require
+  type information (the same script, which runs them with
+  createRuleTesterWithTypes's parser options on the fixtures folder
+  `rules/tseslint/testdata/typed/fixtures`): 779 cases, all of which pass
+  (await-thenable 122, no-floating-promises 180, no-misused-promises 221,
+  no-unnecessary-type-assertion 256); 1 case marked skip upstream is not
+  recorded. See Type Information.
 - The rules of the `react` and `react-jsx-a11y` rule mappings
   (`generate/extract-react-rule-cases.js`): eslint-plugin-react 7.37.5's
   `tests/lib/rules`, eslint-plugin-jsx-a11y 6.10.2's `__tests__/src/rules`
@@ -1054,6 +1071,235 @@ Pending until more rules are ported:
 - The rule tests of each plugin (ESLint's `tests/lib/rules`, the plugins'
   `tests/`), which upstream does not run but which a port of each rule
   needs.
+
+## Type Information
+
+typescript-eslint's typed rules read the TypeScript program and type
+checker that the parser gives them (`context.sourceCode.parserServices`:
+`program`, `getTypeAtLocation`, `esTreeNodeToTSNodeMap`,
+`tsNodeToESTreeNodeMap`). Upstream gets them from typescript-eslint's
+project service, which runs TypeScript 5.9.3's language service. This port
+gets them from TypeScript 7's compiler written in Go (TypeScript 7.0.2,
+whose type checking follows TypeScript 6.0), through the package
+`pkg/tsapi` of the fork `github.com/cwarden/TypeScript` (module
+`tsc`), since the compiler's packages are internal to its module.
+
+### The tsapi Package
+
+`tsapi` (in the fork, `tsc/pkg/tsapi`) gives:
+
+- type aliases of the compiler's types (`Node`, `SourceFile`, `Symbol`,
+  `Type`, `Signature`, `IndexInfo`, `Checker`, `CompilerOptions`, the
+  flag and kind types), whose exported fields and methods are the
+  compiler's, and constants for every value of `Kind`, `NodeFlags`,
+  `ModifierFlags`, `SymbolFlags`, `CheckFlags`, `TypeFlags`,
+  `ObjectFlags`, `SignatureKind`, `SignatureFlags`, `ContextFlags` and
+  `TypeFormatFlags` (`constants_generated.go`, written by
+  `go generate` from the internal packages' sources);
+- `NewProgram`: the program of a `tsconfig.json`, with `Files` that
+  replace or add file contents (the rule tests give the case's code as
+  `file.ts`), `Checkers` (the number of checkers, 4 by default),
+  `SingleThreaded`, a `SourceFileCache` of parsed files that programs
+  share (by file name, parse options and hash of the text), and
+  `AdjustOptions`, which may change the compiler options before the
+  program is built. Configuration errors (an `extends` that is not found)
+  do not stop it, as they do not stop the compiler;
+- `Program.SourceFile`, `CompilerOptions`, `CurrentDirectory`,
+  `IsSourceFileDefaultLibrary`, `IsSourceFileFromExternalLibrary`, and
+  `Program.Checker(file)`, the file's checker with a function that
+  releases it: the compiler assigns files to its checkers in turn, and a
+  checker is used by one goroutine at a time;
+- `TokenStart` (a node's start after its trivia, TypeScript's
+  `getStart`), `NodeText` (`getText`), `IsTupleType`,
+  `IsTypeUsableAsPropertyName`, `PropertyNameFromType`,
+  `DeclarationModifierFlagsFromSymbol`, `CombinedModifierFlags`.
+
+The checker's queries are its own exported methods (`GetTypeAtLocation`,
+`GetSymbolAtLocation`, `GetContextualType`,
+`GetContextualTypeForArgumentAtIndex`, `GetApparentType`,
+`GetCallSignatures`, `GetTypeOfSymbolAtLocation`, `IsTypeAssignableTo`,
+`GetBaseConstraintOfType`, `GetTypeArguments`, `TypeToString` and the
+others). One internal change was needed: `checker/exports.go` exports
+`GetModifiersTypeFromMappedType`, which ts-api-utils reads as a mapped
+type's `modifiersType`.
+
+### Programs
+
+`typeinfo.Projects` builds the program of each `tsconfig.json` once per
+run, on the first file of its project, and drops it after the last file
+of the project (`run.go` counts the files of each project before the
+files are linted). The project of a file is the nearest
+`tsconfig.json`, as the project service finds it. The programs share the
+parsed lib files. Each file's `Services` acquire the file's checker on
+the first query and release it after the file is linted; files of one
+project are linted in parallel on the program's 4 checkers. The parsed
+source of a program stays in memory while its files are linted, outside
+the engine's source budget (`lintInParallel`); the measurements below
+include it.
+
+TypeScript 6.0 changed defaults of options that a configuration leaves
+unset. `TypeScript5Defaults` gives those options TypeScript 5.9's
+defaults where TypeScript 7 still supports the old value: `strict` false
+(TypeScript 7: true), `types` all packages of the type roots (`["*"]`;
+TypeScript 7: none), and without a `target` the lib of TypeScript 5.9's
+ES5 target (`lib.es5.d.ts`, `lib.dom.d.ts`,
+`lib.webworker.importscripts.d.ts`, `lib.scripthost.d.ts`; TypeScript 7
+has no ES5 target and defaults to a recent target and its lib). The
+target itself stays TypeScript 7's default. `isStrictCompilerOptionEnabled`
+follows TypeScript 5.9: an unset strict option is false.
+
+### The Node Maps
+
+typescript-estree records the pairs of ESTree and TypeScript nodes while
+it converts TypeScript's tree; skyfire builds the ESTree tree itself, so
+`typeinfo/nodemap.go` pairs the two trees of the same text afterwards.
+An ESTree node is paired with the outermost TypeScript node that starts
+and ends where it does and whose kind typescript-estree converts to its
+type (`tsKinds`; a parenthesized expression's expression and the
+expression of an expression statement without a semicolon have the same
+range as other nodes). Ranges are converted from UTF-16 offsets to the
+compiler's byte offsets. Where typescript-estree creates the ESTree node
+from another TypeScript node, the pairing follows it:
+
+| ESTree node | TypeScript node |
+|---|---|
+| `Identifier`, `ArrayPattern`, `ObjectPattern`, `RestElement` with a type annotation (their range includes it) | the node of the name, which ends before the annotation |
+| `FunctionExpression`, `TSEmptyBodyFunctionExpression` of a method, accessor or constructor | the method, accessor or constructor declaration |
+| the `Identifier` key `constructor` of a constructor | the constructor declaration |
+| `ClassBody`, `TSInterfaceBody`, `TSEnumBody` | the class, interface or enum declaration |
+| `TSTypeParameterInstantiation` | the node it belongs to (call, `new`, type reference); of a superclass, the expression of the extends clause |
+| `TSTypeAnnotation`, `TSTypeParameterDeclaration` | none |
+| `ImportDefaultSpecifier` | the import clause (which also holds the named imports) |
+| `AssignmentPattern` of a `TSParameterProperty` | the parameter |
+| the declaration of an `ExportNamedDeclaration` or `ExportDefaultDeclaration` | the declaration with the export modifier, which the export comes from too |
+| `TSModuleBlock` | the module's body |
+
+`tsNodeToESTreeNodeMap` gives the ESTree node that typescript-estree
+registers first for a TypeScript node: it registers a node after its
+children, the declaration of an export before the export, and not the
+nodes of the table that it creates from another node's TypeScript node,
+`TSNullKeyword` or the identifier of a namespace. The exported name of an
+`ExportSpecifier` comes before its local name. In an optional chain,
+typescript-estree wraps each member access, call and non-null assertion
+that is optional, or has an optional one below it, in a ChainExpression,
+registers that, and then discards it when it converts the next node of the
+chain; the port maps those TypeScript nodes back to nothing, where
+upstream gives the discarded ChainExpression, which is not in the tree.
+
+`TestNodeMap_pairs_nodes_as_typescript_estree_does` compares both maps
+with typescript-estree 8.68.0's (`typeinfo/generate/record-node-maps.js`)
+for the 735 distinct snippets of the typed rules' recorded cases: 18,521
+of 18,521 nodes equal. With `TYPEINFO_NODE_MAPS` it compares other
+recordings: the `src` folders of sfdx-core (90 files) and
+source-deploy-retrieve (82 files): 73,155 and 57,543 of as many nodes
+equal. One file of sfdx-core (`src/config/configStore.ts`) is not
+compared: skyfire gives `extends AsyncOptionalCreatable<T>` followed by a
+line break and `implements` as a `TSInstantiationExpression` superclass,
+where typescript-estree gives an `Identifier` superclass with
+`superTypeArguments` (a skyfire difference outside the maps).
+
+### The Rules and Their Helpers
+
+`rules/tseslint/typeutil` ports what the four rules use of ts-api-utils
+2.5.0 (`isThenableType`, `getWellKnownSymbolPropertyOfType`,
+`isPropertyReadonlyInType` and the predicates), @typescript-eslint/type-utils
+8.68.0 (`isBuiltinSymbolLike`, `getConstrainedTypeAtLocation`,
+`getContextualType`, `getDeclaration`, `isTypeFlagSet`, the
+`TypeOrValueSpecifier` matchers) and the plugin's `needsToBeAwaited`.
+Differences that come from TypeScript 7's API:
+
+- Symbol names are not escaped (`__a` is `__a`, where TypeScript 5 has
+  `___a`), and the names of properties named by unique symbols start with
+  `"\xFE@"`, where TypeScript 5 starts them with `"__@"`; the ports compare
+  names the TypeScript 7 way.
+- TypeScript 7 does not record the package name of the files that module
+  resolution finds (`program.sourceFileToPackageName`); a `package`
+  specifier matches the package folder after the last `node_modules` of
+  the declaration file's path. The base configuration sets no specifiers.
+- `isInConstContext`'s call branch reads the check flags of the
+  parameter's type's property through `GetTypeOfSymbol`, where
+  ts-api-utils reads the symbol links that the checker has resolved.
+- A property declared by a call (`Object.defineProperty`) exists only in
+  JavaScript files, which the typed rules do not lint; the port does not
+  check for one.
+
+An upstream bug the port does not reproduce: no-unnecessary-type-assertion
+walks type arguments and signatures depth first (`typeContains`), which on
+a recursive generic type gives new instantiations at each level until
+JavaScript's call stack is exceeded. Upstream catches the RangeError in
+`containsAny` (typescript-eslint issue 12705) but not in
+`containsTypeVariable`, which then gives what the checker left behind
+after the first overflow (on the recorded case it returns true at depth
+2276). The port stops the walk at depth 1000: `containsAny` gives false,
+as upstream, and `containsTypeVariable` goes on with the other branches,
+which finds the type variable of the signature's parameter (the recorded
+case passes).
+
+### Measured Differences From TypeScript 5.9.3
+
+On the recorded cases (whose fixture `tsconfig.json` sets `target`,
+`lib` and `strict`) TypeScript 7 gives the results of TypeScript 5.9.3 for
+all 779 cases. The fixtures folder has no `node_modules`, so the
+`types: ["node", "react"]` of its `tsconfig.json` are not found, for the
+recording and for the port alike.
+
+On projects (below) the differences come from the lib files: TypeScript
+7's `lib.dom.d.ts` references `es2015`, so a configuration without
+`target` and `lib` (here because its `extends` names a package that is not
+installed) has `Map`, `Set` and the iteration protocol, which TypeScript
+5.9's ES5 lib does not. Examples, all no-unnecessary-type-assertion:
+
+- `messageMap.get(key)!` with `messageMap: Map<string, DeployMessage[]>`
+  (source-deploy-retrieve `src/client/metadataApiDeploy.ts:547`):
+  TypeScript 5.9 gives `messageMap` the error type (`Map` is not
+  declared), so the assertion is of `any` and is not reported; TypeScript
+  7 gives `DeployMessage[]` (strict is off), and the port reports the
+  unnecessary assertion.
+- `REDIRECT_STATUS_CODES.has(obj.statusCode as number)` with a `Set`
+  (`src/resolve/adapters/uiBundleValidation.ts:536`): TypeScript 5.9's
+  callee is `any`, whose contextual type accepts the uncast `unknown`, so
+  upstream reports a contextually unnecessary assertion; TypeScript 7's
+  `Set<number>.has` does not accept `unknown`.
+- `[...members].filter(member => !deletedHolders.has(member.split(DOT)[0]!))`
+  (sfdx-git-delta `src/utils/changeSet.ts:218`): TypeScript 5.9 types
+  the spread of a `Set` without the iteration protocol as `any`
+  (contextually unnecessary); TypeScript 7 gives `string`
+  (unnecessary).
+
+Without `TypeScript5Defaults` the port gives 15 of 32 violations equal on
+sfdx-core, 2 of 13 on source-deploy-retrieve and 34 of 39 on
+sfdx-git-delta (no `node_modules`), and the same results as with them on
+the workspaces with `node_modules`, whose configurations set `strict`,
+`target` and `lib`.
+
+### Parity With sf
+
+`sf code-analyzer run -r eslint:@typescript-eslint/<rule>` (the four
+rules) `--include-fixes --include-suggestions`, compared field by field
+(`-f out.json`); the port under `systemd-run --user --scope -p
+MemoryMax=16G`; time and maximum resident set from `/usr/bin/time -v`, on
+the 28-processor machine. "deps" are copies of the projects with their
+dependencies installed (`yarn install --ignore-scripts`, `npm ci
+--ignore-scripts`), so that the `extends` and `types` of their
+configurations resolve; the other workspaces are the checkouts.
+
+| Workspace | Files | sf violations | Equal | Only sf | Only port | sf time, RSS | port time, RSS |
+|---|---|---|---|---|---|---|---|
+| sfdx-core `src` | 90 | 32 | 32 | 0 | 0 | 8.6 s, 1.24 GB | 0.19 s, 201 MB |
+| source-deploy-retrieve `src` | 82 | 13 | 11 | 2 | 8 | 8.2 s, 1.30 GB | 0.20 s, 208 MB |
+| sfdx-git-delta `src` | 105 | 39 | 35 | 4 | 2 | 8.2 s, 1.21 GB | 0.21 s, 190 MB |
+| sfdx-core `src` (deps) | 90 | 1 | 1 | 0 | 0 | 9.2 s, 1.49 GB | 0.31 s, 367 MB |
+| source-deploy-retrieve `src` (deps) | 82 | 8 | 8 | 0 | 0 | 9.2 s, 1.42 GB | 0.31 s, 341 MB |
+| sfdx-git-delta `src` (deps) | 105 | 31 | 31 | 0 | 0 | 9.2 s, 1.39 GB | 0.24 s, 363 MB |
+| sfdx-core `test` (deps) | 67 | 0 | 0 | 0 | 0 | 10.2 s, 1.55 GB | 0.38 s, 426 MB |
+| source-deploy-retrieve `test` (deps) | 127 | 11 | 11 | 0 | 0 | 12.3 s, 1.90 GB | 1.35 s, 596 MB |
+| sfdx-hardis `src` (installed) | 530 | 134 | 134 | 0 | 0 | 19.3 s, 2.50 GB | 1.26 s, 1.34 GB |
+| vscode-sfdx-hardis `src` (installed) | 241 | 181 | 181 | 0 | 0 | 21.3 s, 2.30 GB | 0.88 s, 882 MB |
+| apex-mutation-testing `src` (installed) | 64 | 14 | 14 | 0 | 0 | 8.3 s, 1.31 GB | 0.27 s, 281 MB |
+
+The 16 differences are those of the lib files (above). sf's times include
+its start-up of about 6 s. A build with the race detector gives the same
+134 violations on sfdx-hardis without a race report.
 
 ## Memory
 

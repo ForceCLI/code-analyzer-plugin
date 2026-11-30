@@ -26,6 +26,18 @@
 // "<rule>:<file>" records instead the cases of the rule that <file>
 // exports ({<rule>: {valid, invalid}}), cases written for this port, in
 // <output folder>/extra/<rule>.json.
+//
+// Rules that require type information are tested with
+// createRuleTesterWithTypes, whose parser options set tsconfigRootDir to
+// the fixtures folder and projectService unless the test names a
+// `project`. Their cases are linted as files of the fixtures folder
+// <output folder>/typed/fixtures (a copy of the checkout's
+// tests/fixtures, which the Go tests use too), with projectService or the
+// test's project, and recorded with the file name relative to that folder
+// and the parser options projectService or project. One no-floating-promises
+// option names the fixture file by its path from the working directory, so
+// the recording is made from engines/eslint/rules with the output folder
+// tseslint/testdata.
 
 'use strict';
 
@@ -53,6 +65,11 @@ delete baseParserOptions.projectService;
 
 const testsDir = path.join(path.resolve(checkout), 'packages', 'eslint-plugin', 'tests');
 const fixturesDir = path.join(testsDir, 'fixtures');
+const typedFixturesDir = path.join(path.resolve(outputFolder), 'typed', 'fixtures');
+// currentFixturesDir is the fixtures folder of the rule whose tests are
+// loaded: the copy for rules that require type information, the
+// checkout's for the others.
+let currentFixturesDir = fixturesDir;
 
 let runs = [];
 let otherRuns = 0;
@@ -61,7 +78,7 @@ class FakeRuleTester {
 		this.config = config || {};
 	}
 	run(name, rule, tests) {
-		runs.push({rule, config: this.config, valid: tests.valid || [], invalid: tests.invalid || []});
+		runs.push({rule, ruleName: name, config: this.config, valid: tests.valid || [], invalid: tests.invalid || []});
 	}
 	defineRule() {}
 }
@@ -114,8 +131,8 @@ Module._load = function (request, parent, isMain) {
 	}
 	if (fromTests && /(^|\/)RuleTester$/.test(request)) {
 		return {
-			createRuleTesterWithTypes: (parserOptions = {}) => new FakeRuleTester({languageOptions: {parserOptions}}),
-			getFixturesRootDir: () => fixturesDir,
+			createRuleTesterWithTypes: (parserOptions = {}) => new FakeRuleTester({languageOptions: {parserOptions}, withTypes: true}),
+			getFixturesRootDir: () => currentFixturesDir,
 		};
 	}
 	if (fromTests && /(^|\/)areOptionsValid$/.test(request)) {
@@ -162,6 +179,74 @@ function projectCompilerOptions(parserOptions) {
 	return parsed.options;
 }
 
+// typedCase returns the recorder of a case of a rule that requires type
+// information: the parser options of createRuleTesterWithTypes
+// (tsconfigRootDir, and projectService unless the tester names a project)
+// under those of the case, with the file in the fixtures folder.
+function typedCase(testerParserOptions = {}, testParserOptions, filename) {
+	const parserOptions = deepMerge(deepMerge(baseParserOptions, {ecmaVersion: 'latest', sourceType: 'module'}), testParserOptions);
+	parserOptions.tsconfigRootDir ??= typedFixturesDir;
+	parserOptions.projectService = testParserOptions.projectService ?? !testerParserOptions.project;
+	if (!parserOptions.projectService) {
+		delete parserOptions.projectService;
+	}
+	const file = path.join(parserOptions.tsconfigRootDir, filename);
+	const recordedParserOptions = {...parserOptions};
+	delete recordedParserOptions.tsconfigRootDir;
+	return (item, valid, run, caseLanguageOptions) => {
+		const languageOptions = {
+			...run.config.languageOptions,
+			...caseLanguageOptions,
+			parser: tsParser,
+			parserOptions,
+		};
+		const linter = new Linter({cwd: typedFixturesDir});
+		let messages = [];
+		let error;
+		try {
+			messages = linter.verify(item.code, {
+				files: ['**/*.*', '**/*'],
+				plugins: {'@typescript-eslint': plugin},
+				rules: {['@typescript-eslint/' + run.ruleName]: ['error', ...(item.options || [])]},
+				languageOptions,
+				settings: item.settings || run.config.settings || {},
+				linterOptions: {reportUnusedDisableDirectives: 'off'},
+			}, file);
+		} catch (e) {
+			error = e.message.split('\n')[0];
+		}
+		const globals = Object.entries(languageOptions.globals || {}).map(([name, value]) => ({name, value: String(value)}));
+		return {
+			valid,
+			name: item.name,
+			code: item.code,
+			options: item.options || [],
+			parser: 'typescript',
+			sourceType: parserOptions.sourceType,
+			filename: path.relative(typedFixturesDir, file),
+			parserOptions: recordedParserOptions,
+			globals: globals.length ? globals : undefined,
+			settings: item.settings || run.config.settings,
+			error,
+			messages: messages.map(describeMessage),
+		};
+	};
+}
+
+function describeMessage(m) {
+	return {
+		ruleId: m.ruleId,
+		fatal: Boolean(m.fatal),
+		message: m.message,
+		line: m.line,
+		column: m.column,
+		endLine: m.endLine ?? null,
+		endColumn: m.endColumn ?? null,
+		fix: describeFix(m.fix),
+		suggestions: (m.suggestions || []).map(s => ({desc: s.desc, fix: describeFix(s.fix)})),
+	};
+}
+
 function testFilesOf(rule) {
 	const file = path.join(testsDir, 'rules', rule + '.test.ts');
 	const dir = path.join(testsDir, 'rules', rule);
@@ -188,6 +273,8 @@ for (const arg of ruleNames) {
 	if (!rule) {
 		throw new Error('no rule ' + ruleName);
 	}
+	const typedRule = Boolean(rule.meta.docs?.requiresTypeChecking);
+	currentFixturesDir = typedRule ? typedFixturesDir : fixturesDir;
 	const cases = [];
 	let skipped = 0;
 	const reasons = {};
@@ -222,6 +309,11 @@ for (const arg of ruleNames) {
 				}
 				const testParserOptions = deepMerge(run.config.languageOptions?.parserOptions, caseLanguageOptions.parserOptions);
 				let filename = item.filename ?? (testParserOptions.ecmaFeatures?.jsx ? 'react.tsx' : 'file.ts');
+				if (run.config.withTypes && typedRule) {
+					const typed = typedCase(run.config.languageOptions.parserOptions, testParserOptions, filename);
+					cases.push(typed(item, valid, run, caseLanguageOptions));
+					continue;
+				}
 				const parserOptions = deepMerge(deepMerge(baseParserOptions, {ecmaVersion: 'latest', sourceType: 'module'}), testParserOptions);
 				const recordedParserOptions = {...parserOptions};
 				if (parserOptions.project) {

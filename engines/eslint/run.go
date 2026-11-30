@@ -17,6 +17,8 @@ import (
 	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/linter"
 	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/rules"
 	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/scope"
+	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/typeinfo"
+	"github.com/microsoft/typescript-go/pkg/tsapi"
 	"github.com/octoberswimmer/skyfire/estree"
 	"github.com/octoberswimmer/skyfire/estree/ast"
 )
@@ -393,10 +395,33 @@ func (e *Engine) runFiles(eslintCtx *eslintContext, ruleNames []string) []lintRe
 		return selected[ruleID] && isPorted(ruleID)
 	}
 
+	// The TypeScript files get the programs of their projects when a rule
+	// that requires type information runs, as upstream's project service
+	// gives them; each program is built once and dropped after the last
+	// file of its project.
+	var projects *typeinfo.Projects
+	if slices.ContainsFunc(ruleNames, func(name string) bool { return isPorted(name) && RequiresTypeChecking(name) }) && !e.config.DisableTypeScriptBaseConfig {
+		projects = typeinfo.NewProjects()
+		for _, file := range files {
+			if e.fileKind(file) == kindTypeScript {
+				if config := typeinfo.ConfigFileOf(file); config != "" {
+					projects.Expect(config)
+				}
+			}
+		}
+	}
+
 	lintInParallel(files, func(i int) {
-		results[i] = e.lintFile(l, configs, files[i], ruleFilter, fileScanned)
+		results[i] = e.lintFile(l, configs, files[i], ruleFilter, fileScanned, projects)
 	})
 	return results
+}
+
+// RequiresTypeChecking reports whether a rule of the catalog requires type
+// information (docs.requiresTypeChecking).
+func RequiresTypeChecking(name string) bool {
+	info, ok := LookupRule(name)
+	return ok && info.RequiresTypeChecking
 }
 
 // sourceBudget is the number of bytes of source files that the workers of
@@ -443,7 +468,7 @@ func lintInParallel(files []string, lint func(i int)) {
 	wg.Wait()
 }
 
-func (e *Engine) lintFile(l *linter.Linter, configs *configArray, file string, ruleFilter func(string, int) bool, fileScanned func()) lintResult {
+func (e *Engine) lintFile(l *linter.Linter, configs *configArray, file string, ruleFilter func(string, int) bool, fileScanned func(), projects *typeinfo.Projects) lintResult {
 	result := lintResult{file: file}
 	kind := e.fileKind(file)
 	content, err := os.ReadFile(file)
@@ -463,16 +488,55 @@ func (e *Engine) lintFile(l *linter.Linter, configs *configArray, file string, r
 		fileScanned()
 		return result
 	}
+	var services *typeinfo.Services
 	if kind == kindTypeScript && !e.config.DisableTypeScriptBaseConfig {
-		if message := projectServiceError(file); message != "" {
+		message := projectServiceError(file)
+		var program *tsapi.Program
+		var sourceFile *tsapi.SourceFile
+		if projects != nil {
+			if tsconfig := typeinfo.ConfigFileOf(file); tsconfig != "" {
+				defer projects.Done(tsconfig)
+				if message == "" {
+					program = projects.Program(tsconfig)
+				}
+			}
+			if program != nil {
+				sourceFile = program.SourceFile(file)
+			}
+			if message == "" && sourceFile == nil {
+				// The project's program, which follows "extends" and the
+				// compiler's own include rules, does not have the file.
+				message = projectServiceNotFound(file)
+			}
+		}
+		if message != "" {
 			result.messages = []linter.Message{{Fatal: true, Severity: 2, Message: "Parsing error: " + message}}
 			return result
 		}
+		if sourceFile != nil {
+			defer func() {
+				if services != nil {
+					services.Close()
+				}
+			}()
+		}
+		onSourceCode := func(sc *linter.SourceCode) {
+			if sourceFile != nil && sc.AST != nil {
+				services = typeinfo.NewServices(program, sourceFile, sc.AST, sc.Text)
+				sc.ParserServices[typeinfo.ServicesKey] = services
+			}
+			fileScanned()
+		}
+		return e.verify(l, config, result, ruleFilter, onSourceCode)
 	}
+	return e.verify(l, config, result, ruleFilter, func(*linter.SourceCode) { fileScanned() })
+}
+
+func (e *Engine) verify(l *linter.Linter, config *linter.Config, result lintResult, ruleFilter func(string, int) bool, onSourceCode func(*linter.SourceCode)) lintResult {
 	verified, err := l.Verify(result.source, config, linter.VerifyOptions{
-		Filename:     file,
+		Filename:     result.file,
 		RuleFilter:   ruleFilter,
-		OnSourceCode: func(*linter.SourceCode) { fileScanned() },
+		OnSourceCode: onSourceCode,
 	})
 	if err != nil {
 		result.err = err

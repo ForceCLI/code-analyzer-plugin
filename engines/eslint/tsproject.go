@@ -20,7 +20,7 @@ import (
 // does not follow "extends" and does not look for other projects when the
 // nearest one does not include the file.
 func projectServiceError(file string) string {
-	notFound := file + " was not found by the project service. Consider either including it in the tsconfig.json or including it in allowDefaultProject."
+	notFound := projectServiceNotFound(file)
 	for dir := filepath.Dir(file); ; {
 		config := filepath.Join(dir, "tsconfig.json")
 		if data, err := os.ReadFile(config); err == nil {
@@ -35,6 +35,12 @@ func projectServiceError(file string) string {
 		}
 		dir = parent
 	}
+}
+
+// projectServiceNotFound is typescript-eslint's parsing error for a file
+// that no project includes.
+func projectServiceNotFound(file string) string {
+	return file + " was not found by the project service. Consider either including it in the tsconfig.json or including it in allowDefaultProject."
 }
 
 type tsconfigFile struct {

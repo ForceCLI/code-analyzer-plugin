@@ -1,0 +1,72 @@
+package eslint
+
+import (
+	"context"
+	"os"
+	"path/filepath"
+	"slices"
+	"strings"
+	"testing"
+
+	"github.com/ForceCLI/code-analyzer-plugin/engineapi"
+)
+
+func writeTypedWorkspace(t *testing.T, files map[string]string) string {
+	t.Helper()
+	dir := t.TempDir()
+	for name, text := range files {
+		path := filepath.Join(dir, name)
+		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, []byte(text), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	return dir
+}
+
+func TestRunRules_runs_rules_that_require_type_information_with_the_program_of_the_project(t *testing.T) {
+	dir := writeTypedWorkspace(t, map[string]string{
+		"tsconfig.json": `{"compilerOptions": {"strict": true, "lib": ["es2022"]}, "include": ["src"]}`,
+		"src/a.ts":      "export async function f(): Promise<number> { return 1; }\n",
+		"src/b.ts":      "import { f } from './a';\nf();\ndeclare const s: string;\nexport const m = s as string;\n",
+	})
+	engine := createEngineFromPlugin(t, defaultConfigForTesting(t))
+	results, err := engine.RunRules(context.Background(), []string{"@typescript-eslint/no-floating-promises", "@typescript-eslint/no-unnecessary-type-assertion"}, runOptions(t, newWorkspace(dir)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got []string
+	for _, v := range results.Violations {
+		got = append(got, v.RuleName+" "+filepath.Base(v.CodeLocations[0].File))
+	}
+	slices.Sort(got)
+	want := []string{"@typescript-eslint/no-floating-promises b.ts", "@typescript-eslint/no-unnecessary-type-assertion b.ts"}
+	if !slices.Equal(got, want) {
+		t.Errorf("violations %v\nwant %v", got, want)
+	}
+}
+
+func TestRunRules_gives_the_project_service_error_for_a_file_that_the_program_does_not_have(t *testing.T) {
+	// The configuration extends one that sets "include"; the port's own
+	// lookup does not follow extends, the program does.
+	dir := writeTypedWorkspace(t, map[string]string{
+		"base.json":     `{"include": ["src"]}`,
+		"tsconfig.json": `{"extends": "./base.json"}`,
+		"src/a.ts":      "Promise.resolve(1);\n",
+		"other/b.ts":    "Promise.resolve(1);\n",
+	})
+	engine := createEngineFromPlugin(t, defaultConfigForTesting(t))
+	events := collectEvents(engine)
+	results, err := engine.RunRules(context.Background(), []string{"@typescript-eslint/no-floating-promises"}, runOptions(t, newWorkspace(dir)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(results.Violations) != 1 || filepath.Base(results.Violations[0].CodeLocations[0].File) != "a.ts" {
+		t.Errorf("violations %v", results.Violations)
+	}
+	if errors := events.logMessages(engineapi.LogLevelError); !strings.Contains(errors, filepath.Join(dir, "other", "b.ts")+" was not found by the project service") {
+		t.Errorf("no project service error for b.ts: %s", errors)
+	}
+}

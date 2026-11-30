@@ -12,6 +12,8 @@ import (
 	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint"
 	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/linter"
 	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/scope"
+	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/typeinfo"
+	"github.com/microsoft/typescript-go/pkg/tsapi"
 	"github.com/octoberswimmer/skyfire/estree"
 	"github.com/octoberswimmer/skyfire/estree/ast"
 )
@@ -114,6 +116,50 @@ type CreateFunc = func(*linter.RuleContext) linter.Listeners
 // replaces the registered implementation of the rule; the metadata comes
 // from the catalog.
 func VerifyTS(t *testing.T, ruleName string, create CreateFunc, c TSCase) ([]Message, error) {
+	return VerifyTypedTS(t, ruleName, create, c, "")
+}
+
+// typedSourceFiles holds the parsed lib and fixture files that the
+// programs of the typed cases share.
+var typedSourceFiles = tsapi.NewSourceFileCache(nil)
+
+// typedProgram builds the program of a case of a rule that requires type
+// information, as typescript-eslint's RuleTester does with the fixtures
+// folder: the program of the case's `project`, or with projectService the
+// program of the tsconfig.json nearest to the case's file, with the case's
+// code as the file's text.
+func typedProgram(c TSCase, fixtures, text string) (*tsapi.Program, *tsapi.SourceFile, error) {
+	dir, err := filepath.Abs(fixtures)
+	if err != nil {
+		return nil, nil, err
+	}
+	filename := c.Filename
+	if filename == "" {
+		filename = "file.ts"
+	}
+	file := filepath.Join(dir, filename)
+	config := typeinfo.ConfigFileOf(file)
+	if project, ok := c.ParserOptions["project"].(string); ok {
+		config = filepath.Join(dir, project)
+	}
+	projects := typeinfo.NewProjectsWithCache(typedSourceFiles)
+	projects.Checkers = 1
+	projects.Files = map[string]string{filepath.ToSlash(file): text}
+	program := projects.Program(config)
+	if program == nil {
+		return nil, nil, fmt.Errorf("no program for %s", config)
+	}
+	sourceFile := program.SourceFile(file)
+	if sourceFile == nil {
+		return nil, nil, fmt.Errorf("%s is not part of the program of %s", file, config)
+	}
+	return program, sourceFile, nil
+}
+
+// VerifyTypedTS is VerifyTS for a rule that requires type information,
+// whose cases are files of the folder fixtures. With fixtures "" it is
+// VerifyTS.
+func VerifyTypedTS(t *testing.T, ruleName string, create CreateFunc, c TSCase, fixtures string) ([]Message, error) {
 	rule, ok := eslint.LinterRule(ruleName)
 	if ok && create != nil {
 		withCreate := *rule
@@ -151,7 +197,26 @@ func VerifyTS(t *testing.T, ruleName string, create CreateFunc, c TSCase) ([]Mes
 		filename = "file.ts"
 	}
 	l := &linter.Linter{AnalyzeScope: analyzeTSScope}
-	result, err := l.Verify(c.Code, config, linter.VerifyOptions{Filename: filename})
+	verifyOptions := linter.VerifyOptions{Filename: filename}
+	if fixtures != "" {
+		text := strings.TrimPrefix(c.Code, "\uFEFF")
+		program, sourceFile, err := typedProgram(c, fixtures, text)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var services *typeinfo.Services
+		defer func() {
+			if services != nil {
+				services.Close()
+			}
+		}()
+		verifyOptions.Filename = sourceFile.FileName()
+		verifyOptions.OnSourceCode = func(sc *linter.SourceCode) {
+			services = typeinfo.NewServices(program, sourceFile, sc.AST, sc.Text)
+			sc.ParserServices[typeinfo.ServicesKey] = services
+		}
+	}
+	result, err := l.Verify(c.Code, config, verifyOptions)
 	if err != nil {
 		return nil, err
 	}
@@ -218,7 +283,11 @@ func RunTS(t *testing.T, path string, create CreateFunc, skips []TSSkip, differe
 			if s := findTSSkip(skips, path, c.Case); s != nil {
 				t.Skip(s.Reason)
 			}
-			got, err := VerifyTS(t, f.Rule, create, c)
+			fixtures := ""
+			if eslint.RequiresTypeChecking(f.Rule) {
+				fixtures = filepath.Join(filepath.Dir(path), "typed", "fixtures")
+			}
+			got, err := VerifyTypedTS(t, f.Rule, create, c, fixtures)
 			if d := FindDifference(differences, path, c.Case); d != nil {
 				CheckDifference(t, c.Case, d, got, err)
 				return

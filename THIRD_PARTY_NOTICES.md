@@ -46,7 +46,8 @@ the license of the project it was ported from.
 | [@typescript-eslint/scope-manager](https://github.com/typescript-eslint/typescript-eslint/tree/main/packages/scope-manager), [@typescript-eslint/visitor-keys](https://github.com/typescript-eslint/typescript-eslint/tree/main/packages/visitor-keys), the scope-manager fixtures | 8.68.0 | MIT | typescript-eslint and other contributors | `engines/eslint/scope/` |
 | [globals](https://github.com/sindresorhus/globals) | 17.11.0 and 15.14.0 | MIT | Sindre Sorhus | `engines/eslint/scope/` |
 | Globals of [@salesforce/eslint-config-lwc](https://github.com/salesforce/eslint-config-lwc) and eslint-plugin-jest | 4.1.2 | MIT | Salesforce.com, Inc. | `engines/eslint/scope/` |
-| Rule metadata of [typescript-eslint](https://github.com/typescript-eslint/typescript-eslint); the rules of @typescript-eslint/eslint-plugin that do not require type information (`dist/rules/`, `dist/util/`), the ast-utils of @typescript-eslint/utils, the PatternVisitor of @typescript-eslint/scope-manager, and the test cases of `packages/eslint-plugin/tests/rules` | 8.68.0 | MIT | typescript-eslint and other contributors | `engines/eslint/catalog.json`, `engines/eslint/rules/tseslint/` |
+| Rule metadata of [typescript-eslint](https://github.com/typescript-eslint/typescript-eslint); the rules of @typescript-eslint/eslint-plugin that do not require type information and the typed rules await-thenable, no-floating-promises, no-misused-promises and no-unnecessary-type-assertion (`dist/rules/`, `dist/util/`), the ast-utils of @typescript-eslint/utils, the PatternVisitor of @typescript-eslint/scope-manager, @typescript-eslint/type-utils (`builtinSymbolLikes`, `getConstrainedTypeAtLocation`, `getContextualType`, `getDeclaration`, `predicates`, `typeFlagUtils`, `TypeOrValueSpecifier`), the node maps of @typescript-eslint/typescript-estree (`esTreeNodeToTSNodeMap`, `tsNodeToESTreeNodeMap`), the test cases of `packages/eslint-plugin/tests/rules` and the fixtures of `packages/eslint-plugin/tests/fixtures` | 8.68.0 | MIT | typescript-eslint and other contributors | `engines/eslint/catalog.json`, `engines/eslint/rules/tseslint/`, `engines/eslint/typeinfo/` |
+| [ts-api-utils](https://github.com/JoshuaKGoldberg/ts-api-utils) (`isThenableType`, `getWellKnownSymbolPropertyOfType`, `isPropertyReadonlyInType`, `isStrictCompilerOptionEnabled` and the type predicates they use) | 2.5.0 | MIT | JoshuaKGoldberg (package author; the license names no copyright holder) | `engines/eslint/rules/tseslint/typeutil/` |
 | Rule metadata of [@lwc/eslint-plugin-lwc](https://github.com/salesforce/eslint-plugin-lwc), [@lwc/eslint-plugin-lwc-platform](https://www.npmjs.com/package/@lwc/eslint-plugin-lwc-platform), [@salesforce/eslint-config-lwc](https://github.com/salesforce/eslint-config-lwc) | 3.5.0, 6.3.0, 4.1.2 | MIT | Salesforce.com, Inc. | `engines/eslint/catalog.json` |
 | Rule metadata of [@salesforce/eslint-plugin-lightning](https://github.com/salesforce/eslint-plugin-lightning) | 2.0.0 | BSD-3-Clause ([text](licenses/LICENSE-eslint-plugin-lightning); its package.json says MIT) | Salesforce.com, Inc. | `engines/eslint/catalog.json` |
 | Rule metadata of [@salesforce-ux/eslint-plugin-slds](https://www.npmjs.com/package/@salesforce-ux/eslint-plugin-slds) | 1.2.1 | ISC | UXF Tooling Team | `engines/eslint/catalog.json` |
@@ -77,6 +78,16 @@ the license of the project it was ported from.
 | [sobject-types](https://github.com/apex-dev-tools/sobject-types) (the data types of the fields of the classes of its package `com.nawforce.runforce.SObjects`, as PMD's `ObjectFieldTypes` maps them; `engines/pmd/vf/sobjects.txt.gz`) | 65.0.0 | BSD-3-Clause ([text](licenses/LICENSE-sobject-types)) | Kevin Jones | `engines/pmd/vf/` |
 | [standard-types](https://github.com/apex-dev-tools/standard-types) (the names of the classes of its packages `com.nawforce.runforce.System` and `com.nawforce.runforce.Schema`, for TypeShadowsBuiltInNamespace) | 65.0.0 | BSD-3-Clause ([text](licenses/LICENSE-standard-types)) | Kevin Jones | `engines/pmd/apex/rules/` |
 | [Summit AST](https://github.com/google/summit-ast) (AST classes and `Translate`) | 2.4.0 | Apache-2.0 ([text](licenses/LICENSE-summit-ast)) | Google LLC | `engines/pmd/apex/summit/` |
+
+The binary also links the TypeScript compiler written in Go
+([typescript-go](https://github.com/microsoft/typescript-go), the Go module
+`github.com/microsoft/typescript-go`, as the fork
+`github.com/cwarden/TypeScript/tsc` at TypeScript 7.0.2 with the package
+`pkg/tsapi`), which gives the typed typescript-eslint rules their programs
+and type checker. It is under the Apache-2.0 license
+([text](licenses/LICENSE-typescript-go)), Copyright (c) Microsoft
+Corporation, with the notices of the third-party material it incorporates
+in [licenses/NOTICE-typescript-go.txt](licenses/NOTICE-typescript-go.txt).
 
 The MIT and ISC licenses require that the copyright notice above and the
 permission notice of the license accompany copies of the software. The MIT

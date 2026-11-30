@@ -367,9 +367,9 @@ func TestDescribeRules_tags_fixable_rules_Fixable(t *testing.T) {
 func TestRunRules_warns_about_selected_rules_that_are_not_ported_and_emits_progress(t *testing.T) {
 	engine := createEngineFromPlugin(t, defaultConfigForTesting(t))
 	events := collectEvents(engine)
-	// These two rules need the TypeScript type checker, which this port
-	// does not have.
-	results, err := engine.RunRules(context.Background(), []string{"@typescript-eslint/await-thenable", "@typescript-eslint/no-floating-promises"}, runOptions(t, newWorkspace(workspaceWithNoCustomConfig(t))))
+	// These two rules need the TypeScript type checker and are not
+	// ported.
+	results, err := engine.RunRules(context.Background(), []string{"@typescript-eslint/no-unsafe-call", "@typescript-eslint/require-await"}, runOptions(t, newWorkspace(workspaceWithNoCustomConfig(t))))
 	if err != nil {
 		t.Fatal(err)
 	}

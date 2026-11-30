@@ -91,3 +91,74 @@ packages of code analyzer 5.16.0 and its TypeScript parser options.
   consistent-type-assertions with another parser is not recorded.
 - Cases written for this port: 4 (`tseslint/testdata/cases`), 3 of them
   documented differences (`tseslint/testdata/differences`).
+
+## Rules That Require Type Information (4 of 61)
+
+A trial with TypeScript 7's Go checker (`typeinfo`, `tseslint/typeutil`;
+see Type Information in PORT_NOTES.md). The cases are recorded by the same
+script, with createRuleTesterWithTypes's parser options on the fixtures
+folder `tseslint/testdata/typed/fixtures` (a copy of the checkout's
+`tests/fixtures`), and run with a program of that folder's
+tsconfig.json for each case.
+
+- [x] await-thenable (122 of 122 cases pass)
+- [x] no-floating-promises (180 of 180; 1 case marked skip upstream is not recorded)
+- [x] no-misused-promises (221 of 221)
+- [x] no-unnecessary-type-assertion (256 of 256)
+- [ ] consistent-return
+- [ ] consistent-type-exports
+- [ ] dot-notation
+- [ ] naming-convention
+- [ ] no-array-delete
+- [ ] no-base-to-string
+- [ ] no-confusing-void-expression
+- [ ] no-deprecated
+- [ ] no-duplicate-type-constituents
+- [ ] no-for-in-array
+- [ ] no-implied-eval
+- [ ] no-meaningless-void-operator
+- [ ] no-misused-spread
+- [ ] no-mixed-enums
+- [ ] no-redundant-type-constituents
+- [ ] no-unnecessary-boolean-literal-compare
+- [ ] no-unnecessary-condition
+- [ ] no-unnecessary-qualifier
+- [ ] no-unnecessary-template-expression
+- [ ] no-unnecessary-type-arguments
+- [ ] no-unnecessary-type-conversion
+- [ ] no-unnecessary-type-parameters
+- [ ] no-unsafe-argument
+- [ ] no-unsafe-assignment
+- [ ] no-unsafe-call
+- [ ] no-unsafe-enum-comparison
+- [ ] no-unsafe-member-access
+- [ ] no-unsafe-return
+- [ ] no-unsafe-type-assertion
+- [ ] no-unsafe-unary-minus
+- [ ] no-useless-default-assignment
+- [ ] non-nullable-type-assertion-style
+- [ ] only-throw-error
+- [ ] prefer-destructuring
+- [ ] prefer-find
+- [ ] prefer-includes
+- [ ] prefer-nullish-coalescing
+- [ ] prefer-optional-chain
+- [ ] prefer-promise-reject-errors
+- [ ] prefer-readonly
+- [ ] prefer-readonly-parameter-types
+- [ ] prefer-reduce-type-parameter
+- [ ] prefer-regexp-exec
+- [ ] prefer-return-this-type
+- [ ] prefer-string-starts-ends-with
+- [ ] promise-function-async
+- [ ] related-getter-setter-pairs
+- [ ] require-array-sort-compare
+- [ ] require-await
+- [ ] restrict-plus-operands
+- [ ] restrict-template-expressions
+- [ ] return-await
+- [ ] strict-boolean-expressions
+- [ ] strict-void-return
+- [ ] switch-exhaustiveness-check
+- [ ] unbound-method
+- [ ] use-unknown-in-catch-callback-variable
