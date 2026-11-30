@@ -130,14 +130,16 @@ func (d resultsTableDisplayer) View(results *core.RunResults) {
 		}
 	}
 	parentFolder := findLongestCommonParentFolderOf(files)
-	rows := make([]*engineapi.ConfigObject, len(violations))
-	for i, violation := range violations {
+	// The object of each row is built when the table needs it: a run can
+	// report millions of violations.
+	row := func(i int) *engineapi.ConfigObject {
+		violation := violations[i]
 		location := violation.PrimaryLocation()
 		relativeFile := "null"
 		if location.File() != "" {
 			relativeFile = relativePath(parentFolder, location.File())
 		}
-		rows[i] = engineapi.ObjectOf(
+		return engineapi.ObjectOf(
 			"num", i+1,
 			"location", relativeFile+":"+optionalInt(location.StartLine())+":"+optionalInt(location.StartColumn()),
 			"rule", violation.Rule().EngineName()+":"+violation.Rule().Name(),
@@ -146,7 +148,7 @@ func (d resultsTableDisplayer) View(results *core.RunResults) {
 		)
 	}
 	d.display.DisplayLog(getMessage(bundleResultsViewer, "summary.shared.results-relative-to", parentFolder))
-	d.display.DisplayTable(TableOptions{Columns: resultsTableColumns, Data: rows})
+	d.display.DisplayTable(TableOptions{Columns: resultsTableColumns, RowCount: len(violations), Row: row})
 	d.display.DisplayLog("")
 }
 

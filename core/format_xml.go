@@ -89,8 +89,9 @@ func formatResultsXML(results *RunResults) (string, error) {
 
 	violationsNode := root.node("violations")
 	violations, _ := output.Get("violations")
-	for _, element := range violations.([]any) {
-		violation := element.(*engineapi.ConfigObject)
+	violationArray := violations.(jsonArray)
+	for i := range violationArray.length {
+		violation := violationArray.element(i).(*engineapi.ConfigObject)
 		violationNode := violationsNode.node("violation")
 		violationNode.node("rule").setText(getString(violation, "rule"))
 		violationNode.node("engine").setText(getString(violation, "engine"))

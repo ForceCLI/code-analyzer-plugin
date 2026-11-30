@@ -78,7 +78,11 @@ func (d *spyDisplay) DisplayTable(options TableOptions) {
 	if err != nil {
 		panic(err)
 	}
-	rows, err := engineapi.MarshalJSONNoEscape(options.Data)
+	data := make([]*engineapi.ConfigObject, options.rowCount())
+	for i := range data {
+		data[i] = options.row(i)
+	}
+	rows, err := engineapi.MarshalJSONNoEscape(data)
 	if err != nil {
 		panic(err)
 	}

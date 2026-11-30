@@ -393,23 +393,54 @@ func (e *Engine) runFiles(eslintCtx *eslintContext, ruleNames []string) []lintRe
 		return selected[ruleID] && isPorted(ruleID)
 	}
 
+	lintInParallel(files, func(i int) {
+		results[i] = e.lintFile(l, configs, files[i], ruleFilter, fileScanned)
+	})
+	return results
+}
+
+// sourceBudget is the number of bytes of source files that the workers of
+// runFiles lint at the same time; a larger file is linted alone. The
+// syntax tree, tokens, scopes and code paths of a file take about 250
+// times its size while its rules run: 1.2 GB for a minified bundle of
+// 4.5 MB.
+var sourceBudget int64 = 8 << 20
+
+// lintInParallel calls lint with the index of each file on one worker per
+// processor, holding at most sourceBudget bytes of source at a time. The
+// files are started in order of decreasing size, so that the large files
+// that the budget keeps from running together do not hold back the small
+// files that follow them in path order. The results do not depend on the
+// order.
+func lintInParallel(files []string, lint func(i int)) {
+	sizes := make([]int64, len(files))
+	order := make([]int, len(files))
+	for i, file := range files {
+		order[i] = i
+		if info, err := os.Stat(file); err == nil {
+			sizes[i] = info.Size()
+		}
+	}
+	sort.SliceStable(order, func(a, b int) bool { return sizes[order[a]] > sizes[order[b]] })
+	budget := engineapi.NewByteBudget(sourceBudget)
 	jobs := make(chan int)
 	var wg sync.WaitGroup
-	for w := 0; w < runtime.GOMAXPROCS(0); w++ {
+	for range min(runtime.GOMAXPROCS(0), len(files)) {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
 			for i := range jobs {
-				results[i] = e.lintFile(l, configs, files[i], ruleFilter, fileScanned)
+				budget.Acquire(sizes[i])
+				lint(i)
+				budget.Release(sizes[i])
 			}
 		}()
 	}
-	for i := range files {
+	for _, i := range order {
 		jobs <- i
 	}
 	close(jobs)
 	wg.Wait()
-	return results
 }
 
 func (e *Engine) lintFile(l *linter.Linter, configs *configArray, file string, ruleFilter func(string, int) bool, fileScanned func()) lintResult {

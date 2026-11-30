@@ -221,3 +221,25 @@ func mustJSON(v any) []byte {
 	data, _ := json.Marshal(v)
 	return data
 }
+
+// The token store holds the tokens of the tree, as ESLint's holds the
+// objects of ast.tokens, rather than a copy of each.
+func TestNewSourceCode_holds_the_tokens_of_the_tree(t *testing.T) {
+	program, err := estree.Parse("var a = /x/g; a += 1;", estree.Options{Flavor: estree.FlavorESTree})
+	if err != nil {
+		t.Fatal(err)
+	}
+	sc := NewSourceCode("var a = /x/g; a += 1;", program, SourceCodeOptions{})
+	tokens := sc.GetTokens(program)
+	if len(tokens) != len(program.Tokens) || len(tokens) == 0 {
+		t.Fatalf("%d tokens, the tree has %d", len(tokens), len(program.Tokens))
+	}
+	for i, token := range tokens {
+		if token != (*Token)(&program.Tokens[i]) {
+			t.Errorf("token %d (%q) is not the tree's token", i, token.Value)
+		}
+	}
+	if tokens[3].Regex == nil || tokens[3].Regex.Flags != "g" {
+		t.Errorf("token 3 = %+v, want the regular expression", tokens[3])
+	}
+}

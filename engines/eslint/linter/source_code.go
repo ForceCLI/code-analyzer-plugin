@@ -89,9 +89,12 @@ func NewSourceCode(text string, program *ast.Program, opts SourceCodeOptions) *S
 		text = text[len("\uFEFF"):]
 		hasBOM = true
 	}
+	// The tokens are those of the tree, as in ESLint, where the token store
+	// holds the objects of ast.tokens; a copy would take about 100 bytes
+	// per token, 170 MB for a minified bundle of 4.5 MB.
 	tokens := make([]*Token, len(program.Tokens))
-	for i, t := range program.Tokens {
-		tokens[i] = &Token{Type: t.Type, Value: t.Value, Range: t.Range, Loc: t.Loc, Regex: t.Regex}
+	for i := range program.Tokens {
+		tokens[i] = (*Token)(&program.Tokens[i])
 	}
 	comments := make([]*Token, len(program.Comments))
 	for i, c := range program.Comments {

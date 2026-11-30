@@ -48,12 +48,27 @@ const tablePadding = 1
 // headers-only-with-underline, no maximum width and wrapped overflow.  The
 // result ends with a blank line.
 func renderTable(options TableOptions, env environment) string {
+	var b strings.Builder
+	writeTable(func(text string) { b.WriteString(text) }, options, env)
+	return b.String()
+}
+
+// tableChunkSize is the number of bytes of a plain table that writeTable
+// passes to write at a time.
+const tableChunkSize = 64 << 10
+
+// writeTable writes the text of renderTable with write. A plain table is
+// written in parts as its rows are rendered, and the cells of its rows are
+// computed once to find the column widths and again to write them, so
+// that neither the text nor the cells of all rows are held at once.
+func writeTable(write func(string), options TableOptions, env environment) {
 	// sf-plugins-core reads SF_NO_TABLE_STYLE with the toBoolean of
 	// @salesforce/kit, which accepts "true" in any case and "1".
 	noStyle := strings.EqualFold(env.get("SF_NO_TABLE_STYLE"), "true") || env.get("SF_NO_TABLE_STYLE") == "1"
-	rows := make([]map[string]string, len(options.Data))
-	for i, row := range options.Data {
-		rows[i] = map[string]string{}
+	rowCount := options.rowCount()
+	cells := func(i int) map[string]string {
+		row := options.row(i)
+		cells := map[string]string{}
 		for _, key := range row.Keys() {
 			value, _ := row.Get(key)
 			if value == nil {
@@ -63,21 +78,32 @@ func renderTable(options TableOptions, env environment) string {
 			if noStyle {
 				text = termtext.StripANSI(text)
 			}
-			rows[i][key] = text
+			cells[key] = text
 		}
+		return cells
 	}
 	columns := make([]tableColumnLayout, len(options.Columns))
 	for i, column := range options.Columns {
-		width := termtext.StringWidth(column.Name)
-		for _, row := range rows {
-			if value, ok := row[column.Key]; ok {
-				width = max(width, widestLine(termtext.StripANSI(strings.ReplaceAll(value, "​", " "))))
+		columns[i] = tableColumnLayout{key: column.Key, heading: column.Name, width: termtext.StringWidth(column.Name)}
+	}
+	for i := range rowCount {
+		row := cells(i)
+		for c := range columns {
+			if value, ok := row[columns[c].key]; ok {
+				columns[c].width = max(columns[c].width, widestLine(termtext.StripANSI(strings.ReplaceAll(value, "​", " "))))
 			}
 		}
-		columns[i] = tableColumnLayout{key: column.Key, heading: column.Name, width: width + 2*tablePadding}
 	}
-	if len(rows) >= tableLimit(env) || shouldUsePlainTable(env) {
-		return renderPlainTable(columns, rows)
+	for c := range columns {
+		columns[c].width += 2 * tablePadding
+	}
+	if rowCount >= tableLimit(env) || shouldUsePlainTable(env) {
+		writePlainTable(write, columns, rowCount, cells)
+		return
+	}
+	rows := make([]map[string]string, rowCount)
+	for i := range rows {
+		rows[i] = cells(i)
 	}
 	borders := bordersHeadersOnlyWithUnderline
 	headerStyle := theme.tableHeader
@@ -105,7 +131,7 @@ func renderTable(options TableOptions, env environment) string {
 		add(textRow(columns, row, borders.data, nil))
 	}
 	add(skeletonRow(columns, borders.footer))
-	return strings.Join(lines, "\n") + "\n\n"
+	write(strings.Join(lines, "\n") + "\n\n")
 }
 
 // skeletonRow renders a row of border characters.  A row of empty
@@ -281,11 +307,18 @@ func formatTextWithMargins(value string, width, padding int) (int, int, string) 
 	return marginLeft, marginRight, strings.Join(lines, "\n")
 }
 
-// renderPlainTable is @oclif/table's renderPlainTable, used in CI and for
+// writePlainTable is @oclif/table's renderPlainTable, used in CI and for
 // large tables: no borders, a line of dashes under the headings, and lines
-// that keep their trailing spaces.
-func renderPlainTable(columns []tableColumnLayout, rows []map[string]string) string {
+// that keep their trailing spaces. The cells of row i are cells(i); the
+// text is passed to write in parts of about tableChunkSize bytes.
+func writePlainTable(write func(string), columns []tableColumnLayout, rowCount int, cells func(i int) map[string]string) {
 	var out strings.Builder
+	flush := func() {
+		if out.Len() > 0 {
+			write(out.String())
+			out.Reset()
+		}
+	}
 	cellLines := func(column tableColumnLayout, value string) []string {
 		marginLeft, marginRight, text := formatTextWithMargins(value, column.width, tablePadding)
 		lines := strings.Split(text, "\n")
@@ -309,6 +342,9 @@ func renderPlainTable(columns []tableColumnLayout, rows []map[string]string) str
 			}
 			out.WriteString("\n")
 		}
+		if out.Len() >= tableChunkSize {
+			flush()
+		}
 	}
 	headings := make([][]string, len(columns))
 	total := 0
@@ -318,7 +354,8 @@ func renderPlainTable(columns []tableColumnLayout, rows []map[string]string) str
 	}
 	writeRow(headings)
 	out.WriteString(strings.Repeat("-", total) + "\n")
-	for _, row := range rows {
+	for r := range rowCount {
+		row := cells(r)
 		texts := make([][]string, len(columns))
 		for i, column := range columns {
 			if value, ok := row[column.key]; ok {
@@ -330,7 +367,7 @@ func renderPlainTable(columns []tableColumnLayout, rows []map[string]string) str
 		writeRow(texts)
 	}
 	out.WriteString("\n")
-	return out.String()
+	flush()
 }
 
 // jsWhitespace is the whitespace String.prototype.trim removes, for the

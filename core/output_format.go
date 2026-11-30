@@ -1,7 +1,9 @@
 package core
 
 import (
+	"bufio"
 	"fmt"
+	"io"
 	"strings"
 
 	"github.com/ForceCLI/code-analyzer-plugin/engineapi"
@@ -55,11 +57,12 @@ func toJSONResultsOutput(results *RunResults, sanitize func(string) string) *eng
 		versions.Set(engineName, engineResults.EngineVersion())
 	}
 	output.Set("versions", versions)
-	violations := []any{}
-	for _, v := range results.Violations() {
-		violations = append(violations, toJSONViolationOutput(v, runDir, sanitize))
-	}
-	output.Set("violations", violations)
+	// The output object of each violation is built as it is written: a
+	// run can report millions of violations.
+	violations := results.Violations()
+	output.Set("violations", jsonArray{length: len(violations), element: func(i int) any {
+		return toJSONViolationOutput(violations[i], runDir, sanitize)
+	}})
 	insightsByEngine := engineapi.NewConfigObject()
 	for _, engineName := range results.EngineNames() {
 		if insights := results.EngineInsights(engineName); insights != nil {
@@ -140,4 +143,12 @@ func setOptionalInt(object *engineapi.ConfigObject, key string, value *int) {
 
 func formatResultsJSON(results *RunResults) string {
 	return jsonStringify(toJSONResultsOutput(results, identity), "  ")
+}
+
+// writeResultsJSON writes the JSON format of the results to w as it is
+// produced, without holding the whole text.
+func writeResultsJSON(w io.Writer, results *RunResults) error {
+	b := bufio.NewWriter(w)
+	writeJSONValue(b, toJSONResultsOutput(results, identity), "  ", "")
+	return b.Flush()
 }

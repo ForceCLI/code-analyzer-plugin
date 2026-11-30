@@ -2,6 +2,7 @@ package cmd
 
 import (
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"strings"
@@ -35,6 +36,15 @@ func (realFileSystem) WriteFile(file, contents string) error {
 		return nodeFSError("open", file, err)
 	}
 	return nil
+}
+
+// CreateFile creates or truncates a file, as WriteFile does.
+func (realFileSystem) CreateFile(file string) (io.WriteCloser, error) {
+	f, err := os.OpenFile(file, os.O_WRONLY|os.O_CREATE|os.O_TRUNC, 0o666)
+	if err != nil {
+		return nil, nodeFSError("open", file, err)
+	}
+	return f, nil
 }
 
 func (realFileSystem) CreateWriteStream(file string) (WriteStream, error) {
@@ -119,12 +129,49 @@ func newResultsFileWriter(file string, fileSystem FileSystem) (*resultsFileWrite
 	return &resultsFileWriter{file: file, format: format, fileSystem: fileSystem}, nil
 }
 
+// streamingFormattable is a formattable that can also write its output to a
+// writer as the output is produced.
+type streamingFormattable interface {
+	formattable
+	WriteFormattedOutput(w io.Writer, format core.OutputFormat) error
+}
+
+// fileCreator is a FileSystem that can create a file to write to.
+type fileCreator interface {
+	CreateFile(file string) (io.WriteCloser, error)
+}
+
 func (w *resultsFileWriter) Write(results formattable) error {
+	if streaming, ok := results.(streamingFormattable); ok {
+		if creator, ok := w.fileSystem.(fileCreator); ok {
+			return w.stream(streaming, creator)
+		}
+	}
 	output, err := results.ToFormattedOutput(w.format)
 	if err != nil {
 		return err
 	}
 	return w.fileSystem.WriteFile(w.file, output)
+}
+
+// stream writes the results to the file as they are formatted. An error
+// in writing is reported as WriteFile reports it.
+func (w *resultsFileWriter) stream(results streamingFormattable, creator fileCreator) error {
+	file, err := creator.CreateFile(w.file)
+	if err != nil {
+		return err
+	}
+	err = results.WriteFormattedOutput(file, w.format)
+	if closeErr := file.Close(); err == nil {
+		err = closeErr
+	}
+	if err != nil {
+		if _, ok := err.(*os.PathError); ok {
+			return nodeFSError("open", w.file, err)
+		}
+		return err
+	}
+	return nil
 }
 
 // RulesWriter writes a rule selection.

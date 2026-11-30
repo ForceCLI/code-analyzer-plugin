@@ -2,6 +2,7 @@ package core
 
 import (
 	"fmt"
+	"io"
 	"strings"
 	"unicode/utf8"
 
@@ -11,7 +12,7 @@ import (
 // jsonStringify writes value as JavaScript's JSON.stringify(value, undefined,
 // indent) does.  Objects are *engineapi.ConfigObject so that keys keep their
 // order.  Supported values are nil, string, bool, float64, the Go integer
-// types, []any, []string, []*engineapi.ConfigObject and
+// types, []any, []string, []*engineapi.ConfigObject, jsonArray and
 // *engineapi.ConfigObject.
 func jsonStringify(value any, indent string) string {
 	var b strings.Builder
@@ -19,7 +20,16 @@ func jsonStringify(value any, indent string) string {
 	return b.String()
 }
 
-func writeJSONValue(b *strings.Builder, value any, indent, currentIndent string) {
+// jsonWriter is what JSON text is written to: a *strings.Builder, or a
+// *bufio.Writer that writes it to a file as it is produced.
+type jsonWriter interface {
+	io.Writer
+	io.StringWriter
+	io.ByteWriter
+	WriteRune(r rune) (int, error)
+}
+
+func writeJSONValue(b jsonWriter, value any, indent, currentIndent string) {
 	switch v := value.(type) {
 	case nil:
 		b.WriteString("null")
@@ -57,6 +67,8 @@ func writeJSONValue(b *strings.Builder, value any, indent, currentIndent string)
 		writeJSONArray(b, elements, indent, currentIndent)
 	case []any:
 		writeJSONArray(b, v, indent, currentIndent)
+	case jsonArray:
+		writeJSONElements(b, v.length, v.element, indent, currentIndent)
 	case *engineapi.ConfigObject:
 		writeJSONObject(b, v, indent, currentIndent)
 	default:
@@ -64,14 +76,25 @@ func writeJSONValue(b *strings.Builder, value any, indent, currentIndent string)
 	}
 }
 
-func writeJSONArray(b *strings.Builder, elements []any, indent, currentIndent string) {
-	if len(elements) == 0 {
+// jsonArray is an array whose elements are computed as they are written,
+// so that the elements of a large array are not all held at once.
+type jsonArray struct {
+	length  int
+	element func(i int) any
+}
+
+func writeJSONArray(b jsonWriter, elements []any, indent, currentIndent string) {
+	writeJSONElements(b, len(elements), func(i int) any { return elements[i] }, indent, currentIndent)
+}
+
+func writeJSONElements(b jsonWriter, length int, element func(i int) any, indent, currentIndent string) {
+	if length == 0 {
 		b.WriteString("[]")
 		return
 	}
 	innerIndent := currentIndent + indent
 	b.WriteByte('[')
-	for i, element := range elements {
+	for i := range length {
 		if i > 0 {
 			b.WriteByte(',')
 		}
@@ -79,7 +102,7 @@ func writeJSONArray(b *strings.Builder, elements []any, indent, currentIndent st
 			b.WriteByte('\n')
 			b.WriteString(innerIndent)
 		}
-		writeJSONValue(b, element, indent, innerIndent)
+		writeJSONValue(b, element(i), indent, innerIndent)
 	}
 	if indent != "" {
 		b.WriteByte('\n')
@@ -88,7 +111,7 @@ func writeJSONArray(b *strings.Builder, elements []any, indent, currentIndent st
 	b.WriteByte(']')
 }
 
-func writeJSONObject(b *strings.Builder, object *engineapi.ConfigObject, indent, currentIndent string) {
+func writeJSONObject(b jsonWriter, object *engineapi.ConfigObject, indent, currentIndent string) {
 	if object == nil {
 		b.WriteString("null")
 		return
@@ -127,7 +150,7 @@ func writeJSONObject(b *strings.Builder, object *engineapi.ConfigObject, indent,
 // backslash and control characters are escaped.  Invalid UTF-8 is written as
 // U+FFFD, the character a JavaScript string decoded from the same bytes
 // holds.
-func writeJSONString(b *strings.Builder, s string) {
+func writeJSONString(b jsonWriter, s string) {
 	b.WriteByte('"')
 	for i := 0; i < len(s); {
 		r, size := utf8.DecodeRuneInString(s[i:])

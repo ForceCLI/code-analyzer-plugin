@@ -47,6 +47,27 @@ type TableColumn struct {
 type TableOptions struct {
 	Columns []TableColumn
 	Data    []*engineapi.ConfigObject
+	// RowCount and Row give the rows one at a time in place of Data, for a
+	// table of so many rows that the objects of all of them are not held
+	// at once, such as the table of millions of violations.
+	RowCount int
+	Row      func(i int) *engineapi.ConfigObject
+}
+
+// rowCount returns the number of rows.
+func (o TableOptions) rowCount() int {
+	if o.Row != nil {
+		return o.RowCount
+	}
+	return len(o.Data)
+}
+
+// row returns the object of row i.
+func (o TableOptions) row(i int) *engineapi.ConfigObject {
+	if o.Row != nil {
+		return o.Row(i)
+	}
+	return o.Data[i]
 }
 
 // uxDisplay writes to the process's stdout and stderr in the format of sf.
@@ -79,7 +100,7 @@ func (d *uxDisplay) DisplayLog(message string) {
 }
 
 func (d *uxDisplay) DisplayTable(options TableOptions) {
-	d.ux.writeOut(renderTable(options, d.ux.env))
+	writeTable(d.ux.writeOut, options, d.ux.env)
 }
 
 // Confirm asks on stdout and reads the answer from stdin.  It returns false

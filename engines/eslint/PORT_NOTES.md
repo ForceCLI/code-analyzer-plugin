@@ -1055,6 +1055,89 @@ Pending until more rules are ported:
   `tests/`), which upstream does not run but which a port of each rule
   needs.
 
+## Memory
+
+`run -w . -r eslint` on salesforcedx-vscode (5,967 files to scan, 126 MB,
+with 14 minified bundles of 2.1 to 8.2 MB in `dist` folders) exceeded a
+memory limit of 16 GB after 22 s with the build of `b1bf8ff`. The run
+reports 5,684,740 violations. Four causes, each fixed:
+
+1. The files ran on one worker per processor (28) without a bound on
+   their size, and the files are in path order, so the bundles of a
+   package ran at the same time. Linting
+   `packages/salesforcedx-vscode-apex-testing/dist/web/index.js` (4.5 MB,
+   341,895 messages) alone takes 20 to 40 s and a Go heap of up to 2.5 GB
+   (tokens, tree, code path steps, scopes and the token index). The 14
+   bundles take 248 s of the 410 s that linting all files one at a time
+   takes. `lintInParallel` (`run.go`) now holds at most `sourceBudget`
+   (8 MB) of source at a time and runs a larger file alone
+   (`engineapi.ByteBudget`, as the PMD and CPD engines do). It starts the
+   files in order of decreasing size, so that the bundles waiting for the
+   budget do not hold back the small files after them; the results are
+   kept in file order. With a budget of 16 MB the linting still reached
+   a heap of 9.4 GB. With 8 MB and the files started in path order, the
+   run took 5 min 27 s, with 2.3 processors busy on average; started
+   largest first, 3 min 56 s.
+2. `NewSourceCode` copied each token of the tree into a new `Token`: 162
+   MB for the bundle above, beside the tree's 149 MB. The token store now
+   holds pointers to the tree's tokens, as ESLint's holds the objects of
+   `ast.tokens` (`linter.Token` and `ast.Token` have the same fields).
+3. The JSON output file (3.49 GB) was built as a `ConfigObject` for each
+   violation (5.4 GB at the time of a heap profile) and then as one
+   string, which `os.WriteFile` copied into a byte slice. With the budget
+   of cause 1 alone, the run took 24.5 GB. `toJSONResultsOutput` now
+   gives the violations as a `jsonArray` whose objects are built as they
+   are written, and `resultsFileWriter` writes the JSON format to the file
+   through a buffer as it is produced (`RunResults.WriteFormattedOutput`).
+   The other formats are written as before.
+4. Without `-f`, the table view built a `ConfigObject` and a map of cells
+   for each violation and the whole text of the table as one string. The
+   widest message (`prefer-named-capture-group`'s, which quotes a regular
+   expression of `packages/salesforcedx-vscode-lwc/dist/lwcServer.js`) has
+   16,201 characters, and each line of the plain table (@oclif/table
+   renders a plain table from 10,000 rows) is padded to the width of every
+   column: 93,564,552,372 bytes for the 5,684,740 rows, which sf would
+   also write, one line at a time. `resultsTableDisplayer` now gives the rows
+   one at a time (`TableOptions.Row`), and `writeTable` computes the cells
+   of the rows once for the column widths and again to write them, in
+   parts of 64 KB.
+
+Now, with a limit of 16 GB on the 28-processor machine:
+
+| Run | Time | Maximum resident set |
+|---|---|---|
+| `-r eslint -f out.json`, before | killed after 22 s | 16.0 GB |
+| `-r eslint -f out.json`, after | 3 min 56 s | 7.7 GB |
+| `-r eslint` (table view), after | 5 min 33 s | 7.1 GB |
+
+The results of `-r eslint` on sf-plugin-use-example,
+declarative-lookup-rollup-summaries, Nonprofit-Success-Pack, lwc-recipes,
+dreamhouse-lwc, ebikes-lwc, NebulaLogger, aura and lwc are those of the
+build before the change, and on aura and lwc-recipes so are the JSON, XML,
+HTML, CSV and SARIF files and the table view. The times and the maximum
+resident sets there are within 10% of the earlier ones (aura: 8.4 s and
+1.5 GB, before 10.4 s and 1.8 GB).
+
+sf fails on salesforcedx-vscode after 30 s (1 min 42 s with start-up and
+output, 5.1 GB) with one UnexpectedEngineError: `@lwc/lwc/no-api-reassignments`
+throws `TypeError: Cannot read properties of undefined (reading 'type')`
+on `packages/effect-ext-utils/dist/esm/index.mjs`, whose classes have
+`static {}` blocks. This is the first row of the table below; the port
+checks the file and reports the 5,684,740 violations. sf with the other
+538 rules selected had reached 31.6% (about 140 of the 5,967 files) after
+354 s, with 4.6 GB, and was stopped, so the violations were not compared.
+
+Tests: `TestLintInParallel_lints_at_most_the_source_budget_at_a_time`,
+`TestLintInParallel_starts_the_largest_files_first`,
+`TestNewSourceCode_holds_the_tokens_of_the_tree` (`linter`),
+`TestWriteFormattedOutput_writes_the_text_of_ToFormattedOutput`,
+`TestWriteFormattedOutput_writes_JSON_as_it_is_produced`,
+`TestToJSONResultsOutput_builds_violation_objects_as_they_are_written`
+(`core`), `TestResultsFileWriter_writes_the_file_as_the_results_are_formatted`,
+`TestResultsFileWriter_reports_a_file_that_cannot_be_created_as_WriteFile_does`,
+`TestWriteTable_writes_a_plain_table_in_parts`,
+`TestResultsTableDisplayer_gives_the_rows_one_at_a_time` (`cmd`).
+
 ## Upstream Rule Errors the Port Does Not Reproduce
 
 An exception that a rule throws stops the engine, as upstream's does. Where

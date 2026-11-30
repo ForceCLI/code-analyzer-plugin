@@ -2,6 +2,7 @@ package core
 
 import (
 	"errors"
+	"io"
 	"os"
 	"path/filepath"
 
@@ -368,4 +369,20 @@ func (r *RunResults) ToFormattedOutput(format OutputFormat) (string, error) {
 		return formatResultsSARIF(r), nil
 	}
 	return "", unsupportedOutputFormat(format)
+}
+
+// WriteFormattedOutput writes the results in the given format to w. The
+// JSON format is written as it is produced, so that the text of a run
+// with millions of violations is not held in memory; the other formats
+// are written as ToFormattedOutput returns them.
+func (r *RunResults) WriteFormattedOutput(w io.Writer, format OutputFormat) error {
+	if format == OutputFormatJSON {
+		return writeResultsJSON(w, r)
+	}
+	output, err := r.ToFormattedOutput(format)
+	if err != nil {
+		return err
+	}
+	_, err = io.WriteString(w, output)
+	return err
 }
