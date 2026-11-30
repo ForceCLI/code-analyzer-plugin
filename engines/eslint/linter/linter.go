@@ -464,15 +464,16 @@ func (l *Linter) runRules(sc *SourceCode, configuredRules []ConfiguredRule, rule
 			continue
 		}
 		ctx := &RuleContext{
-			ID:               ruleID,
-			Options:          configured.Options,
-			Settings:         settings,
-			LanguageOptions:  &config.LanguageOptions,
-			ParserOptions:    parserOptions,
-			Filename:         filename,
-			PhysicalFilename: physicalFilename,
-			Cwd:              l.Cwd,
-			SourceCode:       sc,
+			ID:                ruleID,
+			Options:           configured.Options,
+			ConfiguredOptions: configured.Options,
+			Settings:          settings,
+			LanguageOptions:   &config.LanguageOptions,
+			ParserOptions:     parserOptions,
+			Filename:          filename,
+			PhysicalFilename:  physicalFilename,
+			Cwd:               l.Cwd,
+			SourceCode:        sc,
 		}
 		if rule.DefaultOptions != nil {
 			// A RuleCreator rule's create gets applyDefault(defaultOptions,

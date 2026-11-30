@@ -1,0 +1,169 @@
+{
+ "rule": "@typescript-eslint/prefer-string-starts-ends-with",
+ "skipped": 0,
+ "skippedReasons": {},
+ "cases": [
+  {
+   "valid": true,
+   "code": "declare const s: string;\n/^\\p{L}a/v.test(s);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-string-starts-ends-with",
+     "fatal": false,
+     "message": "Use 'String#startsWith' method instead.",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 19,
+     "fix": {
+      "range": [
+       25,
+       42
+      ],
+      "text": "s.startsWith(\"p{L}a\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "declare const s: string;\ns.match(/a\\p{L}$/v) === null;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-string-starts-ends-with",
+     "fatal": false,
+     "message": "Use the 'String#endsWith' method instead.",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 20,
+     "fix": {
+      "range": [
+       25,
+       53
+      ],
+      "text": "!s.endsWith(\"ap{L}\")"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "declare const s: string;\n/^\\p{L}a/u.test(s);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "declare const s: string;\n/^ab/v.test(s);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-string-starts-ends-with",
+     "fatal": false,
+     "message": "Use 'String#startsWith' method instead.",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 15,
+     "fix": {
+      "range": [
+       25,
+       38
+      ],
+      "text": "s.startsWith(\"ab\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const s: string;\nnew RegExp('^a/b').test(s);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-string-starts-ends-with",
+     "fatal": false,
+     "message": "Use 'String#startsWith' method instead.",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 27,
+     "fix": {
+      "range": [
+       25,
+       50
+      ],
+      "text": "s.startsWith(\"a/b\""
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,475 @@
+{
+ "rule": "@typescript-eslint/no-unnecessary-qualifier",
+ "skipped": 0,
+ "skippedReasons": {},
+ "cases": [
+  {
+   "valid": true,
+   "code": "\nnamespace X {\n  export type T = number;\n}\n\nnamespace Y {\n  export const x: X.T = 3;\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nnamespace A {}\nnamespace A.B {\n  export type Z = 1;\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nenum A {\n  X,\n  Y,\n}\n\nenum B {\n  Z = A.X,\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nnamespace X {\n  export type T = number;\n  namespace Y {\n    type T = string;\n    const x: X.T = 0;\n  }\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const x: A.B = 3;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nnamespace X {\n  const z = X.y;\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nenum Foo {\n  One,\n}\n\nnamespace Foo {\n  export function bar() {\n    return Foo.One;\n  }\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nnamespace Foo {\n  export enum Foo {\n    One,\n  }\n}\n\nnamespace Foo {\n  export function bar() {\n    return Foo.One;\n  }\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\nnamespace A {\n  export type B = number;\n  const x: A.B = 3;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-qualifier",
+     "fatal": false,
+     "message": "Qualifier is unnecessary since 'B' is in scope.",
+     "line": 4,
+     "column": 12,
+     "endLine": 4,
+     "endColumn": 13,
+     "fix": {
+      "range": [
+       52,
+       54
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nnamespace A {\n  export const x = 3;\n  export const y = A.x;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-qualifier",
+     "fatal": false,
+     "message": "Qualifier is unnecessary since 'x' is in scope.",
+     "line": 4,
+     "column": 20,
+     "endLine": 4,
+     "endColumn": 21,
+     "fix": {
+      "range": [
+       56,
+       58
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nnamespace A {\n  export type T = number;\n  export namespace B {\n    const x: A.T = 3;\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-qualifier",
+     "fatal": false,
+     "message": "Qualifier is unnecessary since 'T' is in scope.",
+     "line": 5,
+     "column": 14,
+     "endLine": 5,
+     "endColumn": 15,
+     "fix": {
+      "range": [
+       77,
+       79
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nnamespace A {\n  export namespace B {\n    export type T = number;\n    const x: A.B.T = 3;\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-qualifier",
+     "fatal": false,
+     "message": "Qualifier is unnecessary since 'T' is in scope.",
+     "line": 5,
+     "column": 14,
+     "endLine": 5,
+     "endColumn": 17,
+     "fix": {
+      "range": [
+       79,
+       83
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nnamespace A {\n  export namespace B.C {\n    export type D = number;\n    const x: A.B.C.D = 3;\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-qualifier",
+     "fatal": false,
+     "message": "Qualifier is unnecessary since 'D' is in scope.",
+     "line": 5,
+     "column": 14,
+     "endLine": 5,
+     "endColumn": 19,
+     "fix": {
+      "range": [
+       81,
+       87
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nnamespace A {\n  export namespace B {\n    export const x = 3;\n    const y = A.B.x;\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-qualifier",
+     "fatal": false,
+     "message": "Qualifier is unnecessary since 'x' is in scope.",
+     "line": 5,
+     "column": 15,
+     "endLine": 5,
+     "endColumn": 18,
+     "fix": {
+      "range": [
+       76,
+       80
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nenum A {\n  B,\n  C = A.B,\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-qualifier",
+     "fatal": false,
+     "message": "Qualifier is unnecessary since 'B' is in scope.",
+     "line": 4,
+     "column": 7,
+     "endLine": 4,
+     "endColumn": 8,
+     "fix": {
+      "range": [
+       21,
+       23
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nnamespace Foo {\n  export enum A {\n    B,\n    C = Foo.A.B,\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-qualifier",
+     "fatal": false,
+     "message": "Qualifier is unnecessary since 'B' is in scope.",
+     "line": 5,
+     "column": 9,
+     "endLine": 5,
+     "endColumn": 14,
+     "fix": {
+      "range": [
+       50,
+       56
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nimport * as Foo from './foo';\ndeclare module './foo' {\n  const x: Foo.T = 3;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-qualifier",
+     "fatal": false,
+     "message": "Qualifier is unnecessary since 'T' is in scope.",
+     "line": 4,
+     "column": 12,
+     "endLine": 4,
+     "endColumn": 15,
+     "fix": {
+      "range": [
+       67,
+       71
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

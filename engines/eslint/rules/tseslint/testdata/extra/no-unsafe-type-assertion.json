@@ -1,0 +1,67 @@
+{
+ "rule": "@typescript-eslint/no-unsafe-type-assertion",
+ "skipped": 0,
+ "skippedReasons": {},
+ "cases": [
+  {
+   "valid": false,
+   "code": "const m = require('./class') as typeof import('./class');",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unsafe-type-assertion",
+     "fatal": false,
+     "message": "Unsafe assertion from error typed detected: consider using type guards or a safer assertion.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 57,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const a: unknown;\nconst b = a as typeof import('./class').Reducable;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unsafe-type-assertion",
+     "fatal": false,
+     "message": "Unsafe type assertion: type 'typeof Reducable' is more narrow than the original type.",
+     "line": 2,
+     "column": 11,
+     "endLine": 2,
+     "endColumn": 50,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

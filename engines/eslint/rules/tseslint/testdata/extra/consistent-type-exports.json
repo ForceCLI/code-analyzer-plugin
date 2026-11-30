@@ -1,0 +1,79 @@
+{
+ "rule": "@typescript-eslint/consistent-type-exports",
+ "skipped": 0,
+ "skippedReasons": {},
+ "cases": [
+  {
+   "valid": true,
+   "code": "declare module 'ambient-types' {\n  export type T = 1;\n}\nexport * from 'ambient-types';",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export * from './consistent-type-exports/missing';",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "export * from './consistent-type-exports/type-only-exports';",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/consistent-type-exports",
+     "fatal": false,
+     "message": "All exports in the declaration are only used as types. Use `export type`.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 61,
+     "fix": {
+      "range": [
+       7,
+       7
+      ],
+      "text": "type "
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

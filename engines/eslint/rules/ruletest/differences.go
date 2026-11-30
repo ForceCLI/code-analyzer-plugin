@@ -19,9 +19,13 @@ type Difference struct {
 	File string `json:"file"`
 	Code string `json:"code"`
 	// Options, when set, selects the case with these options.
-	Options    []any     `json:"options,omitempty"`
-	Difference string    `json:"difference"`
-	Bug        bool      `json:"bug,omitempty"`
+	Options    []any  `json:"options,omitempty"`
+	Difference string `json:"difference"`
+	Bug        bool   `json:"bug,omitempty"`
+	// TypeScript marks a difference that comes from TypeScript 7's
+	// checker, which the typed rules run on in place of TypeScript 5.9.
+	// As for Bug, the recorded messages differ from the port's.
+	TypeScript bool      `json:"typescript,omitempty"`
 	Messages   []Message `json:"messages"`
 }
 
@@ -60,12 +64,12 @@ func FindDifference(differences []Difference, file string, c Case) *Difference {
 func CheckDifference(t *testing.T, c Case, d *Difference, got []Message, err error) {
 	t.Helper()
 	t.Logf("documented difference from upstream: %s", d.Difference)
-	if d.Bug {
+	if d.Bug || d.TypeScript {
 		if c.Error != "" {
-			t.Errorf("code %q: the recorded upstream case throws %q; the documented bug %q does not apply", c.Code, c.Error, d.Difference)
+			t.Errorf("code %q: the recorded upstream case throws %q; the documented difference %q does not apply", c.Code, c.Error, d.Difference)
 		}
 		if jsonOf(c.Messages) == jsonOf(d.Messages) {
-			t.Errorf("code %q: the recorded upstream messages equal the port's; the documented bug %q does not apply", c.Code, d.Difference)
+			t.Errorf("code %q: the recorded upstream messages equal the port's; the documented difference %q does not apply", c.Code, d.Difference)
 		}
 	} else if c.Error == "" {
 		t.Errorf("code %q: the recorded upstream case has no error; the documented difference %q does not apply", c.Code, d.Difference)

@@ -1,0 +1,1664 @@
+{
+ "rule": "@typescript-eslint/use-unknown-in-catch-callback-variable",
+ "skipped": 0,
+ "skippedReasons": {},
+ "cases": [
+  {
+   "valid": true,
+   "code": "\nPromise.resolve().catch((err: unknown) => {\n  throw err;\n});\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nlet x = Math.random() ? 'ca' + 'tch' : 'catch';\nPromise.resolve()[x]((err: Error) => {});\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nPromise.resolve().then(\n  () => {},\n  (err: unknown) => {\n    throw err;\n  },\n);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nPromise.resolve().catch(() => {\n  throw new Error();\n});\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nPromise.reject(new Error()).catch(\"not this rule's problem\");\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const crappyHandler: (() => void) | 2;\nPromise.reject(new Error()).catch(crappyHandler);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nPromise.resolve().catch((...args: [unknown]) => {\n  throw args[0];\n});\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nPromise.resolve().catch((...args: [a: unknown]) => {\n  const err = args[0];\n});\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nPromise.resolve().catch((...args: readonly unknown[]) => {\n  throw args[0];\n});\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const notAPromise: { catch: (f: Function) => void };\nnotAPromise.catch((...args: [a: string, string]) => {\n  throw args[0];\n});\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const catchArgs: [(x: unknown) => void];\nPromise.reject(new Error()).catch(...catchArgs);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const catchArgs: [\n  string | (() => never),\n  (shouldntFlag: string) => void,\n  number,\n];\nPromise.reject(new Error()).catch(...catchArgs);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const catchArgs: ['not callable'];\nPromise.reject(new Error()).catch(...catchArgs);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const emptySpread: [];\nPromise.reject(new Error()).catch(...emptySpread);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nPromise.resolve().catch(\n  (\n    ...err: [unknown, string | ((number | unknown) & { b: () => void }), string]\n  ) => {\n    throw err;\n  },\n);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const notAMemberExpression: (...args: any[]) => {};\nnotAMemberExpression(\n  'This helps get 100% code cov',\n  \"but doesn't test anything useful related to the rule.\",\n);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nPromise.resolve().catch((...[args]: [unknown]) => {\n  console.log(args);\n});\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nPromise.resolve().catch((...{ find }: [unknown]) => {\n  console.log(find);\n});\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Promise.resolve.then();",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Promise.resolve().then(() => {});",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const singleTupleArg: [() => void];\nPromise.resolve().then(...singleTupleArg, (error: unknown) => {});\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const arrayArg: (() => void)[];\nPromise.resolve().then(...arrayArg, error => {});\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare let iPromiseImAPromise: Promise<any>;\ndeclare const catchArgs: [(x: any) => void];\niPromiseImAPromise.catch(...catchArgs);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const catchArgs: [\n  string | (() => never) | ((x: string) => void),\n  number,\n];\nPromise.reject(new Error()).catch(...catchArgs);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const you: [];\ndeclare const cannot: [];\ndeclare const fool: [];\ndeclare const me: [(x: Error) => void] | undefined;\nPromise.resolve(undefined).catch(...you, ...cannot, ...fool, ...me!);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const really: undefined[];\ndeclare const dumb: [];\ndeclare const code: (x: Error) => void;\nPromise.resolve(undefined).catch(...really, ...dumb, code);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const x: ((x: any) => string)[];\nPromise.resolve('string promise').catch(...x);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const x: any;\nPromise.resolve().catch(...x);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const thenArgs: [() => {}, (err: any) => {}];\nPromise.resolve().then(...thenArgs);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const yoloHandler: (x: any) => void;\nPromise.reject(new Error('I will reject!')).catch(yoloHandler);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype InvalidHandler = (arg: any) => void;\nPromise.resolve().catch(<InvalidHandler>(\n  function (err /* awkward spot for comment */) {\n    throw err;\n  }\n));\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\nPromise.resolve().catch((err: Error) => {\n  throw err;\n});\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/use-unknown-in-catch-callback-variable",
+     "fatal": false,
+     "message": "Prefer the safe `: unknown` for a `catch` callback variable.",
+     "line": 2,
+     "column": 26,
+     "endLine": 2,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Change existing type annotation to `: unknown`.",
+       "fix": {
+        "range": [
+         29,
+         36
+        ],
+        "text": ": unknown"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nlet method = 'catch';\nPromise.resolve()[method]((error: Error) => {});\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/use-unknown-in-catch-callback-variable",
+     "fatal": false,
+     "message": "Prefer the safe `: unknown` for a `catch` callback variable.",
+     "line": 3,
+     "column": 28,
+     "endLine": 3,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Change existing type annotation to `: unknown`.",
+       "fix": {
+        "range": [
+         55,
+         62
+        ],
+        "text": ": unknown"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nPromise.resolve().catch((e, ...rest: []) => {\n  throw err;\n});\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/use-unknown-in-catch-callback-variable",
+     "fatal": false,
+     "message": "Prefer the safe `: unknown` for a `catch` callback variable.",
+     "line": 2,
+     "column": 26,
+     "endLine": 2,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add an explicit `: unknown` type annotation to the rejection callback variable.",
+       "fix": {
+        "range": [
+         27,
+         27
+        ],
+        "text": ": unknown"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nPromise.resolve().catch(\n  (err: string | ((number | unknown) & { b: () => void })) => {\n    throw err;\n  },\n);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/use-unknown-in-catch-callback-variable",
+     "fatal": false,
+     "message": "Prefer the safe `: unknown` for a `catch` callback variable.",
+     "line": 3,
+     "column": 4,
+     "endLine": 3,
+     "endColumn": 58,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Change existing type annotation to `: unknown`.",
+       "fix": {
+        "range": [
+         32,
+         83
+        ],
+        "text": ": unknown"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nPromise.resolve().catch(\n  (\n    ...err: [\n      unknown[],\n      string | ((number | unknown) & { b: () => void }),\n      string,\n    ]\n  ) => {\n    throw err;\n  },\n);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/use-unknown-in-catch-callback-variable",
+     "fatal": false,
+     "message": "Prefer the safe `: unknown` for a `catch` callback variable.",
+     "line": 4,
+     "column": 5,
+     "endLine": 8,
+     "endColumn": 6,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Change existing type annotation to `: [unknown]`.",
+       "fix": {
+        "range": [
+         40,
+         137
+        ],
+        "text": ": [unknown]"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nPromise.resolve().catch(function (err: string) {\n  throw err;\n});\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/use-unknown-in-catch-callback-variable",
+     "fatal": false,
+     "message": "Prefer the safe `: unknown` for a `catch` callback variable.",
+     "line": 2,
+     "column": 35,
+     "endLine": 2,
+     "endColumn": 46,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Change existing type annotation to `: unknown`.",
+       "fix": {
+        "range": [
+         38,
+         46
+        ],
+        "text": ": unknown"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nPromise.resolve().catch(function (err /* awkward spot for comment */) {\n  throw err;\n});\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/use-unknown-in-catch-callback-variable",
+     "fatal": false,
+     "message": "Prefer the safe `: unknown` for a `catch` callback variable.",
+     "line": 2,
+     "column": 35,
+     "endLine": 2,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add an explicit `: unknown` type annotation to the rejection callback variable.",
+       "fix": {
+        "range": [
+         38,
+         38
+        ],
+        "text": ": unknown"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nPromise.resolve().catch(function namedCallback(err: string) {\n  throw err;\n});\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/use-unknown-in-catch-callback-variable",
+     "fatal": false,
+     "message": "Prefer the safe `: unknown` for a `catch` callback variable.",
+     "line": 2,
+     "column": 48,
+     "endLine": 2,
+     "endColumn": 59,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Change existing type annotation to `: unknown`.",
+       "fix": {
+        "range": [
+         51,
+         59
+        ],
+        "text": ": unknown"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nPromise.resolve().catch(err => {\n  throw err;\n});\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/use-unknown-in-catch-callback-variable",
+     "fatal": false,
+     "message": "Prefer the safe `: unknown` for a `catch` callback variable.",
+     "line": 2,
+     "column": 25,
+     "endLine": 2,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add an explicit `: unknown` type annotation to the rejection callback variable.",
+       "fix": {
+        "range": [
+         25,
+         28
+        ],
+        "text": "(err: unknown)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nPromise.resolve().then(\n  () => {},\n  error => {},\n);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/use-unknown-in-catch-callback-variable",
+     "fatal": false,
+     "message": "Prefer the safe `: unknown` for a `then` rejection callback variable.",
+     "line": 4,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add an explicit `: unknown` type annotation to the rejection callback variable.",
+       "fix": {
+        "range": [
+         39,
+         44
+        ],
+        "text": "(error: unknown)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nPromise.resolve().catch((err?) => {\n  throw err;\n});\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/use-unknown-in-catch-callback-variable",
+     "fatal": false,
+     "message": "Prefer the safe `: unknown` for a `catch` callback variable.",
+     "line": 2,
+     "column": 26,
+     "endLine": 2,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add an explicit `: unknown` type annotation to the rejection callback variable.",
+       "fix": {
+        "range": [
+         30,
+         30
+        ],
+        "text": ": unknown"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nPromise.resolve().catch((err?: string) => {\n  throw err;\n});\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/use-unknown-in-catch-callback-variable",
+     "fatal": false,
+     "message": "Prefer the safe `: unknown` for a `catch` callback variable.",
+     "line": 2,
+     "column": 26,
+     "endLine": 2,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Change existing type annotation to `: unknown`.",
+       "fix": {
+        "range": [
+         30,
+         38
+        ],
+        "text": ": unknown"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nPromise.resolve().catch(err/* with comment */=> {\n  throw err;\n});\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/use-unknown-in-catch-callback-variable",
+     "fatal": false,
+     "message": "Prefer the safe `: unknown` for a `catch` callback variable.",
+     "line": 2,
+     "column": 25,
+     "endLine": 2,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add an explicit `: unknown` type annotation to the rejection callback variable.",
+       "fix": {
+        "range": [
+         25,
+         28
+        ],
+        "text": "(err: unknown)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nPromise.resolve().catch((err = 2) => {\n  throw err;\n});\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/use-unknown-in-catch-callback-variable",
+     "fatal": false,
+     "message": "Prefer the safe `: unknown` for a `catch` callback variable.",
+     "line": 2,
+     "column": 26,
+     "endLine": 2,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add an explicit `: unknown` type annotation to the rejection callback variable.",
+       "fix": {
+        "range": [
+         29,
+         29
+        ],
+        "text": ": unknown"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nPromise.resolve().catch((err: any /* comment 1 */ = /* comment 2 */ 2) => {\n  throw err;\n});\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/use-unknown-in-catch-callback-variable",
+     "fatal": false,
+     "message": "Prefer the safe `: unknown` for a `catch` callback variable.",
+     "line": 2,
+     "column": 26,
+     "endLine": 2,
+     "endColumn": 70,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Change existing type annotation to `: unknown`.",
+       "fix": {
+        "range": [
+         29,
+         34
+        ],
+        "text": ": unknown"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nPromise.resolve().catch((...args) => {\n  throw args[0];\n});\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/use-unknown-in-catch-callback-variable",
+     "fatal": false,
+     "message": "Prefer the safe `: unknown` for a `catch` callback variable.",
+     "line": 2,
+     "column": 26,
+     "endLine": 2,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add an explicit `: [unknown]` type annotation to the rejection callback rest variable.",
+       "fix": {
+        "range": [
+         33,
+         33
+        ],
+        "text": ": [unknown]"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nPromise.reject(new Error('I will reject!')).catch(([err]: [unknown]) => {\n  console.log(err);\n});\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/use-unknown-in-catch-callback-variable",
+     "fatal": false,
+     "message": "Prefer the safe `: unknown` for a `catch` callback variable. The thrown error may not be iterable.",
+     "line": 2,
+     "column": 52,
+     "endLine": 2,
+     "endColumn": 68,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nPromise.resolve(' a string ').catch(\n  (a: any, b: () => any, c: (x: string & number) => void) => {},\n);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/use-unknown-in-catch-callback-variable",
+     "fatal": false,
+     "message": "Prefer the safe `: unknown` for a `catch` callback variable.",
+     "line": 3,
+     "column": 4,
+     "endLine": 3,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Change existing type annotation to `: unknown`.",
+       "fix": {
+        "range": [
+         42,
+         47
+        ],
+        "text": ": unknown"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nPromise.resolve('object destructuring').catch(({}) => {});\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/use-unknown-in-catch-callback-variable",
+     "fatal": false,
+     "message": "Prefer the safe `: unknown` for a `catch` callback variable. The thrown error may be nullable, or may not have the expected shape.",
+     "line": 2,
+     "column": 48,
+     "endLine": 2,
+     "endColumn": 50,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nPromise.resolve('object destructuring').catch(function ({ gotcha }) {\n  return null;\n});\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/use-unknown-in-catch-callback-variable",
+     "fatal": false,
+     "message": "Prefer the safe `: unknown` for a `catch` callback variable. The thrown error may be nullable, or may not have the expected shape.",
+     "line": 2,
+     "column": 57,
+     "endLine": 2,
+     "endColumn": 67,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nPromise.resolve()['catch']((x: any) => 'return');\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/use-unknown-in-catch-callback-variable",
+     "fatal": false,
+     "message": "Prefer the safe `: unknown` for a `catch` callback variable.",
+     "line": 2,
+     "column": 29,
+     "endLine": 2,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Change existing type annotation to `: unknown`.",
+       "fix": {
+        "range": [
+         30,
+         35
+        ],
+        "text": ": unknown"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nPromise.reject().catch((...x: any) => {});\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/use-unknown-in-catch-callback-variable",
+     "fatal": false,
+     "message": "Prefer the safe `: unknown` for a `catch` callback variable.",
+     "line": 2,
+     "column": 25,
+     "endLine": 2,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Change existing type annotation to `: [unknown]`.",
+       "fix": {
+        "range": [
+         29,
+         34
+        ],
+        "text": ": [unknown]"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nPromise.resolve().catch((...[args]: [string]) => {\n  console.log(args);\n});\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/use-unknown-in-catch-callback-variable",
+     "fatal": false,
+     "message": "Prefer the safe `: unknown` for a `catch` callback variable.",
+     "line": 2,
+     "column": 26,
+     "endLine": 2,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Change existing type annotation to `: [unknown]`.",
+       "fix": {
+        "range": [
+         35,
+         45
+        ],
+        "text": ": [unknown]"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nPromise.resolve().catch((...{ find }: [string]) => {\n  console.log(find);\n});\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/use-unknown-in-catch-callback-variable",
+     "fatal": false,
+     "message": "Prefer the safe `: unknown` for a `catch` callback variable.",
+     "line": 2,
+     "column": 26,
+     "endLine": 2,
+     "endColumn": 47,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Change existing type annotation to `: [unknown]`.",
+       "fix": {
+        "range": [
+         37,
+         47
+        ],
+        "text": ": [unknown]"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const condition: boolean;\nPromise.resolve('foo').then(() => {}, condition ? err => {} : err => {});\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/use-unknown-in-catch-callback-variable",
+     "fatal": false,
+     "message": "Prefer the safe `: unknown` for a `then` rejection callback variable.",
+     "line": 3,
+     "column": 51,
+     "endLine": 3,
+     "endColumn": 54,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add an explicit `: unknown` type annotation to the rejection callback variable.",
+       "fix": {
+        "range": [
+         85,
+         88
+        ],
+        "text": "(err: unknown)"
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "@typescript-eslint/use-unknown-in-catch-callback-variable",
+     "fatal": false,
+     "message": "Prefer the safe `: unknown` for a `then` rejection callback variable.",
+     "line": 3,
+     "column": 63,
+     "endLine": 3,
+     "endColumn": 66,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add an explicit `: unknown` type annotation to the rejection callback variable.",
+       "fix": {
+        "range": [
+         97,
+         100
+        ],
+        "text": "(err: unknown)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const condition: boolean;\ndeclare const maybeNullishHandler: null | ((err: any) => void);\nPromise.resolve('foo').catch(\n  condition\n    ? ((err => {}, err => {}, maybeNullishHandler) ?? (err => {}))\n    : (condition && (err => {})) || (err => {}),\n);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/use-unknown-in-catch-callback-variable",
+     "fatal": false,
+     "message": "Prefer the safe `: unknown` for a `catch` callback variable.",
+     "line": 6,
+     "column": 56,
+     "endLine": 6,
+     "endColumn": 59,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add an explicit `: unknown` type annotation to the rejection callback variable.",
+       "fix": {
+        "range": [
+         196,
+         199
+        ],
+        "text": "(err: unknown)"
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "@typescript-eslint/use-unknown-in-catch-callback-variable",
+     "fatal": false,
+     "message": "Prefer the safe `: unknown` for a `catch` callback variable.",
+     "line": 7,
+     "column": 22,
+     "endLine": 7,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add an explicit `: unknown` type annotation to the rejection callback variable.",
+       "fix": {
+        "range": [
+         229,
+         232
+        ],
+        "text": "(err: unknown)"
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "@typescript-eslint/use-unknown-in-catch-callback-variable",
+     "fatal": false,
+     "message": "Prefer the safe `: unknown` for a `catch` callback variable.",
+     "line": 7,
+     "column": 38,
+     "endLine": 7,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add an explicit `: unknown` type annotation to the rejection callback variable.",
+       "fix": {
+        "range": [
+         245,
+         248
+        ],
+        "text": "(err: unknown)"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

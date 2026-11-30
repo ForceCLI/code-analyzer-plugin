@@ -89,7 +89,7 @@ var tsKinds = map[string][]tsapi.Kind{
 	"ObjectPattern":              {tsapi.KindObjectBindingPattern, tsapi.KindObjectLiteralExpression},
 	"PrivateIdentifier":          {tsapi.KindPrivateIdentifier},
 	"Program":                    {tsapi.KindSourceFile},
-	"Property":                   {tsapi.KindPropertyAssignment, tsapi.KindShorthandPropertyAssignment, tsapi.KindMethodDeclaration, tsapi.KindGetAccessor, tsapi.KindSetAccessor, tsapi.KindBindingElement},
+	"Property":                   {tsapi.KindPropertyAssignment, tsapi.KindShorthandPropertyAssignment, tsapi.KindMethodDeclaration, tsapi.KindGetAccessor, tsapi.KindSetAccessor, tsapi.KindBindingElement, tsapi.KindImportAttribute},
 	"PropertyDefinition":         {tsapi.KindPropertyDeclaration},
 	"RestElement":                {tsapi.KindParameter, tsapi.KindBindingElement, tsapi.KindSpreadElement, tsapi.KindSpreadAssignment},
 	"ReturnStatement":            {tsapi.KindReturnStatement},
@@ -168,7 +168,7 @@ var tsKinds = map[string][]tsapi.Kind{
 	"TSTypeOperator":                  {tsapi.KindTypeOperator},
 	"TSTypeParameter":                 {tsapi.KindTypeParameter},
 	"TSTypePredicate":                 {tsapi.KindTypePredicate},
-	"TSTypeQuery":                     {tsapi.KindTypeQuery},
+	"TSTypeQuery":                     {tsapi.KindTypeQuery, tsapi.KindImportType},
 	"TSTypeReference":                 {tsapi.KindTypeReference, tsapi.KindExpressionWithTypeArguments},
 	"TSUndefinedKeyword":              {tsapi.KindUndefinedKeyword},
 	"TSUnionType":                     {tsapi.KindUnionType},
@@ -239,7 +239,7 @@ func newNodeMap(program *ast.Program, file *tsapi.SourceFile, text string) *node
 		}
 		if t := m.pairOf(n, starts); t != nil {
 			m.esToTS[n] = t
-			if t == m.esToTS[n.GetParent()] && !isExport(n.GetParent()) || n.Type() == "TSNullKeyword" || n.Type() == "TSTypeParameterInstantiation" || isModuleName(n) {
+			if t == m.esToTS[n.GetParent()] && !isExport(n.GetParent()) || n.Type() == "TSNullKeyword" || n.Type() == "TSTypeParameterInstantiation" || isModuleName(n) || isModuleNamePart(n) || isImportTypeOption(n) || n.GetParent().Type() == "JSXNamespacedName" {
 				m.derived[n] = true
 			}
 		}
@@ -252,12 +252,40 @@ func newNodeMap(program *ast.Program, file *tsapi.SourceFile, text string) *node
 		if t == nil || m.derived[n] {
 			return
 		}
+		if mod, ok := n.(*ast.TSModuleDeclaration); ok && isExport(mod.GetParent()) {
+			// typescript-estree registers the innermost declaration of an
+			// exported nested namespace (namespace A.B {}) for the module
+			// declaration, and the outermost for the export.
+			if inner := innermostModule(t); inner != t {
+				if _, ok := m.tsToES[inner]; !ok {
+					m.tsToES[inner] = n
+				}
+				return
+			}
+		}
 		if _, ok := m.tsToES[t]; !ok {
 			m.tsToES[t] = n
 		}
+		// typescript-estree converts a computed property name ([a]) to the
+		// node of its expression and registers that node for it.
+		if p := t.Parent; p != nil && p.Kind == tsapi.KindComputedPropertyName && p.Expression() == t {
+			if _, ok := m.tsToES[p]; !ok {
+				m.tsToES[p] = n
+			}
+		}
 		switch n := n.(type) {
+		case *ast.ExportNamedDeclaration:
+			if d, ok := n.Declaration.(*ast.TSModuleDeclaration); ok {
+				if outer := m.esToTS[d]; outer != nil && outer != t {
+					if _, ok := m.tsToES[outer]; !ok {
+						m.tsToES[outer] = n
+					}
+				}
+			}
 		case *ast.ChainExpression:
 			m.mapChainBack(n, t)
+		case *ast.Property:
+			m.mapDefaultBindingBack(t)
 		case *ast.ExportSpecifier:
 			// The exported name is converted before the local name, which
 			// the visitor keys put first.
@@ -287,6 +315,20 @@ func (m *nodeMap) pairOf(n ast.Node, starts map[int][]tsSpan) *tsapi.Node {
 		}
 	case "ClassBody", "TSInterfaceBody", "TSEnumBody":
 		return m.esToTS[parent]
+	case "TSImportType":
+		// typeof import('x') is a TSTypeQuery around a TSImportType, both
+		// created from the TypeScript import type.
+		if t := m.esToTS[parent]; t != nil && parent.Type() == "TSTypeQuery" && t.Kind == tsapi.KindImportType {
+			return t
+		}
+	case "ObjectExpression", "Property":
+		if t := m.importTypeOptionPair(n); t != nil {
+			return t
+		}
+	case "JSXEmptyExpression":
+		// typescript-estree creates it from the JsxExpression without an
+		// expression, between the braces.
+		return m.esToTS[parent]
 	case "TSTypeAnnotation", "TSTypeParameterDeclaration":
 		// typescript-estree creates them without a TypeScript node.
 		return nil
@@ -312,7 +354,17 @@ func (m *nodeMap) pairOf(n ast.Node, starts map[int][]tsSpan) *tsapi.Node {
 		if parent.Type() == "TSParameterProperty" {
 			return m.esToTS[parent]
 		}
+		// The default value of a property of an object pattern ({ a: b =
+		// 1 }) is created from the binding element of the property.
+		if p, ok := parent.(*ast.Property); ok && p.Value == n {
+			if t := m.esToTS[parent]; t != nil && t.Kind == tsapi.KindBindingElement {
+				return t
+			}
+		}
 	case "Identifier":
+		if t := m.importTypeOptionPair(n); t != nil {
+			return t
+		}
 		// A constructor has no name node; its key is created from the
 		// constructor declaration.
 		if t := m.esToTS[parent]; t != nil && t.Kind == tsapi.KindConstructor {
@@ -324,17 +376,36 @@ func (m *nodeMap) pairOf(n ast.Node, starts map[int][]tsSpan) *tsapi.Node {
 			}
 		}
 	case "TSModuleBlock":
+		// The body of a nested namespace (namespace A.B {}) is the body of
+		// the innermost module declaration.
 		if t := m.esToTS[parent]; t != nil && t.Kind == tsapi.KindModuleDeclaration {
-			if body := t.Body(); body != nil {
+			if body := innermostModule(t).Body(); body != nil {
 				return body
+			}
+		}
+	case "TSQualifiedName":
+		// typescript-estree creates the qualified name of a nested
+		// namespace from the identifier of its right side.
+		if q := n.(*ast.TSQualifiedName); isModuleNamePart(n) {
+			for _, c := range starts[q.Right.GetRange()[0]] {
+				if c.node.Kind == tsapi.KindIdentifier {
+					return c.node
+				}
 			}
 		}
 	}
 	switch parent.Type() {
 	case "ExportNamedDeclaration", "ExportDefaultDeclaration":
 		// The declaration of an export is the TypeScript declaration with
-		// the export modifier, which the export statement comes from too.
+		// the export modifier, which the export statement comes from too;
+		// the export of a nested namespace comes from the innermost module
+		// declaration, and the namespace from the outermost.
 		if t := m.esToTS[parent]; t != nil && t.Kind != tsapi.KindExportDeclaration && t.Kind != tsapi.KindExportAssignment {
+			if n.Type() == "TSModuleDeclaration" {
+				for t.Parent != nil && t.Parent.Kind == tsapi.KindModuleDeclaration && t.Parent.Body() == t {
+					t = t.Parent
+				}
+			}
 			return t
 		}
 	}
@@ -343,13 +414,97 @@ func (m *nodeMap) pairOf(n ast.Node, starts map[int][]tsSpan) *tsapi.Node {
 	candidates := starts[r[0]]
 	for _, c := range candidates {
 		if c.end == r[1] && hasKind(kinds, c.node.Kind) {
+			if isExport(n) && c.node.Kind == tsapi.KindModuleDeclaration {
+				return innermostModule(c.node)
+			}
 			return c.node
+		}
+	}
+	if isExport(n) {
+		// The range of a declaration with decorators before the export
+		// keyword (@d export class A {}) starts at the first decorator, and
+		// the export's at the keyword.
+		for _, c := range candidates {
+			if c.node.Kind == tsapi.KindExportKeyword && c.node.Parent != nil && hasKind(kinds, c.node.Parent.Kind) {
+				return c.node.Parent
+			}
 		}
 	}
 	if typeAnnotated[n.Type()] {
 		for _, c := range candidates {
 			if c.end < r[1] && hasKind(kinds, c.node.Kind) {
 				return c.node
+			}
+		}
+	}
+	return nil
+}
+
+// importTypeOfOptions returns the import type whose options object
+// (import('x', { with: { ... } })) contains n, or nil.
+func importTypeOfOptions(n ast.Node) *ast.TSImportType {
+	for child, parent := n, n.GetParent(); parent != nil; child, parent = parent, parent.GetParent() {
+		switch p := parent.(type) {
+		case *ast.TSImportType:
+			if p.Options == child {
+				return p
+			}
+			return nil
+		case *ast.ObjectExpression, *ast.Property:
+		default:
+			return nil
+		}
+	}
+	return nil
+}
+
+// isImportTypeOption reports whether n is an object, property or name of
+// the options of an import type, which typescript-estree creates from the
+// import type's nodes without mapping those back.
+func isImportTypeOption(n ast.Node) bool {
+	switch n.Type() {
+	case "ObjectExpression", "Property", "Identifier":
+		return n.GetParent() != nil && (importTypeOfOptions(n) != nil || isImportTypeOptionsObject(n))
+	}
+	return false
+}
+
+func isImportTypeOptionsObject(n ast.Node) bool {
+	p, ok := n.GetParent().(*ast.TSImportType)
+	return ok && p.Options == n
+}
+
+// importTypeOptionPair pairs the nodes of an import type's options as
+// typescript-estree does: the options object, its property and the
+// property's key with the import type, the property's value with the
+// import attributes. Other nodes are paired by their range.
+func (m *nodeMap) importTypeOptionPair(n ast.Node) *tsapi.Node {
+	parent := n.GetParent()
+	if p, ok := parent.(*ast.TSImportType); ok && p.Options == n {
+		return m.esToTS[parent]
+	}
+	imp := importTypeOfOptions(n)
+	if imp == nil {
+		return nil
+	}
+	t := m.esToTS[imp]
+	if t == nil || t.Kind != tsapi.KindImportType {
+		return nil
+	}
+	switch p := parent.(type) {
+	case *ast.ObjectExpression:
+		if ast.Node(p) == imp.Options {
+			return t
+		}
+	case *ast.Property:
+		if p.GetParent() == imp.Options {
+			if p.Key == n {
+				return t
+			}
+			if p.Value == n {
+				if attributes := t.AsImportTypeNode().Attributes; attributes != nil {
+					return attributes
+				}
 			}
 		}
 	}
@@ -394,6 +549,30 @@ func (m *nodeMap) mapChainBack(chain *ast.ChainExpression, t *tsapi.Node) {
 	visit(chain.Expression)
 }
 
+// mapDefaultBindingBack removes the reverse pairs of the name of a
+// binding element of an object binding pattern that has a property name
+// and a default value ({ a: { b } = {} }). typescript-estree converts the
+// name for the property's value, then replaces the value with an
+// assignment pattern whose left side converts the name again; the first
+// conversion, which is not in the tree, is the one registered for the
+// TypeScript nodes of the name.
+func (m *nodeMap) mapDefaultBindingBack(t *tsapi.Node) {
+	if t.Kind != tsapi.KindBindingElement || t.Parent == nil || t.Parent.Kind != tsapi.KindObjectBindingPattern {
+		return
+	}
+	element := t.AsBindingElement()
+	if element.Initializer == nil || element.PropertyName == nil {
+		return
+	}
+	var visit func(n *tsapi.Node) bool
+	visit = func(n *tsapi.Node) bool {
+		delete(m.tsToES, n)
+		n.ForEachChild(visit)
+		return false
+	}
+	visit(t.Name())
+}
+
 // superClassNode returns the expression with type arguments of a class's
 // extends clause.
 func superClassNode(superClass ast.Node, starts map[int][]tsSpan) *tsapi.Node {
@@ -413,6 +592,42 @@ func superClassNode(superClass ast.Node, starts map[int][]tsSpan) *tsapi.Node {
 func isModuleName(n ast.Node) bool {
 	m, ok := n.GetParent().(*ast.TSModuleDeclaration)
 	return ok && m.ID == n && n.Type() == "Identifier"
+}
+
+// isModuleNamePart reports whether n is a part of the qualified name of a
+// nested namespace (namespace A.B {}), which typescript-estree creates
+// from the identifiers of the nested module declarations without mapping
+// those back.
+func isModuleNamePart(n ast.Node) bool {
+	child, parent := n, n.GetParent()
+	for {
+		q, ok := parent.(*ast.TSQualifiedName)
+		if !ok {
+			break
+		}
+		if q.Left != child && q.Right != child {
+			return false
+		}
+		child, parent = parent, parent.GetParent()
+	}
+	if child == n && n.Type() != "TSQualifiedName" {
+		return false
+	}
+	mod, ok := parent.(*ast.TSModuleDeclaration)
+	return ok && mod.ID == child
+}
+
+// innermostModule returns the module declaration whose body is not a
+// module declaration, following the bodies of nested namespaces.
+func innermostModule(t *tsapi.Node) *tsapi.Node {
+	for t.Kind == tsapi.KindModuleDeclaration {
+		body := t.Body()
+		if body == nil || body.Kind != tsapi.KindModuleDeclaration {
+			break
+		}
+		t = body
+	}
+	return t
 }
 
 // isExport reports whether n is an export declaration, whose declaration

@@ -1,0 +1,3220 @@
+{
+ "rule": "@typescript-eslint/no-confusing-void-expression",
+ "skipped": 0,
+ "skippedReasons": {},
+ "cases": [
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\nconsole.log('foo');",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\nfoo && console.log(foo);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\nfoo || console.log(foo);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\nfoo ? console.log(true) : console.log(false);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\nconsole?.log('foo');",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\n() => console.log('foo');\n      ",
+   "options": [
+    {
+     "ignoreArrowShorthand": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nfoo => foo && console.log(foo);\n      ",
+   "options": [
+    {
+     "ignoreArrowShorthand": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nfoo => foo || console.log(foo);\n      ",
+   "options": [
+    {
+     "ignoreArrowShorthand": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nfoo => (foo ? console.log(true) : console.log(false));\n      ",
+   "options": [
+    {
+     "ignoreArrowShorthand": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\n!void console.log('foo');\n      ",
+   "options": [
+    {
+     "ignoreVoidOperator": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\n+void (foo && console.log(foo));\n      ",
+   "options": [
+    {
+     "ignoreVoidOperator": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\n-void (foo || console.log(foo));\n      ",
+   "options": [
+    {
+     "ignoreVoidOperator": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\n() => void ((foo && void console.log(true)) || console.log(false));\n      ",
+   "options": [
+    {
+     "ignoreVoidOperator": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nconst x = void (foo ? console.log(true) : console.log(false));\n      ",
+   "options": [
+    {
+     "ignoreVoidOperator": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\n!(foo && void console.log(foo));\n      ",
+   "options": [
+    {
+     "ignoreVoidOperator": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\n!!(foo || void console.log(foo));\n      ",
+   "options": [
+    {
+     "ignoreVoidOperator": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nconst x = (foo && void console.log(true)) || void console.log(false);\n      ",
+   "options": [
+    {
+     "ignoreVoidOperator": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\n() => (foo ? void console.log(true) : void console.log(false));\n      ",
+   "options": [
+    {
+     "ignoreVoidOperator": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nreturn void console.log('foo');\n      ",
+   "options": [
+    {
+     "ignoreVoidOperator": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nfunction cool(input: string) {\n  return (console.log(input), input);\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nfunction cool(input: string) {\n  return (input, console.log(input), input);\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nfunction test(): void {\n  return console.log('bar');\n}\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nconst test = (): void => {\n  return console.log('bar');\n};\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nconst test = (): void => console.log('bar');\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nfunction test(): void {\n  {\n    return console.log('foo');\n  }\n}\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nconst obj = {\n  test(): void {\n    return console.log('foo');\n  },\n};\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nclass Foo {\n  test(): void {\n    return console.log('foo');\n  }\n}\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nfunction test() {\n  function nestedTest(): void {\n    return console.log('foo');\n  }\n}\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\ntype Foo = () => void;\nconst test = (() => console.log()) as Foo;\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\ntype Foo = {\n  foo: () => void;\n};\nconst test: Foo = {\n  foo: () => console.log(),\n};\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nconst test = {\n  foo: () => console.log(),\n} as {\n  foo: () => void;\n};\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nconst test: {\n  foo: () => void;\n} = {\n  foo: () => console.log(),\n};\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\ntype Foo = {\n  foo: { bar: () => void };\n};\n\nconst test = {\n  foo: { bar: () => console.log() },\n} as Foo;\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\ntype Foo = {\n  foo: { bar: () => void };\n};\n\nconst test: Foo = {\n  foo: { bar: () => console.log() },\n};\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\ntype MethodType = () => void;\n\nclass App {\n  private method: MethodType = () => console.log();\n}\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\ninterface Foo {\n  foo: () => void;\n}\n\nfunction bar(): Foo {\n  return {\n    foo: () => console.log(),\n  };\n}\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\ntype Foo = () => () => () => void;\nconst x: Foo = () => () => () => console.log();\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\ntype Foo = {\n  foo: () => void;\n};\n\nconst test = {\n  foo: () => console.log(),\n} as Foo;\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\ntype Foo = () => void;\nconst test: Foo = () => console.log('foo');\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\nconst foo = <button onClick={() => console.log()} />;",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "react.tsx",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Returning a void expression from an arrow function shorthand is forbidden. Please add braces to the arrow function.",
+     "line": 2,
+     "column": 36,
+     "endLine": 2,
+     "endColumn": 49,
+     "fix": {
+      "range": [
+       189,
+       203
+      ],
+      "text": " { console.log(); }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\ndeclare function foo(arg: () => void): void;\nfoo(() => console.log());\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\ndeclare function foo(arg: (() => void) | (() => string)): void;\nfoo(() => console.log());\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\ndeclare function foo(arg: (() => void) | (() => string) | string): void;\nfoo(() => console.log());\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\ndeclare function foo(arg: () => void | string): void;\nfoo(() => console.log());\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\ndeclare function foo(options: { cb: () => void }): void;\nfoo({ cb: () => console.log() });\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nconst obj = {\n  foo: { bar: () => console.log() },\n} as {\n  foo: { bar: () => void };\n};\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nfunction test(): void & void {\n  return console.log('foo');\n}\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\ntype Foo = void;\nconst test = (): Foo => console.log('err');\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nconst test: () => any = (): void => console.log();\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nfunction test(): void | string {\n  return console.log('bar');\n}\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nexport function makeDate(): Date;\nexport function makeDate(m: number): void;\nexport function makeDate(m?: number): Date | void {\n  if (m !== undefined) {\n    return console.log('123');\n  }\n  return new Date();\n}\n\ndeclare const test: (cb: () => void) => void;\n\ntest((() => {\n  return console.log('123');\n}) as typeof makeDate | (() => string));\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nconst x = console.log('foo');\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Placing a void expression inside another expression is forbidden. Move it to its own statement instead.",
+     "line": 3,
+     "column": 11,
+     "endLine": 3,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nconst x = console?.log('foo');\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Placing a void expression inside another expression is forbidden. Move it to its own statement instead.",
+     "line": 3,
+     "column": 11,
+     "endLine": 3,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nconsole.error(console.log('foo'));\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Placing a void expression inside another expression is forbidden. Move it to its own statement instead.",
+     "line": 3,
+     "column": 15,
+     "endLine": 3,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\n[console.log('foo')];\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Placing a void expression inside another expression is forbidden. Move it to its own statement instead.",
+     "line": 3,
+     "column": 2,
+     "endLine": 3,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\n({ x: console.log('foo') });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Placing a void expression inside another expression is forbidden. Move it to its own statement instead.",
+     "line": 3,
+     "column": 7,
+     "endLine": 3,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nvoid console.log('foo');\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Placing a void expression inside another expression is forbidden. Move it to its own statement instead.",
+     "line": 3,
+     "column": 6,
+     "endLine": 3,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nconsole.log('foo') ? true : false;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Placing a void expression inside another expression is forbidden. Move it to its own statement instead.",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\n(console.log('foo') && true) || false;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Placing a void expression inside another expression is forbidden. Move it to its own statement instead.",
+     "line": 3,
+     "column": 2,
+     "endLine": 3,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\n(cond && console.log('ok')) || console.log('error');\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Placing a void expression inside another expression is forbidden. Move it to its own statement instead.",
+     "line": 3,
+     "column": 10,
+     "endLine": 3,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\n!console.log('foo');\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Placing a void expression inside another expression is forbidden. Move it to its own statement instead.",
+     "line": 3,
+     "column": 2,
+     "endLine": 3,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nfunction notcool(input: string) {\n  return (input, console.log(input));\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Placing a void expression inside another expression is forbidden. Move it to its own statement instead.",
+     "line": 4,
+     "column": 18,
+     "endLine": 4,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n() => console.log('foo');",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Returning a void expression from an arrow function shorthand is forbidden. Please add braces to the arrow function.",
+     "line": 2,
+     "column": 7,
+     "endLine": 2,
+     "endColumn": 25,
+     "fix": {
+      "range": [
+       160,
+       179
+      ],
+      "text": " { console.log('foo'); }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\nfoo => foo && console.log(foo);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Returning a void expression from an arrow function shorthand is forbidden. Please add braces to the arrow function.",
+     "line": 2,
+     "column": 15,
+     "endLine": 2,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n(foo: undefined) => foo && console.log(foo);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Returning a void expression from an arrow function shorthand is forbidden. Please add braces to the arrow function.",
+     "line": 2,
+     "column": 28,
+     "endLine": 2,
+     "endColumn": 44,
+     "fix": {
+      "range": [
+       174,
+       198
+      ],
+      "text": " { foo && console.log(foo); }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\nfoo => foo || console.log(foo);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Returning a void expression from an arrow function shorthand is forbidden. Please add braces to the arrow function.",
+     "line": 2,
+     "column": 15,
+     "endLine": 2,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n(foo: undefined) => foo || console.log(foo);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Returning a void expression from an arrow function shorthand is forbidden. Please add braces to the arrow function.",
+     "line": 2,
+     "column": 28,
+     "endLine": 2,
+     "endColumn": 44,
+     "fix": {
+      "range": [
+       174,
+       198
+      ],
+      "text": " { foo || console.log(foo); }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n(foo: void) => foo || console.log(foo);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Returning a void expression from an arrow function shorthand is forbidden. Please add braces to the arrow function.",
+     "line": 2,
+     "column": 23,
+     "endLine": 2,
+     "endColumn": 39,
+     "fix": {
+      "range": [
+       169,
+       193
+      ],
+      "text": " { foo || console.log(foo); }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\nfoo => (foo ? console.log(true) : console.log(false));",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Returning a void expression from an arrow function shorthand is forbidden. Please add braces to the arrow function.",
+     "line": 2,
+     "column": 15,
+     "endLine": 2,
+     "endColumn": 32,
+     "fix": {
+      "range": [
+       161,
+       208
+      ],
+      "text": " { foo ? console.log(true) : console.log(false); }"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Returning a void expression from an arrow function shorthand is forbidden. Please add braces to the arrow function.",
+     "line": 2,
+     "column": 35,
+     "endLine": 2,
+     "endColumn": 53,
+     "fix": {
+      "range": [
+       161,
+       208
+      ],
+      "text": " { foo ? console.log(true) : console.log(false); }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nfunction f() {\n  return console.log('foo');\n  console.log('bar');\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Returning a void expression from a function is forbidden. Please move it before the `return` statement.",
+     "line": 4,
+     "column": 10,
+     "endLine": 4,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       173,
+       199
+      ],
+      "text": "console.log('foo'); return;"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\n        function f() {\n          console.log('foo')\n          return ['bar', 'baz'].forEach(console.log)\n          console.log('quux')\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Returning a void expression from a function is forbidden. Please move it before the `return` statement.",
+     "line": 5,
+     "column": 18,
+     "endLine": 5,
+     "endColumn": 53,
+     "fix": {
+      "range": [
+       218,
+       260
+      ],
+      "text": ";['bar', 'baz'].forEach(console.log); return;"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nfunction f() {\n  console.log('foo');\n  return console.log('bar');\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Returning a void expression from a function is forbidden. Please remove the `return` statement.",
+     "line": 5,
+     "column": 10,
+     "endLine": 5,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       195,
+       221
+      ],
+      "text": "console.log('bar');"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\n        function f() {\n          console.log('foo')\n          return ['bar', 'baz'].forEach(console.log)\n        }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Returning a void expression from a function is forbidden. Please remove the `return` statement.",
+     "line": 5,
+     "column": 18,
+     "endLine": 5,
+     "endColumn": 53,
+     "fix": {
+      "range": [
+       218,
+       260
+      ],
+      "text": ";['bar', 'baz'].forEach(console.log);"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nconst f = () => {\n  if (cond) {\n    return console.error('foo');\n  }\n  console.log('bar');\n};\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Returning a void expression from a function is forbidden. Please move it before the `return` statement.",
+     "line": 5,
+     "column": 12,
+     "endLine": 5,
+     "endColumn": 32,
+     "fix": {
+      "range": [
+       192,
+       220
+      ],
+      "text": "console.error('foo'); return;"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nconst f = function () {\n  if (cond) return console.error('foo');\n  console.log('bar');\n};\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Returning a void expression from a function is forbidden. Please move it before the `return` statement.",
+     "line": 4,
+     "column": 20,
+     "endLine": 4,
+     "endColumn": 40,
+     "fix": {
+      "range": [
+       192,
+       220
+      ],
+      "text": "{ console.error('foo'); return; }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nconst f = function () {\n  let num = 1;\n  return num ? console.log('foo') : num;\n};\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Returning a void expression from a function is forbidden. Please remove the `return` statement.",
+     "line": 5,
+     "column": 16,
+     "endLine": 5,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nconst f = function () {\n  let undef = undefined;\n  return undef ? console.log('foo') : undef;\n};\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Returning a void expression from a function is forbidden. Please remove the `return` statement.",
+     "line": 5,
+     "column": 18,
+     "endLine": 5,
+     "endColumn": 36,
+     "fix": {
+      "range": [
+       207,
+       249
+      ],
+      "text": "undef ? console.log('foo') : undef;"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nconst f = function () {\n  let num = 1;\n  return num || console.log('foo');\n};\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Returning a void expression from a function is forbidden. Please remove the `return` statement.",
+     "line": 5,
+     "column": 17,
+     "endLine": 5,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nconst f = function () {\n  let bar = void 0;\n  return bar || console.log('foo');\n};\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Returning a void expression from a function is forbidden. Please remove the `return` statement.",
+     "line": 5,
+     "column": 17,
+     "endLine": 5,
+     "endColumn": 35,
+     "fix": {
+      "range": [
+       202,
+       235
+      ],
+      "text": "bar || console.log('foo');"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nlet num = 1;\nconst foo = () => (num ? console.log('foo') : num);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Returning a void expression from an arrow function shorthand is forbidden. Please add braces to the arrow function.",
+     "line": 4,
+     "column": 26,
+     "endLine": 4,
+     "endColumn": 44,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nlet bar = void 0;\nconst foo = () => (bar ? console.log('foo') : bar);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Returning a void expression from an arrow function shorthand is forbidden. Please add braces to the arrow function.",
+     "line": 4,
+     "column": 26,
+     "endLine": 4,
+     "endColumn": 44,
+     "fix": {
+      "range": [
+       191,
+       224
+      ],
+      "text": " { bar ? console.log('foo') : bar; }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\nreturn console.log('foo');",
+   "options": [
+    {
+     "ignoreVoidOperator": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Void expressions returned from a function must be marked explicitly with the `void` operator.",
+     "line": 2,
+     "column": 8,
+     "endLine": 2,
+     "endColumn": 26,
+     "fix": {
+      "range": [
+       162,
+       180
+      ],
+      "text": "void console.log('foo')"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\nconsole.error(console.log('foo'));",
+   "options": [
+    {
+     "ignoreVoidOperator": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Void expressions used inside another expression must be moved to its own statement or marked explicitly with the `void` operator.",
+     "line": 2,
+     "column": 15,
+     "endLine": 2,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Mark with an explicit `void` operator.",
+       "fix": {
+        "range": [
+         169,
+         187
+        ],
+        "text": "void console.log('foo')"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\nconsole.log('foo') ? true : false;",
+   "options": [
+    {
+     "ignoreVoidOperator": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Void expressions used inside another expression must be moved to its own statement or marked explicitly with the `void` operator.",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Mark with an explicit `void` operator.",
+       "fix": {
+        "range": [
+         155,
+         173
+        ],
+        "text": "void console.log('foo')"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\nconst x = foo ?? console.log('foo');",
+   "options": [
+    {
+     "ignoreVoidOperator": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Void expressions used inside another expression must be moved to its own statement or marked explicitly with the `void` operator.",
+     "line": 2,
+     "column": 18,
+     "endLine": 2,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Mark with an explicit `void` operator.",
+       "fix": {
+        "range": [
+         172,
+         190
+        ],
+        "text": "void console.log('foo')"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\nfoo => foo || console.log(foo);",
+   "options": [
+    {
+     "ignoreVoidOperator": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Void expressions returned from an arrow function shorthand must be marked explicitly with the `void` operator.",
+     "line": 2,
+     "column": 15,
+     "endLine": 2,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       169,
+       185
+      ],
+      "text": "void console.log(foo)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n!!console.log('foo');",
+   "options": [
+    {
+     "ignoreVoidOperator": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Void expressions used inside another expression must be moved to its own statement or marked explicitly with the `void` operator.",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Mark with an explicit `void` operator.",
+       "fix": {
+        "range": [
+         157,
+         175
+        ],
+        "text": "void console.log('foo')"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nfunction test() {\n  return console.log('foo');\n}\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Returning a void expression from a function is forbidden. Please remove the `return` statement.",
+     "line": 4,
+     "column": 10,
+     "endLine": 4,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       176,
+       202
+      ],
+      "text": "console.log('foo');"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\nconst test = () => console.log('foo');",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Returning a void expression from an arrow function shorthand is forbidden. Please add braces to the arrow function.",
+     "line": 2,
+     "column": 20,
+     "endLine": 2,
+     "endColumn": 38,
+     "fix": {
+      "range": [
+       173,
+       192
+      ],
+      "text": " { console.log('foo'); }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nconst test = () => {\n  return console.log('foo');\n};\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Returning a void expression from a function is forbidden. Please remove the `return` statement.",
+     "line": 4,
+     "column": 10,
+     "endLine": 4,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       179,
+       205
+      ],
+      "text": "console.log('foo');"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nfunction foo(): void {\n  const bar = () => {\n    return console.log();\n  };\n}\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Returning a void expression from a function is forbidden. Please remove the `return` statement.",
+     "line": 5,
+     "column": 12,
+     "endLine": 5,
+     "endColumn": 25,
+     "fix": {
+      "range": [
+       205,
+       226
+      ],
+      "text": "console.log();"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\n(): any => console.log('foo');\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Returning a void expression from an arrow function shorthand is forbidden. Please add braces to the arrow function.",
+     "line": 3,
+     "column": 12,
+     "endLine": 3,
+     "endColumn": 30,
+     "fix": {
+      "range": [
+       166,
+       185
+      ],
+      "text": " { console.log('foo'); }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\n(): unknown => console.log('foo');\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Returning a void expression from an arrow function shorthand is forbidden. Please add braces to the arrow function.",
+     "line": 3,
+     "column": 16,
+     "endLine": 3,
+     "endColumn": 34,
+     "fix": {
+      "range": [
+       170,
+       189
+      ],
+      "text": " { console.log('foo'); }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nfunction test(): void {\n  () => () => console.log();\n}\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Returning a void expression from an arrow function shorthand is forbidden. Please add braces to the arrow function.",
+     "line": 4,
+     "column": 15,
+     "endLine": 4,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       193,
+       207
+      ],
+      "text": " { console.log(); }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\ntype Foo = any;\n(): Foo => console.log();\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Returning a void expression from an arrow function shorthand is forbidden. Please add braces to the arrow function.",
+     "line": 4,
+     "column": 12,
+     "endLine": 4,
+     "endColumn": 25,
+     "fix": {
+      "range": [
+       182,
+       196
+      ],
+      "text": " { console.log(); }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\ntype Foo = unknown;\n(): Foo => console.log();\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Returning a void expression from an arrow function shorthand is forbidden. Please add braces to the arrow function.",
+     "line": 4,
+     "column": 12,
+     "endLine": 4,
+     "endColumn": 25,
+     "fix": {
+      "range": [
+       186,
+       200
+      ],
+      "text": " { console.log(); }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nfunction test(): any {\n  () => () => console.log();\n}\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Returning a void expression from an arrow function shorthand is forbidden. Please add braces to the arrow function.",
+     "line": 4,
+     "column": 15,
+     "endLine": 4,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       192,
+       206
+      ],
+      "text": " { console.log(); }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nfunction test(): unknown {\n  return console.log();\n}\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Returning a void expression from a function is forbidden. Please remove the `return` statement.",
+     "line": 4,
+     "column": 10,
+     "endLine": 4,
+     "endColumn": 23,
+     "fix": {
+      "range": [
+       185,
+       206
+      ],
+      "text": "console.log();"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nfunction test(): any {\n  return console.log();\n}\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Returning a void expression from a function is forbidden. Please remove the `return` statement.",
+     "line": 4,
+     "column": 10,
+     "endLine": 4,
+     "endColumn": 23,
+     "fix": {
+      "range": [
+       181,
+       202
+      ],
+      "text": "console.log();"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\ntype Foo = () => any;\n(): Foo => () => console.log();\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Returning a void expression from an arrow function shorthand is forbidden. Please add braces to the arrow function.",
+     "line": 4,
+     "column": 18,
+     "endLine": 4,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       194,
+       208
+      ],
+      "text": " { console.log(); }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\ntype Foo = () => unknown;\n(): Foo => () => console.log();\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Returning a void expression from an arrow function shorthand is forbidden. Please add braces to the arrow function.",
+     "line": 4,
+     "column": 18,
+     "endLine": 4,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       198,
+       212
+      ],
+      "text": " { console.log(); }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\ntype Foo = () => any;\nconst test: Foo = () => console.log();\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Returning a void expression from an arrow function shorthand is forbidden. Please add braces to the arrow function.",
+     "line": 4,
+     "column": 25,
+     "endLine": 4,
+     "endColumn": 38,
+     "fix": {
+      "range": [
+       201,
+       215
+      ],
+      "text": " { console.log(); }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\ntype Foo = () => unknown;\nconst test: Foo = () => console.log();\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Returning a void expression from an arrow function shorthand is forbidden. Please add braces to the arrow function.",
+     "line": 4,
+     "column": 25,
+     "endLine": 4,
+     "endColumn": 38,
+     "fix": {
+      "range": [
+       205,
+       219
+      ],
+      "text": " { console.log(); }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\ntype Foo = () => void;\n\nconst foo: Foo = function () {\n  function bar() {\n    return console.log();\n  }\n};\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Returning a void expression from a function is forbidden. Please remove the `return` statement.",
+     "line": 7,
+     "column": 12,
+     "endLine": 7,
+     "endColumn": 25,
+     "fix": {
+      "range": [
+       234,
+       255
+      ],
+      "text": "console.log();"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nconst foo = function () {\n  function bar() {\n    return console.log();\n  }\n};\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Returning a void expression from a function is forbidden. Please remove the `return` statement.",
+     "line": 5,
+     "column": 12,
+     "endLine": 5,
+     "endColumn": 25,
+     "fix": {
+      "range": [
+       205,
+       226
+      ],
+      "text": "console.log();"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nreturn console.log('foo');\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Returning a void expression from a function is forbidden. Please move it before the `return` statement.",
+     "line": 3,
+     "column": 8,
+     "endLine": 3,
+     "endColumn": 26,
+     "fix": {
+      "range": [
+       156,
+       182
+      ],
+      "text": "{ console.log('foo'); return; }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nfunction test(): void;\nfunction test(arg: string): any;\nfunction test(arg?: string): any | void {\n  if (arg) {\n    return arg;\n  }\n  return console.log();\n}\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Returning a void expression from a function is forbidden. Please remove the `return` statement.",
+     "line": 9,
+     "column": 10,
+     "endLine": 9,
+     "endColumn": 23,
+     "fix": {
+      "range": [
+       289,
+       310
+      ],
+      "text": "console.log();"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const console: { log(...data: unknown[]): void; error(...data: unknown[]): void; warn(...data: unknown[]): void; info(...data: unknown[]): void };\n\nfunction test(arg: string): any;\nfunction test(): void;\nfunction test(arg?: string): any | void {\n  if (arg) {\n    return arg;\n  }\n  return console.log();\n}\n      ",
+   "options": [
+    {
+     "ignoreVoidReturningFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-confusing-void-expression",
+     "fatal": false,
+     "message": "Returning a void expression from a function is forbidden. Please remove the `return` statement.",
+     "line": 9,
+     "column": 10,
+     "endLine": 9,
+     "endColumn": 23,
+     "fix": {
+      "range": [
+       289,
+       310
+      ],
+      "text": "console.log();"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

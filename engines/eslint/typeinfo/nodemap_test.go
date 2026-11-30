@@ -25,7 +25,15 @@ type recordedNodeMaps struct {
 // pairingDifferences are the ESTree types whose pairing differs from
 // typescript-estree's on the recorded sources, with the reason. Each
 // entry is a mismatch class "<ESTree type> <recorded kind> -> <port kind>".
-var pairingDifferences = map[string]string{}
+// The "tree" entries are differences of skyfire's tree from
+// typescript-estree's, not of the pairing.
+var pairingDifferences = map[string]string{
+	"tree ArrayPattern -> ArrayPattern":      "skyfire's range of the pattern of a rest element with a type annotation (...[a]: [unknown]) ends at the end of the annotation, typescript-estree's at the end of the pattern; the pattern is paired with its binding pattern",
+	"tree ObjectPattern -> ObjectPattern":    "skyfire's range of the pattern of a rest element with a type annotation (...{ a }: [unknown]) ends at the end of the annotation, typescript-estree's at the end of the pattern; the pattern is paired with its binding pattern",
+	"tree ObjectPattern -> ObjectExpression": "an object literal on the left of a compound assignment ({} *= {}), which TypeScript rejects, is an ObjectExpression in skyfire's tree and an ObjectPattern in typescript-estree's",
+	"Identifier ImportKeyword -> <nil>":      "typescript-estree pairs the import of import.meta with the keyword token that getFirstToken creates; TypeScript 7's meta property holds the keyword as a kind and the Go API creates no token nodes; no rule asks for the type of the keyword",
+	"Identifier NewKeyword -> <nil>":         "typescript-estree pairs the new of new.target with the keyword token that getFirstToken creates; TypeScript 7's meta property holds the keyword as a kind and the Go API creates no token nodes; no rule asks for the type of the keyword",
+}
 
 // parseForPairing parses sources with skyfire and TypeScript and pairs
 // their nodes.

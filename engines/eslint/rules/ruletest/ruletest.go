@@ -178,7 +178,7 @@ func Verify(t *testing.T, ruleName string, c Case) ([]Message, error) {
 			ruleID = &id
 		}
 		msg := Message{RuleID: ruleID, Fatal: m.Fatal, Message: m.Message, Line: m.Line, Column: m.Column, Suggestions: []Suggestion{}}
-		if m.EndLine > 0 {
+		if m.HasEnd {
 			msg.EndLine, msg.EndColumn = &m.EndLine, &m.EndColumn
 		}
 		if m.Fix != nil {

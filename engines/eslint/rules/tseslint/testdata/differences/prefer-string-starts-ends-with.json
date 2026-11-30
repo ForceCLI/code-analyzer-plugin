@@ -1,0 +1,16 @@
+[
+ {
+  "file": "prefer-string-starts-ends-with.json",
+  "code": "declare const s: string;\n/^\\p{L}a/v.test(s);",
+  "difference": "prefer-string-starts-ends-with's parseRegExpText (dist/rules/prefer-string-starts-ends-with.js:176) passes regexpp's parsePattern only the u flag ({ unicode }), so the pattern of a regular expression with the v flag is parsed without unicode mode: an escape such as \\p{L} is read as the characters p{L}, and the rule reports the expression with a fix to startsWith or endsWith of those characters. The port parses the pattern with the v flag (unicodeSets), where \\p{L} is a character set, so the pattern is not a string and there is no report",
+  "bug": true,
+  "messages": []
+ },
+ {
+  "file": "prefer-string-starts-ends-with.json",
+  "code": "declare const s: string;\ns.match(/a\\p{L}$/v) === null;",
+  "difference": "prefer-string-starts-ends-with's parseRegExpText (dist/rules/prefer-string-starts-ends-with.js:176) passes regexpp's parsePattern only the u flag ({ unicode }), so the pattern of a regular expression with the v flag is parsed without unicode mode: an escape such as \\p{L} is read as the characters p{L}, and the rule reports the expression with a fix to startsWith or endsWith of those characters. The port parses the pattern with the v flag (unicodeSets), where \\p{L} is a character set, so the pattern is not a string and there is no report",
+  "bug": true,
+  "messages": []
+ }
+]

@@ -1,0 +1,817 @@
+{
+ "rule": "@typescript-eslint/prefer-reduce-type-parameter",
+ "skipped": 0,
+ "skippedReasons": {},
+ "cases": [
+  {
+   "valid": true,
+   "code": "\nnew (class Mine {\n  reduce() {}\n})().reduce(() => {}, 1 as any);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Mine {\n  reduce() {}\n}\n\nnew Mine().reduce(() => {}, 1 as any);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nimport { Reducable } from './class';\n\nnew Reducable().reduce(() => {}, 1 as any);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "[1, 2, 3]['reduce']((sum, num) => sum + num, 0);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "[1, 2, 3][null]((sum, num) => sum + num, 0);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "[1, 2, 3]?.[null]((sum, num) => sum + num, 0);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "[1, 2, 3].reduce((sum, num) => sum + num, 0);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "[1, 2, 3].reduce<number[]>((a, s) => a.concat(s * 2), []);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "[1, 2, 3]?.reduce<number[]>((a, s) => a.concat(s * 2), []);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const tuple: [number, number, number];\ntuple.reduce<number[]>((a, s) => a.concat(s * 2), []);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype Reducer = { reduce: (callback: (arg: any) => any, arg: any) => any };\ndeclare const tuple: [number, number, number] | Reducer;\ntuple.reduce(a => {\n  return a.concat(1);\n}, [] as number[]);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype Reducer = { reduce: (callback: (arg: any) => any, arg: any) => any };\ndeclare const arrayOrReducer: number[] & Reducer;\narrayOrReducer.reduce(a => {\n  return a.concat(1);\n}, [] as number[]);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n['a', 'b'].reduce(\n  (accum, name) => ({\n    ...accum,\n    [name]: true,\n  }),\n  {} as Record<'a' | 'b', boolean>,\n);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n['a', 'b'].reduce(\n  (accum, name) => ({\n    ...accum,\n    [name]: true,\n  }),\n  { a: true, b: false, c: true } as Record<'a' | 'b', boolean>,\n);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction f<T extends Record<string, boolean>>() {\n  ['a', 'b'].reduce(\n    (accum, name) => ({\n      ...accum,\n      [name]: true,\n    }),\n    {} as T,\n  );\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction f<T>() {\n  ['a', 'b'].reduce(\n    (accum, name) => ({\n      ...accum,\n      [name]: true,\n    }),\n    {} as T,\n  );\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n['a', 'b'].reduce((accum, name) => `${accum} | hello ${name}!`);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const arr: string[];\narr.reduce<string | undefined>(acc => acc, arr.shift() as string | undefined);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-reduce-type-parameter",
+     "fatal": false,
+     "message": "Unnecessary assertion: Array#reduce accepts a type parameter for the default value.",
+     "line": 3,
+     "column": 44,
+     "endLine": 3,
+     "endColumn": 77,
+     "fix": {
+      "range": [
+       73,
+       106
+      ],
+      "text": "arr.shift()"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "[1, 2, 3].reduce((a, s) => a.concat(s * 2), [] as number[]);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-reduce-type-parameter",
+     "fatal": false,
+     "message": "Unnecessary assertion: Array#reduce accepts a type parameter for the default value.",
+     "line": 1,
+     "column": 45,
+     "endLine": 1,
+     "endColumn": 59,
+     "fix": {
+      "range": [
+       16,
+       58
+      ],
+      "text": "<number[]>((a, s) => a.concat(s * 2), []"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "[1, 2, 3].reduce((a, s) => a.concat(s * 2), <number[]>[]);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-reduce-type-parameter",
+     "fatal": false,
+     "message": "Unnecessary assertion: Array#reduce accepts a type parameter for the default value.",
+     "line": 1,
+     "column": 45,
+     "endLine": 1,
+     "endColumn": 57,
+     "fix": {
+      "range": [
+       16,
+       56
+      ],
+      "text": "<number[]>((a, s) => a.concat(s * 2), []"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "[1, 2, 3]?.reduce((a, s) => a.concat(s * 2), [] as number[]);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-reduce-type-parameter",
+     "fatal": false,
+     "message": "Unnecessary assertion: Array#reduce accepts a type parameter for the default value.",
+     "line": 1,
+     "column": 46,
+     "endLine": 1,
+     "endColumn": 60,
+     "fix": {
+      "range": [
+       17,
+       59
+      ],
+      "text": "<number[]>((a, s) => a.concat(s * 2), []"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "[1, 2, 3]?.reduce((a, s) => a.concat(s * 2), <number[]>[]);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-reduce-type-parameter",
+     "fatal": false,
+     "message": "Unnecessary assertion: Array#reduce accepts a type parameter for the default value.",
+     "line": 1,
+     "column": 46,
+     "endLine": 1,
+     "endColumn": 58,
+     "fix": {
+      "range": [
+       17,
+       57
+      ],
+      "text": "<number[]>((a, s) => a.concat(s * 2), []"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst names = ['a', 'b', 'c'];\n\nnames.reduce(\n  (accum, name) => ({\n    ...accum,\n    [name]: true,\n  }),\n  {} as Record<string, boolean>,\n);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-reduce-type-parameter",
+     "fatal": false,
+     "message": "Unnecessary assertion: Array#reduce accepts a type parameter for the default value.",
+     "line": 9,
+     "column": 3,
+     "endLine": 9,
+     "endColumn": 32,
+     "fix": {
+      "range": [
+       45,
+       138
+      ],
+      "text": "<Record<string, boolean>>(\n  (accum, name) => ({\n    ...accum,\n    [name]: true,\n  }),\n  {}"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n['a', 'b'].reduce(\n  (accum, name) => ({\n    ...accum,\n    [name]: true,\n  }),\n  <Record<string, boolean>>{},\n);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-reduce-type-parameter",
+     "fatal": false,
+     "message": "Unnecessary assertion: Array#reduce accepts a type parameter for the default value.",
+     "line": 7,
+     "column": 3,
+     "endLine": 7,
+     "endColumn": 30,
+     "fix": {
+      "range": [
+       18,
+       109
+      ],
+      "text": "<Record<string, boolean>>(\n  (accum, name) => ({\n    ...accum,\n    [name]: true,\n  }),\n  {}"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n['a', 'b']['reduce'](\n  (accum, name) => ({\n    ...accum,\n    [name]: true,\n  }),\n  {} as Record<string, boolean>,\n);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-reduce-type-parameter",
+     "fatal": false,
+     "message": "Unnecessary assertion: Array#reduce accepts a type parameter for the default value.",
+     "line": 7,
+     "column": 3,
+     "endLine": 7,
+     "endColumn": 32,
+     "fix": {
+      "range": [
+       21,
+       114
+      ],
+      "text": "<Record<string, boolean>>(\n  (accum, name) => ({\n    ...accum,\n    [name]: true,\n  }),\n  {}"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction f<T, U extends T[]>(a: U) {\n  return a.reduce(() => {}, {} as Record<string, boolean>);\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-reduce-type-parameter",
+     "fatal": false,
+     "message": "Unnecessary assertion: Array#reduce accepts a type parameter for the default value.",
+     "line": 3,
+     "column": 29,
+     "endLine": 3,
+     "endColumn": 58,
+     "fix": {
+      "range": [
+       55,
+       95
+      ],
+      "text": "<Record<string, boolean>>(() => {}, {}"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const tuple: [number, number, number];\ntuple.reduce((a, s) => a.concat(s * 2), [] as number[]);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-reduce-type-parameter",
+     "fatal": false,
+     "message": "Unnecessary assertion: Array#reduce accepts a type parameter for the default value.",
+     "line": 3,
+     "column": 41,
+     "endLine": 3,
+     "endColumn": 55,
+     "fix": {
+      "range": [
+       60,
+       102
+      ],
+      "text": "<number[]>((a, s) => a.concat(s * 2), []"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const tupleOrArray: [number, number, number] | number[];\ntupleOrArray.reduce((a, s) => a.concat(s * 2), [] as number[]);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-reduce-type-parameter",
+     "fatal": false,
+     "message": "Unnecessary assertion: Array#reduce accepts a type parameter for the default value.",
+     "line": 3,
+     "column": 48,
+     "endLine": 3,
+     "endColumn": 62,
+     "fix": {
+      "range": [
+       85,
+       127
+      ],
+      "text": "<number[]>((a, s) => a.concat(s * 2), []"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const tuple: [number, number, number] & number[];\ntuple.reduce((a, s) => a.concat(s * 2), [] as number[]);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-reduce-type-parameter",
+     "fatal": false,
+     "message": "Unnecessary assertion: Array#reduce accepts a type parameter for the default value.",
+     "line": 3,
+     "column": 41,
+     "endLine": 3,
+     "endColumn": 55,
+     "fix": {
+      "range": [
+       71,
+       113
+      ],
+      "text": "<number[]>((a, s) => a.concat(s * 2), []"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n['a', 'b'].reduce(\n  (accum, name) => ({\n    ...accum,\n    [name]: true,\n  }),\n  {} as Record<string, boolean>,\n);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-reduce-type-parameter",
+     "fatal": false,
+     "message": "Unnecessary assertion: Array#reduce accepts a type parameter for the default value.",
+     "line": 7,
+     "column": 3,
+     "endLine": 7,
+     "endColumn": 32,
+     "fix": {
+      "range": [
+       18,
+       111
+      ],
+      "text": "<Record<string, boolean>>(\n  (accum, name) => ({\n    ...accum,\n    [name]: true,\n  }),\n  {}"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction f<T extends Record<string, boolean>>(t: T) {\n  ['a', 'b'].reduce(\n    (accum, name) => ({\n      ...accum,\n      [name]: true,\n    }),\n    t as Record<string, boolean | number>,\n  );\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-reduce-type-parameter",
+     "fatal": false,
+     "message": "Unnecessary assertion: Array#reduce accepts a type parameter for the default value.",
+     "line": 8,
+     "column": 5,
+     "endLine": 8,
+     "endColumn": 42,
+     "fix": {
+      "range": [
+       74,
+       185
+      ],
+      "text": "<Record<string, boolean | number>>(\n    (accum, name) => ({\n      ...accum,\n      [name]: true,\n    }),\n    t"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

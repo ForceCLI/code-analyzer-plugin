@@ -1,0 +1,160 @@
+{
+ "rule": "@typescript-eslint/no-meaningless-void-operator",
+ "skipped": 0,
+ "skippedReasons": {},
+ "cases": [
+  {
+   "valid": true,
+   "code": "\n(() => {})();\n\nfunction foo() {}\nfoo(); // nothing to discard\n\nfunction bar(x: number) {\n  void x;\n  return 2;\n}\nvoid bar(); // discarding a number\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction bar(x: never) {\n  void x;\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "void (() => {})();",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-meaningless-void-operator",
+     "fatal": false,
+     "message": "void operator shouldn't be used on void; it should convey that a return value is being ignored",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": {
+      "range": [
+       0,
+       5
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo() {}\nvoid foo();\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-meaningless-void-operator",
+     "fatal": false,
+     "message": "void operator shouldn't be used on void; it should convey that a return value is being ignored",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 11,
+     "fix": {
+      "range": [
+       19,
+       24
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction bar(x: never) {\n  void x;\n}\n      ",
+   "options": [
+    {
+     "checkNever": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-meaningless-void-operator",
+     "fatal": false,
+     "message": "void operator shouldn't be used on never; it should convey that a return value is being ignored",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 9,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove 'void'",
+       "fix": {
+        "range": [
+         28,
+         33
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

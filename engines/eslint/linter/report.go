@@ -25,6 +25,9 @@ type Message struct {
 	// EndLine and EndColumn are 0 when the problem has no end.
 	EndLine   int
 	EndColumn int
+	// HasEnd is true when the problem has an end, which may be at line 0
+	// (a report at line 0, column 0).
+	HasEnd bool
 	// NodeType is the type of the reported node or token, or empty.
 	NodeType     string
 	Fix          *Fix
@@ -103,6 +106,7 @@ func createLintingProblem(p lintingProblem, severity int) Message {
 		Column:    loc.Start.Column + 1,
 		EndLine:   loc.End.Line,
 		EndColumn: loc.End.Column + 1,
+		HasEnd:    true,
 		Severity:  severity,
 	}
 }
@@ -290,6 +294,7 @@ func (r *fileReport) addRuleMessage(ruleID string, severity int, d ReportDescrip
 	if loc.End != nil {
 		problem.EndLine = loc.End.Line
 		problem.EndColumn = loc.End.Column + 1
+		problem.HasEnd = true
 	}
 	if !r.disableFixes {
 		problem.Fix = normalizeFixes(d.Fix, r.sourceCode)

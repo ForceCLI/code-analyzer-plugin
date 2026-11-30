@@ -304,3 +304,23 @@ func TestSourceCode_comments_around_nodes(t *testing.T) {
 		t.Errorf("JSDoc %v", doc)
 	}
 }
+
+func TestRuleContext_WithReport_gives_the_reports_of_another_rule_to_its_function(t *testing.T) {
+	config := testConfig("alert-without-fix")
+	config.RuleDefinition = func(id string) *Rule {
+		inner := testRules["no-alert-like"]
+		return &Rule{Meta: inner.Meta, Create: func(ctx *RuleContext) Listeners {
+			return inner.Create(ctx.WithReport(func(d ReportDescriptor) {
+				d.Fix = nil
+				ctx.Report(d)
+			}))
+		}}
+	}
+	result := verify(t, "alert('x');", config)
+	if len(result.Messages) != 1 {
+		t.Fatalf("got %+v", result.Messages)
+	}
+	if m := result.Messages[0]; m.Message != "Found alert." || m.Fix != nil || len(m.Suggestions) != 1 || m.RuleID != "alert-without-fix" {
+		t.Errorf("got %+v", m)
+	}
+}

@@ -97,13 +97,48 @@ func TestProjects_build_a_program_once_and_keep_it_until_it_is_dropped(t *testin
 
 func TestTypeScript5Defaults_set_strict_false_and_all_types_when_unset(t *testing.T) {
 	options := &tsapi.CompilerOptions{}
-	TypeScript5Defaults(options)
+	if !TypeScript5Defaults(options) {
+		t.Error("the ES5 lib is not reported")
+	}
 	if options.Strict != tsapi.TSFalse || len(options.Types) != 1 || options.Types[0] != "*" || len(options.Lib) != 4 || options.Lib[0] != "lib.es5.d.ts" {
 		t.Errorf("strict %v types %v lib %v", options.Strict, options.Types, options.Lib)
 	}
 	set := &tsapi.CompilerOptions{Strict: tsapi.TSTrue, Types: []string{"node"}, Target: 9}
-	TypeScript5Defaults(set)
+	if TypeScript5Defaults(set) {
+		t.Error("the ES5 lib is reported for a configured target")
+	}
 	if set.Strict != tsapi.TSTrue || set.Types[0] != "node" || set.Lib != nil {
 		t.Errorf("configured options changed: %v %v", set.Strict, set.Types)
+	}
+}
+
+func TestServices_give_no_symbol_for_the_keyword_of_a_meta_property(t *testing.T) {
+	text := "export const u = import.meta.url;\nexport function F() {\n\treturn new.target;\n}\n"
+	dir := writeFiles(t, map[string]string{
+		"tsconfig.json": `{"compilerOptions": {"lib": ["es2022"], "module": "esnext", "target": "es2022"}, "include": ["a.ts"]}`,
+		"a.ts":          text,
+	})
+	program := NewProjects().Program(filepath.Join(dir, "tsconfig.json"))
+	file := program.SourceFile(filepath.Join(dir, "a.ts"))
+	tree, err := estree.Parse(text, estree.Options{TypeScript: true, Flavor: estree.FlavorTSESTree, SourceType: "module"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	services := NewServices(program, file, tree, text)
+	defer services.Close()
+	var keywords []ast.Node
+	ast.Walk(tree, func(n ast.Node) bool {
+		if m, ok := n.(*ast.MetaProperty); ok {
+			keywords = append(keywords, m.Meta)
+		}
+		return true
+	}, nil)
+	if len(keywords) != 2 {
+		t.Fatalf("%d meta properties", len(keywords))
+	}
+	for _, k := range keywords {
+		if symbol := services.GetSymbolAtLocation(k); symbol != nil {
+			t.Errorf("symbol of %s: %s", k.(*ast.Identifier).Name, symbol.Name)
+		}
 	}
 }

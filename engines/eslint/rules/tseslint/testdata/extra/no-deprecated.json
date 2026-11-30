@@ -1,0 +1,405 @@
+{
+ "rule": "@typescript-eslint/no-deprecated",
+ "skipped": 0,
+ "skippedReasons": {},
+ "cases": [
+  {
+   "valid": true,
+   "code": "/** @deprecated */\n/** Other. */\nfunction a() {}\na();",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const u = import.meta.url;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function F() {\n  return new.target;\n}",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "class Foo implements Foo {\n  /** @deprecated @inheritDoc */\n  get bar(): number {\n    return 42;\n  }\n  baz(): number {\n    return this.bar;\n  }\n}",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-deprecated",
+     "fatal": false,
+     "message": "`bar` is deprecated.",
+     "line": 7,
+     "column": 17,
+     "endLine": 7,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "/** @deprecated Use {@link b} instead. */\nfunction a() {}\nfunction b() {}\na();",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-deprecated",
+     "fatal": false,
+     "message": "`a` is deprecated. Use {@link b} instead.",
+     "line": 4,
+     "column": 1,
+     "endLine": 4,
+     "endColumn": 2,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "/** @deprecated Use {@link missing} or {@link b|the b function} or {@link https://example.com|site} or {@link b text}. */\nfunction a() {}\nfunction b() {}\na();",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-deprecated",
+     "fatal": false,
+     "message": "`a` is deprecated. Use {@link missing } or {@link bthe b function} or {@link https://example.com site} or {@link btext}.",
+     "line": 4,
+     "column": 1,
+     "endLine": 4,
+     "endColumn": 2,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "/** @deprecated Use {@linkcode b()} or {@linkplain missing()}. */\nfunction a() {}\nfunction b() {}\na();",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-deprecated",
+     "fatal": false,
+     "message": "`a` is deprecated. Use {@linkcode b()} or {@linkplain missing()}.",
+     "line": 4,
+     "column": 1,
+     "endLine": 4,
+     "endColumn": 2,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "/**\n * @deprecated First line.\n *   Second line.\n */\nconst a = 1;\na;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-deprecated",
+     "fatal": false,
+     "message": "`a` is deprecated. First line.\nSecond line.",
+     "line": 6,
+     "column": 1,
+     "endLine": 6,
+     "endColumn": 2,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "interface A {\n  /** @deprecated Base reason. */\n  m(): void;\n}\nclass B implements A {\n  m(): void {}\n}\nnew B().m();",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-deprecated",
+     "fatal": false,
+     "message": "`m` is deprecated. Base reason.",
+     "line": 8,
+     "column": 9,
+     "endLine": 8,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A {\n  /** @deprecated Base getter. */\n  get x(): number {\n    return 1;\n  }\n  set x(v: number) {}\n}\nclass B extends A {\n  override get x(): number {\n    return 2;\n  }\n}\nnew B().x;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-deprecated",
+     "fatal": false,
+     "message": "`x` is deprecated. Base getter.",
+     "line": 13,
+     "column": 9,
+     "endLine": 13,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A {\n  /** @deprecated Static. */\n  static s(): void {}\n}\nclass B extends A {\n  static override s(): void {}\n}\nB.s();",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-deprecated",
+     "fatal": false,
+     "message": "`s` is deprecated. Static.",
+     "line": 8,
+     "column": 3,
+     "endLine": 8,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "/** @deprecated NS. */\nnamespace A.B {\n  export const c = 1;\n}\nA.B.c;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-deprecated",
+     "fatal": false,
+     "message": "`A` is deprecated. NS.",
+     "line": 2,
+     "column": 11,
+     "endLine": 2,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/no-deprecated",
+     "fatal": false,
+     "message": "`B` is deprecated. NS.",
+     "line": 2,
+     "column": 13,
+     "endLine": 2,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/no-deprecated",
+     "fatal": false,
+     "message": "`A` is deprecated. NS.",
+     "line": 5,
+     "column": 1,
+     "endLine": 5,
+     "endColumn": 2,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/no-deprecated",
+     "fatal": false,
+     "message": "`B` is deprecated. NS.",
+     "line": 5,
+     "column": 3,
+     "endLine": 5,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const o = {\n  /** @deprecated Prop. */\n  p: 1,\n};\no.p;\nconst { p } = o;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-deprecated",
+     "fatal": false,
+     "message": "`p` is deprecated. Prop.",
+     "line": 5,
+     "column": 3,
+     "endLine": 5,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/no-deprecated",
+     "fatal": false,
+     "message": "`p` is deprecated. Prop.",
+     "line": 6,
+     "column": 9,
+     "endLine": 6,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

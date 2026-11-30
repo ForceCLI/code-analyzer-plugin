@@ -50,9 +50,10 @@ func TestRunRules_runs_rules_that_require_type_information_with_the_program_of_t
 
 func TestRunRules_gives_the_project_service_error_for_a_file_that_the_program_does_not_have(t *testing.T) {
 	// The configuration extends one that sets "include"; the port's own
-	// lookup does not follow extends, the program does.
+	// lookup does not follow extends, the program does. Without a lib,
+	// TypeScript 5.9's ES5 lib does not declare the Promise constructor.
 	dir := writeTypedWorkspace(t, map[string]string{
-		"base.json":     `{"include": ["src"]}`,
+		"base.json":     `{"compilerOptions": {"lib": ["es2015"]}, "include": ["src"]}`,
 		"tsconfig.json": `{"extends": "./base.json"}`,
 		"src/a.ts":      "Promise.resolve(1);\n",
 		"other/b.ts":    "Promise.resolve(1);\n",

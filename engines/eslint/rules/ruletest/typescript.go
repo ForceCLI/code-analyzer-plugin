@@ -232,7 +232,7 @@ func messagesOf(messages []linter.Message) []Message {
 			ruleID = &id
 		}
 		msg := Message{RuleID: ruleID, Fatal: m.Fatal, Message: m.Message, Line: m.Line, Column: m.Column, Suggestions: []Suggestion{}}
-		if m.EndLine > 0 {
+		if m.HasEnd {
 			msg.EndLine, msg.EndColumn = &m.EndLine, &m.EndColumn
 		}
 		if m.Fix != nil {
@@ -269,6 +269,29 @@ func findTSSkip(skips []TSSkip, file string, c Case) *TSSkip {
 	return nil
 }
 
+// typedFixtures is the fixtures folder of the cases of a rule that
+// requires type information: typed/fixtures beside the file of cases, or
+// beside its folder for the cases written for the port (extra/).
+func typedFixtures(path string) string {
+	dir := filepath.Dir(path)
+	if _, err := os.Stat(filepath.Join(dir, "typed", "fixtures")); err != nil {
+		dir = filepath.Dir(dir)
+	}
+	return filepath.Join(dir, "typed", "fixtures")
+}
+
+// hasProject reports whether a case is parsed with a program: with
+// projectService or a project. naming-convention, which requires type
+// information only for its `types` option, is tested with RuleTester's
+// parser options (no program) except for the cases that name a project.
+func hasProject(c TSCase) bool {
+	if service, _ := c.ParserOptions["projectService"].(bool); service {
+		return true
+	}
+	project, _ := c.ParserOptions["project"].(string)
+	return project != ""
+}
+
 // RunTS checks every case of a file of TypeScript cases, as Run does,
 // except the skipped ones. A non-nil create replaces the registered
 // implementation of the rule.
@@ -284,8 +307,8 @@ func RunTS(t *testing.T, path string, create CreateFunc, skips []TSSkip, differe
 				t.Skip(s.Reason)
 			}
 			fixtures := ""
-			if eslint.RequiresTypeChecking(f.Rule) {
-				fixtures = filepath.Join(filepath.Dir(path), "typed", "fixtures")
+			if eslint.RequiresTypeChecking(f.Rule) && hasProject(c) {
+				fixtures = typedFixtures(path)
 			}
 			got, err := VerifyTypedTS(t, f.Rule, create, c, fixtures)
 			if d := FindDifference(differences, path, c.Case); d != nil {

@@ -1,0 +1,1497 @@
+{
+ "rule": "@typescript-eslint/prefer-find",
+ "skipped": 0,
+ "skippedReasons": {},
+ "cases": [
+  {
+   "valid": true,
+   "code": "\ninterface JerkCode<T> {\n  filter(predicate: (item: T) => boolean): JerkCode<T>;\n}\n\ndeclare const jerkCode: JerkCode<string>;\n\njerkCode.filter(item => item === 'aha')[0];\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const arr: readonly string[];\narr.filter(item => item === 'aha')[1];\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const arr: string[];\narr.filter(item => item === 'aha').at(1);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const notNecessarilyAnArray: unknown[] | undefined | null | string;\nnotNecessarilyAnArray?.filter(item => true)[0];\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "[].filter(() => true)?.[0];",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "[].filter(() => true)?.at?.(0);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "[].filter?.(() => true)[0];",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "[1, 2, 3].filter(x => x > 0).at(-Infinity);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const arr: string[];\ndeclare const cond: Parameters<Array<string>['filter']>[0];\nconst a = { arr };\na?.arr.filter(cond).at(1);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "['Just', 'a', 'filter'].filter(x => x.length > 4);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "['Just', 'a', 'find'].find(x => x.length > 4);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "undefined.filter(x => x)[0];",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "null?.filter(x => x)[0];",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare function foo(param: any): any;\nfoo(Symbol.for('foo'));\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const arr: string[];\nconst s = Symbol.for(\"Don't throw!\");\narr.filter(item => item === 'aha').at(s);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "[1, 2, 3].filter(x => x)[Symbol('0')];",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "[1, 2, 3].filter(x => x)[Symbol.for('0')];",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "(Math.random() < 0.5 ? [1, 2, 3].filter(x => true) : [1, 2, 3])[0];",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n(Math.random() < 0.5\n  ? [1, 2, 3].find(x => true)\n  : [1, 2, 3].filter(x => true))[0];\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const arr: string[];\narr.filter(item => item === 'aha')[0];\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-find",
+     "fatal": false,
+     "message": "Prefer .find(...) instead of .filter(...)[0].",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Use .find(...) instead of .filter(...)[0].",
+       "fix": {
+        "range": [
+         34,
+         67
+        ],
+        "text": "find(item => item === 'aha')"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const arr: Array<string>;\nconst zero = 0;\narr.filter(item => item === 'aha')[zero];\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-find",
+     "fatal": false,
+     "message": "Prefer .find(...) instead of .filter(...)[0].",
+     "line": 4,
+     "column": 1,
+     "endLine": 4,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Use .find(...) instead of .filter(...)[0].",
+       "fix": {
+        "range": [
+         55,
+         91
+        ],
+        "text": "find(item => item === 'aha')"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const arr: Array<string>;\nconst zero = 0n;\narr.filter(item => item === 'aha')[zero];\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-find",
+     "fatal": false,
+     "message": "Prefer .find(...) instead of .filter(...)[0].",
+     "line": 4,
+     "column": 1,
+     "endLine": 4,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Use .find(...) instead of .filter(...)[0].",
+       "fix": {
+        "range": [
+         56,
+         92
+        ],
+        "text": "find(item => item === 'aha')"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const arr: Array<string>;\nconst zero = -0n;\narr.filter(item => item === 'aha')[zero];\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-find",
+     "fatal": false,
+     "message": "Prefer .find(...) instead of .filter(...)[0].",
+     "line": 4,
+     "column": 1,
+     "endLine": 4,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Use .find(...) instead of .filter(...)[0].",
+       "fix": {
+        "range": [
+         57,
+         93
+        ],
+        "text": "find(item => item === 'aha')"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const arr: readonly string[];\narr.filter(item => item === 'aha').at(0);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-find",
+     "fatal": false,
+     "message": "Prefer .find(...) instead of .filter(...)[0].",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Use .find(...) instead of .filter(...)[0].",
+       "fix": {
+        "range": [
+         43,
+         79
+        ],
+        "text": "find(item => item === 'aha')"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const arr: ReadonlyArray<string>;\n(undefined, arr.filter(item => item === 'aha')).at(0);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-find",
+     "fatal": false,
+     "message": "Prefer .find(...) instead of .filter(...)[0].",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 54,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Use .find(...) instead of .filter(...)[0].",
+       "fix": {
+        "range": [
+         59,
+         96
+        ],
+        "text": "find(item => item === 'aha'))"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const arr: string[];\nconst zero = 0;\narr.filter(item => item === 'aha').at(zero);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-find",
+     "fatal": false,
+     "message": "Prefer .find(...) instead of .filter(...)[0].",
+     "line": 4,
+     "column": 1,
+     "endLine": 4,
+     "endColumn": 44,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Use .find(...) instead of .filter(...)[0].",
+       "fix": {
+        "range": [
+         50,
+         89
+        ],
+        "text": "find(item => item === 'aha')"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const arr: string[];\narr.filter(item => item === 'aha')['0'];\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-find",
+     "fatal": false,
+     "message": "Prefer .find(...) instead of .filter(...)[0].",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Use .find(...) instead of .filter(...)[0].",
+       "fix": {
+        "range": [
+         34,
+         69
+        ],
+        "text": "find(item => item === 'aha')"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const two = [1, 2, 3].filter(item => item === 2)[0];",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-find",
+     "fatal": false,
+     "message": "Prefer .find(...) instead of .filter(...)[0].",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 52,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Use .find(...) instead of .filter(...)[0].",
+       "fix": {
+        "range": [
+         22,
+         51
+        ],
+        "text": "find(item => item === 2)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const fltr = \"filter\"; (([] as unknown[]))[fltr] ((item) => { return item === 2 }  ) [ 0  ] ;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-find",
+     "fatal": false,
+     "message": "Prefer .find(...) instead of .filter(...)[0].",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 92,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Use .find(...) instead of .filter(...)[0].",
+       "fix": {
+        "range": [
+         43,
+         91
+        ],
+        "text": "\"find\"] ((item) => { return item === 2 }  ) "
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "(([] as unknown[]))?.[\"filter\"] ((item) => { return item === 2 }  ) [ 0  ] ;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-find",
+     "fatal": false,
+     "message": "Prefer .find(...) instead of .filter(...)[0].",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 75,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Use .find(...) instead of .filter(...)[0].",
+       "fix": {
+        "range": [
+         22,
+         74
+        ],
+        "text": "\"find\"] ((item) => { return item === 2 }  ) "
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const nullableArray: unknown[] | undefined | null;\nnullableArray?.filter(item => true)[0];\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-find",
+     "fatal": false,
+     "message": "Prefer .find(...) instead of .filter(...)[0].",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Use .find(...) instead of .filter(...)[0].",
+       "fix": {
+        "range": [
+         75,
+         98
+        ],
+        "text": "find(item => true)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "([]?.filter(f))[0];",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-find",
+     "fatal": false,
+     "message": "Prefer .find(...) instead of .filter(...)[0].",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Use .find(...) instead of .filter(...)[0].",
+       "fix": {
+        "range": [
+         5,
+         18
+        ],
+        "text": "find(f))"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const objectWithArrayProperty: { arr: unknown[] };\ndeclare function cond(x: unknown): boolean;\nconsole.log((1, 2, objectWithArrayProperty?.arr['filter'](cond)).at(0));\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-find",
+     "fatal": false,
+     "message": "Prefer .find(...) instead of .filter(...)[0].",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 71,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Use .find(...) instead of .filter(...)[0].",
+       "fix": {
+        "range": [
+         152,
+         174
+        ],
+        "text": "\"find\"](cond))"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n[1, 2, 3].filter(x => x > 0).at(NaN);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-find",
+     "fatal": false,
+     "message": "Prefer .find(...) instead of .filter(...)[0].",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Use .find(...) instead of .filter(...)[0].",
+       "fix": {
+        "range": [
+         11,
+         37
+        ],
+        "text": "find(x => x > 0)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst idxToLookUp = -0.12635678;\n[1, 2, 3].filter(x => x > 0).at(idxToLookUp);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-find",
+     "fatal": false,
+     "message": "Prefer .find(...) instead of .filter(...)[0].",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Use .find(...) instead of .filter(...)[0].",
+       "fix": {
+        "range": [
+         44,
+         78
+        ],
+        "text": "find(x => x > 0)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n[1, 2, 3].filter(x => x > 0)[`at`](0);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-find",
+     "fatal": false,
+     "message": "Prefer .find(...) instead of .filter(...)[0].",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Use .find(...) instead of .filter(...)[0].",
+       "fix": {
+        "range": [
+         11,
+         38
+        ],
+        "text": "find(x => x > 0)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const arr: string[];\ndeclare const cond: Parameters<Array<string>['filter']>[0];\nconst a = { arr };\na?.arr\n  .filter(cond) /* what a bad spot for a comment. Let's make sure\n  there's some yucky symbols too. [ . ?. <>   ' ' \\'] */\n  .at('0');\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-find",
+     "fatal": false,
+     "message": "Prefer .find(...) instead of .filter(...)[0].",
+     "line": 5,
+     "column": 1,
+     "endLine": 8,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Use .find(...) instead of .filter(...)[0].",
+       "fix": {
+        "range": [
+         119,
+         249
+        ],
+        "text": "find(cond) /* what a bad spot for a comment. Let's make sure\n  there's some yucky symbols too. [ . ?. <>   ' ' \\'] */\n  "
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst imNotActuallyAnArray = [\n  [1, 2, 3],\n  [2, 3, 4],\n] as const;\nconst butIAm = [4, 5, 6];\nbutIAm.push(\n  // line comment!\n  ...imNotActuallyAnArray[/* comment */ 'filter' /* another comment */](\n    x => x[1] > 0,\n  ) /**/[`0`]!,\n);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-find",
+     "fatal": false,
+     "message": "Prefer .find(...) instead of .filter(...)[0].",
+     "line": 9,
+     "column": 6,
+     "endLine": 11,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Use .find(...) instead of .filter(...)[0].",
+       "fix": {
+        "range": [
+         168,
+         233
+        ],
+        "text": "\"find\" /* another comment */](\n    x => x[1] > 0,\n  ) /**/"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction actingOnArray<T extends string[]>(values: T) {\n  return values.filter(filter => filter === 'filter')[\n    /* filter */ -0.0 /* filter */\n  ];\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-find",
+     "fatal": false,
+     "message": "Prefer .find(...) instead of .filter(...)[0].",
+     "line": 3,
+     "column": 10,
+     "endLine": 5,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Use .find(...) instead of .filter(...)[0].",
+       "fix": {
+        "range": [
+         73,
+         150
+        ],
+        "text": "find(filter => filter === 'filter')"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst nestedSequenceAbomination =\n  (1,\n  2,\n  (1,\n  2,\n  3,\n  (1, 2, 3, 4),\n  (1, 2, 3, 4, 5, [1, 2, 3, 4, 5, 6].filter(x => x % 2 == 0)))['0']);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-find",
+     "fatal": false,
+     "message": "Prefer .find(...) instead of .filter(...)[0].",
+     "line": 5,
+     "column": 3,
+     "endLine": 9,
+     "endColumn": 68,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Use .find(...) instead of .filter(...)[0].",
+       "fix": {
+        "range": [
+         115,
+         145
+        ],
+        "text": "find(x => x % 2 == 0)))"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const arr: { a: 1 }[] & { b: 2 }[];\narr.filter(f, thisArg)[0];\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-find",
+     "fatal": false,
+     "message": "Prefer .find(...) instead of .filter(...)[0].",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Use .find(...) instead of .filter(...)[0].",
+       "fix": {
+        "range": [
+         49,
+         70
+        ],
+        "text": "find(f, thisArg)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const arr: { a: 1 }[] & ({ b: 2 }[] | { c: 3 }[]);\narr.filter(f, thisArg)[0];\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-find",
+     "fatal": false,
+     "message": "Prefer .find(...) instead of .filter(...)[0].",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Use .find(...) instead of .filter(...)[0].",
+       "fix": {
+        "range": [
+         64,
+         85
+        ],
+        "text": "find(f, thisArg)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n(Math.random() < 0.5\n  ? [1, 2, 3].filter(x => false)\n  : [1, 2, 3].filter(x => true))[0];\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-find",
+     "fatal": false,
+     "message": "Prefer .find(...) instead of .filter(...)[0].",
+     "line": 2,
+     "column": 1,
+     "endLine": 4,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Use .find(...) instead of .filter(...)[0].",
+       "fix": {
+        "range": [
+         36,
+         90
+        ],
+        "text": "find(x => false)\n  : [1, 2, 3].find(x => true))"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nMath.random() < 0.5\n  ? [1, 2, 3].find(x => true)\n  : [1, 2, 3].filter(x => true)[0];\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-find",
+     "fatal": false,
+     "message": "Prefer .find(...) instead of .filter(...)[0].",
+     "line": 4,
+     "column": 5,
+     "endLine": 4,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Use .find(...) instead of .filter(...)[0].",
+       "fix": {
+        "range": [
+         65,
+         85
+        ],
+        "text": "find(x => true)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const f: (arg0: unknown, arg1: number, arg2: Array<unknown>) => boolean,\n  g: (arg0: unknown) => boolean;\nconst nestedTernaries = (\n  Math.random() < 0.5\n    ? Math.random() < 0.5\n      ? [1, 2, 3].filter(f)\n      : []?.filter(x => 'shrug')\n    : [2, 3, 4]['filter'](g)\n).at(0.2);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-find",
+     "fatal": false,
+     "message": "Prefer .find(...) instead of .filter(...)[0].",
+     "line": 4,
+     "column": 25,
+     "endLine": 10,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Use .find(...) instead of .filter(...)[0].",
+       "fix": {
+        "range": [
+         207,
+         288
+        ],
+        "text": "find(f)\n      : []?.find(x => 'shrug')\n    : [2, 3, 4][\"find\"](g)\n)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const f: (arg0: unknown) => boolean, g: (arg0: unknown) => boolean;\nconst nestedTernariesWithSequenceExpression = (\n  Math.random() < 0.5\n    ? ('sequence',\n      'expression',\n      Math.random() < 0.5 ? [1, 2, 3].filter(f) : []?.filter(x => 'shrug'))\n    : [2, 3, 4]['filter'](g)\n).at(0.2);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-find",
+     "fatal": false,
+     "message": "Prefer .find(...) instead of .filter(...)[0].",
+     "line": 3,
+     "column": 47,
+     "endLine": 9,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Use .find(...) instead of .filter(...)[0].",
+       "fix": {
+        "range": [
+         224,
+         300
+        ],
+        "text": "find(f) : []?.find(x => 'shrug'))\n    : [2, 3, 4][\"find\"](g)\n)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const spreadArgs: [(x: unknown) => boolean];\n[1, 2, 3].filter(...spreadArgs).at(0);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-find",
+     "fatal": false,
+     "message": "Prefer .find(...) instead of .filter(...)[0].",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Use .find(...) instead of .filter(...)[0].",
+       "fix": {
+        "range": [
+         64,
+         91
+        ],
+        "text": "find(...spreadArgs)"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1019 @@
+{
+ "rule": "@typescript-eslint/no-unsafe-call",
+ "skipped": 0,
+ "skippedReasons": {},
+ "cases": [
+  {
+   "valid": true,
+   "code": "\nfunction foo(x: () => void) {\n  x();\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.noImplicitThis.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction foo(x?: { a: () => void }) {\n  x?.a();\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.noImplicitThis.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction foo(x: { a?: () => void }) {\n  x.a?.();\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.noImplicitThis.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "new Map();",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.noImplicitThis.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "String.raw`foo`;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.noImplicitThis.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const x = import('./foo');",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.noImplicitThis.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nlet foo: any = 23;\nString(foo); // ERROR: Unsafe call of an any typed value\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.noImplicitThis.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction foo<T extends any>(x: T) {\n  x();\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.noImplicitThis.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n// create a scope since it's illegal to declare a duplicate identifier\n// 'Function' in the global script scope.\n{\n  type Function = () => void;\n  const notGlobalFunctionType: Function = (() => {}) as Function;\n  notGlobalFunctionType();\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.noImplicitThis.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ninterface SurprisinglySafe extends Function {\n  (): string;\n}\ndeclare const safe: SurprisinglySafe;\nsafe();\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.noImplicitThis.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ninterface CallGoodConstructBad extends Function {\n  (): void;\n}\ndeclare const safe: CallGoodConstructBad;\nsafe();\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.noImplicitThis.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ninterface ConstructSignatureMakesSafe extends Function {\n  new (): ConstructSignatureMakesSafe;\n}\ndeclare const safe: ConstructSignatureMakesSafe;\nnew safe();\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.noImplicitThis.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ninterface SafeWithNonVoidCallSignature extends Function {\n  (): void;\n  (x: string): string;\n}\ndeclare const safe: SafeWithNonVoidCallSignature;\nsafe();\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.noImplicitThis.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nnew Function('lol');\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.noImplicitThis.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nFunction('lol');\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.noImplicitThis.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo(x: any) {\n  x();\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.noImplicitThis.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unsafe-call",
+     "fatal": false,
+     "message": "Unsafe call of an `any` typed value.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo(x: any) {\n  x?.();\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.noImplicitThis.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unsafe-call",
+     "fatal": false,
+     "message": "Unsafe call of an `any` typed value.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo(x: any) {\n  x.a.b.c.d.e.f.g();\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.noImplicitThis.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unsafe-call",
+     "fatal": false,
+     "message": "Unsafe call of an `any` typed value.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo(x: any) {\n  x.a.b.c.d.e.f.g?.();\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.noImplicitThis.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unsafe-call",
+     "fatal": false,
+     "message": "Unsafe call of an `any` typed value.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo(x: { a: any }) {\n  x.a();\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.noImplicitThis.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unsafe-call",
+     "fatal": false,
+     "message": "Unsafe call of an `any` typed value.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 6,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo(x: { a: any }) {\n  x?.a();\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.noImplicitThis.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unsafe-call",
+     "fatal": false,
+     "message": "Unsafe call of an `any` typed value.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 7,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo(x: { a: any }) {\n  x.a?.();\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.noImplicitThis.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unsafe-call",
+     "fatal": false,
+     "message": "Unsafe call of an `any` typed value.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 6,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo(x: any) {\n  new x();\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.noImplicitThis.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unsafe-call",
+     "fatal": false,
+     "message": "Unsafe construction of an `any` typed value.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo(x: { a: any }) {\n  new x.a();\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.noImplicitThis.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unsafe-call",
+     "fatal": false,
+     "message": "Unsafe construction of an `any` typed value.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo(x: any) {\n  x`foo`;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.noImplicitThis.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unsafe-call",
+     "fatal": false,
+     "message": "Unsafe use of an `any` typed template tag.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo(x: { tag: any }) {\n  x.tag`foo`;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.noImplicitThis.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unsafe-call",
+     "fatal": false,
+     "message": "Unsafe use of an `any` typed template tag.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst methods = {\n  methodA() {\n    return this.methodB()\n  },\n  methodB() {\n    return true\n  },\n  methodC() {\n    return this()\n  }\n};\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.noImplicitThis.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unsafe-call",
+     "fatal": false,
+     "message": "Unsafe call of an `any` typed value. `this` is typed as an `any`.\nYou can try to fix this by turning on the `noImplicitThis` compiler option, or adding a `this` parameter to the function.",
+     "line": 4,
+     "column": 12,
+     "endLine": 4,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/no-unsafe-call",
+     "fatal": false,
+     "message": "Unsafe call of an `any` typed value. `this` is typed as an `any`.\nYou can try to fix this by turning on the `noImplicitThis` compiler option, or adding a `this` parameter to the function.",
+     "line": 10,
+     "column": 12,
+     "endLine": 10,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst t: Function = () => {};\nt();\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.noImplicitThis.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unsafe-call",
+     "fatal": false,
+     "message": "Unsafe call of a `Function` typed value.",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 2,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst f: Function = () => {};\nf`oo`;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.noImplicitThis.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unsafe-call",
+     "fatal": false,
+     "message": "Unsafe use of a `Function` typed template tag.",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 2,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const maybeFunction: unknown;\nif (typeof maybeFunction === 'function') {\n  maybeFunction('call', 'with', 'any', 'args');\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.noImplicitThis.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unsafe-call",
+     "fatal": false,
+     "message": "Unsafe call of a `Function` typed value.",
+     "line": 4,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Unsafe extends Function {}\ndeclare const unsafe: Unsafe;\nunsafe();\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.noImplicitThis.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unsafe-call",
+     "fatal": false,
+     "message": "Unsafe call of a `Function` typed value.",
+     "line": 4,
+     "column": 1,
+     "endLine": 4,
+     "endColumn": 7,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Unsafe extends Function {}\ndeclare const unsafe: Unsafe;\nunsafe`bad`;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.noImplicitThis.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unsafe-call",
+     "fatal": false,
+     "message": "Unsafe use of a `Function` typed template tag.",
+     "line": 4,
+     "column": 1,
+     "endLine": 4,
+     "endColumn": 7,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Unsafe extends Function {}\ndeclare const unsafe: Unsafe;\nnew unsafe();\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.noImplicitThis.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unsafe-call",
+     "fatal": false,
+     "message": "Unsafe construction of a `Function` typed value.",
+     "line": 4,
+     "column": 1,
+     "endLine": 4,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface UnsafeToConstruct extends Function {\n  (): void;\n}\ndeclare const unsafe: UnsafeToConstruct;\nnew unsafe();\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.noImplicitThis.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unsafe-call",
+     "fatal": false,
+     "message": "Unsafe construction of a `Function` typed value.",
+     "line": 6,
+     "column": 1,
+     "endLine": 6,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface StillUnsafe extends Function {\n  property: string;\n}\ndeclare const unsafe: StillUnsafe;\nunsafe();\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.noImplicitThis.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unsafe-call",
+     "fatal": false,
+     "message": "Unsafe call of a `Function` typed value.",
+     "line": 6,
+     "column": 1,
+     "endLine": 6,
+     "endColumn": 7,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nlet value: NotKnown;\nvalue();\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.noImplicitThis.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unsafe-call",
+     "fatal": false,
+     "message": "Unsafe call of a type that could not be resolved.",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 6,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nlet value: NotKnown;\nvalue``;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.noImplicitThis.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unsafe-call",
+     "fatal": false,
+     "message": "Unsafe use of a template tag whose type could not be resolved.",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 6,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nlet value: NotKnown;\nnew value();\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.noImplicitThis.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unsafe-call",
+     "fatal": false,
+     "message": "Unsafe construction of a type that could not be resolved.",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction callThis(this: NotKnown) {\n  this();\n  this.method();\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.noImplicitThis.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unsafe-call",
+     "fatal": false,
+     "message": "Unsafe call of a `this` type that could not be resolved.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 7,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/no-unsafe-call",
+     "fatal": false,
+     "message": "Unsafe call of a `this` type that could not be resolved.",
+     "line": 4,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

@@ -11,7 +11,7 @@
 //   node extract-tseslint-rule-cases.js <node_modules folder> <typescript-eslint checkout> <output folder> <rule>...
 //
 // The tests of a rule are tests/rules/<rule>.test.ts or the files of the
-// folder tests/rules/<rule>. Each case is parsed with the parser options
+// folder tests/rules/<rule> and its subfolders. Each case is parsed with the parser options
 // of code analyzer's .ts configuration (engines/eslint/language_options.json)
 // without projectService, overridden by those of the RuleTester and the
 // case, as @typescript-eslint/rule-tester merges them. The file name is
@@ -25,7 +25,8 @@
 // For each rule it writes <output folder>/<rule>.json. An argument
 // "<rule>:<file>" records instead the cases of the rule that <file>
 // exports ({<rule>: {valid, invalid}}), cases written for this port, in
-// <output folder>/extra/<rule>.json.
+// <output folder>/extra/<rule>.json; those of a rule that requires type
+// information are linted as createRuleTesterWithTypes's cases are.
 //
 // Rules that require type information are tested with
 // createRuleTesterWithTypes, whose parser options set tsconfigRootDir to
@@ -34,7 +35,10 @@
 // <output folder>/typed/fixtures (a copy of the checkout's
 // tests/fixtures, which the Go tests use too), with projectService or the
 // test's project, and recorded with the file name relative to that folder
-// and the parser options projectService or project. One no-floating-promises
+// and the parser options projectService or project. The tests of
+// no-unsafe-member-access and no-unsafe-return use RuleTester with a
+// `project` in place of createRuleTesterWithTypes; their cases are
+// recorded the same way, with that project. One no-floating-promises
 // option names the fixture file by its path from the working directory, so
 // the recording is made from engines/eslint/rules with the output folder
 // tseslint/testdata.
@@ -182,8 +186,10 @@ function projectCompilerOptions(parserOptions) {
 // typedCase returns the recorder of a case of a rule that requires type
 // information: the parser options of createRuleTesterWithTypes
 // (tsconfigRootDir, and projectService unless the tester names a project)
-// under those of the case, with the file in the fixtures folder.
-function typedCase(testerParserOptions = {}, testParserOptions, filename) {
+// under those of the case, with the file in the fixtures folder. ruleName
+// is the plugin's name of the rule; a test may give its run another name
+// (prefer-optional-chain-and-boolean).
+function typedCase(ruleName, testerParserOptions = {}, testParserOptions, filename) {
 	const parserOptions = deepMerge(deepMerge(baseParserOptions, {ecmaVersion: 'latest', sourceType: 'module'}), testParserOptions);
 	parserOptions.tsconfigRootDir ??= typedFixturesDir;
 	parserOptions.projectService = testParserOptions.projectService ?? !testerParserOptions.project;
@@ -207,7 +213,7 @@ function typedCase(testerParserOptions = {}, testParserOptions, filename) {
 			messages = linter.verify(item.code, {
 				files: ['**/*.*', '**/*'],
 				plugins: {'@typescript-eslint': plugin},
-				rules: {['@typescript-eslint/' + run.ruleName]: ['error', ...(item.options || [])]},
+				rules: {['@typescript-eslint/' + ruleName]: ['error', ...(item.options || [])]},
 				languageOptions,
 				settings: item.settings || run.config.settings || {},
 				linterOptions: {reportUnusedDisableDirectives: 'off'},
@@ -254,12 +260,18 @@ function testFilesOf(rule) {
 	if (fs.existsSync(file)) {
 		files.push(file);
 	}
-	if (fs.existsSync(dir) && fs.statSync(dir).isDirectory()) {
-		for (const f of fs.readdirSync(dir).sort()) {
-			if (f.endsWith('.test.ts')) {
-				files.push(path.join(dir, f));
+	const walk = (d) => {
+		for (const f of fs.readdirSync(d).sort()) {
+			const p = path.join(d, f);
+			if (fs.statSync(p).isDirectory()) {
+				walk(p);
+			} else if (f.endsWith('.test.ts')) {
+				files.push(p);
 			}
 		}
+	};
+	if (fs.existsSync(dir) && fs.statSync(dir).isDirectory()) {
+		walk(dir);
 	}
 	return files;
 }
@@ -286,7 +298,8 @@ for (const arg of ruleNames) {
 		runs = [];
 		if (casesFile) {
 			const tests = require(testFile)[ruleName] || {};
-			runs.push({rule, config: {}, valid: tests.valid || [], invalid: tests.invalid || []});
+			const config = typedRule ? {withTypes: true, languageOptions: {parserOptions: {}}} : {};
+			runs.push({rule, ruleName, config, valid: tests.valid || [], invalid: tests.invalid || []});
 		} else {
 			require(testFile);
 		}
@@ -309,8 +322,8 @@ for (const arg of ruleNames) {
 				}
 				const testParserOptions = deepMerge(run.config.languageOptions?.parserOptions, caseLanguageOptions.parserOptions);
 				let filename = item.filename ?? (testParserOptions.ecmaFeatures?.jsx ? 'react.tsx' : 'file.ts');
-				if (run.config.withTypes && typedRule) {
-					const typed = typedCase(run.config.languageOptions.parserOptions, testParserOptions, filename);
+				if (typedRule && (run.config.withTypes || testParserOptions.project)) {
+					const typed = typedCase(ruleName, run.config.languageOptions?.parserOptions, testParserOptions, filename);
 					cases.push(typed(item, valid, run, caseLanguageOptions));
 					continue;
 				}

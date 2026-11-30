@@ -563,7 +563,7 @@ func noUnnecessaryTypeAssertion(ctx *linter.RuleContext) linter.Listeners {
 					panic(linter.TypeError("Expected to find a operand for the type assertion."))
 				}
 				breaksStatement := (first.Value == "{" || first.Value == "function" || first.Value == "class") && astutils.IsStartOfExpressionStatement(node)
-				breaksArrowBody := first.Value == "{" && isStartOfArrowFunctionBody(node, sc)
+				breaksArrowBody := first.Value == "{" && tsutil.IsStartOfArrowFunctionBody(node, sc)
 				var fixes []linter.Fix
 				if breaksStatement || breaksArrowBody {
 					fixes = append(fixes, f.InsertTextBefore(node, "("))
@@ -724,25 +724,4 @@ func functionReturnType(node ast.Node) ast.Node {
 		return n.ReturnType
 	}
 	return nil
-}
-
-// isStartOfArrowFunctionBody ports isStartOfArrowFunctionBody.
-func isStartOfArrowFunctionBody(node ast.Node, sc *linter.SourceCode) bool {
-	current := node
-	for {
-		if tsutil.IsParenthesized(current, sc) {
-			return false
-		}
-		parent := current.GetParent()
-		if parent == nil {
-			return false
-		}
-		if arrow, ok := parent.(*ast.ArrowFunctionExpression); ok && arrow.Body == current {
-			return true
-		}
-		if parent.GetRange()[0] != current.GetRange()[0] {
-			return false
-		}
-		current = parent
-	}
 }

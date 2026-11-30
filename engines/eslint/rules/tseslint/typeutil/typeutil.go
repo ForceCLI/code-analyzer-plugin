@@ -90,7 +90,16 @@ func IsLiteral(t *tsapi.Type) bool {
 }
 
 // IntrinsicName is the intrinsicName of an intrinsic type, or "".
+// TypeScript 5's true and false types are intrinsic types named "true"
+// and "false"; TypeScript 7's are literal types with a boolean value,
+// whose names this gives too.
 func IntrinsicName(t *tsapi.Type) string {
+	if t.Flags()&tsapi.TypeFlagsBooleanLiteral != 0 {
+		if t.AsLiteralType().Value() == true {
+			return "true"
+		}
+		return "false"
+	}
 	if t.Flags()&tsapi.TypeFlagsIntrinsic == 0 {
 		return ""
 	}
@@ -484,7 +493,8 @@ func isBuiltinSymbolLikeRecurser(c *tsapi.Checker, t *tsapi.Type, predicate func
 		return true
 	}
 	if IsTypeParameter(t) {
-		if constraint := c.GetConstraintOfTypeParameter(t); constraint != nil {
+		// TypeScript's Type.getConstraint is the base constraint.
+		if constraint := c.GetBaseConstraintOfType(t); constraint != nil {
 			return isBuiltinSymbolLikeRecurser(c, constraint, predicate)
 		}
 		return false
@@ -599,4 +609,21 @@ func NeedsToBeAwaited(c *tsapi.Checker, node *tsapi.Node, t *tsapi.Type) Awaitab
 		return AwaitableAlways
 	}
 	return AwaitableNever
+}
+
+// IsFunctionLike is TypeScript 5.9's isFunctionLike: a function, method,
+// accessor or constructor declaration, a function or arrow function
+// expression, or a signature or function type node.
+func IsFunctionLike(node *tsapi.Node) bool {
+	if node == nil {
+		return false
+	}
+	switch node.Kind {
+	case tsapi.KindFunctionDeclaration, tsapi.KindMethodDeclaration, tsapi.KindConstructor, tsapi.KindGetAccessor,
+		tsapi.KindSetAccessor, tsapi.KindFunctionExpression, tsapi.KindArrowFunction, tsapi.KindMethodSignature,
+		tsapi.KindCallSignature, tsapi.KindJSDocSignature, tsapi.KindConstructSignature, tsapi.KindIndexSignature,
+		tsapi.KindFunctionType, tsapi.KindConstructorType:
+		return true
+	}
+	return false
 }

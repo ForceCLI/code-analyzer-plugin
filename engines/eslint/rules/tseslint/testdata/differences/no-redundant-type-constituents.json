@@ -1,0 +1,92 @@
+[
+ {
+  "file": "extra/no-redundant-type-constituents.json",
+  "code": "type A = 'b' | 'a';\ntype B = A | string;",
+  "difference": "The literals that the message lists, and the order of the reports of a union, follow the order of the constituents of the union type that the type reference names (unionTypePartsUnlessBoolean). TypeScript 5.9 orders a union's constituents by type id, the order in which the checker created the types; TypeScript 7 sorts them by their flags and then by their values (CompareTypes in internal/checker/utilities.go: string literals before number literals, bigint literals and boolean literals, string literals by their text, number literals by their value), whatever the order of checking. The port keeps TypeScript 7's order, which does not depend on the order in which parallel workers query a checker",
+  "typescript": true,
+  "messages": [
+   {
+    "ruleId": "@typescript-eslint/no-redundant-type-constituents",
+    "fatal": false,
+    "message": "\"a\" | \"b\" is overridden by string in this union type.",
+    "line": 2,
+    "column": 10,
+    "endLine": 2,
+    "endColumn": 11,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "extra/no-redundant-type-constituents.json",
+  "code": "type A = 3 | 1 | 2;\ntype B = A & number;",
+  "difference": "The literals that the message lists, and the order of the reports of a union, follow the order of the constituents of the union type that the type reference names (unionTypePartsUnlessBoolean). TypeScript 5.9 orders a union's constituents by type id, the order in which the checker created the types; TypeScript 7 sorts them by their flags and then by their values (CompareTypes in internal/checker/utilities.go: string literals before number literals, bigint literals and boolean literals, string literals by their text, number literals by their value), whatever the order of checking. The port keeps TypeScript 7's order, which does not depend on the order in which parallel workers query a checker",
+  "typescript": true,
+  "messages": [
+   {
+    "ruleId": "@typescript-eslint/no-redundant-type-constituents",
+    "fatal": false,
+    "message": "number is overridden by the 1 | 2 | 3 in this intersection type.",
+    "line": 2,
+    "column": 10,
+    "endLine": 2,
+    "endColumn": 11,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "extra/no-redundant-type-constituents.json",
+  "code": "type A = 1 | 'x' | true | 2n;\ntype B = A | number | string | boolean | bigint;",
+  "difference": "The literals that the message lists, and the order of the reports of a union, follow the order of the constituents of the union type that the type reference names (unionTypePartsUnlessBoolean). TypeScript 5.9 orders a union's constituents by type id, the order in which the checker created the types; TypeScript 7 sorts them by their flags and then by their values (CompareTypes in internal/checker/utilities.go: string literals before number literals, bigint literals and boolean literals, string literals by their text, number literals by their value), whatever the order of checking. The port keeps TypeScript 7's order, which does not depend on the order in which parallel workers query a checker",
+  "typescript": true,
+  "messages": [
+   {
+    "ruleId": "@typescript-eslint/no-redundant-type-constituents",
+    "fatal": false,
+    "message": "\"x\" is overridden by string in this union type.",
+    "line": 2,
+    "column": 10,
+    "endLine": 2,
+    "endColumn": 11,
+    "fix": null,
+    "suggestions": []
+   },
+   {
+    "ruleId": "@typescript-eslint/no-redundant-type-constituents",
+    "fatal": false,
+    "message": "1 is overridden by number in this union type.",
+    "line": 2,
+    "column": 10,
+    "endLine": 2,
+    "endColumn": 11,
+    "fix": null,
+    "suggestions": []
+   },
+   {
+    "ruleId": "@typescript-eslint/no-redundant-type-constituents",
+    "fatal": false,
+    "message": "2n is overridden by bigint in this union type.",
+    "line": 2,
+    "column": 10,
+    "endLine": 2,
+    "endColumn": 11,
+    "fix": null,
+    "suggestions": []
+   },
+   {
+    "ruleId": "@typescript-eslint/no-redundant-type-constituents",
+    "fatal": false,
+    "message": "true is overridden by boolean in this union type.",
+    "line": 2,
+    "column": 10,
+    "endLine": 2,
+    "endColumn": 11,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ }
+]

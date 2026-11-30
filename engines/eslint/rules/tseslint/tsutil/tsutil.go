@@ -187,6 +187,29 @@ func IsParenthesized(node ast.Node, sc *linter.SourceCode) bool {
 	return astutils.IsParenthesized(1, node, sc)
 }
 
+// IsStartOfArrowFunctionBody is the plugin's isStartOfArrowFunctionBody:
+// whether node, unparenthesized, starts the expression body of an arrow
+// function.
+func IsStartOfArrowFunctionBody(node ast.Node, sc *linter.SourceCode) bool {
+	current := node
+	for {
+		if IsParenthesized(current, sc) {
+			return false
+		}
+		parent := current.GetParent()
+		if parent == nil {
+			return false
+		}
+		if arrow, ok := parent.(*ast.ArrowFunctionExpression); ok && arrow.Body == current {
+			return true
+		}
+		if parent.GetRange()[0] != current.GetRange()[0] {
+			return false
+		}
+		current = parent
+	}
+}
+
 // IsParenlessArrowFunction reports whether an arrow function has one
 // parameter without parentheses.
 func IsParenlessArrowFunction(node *ast.ArrowFunctionExpression, sc *linter.SourceCode) bool {
@@ -668,4 +691,69 @@ func ForEachChildESTree(node ast.Node, callback func(ast.Node) bool) bool {
 		}
 	})
 	return found
+}
+
+// GetThisExpression is getThisExpression: the `this` at the start of a
+// chain of member accesses and calls, or nil.
+func GetThisExpression(node ast.Node) ast.Node {
+	for {
+		switch n := node.(type) {
+		case *ast.CallExpression:
+			node = n.Callee
+		case *ast.ThisExpression:
+			return n
+		case *ast.MemberExpression:
+			node = n.Object
+		case *ast.ChainExpression:
+			node = n.Expression
+		default:
+			return nil
+		}
+	}
+}
+
+// GetParentFunctionNode is getParentFunctionNode: the nearest enclosing
+// arrow function, function declaration or function expression, or nil.
+func GetParentFunctionNode(node ast.Node) ast.Node {
+	for current := node.GetParent(); current != nil; current = current.GetParent() {
+		switch current.(type) {
+		case *ast.ArrowFunctionExpression, *ast.FunctionDeclaration, *ast.FunctionExpression:
+			return current
+		}
+	}
+	return nil
+}
+
+// JSONStringify is JSON.stringify of a string.
+func JSONStringify(s string) string {
+	var b strings.Builder
+	b.WriteByte('"')
+	for _, r := range s {
+		switch r {
+		case '"':
+			b.WriteString(`\"`)
+		case '\\':
+			b.WriteString(`\\`)
+		case '\b':
+			b.WriteString(`\b`)
+		case '\f':
+			b.WriteString(`\f`)
+		case '\n':
+			b.WriteString(`\n`)
+		case '\r':
+			b.WriteString(`\r`)
+		case '\t':
+			b.WriteString(`\t`)
+		default:
+			if r < 0x20 {
+				b.WriteString(`\u00`)
+				b.WriteByte("0123456789abcdef"[r>>4])
+				b.WriteByte("0123456789abcdef"[r&0xF])
+			} else {
+				b.WriteRune(r)
+			}
+		}
+	}
+	b.WriteByte('"')
+	return b.String()
 }

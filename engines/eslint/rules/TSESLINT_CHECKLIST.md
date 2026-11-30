@@ -92,73 +92,78 @@ packages of code analyzer 5.16.0 and its TypeScript parser options.
 - Cases written for this port: 4 (`tseslint/testdata/cases`), 3 of them
   documented differences (`tseslint/testdata/differences`).
 
-## Rules That Require Type Information (4 of 61)
+## Rules That Require Type Information (61 of 61)
 
 A trial with TypeScript 7's Go checker (`typeinfo`, `tseslint/typeutil`;
 see Type Information in PORT_NOTES.md). The cases are recorded by the same
 script, with createRuleTesterWithTypes's parser options on the fixtures
 folder `tseslint/testdata/typed/fixtures` (a copy of the checkout's
 `tests/fixtures`), and run with a program of that folder's
-tsconfig.json for each case.
+tsconfig.json, or of the tsconfig file the case names, for each case.
+The fifteen rules after no-unnecessary-type-assertion are batch A of
+PORT_CHECKLIST.md (any and unknown), the ten after them batch B
+(conditions and nullish values), the eighteen after them batch C
+(declarations and types), and the fourteen after them batch D
+(functions, arrays and strings).
 
 - [x] await-thenable (122 of 122 cases pass)
 - [x] no-floating-promises (180 of 180; 1 case marked skip upstream is not recorded)
 - [x] no-misused-promises (221 of 221)
 - [x] no-unnecessary-type-assertion (256 of 256)
-- [ ] consistent-return
-- [ ] consistent-type-exports
-- [ ] dot-notation
-- [ ] naming-convention
-- [ ] no-array-delete
-- [ ] no-base-to-string
-- [ ] no-confusing-void-expression
-- [ ] no-deprecated
-- [ ] no-duplicate-type-constituents
-- [ ] no-for-in-array
-- [ ] no-implied-eval
-- [ ] no-meaningless-void-operator
-- [ ] no-misused-spread
-- [ ] no-mixed-enums
-- [ ] no-redundant-type-constituents
-- [ ] no-unnecessary-boolean-literal-compare
-- [ ] no-unnecessary-condition
-- [ ] no-unnecessary-qualifier
-- [ ] no-unnecessary-template-expression
-- [ ] no-unnecessary-type-arguments
-- [ ] no-unnecessary-type-conversion
-- [ ] no-unnecessary-type-parameters
-- [ ] no-unsafe-argument
-- [ ] no-unsafe-assignment
-- [ ] no-unsafe-call
-- [ ] no-unsafe-enum-comparison
-- [ ] no-unsafe-member-access
-- [ ] no-unsafe-return
-- [ ] no-unsafe-type-assertion
-- [ ] no-unsafe-unary-minus
-- [ ] no-useless-default-assignment
-- [ ] non-nullable-type-assertion-style
-- [ ] only-throw-error
-- [ ] prefer-destructuring
-- [ ] prefer-find
-- [ ] prefer-includes
-- [ ] prefer-nullish-coalescing
-- [ ] prefer-optional-chain
-- [ ] prefer-promise-reject-errors
-- [ ] prefer-readonly
-- [ ] prefer-readonly-parameter-types
-- [ ] prefer-reduce-type-parameter
-- [ ] prefer-regexp-exec
-- [ ] prefer-return-this-type
-- [ ] prefer-string-starts-ends-with
-- [ ] promise-function-async
-- [ ] related-getter-setter-pairs
-- [ ] require-array-sort-compare
-- [ ] require-await
-- [ ] restrict-plus-operands
-- [ ] restrict-template-expressions
-- [ ] return-await
-- [ ] strict-boolean-expressions
-- [ ] strict-void-return
-- [ ] switch-exhaustiveness-check
-- [ ] unbound-method
-- [ ] use-unknown-in-catch-callback-variable
+- [x] no-base-to-string (317 of 317)
+- [x] no-implied-eval (70 of 70)
+- [x] no-unsafe-argument (45 of 45)
+- [x] no-unsafe-assignment (92 of 92)
+- [x] no-unsafe-call (39 of 39)
+- [x] no-unsafe-enum-comparison (85 of 85)
+- [x] no-unsafe-member-access (36 of 36)
+- [x] no-unsafe-return (62 of 62)
+- [x] no-unsafe-type-assertion (102 of 102; plus 2 cases written for the port)
+- [x] no-unsafe-unary-minus (23 of 23)
+- [x] only-throw-error (89 of 89; plus 3 cases written for the port, 2 of them upstream rule errors the port does not reproduce)
+- [x] prefer-promise-reject-errors (162 of 162)
+- [x] restrict-plus-operands (119 of 119)
+- [x] restrict-template-expressions (86 of 86)
+- [x] use-unknown-in-catch-callback-variable (57 of 57; plus 2 cases written for the port, 1 of them an upstream rule error the port does not reproduce)
+- [x] no-confusing-void-expression (110 of 110; plus the 108 cases that call console with console declared, since the fixture project does not declare it)
+- [x] no-meaningless-void-operator (5 of 5)
+- [x] no-unnecessary-boolean-literal-compare (72 of 72)
+- [x] no-unnecessary-condition (299 of 299)
+- [x] no-useless-default-assignment (85 of 85)
+- [x] non-nullable-type-assertion-style (26 of 26)
+- [x] prefer-nullish-coalescing (620 of 620)
+- [x] prefer-optional-chain (1104 of 1104; plus 4 cases written for the port, 3 of them an upstream bug in a fix that the port does not reproduce)
+- [x] strict-boolean-expressions (217 of 217; 1 case marked skip upstream is not recorded)
+- [x] switch-exhaustiveness-check (101 of 105; the other 4 are documented differences of TypeScript 7, which orders the constituents of a union type differently)
+- [x] consistent-type-exports (49 of 49; plus 3 cases written for the port)
+- [x] naming-convention (16112 of 16112; the cases of the files of `tests/rules/naming-convention/cases` included; the 16075 cases without a `project` run without a program, as RuleTester runs them)
+- [x] no-deprecated (264 of 264; plus 13 cases written for the port)
+- [x] no-duplicate-type-constituents (82 of 82)
+- [x] no-mixed-enums (51 of 51)
+- [x] no-redundant-type-constituents (104 of 104; plus 6 cases written for the port, 3 of them documented differences of TypeScript 7's order of union constituents)
+- [x] no-unnecessary-qualifier (17 of 17)
+- [x] no-unnecessary-template-expression (184 of 184)
+- [x] no-unnecessary-type-arguments (71 of 71)
+- [x] no-unnecessary-type-conversion (70 of 70)
+- [x] no-unnecessary-type-parameters (163 of 163)
+- [x] prefer-readonly (162 of 162)
+- [x] prefer-readonly-parameter-types (132 of 132)
+- [x] prefer-reduce-type-parameter (31 of 31)
+- [x] prefer-return-this-type (21 of 21)
+- [x] related-getter-setter-pairs (23 of 23)
+- [x] strict-void-return (221 of 221)
+- [x] unbound-method (210 of 211; the other is a documented difference of TypeScript 7's order of union constituents)
+- [x] consistent-return (30 of 30)
+- [x] dot-notation (63 of 63)
+- [x] no-array-delete (31 of 31)
+- [x] no-for-in-array (24 of 24)
+- [x] no-misused-spread (131 of 131)
+- [x] prefer-destructuring (92 of 92; plus 2 cases written for the port)
+- [x] prefer-find (47 of 47; plus 4 cases written for the port)
+- [x] prefer-includes (42 of 42; plus 3 cases written for the port, 1 of them an upstream bug the port does not reproduce)
+- [x] prefer-regexp-exec (37 of 37)
+- [x] prefer-string-starts-ends-with (133 of 133; plus 5 cases written for the port, 2 of them an upstream bug the port does not reproduce)
+- [x] promise-function-async (54 of 54)
+- [x] require-array-sort-compare (37 of 37)
+- [x] require-await (87 of 87)
+- [x] return-await (103 of 103)

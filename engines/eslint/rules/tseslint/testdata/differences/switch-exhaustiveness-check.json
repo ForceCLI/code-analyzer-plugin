@@ -1,0 +1,122 @@
+[
+ {
+  "file": "switch-exhaustiveness-check.json",
+  "code": "\ndeclare const value: boolean | 1;\nswitch (value) {\n  case false:\n    break;\n}\n      ",
+  "difference": "The missing cases follow the order of the constituents of the discriminant's union type (unionConstituents). TypeScript 5.9 orders a union's constituents by type id, the order in which the checker created the types; TypeScript 7 sorts them by their flags and then by their values (CompareTypes in internal/checker/utilities.go: number literals before boolean literals, string literals by their text), whatever the order of checking. The port keeps TypeScript 7's order, which does not depend on the order in which parallel workers query a checker",
+  "typescript": true,
+  "messages": [
+   {
+    "ruleId": "@typescript-eslint/switch-exhaustiveness-check",
+    "fatal": false,
+    "message": "Switch is not exhaustive. Cases not matched: 1 | true",
+    "line": 3,
+    "column": 9,
+    "endLine": 3,
+    "endColumn": 14,
+    "fix": null,
+    "suggestions": [
+     {
+      "desc": "Add branches for missing cases.",
+      "fix": {
+       "range": [
+        76,
+        76
+       ],
+       "text": "\n  case 1: { throw new Error('Not implemented yet: 1 case') }\n  case true: { throw new Error('Not implemented yet: true case') }"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "file": "switch-exhaustiveness-check.json",
+  "code": "\ntype Day =\n  | 'Monday'\n  | 'Tuesday'\n  | 'Wednesday'\n  | 'Thursday'\n  | 'Friday'\n  | 'Saturday'\n  | 'Sunday';\n\nconst day = 'Monday' as Day;\nlet result = 0;\n\nswitch (day) {\n  case 'Monday': {\n    result = 1;\n    break;\n  }\n}\n      ",
+  "difference": "The missing cases follow the order of the constituents of the discriminant's union type (unionConstituents). TypeScript 5.9 orders a union's constituents by type id, the order in which the checker created the types; TypeScript 7 sorts them by their flags and then by their values (CompareTypes in internal/checker/utilities.go: number literals before boolean literals, string literals by their text), whatever the order of checking. The port keeps TypeScript 7's order, which does not depend on the order in which parallel workers query a checker",
+  "typescript": true,
+  "messages": [
+   {
+    "ruleId": "@typescript-eslint/switch-exhaustiveness-check",
+    "fatal": false,
+    "message": "Switch is not exhaustive. Cases not matched: \"Friday\" | \"Saturday\" | \"Sunday\" | \"Thursday\" | \"Tuesday\" | \"Wednesday\"",
+    "line": 14,
+    "column": 9,
+    "endLine": 14,
+    "endColumn": 12,
+    "fix": null,
+    "suggestions": [
+     {
+      "desc": "Add branches for missing cases.",
+      "fix": {
+       "range": [
+        223,
+        223
+       ],
+       "text": "\n  case \"Friday\": { throw new Error('Not implemented yet: \"Friday\" case') }\n  case \"Saturday\": { throw new Error('Not implemented yet: \"Saturday\" case') }\n  case \"Sunday\": { throw new Error('Not implemented yet: \"Sunday\" case') }\n  case \"Thursday\": { throw new Error('Not implemented yet: \"Thursday\" case') }\n  case \"Tuesday\": { throw new Error('Not implemented yet: \"Tuesday\" case') }\n  case \"Wednesday\": { throw new Error('Not implemented yet: \"Wednesday\" case') }"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "file": "switch-exhaustiveness-check.json",
+  "code": "\nconst A = 'a';\nconst B = 1;\nconst C = true;\n\ntype Union = typeof A | typeof B | typeof C;\n\nfunction test(value: Union): number {\n  switch (value) {\n    case 'a':\n      return 1;\n  }\n}\n      ",
+  "difference": "The missing cases follow the order of the constituents of the discriminant's union type (unionConstituents). TypeScript 5.9 orders a union's constituents by type id, the order in which the checker created the types; TypeScript 7 sorts them by their flags and then by their values (CompareTypes in internal/checker/utilities.go: number literals before boolean literals, string literals by their text), whatever the order of checking. The port keeps TypeScript 7's order, which does not depend on the order in which parallel workers query a checker",
+  "typescript": true,
+  "messages": [
+   {
+    "ruleId": "@typescript-eslint/switch-exhaustiveness-check",
+    "fatal": false,
+    "message": "Switch is not exhaustive. Cases not matched: 1 | true",
+    "line": 9,
+    "column": 11,
+    "endLine": 9,
+    "endColumn": 16,
+    "fix": null,
+    "suggestions": [
+     {
+      "desc": "Add branches for missing cases.",
+      "fix": {
+       "range": [
+        178,
+        178
+       ],
+       "text": "\n    case 1: { throw new Error('Not implemented yet: 1 case') }\n    case true: { throw new Error('Not implemented yet: true case') }"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "file": "switch-exhaustiveness-check.json",
+  "code": "\ntype Day =\n  | 'Monday'\n  | 'Tuesday'\n  | 'Wednesday'\n  | 'Thursday'\n  | 'Friday'\n  | 'Saturday'\n  | 'Sunday';\n\nconst day = 'Monday' as Day;\n\nswitch (day) {\n}\n      ",
+  "difference": "The missing cases follow the order of the constituents of the discriminant's union type (unionConstituents). TypeScript 5.9 orders a union's constituents by type id, the order in which the checker created the types; TypeScript 7 sorts them by their flags and then by their values (CompareTypes in internal/checker/utilities.go: number literals before boolean literals, string literals by their text), whatever the order of checking. The port keeps TypeScript 7's order, which does not depend on the order in which parallel workers query a checker",
+  "typescript": true,
+  "messages": [
+   {
+    "ruleId": "@typescript-eslint/switch-exhaustiveness-check",
+    "fatal": false,
+    "message": "Switch is not exhaustive. Cases not matched: \"Friday\" | \"Monday\" | \"Saturday\" | \"Sunday\" | \"Thursday\" | \"Tuesday\" | \"Wednesday\"",
+    "line": 13,
+    "column": 9,
+    "endLine": 13,
+    "endColumn": 12,
+    "fix": null,
+    "suggestions": [
+     {
+      "desc": "Add branches for missing cases.",
+      "fix": {
+       "range": [
+        156,
+        159
+       ],
+       "text": "{\ncase \"Friday\": { throw new Error('Not implemented yet: \"Friday\" case') }\ncase \"Monday\": { throw new Error('Not implemented yet: \"Monday\" case') }\ncase \"Saturday\": { throw new Error('Not implemented yet: \"Saturday\" case') }\ncase \"Sunday\": { throw new Error('Not implemented yet: \"Sunday\" case') }\ncase \"Thursday\": { throw new Error('Not implemented yet: \"Thursday\" case') }\ncase \"Tuesday\": { throw new Error('Not implemented yet: \"Tuesday\" case') }\ncase \"Wednesday\": { throw new Error('Not implemented yet: \"Wednesday\" case') }\n}"
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

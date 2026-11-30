@@ -1,6 +1,7 @@
 package typeinfo
 
 import (
+	"embed"
 	"os"
 	"path/filepath"
 	"sync"
@@ -89,12 +90,21 @@ func (p *Projects) Program(config string) *tsapi.Program {
 	}
 	p.mu.Unlock()
 	e.once.Do(func() {
+		var es5Lib bool
 		e.program, _ = tsapi.NewProgram(tsapi.ProgramOptions{
-			ConfigFile:    filepath.ToSlash(config),
-			Checkers:      p.Checkers,
-			Files:         p.Files,
-			Cache:         p.cache,
-			AdjustOptions: TypeScript5Defaults,
+			ConfigFile: filepath.ToSlash(config),
+			Checkers:   p.Checkers,
+			Files:      p.Files,
+			Cache:      p.cache,
+			AdjustOptions: func(options *tsapi.CompilerOptions) {
+				es5Lib = TypeScript5Defaults(options)
+			},
+			LibFiles: func(*tsapi.CompilerOptions) map[string]string {
+				if es5Lib {
+					return typeScript5ES5Lib()
+				}
+				return nil
+			},
 		})
 	})
 	return e.program
@@ -112,10 +122,15 @@ func (p *Projects) Program(config string) *tsapi.Program {
 //     lib.d.ts (es5, dom, webworker.importscripts, scripthost). TypeScript
 //     7 does not support the ES5 target and defaults to a recent one with
 //     its lib, so the port keeps its target and sets the lib to the files
-//     that lib.d.ts references. TypeScript 7's lib.dom.d.ts references
-//     es2015, so the program still has the ES2015 declarations (Map, Set,
-//     Symbol.iterator), which TypeScript 5.9's ES5 lib lacks.
-func TypeScript5Defaults(options *tsapi.CompilerOptions) {
+//     that lib.d.ts references.
+//
+// It reports whether it set the lib. The program then reads TypeScript
+// 5.9.3's versions of those files and of the decorators files that
+// lib.es5.d.ts references (typeScript5ES5Lib), because TypeScript 7's
+// differ: its lib.dom.d.ts references es2015, which declares Map, Set and
+// Symbol.iterator. A configuration that sets target or lib keeps
+// TypeScript 7's lib files.
+func TypeScript5Defaults(options *tsapi.CompilerOptions) (es5Lib bool) {
 	if options.Strict == tsapi.TSUnknown {
 		options.Strict = tsapi.TSFalse
 	}
@@ -124,5 +139,31 @@ func TypeScript5Defaults(options *tsapi.CompilerOptions) {
 	}
 	if options.Target == 0 && options.Lib == nil && options.NoLib != tsapi.TSTrue {
 		options.Lib = []string{"lib.es5.d.ts", "lib.dom.d.ts", "lib.webworker.importscripts.d.ts", "lib.scripthost.d.ts"}
+		return true
 	}
+	return false
 }
+
+// lib5 holds the lib files of TypeScript 5.9.3's ES5 default lib,
+// unchanged; lib5_test.go checks their hashes.
+//
+//go:embed lib5/*.d.ts
+var lib5 embed.FS
+
+// typeScript5ES5Lib returns the files of lib5 by name. Programs share the
+// map and must not change it.
+var typeScript5ES5Lib = sync.OnceValue(func() map[string]string {
+	entries, err := lib5.ReadDir("lib5")
+	if err != nil {
+		panic(err)
+	}
+	files := make(map[string]string, len(entries))
+	for _, entry := range entries {
+		data, err := lib5.ReadFile("lib5/" + entry.Name())
+		if err != nil {
+			panic(err)
+		}
+		files[entry.Name()] = string(data)
+	}
+	return files
+})

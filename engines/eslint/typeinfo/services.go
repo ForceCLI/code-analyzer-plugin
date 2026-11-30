@@ -83,7 +83,35 @@ func (s *Services) GetTypeAtLocation(n ast.Node) *tsapi.Type {
 	return s.Checker().GetTypeAtLocation(s.ESTreeNodeToTSNode(n))
 }
 
-// GetSymbolAtLocation is the parser services' getSymbolAtLocation.
+// GetSymbolAtLocation is the parser services' getSymbolAtLocation. The
+// `import` of `import.meta` and the `new` of `new.target` have no
+// TypeScript node (see the node maps in PORT_NOTES.md) and no symbol;
+// TypeScript 5.9 gives them the transient symbol of a synthetic type
+// (ImportMetaExpression, NewTargetExpression), which has no declarations,
+// and TypeScript 7's checkMetaPropertyKeyword gives the error type.
 func (s *Services) GetSymbolAtLocation(n ast.Node) *tsapi.Symbol {
-	return s.Checker().GetSymbolAtLocation(s.ESTreeNodeToTSNode(n))
+	t := s.ESTreeNodeToTSNode(n)
+	if t == nil {
+		return nil
+	}
+	return s.Checker().GetSymbolAtLocation(t)
+}
+
+// GetTypeFromTypeNode is the parser services' getTypeFromTypeNode: the
+// type of the TypeScript node of an ESTree type node.
+func (s *Services) GetTypeFromTypeNode(n ast.Node) *tsapi.Type {
+	return s.Checker().GetTypeFromTypeNode(s.ESTreeNodeToTSNode(n))
+}
+
+// GetContextualType is the parser services' getContextualType: the
+// contextual type of the TypeScript node of an ESTree expression, or nil.
+func (s *Services) GetContextualType(n ast.Node) *tsapi.Type {
+	return s.Checker().GetContextualType(s.ESTreeNodeToTSNode(n), tsapi.ContextFlagsNone)
+}
+
+// GetResolvedSignature is the parser services' getResolvedSignature: the
+// signature that the TypeScript node of an ESTree call, new or tagged
+// template expression resolves to, or nil.
+func (s *Services) GetResolvedSignature(n ast.Node) *tsapi.Signature {
+	return s.Checker().GetResolvedSignature(s.ESTreeNodeToTSNode(n))
 }

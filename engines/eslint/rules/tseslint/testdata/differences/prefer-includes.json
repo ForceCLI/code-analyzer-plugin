@@ -1,0 +1,9 @@
+[
+ {
+  "file": "prefer-includes.json",
+  "code": "declare const a: string[];\ndeclare function f(x: unknown): number;\nf(a.indexOf) !== -1;",
+  "difference": "prefer-includes listens to 'BinaryExpression > CallExpression.left > MemberExpression' and 'BinaryExpression > ChainExpression.left > CallExpression > MemberExpression' (dist/rules/prefer-includes.js:197, :201), which also match a member access that is an argument of the compared call (f(a.indexOf) !== -1); checkArrayIndexOf then reports the comparison of the call's result as a comparison of indexOf's, and the fix replaces indexOf with includes in the argument and removes the comparison (f(a.includes)). The port checks a member access that is the callee of the call",
+  "bug": true,
+  "messages": []
+ }
+]

@@ -1,0 +1,148 @@
+{
+ "rule": "@typescript-eslint/prefer-find",
+ "skipped": 0,
+ "skippedReasons": {},
+ "cases": [
+  {
+   "valid": true,
+   "code": "declare const a: number[];\na.filter(x => x > 1).at(1n);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "declare const a: number[];\na.filter(x => x > 1).at(0n);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-find",
+     "fatal": false,
+     "message": "Prefer .find(...) instead of .filter(...)[0].",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Use .find(...) instead of .filter(...)[0].",
+       "fix": {
+        "range": [
+         29,
+         54
+        ],
+        "text": "find(x => x > 1)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const a: number[];\na.filter(x => x > 1).at(undefined);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-find",
+     "fatal": false,
+     "message": "Prefer .find(...) instead of .filter(...)[0].",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Use .find(...) instead of .filter(...)[0].",
+       "fix": {
+        "range": [
+         29,
+         61
+        ],
+        "text": "find(x => x > 1)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const a: number[];\na.filter(x => x > 1)[-0];",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-find",
+     "fatal": false,
+     "message": "Prefer .find(...) instead of .filter(...)[0].",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Use .find(...) instead of .filter(...)[0].",
+       "fix": {
+        "range": [
+         29,
+         51
+        ],
+        "text": "find(x => x > 1)"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

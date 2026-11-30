@@ -1,8 +1,7 @@
 // Package tseslint ports the rules of @typescript-eslint/eslint-plugin
 // 8.68.0 that do not require type information (docs.requiresTypeChecking),
-// and four that do (await-thenable, no-floating-promises,
-// no-misused-promises, no-unnecessary-type-assertion), as code analyzer's
-// typescript-eslint configuration runs them. The typed rules get the
+// and the 61 that do (listed in rules/TSESLINT_CHECKLIST.md), as code
+// analyzer's typescript-eslint configuration runs them. The typed rules get the
 // program and checker of the file's project from the parser services of
 // the typeinfo package (typeutil.GetParserServices). Each
 // rule's metadata (messages, default options, fixable, hasSuggestions)

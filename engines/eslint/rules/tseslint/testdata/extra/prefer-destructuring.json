@@ -1,0 +1,74 @@
+{
+ "rule": "@typescript-eslint/prefer-destructuring",
+ "skipped": 0,
+ "skippedReasons": {},
+ "cases": [
+  {
+   "valid": true,
+   "code": "declare const obj: {x: number};\nlet x: number;\nx = obj.x;",
+   "options": [
+    {
+     "VariableDeclarator": {
+      "array": false
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "declare const obj: {x: number};\nconst x = obj.x;",
+   "options": [
+    {
+     "VariableDeclarator": {
+      "array": false,
+      "object": true
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-destructuring",
+     "fatal": false,
+     "message": "Use object destructuring.",
+     "line": 2,
+     "column": 7,
+     "endLine": 2,
+     "endColumn": 16,
+     "fix": {
+      "range": [
+       38,
+       47
+      ],
+      "text": "{x} = obj"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3776 @@
+{
+ "rule": "@typescript-eslint/no-misused-spread",
+ "skipped": 0,
+ "skippedReasons": {},
+ "cases": [
+  {
+   "valid": true,
+   "code": "const a = [...[1, 2, 3]];",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const a = [...([1, 2, 3] as const)];",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const data: any;\nconst a = [...data];\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const data: unknown;\nconst a = [...data];\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst a = [1, 2, 3];\nconst b = [...a];\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst a = [1, 2, 3] as const;\nconst b = [...a];\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare function getArray(): number[];\nconst a = [...getArray()];\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare function getTuple(): readonly number[];\nconst a = [...getTuple()];\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst iterator = {\n  *[Symbol.iterator]() {\n    yield 1;\n    yield 2;\n    yield 3;\n  },\n};\n\nconst a = [...iterator];\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const data: Iterable<number> | number[];\n\nconst a = [...data];\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const data: Iterable<number> & number[];\n\nconst a = [...data];\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare function getIterable(): Iterable<number>;\n\nconst a = [...getIterable()];\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const data: Uint8Array;\n\nconst a = [...data];\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const data: TypedArray;\n\nconst a = [...data];\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const o = { ...{ a: 1, b: 2 } };",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const o = { ...({ a: 1, b: 2 } as const) };",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const obj: any;\n\nconst o = { ...obj };\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const obj: { a: number; b: number } | any;\n\nconst o = { ...obj };\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const obj: { a: number; b: number } & any;\n\nconst o = { ...obj };\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst obj = { a: 1, b: 2 };\nconst o = { ...obj };\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const obj: { a: number; b: number };\nconst o = { ...obj };\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare function getObject(): { a: number; b: number };\nconst o = { ...getObject() };\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction f() {}\n\nf.prop = 1;\n\nconst o = { ...f };\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst f = () => {};\n\nf.prop = 1;\n\nconst o = { ...f };\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction* generator() {}\n\ngenerator.prop = 1;\n\nconst o = { ...generator };\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const promiseLike: PromiseLike<number>;\n\nconst o = { ...promiseLike };\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst obj = { a: 1, b: 2 };\nconst o = <div {...x} />;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "react.tsx",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const obj: { a: number; b: number } | any;\nconst o = <div {...x} />;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "react.tsx",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst promise = new Promise(() => {});\nconst o = { ...promise };\n      ",
+   "options": [
+    {
+     "allow": [
+      "Promise"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ninterface A {}\n\ndeclare const a: A;\n\nconst o = { ...a };\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst o = { ...'test' };\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst str: string = 'test';\nconst a = [...str];\n      ",
+   "options": [
+    {
+     "allow": [
+      "string"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction f() {}\n\nconst a = { ...f };\n      ",
+   "options": [
+    {
+     "allow": [
+      "f"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const iterator: Iterable<string>;\n\nconst a = { ...iterator };\n      ",
+   "options": [
+    {
+     "allow": [
+      {
+       "from": "lib",
+       "name": "Iterable"
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype BrandedString = string & { __brand: 'safe' };\n\ndeclare const brandedString: BrandedString;\n\nconst spreadBrandedString = [...brandedString];\n      ",
+   "options": [
+    {
+     "allow": [
+      {
+       "from": "file",
+       "name": "BrandedString"
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype CustomIterable = {\n  [Symbol.iterator]: () => Generator<string>;\n};\n\ndeclare const iterator: CustomIterable;\n\nconst a = { ...iterator };\n      ",
+   "options": [
+    {
+     "allow": [
+      "CustomIterable"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype CustomIterable = {\n  [Symbol.iterator]: () => string;\n};\n\ndeclare const iterator: CustomIterable;\n\nconst a = { ...iterator };\n      ",
+   "options": [
+    {
+     "allow": [
+      {
+       "from": "file",
+       "name": "CustomIterable"
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare module 'module' {\n  export type CustomIterable = {\n    [Symbol.iterator]: () => string;\n  };\n}\n\nimport { CustomIterable } from 'module';\n\ndeclare const iterator: CustomIterable;\n\nconst a = { ...iterator };\n      ",
+   "options": [
+    {
+     "allow": [
+      {
+       "from": "package",
+       "name": "CustomIterable",
+       "package": "module"
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass A {\n  a = 1;\n}\n\nconst a = new A();\n\nconst o = { ...a };\n      ",
+   "options": [
+    {
+     "allow": [
+      "A"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst a = {\n  ...class A {\n    static value = 1;\n  },\n};\n      ",
+   "options": [
+    {
+     "allow": [
+      "A"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "const a = [...'test'];",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on a string can mishandle special characters, as can `.split(\"\")`.\n- `...` produces Unicode code points, which will decompose complex emojis into individual emojis\n- .split(\"\") produces UTF-16 code units, which breaks rich characters in many languages\nConsider using `Intl.Segmenter` for locale-aware string decomposition.\nOtherwise, if you don't need to preserve emojis or other non-Ascii characters, disable this lint rule on this line or configure the 'allow' rule option.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction withText<Text extends string>(text: Text) {\n  return [...text];\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on a string can mishandle special characters, as can `.split(\"\")`.\n- `...` produces Unicode code points, which will decompose complex emojis into individual emojis\n- .split(\"\") produces UTF-16 code units, which breaks rich characters in many languages\nConsider using `Intl.Segmenter` for locale-aware string decomposition.\nOtherwise, if you don't need to preserve emojis or other non-Ascii characters, disable this lint rule on this line or configure the 'allow' rule option.",
+     "line": 3,
+     "column": 11,
+     "endLine": 3,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst test = 'hello';\nconst a = [...test];\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on a string can mishandle special characters, as can `.split(\"\")`.\n- `...` produces Unicode code points, which will decompose complex emojis into individual emojis\n- .split(\"\") produces UTF-16 code units, which breaks rich characters in many languages\nConsider using `Intl.Segmenter` for locale-aware string decomposition.\nOtherwise, if you don't need to preserve emojis or other non-Ascii characters, disable this lint rule on this line or configure the 'allow' rule option.",
+     "line": 3,
+     "column": 12,
+     "endLine": 3,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst test = `he${'ll'}o`;\nconst a = [...test];\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on a string can mishandle special characters, as can `.split(\"\")`.\n- `...` produces Unicode code points, which will decompose complex emojis into individual emojis\n- .split(\"\") produces UTF-16 code units, which breaks rich characters in many languages\nConsider using `Intl.Segmenter` for locale-aware string decomposition.\nOtherwise, if you don't need to preserve emojis or other non-Ascii characters, disable this lint rule on this line or configure the 'allow' rule option.",
+     "line": 3,
+     "column": 12,
+     "endLine": 3,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const test: string;\nconst a = [...test];\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on a string can mishandle special characters, as can `.split(\"\")`.\n- `...` produces Unicode code points, which will decompose complex emojis into individual emojis\n- .split(\"\") produces UTF-16 code units, which breaks rich characters in many languages\nConsider using `Intl.Segmenter` for locale-aware string decomposition.\nOtherwise, if you don't need to preserve emojis or other non-Ascii characters, disable this lint rule on this line or configure the 'allow' rule option.",
+     "line": 3,
+     "column": 12,
+     "endLine": 3,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const test: string | number[];\nconst a = [...test];\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on a string can mishandle special characters, as can `.split(\"\")`.\n- `...` produces Unicode code points, which will decompose complex emojis into individual emojis\n- .split(\"\") produces UTF-16 code units, which breaks rich characters in many languages\nConsider using `Intl.Segmenter` for locale-aware string decomposition.\nOtherwise, if you don't need to preserve emojis or other non-Ascii characters, disable this lint rule on this line or configure the 'allow' rule option.",
+     "line": 3,
+     "column": 12,
+     "endLine": 3,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const test: string & { __brand: 'test' };\nconst a = [...test];\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on a string can mishandle special characters, as can `.split(\"\")`.\n- `...` produces Unicode code points, which will decompose complex emojis into individual emojis\n- .split(\"\") produces UTF-16 code units, which breaks rich characters in many languages\nConsider using `Intl.Segmenter` for locale-aware string decomposition.\nOtherwise, if you don't need to preserve emojis or other non-Ascii characters, disable this lint rule on this line or configure the 'allow' rule option.",
+     "line": 3,
+     "column": 12,
+     "endLine": 3,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const test: number | (boolean | (string & { __brand: true }));\nconst a = [...test];\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on a string can mishandle special characters, as can `.split(\"\")`.\n- `...` produces Unicode code points, which will decompose complex emojis into individual emojis\n- .split(\"\") produces UTF-16 code units, which breaks rich characters in many languages\nConsider using `Intl.Segmenter` for locale-aware string decomposition.\nOtherwise, if you don't need to preserve emojis or other non-Ascii characters, disable this lint rule on this line or configure the 'allow' rule option.",
+     "line": 3,
+     "column": 12,
+     "endLine": 3,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare function getString(): string;\nconst a = [...getString()];\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on a string can mishandle special characters, as can `.split(\"\")`.\n- `...` produces Unicode code points, which will decompose complex emojis into individual emojis\n- .split(\"\") produces UTF-16 code units, which breaks rich characters in many languages\nConsider using `Intl.Segmenter` for locale-aware string decomposition.\nOtherwise, if you don't need to preserve emojis or other non-Ascii characters, disable this lint rule on this line or configure the 'allow' rule option.",
+     "line": 3,
+     "column": 12,
+     "endLine": 3,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare function textIdentity(...args: string[]);\n\ndeclare const text: string;\n\ntextIdentity(...text);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on a string can mishandle special characters, as can `.split(\"\")`.\n- `...` produces Unicode code points, which will decompose complex emojis into individual emojis\n- .split(\"\") produces UTF-16 code units, which breaks rich characters in many languages\nConsider using `Intl.Segmenter` for locale-aware string decomposition.\nOtherwise, if you don't need to preserve emojis or other non-Ascii characters, disable this lint rule on this line or configure the 'allow' rule option.",
+     "line": 6,
+     "column": 14,
+     "endLine": 6,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare function textIdentity(...args: string[]);\n\ndeclare const text: string;\n\ntextIdentity(...text, 'and', ...text);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on a string can mishandle special characters, as can `.split(\"\")`.\n- `...` produces Unicode code points, which will decompose complex emojis into individual emojis\n- .split(\"\") produces UTF-16 code units, which breaks rich characters in many languages\nConsider using `Intl.Segmenter` for locale-aware string decomposition.\nOtherwise, if you don't need to preserve emojis or other non-Ascii characters, disable this lint rule on this line or configure the 'allow' rule option.",
+     "line": 6,
+     "column": 14,
+     "endLine": 6,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on a string can mishandle special characters, as can `.split(\"\")`.\n- `...` produces Unicode code points, which will decompose complex emojis into individual emojis\n- .split(\"\") produces UTF-16 code units, which breaks rich characters in many languages\nConsider using `Intl.Segmenter` for locale-aware string decomposition.\nOtherwise, if you don't need to preserve emojis or other non-Ascii characters, disable this lint rule on this line or configure the 'allow' rule option.",
+     "line": 6,
+     "column": 30,
+     "endLine": 6,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare function textIdentity(...args: string[]);\n\nfunction withText<Text extends string>(text: Text) {\n  textIdentity(...text);\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on a string can mishandle special characters, as can `.split(\"\")`.\n- `...` produces Unicode code points, which will decompose complex emojis into individual emojis\n- .split(\"\") produces UTF-16 code units, which breaks rich characters in many languages\nConsider using `Intl.Segmenter` for locale-aware string decomposition.\nOtherwise, if you don't need to preserve emojis or other non-Ascii characters, disable this lint rule on this line or configure the 'allow' rule option.",
+     "line": 5,
+     "column": 16,
+     "endLine": 5,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare function getString<T extends string>(): T;\nconst a = [...getString()];\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on a string can mishandle special characters, as can `.split(\"\")`.\n- `...` produces Unicode code points, which will decompose complex emojis into individual emojis\n- .split(\"\") produces UTF-16 code units, which breaks rich characters in many languages\nConsider using `Intl.Segmenter` for locale-aware string decomposition.\nOtherwise, if you don't need to preserve emojis or other non-Ascii characters, disable this lint rule on this line or configure the 'allow' rule option.",
+     "line": 3,
+     "column": 12,
+     "endLine": 3,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare function getString(): string & { __brand: 'test' };\nconst a = [...getString()];\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on a string can mishandle special characters, as can `.split(\"\")`.\n- `...` produces Unicode code points, which will decompose complex emojis into individual emojis\n- .split(\"\") produces UTF-16 code units, which breaks rich characters in many languages\nConsider using `Intl.Segmenter` for locale-aware string decomposition.\nOtherwise, if you don't need to preserve emojis or other non-Ascii characters, disable this lint rule on this line or configure the 'allow' rule option.",
+     "line": 3,
+     "column": 12,
+     "endLine": 3,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const o = { ...[1, 2, 3] };",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on an array in an object will result in a list of indices.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst arr = [1, 2, 3];\nconst o = { ...arr };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on an array in an object will result in a list of indices.",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst arr = [1, 2, 3] as const;\nconst o = { ...arr };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on an array in an object will result in a list of indices.",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const arr: number[];\nconst o = { ...arr };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on an array in an object will result in a list of indices.",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const arr: readonly number[];\nconst o = { ...arr };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on an array in an object will result in a list of indices.",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const arr: number[] | string[];\nconst o = { ...arr };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on an array in an object will result in a list of indices.",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const arr: number[] & string[];\nconst o = { ...arr };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on an array in an object will result in a list of indices.",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare function getArray(): number[];\nconst o = { ...getArray() };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on an array in an object will result in a list of indices.",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare function getArray(): readonly number[];\nconst o = { ...getArray() };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on an array in an object will result in a list of indices.",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const o = { ...new Set([1, 2, 3]) };",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on an Iterable in an object can cause unexpected behavior.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst set = new Set([1, 2, 3]);\nconst o = { ...set };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on an Iterable in an object can cause unexpected behavior.",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const set: Set<number>;\nconst o = { ...set };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on an Iterable in an object can cause unexpected behavior.",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const set: WeakSet<object>;\nconst o = { ...set };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on class instances will lose their class prototype.",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const set: ReadonlySet<number>;\nconst o = { ...set };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on an Iterable in an object can cause unexpected behavior.",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const set: Set<number> | { a: number };\nconst o = { ...set };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on an Iterable in an object can cause unexpected behavior.",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare function getSet(): Set<number>;\nconst o = { ...getSet() };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on an Iterable in an object can cause unexpected behavior.",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst o = {\n  ...new Map([\n    ['test-1', 1],\n    ['test-2', 2],\n  ]),\n};\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on a Map in an object will result in an empty object. Did you mean to use `Object.fromEntries(map)` instead?",
+     "line": 3,
+     "column": 3,
+     "endLine": 6,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Replace map spread in object with `Object.fromEntries()`",
+       "fix": {
+        "range": [
+         11,
+         73
+        ],
+        "text": "Object.fromEntries(new Map([\n    ['test-1', 1],\n    ['test-2', 2],\n  ]))"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst map = new Map([\n  ['test-1', 1],\n  ['test-2', 2],\n]);\n\nconst o = { ...map };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on a Map in an object will result in an empty object. Did you mean to use `Object.fromEntries(map)` instead?",
+     "line": 7,
+     "column": 13,
+     "endLine": 7,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Replace map spread in object with `Object.fromEntries()`",
+       "fix": {
+        "range": [
+         72,
+         82
+        ],
+        "text": "Object.fromEntries(map)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const map: Map<string, number>;\nconst o = { ...map };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on a Map in an object will result in an empty object. Did you mean to use `Object.fromEntries(map)` instead?",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Replace map spread in object with `Object.fromEntries()`",
+       "fix": {
+        "range": [
+         51,
+         61
+        ],
+        "text": "Object.fromEntries(map)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        declare const map: Map<string, number>;\n        const o = { ...(map) };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on a Map in an object will result in an empty object. Did you mean to use `Object.fromEntries(map)` instead?",
+     "line": 3,
+     "column": 21,
+     "endLine": 3,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Replace map spread in object with `Object.fromEntries()`",
+       "fix": {
+        "range": [
+         67,
+         79
+        ],
+        "text": "Object.fromEntries(map)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const map: Map<string, number>;\nconst o = { ...(map, map) };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on a Map in an object will result in an empty object. Did you mean to use `Object.fromEntries(map)` instead?",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Replace map spread in object with `Object.fromEntries()`",
+       "fix": {
+        "range": [
+         51,
+         68
+        ],
+        "text": "Object.fromEntries((map, map))"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const map: Map<string, number>;\nconst others = { a: 1 };\nconst o = { ...map, ...others };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on a Map in an object will result in an empty object. Did you mean to use `Object.fromEntries(map)` instead?",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Replace map spread in object with `Object.fromEntries()`",
+       "fix": {
+        "range": [
+         81,
+         84
+        ],
+        "text": "Object.fromEntries(map)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const map: Map<string, number>;\nconst o = { other: 1, ...map };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on a Map in an object will result in an empty object. Did you mean to use `Object.fromEntries(map)` instead?",
+     "line": 3,
+     "column": 23,
+     "endLine": 3,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Replace map spread in object with `Object.fromEntries()`",
+       "fix": {
+        "range": [
+         66,
+         69
+        ],
+        "text": "Object.fromEntries(map)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const map: ReadonlyMap<string, number>;\nconst o = { ...map };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on a Map in an object will result in an empty object. Did you mean to use `Object.fromEntries(map)` instead?",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Replace map spread in object with `Object.fromEntries()`",
+       "fix": {
+        "range": [
+         59,
+         69
+        ],
+        "text": "Object.fromEntries(map)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const map: WeakMap<{ a: number }, string>;\nconst o = { ...map };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on a Map in an object will result in an empty object. Did you mean to use `Object.fromEntries(map)` instead?",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Replace map spread in object with `Object.fromEntries()`",
+       "fix": {
+        "range": [
+         62,
+         72
+        ],
+        "text": "Object.fromEntries(map)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const map: Map<string, number> | { a: number };\nconst o = { ...map };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on a Map in an object will result in an empty object. Did you mean to use `Object.fromEntries(map)` instead?",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare function getMap(): Map<string, number>;\nconst o = { ...getMap() };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on a Map in an object will result in an empty object. Did you mean to use `Object.fromEntries(map)` instead?",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Replace map spread in object with `Object.fromEntries()`",
+       "fix": {
+        "range": [
+         59,
+         74
+        ],
+        "text": "Object.fromEntries(getMap())"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const a: Map<boolean, string> & Set<number>;\nconst o = { ...a };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on a Map in an object will result in an empty object. Did you mean to use `Object.fromEntries(map)` instead?",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Replace map spread in object with `Object.fromEntries()`",
+       "fix": {
+        "range": [
+         64,
+         72
+        ],
+        "text": "Object.fromEntries(a)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst ref = new WeakRef({ a: 1 });\nconst o = { ...ref };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on class instances will lose their class prototype.",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst promise = new Promise(() => {});\nconst o = { ...promise };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on Promise in an object can cause unexpected behavior. Did you forget to await the promise?",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add await operator.",
+       "fix": {
+        "range": [
+         55,
+         55
+        ],
+        "text": "await "
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const promise: Promise<{ a: 1 }>;\nasync function foo() {\n  return { ...(promise || {}) };\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on Promise in an object can cause unexpected behavior. Did you forget to await the promise?",
+     "line": 4,
+     "column": 12,
+     "endLine": 4,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add await operator.",
+       "fix": {
+        "range": [
+         81,
+         94
+        ],
+        "text": "await (promise || {})"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const promise: Promise<any>;\nasync function foo() {\n  return { ...(Math.random() < 0.5 ? promise : {}) };\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on Promise in an object can cause unexpected behavior. Did you forget to await the promise?",
+     "line": 4,
+     "column": 12,
+     "endLine": 4,
+     "endColumn": 51,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add await operator.",
+       "fix": {
+        "range": [
+         76,
+         110
+        ],
+        "text": "await (Math.random() < 0.5 ? promise : {})"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction withPromise<P extends Promise<void>>(promise: P) {\n  return { ...promise };\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on Promise in an object can cause unexpected behavior. Did you forget to await the promise?",
+     "line": 3,
+     "column": 12,
+     "endLine": 3,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add await operator.",
+       "fix": {
+        "range": [
+         75,
+         75
+        ],
+        "text": "await "
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const maybePromise: Promise<number> | { a: number };\nconst o = { ...maybePromise };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on Promise in an object can cause unexpected behavior. Did you forget to await the promise?",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add await operator.",
+       "fix": {
+        "range": [
+         77,
+         77
+        ],
+        "text": "await "
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const promise: Promise<number> & { a: number };\nconst o = { ...promise };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on Promise in an object can cause unexpected behavior. Did you forget to await the promise?",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add await operator.",
+       "fix": {
+        "range": [
+         72,
+         72
+        ],
+        "text": "await "
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare function getPromise(): Promise<number>;\nconst o = { ...getPromise() };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on Promise in an object can cause unexpected behavior. Did you forget to await the promise?",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add await operator.",
+       "fix": {
+        "range": [
+         64,
+         64
+        ],
+        "text": "await "
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare function getPromise<T extends Promise<number>>(arg: T): T;\nconst o = { ...getPromise() };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on Promise in an object can cause unexpected behavior. Did you forget to await the promise?",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add await operator.",
+       "fix": {
+        "range": [
+         83,
+         83
+        ],
+        "text": "await "
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction f() {}\n\nconst o = { ...f };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on a function without additional properties can cause unexpected behavior. Did you forget to call the function?",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface FunctionWithProps {\n  (): string;\n  prop: boolean;\n}\n\ntype FunctionWithoutProps = () => string;\n\ndeclare const obj: FunctionWithProps | FunctionWithoutProps | object;\n\nconst o = { ...obj };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on a function without additional properties can cause unexpected behavior. Did you forget to call the function?",
+     "line": 11,
+     "column": 13,
+     "endLine": 11,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst f = () => {};\n\nconst o = { ...f };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on a function without additional properties can cause unexpected behavior. Did you forget to call the function?",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare function f(): void;\n\nconst o = { ...f };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on a function without additional properties can cause unexpected behavior. Did you forget to call the function?",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare function getFunction(): () => void;\n\nconst o = { ...getFunction() };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on a function without additional properties can cause unexpected behavior. Did you forget to call the function?",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const f: () => void;\n\nconst o = { ...f };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on a function without additional properties can cause unexpected behavior. Did you forget to call the function?",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const f: () => void | { a: number };\n\nconst o = { ...f };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on a function without additional properties can cause unexpected behavior. Did you forget to call the function?",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction* generator() {}\n\nconst o = { ...generator };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on a function without additional properties can cause unexpected behavior. Did you forget to call the function?",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst iterator = {\n  *[Symbol.iterator]() {\n    yield 'test';\n  },\n};\n\nconst o = { ...iterator };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on an Iterable in an object can cause unexpected behavior.",
+     "line": 8,
+     "column": 13,
+     "endLine": 8,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype CustomIterable = {\n  [Symbol.iterator]: () => Generator<string>;\n};\n\nconst iterator: CustomIterable = {\n  *[Symbol.iterator]() {\n    yield 'test';\n  },\n};\n\nconst a = { ...iterator };\n      ",
+   "options": [
+    {
+     "allow": [
+      "AnotherIterable"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on an Iterable in an object can cause unexpected behavior.",
+     "line": 12,
+     "column": 13,
+     "endLine": 12,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare module 'module' {\n  export type CustomIterable = {\n    [Symbol.iterator]: () => string;\n  };\n}\n\nimport { CustomIterable } from 'module';\n\ndeclare const iterator: CustomIterable;\n\nconst a = { ...iterator };\n      ",
+   "options": [
+    {
+     "allow": [
+      {
+       "from": "package",
+       "name": "Nothing",
+       "package": "module"
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const iterator: Iterable<string>;\n\nconst o = { ...iterator };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on an Iterable in an object can cause unexpected behavior.",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const iterator: Iterable<string> | { a: number };\n\nconst o = { ...iterator };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on an Iterable in an object can cause unexpected behavior.",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare function getIterable(): Iterable<string>;\n\nconst o = { ...getIterable() };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on an Iterable in an object can cause unexpected behavior.",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass A {\n  [Symbol.iterator]() {\n    return {\n      next() {\n        return { done: true, value: undefined };\n      },\n    };\n  }\n}\n\nconst a = { ...new A() };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on an Iterable in an object can cause unexpected behavior.",
+     "line": 12,
+     "column": 13,
+     "endLine": 12,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst o = { ...new Date() };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on class instances will lose their class prototype.",
+     "line": 2,
+     "column": 13,
+     "endLine": 2,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare class HTMLElementLike {}\ndeclare const element: HTMLElementLike;\nconst o = { ...element };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on class instances will lose their class prototype.",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const regex: RegExp;\nconst o = { ...regex };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on class instances will lose their class prototype.",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass A {\n  a = 1;\n  public b = 2;\n  private c = 3;\n  protected d = 4;\n  static e = 5;\n}\n\nconst o = { ...new A() };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on class instances will lose their class prototype.",
+     "line": 10,
+     "column": 13,
+     "endLine": 10,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass A {\n  a = 1;\n}\n\nconst a = new A();\n\nconst o = { ...a };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on class instances will lose their class prototype.",
+     "line": 8,
+     "column": 13,
+     "endLine": 8,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass A {\n  a = 1;\n}\n\ndeclare const a: A;\n\nconst o = { ...a };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on class instances will lose their class prototype.",
+     "line": 8,
+     "column": 13,
+     "endLine": 8,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass A {\n  a = 1;\n}\n\ndeclare function getA(): A;\n\nconst o = { ...getA() };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on class instances will lose their class prototype.",
+     "line": 8,
+     "column": 13,
+     "endLine": 8,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass A {\n  a = 1;\n}\n\ndeclare function getA<T extends A>(arg: T): T;\n\nconst o = { ...getA() };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on class instances will lose their class prototype.",
+     "line": 8,
+     "column": 13,
+     "endLine": 8,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass A {\n  a = 1;\n}\n\nclass B extends A {}\n\nconst o = { ...new B() };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on class instances will lose their class prototype.",
+     "line": 8,
+     "column": 13,
+     "endLine": 8,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass A {\n  a = 1;\n}\n\ndeclare const a: A | { b: string };\n\nconst o = { ...a };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on class instances will lose their class prototype.",
+     "line": 8,
+     "column": 13,
+     "endLine": 8,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass A {\n  a = 1;\n}\n\ndeclare const a: A & { b: string };\n\nconst o = { ...a };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on class instances will lose their class prototype.",
+     "line": 8,
+     "column": 13,
+     "endLine": 8,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass A {}\n\nconst o = { ...A };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on class declarations will spread only their static properties, and will lose their class prototype.",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst A = class {};\n\nconst o = { ...A };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on class declarations will spread only their static properties, and will lose their class prototype.",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Declaration {\n  declaration?: boolean;\n}\nconst Expression = class {\n  expression?: boolean;\n};\n\ndeclare const either: typeof Declaration | typeof Expression;\n\nconst o = { ...either };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on class declarations will spread only their static properties, and will lose their class prototype.",
+     "line": 11,
+     "column": 13,
+     "endLine": 11,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst A = Set<number>;\n\nconst o = { ...A };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on class declarations will spread only their static properties, and will lose their class prototype.",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst a = {\n  ...class A {\n    static value = 1;\n    nonStatic = 2;\n  },\n};\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on class declarations will spread only their static properties, and will lose their class prototype.",
+     "line": 3,
+     "column": 3,
+     "endLine": 6,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const a = { ...(class A { static value = 1 }) }\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on class declarations will spread only their static properties, and will lose their class prototype.",
+     "line": 2,
+     "column": 21,
+     "endLine": 2,
+     "endColumn": 54,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const a = { ...new (class A { static value = 1; })() };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on class instances will lose their class prototype.",
+     "line": 2,
+     "column": 21,
+     "endLine": 2,
+     "endColumn": 61,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst o = <div {...[1, 2, 3]} />;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "react.tsx",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on an array in an object will result in a list of indices.",
+     "line": 2,
+     "column": 16,
+     "endLine": 2,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass A {}\n\nconst o = <div {...A} />;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "react.tsx",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on class declarations will spread only their static properties, and will lose their class prototype.",
+     "line": 4,
+     "column": 16,
+     "endLine": 4,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst o = <div {...new Date()} />;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "react.tsx",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on class instances will lose their class prototype.",
+     "line": 2,
+     "column": 16,
+     "endLine": 2,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction f() {}\n\nconst o = <div {...f} />;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "react.tsx",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on a function without additional properties can cause unexpected behavior. Did you forget to call the function?",
+     "line": 4,
+     "column": 16,
+     "endLine": 4,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst o = <div {...new Set([1, 2, 3])} />;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "react.tsx",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on an Iterable in an object can cause unexpected behavior.",
+     "line": 2,
+     "column": 16,
+     "endLine": 2,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const map: Map<string, number>;\n\nconst o = <div {...map} />;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "react.tsx",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on a Map in an object will result in an empty object. Did you mean to use `Object.fromEntries(map)` instead?",
+     "line": 4,
+     "column": 16,
+     "endLine": 4,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Replace map spread in object with `Object.fromEntries()`",
+       "fix": {
+        "range": [
+         61,
+         64
+        ],
+        "text": "Object.fromEntries(map)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst promise = new Promise(() => {});\n\nconst o = <div {...promise} />;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "react.tsx",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig-with-dom.json"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-spread",
+     "fatal": false,
+     "message": "Using the spread operator on Promise in an object can cause unexpected behavior. Did you forget to await the promise?",
+     "line": 4,
+     "column": 16,
+     "endLine": 4,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add await operator.",
+       "fix": {
+        "range": [
+         60,
+         60
+        ],
+        "text": "await "
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

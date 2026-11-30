@@ -1,0 +1,75 @@
+{
+ "rule": "@typescript-eslint/only-throw-error",
+ "skipped": 0,
+ "skippedReasons": {},
+ "cases": [
+  {
+   "valid": true,
+   "code": "throw foo;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "error": "Non-null Assertion Failed: Variable foo should exist in scope manager",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function f() { throw bar; }",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "error": "Non-null Assertion Failed: Variable bar should exist in scope manager",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "declare const s: string;\nthrow s;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/only-throw-error",
+     "fatal": false,
+     "message": "Expected an error object to be thrown.",
+     "line": 2,
+     "column": 7,
+     "endLine": 2,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

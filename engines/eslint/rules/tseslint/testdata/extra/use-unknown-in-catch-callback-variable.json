@@ -1,0 +1,67 @@
+{
+ "rule": "@typescript-eslint/use-unknown-in-catch-callback-variable",
+ "skipped": 0,
+ "skippedReasons": {},
+ "cases": [
+  {
+   "valid": true,
+   "code": "declare const p: Promise<void>;\np.catch((...args: []) => {});",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "error": "Cannot read properties of undefined (reading 'flags')",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "declare const p: Promise<void>;\np.catch((...args: [e?: string]) => {});",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/use-unknown-in-catch-callback-variable",
+     "fatal": false,
+     "message": "Prefer the safe `: unknown` for a `catch` callback variable.",
+     "line": 2,
+     "column": 10,
+     "endLine": 2,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Change existing type annotation to `: [unknown]`.",
+       "fix": {
+        "range": [
+         48,
+         62
+        ],
+        "text": ": [unknown]"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1273 @@
+{
+ "rule": "@typescript-eslint/prefer-includes",
+ "skipped": 0,
+ "skippedReasons": {},
+ "cases": [
+  {
+   "valid": true,
+   "code": "\nfunction f(a: string): void {\n  a.indexOf(b);\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction f(a: string): void {\n  a.indexOf(b) + 0;\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction f(a: string | { value: string }): void {\n  a.indexOf(b) !== -1;\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype UserDefined = {\n  indexOf(x: any): number; // don't have 'includes'\n};\nfunction f(a: UserDefined): void {\n  a.indexOf(b) !== -1;\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype UserDefined = {\n  indexOf(x: any, fromIndex?: number): number;\n  includes(x: any): boolean; // different parameters\n};\nfunction f(a: UserDefined): void {\n  a.indexOf(b) !== -1;\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype UserDefined = {\n  indexOf(x: any, fromIndex?: number): number;\n  includes(x: any, fromIndex: number): boolean; // different parameters\n};\nfunction f(a: UserDefined): void {\n  a.indexOf(b) !== -1;\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype UserDefined = {\n  indexOf(x: any, fromIndex?: number): number;\n  includes: boolean; // different type\n};\nfunction f(a: UserDefined): void {\n  a.indexOf(b) !== -1;\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction f(a: string): void {\n  /bar/i.test(a);\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction f(a: string): void {\n  /ba[rz]/.test(a);\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction f(a: string): void {\n  /foo|bar/.test(a);\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction f(a: string): void {\n  /bar/.test();\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction f(a: string): void {\n  something.test(a);\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst pattern = new RegExp('bar');\nfunction f(a) {\n  return pattern.test(a);\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\nfunction f(a: string): void {\n  a.indexOf(b) !== -1;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-includes",
+     "fatal": false,
+     "message": "Use 'includes()' method instead.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       35,
+       52
+      ],
+      "text": "includes(b)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction f(a: string): void {\n  a.indexOf(b) != -1;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-includes",
+     "fatal": false,
+     "message": "Use 'includes()' method instead.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 21,
+     "fix": {
+      "range": [
+       35,
+       51
+      ],
+      "text": "includes(b)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction f(a: string): void {\n  a.indexOf(b) > -1;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-includes",
+     "fatal": false,
+     "message": "Use 'includes()' method instead.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 20,
+     "fix": {
+      "range": [
+       35,
+       50
+      ],
+      "text": "includes(b)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction f(a: string): void {\n  a.indexOf(b) >= 0;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-includes",
+     "fatal": false,
+     "message": "Use 'includes()' method instead.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 20,
+     "fix": {
+      "range": [
+       35,
+       50
+      ],
+      "text": "includes(b)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction f(a: string): void {\n  a.indexOf(b) === -1;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-includes",
+     "fatal": false,
+     "message": "Use 'includes()' method instead.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       33,
+       52
+      ],
+      "text": "!a.includes(b)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction f(a: string): void {\n  a.indexOf(b) == -1;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-includes",
+     "fatal": false,
+     "message": "Use 'includes()' method instead.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 21,
+     "fix": {
+      "range": [
+       33,
+       51
+      ],
+      "text": "!a.includes(b)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction f(a: string): void {\n  a.indexOf(b) <= -1;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-includes",
+     "fatal": false,
+     "message": "Use 'includes()' method instead.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 21,
+     "fix": {
+      "range": [
+       33,
+       51
+      ],
+      "text": "!a.includes(b)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction f(a: string): void {\n  a.indexOf(b) < 0;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-includes",
+     "fatal": false,
+     "message": "Use 'includes()' method instead.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 19,
+     "fix": {
+      "range": [
+       33,
+       49
+      ],
+      "text": "!a.includes(b)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction f(a?: string): void {\n  a?.indexOf(b) === -1;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-includes",
+     "fatal": false,
+     "message": "Use 'includes()' method instead.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction f(a?: string): void {\n  a?.indexOf(b) !== -1;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-includes",
+     "fatal": false,
+     "message": "Use 'includes()' method instead.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction f(a: string): void {\n  /bar/.test(a);\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-includes",
+     "fatal": false,
+     "message": "Use `String#includes()` method with a string instead.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 16,
+     "fix": {
+      "range": [
+       33,
+       46
+      ],
+      "text": "a.includes('bar')"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction f(a: string): void {\n  /bar/.test((1 + 1, a));\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-includes",
+     "fatal": false,
+     "message": "Use `String#includes()` method with a string instead.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 25,
+     "fix": {
+      "range": [
+       33,
+       55
+      ],
+      "text": "(1 + 1, a).includes('bar')"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction f(a: string): void {\n  /\\0'\\\\\\n\\r\\v\\t\\f/.test(a);\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-includes",
+     "fatal": false,
+     "message": "Use `String#includes()` method with a string instead.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       33,
+       58
+      ],
+      "text": "a.includes('\\0\\'\\\\\\n\\r\\v\\t\\f')"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst pattern = new RegExp('bar');\nfunction f(a: string): void {\n  pattern.test(a);\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-includes",
+     "fatal": false,
+     "message": "Use `String#includes()` method with a string instead.",
+     "line": 4,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 18,
+     "fix": {
+      "range": [
+       68,
+       83
+      ],
+      "text": "a.includes('bar')"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst pattern = /bar/;\nfunction f(a: string, b: string): void {\n  pattern.test(a + b);\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-includes",
+     "fatal": false,
+     "message": "Use `String#includes()` method with a string instead.",
+     "line": 4,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       67,
+       86
+      ],
+      "text": "(a + b).includes('bar')"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction f(a: any[]): void {\n  a.indexOf(b) !== -1;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-includes",
+     "fatal": false,
+     "message": "Use 'includes()' method instead.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       34,
+       51
+      ],
+      "text": "includes(b)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction f(a: ReadonlyArray<any>): void {\n  a.indexOf(b) !== -1;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-includes",
+     "fatal": false,
+     "message": "Use 'includes()' method instead.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       47,
+       64
+      ],
+      "text": "includes(b)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction f(a: Int8Array): void {\n  a.indexOf(b) !== -1;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-includes",
+     "fatal": false,
+     "message": "Use 'includes()' method instead.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       38,
+       55
+      ],
+      "text": "includes(b)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction f(a: Int16Array): void {\n  a.indexOf(b) !== -1;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-includes",
+     "fatal": false,
+     "message": "Use 'includes()' method instead.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       39,
+       56
+      ],
+      "text": "includes(b)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction f(a: Int32Array): void {\n  a.indexOf(b) !== -1;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-includes",
+     "fatal": false,
+     "message": "Use 'includes()' method instead.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       39,
+       56
+      ],
+      "text": "includes(b)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction f(a: Uint8Array): void {\n  a.indexOf(b) !== -1;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-includes",
+     "fatal": false,
+     "message": "Use 'includes()' method instead.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       39,
+       56
+      ],
+      "text": "includes(b)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction f(a: Uint16Array): void {\n  a.indexOf(b) !== -1;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-includes",
+     "fatal": false,
+     "message": "Use 'includes()' method instead.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       40,
+       57
+      ],
+      "text": "includes(b)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction f(a: Uint32Array): void {\n  a.indexOf(b) !== -1;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-includes",
+     "fatal": false,
+     "message": "Use 'includes()' method instead.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       40,
+       57
+      ],
+      "text": "includes(b)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction f(a: Float32Array): void {\n  a.indexOf(b) !== -1;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-includes",
+     "fatal": false,
+     "message": "Use 'includes()' method instead.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       41,
+       58
+      ],
+      "text": "includes(b)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction f(a: Float64Array): void {\n  a.indexOf(b) !== -1;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-includes",
+     "fatal": false,
+     "message": "Use 'includes()' method instead.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       41,
+       58
+      ],
+      "text": "includes(b)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction f<T>(a: T[] | ReadonlyArray<T>): void {\n  a.indexOf(b) !== -1;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-includes",
+     "fatal": false,
+     "message": "Use 'includes()' method instead.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       54,
+       71
+      ],
+      "text": "includes(b)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction f<\n  T,\n  U extends\n    | T[]\n    | ReadonlyArray<T>\n    | Int8Array\n    | Uint8Array\n    | Int16Array\n    | Uint16Array\n    | Int32Array\n    | Uint32Array\n    | Float32Array\n    | Float64Array,\n>(a: U): void {\n  a.indexOf(b) !== -1;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-includes",
+     "fatal": false,
+     "message": "Use 'includes()' method instead.",
+     "line": 16,
+     "column": 3,
+     "endLine": 16,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       225,
+       242
+      ],
+      "text": "includes(b)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype UserDefined = {\n  indexOf(x: any): number;\n  includes(x: any): boolean;\n};\nfunction f(a: UserDefined): void {\n  a.indexOf(b) !== -1;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-includes",
+     "fatal": false,
+     "message": "Use 'includes()' method instead.",
+     "line": 7,
+     "column": 3,
+     "endLine": 7,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       120,
+       137
+      ],
+      "text": "includes(b)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction f(a: Readonly<any[]>): void {\n  a.indexOf(b) !== -1;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-includes",
+     "fatal": false,
+     "message": "Use 'includes()' method instead.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       44,
+       61
+      ],
+      "text": "includes(b)"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

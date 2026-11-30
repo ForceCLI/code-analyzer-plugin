@@ -22,12 +22,14 @@ package astutils
 // toFixed, toPrecision and toString (radix 10, and other radices for
 // integers), Object.entries, Object.is, Object.isExtensible,
 // Object.isFrozen, Object.isSealed, Object.keys, Object.values, String,
-// String.fromCharCode, String.fromCodePoint, String.raw and the String
-// methods of the list. The others (the array methods that take a callback
-// or return an iterator, Date, Date.parse, Map, Set, RegExp, Symbol.for,
-// Symbol.keyFor, isPrototypeOf, Object with a primitive argument) and
-// every new expression make the value unknown, as do getters, symbols and
-// objects with their own toString, valueOf or __proto__.
+// String.fromCharCode, String.fromCodePoint, String.raw, the String
+// methods of the list, and RegExp, called or with new (a pattern is
+// validated with engines/regex/jsregex). The others (the array methods
+// that take a callback or return an iterator, Date, Date.parse, Map, Set,
+// Symbol.for, Symbol.keyFor, isPrototypeOf, Object with a primitive
+// argument) and the other new expressions make the value unknown, as do
+// getters, symbols and objects with their own toString, valueOf or
+// __proto__.
 
 import (
 	"math"
@@ -323,7 +325,15 @@ func getStaticValueR(node ast.Node, initialScope *scope.Scope) *StaticValue {
 		}
 		return &StaticValue{Value: expression.Value}
 	case *ast.NewExpression:
-		// No constructor is modeled.
+		// Of the constructors, only RegExp is modeled.
+		callee := getStaticValueR(n.Callee, initialScope)
+		args := getElementValues(n.Arguments, initialScope)
+		if callee == nil || args == nil {
+			return nil
+		}
+		if b, ok := callee.Value.(JSBuiltin); ok && b.Name == "RegExp" {
+			return &StaticValue{Value: constructRegExp(args, true)}
+		}
 		return nil
 	case *ast.ObjectExpression:
 		object := NewJSObject()

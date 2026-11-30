@@ -1,0 +1,220 @@
+{
+ "rule": "@typescript-eslint/no-redundant-type-constituents",
+ "skipped": 0,
+ "skippedReasons": {},
+ "cases": [
+  {
+   "valid": false,
+   "code": "type A = 'b' | 'a';\ntype B = A | string;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-redundant-type-constituents",
+     "fatal": false,
+     "message": "\"b\" | \"a\" is overridden by string in this union type.",
+     "line": 2,
+     "column": 10,
+     "endLine": 2,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "type A = 3 | 1 | 2;\ntype B = A & number;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-redundant-type-constituents",
+     "fatal": false,
+     "message": "number is overridden by the 3 | 1 | 2 in this intersection type.",
+     "line": 2,
+     "column": 10,
+     "endLine": 2,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "type A = 1 | 'x' | true | 2n;\ntype B = A | number | string | boolean | bigint;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-redundant-type-constituents",
+     "fatal": false,
+     "message": "true is overridden by boolean in this union type.",
+     "line": 2,
+     "column": 10,
+     "endLine": 2,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/no-redundant-type-constituents",
+     "fatal": false,
+     "message": "1 is overridden by number in this union type.",
+     "line": 2,
+     "column": 10,
+     "endLine": 2,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/no-redundant-type-constituents",
+     "fatal": false,
+     "message": "\"x\" is overridden by string in this union type.",
+     "line": 2,
+     "column": 10,
+     "endLine": 2,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/no-redundant-type-constituents",
+     "fatal": false,
+     "message": "2n is overridden by bigint in this union type.",
+     "line": 2,
+     "column": 10,
+     "endLine": 2,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "type A = 0n;\ntype B = A | bigint;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-redundant-type-constituents",
+     "fatal": false,
+     "message": "0n is overridden by bigint in this union type.",
+     "line": 2,
+     "column": 10,
+     "endLine": 2,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "type A = Missing;\ntype B = A | string;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-redundant-type-constituents",
+     "fatal": false,
+     "message": "'Missing' is an 'error' type that acts as 'any' and overrides all other types in this union type.",
+     "line": 2,
+     "column": 10,
+     "endLine": 2,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "type A = false | 1;\ntype B = A | boolean;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-redundant-type-constituents",
+     "fatal": false,
+     "message": "false is overridden by boolean in this union type.",
+     "line": 2,
+     "column": 10,
+     "endLine": 2,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

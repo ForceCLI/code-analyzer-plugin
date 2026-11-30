@@ -1,0 +1,77 @@
+[
+ {
+  "file": "prefer-optional-chain.json",
+  "code": "let a;\nfoo && (foo.bar && baz);",
+  "difference": "typescript-eslint's getReportDescriptor (dist/rules/prefer-optional-chain-utils/analyzeChain.js:415-423), for a chain inside parentheses that the report range leaves open, removes the unmatched closing parentheses after the range from the text of the logical expression at their offsets in the file, and then slices that text at the end of the report range, also an offset in the file; when the expression does not start the file, the offsets point past the intended characters and the fix leaves parentheses and loses text. The port subtracts the start of the expression from the offsets",
+  "bug": true,
+  "messages": [
+   {
+    "ruleId": "@typescript-eslint/prefer-optional-chain",
+    "fatal": false,
+    "message": "Prefer using an optional chain expression instead, as it's more concise and easier to read.",
+    "line": 2,
+    "column": 1,
+    "endLine": 2,
+    "endColumn": 16,
+    "fix": {
+     "range": [
+      7,
+      30
+     ],
+     "text": "foo?.bar && baz"
+    },
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "prefer-optional-chain.json",
+  "code": "let a;\nfoo && (((foo.bar && baz)));",
+  "difference": "typescript-eslint's getReportDescriptor (dist/rules/prefer-optional-chain-utils/analyzeChain.js:415-423), for a chain inside parentheses that the report range leaves open, removes the unmatched closing parentheses after the range from the text of the logical expression at their offsets in the file, and then slices that text at the end of the report range, also an offset in the file; when the expression does not start the file, the offsets point past the intended characters and the fix leaves parentheses and loses text. The port subtracts the start of the expression from the offsets",
+  "bug": true,
+  "messages": [
+   {
+    "ruleId": "@typescript-eslint/prefer-optional-chain",
+    "fatal": false,
+    "message": "Prefer using an optional chain expression instead, as it's more concise and easier to read.",
+    "line": 2,
+    "column": 1,
+    "endLine": 2,
+    "endColumn": 18,
+    "fix": {
+     "range": [
+      7,
+      34
+     ],
+     "text": "foo?.bar && baz"
+    },
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "prefer-optional-chain.json",
+  "code": "let a;\nfoo && (foo.bar && (foo.bar as any).baz);",
+  "difference": "typescript-eslint's getReportDescriptor (dist/rules/prefer-optional-chain-utils/analyzeChain.js:415-423), for a chain inside parentheses that the report range leaves open, removes the unmatched closing parentheses after the range from the text of the logical expression at their offsets in the file, and then slices that text at the end of the report range, also an offset in the file; when the expression does not start the file, the offsets point past the intended characters and the fix leaves parentheses and loses text. The port subtracts the start of the expression from the offsets",
+  "bug": true,
+  "messages": [
+   {
+    "ruleId": "@typescript-eslint/prefer-optional-chain",
+    "fatal": false,
+    "message": "Prefer using an optional chain expression instead, as it's more concise and easier to read.",
+    "line": 2,
+    "column": 1,
+    "endLine": 2,
+    "endColumn": 16,
+    "fix": {
+     "range": [
+      7,
+      47
+     ],
+     "text": "foo?.bar && (foo.bar as any).baz"
+    },
+    "suggestions": []
+   }
+  ]
+ }
+]

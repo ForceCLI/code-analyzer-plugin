@@ -13,6 +13,7 @@ import (
 	"unicode/utf8"
 
 	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/linter/jsvalue"
+	"github.com/ForceCLI/code-analyzer-plugin/engines/regex/jsregex"
 	"golang.org/x/text/unicode/norm"
 )
 
@@ -777,6 +778,30 @@ func searchArg(args []any) []uint16 {
 	return toUnits(ToJSString(arg(args, 0)))
 }
 
+// constructRegExp is RegExp(pattern, flags) and, with isNew, new
+// RegExp(pattern, flags). It throws for an invalid pattern or invalid
+// flags, as the constructor does. RegExp(re) without flags returns re,
+// whose constructor is RegExp.
+func constructRegExp(args []any, isNew bool) any {
+	pattern, flags := arg(args, 0), arg(args, 1)
+	var p, f string
+	if re, ok := pattern.(*JSRegExp); ok {
+		if !isNew && flags == jsvalue.Undefined {
+			return re
+		}
+		p, f = re.Source, re.Flags
+	} else if pattern != jsvalue.Undefined {
+		p = ToJSString(pattern)
+	}
+	if flags != jsvalue.Undefined {
+		f = ToJSString(flags)
+	}
+	if _, err := jsregex.New(p, f); err != nil {
+		throw()
+	}
+	return &JSRegExp{Source: jsregex.EscapeSource(p), Flags: f}
+}
+
 var allowedCalls map[string]builtinFunc
 
 func init() {
@@ -953,6 +978,7 @@ func init() {
 			return false
 		},
 		"Object.isSealed": func(_ any, args []any) any { return !isObject(arg(args, 0)) },
+		"RegExp":          func(_ any, args []any) any { return constructRegExp(args, false) },
 		"String": func(_ any, args []any) any {
 			if len(args) == 0 {
 				return ""

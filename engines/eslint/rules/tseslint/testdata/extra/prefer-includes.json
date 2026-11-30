@@ -1,0 +1,115 @@
+{
+ "rule": "@typescript-eslint/prefer-includes",
+ "skipped": 0,
+ "skippedReasons": {},
+ "cases": [
+  {
+   "valid": true,
+   "code": "declare const a: string[];\ndeclare function f(x: unknown): number;\nf(a.indexOf) !== -1;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-includes",
+     "fatal": false,
+     "message": "Use 'includes()' method instead.",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 20,
+     "fix": {
+      "range": [
+       71,
+       86
+      ],
+      "text": "includes)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const s: string;\nRegExp('a/b').test(s);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-includes",
+     "fatal": false,
+     "message": "Use `String#includes()` method with a string instead.",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       25,
+       46
+      ],
+      "text": "s.includes('a/b')"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const s: string;\n/a\\/b/.test(s);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-includes",
+     "fatal": false,
+     "message": "Use `String#includes()` method with a string instead.",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 15,
+     "fix": {
+      "range": [
+       25,
+       39
+      ],
+      "text": "s.includes('a/b')"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

@@ -49,10 +49,14 @@ type Listeners map[string]any
 
 // RuleContext is the context ESLint gives a rule's create function.
 type RuleContext struct {
-	ID              string
-	Options         []any
-	Settings        map[string]any
-	LanguageOptions *LanguageOptions
+	ID      string
+	Options []any
+	// ConfiguredOptions are the options of the configuration, before a
+	// RuleCreator rule's defaultOptions are merged into Options: what
+	// such a rule's create reads as context.options.
+	ConfiguredOptions []any
+	Settings          map[string]any
+	LanguageOptions   *LanguageOptions
 	// ParserOptions are languageOptions.parserOptions.
 	ParserOptions    map[string]any
 	Filename         string
@@ -66,6 +70,16 @@ type RuleContext struct {
 // Report reports a problem.
 func (c *RuleContext) Report(d ReportDescriptor) {
 	c.report(d)
+}
+
+// WithReport returns a copy of the context whose Report calls report. A
+// rule that creates another rule's listeners with a context that changes
+// its reports (typescript-eslint's noFixContext, a proxy of the context
+// with another report) uses it.
+func (c *RuleContext) WithReport(report func(ReportDescriptor)) *RuleContext {
+	copied := *c
+	copied.report = report
+	return &copied
 }
 
 // Option returns the option at index, or nil.
