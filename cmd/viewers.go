@@ -32,11 +32,17 @@ func (d resultsDetailDisplayer) View(results *core.RunResults) {
 	violations := sortViolations(results.Violations())
 	runDir := results.RunDirectory()
 	d.display.DisplayLog(getMessage(bundleResultsViewer, "summary.shared.results-relative-to", runDir) + "\n")
-	styled := make([]string, len(violations))
-	for i, violation := range violations {
-		styled[i] = styleViolation(violation, i, runDir)
-	}
-	d.display.DisplayLog(strings.Join(styled, "\n\n"))
+	// Upstream logs the styled violations joined by blank lines as one
+	// message; they are written one at a time here, as a run can report
+	// millions of violations.
+	d.display.DisplayLogParts(func(write func(string)) {
+		for i, violation := range violations {
+			if i > 0 {
+				write("\n\n")
+			}
+			write(styleViolation(violation, i, runDir))
+		}
+	})
 	d.display.DisplayLog("")
 }
 

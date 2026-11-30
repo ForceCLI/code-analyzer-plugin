@@ -63,26 +63,35 @@ func TestServices_give_types_of_ESTree_nodes_after_non_ASCII_text(t *testing.T) 
 	}
 }
 
-func TestProjects_build_a_program_once_and_drop_it_after_the_last_file(t *testing.T) {
+func TestProjects_build_a_program_once_and_keep_it_until_it_is_dropped(t *testing.T) {
 	dir := writeFiles(t, map[string]string{
-		"tsconfig.json": `{"include": ["*.ts"]}`,
-		"a.ts":          "export const a = 1;\n",
+		"a/tsconfig.json": `{"include": ["*.ts"]}`,
+		"a/a.ts":          "export const a = 1;\n",
+		"b/tsconfig.json": `{"include": ["*.ts"]}`,
+		"b/b.ts":          "export const b = 1;\n",
 	})
-	config := filepath.Join(dir, "tsconfig.json")
+	a := filepath.Join(dir, "a", "tsconfig.json")
+	b := filepath.Join(dir, "b", "tsconfig.json")
 	projects := NewProjects()
-	projects.Expect(config)
-	projects.Expect(config)
-	first := projects.Program(config)
-	if first == nil || projects.Program(config) != first {
+	first := projects.Program(a)
+	if first == nil || projects.Program(a) != first {
 		t.Fatal("the program is built more than once")
 	}
-	projects.Done(config)
-	if projects.Program(config) != first {
-		t.Error("the program is dropped before the last file")
+	projects.Drop(a)
+	if _, ok := projects.projects[a]; ok {
+		t.Error("the program is kept after it is dropped")
 	}
-	projects.Done(config)
-	if _, ok := projects.projects[config]; ok {
-		t.Error("the program is kept after the last file")
+	if projects.Program(b) == nil {
+		t.Fatal("no program for b")
+	}
+	if got := projects.MaxKept(); got != 1 {
+		t.Errorf("MaxKept %d after a was dropped, want 1", got)
+	}
+	if projects.Program(a) == first {
+		t.Error("the dropped program is given again")
+	}
+	if got := projects.MaxKept(); got != 2 {
+		t.Errorf("MaxKept %d, want 2", got)
 	}
 }
 

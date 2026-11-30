@@ -66,6 +66,14 @@ func (d *spyDisplay) DisplayWarning(message string) { d.record(spyEventWarn, mes
 func (d *spyDisplay) DisplayInfo(message string)    { d.record(spyEventInfo, message) }
 func (d *spyDisplay) DisplayLog(message string)     { d.record(spyEventLog, message) }
 
+// DisplayLogParts records the parts as one log message, as upstream logs
+// the whole text with one displayLog.
+func (d *spyDisplay) DisplayLogParts(produce func(write func(text string))) {
+	var message strings.Builder
+	produce(func(text string) { message.WriteString(text) })
+	d.record(spyEventLog, message.String())
+}
+
 func (d *spyDisplay) DisplayTable(options TableOptions) {
 	names := make([]string, len(options.Columns))
 	for i, column := range options.Columns {

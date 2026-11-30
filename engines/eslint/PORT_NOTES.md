@@ -1127,15 +1127,15 @@ type's `modifiersType`.
 
 `typeinfo.Projects` builds the program of each `tsconfig.json` once per
 run, on the first file of its project, and drops it after the last file
-of the project (`run.go` counts the files of each project before the
-files are linted). The project of a file is the nearest
-`tsconfig.json`, as the project service finds it. The programs share the
-parsed lib files. Each file's `Services` acquire the file's checker on
-the first query and release it after the file is linted; files of one
-project are linted in parallel on the program's 4 checkers. The parsed
-source of a program stays in memory while its files are linted, outside
-the engine's source budget (`lintInParallel`); the measurements below
-include it.
+of the project. The project of a file is the nearest `tsconfig.json`, as
+the project service finds it. The programs share the parsed lib files.
+Each file's `Services` acquire the file's checker on the first query and
+release it after the file is linted; files of one project are linted in
+parallel on the program's 4 checkers. A program, with the types its
+checkers have computed, stays in memory while its files are linted,
+outside the engine's source budget; `lintInParallel` lints the files of
+at most `maxPrograms` projects at a time (see Memory, cause 6). The
+measurements below include the programs.
 
 TypeScript 6.0 changed defaults of options that a configuration leaves
 unset. `TypeScript5Defaults` gives those options TypeScript 5.9's
@@ -1191,12 +1191,8 @@ with typescript-estree 8.68.0's (`typeinfo/generate/record-node-maps.js`)
 for the 735 distinct snippets of the typed rules' recorded cases: 18,521
 of 18,521 nodes equal. With `TYPEINFO_NODE_MAPS` it compares other
 recordings: the `src` folders of sfdx-core (90 files) and
-source-deploy-retrieve (82 files): 73,155 and 57,543 of as many nodes
-equal. One file of sfdx-core (`src/config/configStore.ts`) is not
-compared: skyfire gives `extends AsyncOptionalCreatable<T>` followed by a
-line break and `implements` as a `TSInstantiationExpression` superclass,
-where typescript-estree gives an `Identifier` superclass with
-`superTypeArguments` (a skyfire difference outside the maps).
+source-deploy-retrieve (82 files): 74,864 and 57,543 of as many nodes
+equal.
 
 ### The Rules and Their Helpers
 
@@ -1347,6 +1343,60 @@ reports 5,684,740 violations. Four causes, each fixed:
    one at a time (`TableOptions.Row`), and `writeTable` computes the cells
    of the rows once for the column widths and again to write them, in
    parts of 64 KB.
+5. With `--view detail`, the detail view built the styled text of every
+   violation, joined the texts into one string of 1.66 GB and copied it to
+   add the line break of `DisplayLog`. Upstream's `ResultsDetailDisplayer`
+   also joins the styled violations with blank lines and passes the result
+   to one `displayLog`, which writes it followed by a line break; nothing
+   is written between the violations. `resultsDetailDisplayer` now passes
+   each styled violation and the blank lines between them to
+   `Display.DisplayLogParts`, and `uxDisplay` writes them in parts of
+   64 KB followed by the line break, so the bytes written are the same.
+6. The build of `6cd69df` runs the four typed typescript-eslint rules
+   with TypeScript's Go checker and exceeds 16 GB after 57 to 69 s, at
+   about 35% of the files. `runFiles` built the program of a project on its first
+   file and dropped it after its last, but `lintInParallel` started the
+   files of the whole workspace largest first, so the files of the 77
+   projects (`tsconfig.json` files, with their `node_modules`) were
+   interleaved and the smallest file of each project came near the end:
+   65 programs were kept at the same time, and the first program was
+   dropped 16 s after the first was built, when the last programs had
+   been built. Building a program takes at most 130 ms here; its memory
+   is mostly the types that its 4 checkers compute for the files linted
+   with it. With a limit of 40 GB, `-r eslint` took 33.7 GB; the four
+   typed rules alone took 27.7 GB, and `-r eslint` without them 8.8 GB.
+   `lintInParallel` now takes the TypeScript files that need a program
+   as a group per project: a group opens when its first file starts and
+   closes, dropping the program, after its last file has been linted, and
+   at most `maxPrograms` (2) groups are open at a time. A worker takes
+   the largest of the files that can start: the next file that needs no
+   program (JavaScript files, and TypeScript files when no typed rule
+   runs), the next file of each open group, and the first file of the
+   next group when fewer than 2 are open. A worker that finds no file it
+   can start, because 2 groups are open and all their files have
+   started, waits for a group to close; the files of those groups are
+   being linted by other workers, which do not wait for it, so the run
+   cannot stop there. The program was also kept to the end of the run
+   when a file of its project could not be read or its configuration
+   lookup failed, since such a file returned before it counted itself as
+   linted; a group now closes when every file's call returns.
+
+   With the four typed rules alone (`-f out.json`, limit 40 GB, 28
+   processors), by the number of programs kept at a time:
+
+   | Programs at a time | Time | Maximum resident set |
+   |---|---|---|
+   | all (before: 65 at once) | 38 s | 27.7 GB |
+   | 1 | 34 s | 3.9 GB |
+   | 2 | 38 s | 4.0 GB |
+   | 4 | 44 s | 6.3 GB |
+   | 8 | 39 s | 6.5 GB |
+   | no limit, files grouped (52 at once) | 36 s | 23.1 GB |
+
+   With `-r eslint`: 2 programs, 4 min 10 s and 8.3 GB; 4, 4 min 29 s and
+   8.0 GB; 8, 4 min 53 s and 8.5 GB; 2 programs of 8 checkers each, 4 min
+   10 s and 8.7 GB. The results of all these runs are those of the build
+   before the change.
 
 Now, with a limit of 16 GB on the 28-processor machine:
 
@@ -1355,6 +1405,42 @@ Now, with a limit of 16 GB on the 28-processor machine:
 | `-r eslint -f out.json`, before | killed after 22 s | 16.0 GB |
 | `-r eslint -f out.json`, after | 3 min 56 s | 7.7 GB |
 | `-r eslint` (table view), after | 5 min 33 s | 7.1 GB |
+
+The detail view was changed later, with the build of `6cd69df`, whose
+linting of salesforcedx-vscode with `-r eslint` exceeds 16 GB (killed
+after 57 s, at 34.8% of the files) and reaches 35 GB with a limit of
+40 GB; the run reports 5,682,161 violations. The detail view writes
+1,659,354,176 bytes. With a limit of 40 GB, sampling the resident set of
+the plugin every 0.1 s:
+
+| `-r eslint --view detail` | Time | Maximum resident set | Resident set while the view runs |
+|---|---|---|---|
+| before | 4 min 55 s | 35.1 GB | rises from 5.5 GB to 10.3 GB in 44 s |
+| after | 4 min 42 s | 34.7 GB | falls from 7.4 GB to 4.7 GB in 33 s |
+
+The output of the two builds is the same except for the name of the log
+file and the times in it, and so is the detail view of `-r eslint`,
+`-r Recommended` and `-r all` on aura (332,995, 64,745 and 345,439
+violations) and lwc-recipes (423, 425 and 4,358 violations).
+
+With cause 6 fixed, `-r eslint` on salesforcedx-vscode, the build before
+the change with a limit of 16 GB and then 40 GB, the build after with 16
+GB:
+
+| Run | Time | Maximum resident set |
+|---|---|---|
+| `-f out.json`, before, 16 GB | killed after 69 s, at 35.1% | 16.0 GB |
+| `-f out.json`, before, 40 GB | 5 min 33 s | 33.7 GB |
+| `-f out.json`, after | 4 min 29 s | 8.1 GB |
+| table view, before, 40 GB | 8 min 20 s | 31.2 GB |
+| table view, after | 7 min 25 s | 9.1 GB |
+
+The table view (93,522,114,934 bytes) was read by `grep` and `sha256sum`,
+which limit how fast it is written; with a second pipeline that hashes
+all but its first and last MB, both builds took 11 min 30 s (35.6 GB
+before, 7.5 GB after). The JSON files of the two builds are the same
+(5,682,161 violations), and so are the table views except for the name of
+the log file and the time of the engine's log message.
 
 The results of `-r eslint` on sf-plugin-use-example,
 declarative-lookup-rollup-summaries, Nonprofit-Success-Pack, lwc-recipes,
@@ -1382,7 +1468,15 @@ Tests: `TestLintInParallel_lints_at_most_the_source_budget_at_a_time`,
 (`core`), `TestResultsFileWriter_writes_the_file_as_the_results_are_formatted`,
 `TestResultsFileWriter_reports_a_file_that_cannot_be_created_as_WriteFile_does`,
 `TestWriteTable_writes_a_plain_table_in_parts`,
-`TestResultsTableDisplayer_gives_the_rows_one_at_a_time` (`cmd`).
+`TestResultsTableDisplayer_gives_the_rows_one_at_a_time`,
+`TestResultsDetailDisplayer_writes_the_text_of_the_joined_view`,
+`TestResultsDetailDisplayer_writes_the_violations_in_parts`,
+`TestResultsDetailDisplayer_passes_one_violation_per_part` (`cmd`),
+`TestLintInParallel_keeps_at_most_maxOpen_groups_open`,
+`TestLintInParallel_finishes_with_groups_of_one_file_and_many_workers`,
+`TestRunRules_keeps_at_most_maxPrograms_programs_at_a_time`,
+`TestProjects_build_a_program_once_and_keep_it_until_it_is_dropped`
+(`typeinfo`).
 
 ## Upstream Rule Errors the Port Does Not Reproduce
 

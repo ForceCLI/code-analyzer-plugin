@@ -397,25 +397,30 @@ func (e *Engine) runFiles(eslintCtx *eslintContext, ruleNames []string) []lintRe
 
 	// The TypeScript files get the programs of their projects when a rule
 	// that requires type information runs, as upstream's project service
-	// gives them; each program is built once and dropped after the last
-	// file of its project.
+	// gives them. The files of a project are linted together, and each
+	// program is built once and dropped after the last file of its
+	// project.
 	var projects *typeinfo.Projects
+	tsconfigs := make([]string, len(files))
 	if slices.ContainsFunc(ruleNames, func(name string) bool { return isPorted(name) && RequiresTypeChecking(name) }) && !e.config.DisableTypeScriptBaseConfig {
-		projects = typeinfo.NewProjects()
-		for _, file := range files {
+		projects = newProjects()
+		for i, file := range files {
 			if e.fileKind(file) == kindTypeScript {
-				if config := typeinfo.ConfigFileOf(file); config != "" {
-					projects.Expect(config)
-				}
+				tsconfigs[i] = typeinfo.ConfigFileOf(file)
 			}
 		}
 	}
 
-	lintInParallel(files, func(i int) {
-		results[i] = e.lintFile(l, configs, files[i], ruleFilter, fileScanned, projects)
+	lintInParallel(files, tsconfigs, maxPrograms, func(i int) {
+		results[i] = e.lintFile(l, configs, files[i], tsconfigs[i], ruleFilter, fileScanned, projects)
+	}, func(tsconfig string) {
+		projects.Drop(tsconfig)
 	})
 	return results
 }
+
+// newProjects is replaced by tests that inspect the programs of a run.
+var newProjects = typeinfo.NewProjects
 
 // RequiresTypeChecking reports whether a rule of the catalog requires type
 // information (docs.requiresTypeChecking).
@@ -431,44 +436,175 @@ func RequiresTypeChecking(name string) bool {
 // 4.5 MB.
 var sourceBudget int64 = 8 << 20
 
+// maxPrograms is the number of TypeScript programs that runFiles keeps at
+// the same time. Linting salesforcedx-vscode (77 projects with their
+// node_modules) with the four typed rules alone took 27.7 GB with 65
+// programs kept at once, 4.0 GB with 2 and 6.3 GB with 4; with all the
+// rules of -r eslint, 2 programs at a time was also the fastest.
+var maxPrograms = 2
+
 // lintInParallel calls lint with the index of each file on one worker per
 // processor, holding at most sourceBudget bytes of source at a time. The
 // files are started in order of decreasing size, so that the large files
 // that the budget keeps from running together do not hold back the small
 // files that follow them in path order. The results do not depend on the
 // order.
-func lintInParallel(files []string, lint func(i int)) {
-	sizes := make([]int64, len(files))
-	order := make([]int, len(files))
-	for i, file := range files {
-		order[i] = i
-		if info, err := os.Stat(file); err == nil {
-			sizes[i] = info.Size()
-		}
-	}
-	sort.SliceStable(order, func(a, b int) bool { return sizes[order[a]] > sizes[order[b]] })
+//
+// A file whose group is not "" is linted while its group is open: a group
+// opens when its first file starts and closes, with a call of closed,
+// when its last file has been linted, and at most maxOpen groups are open
+// at a time. A worker takes the largest of the files that can start: the
+// next file without a group, the next file of each open group, and the
+// first file of the next group when fewer than maxOpen are open. Groups
+// open in the order of their first file in files. When no file can start
+// because maxOpen groups are open and each has started all its files, the
+// worker waits for a group to close; the files those groups are linting
+// do not depend on the waiting worker, so the wait ends.
+func lintInParallel(files []string, groups []string, maxOpen int, lint func(i int), closed func(group string)) {
+	s := newLintScheduler(files, groups, maxOpen)
 	budget := engineapi.NewByteBudget(sourceBudget)
-	jobs := make(chan int)
 	var wg sync.WaitGroup
 	for range min(runtime.GOMAXPROCS(0), len(files)) {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			for i := range jobs {
-				budget.Acquire(sizes[i])
+			for {
+				i, g, ok := s.next()
+				if !ok {
+					return
+				}
+				budget.Acquire(s.sizes[i])
 				lint(i)
-				budget.Release(sizes[i])
+				budget.Release(s.sizes[i])
+				if g != nil {
+					s.done(g, closed)
+				}
 			}
 		}()
 	}
-	for _, i := range order {
-		jobs <- i
-	}
-	close(jobs)
 	wg.Wait()
 }
 
-func (e *Engine) lintFile(l *linter.Linter, configs *configArray, file string, ruleFilter func(string, int) bool, fileScanned func(), projects *typeinfo.Projects) lintResult {
+// fileGroup is a group of lintInParallel's files.
+type fileGroup struct {
+	name string
+	// files are the indexes of the group's files in order of decreasing
+	// size.
+	files []int
+	// started is the number of files that have been started, running the
+	// number of those that are being linted.
+	started, running int
+}
+
+type lintScheduler struct {
+	mu      sync.Mutex
+	changed *sync.Cond
+	sizes   []int64
+	// plain are the files without a group in order of decreasing size;
+	// those before nextPlain have been started.
+	plain     []int
+	nextPlain int
+	// waiting are the groups that have not been opened, in the order of
+	// their first file.
+	waiting []*fileGroup
+	open    []*fileGroup
+	maxOpen int
+}
+
+func newLintScheduler(files []string, groups []string, maxOpen int) *lintScheduler {
+	s := &lintScheduler{sizes: make([]int64, len(files)), maxOpen: max(maxOpen, 1)}
+	s.changed = sync.NewCond(&s.mu)
+	byName := map[string]*fileGroup{}
+	for i, file := range files {
+		if info, err := os.Stat(file); err == nil {
+			s.sizes[i] = info.Size()
+		}
+		if i >= len(groups) || groups[i] == "" {
+			s.plain = append(s.plain, i)
+			continue
+		}
+		g := byName[groups[i]]
+		if g == nil {
+			g = &fileGroup{name: groups[i]}
+			byName[groups[i]] = g
+			s.waiting = append(s.waiting, g)
+		}
+		g.files = append(g.files, i)
+	}
+	bySize := func(list []int) {
+		sort.SliceStable(list, func(a, b int) bool { return s.sizes[list[a]] > s.sizes[list[b]] })
+	}
+	bySize(s.plain)
+	for _, g := range s.waiting {
+		bySize(g.files)
+	}
+	return s
+}
+
+// next returns the next file to lint and its group, nil for a file
+// without a group, or false when every file has been started.
+func (s *lintScheduler) next() (int, *fileGroup, bool) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	for {
+		file, size := -1, int64(-1)
+		var group *fileGroup
+		consider := func(i int, g *fileGroup) {
+			if s.sizes[i] > size {
+				file, size, group = i, s.sizes[i], g
+			}
+		}
+		if s.nextPlain < len(s.plain) {
+			consider(s.plain[s.nextPlain], nil)
+		}
+		for _, g := range s.open {
+			if g.started < len(g.files) {
+				consider(g.files[g.started], g)
+			}
+		}
+		if len(s.open) < s.maxOpen && len(s.waiting) > 0 {
+			consider(s.waiting[0].files[0], s.waiting[0])
+		}
+		if file >= 0 {
+			if group == nil {
+				s.nextPlain++
+				return file, nil, true
+			}
+			if group.started == 0 {
+				s.waiting = s.waiting[1:]
+				s.open = append(s.open, group)
+			}
+			group.started++
+			group.running++
+			return file, group, true
+		}
+		if len(s.waiting) == 0 {
+			return 0, nil, false
+		}
+		s.changed.Wait()
+	}
+}
+
+// done records that a file of a group has been linted, and closes the
+// group after its last file.
+func (s *lintScheduler) done(g *fileGroup, closed func(group string)) {
+	s.mu.Lock()
+	g.running--
+	last := g.started == len(g.files) && g.running == 0
+	s.mu.Unlock()
+	if !last {
+		return
+	}
+	// The group stays open until closed returns, so that a group that
+	// opens next does not overlap it.
+	closed(g.name)
+	s.mu.Lock()
+	s.open = slices.DeleteFunc(s.open, func(o *fileGroup) bool { return o == g })
+	s.changed.Broadcast()
+	s.mu.Unlock()
+}
+
+func (e *Engine) lintFile(l *linter.Linter, configs *configArray, file string, tsconfig string, ruleFilter func(string, int) bool, fileScanned func(), projects *typeinfo.Projects) lintResult {
 	result := lintResult{file: file}
 	kind := e.fileKind(file)
 	content, err := os.ReadFile(file)
@@ -494,11 +630,8 @@ func (e *Engine) lintFile(l *linter.Linter, configs *configArray, file string, r
 		var program *tsapi.Program
 		var sourceFile *tsapi.SourceFile
 		if projects != nil {
-			if tsconfig := typeinfo.ConfigFileOf(file); tsconfig != "" {
-				defer projects.Done(tsconfig)
-				if message == "" {
-					program = projects.Program(tsconfig)
-				}
+			if tsconfig != "" && message == "" {
+				program = projects.Program(tsconfig)
 			}
 			if program != nil {
 				sourceFile = program.SourceFile(file)

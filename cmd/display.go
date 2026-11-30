@@ -24,6 +24,11 @@ type Display interface {
 	DisplayInfo(message string)
 	// DisplayLog shows a message on stdout.
 	DisplayLog(message string)
+	// DisplayLogParts shows on stdout, as DisplayLog shows one message, the
+	// text that produce passes to write in parts.  It is for a message too
+	// long to build as one string, such as the details of millions of
+	// violations.
+	DisplayLogParts(produce func(write func(text string)))
 	// DisplayTable shows a table on stdout.
 	DisplayTable(options TableOptions)
 	// Confirm asks the user to confirm an action and reports the answer.
@@ -97,6 +102,26 @@ func (d *uxDisplay) DisplayInfo(message string) {
 
 func (d *uxDisplay) DisplayLog(message string) {
 	d.ux.writeOut(message + "\n")
+}
+
+// logChunkSize is the number of bytes of a message that DisplayLogParts
+// collects before writing them.
+const logChunkSize = 64 << 10
+
+// DisplayLogParts writes the parts as they are produced, collected into
+// writes of about logChunkSize bytes, and then the line break that
+// DisplayLog adds.
+func (d *uxDisplay) DisplayLogParts(produce func(write func(text string))) {
+	var out strings.Builder
+	produce(func(text string) {
+		out.WriteString(text)
+		if out.Len() >= logChunkSize {
+			d.ux.writeOut(out.String())
+			out.Reset()
+		}
+	})
+	out.WriteString("\n")
+	d.ux.writeOut(out.String())
 }
 
 func (d *uxDisplay) DisplayTable(options TableOptions) {

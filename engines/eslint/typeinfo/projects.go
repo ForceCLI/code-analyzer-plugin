@@ -9,8 +9,8 @@ import (
 )
 
 // Projects builds the program of each tsconfig.json once and keeps it
-// while files of the project remain to be linted, as typescript-eslint's
-// project service keeps a configured project for the files it opens.
+// until Drop is called for it, as typescript-eslint's project service
+// keeps a configured project for the files it opens.
 type Projects struct {
 	// Checkers is the number of type checkers of each program; 0 selects
 	// the compiler's default.
@@ -22,14 +22,14 @@ type Projects struct {
 	cache    *tsapi.SourceFileCache
 	mu       sync.Mutex
 	projects map[string]*project
+	// maxKept is the largest number of programs that were kept at the
+	// same time.
+	maxKept int
 }
 
 type project struct {
 	once    sync.Once
 	program *tsapi.Program
-	// pending is the number of files still to be linted with the program;
-	// the program is dropped when it reaches 0.
-	pending int
 }
 
 // NewProjects returns an empty set of projects whose programs share the
@@ -60,41 +60,33 @@ func ConfigFileOf(file string) string {
 	}
 }
 
-// Expect records that a file of the project of config will be linted, so
-// that the program is kept until Done is called for it.
-func (p *Projects) Expect(config string) {
+// Drop drops the program of a tsconfig.json, after the last file of its
+// project has been linted. A later call of Program builds it again.
+func (p *Projects) Drop(config string) {
 	p.mu.Lock()
 	defer p.mu.Unlock()
-	p.entry(config).pending++
+	delete(p.projects, config)
 }
 
-// Done records that a file that Expect counted has been linted. The
-// program is dropped when no counted file remains.
-func (p *Projects) Done(config string) {
+// MaxKept returns the largest number of programs that were kept at the
+// same time: those for which Program was called and Drop was not.
+func (p *Projects) MaxKept() int {
 	p.mu.Lock()
 	defer p.mu.Unlock()
-	if e, ok := p.projects[config]; ok {
-		e.pending--
-		if e.pending <= 0 {
-			delete(p.projects, config)
-		}
-	}
+	return p.maxKept
 }
 
-func (p *Projects) entry(config string) *project {
+// Program returns the program of a tsconfig.json, building it on the
+// first call after NewProjects or Drop. It returns nil when the
+// configuration file cannot be read.
+func (p *Projects) Program(config string) *tsapi.Program {
+	p.mu.Lock()
 	e, ok := p.projects[config]
 	if !ok {
 		e = &project{}
 		p.projects[config] = e
+		p.maxKept = max(p.maxKept, len(p.projects))
 	}
-	return e
-}
-
-// Program returns the program of a tsconfig.json, building it on the
-// first call. It returns nil when the configuration file cannot be read.
-func (p *Projects) Program(config string) *tsapi.Program {
-	p.mu.Lock()
-	e := p.entry(config)
 	p.mu.Unlock()
 	e.once.Do(func() {
 		e.program, _ = tsapi.NewProgram(tsapi.ProgramOptions{
