@@ -230,6 +230,21 @@ with the base configuration only. Legacy configuration files and legacy
 ignore files without a flat file keep their errors
 (`LegacyConfigFileNotSupported`, `LegacyIgnoreFileNotSupported`).
 
+The port does not include upstream's ESLint v8 engine
+(`@salesforce/code-analyzer-eslint8-engine` 0.19.0). That engine pins
+other versions of ESLint and of every base plugin (ESLint 8.57.1,
+`@lwc/eslint-plugin-lwc` 2.2.0, `@lwc/eslint-plugin-lwc-platform` 5.2.0,
+eslint-plugin-jest 28.10.0, eslint-plugin-import 2.30.0, typescript-eslint
+8.30.1, TypeScript 5.8.3) and loads the plugins that a legacy
+configuration names from the workspace's `node_modules`. With an
+`.eslintrc.json` of `{"root": true}` it describes 266 rules: 262 with the
+names of the ESLint v9 engine's rules (43 of them with another severity or
+other tags) and 4 others (`jest/no-deprecated-functions`,
+`line-comment-position`, `multiline-comment-style`, `no-new-symbol`).
+Upstream's `DetectedLegacyConfig` warning says that Code Analyzer will
+remove support for legacy configuration files; the two errors repeat that
+part of the warning and its link to ESLint's migration guide.
+
 ### Parity
 
 Compared with `sf code-analyzer` 5.16.0 (`rules`, `rules --view

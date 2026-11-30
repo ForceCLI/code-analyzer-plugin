@@ -2,6 +2,13 @@ package eslint
 
 import "github.com/ForceCLI/code-analyzer-plugin/engineapi"
 
+// migrateLegacyConfig is the part of the errors for legacy configuration
+// and ignore files that repeats upstream's DetectedLegacyConfig warning:
+// Code Analyzer is removing its ESLint v8 engine.
+const migrateLegacyConfig = "Because ESLint v8 is no longer supported, Code Analyzer will be removing support for legacy eslintrc ESLint configuration files in the coming months.\n" +
+	"Migrate your legacy eslintrc configuration to the flat configuration format to have it applied. " +
+	"Learn how at: https://eslint.org/docs/latest/use/configure/migration-guide\n"
+
 // messageCatalog holds the messages of messages.ts of the upstream engine,
 // followed by the messages of this port.
 var messageCatalog = engineapi.MessageCatalog{
@@ -115,10 +122,10 @@ var messageCatalog = engineapi.MessageCatalog{
 		"and it does not support %s.\n%s",
 
 	"LegacyConfigFileNotSupported": "The legacy ESLint configuration file '%s' cannot be applied. Code Analyzer applies legacy configuration files with ESLint v8, " +
-		"which this port of the eslint engine does not include.\n%s",
+		"which this port of the eslint engine does not include.\n" + migrateLegacyConfig + "%s",
 
 	"LegacyIgnoreFileNotSupported": "The legacy ESLint ignore file '%s' cannot be applied. Code Analyzer applies legacy ignore files with ESLint v8, " +
-		"which this port of the eslint engine does not include.\n%s",
+		"which this port of the eslint engine does not include.\n" + migrateLegacyConfig + "%s",
 
 	"RemoveConfigFieldToUseBaseConfig": `To analyze with the base configuration only, remove the %s value from the eslint engine configuration in your Code Analyzer configuration file.`,
 

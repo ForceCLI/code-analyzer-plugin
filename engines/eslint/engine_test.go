@@ -11,6 +11,7 @@ import (
 	"math"
 	"path/filepath"
 	"slices"
+	"strings"
 	"testing"
 
 	"github.com/ForceCLI/code-analyzer-plugin/engineapi"
@@ -328,6 +329,34 @@ func TestRunRules_with_only_a_legacy_ignore_file_errors(t *testing.T) {
 	config.ConfigRoot = testDataPath(t, "workspaceWithLegacyIgnoreFile")
 	_, err = createEngineFromPlugin(t, config).DescribeRules(context.Background(), describeOptions(t, nil))
 	expectError(t, err, getMessage("LegacyIgnoreFileNotSupported", ignoreFile, getMessage("TurnOffAutoDiscoveryToUseBaseConfig")))
+}
+
+// Upstream warns that it is removing its ESLint v8 engine and points to
+// ESLint's migration guide; the errors for legacy files say the same.
+func TestLegacyFileErrors_point_to_the_flat_configuration_migration_guide(t *testing.T) {
+	folder := testDataPath(t, "workspaceWithLegacyConfigJson")
+	config := defaultConfigForTesting(t)
+	config.AutoDiscoverESLintConfig = true
+	config.ConfigRoot = folder
+	_, configErr := createEngineFromPlugin(t, config).DescribeRules(context.Background(), describeOptions(t, nil))
+
+	config = defaultConfigForTesting(t)
+	config.ESLintIgnoreFile = testDataPath(t, "workspaceWithLegacyIgnoreFile", ".eslintignore")
+	_, ignoreErr := createEngineFromPlugin(t, config).DescribeRules(context.Background(), describeOptions(t, nil))
+
+	for _, err := range []error{configErr, ignoreErr} {
+		if err == nil {
+			t.Fatal("no error")
+		}
+		for _, want := range []string{
+			"Code Analyzer will be removing support for legacy eslintrc ESLint configuration files",
+			"https://eslint.org/docs/latest/use/configure/migration-guide",
+		} {
+			if !strings.Contains(err.Error(), want) {
+				t.Errorf("error %q does not contain %q", err, want)
+			}
+		}
+	}
 }
 
 func TestDescribeRules_emits_progress_events(t *testing.T) {
