@@ -166,3 +166,30 @@ code analyzer's on the projects of PORT_NOTES.md's parity section.
 - [x] role-supports-aria-props (R)
 - [x] scope (R)
 - [x] tabindex-no-positive (R)
+
+## Rules of the catalog that upstream does not describe
+
+The base configurations turn these 4 rules off (eslint-plugin-react's
+`jsx-runtime` configuration turns off `jsx-uses-react` and
+`react-in-jsx-scope`; jsx-a11y's `strict` configuration turns off
+`control-has-associated-label` and the deprecated `label-has-for`), so the
+rule mappings leave them out and upstream does not describe them. A user
+flat configuration file can turn them on, and upstream then runs them.
+
+| Rule | Package | Cases passed | Skipped |
+|---|---|---|---|
+| `react/jsx-uses-react` | `rules/reactjsx` | 22 of 22 (`testdata/jsx-uses-react--no-unused-vars.json`: no-unused-vars with the rule turned on by directive comments, as upstream's tests check it) | 0 |
+| `react/react-in-jsx-scope` | `rules/reactjsx` | 34 of 34 | 0 |
+| `jsx-a11y/control-has-associated-label` | `rules/jsxa11y` | 492 of 492, and 10 of 10 in `testdata/extra` (6 of them documented differences) | 0 |
+| `jsx-a11y/label-has-for` | `rules/jsxa11y` | 166 of 166, and 10 of 10 in `testdata/extra` (4 of them documented differences) | 0 |
+
+- [x] jsx-uses-react
+- [x] react-in-jsx-scope
+- [x] control-has-associated-label: upstream throws for an `<input>` whose
+      `type` has a literal value that is not a string
+      (`lib/util/isHiddenFromScreenReader.js:18`); the port treats the
+      input as not hidden (`jsxa11y/testdata/differences.json`)
+- [x] label-has-for: with `allowChildren`, upstream throws for a child
+      `<input>` whose `type` has a literal value that is not a string
+      (`lib/util/hasAccessibleChild.js:19` calls `isHiddenFromScreenReader`);
+      the port treats the input as not hidden

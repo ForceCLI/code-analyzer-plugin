@@ -1,0 +1,440 @@
+{
+ "rule": "@lwc/lwc/no-dupe-class-members",
+ "skipped": 32,
+ "cases": [
+  {
+   "valid": true,
+   "code": "class A { foo() {} bar() {} }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { static foo() {} foo() {} }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { get foo() {} set foo(value) {} }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { static foo() {} get foo() {} set foo(value) {} }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { foo() { } } class B { foo() { } }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { [foo]() {} foo() {} }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { 'foo'() {} 'bar'() {} baz() {} }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { *'foo'() {} *'bar'() {} *baz() {} }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { get 'foo'() {} get 'bar'() {} get baz() {} }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { 1() {} 2() {} }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { foo; bar; }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { foo; [foo]; }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { foo; bar() {} }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { foo; static foo; }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { foo; static foo() {} }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { 'foo'; static 'foo'; }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { 'foo'; static 'foo'() {} }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { static foo; static bar; }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { static 'foo'; static 'bar'; }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "class A { foo() {} foo() {} }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-dupe-class-members",
+     "fatal": false,
+     "message": "Duplicate name 'foo'.",
+     "line": 1,
+     "column": 20,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "!class A { foo() {} foo() {} };",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-dupe-class-members",
+     "fatal": false,
+     "message": "Duplicate name 'foo'.",
+     "line": 1,
+     "column": 21,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { 'foo'() {} 'foo'() {} }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-dupe-class-members",
+     "fatal": false,
+     "message": "Duplicate name 'foo'.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { 10() {} 1e1() {} }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-dupe-class-members",
+     "fatal": false,
+     "message": "Duplicate name '10'.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { foo() {} foo() {} foo() {} }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-dupe-class-members",
+     "fatal": false,
+     "message": "Duplicate name 'foo'.",
+     "line": 1,
+     "column": 20,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/no-dupe-class-members",
+     "fatal": false,
+     "message": "Duplicate name 'foo'.",
+     "line": 1,
+     "column": 29,
+     "endLine": 1,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { static foo() {} static foo() {} }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-dupe-class-members",
+     "fatal": false,
+     "message": "Duplicate name 'foo'.",
+     "line": 1,
+     "column": 27,
+     "endLine": 1,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { foo() {} get foo() {} }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-dupe-class-members",
+     "fatal": false,
+     "message": "Duplicate name 'foo'.",
+     "line": 1,
+     "column": 20,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { set foo(value) {} foo() {} }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-dupe-class-members",
+     "fatal": false,
+     "message": "Duplicate name 'foo'.",
+     "line": 1,
+     "column": 29,
+     "endLine": 1,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { foo; foo; }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-dupe-class-members",
+     "fatal": false,
+     "message": "Duplicate name 'foo'.",
+     "line": 1,
+     "column": 16,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { foo; foo() {} }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-dupe-class-members",
+     "fatal": false,
+     "message": "Duplicate name 'foo'.",
+     "line": 1,
+     "column": 16,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { foo; get foo() {} set foo(v) {} }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-dupe-class-members",
+     "fatal": false,
+     "message": "Duplicate name 'foo'.",
+     "line": 1,
+     "column": 16,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/no-dupe-class-members",
+     "fatal": false,
+     "message": "Duplicate name 'foo'.",
+     "line": 1,
+     "column": 29,
+     "endLine": 1,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { 'foo'; foo() {} }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-dupe-class-members",
+     "fatal": false,
+     "message": "Duplicate name 'foo'.",
+     "line": 1,
+     "column": 18,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { static foo; static foo() {} }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-dupe-class-members",
+     "fatal": false,
+     "message": "Duplicate name 'foo'.",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

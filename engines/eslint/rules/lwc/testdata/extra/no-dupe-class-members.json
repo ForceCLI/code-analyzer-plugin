@@ -1,0 +1,370 @@
+{
+ "rule": "@lwc/lwc/no-dupe-class-members",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "class A { get #a() {} set #a(v) {} }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { static {} foo() {} static {} }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { foo() { class B { foo() {} } } bar() {} }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { [`a`]() {} a() {} [1]; 1() {} }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "class A { 1n() {} 1() {} 0x10() {} 16() {} 1.0() {} 1e21() {} \"1e+21\"() {} 0.0000001() {} \"1e-7\"() {} }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-dupe-class-members",
+     "fatal": false,
+     "message": "Duplicate name '1'.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/no-dupe-class-members",
+     "fatal": false,
+     "message": "Duplicate name '16'.",
+     "line": 1,
+     "column": 36,
+     "endLine": 1,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/no-dupe-class-members",
+     "fatal": false,
+     "message": "Duplicate name '1'.",
+     "line": 1,
+     "column": 44,
+     "endLine": 1,
+     "endColumn": 52,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/no-dupe-class-members",
+     "fatal": false,
+     "message": "Duplicate name '1e+21'.",
+     "line": 1,
+     "column": 63,
+     "endLine": 1,
+     "endColumn": 75,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/no-dupe-class-members",
+     "fatal": false,
+     "message": "Duplicate name '1e-7'.",
+     "line": 1,
+     "column": 91,
+     "endLine": 1,
+     "endColumn": 102,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { \"\\u0066oo\"() {} foo() {} null() {} \"null\"() {} __proto__() {} \"__proto__\"() {} }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-dupe-class-members",
+     "fatal": false,
+     "message": "Duplicate name 'foo'.",
+     "line": 1,
+     "column": 27,
+     "endLine": 1,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/no-dupe-class-members",
+     "fatal": false,
+     "message": "Duplicate name 'null'.",
+     "line": 1,
+     "column": 46,
+     "endLine": 1,
+     "endColumn": 57,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/no-dupe-class-members",
+     "fatal": false,
+     "message": "Duplicate name '__proto__'.",
+     "line": 1,
+     "column": 73,
+     "endLine": 1,
+     "endColumn": 89,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { static {} foo() {} static {} foo; }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-dupe-class-members",
+     "fatal": false,
+     "message": "Duplicate name 'foo'.",
+     "line": 1,
+     "column": 40,
+     "endLine": 1,
+     "endColumn": 44,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { @api foo; @api foo; @api get bar() {} @track bar; }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-dupe-class-members",
+     "fatal": false,
+     "message": "Duplicate name 'foo'.",
+     "line": 1,
+     "column": 21,
+     "endLine": 1,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/no-dupe-class-members",
+     "fatal": false,
+     "message": "Duplicate name 'bar'.",
+     "line": 1,
+     "column": 49,
+     "endLine": 1,
+     "endColumn": 60,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { foo() { class B { foo() {} foo; } } foo; }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-dupe-class-members",
+     "fatal": false,
+     "message": "Duplicate name 'foo'.",
+     "line": 1,
+     "column": 38,
+     "endLine": 1,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/no-dupe-class-members",
+     "fatal": false,
+     "message": "Duplicate name 'foo'.",
+     "line": 1,
+     "column": 47,
+     "endLine": 1,
+     "endColumn": 51,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A {\n  foo() {}\n  foo() {\n    return 1;\n  }\n}",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-dupe-class-members",
+     "fatal": false,
+     "message": "Duplicate name 'foo'.",
+     "line": 3,
+     "column": 3,
+     "endLine": 5,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { get foo() {} get foo() {} set foo(v) {} set foo(v) {} static set foo(v) {} static set foo(v) {} }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-dupe-class-members",
+     "fatal": false,
+     "message": "Duplicate name 'foo'.",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/no-dupe-class-members",
+     "fatal": false,
+     "message": "Duplicate name 'foo'.",
+     "line": 1,
+     "column": 51,
+     "endLine": 1,
+     "endColumn": 64,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/no-dupe-class-members",
+     "fatal": false,
+     "message": "Duplicate name 'foo'.",
+     "line": 1,
+     "column": 86,
+     "endLine": 1,
+     "endColumn": 106,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { #a; #b; }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-dupe-class-members",
+     "fatal": false,
+     "message": "Duplicate name ''.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { #a() {} get #b() {} set #c(v) {} static #d; static #e() {} }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-dupe-class-members",
+     "fatal": false,
+     "message": "Duplicate name ''.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/no-dupe-class-members",
+     "fatal": false,
+     "message": "Duplicate name ''.",
+     "line": 1,
+     "column": 31,
+     "endLine": 1,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/no-dupe-class-members",
+     "fatal": false,
+     "message": "Duplicate name ''.",
+     "line": 1,
+     "column": 55,
+     "endLine": 1,
+     "endColumn": 69,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { #a; \"\"() {} a; }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-dupe-class-members",
+     "fatal": false,
+     "message": "Duplicate name ''.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

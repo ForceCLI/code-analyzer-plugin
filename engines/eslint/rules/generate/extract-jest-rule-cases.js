@@ -48,13 +48,52 @@ const parserOptions = {
 	},
 };
 
+// The tests of no-deprecated-functions mock utils/detectJestVersion with
+// jest.mock and set the mock's result in beforeEach hooks of describe
+// blocks. detectMock stands for the mocked function; each run records
+// the implementation the hooks of its blocks give it, and the cases of
+// the run are linted with the installed plugin's detectJestVersion
+// replaced by that implementation. Each such case records the result as
+// detectedJestVersion (or detectJestVersionError).
+const detectModule = require(path.join(path.dirname(resolveInstalled('eslint-plugin-jest/package.json')), 'lib/rules/utils/detectJestVersion.js'));
+const realDetectJestVersion = detectModule.detectJestVersion;
+const detectMock = {
+	implementation: undefined,
+	mockReturnValue(value) {
+		this.implementation = () => value;
+	},
+	mockImplementation(fn) {
+		this.implementation = fn;
+	},
+};
+const hookFrames = [[]];
+const withFrame = (fn) => {
+	hookFrames.push([]);
+	try {
+		fn();
+	} finally {
+		hookFrames.pop();
+	}
+};
+if (globalThis.jest === undefined) {
+	globalThis.jest = {mock: () => {}};
+}
+if (globalThis.describe === undefined) {
+	globalThis.describe = (name, fn) => withFrame(fn);
+	globalThis.describe.each = (table) => (name, fn) => table.forEach((value) => withFrame(() => fn(value)));
+	globalThis.beforeEach = (fn) => hookFrames[hookFrames.length - 1].push(fn);
+	globalThis.it = () => {};
+}
+
 let runs = [];
 class FakeRuleTester {
 	constructor(config) {
 		this.config = config || {};
 	}
 	run(name, rule, tests) {
-		runs.push({config: this.config, valid: tests.valid || [], invalid: tests.invalid || []});
+		detectMock.implementation = undefined;
+		hookFrames.flat().forEach((hook) => hook());
+		runs.push({config: this.config, valid: tests.valid || [], invalid: tests.invalid || [], detectJestVersion: detectMock.implementation});
 	}
 }
 
@@ -81,6 +120,9 @@ const realLoad = Module._load;
 Module._load = function (request, parent, isMain) {
 	if (request === 'dedent') {
 		return dedent;
+	}
+	if (request === '../utils/detectJestVersion' && parent && parent.filename.startsWith(testsDir)) {
+		return {detectJestVersion: detectMock};
 	}
 	if (request === './test-utils') {
 		return {
@@ -130,6 +172,7 @@ for (const arg of ruleNames) {
 	const cases = [];
 	let skipped = 0;
 	for (const run of runs) {
+		detectModule.detectJestVersion = run.detectJestVersion || realDetectJestVersion;
 		const all = [...run.valid.map(c => ({c, valid: true})), ...run.invalid.map(c => ({c, valid: false}))];
 		for (const {c, valid} of all) {
 			const item = typeof c === 'string' ? {code: c} : c;
@@ -158,6 +201,15 @@ for (const arg of ruleNames) {
 			} catch (e) {
 				error = e.message.split('\n')[0];
 			}
+			let detectedJestVersion;
+			let detectJestVersionError;
+			if (run.detectJestVersion) {
+				try {
+					detectedJestVersion = run.detectJestVersion();
+				} catch (e) {
+					detectJestVersionError = e.message;
+				}
+			}
 			cases.push({
 				valid,
 				code: item.code,
@@ -165,6 +217,8 @@ for (const arg of ruleNames) {
 				parser: 'babel',
 				filename: item.filename,
 				settings: item.settings,
+				detectedJestVersion,
+				detectJestVersionError,
 				error,
 				messages: messages.map(m => ({
 					ruleId: m.ruleId,

@@ -1,0 +1,1606 @@
+{
+ "rule": "no-return-await",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "\nasync function foo() {\n\tawait bar(); return;\n}\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nasync function foo() {\n\tconst x = await bar(); return x;\n}\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nasync () => { return bar(); }\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nasync () => bar()\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nasync function foo() {\nif (a) {\n\t\tif (b) {\n\t\t\treturn bar();\n\t\t}\n\t}\n}\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nasync () => {\nif (a) {\n\t\tif (b) {\n\t\t\treturn bar();\n\t\t}\n\t}\n}\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nasync function foo() {\n\treturn (await bar() && a);\n}\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nasync function foo() {\n\treturn (await bar() || a);\n}\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nasync function foo() {\n\treturn (a && await baz() && b);\n}\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nasync function foo() {\n\treturn (await bar(), a);\n}\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nasync function foo() {\n\treturn (await baz(), await bar(), a);\n}\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nasync function foo() {\n\treturn (a, b, (await bar(), c));\n}\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nasync function foo() {\n\treturn (await bar() ? a : b);\n}\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nasync function foo() {\n\treturn ((a && await bar()) ? b : c);\n}\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nasync function foo() {\n\treturn (baz() ? (await bar(), a) : b);\n}\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nasync function foo() {\n\treturn (baz() ? (await bar() && a) : b);\n}\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nasync function foo() {\n\treturn (baz() ? a : (await bar(), b));\n}\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nasync function foo() {\n\treturn (baz() ? a : (await bar() && b));\n}\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nasync () => (await bar(), a)\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nasync () => (await bar() && a)\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nasync () => (await bar() || a)\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nasync () => (a && await bar() && b)\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nasync () => (await baz(), await bar(), a)\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nasync () => (a, b, (await bar(), c))\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nasync () => (await bar() ? a : b)\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nasync () => ((a && await bar()) ? b : c)\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nasync () => (baz() ? (await bar(), a) : b)\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nasync () => (baz() ? (await bar() && a) : b)\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nasync () => (baz() ? a : (await bar(), b))\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nasync () => (baz() ? a : (await bar() && b))\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n          async function foo() {\n            try {\n              return await bar();\n            } catch (e) {\n              baz();\n            }\n          }\n        ",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n          async function foo() {\n            try {\n              return await bar();\n            } finally {\n              baz();\n            }\n          }\n        ",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n          async function foo() {\n            try {}\n            catch (e) {\n              return await bar();\n            } finally {\n              baz();\n            }\n          }\n        ",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n          async function foo() {\n            try {\n              try {}\n              finally {\n                return await bar();\n              }\n            } finally {\n              baz();\n            }\n          }\n        ",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n          async function foo() {\n            try {\n              try {}\n              catch (e) {\n                return await bar();\n              }\n            } finally {\n              baz();\n            }\n          }\n        ",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n          async function foo() {\n            try {\n              return (a, await bar());\n            } catch (e) {\n              baz();\n            }\n          }\n        ",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n          async function foo() {\n            try {\n              return (qux() ? await bar() : b);\n            } catch (e) {\n              baz();\n            }\n          }\n        ",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n          async function foo() {\n            try {\n              return (a && await bar());\n            } catch (e) {\n              baz();\n            }\n          }\n        ",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\nasync function foo() {\n\treturn await bar();\n}\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-await",
+     "fatal": false,
+     "message": "Redundant use of `await` on a return value.",
+     "line": 3,
+     "column": 9,
+     "endLine": 3,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove redundant `await`.",
+       "fix": {
+        "range": [
+         32,
+         38
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function foo() {\n\treturn await(bar());\n}\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-await",
+     "fatal": false,
+     "message": "Redundant use of `await` on a return value.",
+     "line": 3,
+     "column": 9,
+     "endLine": 3,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove redundant `await`.",
+       "fix": {
+        "range": [
+         32,
+         37
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function foo() {\n\treturn (a, await bar());\n}\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-await",
+     "fatal": false,
+     "message": "Redundant use of `await` on a return value.",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove redundant `await`.",
+       "fix": {
+        "range": [
+         36,
+         42
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function foo() {\n\treturn (a, b, await bar());\n}\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-await",
+     "fatal": false,
+     "message": "Redundant use of `await` on a return value.",
+     "line": 3,
+     "column": 16,
+     "endLine": 3,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove redundant `await`.",
+       "fix": {
+        "range": [
+         39,
+         45
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function foo() {\n\treturn (a && await bar());\n}\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-await",
+     "fatal": false,
+     "message": "Redundant use of `await` on a return value.",
+     "line": 3,
+     "column": 15,
+     "endLine": 3,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove redundant `await`.",
+       "fix": {
+        "range": [
+         38,
+         44
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function foo() {\n\treturn (a && b && await bar());\n}\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-await",
+     "fatal": false,
+     "message": "Redundant use of `await` on a return value.",
+     "line": 3,
+     "column": 20,
+     "endLine": 3,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove redundant `await`.",
+       "fix": {
+        "range": [
+         43,
+         49
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function foo() {\n\treturn (a || await bar());\n}\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-await",
+     "fatal": false,
+     "message": "Redundant use of `await` on a return value.",
+     "line": 3,
+     "column": 15,
+     "endLine": 3,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove redundant `await`.",
+       "fix": {
+        "range": [
+         38,
+         44
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function foo() {\n\treturn (a, b, (c, d, await bar()));\n}\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-await",
+     "fatal": false,
+     "message": "Redundant use of `await` on a return value.",
+     "line": 3,
+     "column": 23,
+     "endLine": 3,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove redundant `await`.",
+       "fix": {
+        "range": [
+         46,
+         52
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function foo() {\n\treturn (a, b, (c && await bar()));\n}\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-await",
+     "fatal": false,
+     "message": "Redundant use of `await` on a return value.",
+     "line": 3,
+     "column": 22,
+     "endLine": 3,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove redundant `await`.",
+       "fix": {
+        "range": [
+         45,
+         51
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function foo() {\n\treturn (await baz(), b, await bar());\n}\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-await",
+     "fatal": false,
+     "message": "Redundant use of `await` on a return value.",
+     "line": 3,
+     "column": 26,
+     "endLine": 3,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove redundant `await`.",
+       "fix": {
+        "range": [
+         49,
+         55
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function foo() {\n\treturn (baz() ? await bar() : b);\n}\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-await",
+     "fatal": false,
+     "message": "Redundant use of `await` on a return value.",
+     "line": 3,
+     "column": 18,
+     "endLine": 3,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove redundant `await`.",
+       "fix": {
+        "range": [
+         41,
+         47
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function foo() {\n\treturn (baz() ? a : await bar());\n}\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-await",
+     "fatal": false,
+     "message": "Redundant use of `await` on a return value.",
+     "line": 3,
+     "column": 22,
+     "endLine": 3,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove redundant `await`.",
+       "fix": {
+        "range": [
+         45,
+         51
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function foo() {\n\treturn (baz() ? (a, await bar()) : b);\n}\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-await",
+     "fatal": false,
+     "message": "Redundant use of `await` on a return value.",
+     "line": 3,
+     "column": 22,
+     "endLine": 3,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove redundant `await`.",
+       "fix": {
+        "range": [
+         45,
+         51
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function foo() {\n\treturn (baz() ? a : (b, await bar()));\n}\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-await",
+     "fatal": false,
+     "message": "Redundant use of `await` on a return value.",
+     "line": 3,
+     "column": 26,
+     "endLine": 3,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove redundant `await`.",
+       "fix": {
+        "range": [
+         49,
+         55
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function foo() {\n\treturn (baz() ? (a && await bar()) : b);\n}\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-await",
+     "fatal": false,
+     "message": "Redundant use of `await` on a return value.",
+     "line": 3,
+     "column": 24,
+     "endLine": 3,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove redundant `await`.",
+       "fix": {
+        "range": [
+         47,
+         53
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function foo() {\n\treturn (baz() ? a : (b && await bar()));\n}\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-await",
+     "fatal": false,
+     "message": "Redundant use of `await` on a return value.",
+     "line": 3,
+     "column": 28,
+     "endLine": 3,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove redundant `await`.",
+       "fix": {
+        "range": [
+         51,
+         57
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync () => { return await bar(); }\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-await",
+     "fatal": false,
+     "message": "Redundant use of `await` on a return value.",
+     "line": 2,
+     "column": 22,
+     "endLine": 2,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove redundant `await`.",
+       "fix": {
+        "range": [
+         22,
+         28
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync () => await bar()\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-await",
+     "fatal": false,
+     "message": "Redundant use of `await` on a return value.",
+     "line": 2,
+     "column": 13,
+     "endLine": 2,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove redundant `await`.",
+       "fix": {
+        "range": [
+         13,
+         19
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync () => (a, b, await bar())\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-await",
+     "fatal": false,
+     "message": "Redundant use of `await` on a return value.",
+     "line": 2,
+     "column": 20,
+     "endLine": 2,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove redundant `await`.",
+       "fix": {
+        "range": [
+         20,
+         26
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync () => (a && await bar())\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-await",
+     "fatal": false,
+     "message": "Redundant use of `await` on a return value.",
+     "line": 2,
+     "column": 19,
+     "endLine": 2,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove redundant `await`.",
+       "fix": {
+        "range": [
+         19,
+         25
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync () => (baz() ? await bar() : b)\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-await",
+     "fatal": false,
+     "message": "Redundant use of `await` on a return value.",
+     "line": 2,
+     "column": 22,
+     "endLine": 2,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove redundant `await`.",
+       "fix": {
+        "range": [
+         22,
+         28
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync () => (baz() ? a : (b, await bar()))\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-await",
+     "fatal": false,
+     "message": "Redundant use of `await` on a return value.",
+     "line": 2,
+     "column": 30,
+     "endLine": 2,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove redundant `await`.",
+       "fix": {
+        "range": [
+         30,
+         36
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync () => (baz() ? a : (b && await bar()))\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-await",
+     "fatal": false,
+     "message": "Redundant use of `await` on a return value.",
+     "line": 2,
+     "column": 32,
+     "endLine": 2,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove redundant `await`.",
+       "fix": {
+        "range": [
+         32,
+         38
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function foo() {\nif (a) {\n\t\tif (b) {\n\t\t\treturn await bar();\n\t\t}\n\t}\n}\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-await",
+     "fatal": false,
+     "message": "Redundant use of `await` on a return value.",
+     "line": 5,
+     "column": 11,
+     "endLine": 5,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove redundant `await`.",
+       "fix": {
+        "range": [
+         54,
+         60
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync () => {\nif (a) {\n\t\tif (b) {\n\t\t\treturn await bar();\n\t\t}\n\t}\n}\n",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-await",
+     "fatal": false,
+     "message": "Redundant use of `await` on a return value.",
+     "line": 5,
+     "column": 11,
+     "endLine": 5,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove redundant `await`.",
+       "fix": {
+        "range": [
+         45,
+         51
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              async function foo() {\n                try {}\n                finally {\n                  return await bar();\n                }\n              }\n            ",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-await",
+     "fatal": false,
+     "message": "Redundant use of `await` on a return value.",
+     "line": 5,
+     "column": 26,
+     "endLine": 5,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove redundant `await`.",
+       "fix": {
+        "range": [
+         112,
+         118
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              async function foo() {\n                try {}\n                catch (e) {\n                  return await bar();\n                }\n              }\n            ",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-await",
+     "fatal": false,
+     "message": "Redundant use of `await` on a return value.",
+     "line": 5,
+     "column": 26,
+     "endLine": 5,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove redundant `await`.",
+       "fix": {
+        "range": [
+         114,
+         120
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              try {\n                async function foo() {\n                  return await bar();\n                }\n              } catch (e) {}\n            ",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-await",
+     "fatal": false,
+     "message": "Redundant use of `await` on a return value.",
+     "line": 4,
+     "column": 26,
+     "endLine": 4,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove redundant `await`.",
+       "fix": {
+        "range": [
+         85,
+         91
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              try {\n                async () => await bar();\n              } catch (e) {}\n            ",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-await",
+     "fatal": false,
+     "message": "Redundant use of `await` on a return value.",
+     "line": 3,
+     "column": 29,
+     "endLine": 3,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove redundant `await`.",
+       "fix": {
+        "range": [
+         49,
+         55
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              async function foo() {\n                try {}\n                catch (e) {\n                  try {}\n                  catch (e) {\n                    return await bar();\n                  }\n                }\n              }\n            ",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-await",
+     "fatal": false,
+     "message": "Redundant use of `await` on a return value.",
+     "line": 7,
+     "column": 28,
+     "endLine": 7,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove redundant `await`.",
+       "fix": {
+        "range": [
+         171,
+         177
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              async function foo() {\n                return await new Promise(resolve => {\n                  resolve(5);\n                });\n              }\n            ",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-await",
+     "fatal": false,
+     "message": "Redundant use of `await` on a return value.",
+     "line": 3,
+     "column": 24,
+     "endLine": 5,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove redundant `await`.",
+       "fix": {
+        "range": [
+         61,
+         67
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              async () => {\n                return await (\n                  foo()\n                )\n              };\n            ",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-await",
+     "fatal": false,
+     "message": "Redundant use of `await` on a return value.",
+     "line": 3,
+     "column": 24,
+     "endLine": 5,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove redundant `await`.",
+       "fix": {
+        "range": [
+         52,
+         58
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              async function foo() {\n                return await // Test\n                  5;\n              }\n            ",
+   "options": [],
+   "ecmaVersion": 2017,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-return-await",
+     "fatal": false,
+     "message": "Redundant use of `await` on a return value.",
+     "line": 3,
+     "column": 24,
+     "endLine": 4,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

@@ -147,6 +147,16 @@ function describeFix(fix) {
 	return fix ? {range: fix.range, text: fix.text} : null;
 }
 
+// recordedSettings writes the absolute path of <testdata folder> in
+// settings (the tests build some paths from process.cwd()) as
+// "<testdata>", which the Go tests replace with the folder's path.
+function recordedSettings(settings) {
+	if (settings === undefined) {
+		return undefined;
+	}
+	return JSON.parse(JSON.stringify(settings, (key, value) => (typeof value === 'string' && value.startsWith(testdataDir) ? '<testdata>' + value.slice(testdataDir.length) : value)));
+}
+
 function leftOut(item) {
 	if (item.parser || item.languageOptions?.parser) {
 		return true;
@@ -229,7 +239,7 @@ for (const arg of ruleNames) {
 				options: item.options || [],
 				parser: 'babel',
 				filename: path.relative(testdataDir, filename),
-				settings: item.settings,
+				settings: recordedSettings(item.settings),
 				error,
 				messages: messages.map(m => ({
 					ruleId: m.ruleId,

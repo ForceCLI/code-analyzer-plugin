@@ -128,4 +128,26 @@ module.exports = {
 			{code: "import getRecord, * as ns from 'lightning/uiRecordApi'; getRecord(); class A { @wire(getRecord) a; @wire() b; @foo(getRecord) c; } const x = <getRecord />;", options: [{adapters: [{module: 'lightning/uiRecordApi', identifier: 'default'}]}]},
 		],
 	},
+	'no-dupe-class-members': {
+		valid: [
+			'class A { get #a() {} set #a(v) {} }',
+			'class A { static {} foo() {} static {} }',
+			'class A { foo() { class B { foo() {} } } bar() {} }',
+			'class A { [`a`]() {} a() {} [1]; 1() {} }',
+		],
+		invalid: [
+			'class A { 1n() {} 1() {} 0x10() {} 16() {} 1.0() {} 1e21() {} "1e+21"() {} 0.0000001() {} "1e-7"() {} }',
+			'class A { "\\u0066oo"() {} foo() {} null() {} "null"() {} __proto__() {} "__proto__"() {} }',
+			'class A { static {} foo() {} static {} foo; }',
+			'class A { @api foo; @api foo; @api get bar() {} @track bar; }',
+			'class A { foo() { class B { foo() {} foo; } } foo; }',
+			'class A {\n  foo() {}\n  foo() {\n    return 1;\n  }\n}',
+			'class A { get foo() {} get foo() {} set foo(v) {} set foo(v) {} static set foo(v) {} static set foo(v) {} }',
+			// Upstream names every private member '', so members with
+			// different private names are reported as duplicates.
+			'class A { #a; #b; }',
+			'class A { #a() {} get #b() {} set #c(v) {} static #d; static #e() {} }',
+			'class A { #a; ""() {} a; }',
+		],
+	},
 };

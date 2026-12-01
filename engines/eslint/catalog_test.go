@@ -62,6 +62,18 @@ func TestCatalog_counts_rules_by_rule_set(t *testing.T) {
 	}
 }
 
+func TestCatalog_rules_all_have_a_go_implementation(t *testing.T) {
+	var unported []string
+	for _, info := range Catalog() {
+		if !isPorted(info.Name) {
+			unported = append(unported, info.Name)
+		}
+	}
+	if len(unported) > 0 {
+		t.Errorf("rules without a Go implementation: %v", unported)
+	}
+}
+
 func TestCatalog_records_rule_metadata(t *testing.T) {
 	info, ok := LookupRule("no-unused-vars")
 	if !ok {

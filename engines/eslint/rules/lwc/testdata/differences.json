@@ -136,5 +136,26 @@
   "code": "class Foo { @wire(graphql) foo({...rest}) {} }",
   "difference": "a rest element in the callback's object pattern: upstream reads value.name of the rest element and throws; the port skips it",
   "messages": []
+ },
+ {
+  "file": "testdata/extra/no-dupe-class-members.json",
+  "code": "class A { #a; #b; }",
+  "difference": "private names: upstream's getName returns the empty string for a PrivateIdentifier key, so members with different private names, and a member named \"\", are reported as duplicates; the port keeps private names apart",
+  "bug": true,
+  "messages": []
+ },
+ {
+  "file": "testdata/extra/no-dupe-class-members.json",
+  "code": "class A { #a() {} get #b() {} set #c(v) {} static #d; static #e() {} }",
+  "difference": "private names: upstream's getName returns the empty string for a PrivateIdentifier key, so members with different private names, and a member named \"\", are reported as duplicates; the port keeps private names apart",
+  "bug": true,
+  "messages": []
+ },
+ {
+  "file": "testdata/extra/no-dupe-class-members.json",
+  "code": "class A { #a; \"\"() {} a; }",
+  "difference": "private names: upstream's getName returns the empty string for a PrivateIdentifier key, so members with different private names, and a member named \"\", are reported as duplicates; the port keeps private names apart",
+  "bug": true,
+  "messages": []
  }
 ]

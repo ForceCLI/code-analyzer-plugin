@@ -14,7 +14,7 @@ type CreateFunc = func(*linter.RuleContext) linter.Listeners
 // Rules maps the names of the ported rules to their create functions.
 var Rules = func() map[string]CreateFunc {
 	all := map[string]CreateFunc{}
-	for _, group := range []map[string]CreateFunc{coreRules, regexRules, codePathRules, variableRules, eslintUtilsRules, styleRules} {
+	for _, group := range []map[string]CreateFunc{coreRules, regexRules, codePathRules, variableRules, eslintUtilsRules, styleRules, deprecatedRules} {
 		for name, create := range group {
 			all[name] = create
 		}

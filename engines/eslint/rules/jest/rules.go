@@ -1,6 +1,7 @@
 // Package jest ports the rules of eslint-plugin-jest 29.16.0 that code
-// analyzer's LWC configuration turns on, with the plugin's
-// parseJestFnCall, which recognizes calls of jest's functions (describe,
+// analyzer's LWC configuration names (it turns off
+// no-deprecated-functions, which runs when a user configuration turns it
+// on), with the plugin's parseJestFnCall, which recognizes calls of jest's functions (describe,
 // test, expect and the others) that are globals, aliases of globals
 // (settings.jest.globalAliases) or imports from @jest/globals
 // (settings.jest.globalPackage). Messages come from the catalog.
@@ -21,6 +22,7 @@ var Rules = map[string]func(*linter.RuleContext) linter.Listeners{
 	"jest/expect-expect":                 expectExpect,
 	"jest/no-alias-methods":              noAliasMethods,
 	"jest/no-commented-out-tests":        noCommentedOutTests,
+	"jest/no-deprecated-functions":       noDeprecatedFunctions,
 	"jest/no-conditional-expect":         noConditionalExpect,
 	"jest/no-disabled-tests":             noDisabledTests,
 	"jest/no-done-callback":              noDoneCallback,

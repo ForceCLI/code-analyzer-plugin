@@ -43,7 +43,7 @@ ESLint itself, in `linter/`:
 | esquery 1.7.0 | `linter/esquery/` | Ported: grammar and matcher, `match` |
 | `lib/rules/utils/ast-utils.js` | `rules/astutils/astutils.go`, `rules/astutils/ast_utils.go` | Ported, except `canTokensBeAdjacent` tokenizes code fragments with skyfire's parser (inside parentheses) and a scanner of words, private names and punctuators for fragments that do not parse, in place of `espree.tokenize` |
 | `lib/rules/utils/fix-tracker.js`, `regular-expressions.js`, `char-source.js`, `unicode/` | `rules/astutils/fix_tracker.go`, `rules/astutils/regex_utils.go` | Ported; `isCombiningCharacter` uses Go's Unicode tables in place of Node's `\p{M}` |
-| `lib/rules/<rule>.js` of the 199 `eslint` plugin rules that upstream describes | `rules/js/` | Ported; see `rules/js/CHECKLIST.md` |
+| `lib/rules/<rule>.js` of the 199 `eslint` plugin rules that upstream describes, and of the 7 deprecated rules of the catalog | `rules/js/` | Ported; see `rules/js/CHECKLIST.md` |
 | `@eslint-community/regexpp` 4.12.2 | `rules/astutils/regexpp/` | Ported: parser, validator with regexpp's messages, visitor |
 | `@eslint-community/eslint-utils` 4.10.1 | `rules/astutils/eslint_utils*.go` | Ported: `findVariable`, `getInnermostScope`, `getPropertyName`, `getStaticValue`, `getStringIfConstant`, `hasSideEffect`, `isParenthesized`, `ReferenceTracker`. `getStaticValue` evaluates `RegExp()` and `new RegExp()` (the pattern validated with `engines/regex/jsregex`), and does not evaluate the other `new` expressions, `Date`, `Map`, `Set`, `Symbol.for`, array methods that take a callback, `Math.random` and getters other than upstream's allowed `RegExp` getters (listed in `eslint_utils_static.go`); for these it gives no value. `PatternMatcher` is not ported |
 | esutils 2.0.3 `keyword.js` (`isIdentifierES5`, `isIdentifierES6`), `ast.js` (`trailingStatement`) | `rules/js/func_name_matching.go`, `rules/astutils/ast_utils.go` | Ported; identifier characters come from Go's Unicode tables |
@@ -212,9 +212,10 @@ describe (`core_rules.go`, with `conf/replacements.json`); a rule that is
 on and belongs to a base plugin but is not in the catalog is rejected,
 since the port neither knows whether upstream's plugin has it nor has its
 metadata, and so are options for a deprecated core rule outside the
-catalog, whose schema the port does not have. Rules the user's file
-turns on that have no Go implementation are described and selected as
-other rules that are not ported (`RulesNotPorted`). The user's options
+catalog, whose schema the port does not have. Every rule of the catalog
+has a Go implementation, so the rules the user's file turns on are
+described, as upstream describes them (not the deprecated ones), and run
+when selected. The user's options
 are validated for every rule that is on, as the base configuration's are
 for the rules that run; settings are merged into the base settings, the
 user's globals are added to the base globals, and the linter options
@@ -385,7 +386,14 @@ rules of the `lwc` rule mappings (`rules/lwc`, `rules/lwcplatform`,
 rules of the `react` and `react-jsx-a11y` rule mappings are ported too
 (`rules/REACT_CHECKLIST.md`, React Configuration Rules below), and the 14
 rules of the `slds-html` and `slds-css` rule mappings (`rules/slds`,
-`rules/SLDS_CHECKLIST.md`, SLDS Configuration Rules below). Their metadata
+`rules/SLDS_CHECKLIST.md`, SLDS Configuration Rules below). The 17 rules
+of the catalog that upstream does not describe are ported as well: 7
+deprecated core rules (`rules/js`, group `deprecated`), 4 rules of the
+LWC plugins, `import/no-unresolved` and `jest/no-deprecated-functions`
+(`rules/LWC_CHECKLIST.md`), and 2 jsx-a11y and 2 react rules
+(`rules/REACT_CHECKLIST.md`). So every rule of the catalog has a Go
+implementation, and `RulesNotPorted` can only name a rule outside the
+catalog that a caller of `RunRules` passes. Their metadata
 (messages, default options, `fixable`, `hasSuggestions`) comes from the
 catalog (`LinterRule`).
 
@@ -487,7 +495,8 @@ upstream's exception does.
   each branch. `no-inline-disable` matches its `whitelist` option with
   minimatch 9's semantics, where the plugin uses minimatch 5 (they differ
   for POSIX classes and for `.` and `..`); the base configuration sets no
-  whitelist.
+  whitelist. `valid-offline-wire` matches its `adapters` and
+  `ignoredadapters` patterns the same way.
 - `@salesforce/lightning` 2.0.0 (`rules/lightning`).
 - eslint-plugin-import 2.32.0 (`rules/importplugin`): `ExportMap` and its
   builder, eslint-module-utils 2.14.0's `resolve` and `ignore`, and
@@ -503,11 +512,32 @@ upstream's exception does.
   `esModuleInterop` comes from the `tsconfig.json` found from the working
   directory, as upstream's tsconfig-paths lookup does, with `extends`
   followed for relative paths and packages. The module doc comments that
-  upstream parses with doctrine are not read; none of the four rules uses
-  them.
+  upstream parses with doctrine are not read; none of the five rules uses
+  them. `no-unresolved` reads the legacy `import/resolve` setting too, and
+  its `caseSensitive` and `caseSensitiveStrict` options port
+  `fileExistsWithCaseSync`; `CASE_SENSITIVE_FS` is probed with the port's
+  executable path where upstream probes eslint-module-utils' own file. Not
+  ported: resolvers other than `node` (webpack, typescript, a resolver
+  package or a path to a resolver module), which upstream loads as
+  JavaScript modules; the port reports `Resolve error: unable to load
+  resolver "<name>".` for them, which equals upstream only when the
+  resolver is not installed. The keys of an `import/resolver` object are
+  tried in sorted order, where upstream tries them in the object's order.
+  The lifetime of upstream's resolution cache (`import/cache`) is not
+  ported.
 - eslint-plugin-jest 29.16.0 (`rules/jest`): `parseJestFnCall` and the
-  helpers the 18 rules use, with the `jest.globalAliases` and
-  `jest.globalPackage` settings. Regular expressions from options
+  helpers the 19 rules use, with the `jest.globalAliases` and
+  `jest.globalPackage` settings. `no-deprecated-functions` takes the Jest
+  version from `settings.jest.version` (a number, or a string whose major
+  version `parseInt` reads; another value throws upstream's TypeError).
+  Without it, upstream's `detectJestVersion` resolves `jest/package.json`
+  from the plugin's folder, where code analyzer does not install jest, so
+  the rule throws `Unable to detect Jest version` (the reason the base
+  configuration turns it off); the port gives the same error. The port has
+  no plugin folder: it searches the `node_modules` folders of its
+  executable's folder and its ancestors, then `NODE_PATH`,
+  `~/.node_modules` and `~/.node_libraries`; it does not search Node's
+  `<prefix>/lib/node` and does not read the package's `exports`. Regular expressions from options
   (`assertFunctionNames`, `mustMatch`, `mustNotMatch`, `disallowedWords`)
   and `import/ignore` are compiled with regexp2's ECMAScript mode.
 
@@ -812,11 +842,23 @@ not give.
 
 ### Remaining Work
 
-- [ ] The 17 rules of the catalog that upstream does not describe
+- [x] The 17 rules of the catalog that upstream does not describe
       (deprecated, or turned off by every configuration; a user
-      configuration file can turn them on); the 540 rules that upstream
-      describes are ported, the 61 typed typescript-eslint rules among
-      them
+      configuration file can turn them on) are ported, so all 557 rules of
+      the catalog are: the 7 deprecated core rules in `rules/js`, the 4
+      LWC plugin rules in `rules/lwc` and `rules/lwcplatform`,
+      `import/no-unresolved` and `jest/no-deprecated-functions` in
+      `rules/importplugin` and `rules/jest`, and the 2 jsx-a11y and 2
+      react rules in `rules/jsxa11y` and `rules/reactjsx`, each tested
+      with the recorded cases of upstream's tests or with cases recorded
+      from the installed plugins (see the checklists). The 8 that are not
+      deprecated, turned on by a user configuration file, give the same 53
+      violations as sf, fixes included (case `undescribed_default` of
+      `testdata/userFlatConfigs/sf_results.json`); upstream does not
+      describe the 9 deprecated ones, so only a caller of `RunRules` can
+      select them. What `import/no-unresolved` and
+      `jest/no-deprecated-functions` do not port is under LWC
+      Configuration Rules
 - [ ] skyfire ignores ecmaVersion, so 13 recorded cases of the `eslint`
       plugin rules are skipped (`rules/js/*_rules_test.go`): it rejects
       `function f(a = 0) { 'use strict' }`, which espree accepts with
@@ -842,7 +884,16 @@ not give.
       they appear at another place among the progress lines
 - [ ] A directive comment that names a rule of a loaded plugin that is not
       in the catalog gives a "Definition for rule ... was not found"
-      debug message that upstream does not give
+      debug message that upstream does not give. A directive comment that
+      names a rule of the catalog whose plugin no configuration element of
+      the file has (`import/no-unresolved` in a `.jsx` file, which the LWC
+      elements do not apply to) gives that message as upstream does: the
+      linter looks the rule up in the plugins of the file's merged
+      configuration (`fileConfig` in `run.go`), where it used to look it
+      up in the whole catalog and ran the rule. A directive comment that
+      turns on a catalog rule of a plugin the file has runs the rule when
+      it is selected and is ignored when it is not, as upstream's rule
+      filter does
 - [x] TypeScript scope analysis takes `lib`, `jsxPragma` and
       `jsxFragmentName` from the compiler options of the file's tsconfig
       when the parser options leave them unset, as @typescript-eslint/parser
@@ -880,7 +931,8 @@ It holds:
   `jsx-runtime`, the two react-hooks rules and jsx-a11y `strict`;
 - `rules`: the 557 rules those configurations name. 540 of them are in
   upstream's rule mappings and are the rules upstream describes; the other
-  17 are deprecated or turned off by every configuration. Each rule has
+  17 are deprecated or turned off by every configuration. All 557 are
+  ported (`TestCatalog_rules_all_have_a_go_implementation`). Each rule has
   its rule mapping (severity, tags, mapping file), `meta.type`,
   `meta.docs.description` and `url`, `deprecated`, `fixable`,
   `hasSuggestions`, `docs.requiresTypeChecking`, `messages`, `schema`,
@@ -1091,7 +1143,8 @@ with the installed packages and recording each call and its result
   which 18344 pass and 23 are skipped (see Remaining Work); 2981 cases
   that use another parser (mostly `@typescript-eslint/parser`) are not
   recorded. For the 62 Recommended rules: 5274 of 5274 pass, 42 use
-  another parser.
+  another parser. For the 7 deprecated core rules of the catalog: 289 of
+  289 pass; none use another parser.
 - regexpp 4.12.2: 1969 patterns, flags and literals parsed and validated
   by the installed regexpp (`rules/astutils/regexpp/testdata/cases.json`).
 - eslint-utils 4.10.1 `getStaticValue` and `getStringIfConstant`: 251
@@ -2429,6 +2482,10 @@ of the rule's package). Source locations are in the installed packages.
 | `@lwc/lwc/no-unknown-wire-adapters` | an adapter that is a configured global (`@wire(window)`) | `lib/rules/no-unknown-wire-adapters.js:94` reads the parent of the global's declaration, which it does not have | reports the adapter as not a known adapter |
 | `@lwc/lwc-platform/no-deprecated-module-import` | an options object without `deprecated`, which the schema allows (it spells `required` as `require`) | `lib/rules/no-deprecated-module-import.js:27`, `:34` call `deprecated.some` | uses an empty list |
 | `@lwc/lwc-platform/valid-dynamic-import-hint` | a hint key that names an `Object.prototype` property (`"toString"`) | `lib/rules/valid-dynamic-import-hint.js:11` calls `includes` on the property | treats the key as unknown (`invalidKeyOrValue`) |
+| `@lwc/lwc-platform/no-dynamic-import-relative-path-string` | an import source that is a literal other than a string (`import(1)`, `import(null)`, `import(true)`, `import(/a/)`, `import(1n)`) | `lib/rules/no-dynamic-import-relative-path-string.js:21` passes `source.value` to `isRelativeImport`, which calls `startsWith` on it (`lib/util/utils.js:9`) | reports only strings that start with `./` or `../` |
+| `@lwc/lwc-platform/valid-offline-wire` | the rule without options, which the schema allows; the plugin's `recommended` configuration turns it on this way, which is why upstream's base configuration turns it off | `lib/rules/valid-offline-wire.js:91` and `:99` set the adapter lists to `null`; `:145` and `:159` call `some` on them for every `@wire` | uses empty lists and reports the adapter (`notSupportedAdapters`) |
+| `@lwc/lwc-platform/valid-offline-wire` | options, and an adapter that no import declares (`@wire(getFoo)`, `@wire(api.getRecord)`) | `lib/rules/valid-offline-wire.js:147` and `:161` pass the undefined module name to minimatch 5.1.9's `match`, which calls `split` on it (`minimatch.js:954`) | an undefined module name matches no pattern; reports `notSupportedAdapters` |
+| `@lwc/lwc-platform/valid-offline-wire` | a hole in an array of the wire configuration (`{ fields: [, 'a'] }`) | `lib/rules/valid-offline-wire.js:237` passes each element to the value check, and `:208` reads `type` of the `null` element | treats the hole as a value it can analyze |
 | `import/named` with `commonjs` | `const { a } = require()` | `lib/rules/named.js:98` reads the first argument's value before it checks the arguments | ignores the call |
 | `import/namespace` | destructuring a namespace member that its module re-exports from a module that does not export it | `lib/rules/namespace.js:198` reads `.namespace` of the undefined export | stops at that member without a report, as the rule's `MemberExpression` listener does when the export does not resolve; `import/named` reports the missing name in the re-exporting module |
 | `import/default`, `import/export`, `import/named`, `import/namespace` | a cycle of `export *` modules | `lib/exportMap/index.js:56`, `:100`, `:137`, `:159`, `:179` recurse without a visited check and exceed the call stack (`RangeError`) | a module that the lookup is already visiting contributes nothing; a module reached twice without a cycle still counts twice. When `import/export` lists the names of an `export *` module, the linted module counts as visited, so its own exports do not come back through the cycle as conflicts |
@@ -2453,7 +2510,8 @@ of the rule's package). Source locations are in the installed packages.
 | `react-hooks/exhaustive-deps` | a private member in a dependency of the effect (`a.#b` in the callback) | `cjs/eslint-plugin-react-hooks.development.js:1337` (`analyzePropertyChain`) throws `Unsupported node type: PrivateIdentifier` | ends the dependency path at the member's object, as at a computed member |
 | `jsx-a11y/alt-text` | an entry of the `elements` option other than `img`, `object`, `area` and `input[type="image"]`, which the schema allows | `lib/rules/alt-text.js:213` calls the missing `ruleByElement[DOMElement]` | checks nothing for that element |
 | `jsx-a11y/autocomplete-valid` | an `<input>` whose `type` has a literal value that is not a string (`type={1}`) | axe-core 4.12.1 `axe.js:20575` calls `toLowerCase` on the type | converts the value to a string |
-| `jsx-a11y/click-events-have-key-events`, `heading-has-content`, `img-redundant-alt`, `interactive-supports-focus`, `no-static-element-interactions` | an `<input>` whose `type` has a literal value that is not a string | `lib/util/isHiddenFromScreenReader.js:18` calls `toUpperCase` on it | treats the input as not hidden |
+| `jsx-a11y/click-events-have-key-events`, `control-has-associated-label`, `heading-has-content`, `img-redundant-alt`, `interactive-supports-focus`, `no-static-element-interactions` | an `<input>` whose `type` has a literal value that is not a string | `lib/util/isHiddenFromScreenReader.js:18` calls `toUpperCase` on it | treats the input as not hidden |
+| `jsx-a11y/label-has-for` | option `allowChildren`, with a child `<input>` of the label whose `type` has a literal value that is not a string | `lib/util/hasAccessibleChild.js:19` calls `isHiddenFromScreenReader`, whose line 18 calls `toUpperCase` on the type | treats the input as not hidden |
 | `jsx-a11y/media-has-caption` | a `<track>` whose `kind` has a literal value that is not a string | `lib/rules/media-has-caption.js:84` calls `toLowerCase` on it | treats it as not `captions` |
 | `jsx-a11y/no-redundant-roles`, `role-supports-aria-props` | a `<menu>` whose `type` has a literal value that is not a string | `lib/util/implicitRoles/menu.js:15` calls `toUpperCase` on it | gives no implicit role |
 | `jsx-a11y/no-redundant-roles`, `role-supports-aria-props` | an `<img>` whose `src` has a literal value that is neither a string nor an array (`src={1}`) | `lib/util/implicitRoles/img.js:26` calls `includes` on it | treats the value as not containing `.svg` |
@@ -2479,6 +2537,22 @@ installed `@salesforce-ux/eslint-plugin-slds` 1.2.1 (`build/`).
 | `lwc-token-to-slds-hook`, `no-slds-namespace-for-custom-hooks` | a token on a later line of a declaration value | `rules/v9/lwc-token-to-slds-hook.js:155`, `rules/v9/no-slds-namespace-for-custom-hooks.js:88` add the column of the value's start to the token's column on every line | gives the token's column on its line |
 | `no-hardcoded-values-slds2` | a value of a declaration whose value ends on a later line (a last declaration without a semicolon before the line break), or a value on a later line of the declaration value | `utils/hardcoded-shared-utils.js:78` (`handleShorthandAutoFix`) puts the start on the value's first line and the end on the value's last line, with columns counted from the value's start | gives the line and column of the start and end of the reported value |
 
+Where an upstream rule of the LWC configuration reports a wrong result or
+fix because of a bug in the rule, the port reports what the rule intends
+as well. Each row has a case marked `"bug": true` in
+`rules/lwc/testdata/differences.json`,
+`rules/lwcplatform/testdata/differences.json` or
+`rules/jest/testdata/differences.json` that records upstream's result and
+checks the port's. Source locations are in the installed
+`@lwc/eslint-plugin-lwc` 3.5.0, `@lwc/eslint-plugin-lwc-platform` 6.3.0
+and eslint-plugin-jest 29.16.0.
+
+| Rule | Trigger | Upstream cause | Port behavior |
+|---|---|---|---|
+| `@lwc/lwc/no-dupe-class-members` | class members with different private names (`#a; #b;`), or a private member and a member named `""` | `lib/rules/no-dupe-class-members.js:58` (`getName`) returns `''` for every key that is neither an identifier nor a literal, so all private members get the same name and are reported as duplicates | keeps private names apart from each other and from other names; no report |
+| `@lwc/lwc-platform/valid-offline-wire` | a `@wire` decorator whose configuration fails a check after an earlier decorator of the file failed one | `lib/rules/valid-offline-wire.js:82` and `:83` keep `propertyErrorMessageId` and `propertyValue` for the whole file and set them only on some failures, so a `'$missing'` parameter is reported with the earlier message (`notALiteralProperty`, `notAValidGetterFunction`), and a value it cannot analyze with the earlier value | starts each decorator with `notAPublicProperty` and an empty value, which is upstream's result when the decorator is the first of the file |
+| `jest/no-deprecated-functions` | a template literal as the computed property of the call (``jest[`resetModuleRegistry`]()``) | `lib/rules/no-deprecated-functions.js:72` quotes the replacement only when the property is a `Literal`, so the fix writes `jest[resetModules]`, a reference to a variable | writes the replacement as a template literal: ``jest[`resetModules`]`` |
+
 ## Differences From Upstream
 
 - User flat configuration files are evaluated without running them; a
@@ -2488,7 +2562,7 @@ installed `@salesforce-ux/eslint-plugin-slds` 1.2.1 (`build/`).
 - Errors that ESLint throws are reproduced without the stack trace and the
   dump of the ESLint options.
 - Only ported rules run (see Running Rules).
-- The SLDS rules do not reproduce the upstream bugs above.
+- The SLDS and LWC rules do not reproduce the upstream bugs above.
 - Parsing error messages are skyfire's, which follow esbuild's wording,
   not those of espree, Babel or typescript-estree: `Unterminated string
   literal` where Babel gives `Unterminated string constant. (2:4)`. Code

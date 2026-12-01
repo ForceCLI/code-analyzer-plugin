@@ -25,5 +25,259 @@
     "suggestions": []
    }
   ]
+ },
+ {
+  "file": "testdata/no-dynamic-import-relative-path-string.json",
+  "code": "import(1);",
+  "difference": "a Literal source whose value is not a string: upstream calls startsWith on the value and throws; the port reports only string values that start with ./ or ../",
+  "messages": []
+ },
+ {
+  "file": "testdata/no-dynamic-import-relative-path-string.json",
+  "code": "import(null);",
+  "difference": "a Literal source whose value is not a string: upstream calls startsWith on the value and throws; the port reports only string values that start with ./ or ../",
+  "messages": []
+ },
+ {
+  "file": "testdata/no-dynamic-import-relative-path-string.json",
+  "code": "import(true);",
+  "difference": "a Literal source whose value is not a string: upstream calls startsWith on the value and throws; the port reports only string values that start with ./ or ../",
+  "messages": []
+ },
+ {
+  "file": "testdata/no-dynamic-import-relative-path-string.json",
+  "code": "import(/a/);",
+  "difference": "a Literal source whose value is not a string: upstream calls startsWith on the value and throws; the port reports only string values that start with ./ or ../",
+  "messages": []
+ },
+ {
+  "file": "testdata/no-dynamic-import-relative-path-string.json",
+  "code": "import(1n);",
+  "difference": "a Literal source whose value is not a string: upstream calls startsWith on the value and throws; the port reports only string values that start with ./ or ../",
+  "messages": []
+ },
+ {
+  "file": "testdata/valid-offline-wire.json",
+  "code": "import { LightningElement, api, wire } from 'lwc';\nimport { getRecord } from 'lightning/uiRecordApi';\nclass A { @wire(getRecord, { a: someVar }) a; @wire(getRecord, { b: '$missing' }) b; }",
+  "difference": "the message and value of an earlier @wire decorator's failed parameter: upstream keeps propertyErrorMessageId and propertyValue across the decorators of a file; the port starts each decorator with notAPublicProperty and an empty value",
+  "bug": true,
+  "messages": [
+   {
+    "ruleId": "@lwc/lwc-platform/valid-offline-wire",
+    "fatal": false,
+    "message": "Not supported offline as one of the wire parameters someVar, is not a literal value. See https://sfdc.co/OfflineRules",
+    "line": 3,
+    "column": 11,
+    "endLine": 3,
+    "endColumn": 43,
+    "fix": null,
+    "suggestions": []
+   },
+   {
+    "ruleId": "@lwc/lwc-platform/valid-offline-wire",
+    "fatal": false,
+    "message": "Not supported offline as one of the wire parameters $missing, is not a public property. See https://sfdc.co/OfflineRules",
+    "line": 3,
+    "column": 47,
+    "endLine": 3,
+    "endColumn": 82,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "testdata/valid-offline-wire.json",
+  "code": "import { LightningElement, api, wire } from 'lwc';\nimport { getRecord } from 'lightning/uiRecordApi';\nclass A { @wire(getRecord, { a: someVar }) a; @wire(getRecord, { b: this.x }) b; }",
+  "difference": "the message and value of an earlier @wire decorator's failed parameter: upstream keeps propertyErrorMessageId and propertyValue across the decorators of a file; the port starts each decorator with notAPublicProperty and an empty value",
+  "bug": true,
+  "messages": [
+   {
+    "ruleId": "@lwc/lwc-platform/valid-offline-wire",
+    "fatal": false,
+    "message": "Not supported offline as one of the wire parameters someVar, is not a literal value. See https://sfdc.co/OfflineRules",
+    "line": 3,
+    "column": 11,
+    "endLine": 3,
+    "endColumn": 43,
+    "fix": null,
+    "suggestions": []
+   },
+   {
+    "ruleId": "@lwc/lwc-platform/valid-offline-wire",
+    "fatal": false,
+    "message": "Not supported offline as one of the wire parameters , is not a public property. See https://sfdc.co/OfflineRules",
+    "line": 3,
+    "column": 47,
+    "endLine": 3,
+    "endColumn": 78,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "testdata/valid-offline-wire.json",
+  "code": "import { LightningElement, api, wire } from 'lwc';\nimport { getRecord } from 'lightning/uiRecordApi';\nclass A { get id() { return x; } @wire(getRecord, { a: '$id' }) a; @wire(getRecord, { b: '$missing' }) b; }",
+  "difference": "the message and value of an earlier @wire decorator's failed parameter: upstream keeps propertyErrorMessageId and propertyValue across the decorators of a file; the port starts each decorator with notAPublicProperty and an empty value",
+  "bug": true,
+  "messages": [
+   {
+    "ruleId": "@lwc/lwc-platform/valid-offline-wire",
+    "fatal": false,
+    "message": "Not supported offline as one of the wire parameters $id, is not a getter function that returns a literal value. See https://sfdc.co/OfflineRules",
+    "line": 3,
+    "column": 34,
+    "endLine": 3,
+    "endColumn": 64,
+    "fix": null,
+    "suggestions": []
+   },
+   {
+    "ruleId": "@lwc/lwc-platform/valid-offline-wire",
+    "fatal": false,
+    "message": "Not supported offline as one of the wire parameters $missing, is not a public property. See https://sfdc.co/OfflineRules",
+    "line": 3,
+    "column": 68,
+    "endLine": 3,
+    "endColumn": 103,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "testdata/valid-offline-wire.json",
+  "code": "import { getRecord } from 'lightning/uiRecordApi';\nclass A { @wire(getRecord, { recordId: '$recordId' }) a; }",
+  "difference": "the rule without options, which the schema allows: upstream calls some on the null lists of adapters and throws; the port uses empty lists",
+  "messages": [
+   {
+    "ruleId": "@lwc/lwc-platform/valid-offline-wire",
+    "fatal": false,
+    "message": "The wire adapter getRecord, is not supported offline. See https://sfdc.co/OfflineRules",
+    "line": 2,
+    "column": 11,
+    "endLine": 2,
+    "endColumn": 54,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "testdata/valid-offline-wire.json",
+  "code": "class A { @wire(getFoo) a; }",
+  "difference": "the rule without options, which the schema allows: upstream calls some on the null lists of adapters and throws; the port uses empty lists",
+  "messages": [
+   {
+    "ruleId": "@lwc/lwc-platform/valid-offline-wire",
+    "fatal": false,
+    "message": "The wire adapter getFoo, is not supported offline. See https://sfdc.co/OfflineRules",
+    "line": 1,
+    "column": 11,
+    "endLine": 1,
+    "endColumn": 24,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "testdata/valid-offline-wire.json",
+  "code": "import { LightningElement, api, wire } from 'lwc';\nimport { getRecord } from 'lightning/uiRecordApi';\nclass A { @wire(getFoo) a; }",
+  "options": [
+   {
+    "adapters": [
+     {
+      "module": "lightning/uiRecordApi",
+      "identifier": "getRecord"
+     },
+     {
+      "module": "lightning/uiGraphQLApi",
+      "identifier": "graphql"
+     },
+     {
+      "module": "lightning/uiGraphQLApi",
+      "identifier": "gql"
+     },
+     {
+      "module": "lightning/ui*Api",
+      "identifier": "get{ObjectInfo,PicklistValues}"
+     }
+    ],
+    "ignoredadapters": [
+     {
+      "module": "c/ignored",
+      "identifier": "*"
+     }
+    ]
+   }
+  ],
+  "difference": "an adapter that is not imported: upstream passes the undefined module to minimatch's match, which throws; the port matches no pattern and reports the adapter",
+  "messages": [
+   {
+    "ruleId": "@lwc/lwc-platform/valid-offline-wire",
+    "fatal": false,
+    "message": "The wire adapter getFoo, is not supported offline. See https://sfdc.co/OfflineRules",
+    "line": 3,
+    "column": 11,
+    "endLine": 3,
+    "endColumn": 24,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "testdata/valid-offline-wire.json",
+  "code": "import { LightningElement, api, wire } from 'lwc';\nimport { getRecord } from 'lightning/uiRecordApi';\nclass A { @wire(api.getRecord) a; }",
+  "options": [
+   {
+    "adapters": [
+     {
+      "module": "lightning/uiRecordApi",
+      "identifier": "getRecord"
+     },
+     {
+      "module": "lightning/uiGraphQLApi",
+      "identifier": "graphql"
+     },
+     {
+      "module": "lightning/uiGraphQLApi",
+      "identifier": "gql"
+     },
+     {
+      "module": "lightning/ui*Api",
+      "identifier": "get{ObjectInfo,PicklistValues}"
+     }
+    ],
+    "ignoredadapters": [
+     {
+      "module": "c/ignored",
+      "identifier": "*"
+     }
+    ]
+   }
+  ],
+  "difference": "an adapter that is not imported: upstream passes the undefined module to minimatch's match, which throws; the port matches no pattern and reports the adapter",
+  "messages": [
+   {
+    "ruleId": "@lwc/lwc-platform/valid-offline-wire",
+    "fatal": false,
+    "message": "The wire adapter undefined, is not supported offline. See https://sfdc.co/OfflineRules",
+    "line": 3,
+    "column": 11,
+    "endLine": 3,
+    "endColumn": 31,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "testdata/valid-offline-wire.json",
+  "code": "import { LightningElement, api, wire } from 'lwc';\nimport { getRecord } from 'lightning/uiRecordApi';\nclass A { @wire(getRecord, { fields: [, 'a'] }) a; }",
+  "difference": "a hole in an array of the wire configuration: upstream reads type of null and throws; the port treats the hole as a value it can analyze",
+  "messages": []
  }
 ]

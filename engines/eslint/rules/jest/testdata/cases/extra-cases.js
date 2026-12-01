@@ -3,12 +3,41 @@
 // properties of Object.prototype (as string literals: for identifiers the
 // fix's text is a function, which ESLint does not serialize), imports of @jest/globals through
 // require and dynamic import, the globalPackage setting and local
-// bindings of jest's names. generate/extract-jest-rule-cases.js records
-// what the installed plugin reports for them in testdata/extra; each
-// export of this module is the cases of one rule.
+// bindings of jest's names, and the forms of settings.jest.version and of
+// the deprecated calls of no-deprecated-functions (the cases without a
+// version are recorded where the plugin finds no jest package, so the
+// rule throws). generate/extract-jest-rule-cases.js records what the
+// installed plugin reports for them in testdata/extra; each export of
+// this module is the cases of one rule.
 'use strict';
 
+const version = (v) => ({jest: {version: v}});
+
 module.exports = {
+	'no-deprecated-functions': {
+		valid: [
+			{code: 'jest.resetModuleRegistry()', settings: version('14.9')},
+			{code: 'jest.genMockFromModule()', settings: version(25.9)},
+			{code: 'jest.resetModuleRegistry()', settings: version('next')},
+			{code: 'jest.resetModuleRegistry()', settings: version(-1)},
+			{code: 'a.jest.resetModuleRegistry(); resetModuleRegistry(); jest.resetModuleRegistry``(); jest[x](); new jest.resetModuleRegistry(); jest.resetModuleRegistry.call();', settings: version(26)},
+			{code: 'jest.resetModuleRegistry()', settings: {jest: 'x'}},
+		],
+		invalid: [
+			{code: 'jest.resetModuleRegistry()', settings: version(' 26')},
+			{code: 'jest.genMockFromModule()', settings: version('+26.1')},
+			{code: 'jest.genMockFromModule()', settings: version(26.5)},
+			{code: "jest?.resetModuleRegistry(); (jest).addMatchers({}); 'jest'.runTimersToTime(1); require[\"requireMock\"]('a'); require['requireActual']('a'); jest.genMockFromModule('a').x();", settings: version(29)},
+			{code: 'jest[`resetModuleRegistry`]()', settings: version(29)},
+			{code: 'jest . resetModuleRegistry /* c */ ()', settings: version(29)},
+			{code: 'jest.resetModuleRegistry()'},
+			{code: 'jest.resetModuleRegistry()', settings: version(0)},
+			{code: 'jest.resetModuleRegistry()', settings: version('')},
+			{code: 'jest.resetModuleRegistry()', settings: version(true)},
+			{code: 'jest.resetModuleRegistry()', settings: version([26])},
+			{code: 'jest.resetModuleRegistry()', settings: version({major: 26})},
+		],
+	},
 	'valid-expect-in-promise': {
 		valid: [],
 		invalid: [

@@ -25,6 +25,13 @@ analyzer 5.16.0 with the LWC configuration's Babel options.
 - [x] valid-track
 - [x] valid-wire
 
+Not in the rule mappings (deprecated; a user configuration can turn it on):
+
+- [x] no-dupe-class-members: 46 of 46 cases (32 of the plugin's tests,
+      14 of `testdata/cases/extra-cases.js`), 3 of them documented upstream
+      bugs (private names); 32 cases of the plugin's TypeScript tester
+      are left out by the recorder
+
 ## @salesforce/lightning 2.0.0 (`rules/lightning`, tests: the plugin's `test/lib/rules`)
 
 - [x] valid-apex-method-invocation
@@ -62,12 +69,44 @@ analyzer 5.16.0 with the LWC configuration's Babel options.
 - [x] no-wire-service
 - [x] valid-dynamic-import-hint
 
+Not in the rule mappings (turned off by every configuration; a user
+configuration can turn them on):
+
+- [x] no-dynamic-import: 13 of 13 cases
+- [x] no-dynamic-import-relative-path-string: 23 of 23 cases, 5 of them
+      documented upstream errors (a Literal source that is not a string)
+- [x] valid-offline-wire: 54 of 54 cases, 5 of them documented upstream
+      errors (no options, an adapter that is not imported, a hole in an
+      array) and 3 documented upstream bugs (the message of an earlier
+      decorator)
+
 ## eslint-plugin-import 2.32.0 (`rules/importplugin`, tests: the plugin's `tests/src/rules` on its fixtures, and `testdata/cases/extra-cases.js`)
 
 - [x] default
 - [x] export
 - [x] named
 - [x] namespace
+- [x] no-unresolved (not in the rule mappings; runs when a user
+      configuration turns it on): 76 of 76 cases of the plugin's tests
+      (65 left out: other parsers, and the webpack resolver, whose
+      package code analyzer does not install), 23 of 23 extra cases.
+      Ported: the module visitor (`esmodule`, `commonjs`, `amd`,
+      `ignore`, compiled as `new RegExp` with V8's messages), type-only
+      imports and exports, the node resolver with `import/resolver` and
+      `import/resolve`, `import/core-modules`, the "Resolve error" report,
+      and `caseSensitive`/`caseSensitiveStrict` with `CASE_SENSITIVE_FS`
+      (on a case sensitive file system, such as Linux's, upstream and the
+      port do not check case; the case-insensitive branch has unit tests).
+      Not ported: resolvers other than the node resolver, which upstream
+      loads as JavaScript modules (`eslint-import-resolver-<name>` or
+      `<name>` from the linted file's folder or the plugin's, or a path
+      from the package folder): the port reports `unable to load
+      resolver` for them, as upstream does when none is installed;
+      the order of an `import/resolver` object's keys, which the port
+      reads sorted (upstream tries them in insertion order); the
+      `import/cache` lifetime of upstream's resolution cache, which only
+      matters when files change during a run. `CASE_SENSITIVE_FS` tests
+      the port's executable path in place of eslint-module-utils' file
 
 ## eslint-plugin-jest 29.16.0 (`rules/jest`, tests: the plugin's `src/rules/__tests__`, and `testdata/cases/extra-cases.js`)
 
@@ -75,6 +114,22 @@ analyzer 5.16.0 with the LWC configuration's Babel options.
 - [x] no-alias-methods
 - [x] no-commented-out-tests
 - [x] no-conditional-expect
+- [x] no-deprecated-functions (code analyzer's configuration turns it
+      off; runs when a user configuration turns it on): 574 of 574 cases
+      of the plugin's tests (0 left out; the cases of the tests that mock
+      `detectJestVersion` record the mocked version, which the Go test
+      gives the rule), 18 of 18 extra cases, 1 of them a documented
+      upstream bug (a template literal property: upstream's fix writes
+      `jest[resetModules]`). Without `settings.jest.version` the rule
+      reads the major version of `jest/package.json` as Node's
+      `require.resolve` finds it from the plugin's folder, and throws
+      `Unable to detect Jest version ...` when it finds none, which is
+      the case in code analyzer's installation unless a global Node
+      folder has jest; the port reproduces the error. The port searches
+      the node_modules folders of its executable's folder and its
+      ancestors, then NODE_PATH, `$HOME/.node_modules` and
+      `$HOME/.node_libraries`; it does not search Node's
+      `<prefix>/lib/node` and does not read the package's `exports`
 - [x] no-disabled-tests
 - [x] no-done-callback
 - [x] no-export

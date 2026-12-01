@@ -174,7 +174,143 @@ const cases = {
 			"import('a' /* \"toString\": \"c\" */);",
 		],
 	},
+	'no-dynamic-import': {
+		valid: [
+			'const a = 1;',
+			{code: "import('a');", options: [{allowStringLiteral: true}]},
+			{code: "import('./a', { with: { type: 'json' } });", options: [{allowStringLiteral: true}]},
+		],
+		invalid: [
+			"import('a');",
+			'import(a);',
+			"import(\n  'a'\n);",
+			"async function f() { await import('a'); return import(`b`); }",
+			{code: 'import(`a`);', options: [{allowStringLiteral: true}]},
+			{code: 'import(a);', options: [{allowStringLiteral: true}]},
+			{code: 'import(1);', options: [{allowStringLiteral: true}]},
+			{code: "import('a' + b);", options: [{allowStringLiteral: true}]},
+			{code: "import('a');", options: [{allowStringLiteral: false}]},
+			{code: "import('a');", options: [{}]},
+		],
+	},
+	'no-dynamic-import-relative-path-string': {
+		valid: [
+			"import('a');",
+			"import('@salesforce/x');",
+			"import('.a');",
+			"import('/a');",
+			"import('..');",
+			"import('.');",
+			"import('.\\\\a');",
+			'import(`./a`);',
+			'import(a);',
+			"import('./' + a);",
+			"import a from './a';",
+			"export * from '../a';",
+		],
+		invalid: [
+			"import('./a');",
+			"import('../a');",
+			"import('./');",
+			"import(\n  '../a/b.js'\n);",
+			"import('./a', { with: { type: 'json' } });",
+			"async function f() { return [await import('./a'), await import('../b')]; }",
+			// Literals that are not strings: upstream calls startsWith on
+			// the value and throws.
+			'import(1);',
+			'import(null);',
+			'import(true);',
+			'import(/a/);',
+			'import(1n);',
+		],
+	},
+	'valid-offline-wire': offlineWireCases(),
 };
+
+// offlineWireCases are the cases of valid-offline-wire. Upstream reads its
+// options without a check: without options, and with options for an
+// adapter that is not imported, it throws.
+function offlineWireCases() {
+	const options = [
+		{
+			adapters: [
+				{module: 'lightning/uiRecordApi', identifier: 'getRecord'},
+				{module: 'lightning/uiGraphQLApi', identifier: 'graphql'},
+				{module: 'lightning/uiGraphQLApi', identifier: 'gql'},
+				{module: 'lightning/ui*Api', identifier: 'get{ObjectInfo,PicklistValues}'},
+			],
+			ignoredadapters: [{module: 'c/ignored', identifier: '*'}],
+		},
+	];
+	const empty = [{adapters: [], ignoredadapters: []}];
+	const header = "import { LightningElement, api, wire } from 'lwc';\nimport { getRecord } from 'lightning/uiRecordApi';\n";
+	const withOptions = code => ({code: header + code, options});
+	return {
+		valid: [
+			'class A { @api x; @foo() y; @wire() z; }',
+			withOptions("export default class A extends LightningElement {\n  @api recordId;\n  @wire(getRecord, { recordId: '$recordId', fields: ['Account.Name'] }) record;\n}"),
+			withOptions("class A { @wire(getRecord, { recordId: '$recordId.id', layoutTypes: ['Full', 1, null, true, /x/], a: { b: 'c', d: ['$recordId'] } }) r; @api recordId; }"),
+			withOptions("class A { @wire(getRecord, { recordId: '$other.data.Id' }) r; @wire(getRecord) other; }"),
+			withOptions("class A { @wire(getRecord, { recordId: '$handler' }) r; @wire(getRecord, {}) handler() {} }"),
+			withOptions("class A { get id() { const x = 1; return '001'; } @wire(getRecord, { recordId: '$id' }) r; }"),
+			withOptions("import USER_ID from '@salesforce/user/Id';\nclass A { @wire(getRecord, { recordId: USER_ID }) r; }"),
+			withOptions("import { getRecord as getIt } from 'lightning/uiRecordApi';\nclass A { @wire(getIt, { recordId: 'a' }) r; }"),
+			withOptions("import { getObjectInfo } from 'lightning/uiObjectInfoApi';\nclass A { @wire(getObjectInfo, { objectApiName: 'Account' }) r; }"),
+			withOptions("import { foo } from 'c/ignored';\nclass A { @wire(foo, { a: b }) r; }"),
+			withOptions("import { gql, graphql } from 'lightning/uiGraphQLApi';\nclass A { get query() { return gql`query { a }`; } @wire(graphql, { query: '$query' }) r; }"),
+			withOptions("import { gql as q, graphql } from 'lightning/uiGraphQLApi';\nclass A { get query() { return q`query { a }`; } @wire(graphql, { query: '$query' }) r; }"),
+			withOptions("import { gql, graphql } from 'lightning/uiGraphQLApi';\nclass A { @wire(graphql, { query: gql`query { a }`, variables: { a: gql`x` } }) r; }"),
+			withOptions("class A { @wire(getRecord, { recordId, fields: x }) a; @wire(getRecord, { [k]: x }) b; @wire(getRecord, { m() {}, fields: x }) c; @wire(getRecord, { ...x, fields: y }) d; }"),
+			withOptions("class A { @wire(getRecord, { a: { b, c: x } }) a; @wire(getRecord, { a: { [b]: 1, c: x } }) b; @wire(getRecord, { a: { ...b } }) c; }"),
+			withOptions("class A { @wire(getRecord, { a: x }) @api b; @track @wire(getRecord, { a: x }) c; }"),
+			withOptions('class A { @wire(getRecord, config) a; @wire(getRecord, []) b; }'),
+			withOptions("class A { get id() { if (x) { return '1'; } return '2'; } @wire(getRecord, { recordId: '$id' }) a; }"),
+			withOptions("class A { get id() { return '1'; return x; } @wire(getRecord, { recordId: '$id' }) a; }"),
+		],
+		invalid: [
+			"fetch = 1; const XMLHttpRequest = 1; new XMLHttpRequest(); function f(fetch) { fetch(); } let window; window.fetch();",
+			{code: "class A { @wire(api.getRecord, { a: 'b' }) a; @wire(...args) b; @wire('adapter') c; }", options: empty},
+			"fetch('/x');\nwindow.fetch('/y');\nnew XMLHttpRequest();\nnew window.XMLHttpRequest();\nclass A { m() { return fetch; } }",
+			"window['fetch']; window[fetch]; window.XMLHttpRequest; window?.fetch(); typeof XMLHttpRequest;",
+			{code: 'fetch(); window.fetch();', options},
+			{code: "fetch(); class A { @wire(getRecord, { a: 'b' }) a; }", options: empty},
+			withOptions("import { getFoo } from 'c/foo';\nclass A { @wire(getFoo) a; @wire(getFoo, { a: x }) b; }"),
+			withOptions("import { getRecord as getIt } from 'c/foo';\nclass A { @wire(getIt) a; }"),
+			withOptions("import getFoo from 'lightning/uiRecordApi';\nclass A { @wire(getFoo) a; }"),
+			withOptions("class A { @wire(getRecord, { recordId: '$missing' }) a; }"),
+			withOptions("class A { @api recordId; @wire(getRecord, { recordId: '$recordId', fields: ['a', '$fields'] }) a; }"),
+			withOptions("class A { get id() { return this.x; } @wire(getRecord, { recordId: '$id' }) a; }"),
+			withOptions("class A { @wire(getRecord, { recordId: someVar }) a; }"),
+			withOptions("import X from 'c/x';\nclass A { @wire(getRecord, { recordId: X }) a; }"),
+			withOptions("import { X } from 'c/x';\nclass A { @wire(getRecord, { recordId: X }) a; }"),
+			withOptions("import { X as Y } from 'c/x';\nclass A { @wire(getRecord, { recordId: Y }) a; }"),
+			withOptions("class A { @wire(getRecord, { recordId: this.x }) a; }"),
+			withOptions("class A { @wire(getRecord, { recordId: 'a', fields: `x` }) a; }"),
+			withOptions("class A { @wire(getRecord, { a: /x/, b: f() }) a; }"),
+			withOptions("class A { @wire(getRecord, { a: 1n, b: f() }) a; }"),
+			withOptions("class A { @wire(getRecord, { a: 'x', b: [1, ...c] }) a; }"),
+			withOptions("class A {\n  @wire(getRecord, {\n    a: x\n  })\n  handler({ data }) {}\n}"),
+			withOptions("import { gql } from 'lightning/uiGraphQLApi';\nclass A { @wire(getRecord, { query: tag`x` }) a; @wire(getRecord, { query: gql`x` }) b; }"),
+			{code: "import { gql, graphql } from 'lightning/uiGraphQLApi';\nclass A { @wire(graphql, { query: gql`x` }) a; }", options: [{adapters: [{module: 'lightning/uiGraphQLApi', identifier: 'graphql'}], ignoredadapters: []}]},
+			{code: "class A { @wire(api.getRecord, { a: 'b' }) a; @wire(foo.bar) b; }", options: empty},
+			{code: "import { getRecord } from 'lightning/uiRecordApi';\nclass A { @wire(getRecord, { a: 'b' }) a; }", options: empty},
+			// Upstream keeps the message and the value of the last failed
+			// parameter across decorators.
+			withOptions("class A { @wire(getRecord, { a: someVar }) a; @wire(getRecord, { b: '$missing' }) b; }"),
+			withOptions("class A { @wire(getRecord, { a: someVar }) a; @wire(getRecord, { b: this.x }) b; }"),
+			withOptions("class A { get id() { return x; } @wire(getRecord, { a: '$id' }) a; @wire(getRecord, { b: '$missing' }) b; }"),
+			withOptions("class A { @wire(getRecord, { a: 'x', b: this.y }) a; }"),
+			// Upstream throws: without options it calls some on null; for an
+			// adapter that is not imported it gives minimatch an undefined
+			// module; for a hole in an array it reads type of null.
+			"import { getRecord } from 'lightning/uiRecordApi';\nclass A { @wire(getRecord, { recordId: '$recordId' }) a; }",
+			'class A { @wire(getFoo) a; }',
+			withOptions('class A { @wire(getFoo) a; }'),
+			withOptions('class A { @wire(api.getRecord) a; }'),
+			withOptions("class A { @wire(getRecord, { fields: [, 'a'] }) a; }"),
+		],
+	};
+}
 
 for (const [rule, method] of Object.entries(interopMethods)) {
 	cases[rule] = methodCases(method, 'aura');

@@ -396,9 +396,10 @@ func TestDescribeRules_tags_fixable_rules_Fixable(t *testing.T) {
 func TestRunRules_warns_about_selected_rules_that_are_not_ported_and_emits_progress(t *testing.T) {
 	engine := createEngineFromPlugin(t, defaultConfigForTesting(t))
 	events := collectEvents(engine)
-	// These two rules of the catalog, which upstream does not describe,
-	// are not ported.
-	results, err := engine.RunRules(context.Background(), []string{"no-return-await", "wrap-iife"}, runOptions(t, newWorkspace(workspaceWithNoCustomConfig(t))))
+	// Every rule of the catalog is ported. These two rules of plugins of
+	// the base configuration are not in the catalog, so the port has no
+	// Go implementation of them.
+	results, err := engine.RunRules(context.Background(), []string{"import/no-cycle", "jest/no-hooks"}, runOptions(t, newWorkspace(workspaceWithNoCustomConfig(t))))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -422,6 +423,49 @@ func TestRunRules_warns_about_selected_rules_that_are_not_ported_and_emits_progr
 	if !slices.Equal(progress, want) {
 		t.Errorf("progress %v\nwant %v", progress, want)
 	}
+}
+
+func TestRunRules_runs_a_selected_rule_that_upstream_does_not_describe_where_a_directive_comment_turns_it_on(t *testing.T) {
+	folder := testDataPath(t, "workspaceWithDirectivesForUndescribedRules")
+	engine := createEngineFromPlugin(t, defaultConfigForTesting(t))
+	events := collectEvents(engine)
+	results := runEngine(t, engine, []string{"no-new-object"}, runOptions(t, newWorkspace(folder)))
+	want := violationAt(filepath.Join(folder, "turnsOnNoNewObject.js"), "no-new-object", "The object literal notation {} is preferable.", 2, 16, 2, 28)
+	if len(results.Violations) != 1 {
+		t.Errorf("violations %s", violationsJSON(results.Violations))
+	}
+	expectContainsViolations(t, results.Violations, want)
+	if warnings := events.logEvents(engineapi.LogLevelWarn); len(warnings) != 0 {
+		t.Errorf("warnings %v", warnings)
+	}
+}
+
+func TestRunRules_does_not_run_or_report_a_rule_that_a_directive_comment_turns_on_when_the_rule_is_not_selected(t *testing.T) {
+	folder := testDataPath(t, "workspaceWithDirectivesForUndescribedRules")
+	engine := createEngineFromPlugin(t, defaultConfigForTesting(t))
+	events := collectEvents(engine)
+	results := runEngine(t, engine, []string{"no-unused-vars"}, runOptions(t, newWorkspace(folder)))
+	if len(results.Violations) != 0 {
+		t.Errorf("violations %s", violationsJSON(results.Violations))
+	}
+	if messages := events.logMessages(engineapi.LogLevelDebug); strings.Contains(messages, "no-new-object") {
+		t.Errorf("debug messages: %s", messages)
+	}
+}
+
+func TestRunRules_reports_a_directive_comment_that_names_a_rule_of_a_plugin_the_file_does_not_have_as_not_found(t *testing.T) {
+	// The LWC configuration elements, which add the import plugin, do not
+	// apply to .jsx files, so ESLint does not find import/no-unresolved
+	// for them. sf code-analyzer 5.16.0 reports the directive as a
+	// violation of the selected rule.
+	folder := testDataPath(t, "workspaceWithDirectivesForUndescribedRules")
+	engine := createEngineFromPlugin(t, defaultConfigForTesting(t))
+	results := runEngine(t, engine, []string{"import/no-unresolved"}, runOptions(t, newWorkspace(folder)))
+	want := violationAt(filepath.Join(folder, "turnsOnNoUnresolved.jsx"), "import/no-unresolved", "Definition for rule 'import/no-unresolved' was not found.", 1, 1, 1, 43)
+	if len(results.Violations) != 1 {
+		t.Errorf("violations %s", violationsJSON(results.Violations))
+	}
+	expectContainsViolations(t, results.Violations, want)
 }
 
 func TestRunRules_with_no_files_to_scan_does_not_warn(t *testing.T) {

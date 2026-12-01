@@ -1,8 +1,8 @@
 // Cases written for the Go port of the eslint-plugin-import rules, for
 // branches the plugin's tests do not cover with the node resolver: export
 // star cycles, imported namespaces, package "module" entries, parse
-// errors, CommonJS modules with dynamic imports and the resolver
-// settings. They import the fixtures of tests/files/port-cases, which are
+// errors, CommonJS modules with dynamic imports, the resolver settings,
+// and the module paths and options of no-unresolved. They import the fixtures of tests/files/port-cases, which are
 // written for these cases and are not files of eslint-plugin-import.
 // generate/extract-import-rule-cases.js records what the installed plugin
 // reports for them in testdata/extra; each export of this module is the
@@ -73,6 +73,35 @@ module.exports = {
 			"const p = 1; export { p }; export * from './port-cases/inner';",
 			"export * from './port-cases/a';",
 			{code: "export * from './b';\nexport const a = 1;\n", filename: 'port-cases/a.js'},
+		],
+	},
+	'no-unresolved': {
+		valid: [
+			"import fs from 'node:fs'; import path from 'path'; import x from '.'; import y from '..';",
+			"import { x } from './port-cases/inner'; export { y } from './port-cases/inner'; export * as ns from './port-cases/ns'; import('./port-cases/dyn');",
+			"import(`./nope`); import(nope); import('./nope', {with: {type: 'json'}}); require('./nope'); define(['./nope'], function () {});",
+			"export const nope = 1; export { nope as other }; export default './nope';",
+			{code: "import d from 'modpkg';", filename: 'port-cases/pkg/bar.js'},
+			{code: "import x from './nope';", options: [{esmodule: false}]},
+			{code: "import x from './nope'; require('./nope'); define(['./nope'], () => {});", options: [{esmodule: false, commonjs: false, amd: false}]},
+			{code: "import x from './Nope.PNG';", options: [{ignore: ['\\.png$', 'nope']}]},
+			{code: "import x from './nope';", settings: {'import/core-modules': ['./nope']}},
+			{code: "import * as foo from 'jsx-module/foo';", settings: {'import/resolver': {node: {extensions: ['.jsx']}}}},
+			{code: "import * as foo from 'jsx-module/foo';", settings: {'import/resolver': ['node', {node: {extensions: ['.jsx']}}]}},
+			{code: "import x from './bar'; import y from './nope';", settings: {'import/resolver': {node: {}}}, options: [{ignore: ['^\\./nope$']}]},
+		],
+		invalid: [
+			"import x from './nope'; import y from './nope'; export { z } from './nope2'; export * from './nope3'; import('./nope4');",
+			"import x from ''; import y from './bar/';",
+			"import x from './Bar';",
+			{code: "import x from './Bar';", options: [{caseSensitive: true, caseSensitiveStrict: true}]},
+			{code: "require('./nope'); require(`./nope`); require('./nope', 1); define(['./nope', 'require', 'exports', , 1, './bar'], function () {}); require(['./nope2'], function () {});", options: [{commonjs: true, amd: true}]},
+			{code: "require('./nope'); import x from './nope2';", options: [{commonjs: true, esmodule: false}]},
+			{code: "import x from './nope';", options: [{ignore: ['(']}]},
+			{code: "import x from './bar'; import y from './nope';", settings: {'import/resolver': 'webpack'}},
+			{code: "import x from './bar';", settings: {'import/resolver': ['webpack', 'node']}},
+			{code: "import x from './bar';", settings: {'import/resolver': 7}},
+			{code: "import * as foo from 'jsx-module/foo';", settings: {'import/resolver': {node: {extensions: ['.js']}}}},
 		],
 	},
 };

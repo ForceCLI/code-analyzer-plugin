@@ -1,7 +1,10 @@
 // Package lwcplatform ports the rules of @lwc/eslint-plugin-lwc-platform
-// 6.3.0 that code analyzer's LWC configuration turns on. The rules report
-// literal messages, as upstream's do, except valid-dynamic-import-hint,
-// whose messages come from the catalog.
+// 6.3.0 that code analyzer's LWC configuration turns on, and
+// no-dynamic-import, no-dynamic-import-relative-path-string and
+// valid-offline-wire, which a user configuration can turn on. The rules
+// report literal messages, as upstream's do, except
+// valid-dynamic-import-hint and valid-offline-wire, whose messages come
+// from the catalog.
 package lwcplatform
 
 import (
@@ -15,6 +18,8 @@ var Rules = map[string]func(*linter.RuleContext) linter.Listeners{
 	"@lwc/lwc-platform/no-community-import":                           sourcePrefixRule("@salesforce/community"),
 	"@lwc/lwc-platform/no-create-context-provider":                    noMethodFromModule("createContextProvider", "lwc"),
 	"@lwc/lwc-platform/no-deprecated-module-import":                   noDeprecatedModuleImport,
+	"@lwc/lwc-platform/no-dynamic-import":                             noDynamicImport,
+	"@lwc/lwc-platform/no-dynamic-import-relative-path-string":        noDynamicImportRelativePathString,
 	"@lwc/lwc-platform/no-dynamic-import-identifier":                  noDynamicImportIdentifier,
 	"@lwc/lwc-platform/no-inline-disable":                             noInlineDisable,
 	"@lwc/lwc-platform/no-interop":                                    noAuraModule(auraInteropModule),
@@ -40,4 +45,5 @@ var Rules = map[string]func(*linter.RuleContext) linter.Listeners{
 	"@lwc/lwc-platform/no-site-import":                                sourcePrefixRule("@salesforce/site"),
 	"@lwc/lwc-platform/no-wire-service":                               noWireService,
 	"@lwc/lwc-platform/valid-dynamic-import-hint":                     validDynamicImportHint,
+	"@lwc/lwc-platform/valid-offline-wire":                            validOfflineWire,
 }

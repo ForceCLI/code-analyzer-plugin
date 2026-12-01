@@ -1,6 +1,8 @@
 // Package lwc ports the rules of @lwc/eslint-plugin-lwc 3.5.0 that code
-// analyzer's LWC configuration turns on. The rules report literal
-// messages, as upstream's do.
+// analyzer's LWC configuration turns on, and the deprecated
+// no-dupe-class-members, which a user configuration can turn on. The rules
+// report literal messages, as upstream's do, except no-dupe-class-members,
+// whose message comes from the catalog.
 package lwc
 
 import (
@@ -17,6 +19,7 @@ var Rules = map[string]func(*linter.RuleContext) linter.Listeners{
 	"@lwc/lwc/no-deprecated":                                  noDeprecated,
 	"@lwc/lwc/no-disallowed-lwc-imports":                      noDisallowedLWCImports,
 	"@lwc/lwc/no-document-query":                              noDocumentQuery,
+	"@lwc/lwc/no-dupe-class-members":                          noDupeClassMembers,
 	"@lwc/lwc/no-inner-html":                                  noInnerHTML,
 	"@lwc/lwc/no-leading-uppercase-api-name":                  noLeadingUppercaseAPIName,
 	"@lwc/lwc/no-template-children":                           noTemplateChildren,

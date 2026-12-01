@@ -1,9 +1,10 @@
 // Package importplugin ports the rules of eslint-plugin-import 2.32.0 that
-// code analyzer's LWC configuration turns on (default, export, named and
-// namespace), with the module resolution of eslint-module-utils 2.14.0 and
-// eslint-import-resolver-node 0.3.10. Imported modules are parsed with the
-// parser options of the file that imports them, as upstream parses them
-// with the file's parser.
+// code analyzer's LWC configuration names: default, export, named and
+// namespace, which it turns on, and no-unresolved, which runs when a user
+// configuration turns it on. They use the module resolution of
+// eslint-module-utils 2.14.0 and eslint-import-resolver-node 0.3.10.
+// Imported modules are parsed with the parser options of the file that
+// imports them, as upstream parses them with the file's parser.
 package importplugin
 
 import (
@@ -16,10 +17,11 @@ import (
 
 // Rules maps the names of the ported rules to their create functions.
 var Rules = map[string]func(*linter.RuleContext) linter.Listeners{
-	"import/default":   importDefault,
-	"import/export":    importExport,
-	"import/named":     importNamed,
-	"import/namespace": importNamespace,
+	"import/default":       importDefault,
+	"import/export":        importExport,
+	"import/named":         importNamed,
+	"import/namespace":     importNamespace,
+	"import/no-unresolved": importNoUnresolved,
 }
 
 // importDefault ports rules/default.js.

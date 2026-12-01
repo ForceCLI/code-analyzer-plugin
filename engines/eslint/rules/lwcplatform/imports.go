@@ -196,6 +196,42 @@ func noDynamicImportIdentifier(ctx *linter.RuleContext) linter.Listeners {
 	}
 }
 
+// noDynamicImport ports no-dynamic-import.
+func noDynamicImport(ctx *linter.RuleContext) linter.Listeners {
+	var options struct {
+		AllowStringLiteral bool `json:"allowStringLiteral"`
+	}
+	ctx.DecodeOption(0, &options)
+	return linter.Listeners{
+		"ImportExpression": func(n ast.Node) {
+			if lit, ok := n.(*ast.ImportExpression).Source.(*ast.Literal); ok && options.AllowStringLiteral {
+				if _, ok := lit.Value.(string); ok {
+					return
+				}
+			}
+			ctx.Report(linter.ReportDescriptor{Node: n, Message: "Dynamic imports are not allowed."})
+		},
+	}
+}
+
+// noDynamicImportRelativePathString ports
+// no-dynamic-import-relative-path-string. Upstream calls startsWith on the
+// value of any Literal source and throws for a number, null, a boolean, a
+// regular expression or a BigInt; the port checks only string values.
+func noDynamicImportRelativePathString(ctx *linter.RuleContext) linter.Listeners {
+	return linter.Listeners{
+		"ImportExpression": func(n ast.Node) {
+			lit, ok := n.(*ast.ImportExpression).Source.(*ast.Literal)
+			if !ok {
+				return
+			}
+			if value, ok := lit.Value.(string); ok && (strings.HasPrefix(value, "./") || strings.HasPrefix(value, "../")) {
+				ctx.Report(linter.ReportDescriptor{Node: n, Message: "Dynamic import cannot be invoked with a relative path string"})
+			}
+		},
+	}
+}
+
 // noRestrictedNamespaces ports no-restricted-namespaces.
 func noRestrictedNamespaces(ctx *linter.RuleContext) linter.Listeners {
 	var namespaces []string

@@ -1,0 +1,553 @@
+{
+ "rule": "import/no-unresolved",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import fs from 'node:fs'; import path from 'path'; import x from '.'; import y from '..';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unresolved",
+     "fatal": false,
+     "message": "Unable to resolve path to module '..'.",
+     "line": 1,
+     "column": 85,
+     "endLine": 1,
+     "endColumn": 89,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "import { x } from './port-cases/inner'; export { y } from './port-cases/inner'; export * as ns from './port-cases/ns'; import('./port-cases/dyn');",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import(`./nope`); import(nope); import('./nope', {with: {type: 'json'}}); require('./nope'); define(['./nope'], function () {});",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unresolved",
+     "fatal": false,
+     "message": "Unable to resolve path to module './nope'.",
+     "line": 1,
+     "column": 40,
+     "endLine": 1,
+     "endColumn": 48,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "export const nope = 1; export { nope as other }; export default './nope';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import d from 'modpkg';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/pkg/bar.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import x from './nope';",
+   "options": [
+    {
+     "esmodule": false
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import x from './nope'; require('./nope'); define(['./nope'], () => {});",
+   "options": [
+    {
+     "esmodule": false,
+     "commonjs": false,
+     "amd": false
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import x from './Nope.PNG';",
+   "options": [
+    {
+     "ignore": [
+      "\\.png$",
+      "nope"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unresolved",
+     "fatal": false,
+     "message": "Unable to resolve path to module './Nope.PNG'.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "import x from './nope';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/core-modules": [
+     "./nope"
+    ]
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as foo from 'jsx-module/foo';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/resolver": {
+     "node": {
+      "extensions": [
+       ".jsx"
+      ]
+     }
+    }
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as foo from 'jsx-module/foo';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/resolver": [
+     "node",
+     {
+      "node": {
+       "extensions": [
+        ".jsx"
+       ]
+      }
+     }
+    ]
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import x from './bar'; import y from './nope';",
+   "options": [
+    {
+     "ignore": [
+      "^\\./nope$"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/resolver": {
+     "node": {}
+    }
+   },
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import x from './nope'; import y from './nope'; export { z } from './nope2'; export * from './nope3'; import('./nope4');",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unresolved",
+     "fatal": false,
+     "message": "Unable to resolve path to module './nope'.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-unresolved",
+     "fatal": false,
+     "message": "Unable to resolve path to module './nope'.",
+     "line": 1,
+     "column": 39,
+     "endLine": 1,
+     "endColumn": 47,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-unresolved",
+     "fatal": false,
+     "message": "Unable to resolve path to module './nope2'.",
+     "line": 1,
+     "column": 67,
+     "endLine": 1,
+     "endColumn": 76,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-unresolved",
+     "fatal": false,
+     "message": "Unable to resolve path to module './nope3'.",
+     "line": 1,
+     "column": 92,
+     "endLine": 1,
+     "endColumn": 101,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-unresolved",
+     "fatal": false,
+     "message": "Unable to resolve path to module './nope4'.",
+     "line": 1,
+     "column": 110,
+     "endLine": 1,
+     "endColumn": 119,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import x from ''; import y from './bar/';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unresolved",
+     "fatal": false,
+     "message": "Unable to resolve path to module ''.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import x from './Bar';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unresolved",
+     "fatal": false,
+     "message": "Unable to resolve path to module './Bar'.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import x from './Bar';",
+   "options": [
+    {
+     "caseSensitive": true,
+     "caseSensitiveStrict": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unresolved",
+     "fatal": false,
+     "message": "Unable to resolve path to module './Bar'.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require('./nope'); require(`./nope`); require('./nope', 1); define(['./nope', 'require', 'exports', , 1, './bar'], function () {}); require(['./nope2'], function () {});",
+   "options": [
+    {
+     "commonjs": true,
+     "amd": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unresolved",
+     "fatal": false,
+     "message": "Unable to resolve path to module './nope'.",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-unresolved",
+     "fatal": false,
+     "message": "Unable to resolve path to module './nope'.",
+     "line": 1,
+     "column": 69,
+     "endLine": 1,
+     "endColumn": 77,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-unresolved",
+     "fatal": false,
+     "message": "Unable to resolve path to module './nope2'.",
+     "line": 1,
+     "column": 142,
+     "endLine": 1,
+     "endColumn": 151,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require('./nope'); import x from './nope2';",
+   "options": [
+    {
+     "commonjs": true,
+     "esmodule": false
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unresolved",
+     "fatal": false,
+     "message": "Unable to resolve path to module './nope'.",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import x from './nope';",
+   "options": [
+    {
+     "ignore": [
+      "("
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "error": "Error while loading rule 'import/no-unresolved': Invalid regular expression: /(/: Unterminated group",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import x from './bar'; import y from './nope';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/resolver": "webpack"
+   },
+   "messages": [
+    {
+     "ruleId": "import/no-unresolved",
+     "fatal": false,
+     "message": "Resolve error: unable to load resolver \"webpack\".",
+     "line": 1,
+     "column": 1,
+     "endLine": null,
+     "endColumn": null,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-unresolved",
+     "fatal": false,
+     "message": "Unable to resolve path to module './bar'.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-unresolved",
+     "fatal": false,
+     "message": "Unable to resolve path to module './nope'.",
+     "line": 1,
+     "column": 38,
+     "endLine": 1,
+     "endColumn": 46,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import x from './bar';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/resolver": [
+     "webpack",
+     "node"
+    ]
+   },
+   "messages": [
+    {
+     "ruleId": "import/no-unresolved",
+     "fatal": false,
+     "message": "Resolve error: unable to load resolver \"webpack\".",
+     "line": 1,
+     "column": 1,
+     "endLine": null,
+     "endColumn": null,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-unresolved",
+     "fatal": false,
+     "message": "Unable to resolve path to module './bar'.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import x from './bar';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/resolver": 7
+   },
+   "messages": [
+    {
+     "ruleId": "import/no-unresolved",
+     "fatal": false,
+     "message": "Resolve error: invalid resolver config",
+     "line": 1,
+     "column": 1,
+     "endLine": null,
+     "endColumn": null,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-unresolved",
+     "fatal": false,
+     "message": "Unable to resolve path to module './bar'.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import * as foo from 'jsx-module/foo';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/resolver": {
+     "node": {
+      "extensions": [
+       ".js"
+      ]
+     }
+    }
+   },
+   "messages": [
+    {
+     "ruleId": "import/no-unresolved",
+     "fatal": false,
+     "message": "Unable to resolve path to module 'jsx-module/foo'.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

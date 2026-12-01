@@ -1,0 +1,278 @@
+{
+ "rule": "@lwc/lwc-platform/no-dynamic-import-relative-path-string",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import('a');",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import('@salesforce/x');",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import('.a');",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import('/a');",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import('..');",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import('.');",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import('.\\\\a');",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import(`./a`);",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import(a);",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import('./' + a);",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import a from './a';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export * from '../a';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import('./a');",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/no-dynamic-import-relative-path-string",
+     "fatal": false,
+     "message": "Dynamic import cannot be invoked with a relative path string",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import('../a');",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/no-dynamic-import-relative-path-string",
+     "fatal": false,
+     "message": "Dynamic import cannot be invoked with a relative path string",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import('./');",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/no-dynamic-import-relative-path-string",
+     "fatal": false,
+     "message": "Dynamic import cannot be invoked with a relative path string",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import(\n  '../a/b.js'\n);",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/no-dynamic-import-relative-path-string",
+     "fatal": false,
+     "message": "Dynamic import cannot be invoked with a relative path string",
+     "line": 1,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 2,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import('./a', { with: { type: 'json' } });",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/no-dynamic-import-relative-path-string",
+     "fatal": false,
+     "message": "Dynamic import cannot be invoked with a relative path string",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "async function f() { return [await import('./a'), await import('../b')]; }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc-platform/no-dynamic-import-relative-path-string",
+     "fatal": false,
+     "message": "Dynamic import cannot be invoked with a relative path string",
+     "line": 1,
+     "column": 36,
+     "endLine": 1,
+     "endColumn": 49,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc-platform/no-dynamic-import-relative-path-string",
+     "fatal": false,
+     "message": "Dynamic import cannot be invoked with a relative path string",
+     "line": 1,
+     "column": 57,
+     "endLine": 1,
+     "endColumn": 71,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import(1);",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "error": "importPath.startsWith is not a function",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import(null);",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "error": "Cannot read properties of null (reading 'startsWith')",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import(true);",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "error": "importPath.startsWith is not a function",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import(/a/);",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "error": "importPath.startsWith is not a function",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import(1n);",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "error": "importPath.startsWith is not a function",
+   "messages": []
+  }
+ ]
+}

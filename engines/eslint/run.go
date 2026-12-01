@@ -272,7 +272,15 @@ func (e *Engine) fileConfig(configs *configArray, file string, kind fileKind, ru
 		LanguageOptions:               e.languageOptionsFor(file, kind),
 		ReportUnusedDisableDirectives: "off",
 		ReportUnusedInlineConfigs:     "off",
-		RuleDefinition:                ruleDefinition,
+		// ESLint looks the rules of directive comments up in the plugins of
+		// the file's merged configuration, so a rule of a plugin that no
+		// element of the file has is not found.
+		RuleDefinition: func(ruleID string) *linter.Rule {
+			if namespace, _ := parseRuleID(ruleID); !fileConfiguration.plugins[namespace] {
+				return nil
+			}
+			return ruleDefinition(ruleID)
+		},
 	}
 	switch kind {
 	case kindCSS:

@@ -216,3 +216,19 @@ Group: the file of the registration map (`<group>_rules.go`).
 | `unicode-bom` | style | AST | ported | 7 of 7 | 0 |
 | `vars-on-top` | variable | AST | ported | 61 of 61 | 0 |
 | `yoda` | style | tokens | ported | 156 of 156 | 0 |
+
+## Deprecated
+
+Deprecated rules that the base configurations do not turn on, so upstream
+does not describe them; upstream runs them when a user's configuration
+turns them on.
+
+| Rule | Group | Infrastructure | State | Cases passed | Skipped |
+|---|---|---|---|---|---|
+| `handle-callback-err` | deprecated | scope | ported | 45 of 45 | 0 |
+| `no-confusing-arrow` | deprecated | tokens | ported | 30 of 30 | 0 |
+| `no-floating-decimal` | deprecated | tokens | ported | 8 of 8 | 0 |
+| `no-new-object` | deprecated | scope | ported | 10 of 10 | 0 |
+| `no-new-symbol` | deprecated | scope | ported | 7 of 7 | 0 |
+| `no-return-await` | deprecated | tokens | ported | 71 of 71 | 0 |
+| `wrap-iife` | deprecated | tokens | ported | 128 of 128 | 0 |

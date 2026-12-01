@@ -74,6 +74,10 @@ class FakeRuleTester {
 FakeRuleTester.setDefaultConfig = () => {};
 FakeRuleTester.describe = (name, fn) => fn();
 FakeRuleTester.it = (name, fn) => fn();
+// Test files run by mocha can call describe and it as globals
+// (@lwc/eslint-plugin-lwc's no-dupe-class-members test does).
+globalThis.describe ??= FakeRuleTester.describe;
+globalThis.it ??= FakeRuleTester.it;
 
 const realLoad = Module._load;
 Module._load = function (request, parent, isMain) {
