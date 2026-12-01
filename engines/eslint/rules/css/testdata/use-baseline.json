@@ -690,8 +690,32 @@
    "messages": []
   },
   {
+   "valid": true,
+   "name": "a media condition in nested parentheses",
+   "code": "@media ((color-gamut: srgb)) { a { color: red; } }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "name": "a media condition of an import",
+   "code": "@import url(a.css) (color-gamut: srgb);",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "name": "a media condition in a range",
+   "code": "@media (color-gamut > 1) { a { color: red; } }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
    "valid": false,
-   "name": "raw: a media condition after a media type",
+   "name": "a media condition after a media type",
    "code": "@media screen and (color-gamut: srgb) { a { color: red; } }",
    "options": [],
    "parser": "css",
@@ -704,6 +728,57 @@
      "column": 20,
      "endLine": 1,
      "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "media conditions of several media queries",
+   "code": "@media screen, (device-posture: folded), not print and (color-gamut: p3) { a { color: red; } }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/use-baseline",
+     "fatal": false,
+     "message": "Media condition 'device-posture' is not a widely available baseline feature.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "css/use-baseline",
+     "fatal": false,
+     "message": "Media condition 'color-gamut' is not a widely available baseline feature.",
+     "line": 1,
+     "column": 57,
+     "endLine": 1,
+     "endColumn": 68,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "a media condition in a nested media rule",
+   "code": "a { @media (color-gamut: srgb) { color: red; } }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/use-baseline",
+     "fatal": false,
+     "message": "Media condition 'color-gamut' is not a widely available baseline feature.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 24,
      "fix": null,
      "suggestions": []
     }

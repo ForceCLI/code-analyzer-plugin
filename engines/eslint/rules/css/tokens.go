@@ -262,6 +262,18 @@ func (g *tokenGenerator) node(n csstree.Node) {
 		g.token(tFunction, n.Feature+"(")
 		g.node(n.Value)
 		g.token(tRightParenthesis, ")")
+	case *csstree.FeatureRange:
+		g.token(tLeftParenthesis, "(")
+		g.node(n.Left)
+		g.tokenize(n.LeftComparison)
+		g.node(n.Middle)
+		if n.Right != nil {
+			if n.RightComparison != nil {
+				g.tokenize(*n.RightComparison)
+			}
+			g.node(n.Right)
+		}
+		g.token(tRightParenthesis, ")")
 	case *csstree.Function:
 		g.token(tFunction, n.Name+"(")
 		g.children(n.Children, nil)
@@ -324,6 +336,14 @@ func (g *tokenGenerator) node(n csstree.Node) {
 		g.token(tColon, ":")
 		g.token(tColon, ":")
 		g.pseudo(n.Name, n.Children)
+	case *csstree.Ratio:
+		// CSSTree's generator throws for a Ratio without a right term; its
+		// parser builds none in a tree it returns.
+		g.node(n.Left)
+		g.token(tDelim, "/")
+		if n.Right != nil {
+			g.node(n.Right)
+		}
 	case *csstree.Raw:
 		g.tokenize(n.Value)
 	case *csstree.Rule:

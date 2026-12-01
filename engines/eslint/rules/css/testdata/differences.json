@@ -12,6 +12,12 @@
 		"messages": []
 	},
 	{
+		"file": "no-duplicate-imports.json",
+		"code": "@import url(a.css) screen 1px;\n@import url(a.css) screen 1px;",
+		"difference": "CSSTree gives an @import prelude whose media query list does not parse as a Raw node, which has no children, so the rule throws reading node.prelude.children[0]; the port skips the at-rule",
+		"messages": []
+	},
+	{
 		"file": "no-important.json",
 		"code": "a { color: red !ie; }",
 		"difference": "tolerant parsing keeps a flag other than important (important is \"ie\"), which the rule's /!(\\s|\\/\\*.*?\\*\\/)*important/iu does not match, so it throws reading the index of a null match; the port skips the declaration",
@@ -74,6 +80,24 @@
 				"column": 1,
 				"endLine": 1,
 				"endColumn": 9,
+				"fix": null,
+				"suggestions": []
+			}
+		]
+	},
+	{
+		"file": "use-layers.json",
+		"code": "@import url(a.css) layer(Foo) screen 1px;",
+		"difference": "CSSTree gives an @import prelude whose media query list does not parse as a Raw node, which has no children, so the rule throws reading node.prelude.children[1]; the port reports the import as having no layer and checks no layer name",
+		"messages": [
+			{
+				"ruleId": "css/use-layers",
+				"fatal": false,
+				"message": "Expected import to be within a layer.",
+				"line": 1,
+				"column": 1,
+				"endLine": 1,
+				"endColumn": 42,
 				"fix": null,
 				"suggestions": []
 			}

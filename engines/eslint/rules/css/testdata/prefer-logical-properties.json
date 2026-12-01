@@ -183,8 +183,16 @@
    ]
   },
   {
+   "valid": true,
+   "name": "a media range with an equals sign, which CSSTree gives as raw",
+   "code": "@media (width = 50vw) { a { color: red; } }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
    "valid": false,
-   "name": "raw: a unit in a media query",
+   "name": "a unit in a media query",
    "code": "@media (min-width: 50vw) { a { color: red; } }",
    "options": [],
    "parser": "css",
@@ -204,7 +212,7 @@
   },
   {
    "valid": false,
-   "name": "raw: a unit in a container query",
+   "name": "a unit in a container query",
    "code": "@container (min-width: 50vh) { a { color: red; } }",
    "options": [],
    "parser": "css",
@@ -237,6 +245,119 @@
      "column": 19,
      "endLine": 1,
      "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "units in a media range",
+   "code": "@media (50vw < width <= 60vh) { a { color: red; } }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/prefer-logical-properties",
+     "fatal": false,
+     "message": "Expected logical unit 'vi' instead of 'vw'.",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "css/prefer-logical-properties",
+     "fatal": false,
+     "message": "Expected logical unit 'vb' instead of 'vh'.",
+     "line": 1,
+     "column": 25,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "a unit in a media query of an import",
+   "code": "@import url(a.css) (min-width: 50vw);",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/prefer-logical-properties",
+     "fatal": false,
+     "message": "Expected logical unit 'vi' instead of 'vw'.",
+     "line": 1,
+     "column": 32,
+     "endLine": 1,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "a unit in a nested media query",
+   "code": "a { @media (min-height: 10vh) { color: red; } }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/prefer-logical-properties",
+     "fatal": false,
+     "message": "Expected logical unit 'vb' instead of 'vh'.",
+     "line": 1,
+     "column": 25,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "units in a container query with a name and style()",
+   "code": "@container card style(width: 50vw) and (height > 10vh) { a { color: red; } }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/prefer-logical-properties",
+     "fatal": false,
+     "message": "Expected logical property 'inline-size' instead of 'width'.",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "css/prefer-logical-properties",
+     "fatal": false,
+     "message": "Expected logical unit 'vi' instead of 'vw'.",
+     "line": 1,
+     "column": 30,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "css/prefer-logical-properties",
+     "fatal": false,
+     "message": "Expected logical unit 'vb' instead of 'vh'.",
+     "line": 1,
+     "column": 50,
+     "endLine": 1,
+     "endColumn": 54,
      "fix": null,
      "suggestions": []
     }

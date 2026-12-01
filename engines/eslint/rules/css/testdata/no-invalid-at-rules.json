@@ -251,8 +251,32 @@
    "messages": []
   },
   {
+   "valid": true,
+   "name": "a valid media range",
+   "code": "@media (400px <= width <= 700px) { a { color: red; } }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "name": "a valid media feature with a ratio",
+   "code": "@media (min-aspect-ratio: 16/9) { a { color: red; } }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "name": "a valid container query with style()",
+   "code": "@container card style(--x: y) { a { color: red; } }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
    "valid": false,
-   "name": "raw: an invalid media query whose nodes CSSTree builds",
+   "name": "an invalid media query whose nodes CSSTree builds",
    "code": "@media dark (&:is(.dark *)) { a { color: red; } }",
    "options": [],
    "parser": "css",
@@ -272,7 +296,7 @@
   },
   {
    "valid": false,
-   "name": "raw: an invalid media query with a space after a colon",
+   "name": "an invalid media query with a space after a colon",
    "code": "@media (min-width: 600px) and foo bar { a { color: red; } }",
    "options": [],
    "parser": "css",
@@ -325,6 +349,93 @@
      "column": 10,
      "endLine": 1,
      "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "a media range with an equals sign",
+   "code": "@media (width = 600px) { a { color: red; } }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "name": "an invalid container query",
+   "code": "@container card (min-width: 400px) foo { a { color: red; } }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-at-rules",
+     "fatal": false,
+     "message": "Invalid prelude 'card (min-width:400px) foo' found for at-rule '@container'. Expected '[ <container-name> ]? <container-condition>'.",
+     "line": 1,
+     "column": 36,
+     "endLine": 1,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "an invalid media query of an import",
+   "code": "@import url(a.css) screen and (min-width:);",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "name": "an invalid media query on a later line",
+   "code": "@media screen,\n  (min-width: 1px) and foo { a { color: red; } }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-at-rules",
+     "fatal": false,
+     "message": "Invalid prelude 'screen,(min-width:1px) and foo' found for at-rule '@media'. Expected '<media-query-list>'.",
+     "line": 2,
+     "column": 24,
+     "endLine": 2,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "a nest rule",
+   "code": "a { @nest .b & { color: red; } }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-at-rules",
+     "fatal": false,
+     "message": "Unknown at-rule '@nest' found.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "css/no-invalid-at-rules",
+     "fatal": false,
+     "message": "Unknown descriptor 'color' found for at-rule '@nest'.",
+     "line": 1,
+     "column": 18,
+     "endLine": 1,
+     "endColumn": 23,
      "fix": null,
      "suggestions": []
     }

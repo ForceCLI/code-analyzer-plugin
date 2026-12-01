@@ -847,8 +847,10 @@ colors; `rules/slds/chroma.go`).
   visitor keys. The rules that parse a declaration value themselves call
   `csstree.ParseValue` and `csstree.Generate`, which are CSSTree's
   `parse(text, {context: "value", positions: true})` and `generate`.
-  skyfire's `csstree` gives Raw nodes for the preludes of `@media`,
-  `@container`, `@layer` and `@nest`, which no SLDS rule reads.
+  skyfire's `csstree` builds the nodes of at-rule preludes as CSSTree
+  does, so the rules visit the `var()` functions in the features of
+  `@media` and `@container` queries, the selectors of `@nest` and the
+  declarations of `@container style()`, as upstream does.
 - HTML (3 rules, `no-deprecated-classes-slds2` also in CSS): ESLint's
   JavaScript language with the tree of `eshtml`: its tokens and
   `CommentContent` comments (directives such as `<!-- eslint-disable-line
@@ -932,26 +934,23 @@ the syntax strings of @eslint/css-tree's `data.js` (mdn-data 2.23.0 with
 CSSTree's patch), written by `generate/extract-css-data.js`; all 1209
 syntaxes parse, and their generated text equals CSSTree's. use-baseline uses
 the plugin's generated Baseline data. The package has its own copy of
-CSSTree's tokenizer, because skyfire's is not exported, and
-`raw_prelude.go`, a token scanner that recovers what CSSTree's LayerList and
-`@import` media-prelude parsers build from skyfire's Raw preludes.
+CSSTree's tokenizer, because skyfire's is not exported; the lexer uses it
+on generated text. The rules read the prelude nodes that skyfire's csstree
+builds as CSSTree does: MediaQueryList, MediaQuery, Condition, Feature,
+FeatureRange, Ratio and GeneralEnclosed for `@media`, `@container` and the
+media queries of `@import`, and LayerList and Layer for `@layer`. A prelude
+that CSSTree does not parse is a Raw node in both. So use-baseline reports
+media conditions, prefer-logical-properties reports the units of media and
+container queries, and no-invalid-at-rules reports an invalid `@media` or
+`@container` prelude at the node CSSTree builds for the mismatched token,
+with the text CSSTree generates from the prelude's nodes (`(min-width:600px)`
+for `(min-width: 600px)`).
 
-Of 333 cases (270 from the plugin's tests, 63 written; 13 upstream cases
-use `customSyntax`, which code analyzer rejects, and are not recorded), 315
-match, 9 are the upstream errors and bugs listed below, and 9 depend on
-media-query nodes (`testdata/skipped.json`). On 1673 CSS files (15057
-file and rule runs) the results are identical except 3 upstream errors and
-1 run with media conditions. skyfire's csstree parses `@media` and
-`@container` preludes as Raw, where CSSTree builds MediaQueryList,
-MediaQuery, Condition, Feature, FeatureRange and GeneralEnclosed nodes, so:
-
-- use-baseline reports no media conditions;
-- prefer-logical-properties does not report units in media or container
-  queries;
-- no-invalid-at-rules reports an invalid `@media` or `@container` prelude
-  at the mismatched Raw token, with the original prelude text in place of
-  CSSTree's generated text; whether a prelude is valid is the same as
-  upstream.
+Of 355 cases (270 from the plugin's tests, 85 written; 13 upstream cases
+use `customSyntax`, which code analyzer rejects, and are not recorded), 344
+match and 11 are the upstream errors and bugs listed below. On 1673 CSS
+files (15057 file and rule runs) the results are identical except 3 runs in
+which upstream throws.
 
 ### Deprecated Core Rules
 
@@ -2761,7 +2760,7 @@ of the rule's package). Source locations are in the installed packages.
 | `@lwc/lwc/ssr-no-restricted-browser-globals` | an options object without `restricted-globals` (`[{}]`) | `lib/rules/ssr/ssr-no-restricted-browser-globals.js:51` calls `Object.entries(undefined)` | reads it as no restricted globals |
 | `@lwc/lwc/consistent-component-name` | a default import before `LightningElement` in an import of `lwc` | `lib/util/component.js:32` reads `imported.name` of the default specifier | skips specifiers without an imported name |
 | `@salesforce-ux/slds/no-deprecated-tokens-slds1` | `token(constructor)`, `t(toString)`, `token(__proto__)` or another `Object.prototype` name | `token in auraToLwc` is true for inherited properties, and the rule then calls `startsWith` on a function | no report |
-| `css/no-duplicate-imports`, `css/use-layers` | `@import;` (a null prelude), or an `@import` whose prelude is neither a string nor a url (a Raw prelude without children) | both read `node.prelude.children[...]` | no-duplicate-imports skips the at-rule; use-layers reports the import as missing a layer |
+| `css/no-duplicate-imports`, `css/use-layers` | `@import;` (a null prelude), or an `@import` whose prelude is neither a string nor a url or whose media query list does not parse (a Raw prelude without children) | both read `node.prelude.children[...]` | no-duplicate-imports skips the at-rule; use-layers reports the import as missing a layer |
 | `css/no-important` | a flag other than `important` (`!ie`, which tolerant parsing keeps) | the rule's regular expression does not match, and it reads `.index` of null | skips the declaration |
 | `css/prefer-logical-properties` | an empty value of a property with logical values (`text-align: ;`) | it reads `children[0].type` of an empty list | skips the declaration |
 | `css/use-baseline` | an `@supports` declaration with a Raw value (`@supports (--x: 1)`), or `selector()` with a selector list, which CSSTree gives as Raw | `forEach` on undefined; "conditionChild.value.children is not iterable" | records the property without values, or no selectors |
@@ -2843,8 +2842,6 @@ and eslint-plugin-jest 29.16.0.
   dump of the ESLint options.
 - Only ported rules run (see Running Rules).
 - The rules do not reproduce the upstream errors and bugs above.
-- `@media` and `@container` preludes are not parsed into nodes, which three
-  `@eslint/css` rules depend on (see @eslint/css Rules).
 - The 26 React Compiler rules of eslint-plugin-react-hooks are not ported
   yet (see `rules/reactcompiler/CHECKLIST.md`).
 - Parsing error messages are skyfire's, which follow esbuild's wording,

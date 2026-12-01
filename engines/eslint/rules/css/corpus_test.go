@@ -15,10 +15,8 @@ import (
 // file of JSON lines {file, rule, options, error, messages}, each the
 // messages ESLint gives for a file with one rule turned on, with code
 // analyzer's CSS language options (generate/record-css-corpus.js). Lines
-// that differ fail the test, except that a line whose file contains
-// @media, @container, @layer or @import is only logged, since skyfire's
-// csstree leaves some of their preludes Raw, and a line for which
-// upstream throws is only logged.
+// that differ fail the test, except that a line for which upstream throws
+// is only logged.
 func TestRules_match_upstream_on_the_files_of_a_corpus(t *testing.T) {
 	path := os.Getenv("CSS_CORPUS_RESULTS")
 	if path == "" {
@@ -31,7 +29,7 @@ func TestRules_match_upstream_on_the_files_of_a_corpus(t *testing.T) {
 	defer f.Close()
 	scanner := bufio.NewScanner(f)
 	scanner.Buffer(make([]byte, 64<<20), 64<<20)
-	lines, same, rawPrelude, differ := 0, 0, 0, 0
+	lines, same, throws, differ := 0, 0, 0, 0
 	for scanner.Scan() {
 		var line struct {
 			File     string             `json:"file"`
@@ -55,7 +53,7 @@ func TestRules_match_upstream_on_the_files_of_a_corpus(t *testing.T) {
 		got, verr := ruletest.Verify(t, line.Rule, c)
 		if line.Error != "" {
 			t.Logf("%s %s: upstream throws %q; port: %v %s", line.File, line.Rule, line.Error, verr, jsonOf(got))
-			differ++
+			throws++
 			continue
 		}
 		if got == nil {
@@ -69,16 +67,11 @@ func TestRules_match_upstream_on_the_files_of_a_corpus(t *testing.T) {
 			same++
 			continue
 		}
-		if strings.Contains(string(code), "@media") || strings.Contains(string(code), "@container") || strings.Contains(string(code), "@layer") || strings.Contains(string(code), "@import") {
-			rawPrelude++
-			t.Logf("RAW PRELUDE %s %s:\n got %v %s\nwant %s", line.File, line.Rule, verr, jsonOf(got), jsonOf(want))
-			continue
-		}
 		differ++
 		t.Errorf("%s %s:\n got %v %s\nwant %s", line.File, line.Rule, verr, jsonOf(got), jsonOf(want))
 	}
 	if err := scanner.Err(); err != nil {
 		t.Fatal(err)
 	}
-	t.Logf("%d lines: %d identical, %d differ in files with Raw preludes, %d differ otherwise", lines, same, rawPrelude, differ)
+	t.Logf("%d lines: %d identical, %d where upstream throws, %d differ", lines, same, throws, differ)
 }

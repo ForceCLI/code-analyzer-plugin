@@ -1,9 +1,7 @@
 // Cases written for this port, recorded with the installed plugin
 // (generate/extract-css-rule-cases.js). The names of the cases whose
 // upstream result the port does not reproduce start with "bug:" or
-// "throws:" (../differences.json); the names of the cases that depend on
-// prelude nodes skyfire's csstree does not build start with "raw:"
-// (../skipped.json).
+// "throws:" (../differences.json).
 module.exports = [
 	{
 		rule: 'no-duplicate-imports',
@@ -11,6 +9,7 @@ module.exports = [
 			{name: 'imports with media queries', code: '@import url(a.css) screen;\n@import "b.css" print;'},
 			{name: 'throws: an import without a prelude', code: '@import;\n@import;'},
 			{name: 'throws: an import of an identifier', code: '@import foo;\n@import foo;'},
+			{name: 'throws: imports whose media queries do not parse', code: '@import url(a.css) screen 1px;\n@import url(a.css) screen 1px;'},
 		],
 		invalid: [
 			{name: 'duplicate imports with media queries', code: '@import url(a.css) screen;\n@import url(a.css) print and (color);'},
@@ -35,11 +34,16 @@ module.exports = [
 		valid: [
 			{name: 'throws: a value without children', code: 'a { text-align: ; }'},
 			{name: 'bug: a value named after an Object.prototype property', code: 'a { float: constructor; }'},
+			{name: 'a media range with an equals sign, which CSSTree gives as raw', code: '@media (width = 50vw) { a { color: red; } }'},
 		],
 		invalid: [
-			{name: 'raw: a unit in a media query', code: '@media (min-width: 50vw) { a { color: red; } }'},
-			{name: 'raw: a unit in a container query', code: '@container (min-width: 50vh) { a { color: red; } }'},
+			{name: 'a unit in a media query', code: '@media (min-width: 50vw) { a { color: red; } }'},
+			{name: 'a unit in a container query', code: '@container (min-width: 50vh) { a { color: red; } }'},
 			{name: 'a unit in a supports condition', code: '@supports (width: 50vw) { a { color: red; } }'},
+			{name: 'units in a media range', code: '@media (50vw < width <= 60vh) { a { color: red; } }'},
+			{name: 'a unit in a media query of an import', code: '@import url(a.css) (min-width: 50vw);'},
+			{name: 'a unit in a nested media query', code: 'a { @media (min-height: 10vh) { color: red; } }'},
+			{name: 'units in a container query with a name and style()', code: '@container card style(width: 50vw) and (height > 10vh) { a { color: red; } }'},
 		],
 	},
 	{
@@ -48,6 +52,7 @@ module.exports = [
 			{name: 'a layer name that matches the pattern after a comment', code: '@layer /* x */ foo, bar.baz { a { color: red; } }', options: [{layerNamePattern: '^[a-z]+$'}]},
 			{name: 'an import with a layer and a media query', code: '@import url(a.css) layer(x) screen;'},
 			{name: 'an import with an unnamed layer and a media query', code: '@import url(a.css) layer screen;', options: [{allowUnnamedLayers: true}]},
+			{name: 'an import with a layer and a media query list', code: '@import url(a.css) layer(x) screen, (min-width: 1px);'},
 		],
 		invalid: [
 			{name: 'layer names in a statement', code: '@layer Foo, bar.Baz, qux;', options: [{layerNamePattern: '^[a-z]+$'}]},
@@ -56,10 +61,12 @@ module.exports = [
 			{name: 'a layer prelude CSSTree does not parse', code: '@layer Foo Bar;', options: [{layerNamePattern: '^[a-z]+$'}]},
 			{name: 'a layer prelude with a space before a dot', code: '@layer Foo .bar;', options: [{layerNamePattern: '^[a-z]+$'}]},
 			{name: 'a layer name of an import', code: '@import url(a.css) layer(Foo.bar);', options: [{layerNamePattern: '^[a-z]+$'}]},
-			{name: 'raw: a layer name of an import with a media query', code: '@import url(a.css) layer(Foo.bar) screen;', options: [{layerNamePattern: '^[a-z]+$'}]},
+			{name: 'a layer name of an import with a media query', code: '@import url(a.css) layer(Foo.bar) screen;', options: [{layerNamePattern: '^[a-z]+$'}]},
 			{name: 'an import with a media query', code: '@import url(a.css) screen;'},
 			{name: 'an import with an unnamed layer and a media query', code: '@import url(a.css) layer screen;'},
 			{name: 'throws: an import without a prelude', code: '@import;'},
+			{name: 'throws: an import whose media query does not parse', code: '@import url(a.css) layer(Foo) screen 1px;', options: [{layerNamePattern: '^[a-z]+$'}]},
+			{name: 'a layer name of an import with a media query list', code: '@import url(a.css) layer(Foo) screen, (min-width: 1px);', options: [{layerNamePattern: '^[a-z]+$'}]},
 		],
 	},
 	{
@@ -68,9 +75,14 @@ module.exports = [
 			{name: 'throws: a supports declaration with a raw value', code: '@supports (--x: 1) { a { color: red; } }'},
 			{name: 'throws: a supports selector list', code: '@supports selector(:has(a), b) { a { color: red; } }'},
 			{name: 'a property tested in supports', code: '@supports (accent-color: auto) { a { accent-color: auto; } }'},
+			{name: 'a media condition in nested parentheses', code: '@media ((color-gamut: srgb)) { a { color: red; } }'},
+			{name: 'a media condition of an import', code: '@import url(a.css) (color-gamut: srgb);'},
+			{name: 'a media condition in a range', code: '@media (color-gamut > 1) { a { color: red; } }'},
 		],
 		invalid: [
-			{name: 'raw: a media condition after a media type', code: '@media screen and (color-gamut: srgb) { a { color: red; } }'},
+			{name: 'a media condition after a media type', code: '@media screen and (color-gamut: srgb) { a { color: red; } }'},
+			{name: 'media conditions of several media queries', code: '@media screen, (device-posture: folded), not print and (color-gamut: p3) { a { color: red; } }'},
+			{name: 'a media condition in a nested media rule', code: 'a { @media (color-gamut: srgb) { color: red; } }'},
 			{name: 'a year of availability', code: 'a { accent-color: auto; }', options: [{available: 2020}]},
 			{name: 'a pseudo element', code: 'a::backdrop { color: red; }', options: [{available: 2020}]},
 			{name: 'nesting', code: 'a { & b { color: red; } }', options: [{available: 2022}]},
@@ -82,12 +94,20 @@ module.exports = [
 			{name: 'a valid media query list', code: '@media screen and (min-width: 600px), print { a { color: red; } }'},
 			{name: 'a valid container query', code: '@container sidebar (min-width: 400px) { a { color: red; } }'},
 			{name: 'a valid layer list', code: '@layer a, b.c;'},
+			{name: 'a valid media range', code: '@media (400px <= width <= 700px) { a { color: red; } }'},
+			{name: 'a valid media feature with a ratio', code: '@media (min-aspect-ratio: 16/9) { a { color: red; } }'},
+			{name: 'a valid container query with style()', code: '@container card style(--x: y) { a { color: red; } }'},
 		],
 		invalid: [
-			{name: 'raw: an invalid media query whose nodes CSSTree builds', code: '@media dark (&:is(.dark *)) { a { color: red; } }'},
-			{name: 'raw: an invalid media query with a space after a colon', code: '@media (min-width: 600px) and foo bar { a { color: red; } }'},
+			{name: 'an invalid media query whose nodes CSSTree builds', code: '@media dark (&:is(.dark *)) { a { color: red; } }'},
+			{name: 'an invalid media query with a space after a colon', code: '@media (min-width: 600px) and foo bar { a { color: red; } }'},
 			{name: 'an invalid media query CSSTree leaves raw', code: '@media "foo" { a { color: red; } }'},
 			{name: 'an invalid layer prelude', code: '@layer a b;'},
+			{name: 'a media range with an equals sign', code: '@media (width = 600px) { a { color: red; } }'},
+			{name: 'an invalid container query', code: '@container card (min-width: 400px) foo { a { color: red; } }'},
+			{name: 'an invalid media query of an import', code: '@import url(a.css) screen and (min-width:);'},
+			{name: 'an invalid media query on a later line', code: '@media screen,\n  (min-width: 1px) and foo { a { color: red; } }'},
+			{name: 'a nest rule', code: 'a { @nest .b & { color: red; } }'},
 			{name: 'an at-rule with a vendor prefix', code: '@-webkit-keyframes 1x { from { color: red; } }'},
 			{name: 'a descriptor with a vendor prefix', code: '@font-face { -webkit-font-display: foo; }'},
 			{name: 'a page without a prelude', code: '@page { margin: foo; }'},

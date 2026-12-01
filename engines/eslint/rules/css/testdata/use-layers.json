@@ -571,6 +571,14 @@
    "messages": []
   },
   {
+   "valid": true,
+   "name": "an import with a layer and a media query list",
+   "code": "@import url(a.css) layer(x) screen, (min-width: 1px);",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
    "valid": false,
    "name": "layer names in a statement",
    "code": "@layer Foo, bar.Baz, qux;",
@@ -703,7 +711,7 @@
   },
   {
    "valid": false,
-   "name": "raw: a layer name of an import with a media query",
+   "name": "a layer name of an import with a media query",
    "code": "@import url(a.css) layer(Foo.bar) screen;",
    "options": [
     {
@@ -773,6 +781,43 @@
    "parser": "css",
    "error": "Cannot read properties of null (reading 'children')",
    "messages": []
+  },
+  {
+   "valid": false,
+   "name": "throws: an import whose media query does not parse",
+   "code": "@import url(a.css) layer(Foo) screen 1px;",
+   "options": [
+    {
+     "layerNamePattern": "^[a-z]+$"
+    }
+   ],
+   "parser": "css",
+   "error": "Cannot read properties of undefined (reading '1')",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "name": "a layer name of an import with a media query list",
+   "code": "@import url(a.css) layer(Foo) screen, (min-width: 1px);",
+   "options": [
+    {
+     "layerNamePattern": "^[a-z]+$"
+    }
+   ],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/use-layers",
+     "fatal": false,
+     "message": "Expected layer name 'Foo' to match pattern '^[a-z]+$'.",
+     "line": 1,
+     "column": 26,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
   }
  ]
 }

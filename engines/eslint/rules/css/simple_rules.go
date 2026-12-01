@@ -24,11 +24,24 @@ func noEmptyBlocks(ctx *linter.RuleContext) linter.Listeners {
 	}
 }
 
+// importPreludeChild is node.prelude.children[i] of an @import, or nil
+// when the at-rule has no prelude, when its prelude is Raw (CSSTree gives a
+// Raw prelude when it does not start with a url or a string or when the
+// rest of it does not parse) or when it has fewer children. Upstream
+// throws reading the children of a null or Raw prelude.
+func importPreludeChild(atrule *csstree.Atrule, i int) csstree.Node {
+	prelude, ok := atrule.Prelude.(*csstree.AtrulePrelude)
+	if !ok || prelude == nil || i >= len(prelude.Children) {
+		return nil
+	}
+	return prelude.Children[i]
+}
+
 // importURL is node.prelude.children[0].value of an @import: the value of
 // its url or string. Upstream throws when the at-rule has no prelude or
-// its prelude is not a url or a string; the port skips such at-rules.
+// its prelude is Raw; the port skips such at-rules.
 func importURL(atrule *csstree.Atrule) (string, bool) {
-	switch first := importPreludeOf(atrule.Prelude).first.(type) {
+	switch first := importPreludeChild(atrule, 0).(type) {
 	case *csstree.Url:
 		return first.Value, true
 	case *csstree.String:
