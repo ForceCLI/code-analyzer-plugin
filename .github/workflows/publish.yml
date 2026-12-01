@@ -42,8 +42,15 @@ jobs:
           unzip -q "$dir/$archive" aer -d "$dir/bin"
           echo "$dir/bin" >> "$GITHUB_PATH"
           "$dir/bin/aer" --version
+      # The build cache holds about 2.6 GB after the tests and grows by about
+      # 1.7 GB for each platform, mostly the TypeScript compiler's packages,
+      # which is more than the runner's free disk space. The platforms share
+      # no compiled packages, so the cache is removed after the tests and
+      # after each platform's build.
       - name: Test
-        run: go test ./...
+        run: |
+          go test ./...
+          go clean -cache
       - name: Build
         run: |
           version="${GITHUB_REF_NAME#v}"
@@ -56,8 +63,10 @@ jobs:
             GOOS="$os" GOARCH="$arch" CGO_ENABLED=0 go build -trimpath \
               -ldflags "-s -w -X github.com/ForceCLI/code-analyzer-plugin/cmd.Version=$version" \
               -o "dist/$os-$arch/$PLUGIN$ext" .
+            go clean -cache
             args="$args --executable $platform=dist/$os-$arch/$PLUGIN$ext"
           done
+          df -h .
           echo "EXECUTABLES=$args" >> "$GITHUB_ENV"
           "dist/linux-amd64/$PLUGIN" sf-plugin-manifest > dist/manifest.json
       - uses: docker/login-action@v3
