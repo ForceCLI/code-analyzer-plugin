@@ -170,4 +170,111 @@ module.exports = {
 			"declare const s: string;\n/a\\/b/.test(s);",
 		],
 	},
+	// The deprecated rules. The cases check the order of Intl.Collator,
+	// which the port approximates, the allowTypeImports handling of
+	// no-restricted-imports and messages that name a variable twice.
+	'sort-type-constituents': {
+		valid: [
+			"type T = 'a' | 'A' | 'b';",
+			"type T = 'A' | 'a' | 'b';",
+			"type T = 'a9' | 'a10' | 'a100';",
+			"type T = T2 | T10;",
+		],
+		invalid: [
+			"type T = 'a10' | 'a9';",
+			"type T = 'b' | 'A' | 'a';",
+			"type T = 'é' | 'e' | 'f' | 'E';",
+			"type T = 'a-b' | 'a_b' | 'ab' | 'a b' | 'a.b' | 'a$b';",
+			"type T = _a | $a | a | A;",
+			"type T = 'ä' | 'z' | 'a';",
+			"type T = '😀' | 'a' | '中' | 'Z';",
+			"type T = 'x2' | 'x02' | 'x1';",
+			"type T = B | C | A;",
+			{code: "type T = 'b' | 'A' | 'a';", options: [{caseSensitive: true}]},
+			{code: 'type T = (B | C) & A & (D & E);', options: [{checkUnions: false}]},
+			"let x: B | A = null!;",
+		],
+	},
+	'no-restricted-imports': {
+		valid: [
+			{code: "import type { x } from 'foo';", options: [{paths: ['foo'], patterns: [{group: ['foo'], allowTypeImports: true}]}]},
+			{code: "import type { x } from 'Foo/bar';", options: [{patterns: [{group: ['foo/*'], allowTypeImports: true}, {group: ['Foo/*']}]}]},
+			{code: "import type { x } from 'foo/bar';", options: [{patterns: [{regex: '^FOO/', allowTypeImports: true}, {group: ['foo/*']}]}]},
+			{code: "import type foo = require('foo');", options: [{paths: [{name: 'foo', allowTypeImports: true}]}]},
+			{code: "export type * from 'foo';", options: [{paths: [{name: 'foo', allowTypeImports: true}]}]},
+		],
+		invalid: [
+			{code: "import type { x } from 'Foo/bar';", options: [{patterns: [{group: ['foo/*'], caseSensitive: true, allowTypeImports: true}, {group: ['Foo/*']}]}]},
+			{code: "import type { x } from 'foo/bar';", options: [{patterns: [{regex: '^FOO/', caseSensitive: true, allowTypeImports: true}, {group: ['foo/*']}]}]},
+			{code: "import { type x, y } from 'foo';", options: [{paths: ['foo'], patterns: [{group: ['foo'], allowTypeImports: true}]}]},
+			{code: "import foo = require('foo');", options: [{paths: [{name: 'foo', importNames: ['default']}]}]},
+			{code: "import foo = require(' foo ');", options: ['foo']},
+			{code: "export type * from 'foo';", options: [{patterns: [{group: ['foo'], allowTypeImports: true}]}]},
+			{code: "export * from 'foo';", options: [{paths: [{name: 'foo', allowTypeImports: true}]}]},
+		],
+	},
+	'no-loop-func': {
+		valid: [
+			'for (var i = 0; i < l; i++) { (function () { i; })(); }',
+		],
+		invalid: [
+			'for (var i = 0; i < l; i++) { a.push(function () { return i + i; }); }',
+			'for (var i = 0; i < l; i++) { a.push(() => i + j + i); } var j;',
+			'for (var i = 0; i < l; i++) { a.push(function f() { f; i; }); }',
+		],
+	},
+	'no-empty-interface': {
+		valid: [
+			{code: 'interface Bar {}\ninterface Foo extends Bar {}', options: [{allowSingleExtends: true}]},
+		],
+		invalid: [
+			{code: 'declare module "m" {\n  interface Foo extends Bar {}\n}', filename: 'test.d.ts'},
+			{code: 'declare namespace N {\n  interface Foo<T> extends Bar<T> {}\n}', filename: 'test.d.ts'},
+			{code: 'namespace N {\n  interface Foo extends Bar {}\n}', filename: 'test.d.ts'},
+			{code: 'declare module "m" {\n  interface Foo extends Bar {}\n}', filename: 'test.ts'},
+			'interface Foo extends Bar, Baz {}',
+		],
+	},
+	'prefer-ts-expect-error': {
+		valid: [
+			'// @ts-ignored-not\nlet a;',
+			'/* foo @ts-ignore */',
+		],
+		invalid: [
+			'// \u00a0@ts-ignore\nlet a;',
+			'/*\n * foo\n * @ts-ignore @ts-ignore\n */\nlet a;',
+			'/* a\u2028 @ts-ignore */',
+			'/// @ts-ignore',
+		],
+	},
+	'no-var-requires': {
+		valid: [
+			{code: "const a = require('foo/bar');", options: [{allow: ['/bar$']}]},
+			'require("a");',
+		],
+		invalid: [
+			"const a = require?.('foo');",
+			"const a = require('foo')?.bar;",
+			{code: "const a = require(`foo${x}`);", options: [{allow: ['foo']}]},
+			"const a = <any>require('foo');",
+		],
+	},
+	'no-type-alias': {
+		valid: [],
+		invalid: [
+			'type T = keyof typeof x | readonly string[] | readonly [];',
+			'type T = unique symbol;',
+			'type T = asserts;',
+			{code: 'type T = A<B> | (new () => C) & D;', options: [{allowAliases: 'in-unions', allowGenerics: 'always'}]},
+		],
+	},
+	'typedef': {
+		valid: [],
+		invalid: [
+			{code: 'for (const [a, b] of c) {}\nfor (const {a} in c) {}\nconst [x] = y;', options: [{arrayDestructuring: true, objectDestructuring: true, variableDeclaration: true}]},
+			{code: 'class C { constructor(private a = 1, public b: string = "", readonly [c] = d) {} accessor e = 1; [f] = 2; "g" = 3 }', options: [{parameter: true, memberVariableDeclaration: true}]},
+			{code: 'function f({a}: T, [b], ...c) {}\nconst g = ([h]: T) => {};', options: [{parameter: true, arrowParameter: true, arrayDestructuring: true, objectDestructuring: true}]},
+			{code: 'interface I { a; [k: string]; "b"; [c] }', options: [{propertyDeclaration: true}]},
+		],
+	},
 };

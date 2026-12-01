@@ -1,0 +1,130 @@
+{
+ "rule": "import/no-import-module-exports",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import a from 'a';\nmodule.exports = a;\n",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/g3/entry/index.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import a from \"a\"; module.exports = a;",
+   "options": [
+    {
+     "exceptions": [
+      "**/entry/*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/g3/entry/other.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import exports from \"x\"; exports.a = 1;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import a from \"a\"; function f(module) { module.exports = a; }",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import a from \"a\"; this.exports = a;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import a from 'a';\nmodule.exports = a;\n",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/g3/entry/other.js",
+   "messages": [
+    {
+     "ruleId": "import/no-import-module-exports",
+     "fatal": false,
+     "message": "Cannot use import declarations in modules that export using CommonJS (module.exports = 'foo' or exports.bar = 'hi')",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import a from \"a\"; import b from \"b\"; exports.c = a;",
+   "options": [
+    {
+     "exceptions": [
+      "**/nothing/*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/g3/entry/other.js",
+   "messages": [
+    {
+     "ruleId": "import/no-import-module-exports",
+     "fatal": false,
+     "message": "Cannot use import declarations in modules that export using CommonJS (module.exports = 'foo' or exports.bar = 'hi')",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-import-module-exports",
+     "fatal": false,
+     "message": "Cannot use import declarations in modules that export using CommonJS (module.exports = 'foo' or exports.bar = 'hi')",
+     "line": 1,
+     "column": 20,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import a from \"a\"; export const b = 1; module.exports.c = a; exports.d = 1;",
+   "options": [],
+   "sourceType": "module",
+   "jsx": true,
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-import-module-exports",
+     "fatal": false,
+     "message": "Cannot use import declarations in modules that export using CommonJS (module.exports = 'foo' or exports.bar = 'hi')",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

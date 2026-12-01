@@ -1,0 +1,159 @@
+{
+ "rule": "import/no-unassigned-import",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import './styles.css'",
+   "options": [
+    {
+     "allow": [
+      "**/*.css"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require('./styles.css')",
+   "options": [
+    {
+     "allow": [
+      "**/styles.css"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import 'babel-register'",
+   "options": [
+    {
+     "allow": [
+      "babel-*"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import './a'",
+   "options": [
+    {
+     "allow": [
+      "tests/files/a"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const a = require('a')",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require('a').b",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import './styles.css'",
+   "options": [
+    {
+     "allow": [
+      "*.scss"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unassigned-import",
+     "fatal": false,
+     "message": "Imported module should be assigned",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import 'lodash'",
+   "options": [
+    {
+     "allow": []
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unassigned-import",
+     "fatal": false,
+     "message": "Imported module should be assigned",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require('x'); import {} from 'y'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unassigned-import",
+     "fatal": false,
+     "message": "Imported module should be assigned",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-unassigned-import",
+     "fatal": false,
+     "message": "Imported module should be assigned",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

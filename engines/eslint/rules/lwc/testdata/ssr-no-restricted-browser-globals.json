@@ -1,0 +1,932 @@
+{
+ "rule": "@lwc/lwc/ssr-no-restricted-browser-globals",
+ "skipped": 61,
+ "cases": [
+  {
+   "valid": true,
+   "code": "\n                import { LightningElement } from 'lwc';\n                import tmplA from './a.html';\n\n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    // we can't use window here\n                  }\n                  renderedCallback() {\n                    window.foo = true;\n                  }\n                  bar() {\n                    this.template.classList.add('foo');\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import { LightningElement } from 'lwc';\n                import tmplA from './a.html';\n\n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    // we can't use window here\n                  }\n                  renderedCallback() {\n                    this.bar();\n                  }\n                  bar() {\n                    window.foo = true;\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import { LightningElement } from 'lwc';\n                import tmplA from './a.html';\n\n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    // we can't use window here\n                  }\n                  renderedCallback() {\n                    this.bar();\n                  }\n                  bar() {\n                    doSomething(window);\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import { LightningElement } from 'lwc';\n                import tmplA from './a.html';\n\n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    // we can't use window here\n                  }\n                  bar() {\n                    doSomething(window);\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import { LightningElement } from 'lwc';\n\n                function notInvokedDuringSSR() {\n                  window.futzAround();\n                }\n\n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    // we can't use window here\n                  }\n                  bar() {\n                    notInvokedDuringSSR();\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import { LightningElement } from 'lwc';\n\n                function notInvokedDuringSSR() {\n                  window.futzAround();\n                }\n\n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    // we can't use window here\n                  }\n                  renderedCallback() {\n                    notInvokedDuringSSR();\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import { LightningElement } from 'lwc';\n\n                function notInvokedDuringSSR() {\n                  window.futzAround();\n                }\n\n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    // we can't use window here\n                  }\n                  renderedCallback() {\n                    this.bar();\n                  }\n                  bar() {\n                    notInvokedDuringSSR();\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n              import { LightningElement } from 'lwc';\n\n              export default class Foo extends LightningElement {\n                connectedCallback() {\n                  if(typeof document !== 'undefined') {\n                    window.x = 1;\n                  }\n                }\n              }\n          ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n              import { LightningElement } from 'lwc';\n\n              export default class Foo extends LightningElement {\n                connectedCallback() {\n                  if(typeof window !== 'undefined') {\n                    window.x = 1;\n                  }\n                }\n              }\n          ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n              import { LightningElement } from 'lwc';\n\n              export default class Foo extends LightningElement {\n                connectedCallback() {\n                  if(!import.meta.env.SSR) {\n                    window.x = 1;\n                  }\n                }\n              }\n          ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const f = new Foo();",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const name = new Foo();",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n              let screen = 'mobile';\n              export default class Foo extends LightningElement {\n                connectedCallback() {\n                  let name = \"hello\";\n                  screen;\n                }\n              }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n              let name;\n              let screen = 'mobile';\n              export default class Foo extends LightningElement {\n                connectedCallback() {\n                  name = \"hello\";\n                  screen;\n                }\n              }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n              import { name } from 'some/component';\n              export default class Foo extends LightningElement {\n                connectedCallback() {\n                  name();\n                }\n              }\n          ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "btoa('lwc');",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "document",
+   "options": [
+    {
+     "restricted-globals": {
+      "document": false
+     }
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n            import { LightningElement } from 'lwc';\n\n            export default class Foo extends LightningElement {\n              foo = globalThis.document?.x;\n            }\n          ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n            import { LightningElement } from 'lwc';\n\n            export default class Foo extends LightningElement {\n              constructor() {\n                console.log(globalThis.document?.x);\n              }\n            }\n          ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n              import { LightningElement } from 'lwc';\n\n              export default class Foo extends LightningElement {\n                connectedCallback() {\n                  globalThis.document?.addEventListener('click', () => {});\n                }\n              }\n          ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n              import { LightningElement } from 'lwc';\n\n              export default class Foo extends LightningElement {\n                connectedCallback() {\n                  globalThis.addEventListener?.('click', () => {});\n                }\n              }\n          ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import { LightningElement } from 'lwc';\n\n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    doSomethingWith(globalThis);\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import { LightningElement } from 'lwc';\n\n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    const list = [globalThis.DOMException];\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import { LightningElement } from 'lwc';\n\n                export default class Foo extends LightningElement {\n                  get url() {\n                    return globalThis.location?.href;\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import { LightningElement } from 'lwc';\n\n                export default class Foo extends LightningElement {\n                  get url() {\n                    return !import.meta.env.SSR ? globalThis.location.href : null;\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import { LightningElement } from 'lwc';\n\n                export default class Foo extends LightningElement {\n                  get url() {\n                    if (!import.meta.env.SSR) {\n                      return globalThis.location.href;\n                    }\n                    return null;\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "sample",
+   "options": [
+    {
+     "restricted-globals": {
+      "sample": true
+     }
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `sample`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.sample`).",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 7,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                import { LightningElement } from 'lwc';\n\n                document.futzAround();\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `document`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.document`).",
+     "line": 4,
+     "column": 17,
+     "endLine": 4,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                import { LightningElement } from 'lwc';\n\n                {\n                  document.futzAround();\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `document`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.document`).",
+     "line": 5,
+     "column": 19,
+     "endLine": 5,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                import { LightningElement } from 'lwc';\n\n                for (const thing of things) {\n                  document.futzAround(thing);\n                }\n\n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    // we can't use document here\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `document`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.document`).",
+     "line": 5,
+     "column": 19,
+     "endLine": 5,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                import { LightningElement } from 'lwc';\n\n                function writer() {\n                  document.write(\"Hello world\")\n                };\n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    writer();\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `document`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.document`).",
+     "line": 5,
+     "column": 19,
+     "endLine": 5,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                import { LightningElement } from 'lwc';\n\n                const writer = function() {\n                  document.write(\"Hello world\")\n                };\n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    writer();\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `document`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.document`).",
+     "line": 5,
+     "column": 19,
+     "endLine": 5,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                import { LightningElement } from 'lwc';\n\n                const writer = () => {\n                  document.write(\"Hello world\")\n                };\n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    writer();\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `document`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.document`).",
+     "line": 5,
+     "column": 19,
+     "endLine": 5,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                import { LightningElement } from 'lwc';\n                import tmplA from './a.html';\n\n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    window.foo = true;\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `foo`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.foo`).",
+     "line": 7,
+     "column": 21,
+     "endLine": 7,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                import { LightningElement } from 'lwc';\n                import tmplA from './a.html';\n\n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    this.foo();\n                  }\n                  foo() {\n                    window.bar = true;\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `bar`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.bar`).",
+     "line": 10,
+     "column": 21,
+     "endLine": 10,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                import { LightningElement } from 'lwc';\n                import tmplA from './a.html';\n\n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    this.foo();\n                  }\n                  foo() {\n                    doSomethingWith(window);\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `window`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.window`).",
+     "line": 10,
+     "column": 37,
+     "endLine": 10,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                import { LightningElement } from 'lwc';\n                import tmplA from './a.html';\n\n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    doSomethingWith(window);\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `window`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.window`).",
+     "line": 7,
+     "column": 37,
+     "endLine": 7,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              import { LightningElement } from 'lwc';\n\n              export default class Foo extends LightningElement {\n                connectedCallback() {\n                  if(!import.meta.env.notSSR) {\n                    window.x = 1;\n                  }\n                }\n              }\n          ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `x`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.x`).",
+     "line": 7,
+     "column": 21,
+     "endLine": 7,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              import { LightningElement } from 'lwc';\n\n              export default class Foo extends LightningElement {\n                connectedCallback() {\n                  if(!import.meta.notenv.SSR) {\n                    window.x = 1;\n                  }\n                }\n              }\n          ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `x`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.x`).",
+     "line": 7,
+     "column": 21,
+     "endLine": 7,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              import { LightningElement } from 'lwc';\n\n              export default class Foo extends LightningElement {\n                connectedCallback() {\n                  if(!notimport.meta.env.SSR) {\n                    window.x = 1;\n                  }\n                }\n              }\n          ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `x`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.x`).",
+     "line": 7,
+     "column": 21,
+     "endLine": 7,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n            import { LightningElement } from 'lwc';\n            import tmplA from './a.html';\n\n            export default class Foo extends LightningElement {\n              constructor() {\n                console.log(window.x);\n              }\n            }\n        ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `x`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.x`).",
+     "line": 7,
+     "column": 29,
+     "endLine": 7,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n            import { LightningElement } from 'lwc';\n\n            export default class Foo extends LightningElement {\n              foo = window.x;\n            }\n        ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `x`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.x`).",
+     "line": 5,
+     "column": 21,
+     "endLine": 5,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n            import { LightningElement } from 'lwc';\n\n            export default class Foo extends LightningElement {\n              foo = globalThis.document.x;\n            }\n        ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `document.x`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis.document?.x`).",
+     "line": 5,
+     "column": 21,
+     "endLine": 5,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n            import { LightningElement } from 'lwc';\n\n            export default class Foo extends LightningElement {\n              constructor() {\n                console.log(globalThis.document.x);\n              }\n            }\n        ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `document.x`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis.document?.x`).",
+     "line": 6,
+     "column": 29,
+     "endLine": 6,
+     "endColumn": 48,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              import { LightningElement } from 'lwc';\n\n              export default class Foo extends LightningElement {\n                url = window.location.href;\n              }\n          ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `location.href`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis.location?.href`).",
+     "line": 5,
+     "column": 23,
+     "endLine": 5,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              import { LightningElement } from 'lwc';\n\n              export default class Foo extends LightningElement {\n                url = window.location?.href;\n              }\n          ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `location.href`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis.location?.href`).",
+     "line": 5,
+     "column": 23,
+     "endLine": 5,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              import { LightningElement } from 'lwc';\n\n              export default class Foo extends LightningElement {\n                constructor() {\n                  window.location.href = '/path';\n                }\n              }\n          ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `location.href`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis.location?.href`).",
+     "line": 6,
+     "column": 19,
+     "endLine": 6,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              import { LightningElement } from 'lwc';\n\n              export default class Foo extends LightningElement {\n                connectedCallback() {\n                  document.addEventListener('click', () => {});\n                }\n              }\n          ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `document`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.document`).",
+     "line": 6,
+     "column": 19,
+     "endLine": 6,
+     "endColumn": 44,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              import { LightningElement } from 'lwc';\n\n              export default class Foo extends LightningElement {\n                connectedCallback() {\n                  document?.addEventListener('click', () => {});\n                }\n              }\n          ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `document`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.document`).",
+     "line": 6,
+     "column": 19,
+     "endLine": 6,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              import { LightningElement } from 'lwc';\n\n              export default class Foo extends LightningElement {\n                connectedCallback() {\n                  globalThis.document.addEventListener('click', () => {});\n                }\n              }\n          ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `document.addEventListener`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis.document?.addEventListener`).",
+     "line": 6,
+     "column": 19,
+     "endLine": 6,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              import { LightningElement } from 'lwc';\n\n              export default class Foo extends LightningElement {\n                connectedCallback() {\n                  globalThis.addEventListener('click', () => {});\n                }\n              }\n          ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `addEventListener`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.addEventListener`).",
+     "line": 6,
+     "column": 19,
+     "endLine": 6,
+     "endColumn": 46,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              import { LightningElement } from 'lwc';\n\n              export default class Foo extends LightningElement {\n                connectedCallback() {\n                  name = 'hello';\n                }\n              }\n          ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `name`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.name`).",
+     "line": 6,
+     "column": 19,
+     "endLine": 6,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              import { LightningElement } from 'lwc';\n\n              export default class Foo extends LightningElement {\n                get url() {\n                  return location.href;\n                }\n              }\n          ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `location`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.location`).",
+     "line": 6,
+     "column": 26,
+     "endLine": 6,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              import { LightningElement } from 'lwc';\n\n              export default class Foo extends LightningElement {\n                get url() {\n                  return window.location.href;\n                }\n              }\n          ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `location.href`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis.location?.href`).",
+     "line": 6,
+     "column": 26,
+     "endLine": 6,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              import { LightningElement } from 'lwc';\n\n              export default class Foo extends LightningElement {\n                get url() {\n                  return globalThis.location.href;\n                }\n              }\n          ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `location.href`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis.location?.href`).",
+     "line": 6,
+     "column": 26,
+     "endLine": 6,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                function utility() {\n                  window.fuzzAround();\n                }\n\n                export default class Foo {\n                  bar() {\n                    utility();\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `fuzzAround`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.fuzzAround`).",
+     "line": 3,
+     "column": 19,
+     "endLine": 3,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "addEventListener('resize', () => {});",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `addEventListener`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.addEventListener`).",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                function utility() {\n                    console.log(window.x);\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `x`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.x`).",
+     "line": 3,
+     "column": 33,
+     "endLine": 3,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                function getAttributes(element) {\n                    if (element instanceof Element) {\n                        return element.getAttributeNames();\n                    }\n                    return [];\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `Element`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.Element`).",
+     "line": 3,
+     "column": 44,
+     "endLine": 3,
+     "endColumn": 51,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                function getAttributes(element) {\n                    return element instanceof Element ? element.getAttributeNames() : [];\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `Element`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.Element`).",
+     "line": 3,
+     "column": 47,
+     "endLine": 3,
+     "endColumn": 54,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                function getJson(response) {\n                    if (response instanceof Response) {\n                        return response.json();\n                    }\n                    return Promise.resolve();\n                }\n            ",
+   "options": [
+    {
+     "restricted-globals": {
+      "Response": true
+     }
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `Response`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.Response`).",
+     "line": 3,
+     "column": 45,
+     "endLine": 3,
+     "endColumn": 53,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

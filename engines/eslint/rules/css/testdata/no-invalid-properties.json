@@ -1,0 +1,681 @@
+{
+ "rule": "css/no-invalid-properties",
+ "skipped": 2,
+ "cases": [
+  {
+   "valid": true,
+   "code": "a { color: red; }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "a { color: red; background-color: blue; }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "a { color: red; transition: none; }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "body { --custom-property: red; }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "body { padding: 0; }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "a { color: red; -moz-transition: bar }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "@font-face { font-weight: 100 400 }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "@property --foo { syntax: \"*\"; inherits: false; }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "a { --my-color: red; color: var(--my-color) }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ":root { --my-color: red; }\na { color: var(--my-color) }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ":root { --my-color: red; }\na { color: var(   --my-color   ) }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ":root { --my-color: red;\n.foo { color: var(--my-color) }\n}",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ".fluidHeading {font-size: clamp(2.1rem, calc(7.2vw - 0.2rem), 2.5rem);}",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "a { color: bar }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-properties",
+     "fatal": false,
+     "message": "Invalid value 'bar' for property 'color'. Expected <color>.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "a { border-top: 10px solid foo }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-properties",
+     "fatal": false,
+     "message": "Invalid value '10px solid foo' for property 'border-top'. Expected <line-width> || <line-style> || <color>.",
+     "line": 1,
+     "column": 28,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "a { width: red }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-properties",
+     "fatal": false,
+     "message": "Invalid value 'red' for property 'width'. Expected auto | <length-percentage [0,∞]> | min-content | max-content | fit-content | fit-content( <length-percentage [0,∞]> ) | <calc-size()> | <anchor-size()> | stretch | <-non-standard-size>.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "a { margin: 10px 20px 30px 40px 50px }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-properties",
+     "fatal": false,
+     "message": "Invalid value '10px 20px 30px 40px 50px' for property 'margin'. Expected <'margin-top'>{1,4}.",
+     "line": 1,
+     "column": 33,
+     "endLine": 1,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "a { display: flexbox }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-properties",
+     "fatal": false,
+     "message": "Invalid value 'flexbox' for property 'display'. Expected [ <display-outside> || <display-inside> ] | <display-listitem> | <display-internal> | <display-box> | <display-legacy> | <-non-standard-display>.",
+     "line": 1,
+     "column": 14,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "a { color: #ff0000X; }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-properties",
+     "fatal": false,
+     "message": "Invalid value '#ff0000X' for property 'color'. Expected <color>.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "a {\n    color: #ff0000x;\n    display: flexbox;\n}",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-properties",
+     "fatal": false,
+     "message": "Invalid value '#ff0000x' for property 'color'. Expected <color>.",
+     "line": 2,
+     "column": 12,
+     "endLine": 2,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "css/no-invalid-properties",
+     "fatal": false,
+     "message": "Invalid value 'flexbox' for property 'display'. Expected [ <display-outside> || <display-inside> ] | <display-listitem> | <display-internal> | <display-box> | <display-legacy> | <-non-standard-display>.",
+     "line": 3,
+     "column": 14,
+     "endLine": 3,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "a { foo: bar }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-properties",
+     "fatal": false,
+     "message": "Unknown property 'foo' found.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "a { my-color: red; -webkit-transition: bar }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-properties",
+     "fatal": false,
+     "message": "Unknown property 'my-color' found.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "a { color: var(--my-color); }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-properties",
+     "fatal": false,
+     "message": "Can't validate with unknown variable '--my-color'.",
+     "line": 1,
+     "column": 16,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "a { .foo { color: var(--undefined-var); } }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-properties",
+     "fatal": false,
+     "message": "Can't validate with unknown variable '--undefined-var'.",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "a { --my-color: 10px; color: var(--my-color); }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-properties",
+     "fatal": false,
+     "message": "Invalid value '10px' for property 'color'. Expected <color>.",
+     "line": 1,
+     "column": 30,
+     "endLine": 1,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "a { --my-color: 10px; color: var(--my-color); background-color: var(--my-color); }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-properties",
+     "fatal": false,
+     "message": "Invalid value '10px' for property 'color'. Expected <color>.",
+     "line": 1,
+     "column": 30,
+     "endLine": 1,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "css/no-invalid-properties",
+     "fatal": false,
+     "message": "Invalid value '10px' for property 'background-color'. Expected <color>.",
+     "line": 1,
+     "column": 65,
+     "endLine": 1,
+     "endColumn": 80,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "a { --my-color: 10px; color: var(--my-color); background-color: var(--unknown-var); }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-properties",
+     "fatal": false,
+     "message": "Invalid value '10px' for property 'color'. Expected <color>.",
+     "line": 1,
+     "column": 30,
+     "endLine": 1,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "css/no-invalid-properties",
+     "fatal": false,
+     "message": "Can't validate with unknown variable '--unknown-var'.",
+     "line": 1,
+     "column": 69,
+     "endLine": 1,
+     "endColumn": 82,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "a { --width: 1px; border-top: var(--width) solid bar; }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-properties",
+     "fatal": false,
+     "message": "Invalid value 'bar' for property 'border-top'. Expected <line-width> || <line-style> || <color>.",
+     "line": 1,
+     "column": 31,
+     "endLine": 1,
+     "endColumn": 53,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "a { --width: baz; --style: foo; border-top: var(--width) var(--style) bar; }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-properties",
+     "fatal": false,
+     "message": "Invalid value 'baz' for property 'border-top'. Expected <line-width> || <line-style> || <color>.",
+     "line": 1,
+     "column": 45,
+     "endLine": 1,
+     "endColumn": 57,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "a { --width: 1px; border-top: var(--width) solid var(--width); }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-properties",
+     "fatal": false,
+     "message": "Invalid value '1px' for property 'border-top'. Expected <line-width> || <line-style> || <color>.",
+     "line": 1,
+     "column": 50,
+     "endLine": 1,
+     "endColumn": 62,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "name": "var without arguments",
+   "code": "a { color: var(); }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-properties",
+     "fatal": false,
+     "message": "Unknown property 'color' found.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "name": "a variable used in a nested rule",
+   "code": ":root { --c: red; }\na { b { color: var(--c); } }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "name": "a variable with a fallback",
+   "code": ":root { --c: red; }\na { color: var(--c, blue); }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-properties",
+     "fatal": false,
+     "message": "Unknown property 'color' found.",
+     "line": 2,
+     "column": 5,
+     "endLine": 2,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "a variable whose value does not match",
+   "code": ":root { --w: red; }\na {\n  width: 1px var(--w);\n}",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-properties",
+     "fatal": false,
+     "message": "Invalid value 'red' for property 'width'. Expected auto | <length-percentage [0,∞]> | min-content | max-content | fit-content | fit-content( <length-percentage [0,∞]> ) | <calc-size()> | <anchor-size()> | stretch | <-non-standard-size>.",
+     "line": 3,
+     "column": 14,
+     "endLine": 3,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "a value after characters outside the BMP",
+   "code": "a { content: \"😀\"; color: \"😀\" red; }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-properties",
+     "fatal": false,
+     "message": "Invalid value '\"😀\"red' for property 'color'. Expected <color>.",
+     "line": 1,
+     "column": 27,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "a property with a vendor prefix",
+   "code": "a { -webkit-width: foo; }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-properties",
+     "fatal": false,
+     "message": "Invalid value 'foo' for property '-webkit-width'. Expected auto | <length-percentage [0,∞]> | min-content | max-content | fit-content | fit-content( <length-percentage [0,∞]> ) | <calc-size()> | <anchor-size()> | stretch | <-non-standard-size>.",
+     "line": 1,
+     "column": 20,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "a property with a hack prefix",
+   "code": "a { *width: foo; }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-properties",
+     "fatal": false,
+     "message": "Invalid value 'foo' for property '*width'. Expected auto | <length-percentage [0,∞]> | min-content | max-content | fit-content | fit-content( <length-percentage [0,∞]> ) | <calc-size()> | <anchor-size()> | stretch | <-non-standard-size>.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "a property in upper case",
+   "code": "a { WIDTH: foo; }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-properties",
+     "fatal": false,
+     "message": "Invalid value 'foo' for property 'WIDTH'. Expected auto | <length-percentage [0,∞]> | min-content | max-content | fit-content | fit-content( <length-percentage [0,∞]> ) | <calc-size()> | <anchor-size()> | stretch | <-non-standard-size>.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "a value on a later line",
+   "code": "a {\n  width:\n    1px\n    foo;\n}",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-properties",
+     "fatal": false,
+     "message": "Invalid value '1px foo' for property 'width'. Expected auto | <length-percentage [0,∞]> | min-content | max-content | fit-content | fit-content( <length-percentage [0,∞]> ) | <calc-size()> | <anchor-size()> | stretch | <-non-standard-size>.",
+     "line": 4,
+     "column": 5,
+     "endLine": 4,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "a variable defined twice",
+   "code": ":root { --c: red; --c: 1px; }\na { color: var(--c); }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-properties",
+     "fatal": false,
+     "message": "Invalid value '1px' for property 'color'. Expected <color>.",
+     "line": 2,
+     "column": 12,
+     "endLine": 2,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "a math function",
+   "code": "a { width: calc(1px + foo); height: min(1px, 2px) foo; }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-properties",
+     "fatal": false,
+     "message": "Invalid value 'min(1px,2px) foo' for property 'height'. Expected auto | <length-percentage [0,∞]> | min-content | max-content | fit-content | fit-content( <length-percentage [0,∞]> ) | <calc-size()> | <anchor-size()> | stretch | <-non-standard-size>.",
+     "line": 1,
+     "column": 51,
+     "endLine": 1,
+     "endColumn": 54,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "an IE hack",
+   "code": "a { width: 1px\\9; height: 1px\\9 foo; }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-properties",
+     "fatal": false,
+     "message": "Invalid value '1px\\9 foo' for property 'height'. Expected auto | <length-percentage [0,∞]> | min-content | max-content | fit-content | fit-content( <length-percentage [0,∞]> ) | <calc-size()> | <anchor-size()> | stretch | <-non-standard-size>.",
+     "line": 1,
+     "column": 27,
+     "endLine": 1,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

@@ -533,3 +533,50 @@ func replaceAccessorFixer(fixer *linter.RuleFixer, n ast.Node, text string) lint
 	}
 	return fixer.ReplaceText(n, "'"+text+"'")
 }
+
+// followTypeAssertionChain ports followTypeAssertionChain: the expression
+// inside `as` expressions and `<T>` type assertions.
+func followTypeAssertionChain(n ast.Node) ast.Node {
+	for {
+		switch e := n.(type) {
+		case *ast.TSAsExpression:
+			n = e.Expression
+		case *ast.TSTypeAssertion:
+			n = e.Expression
+		default:
+			return n
+		}
+	}
+}
+
+// getFirstMatcherArg ports getFirstMatcherArg: the first argument of an
+// expect call's matcher, outside its type assertions.
+func getFirstMatcherArg(call *jestFnCall) ast.Node {
+	first := call.args[0]
+	if first.Type() == "SpreadElement" {
+		return first
+	}
+	return followTypeAssertionChain(first)
+}
+
+// isBooleanLiteral ports isBooleanLiteral.
+func isBooleanLiteral(n ast.Node) bool {
+	lit, ok := n.(*ast.Literal)
+	if !ok {
+		return false
+	}
+	_, ok = lit.Value.(bool)
+	return ok
+}
+
+// removeExtraArgumentsFixer ports removeExtraArgumentsFixer: it removes
+// the arguments of a call from index from, with the comma after the last.
+func removeExtraArgumentsFixer(fixer *linter.RuleFixer, ctx *linter.RuleContext, call *ast.CallExpression, from int) linter.Fix {
+	firstArg := call.Arguments[from]
+	lastArg := call.Arguments[len(call.Arguments)-1]
+	tokenAfterLastParam := ctx.SourceCode.GetTokenAfter(lastArg)
+	if tokenAfterLastParam.Value == "," {
+		tokenAfterLastParam = ctx.SourceCode.GetTokenAfter(tokenAfterLastParam)
+	}
+	return fixer.RemoveRange(ast.Range{firstArg.GetRange()[0], tokenAfterLastParam.GetRange()[0]})
+}

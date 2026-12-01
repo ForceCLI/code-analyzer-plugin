@@ -1,0 +1,514 @@
+{
+ "rule": "import/prefer-default-export",
+ "skipped": 11,
+ "cases": [
+  {
+   "valid": true,
+   "code": "\n        export const foo = 'foo';\n        export const bar = 'bar';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        export default function bar() {};",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        export const foo = 'foo';\n        export function bar() {};",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        export const foo = 'foo';\n        export default bar;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        let foo, bar;\n        export { foo, bar }",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        export const { foo, bar } = item;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        export const { foo, bar: baz } = item;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        export const { foo: { bar, baz } } = item;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        export const [a, b] = item;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        let item;\n        export const foo = item;\n        export { item };",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        let foo;\n        export { foo as default }",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        export * from './foo';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import * as foo from './foo';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let foo; export { foo as \"default\" };",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\n        export function bar() {};",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/prefer-default-export",
+     "fatal": false,
+     "message": "Prefer default export on a file with single export.",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        export const foo = 'foo';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/prefer-default-export",
+     "fatal": false,
+     "message": "Prefer default export on a file with single export.",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const foo = 'foo';\n        export { foo };",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/prefer-default-export",
+     "fatal": false,
+     "message": "Prefer default export on a file with single export.",
+     "line": 3,
+     "column": 18,
+     "endLine": 3,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        export const { foo } = { foo: \"bar\" };",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/prefer-default-export",
+     "fatal": false,
+     "message": "Prefer default export on a file with single export.",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 47,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        export const { foo: { bar } } = { foo: { bar: \"baz\" } };",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/prefer-default-export",
+     "fatal": false,
+     "message": "Prefer default export on a file with single export.",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 65,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        export const [a] = [\"foo\"]",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/prefer-default-export",
+     "fatal": false,
+     "message": "Prefer default export on a file with single export.",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "\n          export default function bar() {};",
+   "options": [
+    {
+     "target": "any"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n              export const foo = 'foo';\n              export const bar = 'bar';\n              export default 42;",
+   "options": [
+    {
+     "target": "any"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n            export default a = 2;",
+   "options": [
+    {
+     "target": "any"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n            export const a = 2;\n            export default function foo() {};",
+   "options": [
+    {
+     "target": "any"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n          export const a = 5;\n          export function bar(){};\n          let foo;\n          export { foo as default }",
+   "options": [
+    {
+     "target": "any"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n          export * from './foo';",
+   "options": [
+    {
+     "target": "any"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n            import * as foo from './foo';",
+   "options": [
+    {
+     "target": "any"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const a = 5;",
+   "options": [
+    {
+     "target": "any"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export const a = 4; let foo; export { foo as \"default\" };",
+   "options": [
+    {
+     "target": "any"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\n        export const foo = 'foo';\n        export const bar = 'bar';",
+   "options": [
+    {
+     "target": "any"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/prefer-default-export",
+     "fatal": false,
+     "message": "Prefer default export to be present on every file that has export.",
+     "line": 3,
+     "column": 9,
+     "endLine": 3,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        export const foo = 'foo';\n        export function bar() {};",
+   "options": [
+    {
+     "target": "any"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/prefer-default-export",
+     "fatal": false,
+     "message": "Prefer default export to be present on every file that has export.",
+     "line": 3,
+     "column": 9,
+     "endLine": 3,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        let foo, bar;\n        export { foo, bar }",
+   "options": [
+    {
+     "target": "any"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/prefer-default-export",
+     "fatal": false,
+     "message": "Prefer default export to be present on every file that has export.",
+     "line": 3,
+     "column": 23,
+     "endLine": 3,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        let item;\n        export const foo = item;\n        export { item };",
+   "options": [
+    {
+     "target": "any"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/prefer-default-export",
+     "fatal": false,
+     "message": "Prefer default export to be present on every file that has export.",
+     "line": 4,
+     "column": 18,
+     "endLine": 4,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const foo = 'foo';\n        export { foo };",
+   "options": [
+    {
+     "target": "any"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/prefer-default-export",
+     "fatal": false,
+     "message": "Prefer default export to be present on every file that has export.",
+     "line": 3,
+     "column": 18,
+     "endLine": 3,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        export const { foo } = { foo: \"bar\" };",
+   "options": [
+    {
+     "target": "any"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/prefer-default-export",
+     "fatal": false,
+     "message": "Prefer default export to be present on every file that has export.",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 47,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        export const { foo: { bar } } = { foo: { bar: \"baz\" } };",
+   "options": [
+    {
+     "target": "any"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/prefer-default-export",
+     "fatal": false,
+     "message": "Prefer default export to be present on every file that has export.",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 65,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

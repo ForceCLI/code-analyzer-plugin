@@ -1,0 +1,540 @@
+{
+ "rule": "import/dynamic-import-chunkname",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import(/* webpackChunkName: \"a\" */ \"./a\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import(/* webpackChunkName: \"a\", webpackPrefetch: true */ \"./a\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import(/* webpackMode: \"eager\" */ \"./a\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "dynamicImport(/* webpackChunkName: \"a\" */ \"./a\")",
+   "options": [
+    {
+     "importFunctions": [
+      "dynamicImport"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import(\"./a\")",
+   "options": [
+    {
+     "allowEmpty": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import(/* webpackChunkName: \"Abc\" */ \"./a\")",
+   "options": [
+    {
+     "webpackChunknameFormat": "[A-Z][a-z]+"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import(/* webpackChunkName: \"a\" + \"b\" */ \"./a\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import(/* webpackChunkName: Math.max(1, 2) */ \"./a\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/dynamic-import-chunkname",
+     "fatal": false,
+     "message": "dynamic imports require a leading comment in the form /*webpackChunkName: [\"']([0-9a-zA-Z-_/.]|\\[(request|index)\\])+[\"'],? */",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 53,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "import(/* webpackChunkName: String(\"a\") */ \"./a\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/dynamic-import-chunkname",
+     "fatal": false,
+     "message": "dynamic imports require a leading comment in the form /*webpackChunkName: [\"']([0-9a-zA-Z-_/.]|\\[(request|index)\\])+[\"'],? */",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 50,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "import(/* webpackChunkName: typeof foo */ \"./a\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/dynamic-import-chunkname",
+     "fatal": false,
+     "message": "dynamic imports require a leading comment in the form /*webpackChunkName: [\"']([0-9a-zA-Z-_/.]|\\[(request|index)\\])+[\"'],? */",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 49,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "import(/* webpackChunkName: (() => foo) */ \"./a\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/dynamic-import-chunkname",
+     "fatal": false,
+     "message": "dynamic imports require a leading comment in the form /*webpackChunkName: [\"']([0-9a-zA-Z-_/.]|\\[(request|index)\\])+[\"'],? */",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 50,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "other(/* nothing */ \"./a\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import(\"./a\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/dynamic-import-chunkname",
+     "fatal": false,
+     "message": "dynamic imports require a leading comment with the webpack chunkname",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import(// webpackChunkName: \"a\"\n\"./a\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/dynamic-import-chunkname",
+     "fatal": false,
+     "message": "dynamic imports require a /* foo */ style comment, not a // foo comment",
+     "line": 1,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 7,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import(/*webpackChunkName: \"a\"*/ \"./a\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/dynamic-import-chunkname",
+     "fatal": false,
+     "message": "dynamic imports require a block comment padded with spaces - /* foo */",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import(/* webpackChunkName: someName */ \"./a\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/dynamic-import-chunkname",
+     "fatal": false,
+     "message": "dynamic imports require a \"webpack\" comment with valid syntax",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 47,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import(/* webpackChunkName: require(\"x\") */ \"./a\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/dynamic-import-chunkname",
+     "fatal": false,
+     "message": "dynamic imports require a \"webpack\" comment with valid syntax",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 51,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import(/* webpackChunkName: \"a\" + b */ \"./a\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/dynamic-import-chunkname",
+     "fatal": false,
+     "message": "dynamic imports require a \"webpack\" comment with valid syntax",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 46,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import(/* webpackChunkName: (() => foo)() */ \"./a\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/dynamic-import-chunkname",
+     "fatal": false,
+     "message": "dynamic imports require a \"webpack\" comment with valid syntax",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 52,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import(/* webpackChunkName: \"a\", */ \"./a\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import(/* webpackChunkName: \"a\" } */ \"./a\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/dynamic-import-chunkname",
+     "fatal": false,
+     "message": "dynamic imports require a \"webpack\" comment with valid syntax",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 44,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import(/* webpackPrefetch: true */ \"./a\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/dynamic-import-chunkname",
+     "fatal": false,
+     "message": "dynamic imports require a leading comment in the form /*webpackChunkName: [\"']([0-9a-zA-Z-_/.]|\\[(request|index)\\])+[\"'],? */",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import(/* webpackChunkName: \"a\" */ /* webpackMode: \"eager\" */ \"./a\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/dynamic-import-chunkname",
+     "fatal": false,
+     "message": "dynamic imports using eager mode do not need a webpackChunkName",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 69,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove webpackChunkName",
+       "fix": {
+        "range": [
+         7,
+         34
+        ],
+        "text": ""
+       }
+      },
+      {
+       "desc": "Remove webpackMode",
+       "fix": {
+        "range": [
+         35,
+         61
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import(/* webpackChunkName: \"a\", webpackMode: \"eager\" */ \"./a\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/dynamic-import-chunkname",
+     "fatal": false,
+     "message": "dynamic imports using eager mode do not need a webpackChunkName",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 64,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove webpackChunkName",
+       "fix": {
+        "range": [
+         7,
+         56
+        ],
+        "text": "/* webpackMode: \"eager\" */"
+       }
+      },
+      {
+       "desc": "Remove webpackMode",
+       "fix": {
+        "range": [
+         7,
+         56
+        ],
+        "text": "/* webpackChunkName: \"a\" */"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import(/* webpackMode: \"eager\", webpackChunkName: \"a\" */ \"./a\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/dynamic-import-chunkname",
+     "fatal": false,
+     "message": "dynamic imports using eager mode do not need a webpackChunkName",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 64,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove webpackChunkName",
+       "fix": {
+        "range": [
+         7,
+         56
+        ],
+        "text": "/* webpackMode: \"eager\" */"
+       }
+      },
+      {
+       "desc": "Remove webpackMode",
+       "fix": {
+        "range": [
+         7,
+         56
+        ],
+        "text": "/* webpackChunkName: \"a\" */"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import(/* webpackChunkName: \"abc\" */ \"./a\")",
+   "options": [
+    {
+     "webpackChunknameFormat": "[A-Z][a-z]+"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/dynamic-import-chunkname",
+     "fatal": false,
+     "message": "dynamic imports require a leading comment in the form /*webpackChunkName: [\"'][A-Z][a-z]+[\"'],? */",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 44,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "dynamicImport(\"./a\")",
+   "options": [
+    {
+     "importFunctions": [
+      "dynamicImport"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/dynamic-import-chunkname",
+     "fatal": false,
+     "message": "dynamic imports require a leading comment with the webpack chunkname",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "dynamicImport()",
+   "options": [
+    {
+     "importFunctions": [
+      "dynamicImport"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "error": "Cannot read properties of undefined (reading 'range')",
+   "messages": []
+  }
+ ]
+}

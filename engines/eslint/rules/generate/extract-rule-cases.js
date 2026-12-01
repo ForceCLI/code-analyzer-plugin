@@ -50,6 +50,12 @@ Module._load = function (request, parent, isMain) {
 	if (request.endsWith('/lib/rule-tester/rule-tester') || request.endsWith('/lib/rule-tester')) {
 		return FakeRuleTester;
 	}
+	// tests/_utils requires fs-teardown, a development dependency of ESLint
+	// that is not installed; the rule tests use only its unIndent helper,
+	// which does not need it.
+	if (request === 'fs-teardown') {
+		return {createTeardown() {}, addFile() {}};
+	}
 	// The library modules the tests require are taken from the installed
 	// ESLint 9.39.5, whose dependencies are installed.
 	if (request.startsWith('.') && parent && parent.filename) {

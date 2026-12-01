@@ -1,0 +1,58 @@
+{
+ "rule": "import/no-relative-packages",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import a from './sub/thing'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/p/pkg-inner/index.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import a from 'inner-pkg'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/p/amb.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import a from './pkg-inner/sub/thing'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/p/amb.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import a from './pkg-inner'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/p/amb.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "require('./pkg-inner/index.js')",
+   "options": [
+    {
+     "commonjs": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/p/amb.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import('../amb.js')",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/p/pkg-inner/index.js",
+   "messages": []
+  }
+ ]
+}

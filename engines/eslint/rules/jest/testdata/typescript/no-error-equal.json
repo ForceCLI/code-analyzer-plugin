@@ -1,0 +1,779 @@
+{
+ "rule": "jest/no-error-equal",
+ "skipped": 0,
+ "skippedReasons": {},
+ "cases": [
+  {
+   "valid": true,
+   "code": "expect",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module",
+    "project": "tsconfig.json",
+    "disallowAutomaticSingleRunInference": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "expect.hasAssertions",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module",
+    "project": "tsconfig.json",
+    "disallowAutomaticSingleRunInference": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "expect.hasAssertions()",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module",
+    "project": "tsconfig.json",
+    "disallowAutomaticSingleRunInference": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "expect(a).toBe(b)",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module",
+    "project": "tsconfig.json",
+    "disallowAutomaticSingleRunInference": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "expect(a).toThrow(b)",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module",
+    "project": "tsconfig.json",
+    "disallowAutomaticSingleRunInference": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "expect(a).toThrowError(b)",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module",
+    "project": "tsconfig.json",
+    "disallowAutomaticSingleRunInference": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class MyError {}\n\nexpect(new MyError()).toBeInstanceOf(Error);\n\nexpect(new MyError()).toBe(new Error());\nexpect(new MyError()).toEqual(new Error());\nexpect(new MyError()).toStrictEqual(new Error());",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module",
+    "project": "tsconfig.json",
+    "disallowAutomaticSingleRunInference": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class MyError {}\n\nconst myError = new MyError();\n\nexpect(myError).toBeInstanceOf(Error);\n\nexpect(myError).toBe(new Error());\nexpect(myError).toEqual(new Error());\nexpect(myError).toStrictEqual(new Error());",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module",
+    "project": "tsconfig.json",
+    "disallowAutomaticSingleRunInference": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "interface WithCode { code: string };\n\nclass MyError implements WithCode {}\n\nconst myError = new MyError();\n\nexpect(myError).toBeInstanceOf(Error);\n\nexpect(myError).toBe(new Error());\nexpect(myError).toEqual(new Error());\nexpect(myError).toStrictEqual(new Error());",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module",
+    "project": "tsconfig.json",
+    "disallowAutomaticSingleRunInference": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function buildError(): Error | { code: string } | null {\n  return new Error('oh noes');\n}\n\nconst x: Array<number> = [1, 2, 3];\n\nexpect(buildError()).toEqual(null);\nexpect(x).toEqual(null);\nexpect(buildError()).toEqual(new Error());",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module",
+    "project": "tsconfig.json",
+    "disallowAutomaticSingleRunInference": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "type Mx = Array<number>;\n\nconst x: Mx = [1, 2, 3];\n\nexpect(buildError()).toEqual(null);\nexpect(x).toEqual(null);\nexpect(buildError()).toEqual(new Error());",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module",
+    "project": "tsconfig.json",
+    "disallowAutomaticSingleRunInference": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "<T = Error>(v) => expect(v as T).toEqual(new Error())",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module",
+    "project": "tsconfig.json",
+    "disallowAutomaticSingleRunInference": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "expect(new AggregateError()).toBe(0)",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module",
+    "project": "tsconfig.json",
+    "disallowAutomaticSingleRunInference": true
+   },
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "expect(new Error(\"hello world\")).toEqual(new Error(\"hello world\"))",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module",
+    "project": "tsconfig.json",
+    "disallowAutomaticSingleRunInference": true
+   },
+   "messages": [
+    {
+     "ruleId": "jest/no-error-equal",
+     "fatal": false,
+     "message": "Avoid using equality matchers to check errors",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 67,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "expect(Error(\"hello world\")).toEqual(new Error(\"hello world\"))",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module",
+    "project": "tsconfig.json",
+    "disallowAutomaticSingleRunInference": true
+   },
+   "messages": [
+    {
+     "ruleId": "jest/no-error-equal",
+     "fatal": false,
+     "message": "Avoid using equality matchers to check errors",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 63,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "expect(new Error(\"hello world\")).toStrictEqual(new Error(\"hello world\"))",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module",
+    "project": "tsconfig.json",
+    "disallowAutomaticSingleRunInference": true
+   },
+   "messages": [
+    {
+     "ruleId": "jest/no-error-equal",
+     "fatal": false,
+     "message": "Avoid using equality matchers to check errors",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 73,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class MyError extends Error {}\n\nexpect(new MyError()).toBeInstanceOf(Error);\n\nexpect(new MyError()).toBe(new Error());\nexpect(new MyError()).toEqual(new Error());\nexpect(new MyError()).toStrictEqual(new Error());",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module",
+    "project": "tsconfig.json",
+    "disallowAutomaticSingleRunInference": true
+   },
+   "messages": [
+    {
+     "ruleId": "jest/no-error-equal",
+     "fatal": false,
+     "message": "Avoid using equality matchers to check errors",
+     "line": 6,
+     "column": 1,
+     "endLine": 6,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-error-equal",
+     "fatal": false,
+     "message": "Avoid using equality matchers to check errors",
+     "line": 7,
+     "column": 1,
+     "endLine": 7,
+     "endColumn": 49,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class MyError extends Error {}\n\nconst myError = new MyError();\n\nexpect(myError).toBeInstanceOf(Error);\n\nexpect(myError).toBe(new Error());\nexpect(myError).toEqual(new Error());\nexpect(myError).toStrictEqual(new Error());",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module",
+    "project": "tsconfig.json",
+    "disallowAutomaticSingleRunInference": true
+   },
+   "messages": [
+    {
+     "ruleId": "jest/no-error-equal",
+     "fatal": false,
+     "message": "Avoid using equality matchers to check errors",
+     "line": 8,
+     "column": 1,
+     "endLine": 8,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-error-equal",
+     "fatal": false,
+     "message": "Avoid using equality matchers to check errors",
+     "line": 9,
+     "column": 1,
+     "endLine": 9,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "expect(new AggregateError([], 'hello world')).toBe(new Error());\nexpect(new AggregateError([], 'hello world')).toEqual(new Error());\nexpect(new AggregateError([], 'hello world')).toStrictEqual(new Error());",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module",
+    "project": "tsconfig.json",
+    "disallowAutomaticSingleRunInference": true
+   },
+   "messages": [
+    {
+     "ruleId": "jest/no-error-equal",
+     "fatal": false,
+     "message": "Avoid using equality matchers to check errors",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 67,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-error-equal",
+     "fatal": false,
+     "message": "Avoid using equality matchers to check errors",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 73,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const x = 'hello world';\n\nexpect(x as Error).toEqual('hello world');\nexpect(x as Error & {}).not.toStrictEqual('hello world');",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module",
+    "project": "tsconfig.json",
+    "disallowAutomaticSingleRunInference": true
+   },
+   "messages": [
+    {
+     "ruleId": "jest/no-error-equal",
+     "fatal": false,
+     "message": "Avoid using equality matchers to check errors",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-error-equal",
+     "fatal": false,
+     "message": "Avoid using equality matchers to check errors",
+     "line": 4,
+     "column": 1,
+     "endLine": 4,
+     "endColumn": 57,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare function buildError<T>(): T;\n\nexpect(buildError<Error>()).toEqual('hello world');",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module",
+    "project": "tsconfig.json",
+    "disallowAutomaticSingleRunInference": true
+   },
+   "messages": [
+    {
+     "ruleId": "jest/no-error-equal",
+     "fatal": false,
+     "message": "Avoid using equality matchers to check errors",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 51,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare function addCode<T extends Error>(err: T, code: string): T & { code: string };\n\nexpect(addCode(new Error('hello world'), 'MODULE_NOT_FOUND')).toEqual('hello world');\nexpect(addCode(new AggregateError([], 'hello world'), 'MODULE_NOT_FOUND')).toEqual('hello world');",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module",
+    "project": "tsconfig.json",
+    "disallowAutomaticSingleRunInference": true
+   },
+   "messages": [
+    {
+     "ruleId": "jest/no-error-equal",
+     "fatal": false,
+     "message": "Avoid using equality matchers to check errors",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 85,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-error-equal",
+     "fatal": false,
+     "message": "Avoid using equality matchers to check errors",
+     "line": 4,
+     "column": 1,
+     "endLine": 4,
+     "endColumn": 98,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "<T extends Error>(v: any) => expect(v as T).toStrictEqual(new Error())",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module",
+    "project": "tsconfig.json",
+    "disallowAutomaticSingleRunInference": true
+   },
+   "messages": [
+    {
+     "ruleId": "jest/no-error-equal",
+     "fatal": false,
+     "message": "Avoid using equality matchers to check errors",
+     "line": 1,
+     "column": 30,
+     "endLine": 1,
+     "endColumn": 71,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function buildError(msg: string) {\n  return new Error(msg);\n}\n\nexpect(buildError('hello world')).toEqual('hello world');\nexpect(buildError('hello world')).toEqual(new Error('hello world'));",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module",
+    "project": "tsconfig.json",
+    "disallowAutomaticSingleRunInference": true
+   },
+   "messages": [
+    {
+     "ruleId": "jest/no-error-equal",
+     "fatal": false,
+     "message": "Avoid using equality matchers to check errors",
+     "line": 5,
+     "column": 1,
+     "endLine": 5,
+     "endColumn": 57,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-error-equal",
+     "fatal": false,
+     "message": "Avoid using equality matchers to check errors",
+     "line": 6,
+     "column": 1,
+     "endLine": 6,
+     "endColumn": 68,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function buildError(msg: string): Error {\n  return new Error(msg);\n}\n\nexpect(buildError('hello world')).toEqual('hello world');\nexpect(buildError('hello world')).toEqual(new Error('hello world'));",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module",
+    "project": "tsconfig.json",
+    "disallowAutomaticSingleRunInference": true
+   },
+   "messages": [
+    {
+     "ruleId": "jest/no-error-equal",
+     "fatal": false,
+     "message": "Avoid using equality matchers to check errors",
+     "line": 5,
+     "column": 1,
+     "endLine": 5,
+     "endColumn": 57,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-error-equal",
+     "fatal": false,
+     "message": "Avoid using equality matchers to check errors",
+     "line": 6,
+     "column": 1,
+     "endLine": 6,
+     "endColumn": 68,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class MyGenericError extends Error {}\nclass MySpecificError extends MyGenericError {}\n\nexpect(new MySpecificError('hello world')).toEqual('hello world');\nexpect(MySpecificError('hello world')).toStrictEqual(new Error('hello world'));",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module",
+    "project": "tsconfig.json",
+    "disallowAutomaticSingleRunInference": true
+   },
+   "messages": [
+    {
+     "ruleId": "jest/no-error-equal",
+     "fatal": false,
+     "message": "Avoid using equality matchers to check errors",
+     "line": 4,
+     "column": 1,
+     "endLine": 4,
+     "endColumn": 66,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "interface Mx { code: string }\n\nclass MyError extends Error implements Mx {}\n\nexpect(new MyError('hello world')).toEqual('hello world');\nexpect(new MyError('hello world')).not.toStrictEqual(new Error('hello world'));",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module",
+    "project": "tsconfig.json",
+    "disallowAutomaticSingleRunInference": true
+   },
+   "messages": [
+    {
+     "ruleId": "jest/no-error-equal",
+     "fatal": false,
+     "message": "Avoid using equality matchers to check errors",
+     "line": 5,
+     "column": 1,
+     "endLine": 5,
+     "endColumn": 58,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-error-equal",
+     "fatal": false,
+     "message": "Avoid using equality matchers to check errors",
+     "line": 6,
+     "column": 1,
+     "endLine": 6,
+     "endColumn": 79,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('works', async () => {\n  const err = await Promise.resolve(new Error('oh noes'));\n\n  expect(err).toEqual(new Error('oh noes'));\n});",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module",
+    "project": "tsconfig.json",
+    "disallowAutomaticSingleRunInference": true
+   },
+   "messages": [
+    {
+     "ruleId": "jest/no-error-equal",
+     "fatal": false,
+     "message": "Avoid using equality matchers to check errors",
+     "line": 4,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 44,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

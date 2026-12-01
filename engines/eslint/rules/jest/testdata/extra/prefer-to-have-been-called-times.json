@@ -1,0 +1,80 @@
+{
+ "rule": "jest/prefer-to-have-been-called-times",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "expect(a.calls).toHaveLength(1); expect(a.mock).toHaveLength(1); expect(mock.calls).toHaveLength(1); expect(a.mock.calls).toBe(1);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "expect().toHaveLength(1);",
+   "options": [],
+   "parser": "babel",
+   "error": "Cannot read properties of undefined (reading 'type')",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "expect(a['mock']['calls']).toHaveLength(1); expect(a.mock.calls).not.toHaveLength(0); expect(a.mock.calls).resolves['toHaveLength'](2);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-to-have-been-called-times",
+     "fatal": false,
+     "message": "Prefer `toHaveBeenCalledTimes`",
+     "line": 1,
+     "column": 28,
+     "endLine": 1,
+     "endColumn": 40,
+     "fix": {
+      "range": [
+       8,
+       39
+      ],
+      "text": ").toHaveBeenCalledTimes"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-to-have-been-called-times",
+     "fatal": false,
+     "message": "Prefer `toHaveBeenCalledTimes`",
+     "line": 1,
+     "column": 70,
+     "endLine": 1,
+     "endColumn": 82,
+     "fix": {
+      "range": [
+       52,
+       81
+      ],
+      "text": ").not.toHaveBeenCalledTimes"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-to-have-been-called-times",
+     "fatal": false,
+     "message": "Prefer `toHaveBeenCalledTimes`",
+     "line": 1,
+     "column": 117,
+     "endLine": 1,
+     "endColumn": 131,
+     "fix": {
+      "range": [
+       94,
+       131
+      ],
+      "text": ").resolves.toHaveBeenCalledTimes"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

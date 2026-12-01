@@ -1,0 +1,190 @@
+{
+ "rule": "import/no-import-module-exports",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "\n        const thing = require('thing')\n        module.exports = thing\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import thing from 'otherthing'\n        console.log(thing.module.exports)\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import thing from 'other-thing'\n        export default thing\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const thing = require('thing')\n        exports.foo = bar\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import { module } from 'qunit'\n        module.skip('A test', function () {})\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import foo from 'path';\n        module.exports = foo;\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/index.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import foo from 'path';\n        module.exports = foo;\n      ",
+   "options": [
+    {
+     "exceptions": [
+      "**/*/other/entry-point.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/some/other/entry-point.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import * as process from 'process';\n        console.log(process.env);\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/missing-entrypoint/cli.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import fs from 'fs/promises';\n\n        const subscriptions = new Map();\n        \n        export default async (client) => {\n            /**\n             * loads all modules and their subscriptions\n             */\n            const modules = await fs.readdir('./src/modules');\n        \n            await Promise.all(\n                modules.map(async (moduleName) => {\n                    // Loads the module\n                    const module = await import(`./modules/${moduleName}/module.js`);\n                    // skips the module, in case it is disabled.\n                    if (module.enabled) {\n                        // Loads each of it's subscriptions into their according list.\n                        module.subscriptions.forEach((fun, event) => {\n                            if (!subscriptions.has(event)) {\n                                subscriptions.set(event, []);\n                            }\n                            subscriptions.get(event).push(fun);\n                        });\n                    }\n                })\n            );\n        \n            /**\n             * Setting up all events.\n             * binds all events inside the subscriptions map to call all functions provided\n             */\n            subscriptions.forEach((funs, event) => {\n                client.on(event, (...args) => {\n                    funs.forEach(async (fun) => {\n                        try {\n                            await fun(client, ...args);\n                        } catch (e) {\n                            client.emit('error', e);\n                        }\n                    });\n                });\n            });\n        };\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\n        import { stuff } from 'starwars'\n        module.exports = thing\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-import-module-exports",
+     "fatal": false,
+     "message": "Cannot use import declarations in modules that export using CommonJS (module.exports = 'foo' or exports.bar = 'hi')",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import thing from 'starwars'\n        const baz = module.exports = thing\n        console.log(baz)\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-import-module-exports",
+     "fatal": false,
+     "message": "Cannot use import declarations in modules that export using CommonJS (module.exports = 'foo' or exports.bar = 'hi')",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import * as allThings from 'starwars'\n        exports.bar = thing\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-import-module-exports",
+     "fatal": false,
+     "message": "Cannot use import declarations in modules that export using CommonJS (module.exports = 'foo' or exports.bar = 'hi')",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 46,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import thing from 'other-thing'\n        exports.foo = bar\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-import-module-exports",
+     "fatal": false,
+     "message": "Cannot use import declarations in modules that export using CommonJS (module.exports = 'foo' or exports.bar = 'hi')",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import foo from 'path';\n        module.exports = foo;\n      ",
+   "options": [
+    {
+     "exceptions": [
+      "**/*/other/file.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/some/other/entry-point.js",
+   "messages": [
+    {
+     "ruleId": "import/no-import-module-exports",
+     "fatal": false,
+     "message": "Cannot use import declarations in modules that export using CommonJS (module.exports = 'foo' or exports.bar = 'hi')",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

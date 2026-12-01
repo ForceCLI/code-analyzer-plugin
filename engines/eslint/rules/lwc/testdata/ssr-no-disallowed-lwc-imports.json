@@ -1,0 +1,102 @@
+{
+ "rule": "@lwc/lwc/ssr-no-disallowed-lwc-imports",
+ "skipped": 6,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import { LightningElement } from 'lwc';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { LightningElement, api, track, wire } from 'lwc';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { readonly } from 'lwc';",
+   "options": [
+    {
+     "disallowlist": [
+      "track"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { readonly } from 'lwc';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-disallowed-lwc-imports",
+     "fatal": false,
+     "message": "Invalid import. \"readonly\" from \"lwc\" cannot be used in SSR context.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { LightningElement, readonly } from 'lwc';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-disallowed-lwc-imports",
+     "fatal": false,
+     "message": "Invalid import. \"readonly\" from \"lwc\" cannot be used in SSR context.",
+     "line": 1,
+     "column": 28,
+     "endLine": 1,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { track } from 'lwc';",
+   "options": [
+    {
+     "disallowlist": [
+      "track"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-disallowed-lwc-imports",
+     "fatal": false,
+     "message": "Invalid import. \"track\" from \"lwc\" cannot be used in SSR context.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

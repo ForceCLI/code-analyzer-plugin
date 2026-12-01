@@ -1,0 +1,874 @@
+{
+ "rule": "jest/prefer-mock-promise-shorthand",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "describe()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe.skip()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it.skip()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test.skip()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var appliedOnly = describe.only; appliedOnly.apply(describe)",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var calledOnly = it.only; calledOnly.call(it)",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it.each()()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it.each`table`()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test.each()()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test.each`table`()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test.concurrent()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.fn().mockResolvedValue(42)",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.fn(() => Promise.resolve(42))",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.fn(() => Promise.reject(42))",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "aVariable.mockImplementation",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "aVariable.mockImplementation()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "aVariable.mockImplementation([])",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "aVariable.mockImplementation(() => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "aVariable.mockImplementation(() => [])",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "aVariable.mockReturnValue(() => Promise.resolve(1))",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "aVariable.mockReturnValue(Promise.resolve(1).then(() => 1))",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "aVariable.mockReturnValue(Promise.reject(1).then(() => 1))",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "aVariable.mockReturnValue(Promise.reject().then(() => 1))",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "aVariable.mockReturnValue(new Promise(resolve => resolve(1)))",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "aVariable.mockReturnValue(new Promise((_, reject) => reject(1)))",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.spyOn(Thingy, 'method').mockImplementation(param => Promise.resolve(param));",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "aVariable.mockImplementation(() => {\n  const value = new Date();\n\n  return Promise.resolve(value);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "aVariable.mockImplementation(() => {\n  return Promise.resolve(value)\n    .then(value => value + 1);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "aVariable.mockImplementation(() => {\n  return Promise.all([1, 2, 3]);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "aVariable.mockImplementation(() => Promise.all([1, 2, 3]));",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "aVariable.mockReturnValue(Promise.all([1, 2, 3]));",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "jest.fn().mockImplementation(() => Promise.resolve(42))",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-promise-shorthand",
+     "fatal": false,
+     "message": "Prefer mockResolvedValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       54
+      ],
+      "text": "mockResolvedValue(42"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest.fn().mockImplementation(() => Promise.reject(42))",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-promise-shorthand",
+     "fatal": false,
+     "message": "Prefer mockRejectedValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       53
+      ],
+      "text": "mockRejectedValue(42"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "aVariable.mockImplementation(() => Promise.resolve(42))",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-promise-shorthand",
+     "fatal": false,
+     "message": "Prefer mockResolvedValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       54
+      ],
+      "text": "mockResolvedValue(42"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "aVariable.mockImplementation(() => {\n  return Promise.resolve(42)\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-promise-shorthand",
+     "fatal": false,
+     "message": "Prefer mockResolvedValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       67
+      ],
+      "text": "mockResolvedValue(42"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "aVariable.mockImplementation(() => Promise.reject(42))",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-promise-shorthand",
+     "fatal": false,
+     "message": "Prefer mockRejectedValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       53
+      ],
+      "text": "mockRejectedValue(42"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "aVariable.mockImplementation(() => Promise.reject(42),)",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-promise-shorthand",
+     "fatal": false,
+     "message": "Prefer mockRejectedValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       53
+      ],
+      "text": "mockRejectedValue(42"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "aVariable.mockImplementationOnce(() => Promise.resolve(42))",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-promise-shorthand",
+     "fatal": false,
+     "message": "Prefer mockResolvedValueOnce",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": {
+      "range": [
+       10,
+       58
+      ],
+      "text": "mockResolvedValueOnce(42"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "aVariable.mockImplementationOnce(() => Promise.reject(42))",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-promise-shorthand",
+     "fatal": false,
+     "message": "Prefer mockRejectedValueOnce",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": {
+      "range": [
+       10,
+       57
+      ],
+      "text": "mockRejectedValueOnce(42"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest.fn().mockReturnValue(Promise.resolve(42))",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-promise-shorthand",
+     "fatal": false,
+     "message": "Prefer mockResolvedValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": {
+      "range": [
+       10,
+       45
+      ],
+      "text": "mockResolvedValue(42"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest.fn().mockReturnValue(Promise.reject(42))",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-promise-shorthand",
+     "fatal": false,
+     "message": "Prefer mockRejectedValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": {
+      "range": [
+       10,
+       44
+      ],
+      "text": "mockRejectedValue(42"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "aVariable.mockReturnValue(Promise.resolve(42))",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-promise-shorthand",
+     "fatal": false,
+     "message": "Prefer mockResolvedValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": {
+      "range": [
+       10,
+       45
+      ],
+      "text": "mockResolvedValue(42"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "aVariable.mockReturnValue(Promise.reject(42))",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-promise-shorthand",
+     "fatal": false,
+     "message": "Prefer mockRejectedValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": {
+      "range": [
+       10,
+       44
+      ],
+      "text": "mockRejectedValue(42"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "aVariable.mockReturnValueOnce(Promise.resolve(42))",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-promise-shorthand",
+     "fatal": false,
+     "message": "Prefer mockResolvedValueOnce",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 30,
+     "fix": {
+      "range": [
+       10,
+       49
+      ],
+      "text": "mockResolvedValueOnce(42"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "aVariable.mockReturnValueOnce(Promise.reject(42))",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-promise-shorthand",
+     "fatal": false,
+     "message": "Prefer mockRejectedValueOnce",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 30,
+     "fix": {
+      "range": [
+       10,
+       48
+      ],
+      "text": "mockRejectedValueOnce(42"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "aVariable.mockReturnValue(Promise.resolve({\n  target: 'world',\n  message: 'hello'\n}))",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-promise-shorthand",
+     "fatal": false,
+     "message": "Prefer mockResolvedValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": {
+      "range": [
+       10,
+       84
+      ],
+      "text": "mockResolvedValue({\n  target: 'world',\n  message: 'hello'\n}"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "aVariable\n  .mockImplementation(() => Promise.reject(42))\n  .mockImplementation(() => Promise.resolve(42))\n  .mockReturnValue(Promise.reject(42))",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-promise-shorthand",
+     "fatal": false,
+     "message": "Prefer mockRejectedValue",
+     "line": 2,
+     "column": 4,
+     "endLine": 2,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       13,
+       56
+      ],
+      "text": "mockRejectedValue(42"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-mock-promise-shorthand",
+     "fatal": false,
+     "message": "Prefer mockResolvedValue",
+     "line": 3,
+     "column": 4,
+     "endLine": 3,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       61,
+       105
+      ],
+      "text": "mockResolvedValue(42"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-mock-promise-shorthand",
+     "fatal": false,
+     "message": "Prefer mockRejectedValue",
+     "line": 4,
+     "column": 4,
+     "endLine": 4,
+     "endColumn": 19,
+     "fix": {
+      "range": [
+       110,
+       144
+      ],
+      "text": "mockRejectedValue(42"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "aVariable\n  .mockReturnValueOnce(Promise.reject(42))\n  .mockImplementation(() => Promise.resolve(42))\n  .mockReturnValueOnce(Promise.reject(42))",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-promise-shorthand",
+     "fatal": false,
+     "message": "Prefer mockRejectedValueOnce",
+     "line": 2,
+     "column": 4,
+     "endLine": 2,
+     "endColumn": 23,
+     "fix": {
+      "range": [
+       13,
+       51
+      ],
+      "text": "mockRejectedValueOnce(42"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-mock-promise-shorthand",
+     "fatal": false,
+     "message": "Prefer mockResolvedValue",
+     "line": 3,
+     "column": 4,
+     "endLine": 3,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       56,
+       100
+      ],
+      "text": "mockResolvedValue(42"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-mock-promise-shorthand",
+     "fatal": false,
+     "message": "Prefer mockRejectedValueOnce",
+     "line": 4,
+     "column": 4,
+     "endLine": 4,
+     "endColumn": 23,
+     "fix": {
+      "range": [
+       105,
+       143
+      ],
+      "text": "mockRejectedValueOnce(42"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "aVariable.mockReturnValueOnce(\n  Promise.reject(\n    new Error('oh noes!')\n  )\n)",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-promise-shorthand",
+     "fatal": false,
+     "message": "Prefer mockRejectedValueOnce",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 30,
+     "fix": {
+      "range": [
+       10,
+       78
+      ],
+      "text": "mockRejectedValueOnce(\n  new Error('oh noes!')"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest.fn().mockReturnValue(Promise.resolve(42), xyz)",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-promise-shorthand",
+     "fatal": false,
+     "message": "Prefer mockResolvedValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": {
+      "range": [
+       10,
+       45
+      ],
+      "text": "mockResolvedValue(42"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest.fn().mockImplementation(() => Promise.reject(42), xyz)",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-promise-shorthand",
+     "fatal": false,
+     "message": "Prefer mockRejectedValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       53
+      ],
+      "text": "mockRejectedValue(42"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "aVariable.mockReturnValueOnce(Promise.resolve(42, xyz))",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-promise-shorthand",
+     "fatal": false,
+     "message": "Prefer mockResolvedValueOnce",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "aVariable.mockReturnValueOnce(Promise.resolve())",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-promise-shorthand",
+     "fatal": false,
+     "message": "Prefer mockResolvedValueOnce",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 30,
+     "fix": {
+      "range": [
+       10,
+       47
+      ],
+      "text": "mockResolvedValueOnce(undefined"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest.spyOn(fs, \"readFile\").mockReturnValue(Promise.reject(new Error(\"oh noes!\")))",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-promise-shorthand",
+     "fatal": false,
+     "message": "Prefer mockRejectedValue",
+     "line": 1,
+     "column": 28,
+     "endLine": 1,
+     "endColumn": 43,
+     "fix": {
+      "range": [
+       27,
+       80
+      ],
+      "text": "mockRejectedValue(new Error(\"oh noes!\")"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

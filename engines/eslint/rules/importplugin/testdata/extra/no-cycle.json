@@ -1,0 +1,439 @@
+{
+ "rule": "import/no-cycle",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import { foo } from \"cycles/external/depth-one\"",
+   "options": [
+    {
+     "ignoreExternal": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/cycles/depth-zero.js",
+   "settings": {
+    "import/resolver": {
+     "node": {
+      "paths": [
+       "<testdata>/tests/files"
+      ]
+     }
+    },
+    "import/external-module-folders": [
+     "cycles/external"
+    ]
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { foo } from \"./external-depth-two\"",
+   "options": [
+    {
+     "ignoreExternal": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/cycles/depth-zero.js",
+   "settings": {
+    "import/resolver": {
+     "node": {
+      "paths": [
+       "<testdata>/tests/files"
+      ]
+     }
+    },
+    "import/external-module-folders": [
+     "cycles/external"
+    ]
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import(\"./es6/depth-three-star\")",
+   "options": [
+    {
+     "allowUnsafeDynamicCyclicDependency": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/cycles/depth-zero.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { foo } from \"./es6/depth-one-dynamic\"",
+   "options": [
+    {
+     "allowUnsafeDynamicCyclicDependency": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/cycles/depth-zero.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { foo } from \"../port-cases/g2/cycle/dyn-and-static\"",
+   "options": [
+    {
+     "allowUnsafeDynamicCyclicDependency": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/cycles/depth-zero.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { foo } from \"./es6/depth-one\"",
+   "options": [
+    {
+     "ignore": [
+      "depth-one"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/cycles/depth-zero.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { foo } from \"./es6/depth-two\"",
+   "options": [
+    {
+     "maxDepth": 1,
+     "disableScc": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/cycles/depth-zero.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var x = require(\"./es6/depth-one\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/cycles/depth-zero.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { foo } from \"./es6/depth-one\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/cycles/es6/depth-one.js",
+   "settings": {
+    "import/extensions": [
+     ".js"
+    ]
+   },
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { foo } from \"cycles/external/depth-one\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/cycles/depth-zero.js",
+   "settings": {
+    "import/resolver": {
+     "node": {
+      "paths": [
+       "<testdata>/tests/files"
+      ]
+     }
+    },
+    "import/external-module-folders": [
+     "cycles/external"
+    ]
+   },
+   "messages": [
+    {
+     "ruleId": "import/no-cycle",
+     "fatal": false,
+     "message": "Dependency cycle detected.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 48,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { foo } from \"./external-depth-two\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/cycles/depth-zero.js",
+   "settings": {
+    "import/resolver": {
+     "node": {
+      "paths": [
+       "<testdata>/tests/files"
+      ]
+     }
+    },
+    "import/external-module-folders": [
+     "cycles/external"
+    ]
+   },
+   "messages": [
+    {
+     "ruleId": "import/no-cycle",
+     "fatal": false,
+     "message": "Dependency cycle via cycles/external/depth-one:1",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import(\"./es6/depth-three-star\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/cycles/depth-zero.js",
+   "messages": [
+    {
+     "ruleId": "import/no-cycle",
+     "fatal": false,
+     "message": "Dependency cycle via ./depth-two:1=>./depth-one:1",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import(\"./es6/depth-three-indirect\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/cycles/depth-zero.js",
+   "messages": [
+    {
+     "ruleId": "import/no-cycle",
+     "fatal": false,
+     "message": "Dependency cycle via ./depth-two:1=>./depth-one:1",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function bar(){ return import(\"./es6/depth-one\"); }",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/cycles/depth-zero.js",
+   "messages": [
+    {
+     "ruleId": "import/no-cycle",
+     "fatal": false,
+     "message": "Dependency cycle detected.",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 49,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { foo } from \"./es6/depth-one-dynamic\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/cycles/depth-zero.js",
+   "messages": [
+    {
+     "ruleId": "import/no-cycle",
+     "fatal": false,
+     "message": "Dependency cycle detected.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 46,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { foo } from \"../port-cases/g2/cycle/dyn-and-static\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/cycles/depth-zero.js",
+   "messages": [
+    {
+     "ruleId": "import/no-cycle",
+     "fatal": false,
+     "message": "Dependency cycle detected.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 60,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { later } from \"../port-cases/g2/cycle/static-and-dyn\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/cycles/depth-zero.js",
+   "messages": [
+    {
+     "ruleId": "import/no-cycle",
+     "fatal": false,
+     "message": "Dependency cycle detected.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 62,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { foo } from \"../port-cases/g2/cycle/export-from\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/cycles/depth-zero.js",
+   "messages": [
+    {
+     "ruleId": "import/no-cycle",
+     "fatal": false,
+     "message": "Dependency cycle detected.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 57,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export { foo } from \"./es6/depth-one\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/cycles/depth-zero.js",
+   "messages": [
+    {
+     "ruleId": "import/no-cycle",
+     "fatal": false,
+     "message": "Dependency cycle detected.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export * from \"./es6/depth-one\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/cycles/depth-zero.js",
+   "messages": [
+    {
+     "ruleId": "import/no-cycle",
+     "fatal": false,
+     "message": "Dependency cycle detected.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { foo } from \"./es6/depth-one\"; import { bar } from \"./es6/depth-two\";",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/cycles/depth-zero.js",
+   "messages": [
+    {
+     "ruleId": "import/no-cycle",
+     "fatal": false,
+     "message": "Dependency cycle detected.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { v } from \"../port-cases/g2/cycle/via-side-effect\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/cycles/depth-zero.js",
+   "messages": [
+    {
+     "ruleId": "import/no-cycle",
+     "fatal": false,
+     "message": "Dependency cycle via ./side-effect:1",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 59,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import \"./es6/depth-one\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/cycles/depth-zero.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { foo } from \"./es6/depth-one\" // not on disk",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/cycles/not-on-disk.js",
+   "error": "Cannot read properties of null (reading '<testdata>/tests/files/cycles/not-on-disk.js')",
+   "messages": []
+  }
+ ]
+}

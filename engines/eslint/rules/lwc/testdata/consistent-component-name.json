@@ -1,0 +1,150 @@
+{
+ "rule": "@lwc/lwc/consistent-component-name",
+ "skipped": 8,
+ "cases": [
+  {
+   "valid": true,
+   "code": "\n                import { LightningElement } from 'lwc';\n                export class Foo extends LightningElement {}\n            ",
+   "options": [],
+   "parser": "babel",
+   "filename": "foo.js",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export class ComplexName extends LightningElement {}",
+   "options": [],
+   "parser": "babel",
+   "filename": "complexName.js",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import { LightningElement } from 'lwc';\n                export class Foo extends LightningElement {}\n            ",
+   "options": [],
+   "parser": "babel",
+   "filename": "foo.ts",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export class ComplexName extends LightningElement {}",
+   "options": [],
+   "parser": "babel",
+   "filename": "complexName.ts",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\n                import { LightningElement } from 'lwc';\n                export default class extends LightningElement {}\n            ",
+   "options": [],
+   "parser": "babel",
+   "filename": "foo.js",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/consistent-component-name",
+     "fatal": false,
+     "message": "Lightning component class should be named \"Foo\".",
+     "line": 3,
+     "column": 32,
+     "endLine": 3,
+     "endColumn": 65,
+     "fix": {
+      "range": [
+       93,
+       93
+      ],
+      "text": " Foo"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                import { LightningElement } from 'lwc';\n                export default class Foo extends LightningElement {}\n            ",
+   "options": [],
+   "parser": "babel",
+   "filename": "bar.js",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/consistent-component-name",
+     "fatal": false,
+     "message": "Lightning component class should be named \"Bar\".",
+     "line": 3,
+     "column": 32,
+     "endLine": 3,
+     "endColumn": 69,
+     "fix": {
+      "range": [
+       94,
+       97
+      ],
+      "text": "Bar"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                import { LightningElement } from 'lwc';\n                export default class ComplexName extends LightningElement {}\n            ",
+   "options": [],
+   "parser": "babel",
+   "filename": "superComplexName.js",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/consistent-component-name",
+     "fatal": false,
+     "message": "Lightning component class should be named \"SuperComplexName\".",
+     "line": 3,
+     "column": 32,
+     "endLine": 3,
+     "endColumn": 77,
+     "fix": {
+      "range": [
+       94,
+       105
+      ],
+      "text": "SuperComplexName"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                import { LightningElement } from 'lwc';\n                export default class complexName extends LightningElement {}\n            ",
+   "options": [],
+   "parser": "babel",
+   "filename": "complexName.js",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/consistent-component-name",
+     "fatal": false,
+     "message": "Lightning component class should be named \"ComplexName\".",
+     "line": 3,
+     "column": 32,
+     "endLine": 3,
+     "endColumn": 77,
+     "fix": {
+      "range": [
+       94,
+       105
+      ],
+      "text": "ComplexName"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

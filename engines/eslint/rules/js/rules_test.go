@@ -3,6 +3,7 @@ package js_test
 import (
 	"encoding/json"
 	"fmt"
+	"path/filepath"
 	"reflect"
 	"sort"
 	"testing"
@@ -28,8 +29,18 @@ func addParserDifferences(rule string, cases map[int]string) {
 
 // TestRules_match_eslint_rule_tests runs the cases of ESLint's tests of
 // each ported rule (tests/lib/rules/<rule>.js) with the messages ESLint
-// 9.39.5 reports for them.
+// 9.39.5 reports for them, except the documented differences of
+// testdata/differences.json: cases for which upstream's rule has a bug
+// that the port does not reproduce.
 func TestRules_match_eslint_rule_tests(t *testing.T) {
+	differences = nil
+	files, err := filepath.Glob("testdata/differences*.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, file := range files {
+		differences = append(differences, ruletest.LoadDifferences(t, file)...)
+	}
 	var names []string
 	for name := range js.Rules {
 		names = append(names, name)
@@ -41,6 +52,10 @@ func TestRules_match_eslint_rule_tests(t *testing.T) {
 		})
 	}
 }
+
+// differences are the documented differences from upstream of
+// testdata/differences.json.
+var differences []ruletest.Difference
 
 // runCases is ruletest.Run with the cases in skip skipped.
 func runCases(t *testing.T, path string, skip map[int]string) {
@@ -59,6 +74,10 @@ func runCases(t *testing.T, path string, skip map[int]string) {
 				t.Skipf("parser difference: %s", reason)
 			}
 			got, err := ruletest.Verify(t, f.Rule, c)
+			if d := ruletest.FindDifference(differences, path, c); d != nil {
+				ruletest.CheckDifference(t, c, d, got, err)
+				return
+			}
 			if err != nil {
 				t.Fatalf("Verify: %v", err)
 			}

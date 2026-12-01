@@ -77,9 +77,18 @@ func orderedKeys(m map[string]any) []string {
 // path of the module that modulePath names from sourceFile, "" and true
 // for a core module, and "" and false when no resolver finds it.
 func resolveModule(modulePath, sourceFile string, settings map[string]any) (string, bool, error) {
-	if core, ok := settings["import/core-modules"].([]any); ok {
+	// new Set(settings['import/core-modules']): the elements of an array,
+	// or the characters of a string.
+	switch core := settings["import/core-modules"].(type) {
+	case []any:
 		for _, c := range core {
 			if c == modulePath {
+				return "", true, nil
+			}
+		}
+	case string:
+		for _, c := range core {
+			if string(c) == modulePath {
 				return "", true, nil
 			}
 		}

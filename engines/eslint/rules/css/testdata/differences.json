@@ -1,0 +1,82 @@
+[
+	{
+		"file": "no-duplicate-imports.json",
+		"code": "@import;\n@import;",
+		"difference": "upstream reads node.prelude.children[0].value, and an @import without a prelude has a null prelude, so the rule throws; the port skips the at-rule",
+		"messages": []
+	},
+	{
+		"file": "no-duplicate-imports.json",
+		"code": "@import foo;\n@import foo;",
+		"difference": "an @import prelude that does not start with a string or url() is a Raw node, which has no children, so the rule throws reading node.prelude.children[0]; the port skips the at-rule",
+		"messages": []
+	},
+	{
+		"file": "no-important.json",
+		"code": "a { color: red !ie; }",
+		"difference": "tolerant parsing keeps a flag other than important (important is \"ie\"), which the rule's /!(\\s|\\/\\*.*?\\*\\/)*important/iu does not match, so it throws reading the index of a null match; the port skips the declaration",
+		"messages": []
+	},
+	{
+		"file": "no-important.json",
+		"code": "a {\r  color: red\r    !important;\r}",
+		"difference": "the rule's findOffsets counts only \\n as a line break, while CSSTree's locations count \\n, \\r\\n, \\r and \\f, so after a \\r or \\f line break the report is on an earlier line at a wrong column; the port counts CSSTree's line breaks",
+		"bug": true,
+		"messages": [
+			{
+				"ruleId": "css/no-important",
+				"fatal": false,
+				"message": "Unexpected !important flag found.",
+				"line": 3,
+				"column": 5,
+				"endLine": 3,
+				"endColumn": 15,
+				"fix": null,
+				"suggestions": []
+			}
+		]
+	},
+	{
+		"file": "prefer-logical-properties.json",
+		"code": "a { text-align: ; }",
+		"difference": "an empty value of a property with logical values is a Value without children, and the rule reads node.value.children[0].type, so it throws; the port skips the value",
+		"messages": []
+	},
+	{
+		"file": "prefer-logical-properties.json",
+		"code": "a { float: constructor; }",
+		"difference": "the rule looks up the replacement of a value in an object literal, which gives the properties of Object.prototype for names such as constructor and toString, and reports the function's text as the replacement; the port looks up the listed values only",
+		"bug": true,
+		"messages": []
+	},
+	{
+		"file": "use-baseline.json",
+		"code": "@supports (--x: 1) { a { color: red; } }",
+		"difference": "the value of a custom property, or of a declaration that does not parse, in an @supports condition is a Raw node, which has no children, so the rule throws calling declaration.value.children.forEach; the port records the property without values",
+		"messages": []
+	},
+	{
+		"file": "use-baseline.json",
+		"code": "@supports selector(:has(a), b) { a { color: red; } }",
+		"difference": "CSSTree gives the argument of selector() as a Raw node when it is a selector list, which has no children, so the rule throws iterating conditionChild.value.children; the port records no selectors for it",
+		"messages": []
+	},
+	{
+		"file": "use-layers.json",
+		"code": "@import;",
+		"difference": "upstream reads node.prelude.children[1], and an @import without a prelude has a null prelude, so the rule throws; the port reports the import as having no layer",
+		"messages": [
+			{
+				"ruleId": "css/use-layers",
+				"fatal": false,
+				"message": "Expected import to be within a layer.",
+				"line": 1,
+				"column": 1,
+				"endLine": 1,
+				"endColumn": 9,
+				"fix": null,
+				"suggestions": []
+			}
+		]
+	}
+]

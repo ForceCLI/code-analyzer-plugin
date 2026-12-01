@@ -1,0 +1,259 @@
+{
+ "rule": "jest/prefer-lowercase-title",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "test('\\u{1D400}bc', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('𝐀bc', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('123', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "test('It\\'s \\\"quoted\\\"\\n', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-lowercase-title",
+     "fatal": false,
+     "message": "`test`s should begin with lowercase",
+     "line": 1,
+     "column": 6,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": {
+      "range": [
+       6,
+       24
+      ],
+      "text": "it's \"quoted\"\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe(\"\\u0041bc \\t\", () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-lowercase-title",
+     "fatal": false,
+     "message": "`describe`s should begin with lowercase",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": {
+      "range": [
+       10,
+       21
+      ],
+      "text": "abc \t"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('\\x41bc', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-lowercase-title",
+     "fatal": false,
+     "message": "`test`s should begin with lowercase",
+     "line": 1,
+     "column": 6,
+     "endLine": 1,
+     "endColumn": 14,
+     "fix": {
+      "range": [
+       6,
+       12
+      ],
+      "text": "abc"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('\\\nAbc', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-lowercase-title",
+     "fatal": false,
+     "message": "`test`s should begin with lowercase",
+     "line": 1,
+     "column": 6,
+     "endLine": 2,
+     "endColumn": 5,
+     "fix": {
+      "range": [
+       6,
+       11
+      ],
+      "text": "abc"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('\\Abc', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-lowercase-title",
+     "fatal": false,
+     "message": "`test`s should begin with lowercase",
+     "line": 1,
+     "column": 6,
+     "endLine": 1,
+     "endColumn": 12,
+     "fix": {
+      "range": [
+       6,
+       10
+      ],
+      "text": "abc"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('İstanbul', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-lowercase-title",
+     "fatal": false,
+     "message": "`test`s should begin with lowercase",
+     "line": 1,
+     "column": 6,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": {
+      "range": [
+       6,
+       14
+      ],
+      "text": "i̇stanbul"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('Σ', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-lowercase-title",
+     "fatal": false,
+     "message": "`test`s should begin with lowercase",
+     "line": 1,
+     "column": 6,
+     "endLine": 1,
+     "endColumn": 9,
+     "fix": {
+      "range": [
+       6,
+       7
+      ],
+      "text": "σ"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test(`Foo\\n${''}`, () => {}); test(`Bar\\n`, () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-lowercase-title",
+     "fatal": false,
+     "message": "`test`s should begin with lowercase",
+     "line": 1,
+     "column": 36,
+     "endLine": 1,
+     "endColumn": 43,
+     "fix": {
+      "range": [
+       36,
+       41
+      ],
+      "text": "bar\\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { it as check } from '@jest/globals'; check('Foo', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-lowercase-title",
+     "fatal": false,
+     "message": "`it`s should begin with lowercase",
+     "line": 1,
+     "column": 52,
+     "endLine": 1,
+     "endColumn": 57,
+     "fix": {
+      "range": [
+       52,
+       55
+      ],
+      "text": "foo"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

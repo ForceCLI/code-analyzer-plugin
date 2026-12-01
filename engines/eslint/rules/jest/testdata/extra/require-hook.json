@@ -1,0 +1,116 @@
+{
+ "rule": "jest/require-hook",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "let a = null, b = undefined, c;",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.useFakeTimers(); jest.x.y();",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "''(); a.b();",
+   "options": [
+    {
+     "allowedFunctionCalls": [
+      "",
+      "a.b"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "let a = null, b = 1; var c = undefined, d = void 0; (a || b)(); ''();",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/require-hook",
+     "fatal": false,
+     "message": "This should be done within a hook",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/require-hook",
+     "fatal": false,
+     "message": "This should be done within a hook",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 52,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/require-hook",
+     "fatal": false,
+     "message": "This should be done within a hook",
+     "line": 1,
+     "column": 53,
+     "endLine": 1,
+     "endColumn": 64,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/require-hook",
+     "fatal": false,
+     "message": "This should be done within a hook",
+     "line": 1,
+     "column": 65,
+     "endLine": 1,
+     "endColumn": 70,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('a', function () { setup(); describe('b', () => { let x = 1; }); describe('c', () => 1); });",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/require-hook",
+     "fatal": false,
+     "message": "This should be done within a hook",
+     "line": 1,
+     "column": 29,
+     "endLine": 1,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/require-hook",
+     "fatal": false,
+     "message": "This should be done within a hook",
+     "line": 1,
+     "column": 60,
+     "endLine": 1,
+     "endColumn": 70,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

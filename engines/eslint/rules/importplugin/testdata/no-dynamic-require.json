@@ -1,0 +1,238 @@
+{
+ "rule": "import/no-dynamic-require",
+ "skipped": 28,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import _ from \"lodash\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require(\"foo\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require(`foo`)",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require(\"./foo\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require(\"@scope/foo\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require()",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require(\"./foo\", \"bar\" + \"okay\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = require(\"foo\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = require(`foo`)",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = require(\"./foo\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = require(\"@scope/foo\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "require(\"../\" + name)",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-dynamic-require",
+     "fatal": false,
+     "message": "Calls to require() should use string literals",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(`../${name}`)",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-dynamic-require",
+     "fatal": false,
+     "message": "Calls to require() should use string literals",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(name)",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-dynamic-require",
+     "fatal": false,
+     "message": "Calls to require() should use string literals",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(name())",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-dynamic-require",
+     "fatal": false,
+     "message": "Calls to require() should use string literals",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(name + \"foo\", \"bar\")",
+   "options": [
+    {
+     "esmodule": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-dynamic-require",
+     "fatal": false,
+     "message": "Calls to require() should use string literals",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(`foo${x}`)",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-dynamic-require",
+     "fatal": false,
+     "message": "Calls to require() should use string literals",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = require(`foo${x}`)",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-dynamic-require",
+     "fatal": false,
+     "message": "Calls to require() should use string literals",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

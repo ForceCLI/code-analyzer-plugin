@@ -1,0 +1,109 @@
+{
+ "rule": "jest/prefer-expect-resolves",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "expect.hasAssertions()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('passes', async () => {\n  await expect(someValue()).resolves.toBe(true);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('is true', async () => {\n  const myPromise = Promise.resolve(true);\n\n  await expect(myPromise).resolves.toBe(true);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('errors', async () => {\n  await expect(Promise.reject(new Error('oh noes!'))).rejects.toThrowError(\n    'oh noes!',\n  );\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "it('passes', async () => {\n  expect(await someValue(),).toBe(true);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-resolves",
+     "fatal": false,
+     "message": "Use `await expect(...).resolves instead",
+     "line": 2,
+     "column": 10,
+     "endLine": 2,
+     "endColumn": 27,
+     "fix": {
+      "range": [
+       29,
+       55
+      ],
+      "text": "await expect(someValue(),).resolves"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('is true', async () => {\n  const myPromise = Promise.resolve(true);\n\n  expect(await myPromise).toBe(true);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-resolves",
+     "fatal": false,
+     "message": "Use `await expect(...).resolves instead",
+     "line": 4,
+     "column": 10,
+     "endLine": 4,
+     "endColumn": 25,
+     "fix": {
+      "range": [
+       74,
+       97
+      ],
+      "text": "await expect(myPromise).resolves"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { expect as pleaseExpect } from '@jest/globals';\n\nit('is true', async () => {\n  const myPromise = Promise.resolve(true);\n\n  pleaseExpect(await myPromise).toBe(true);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-resolves",
+     "fatal": false,
+     "message": "Use `await expect(...).resolves instead",
+     "line": 6,
+     "column": 16,
+     "endLine": 6,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       131,
+       160
+      ],
+      "text": "await pleaseExpect(myPromise).resolves"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

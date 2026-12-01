@@ -1,0 +1,75 @@
+{
+ "rule": "jest/unbound-method",
+ "skipped": 0,
+ "skippedReasons": {},
+ "cases": [
+  {
+   "valid": true,
+   "code": "class A { m() {} }\nconst a = new A();\njest['mocked'](a.m);\njest[`mocked`](a.m).mockReturnValue(1);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "class A { m() {} }\nconst a = new A();\nexpect(a.m).toThrowErrorMatchingInlineSnapshot();\nexpect(a.m).not['toThrow']();\nconst f = jest.fn(a.m);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "jest/unbound-method",
+     "fatal": false,
+     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. \nIf a function does not access `this`, it can be annotated with `this: void`.",
+     "line": 3,
+     "column": 8,
+     "endLine": 3,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/unbound-method",
+     "fatal": false,
+     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. \nIf a function does not access `this`, it can be annotated with `this: void`.",
+     "line": 4,
+     "column": 8,
+     "endLine": 4,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/unbound-method",
+     "fatal": false,
+     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. \nIf a function does not access `this`, it can be annotated with `this: void`.",
+     "line": 5,
+     "column": 19,
+     "endLine": 5,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

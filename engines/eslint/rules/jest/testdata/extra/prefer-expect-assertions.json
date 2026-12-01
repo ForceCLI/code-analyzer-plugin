@@ -1,0 +1,134 @@
+{
+ "rule": "jest/prefer-expect-assertions",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "test('a', () => { expect.assertions(2.0); expect(1).toBe(1); });",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('a', async () => expect.hasAssertions());",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "test('a', () => { expect.assertions(-0); expect(1).toBe(1); });",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "This argument should be a number",
+     "line": 1,
+     "column": 37,
+     "endLine": 1,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('a', () => { expect.assertions(1.5); expect(1).toBe(1); });",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "This argument should be a number",
+     "line": 1,
+     "column": 37,
+     "endLine": 1,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('a', () => { expect.assertions(1n); expect(1).toBe(1); });",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "This argument should be a number",
+     "line": 1,
+     "column": 37,
+     "endLine": 1,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('a', () => { expect.assertions(); expect.assertions(1, 2,); });",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "`expect.assertions` expects a single argument of type number",
+     "line": 1,
+     "column": 26,
+     "endLine": 1,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('a', () => { expect.hasAssertions(1, 2); });",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "`expect.hasAssertions` expects no arguments",
+     "line": 1,
+     "column": 26,
+     "endLine": 1,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove extra arguments",
+       "fix": {
+        "range": [
+         39,
+         43
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('a', () => { test('b', () => {}); }); test(expect.hasAssertions(), () => {});",
+   "options": [],
+   "parser": "babel",
+   "error": "Could not find BlockStatement - please file a github issue at https://github.com/jest-community/eslint-plugin-jest",
+   "messages": []
+  }
+ ]
+}

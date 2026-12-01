@@ -1,0 +1,1137 @@
+{
+ "rule": "import/extensions",
+ "skipped": 16,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import a from \"@/a\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import a from \"a\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import dot from \"./file.with.dot\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import a from \"a/index.js\"",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import dot from \"./file.with.dot.js\"",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import a from \"a\"\nimport packageConfig from \"./package.json\"",
+   "options": [
+    {
+     "json": "always",
+     "js": "never"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import lib from \"./bar\"\nimport component from \"./bar.jsx\"\nimport data from \"./bar.json\"",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/resolve": {
+     "extensions": [
+      ".js",
+      ".jsx",
+      ".json"
+     ]
+    }
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import bar from \"./bar\"\nimport barjson from \"./bar.json\"\nimport barhbs from \"./bar.hbs\"",
+   "options": [
+    "always",
+    {
+     "js": "never",
+     "jsx": "never"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/resolve": {
+     "extensions": [
+      ".js",
+      ".jsx",
+      ".json",
+      ".hbs"
+     ]
+    }
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import bar from \"./bar.js\"\nimport pack from \"./package\"",
+   "options": [
+    "never",
+    {
+     "js": "always",
+     "json": "never"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/resolve": {
+     "extensions": [
+      ".js",
+      ".json"
+     ]
+    }
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import path from \"path\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import path from \"path\"",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import path from \"path\"",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import thing from \"./fake-file.js\"",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import thing from \"non-package\"",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import foo from './foo.js'\n        import bar from './bar.json'\n        import Component from './Component.jsx'\n        import express from 'express'\n      ",
+   "options": [
+    "ignorePackages"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import foo from './foo.js'\n        import bar from './bar.json'\n        import Component from './Component.jsx'\n        import express from 'express'\n      ",
+   "options": [
+    "always",
+    {
+     "ignorePackages": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import foo from './foo'\n        import bar from './bar'\n        import Component from './Component'\n        import express from 'express'\n      ",
+   "options": [
+    "never",
+    {
+     "ignorePackages": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export { foo } from \"./foo.js\"\nlet bar; export { bar }",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export { foo } from \"./foo\"\nlet bar; export { bar }",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import lib from \"pkg.js\"\nimport lib2 from \"pgk/package\"\nimport lib3 from \"@name/pkg.js\"",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import bare from \"./foo?a=True.ext\"",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import bare from \"./foo.js?a=True\"",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import lib from \"pkg\"\nimport lib2 from \"pgk/package.js\"\nimport lib3 from \"@name/pkg\"",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import a from \"a/index.js\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Unexpected use of file extension \"js\" for \"a/index.js\"",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import dot from \"./file.with.dot\"",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Missing file extension \"js\" for \"./file.with.dot\"",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import a from \"a/index.js\"\nimport packageConfig from \"./package\"",
+   "options": [
+    {
+     "json": "always",
+     "js": "never"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/resolve": {
+     "extensions": [
+      ".js",
+      ".json"
+     ]
+    }
+   },
+   "messages": [
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Unexpected use of file extension \"js\" for \"a/index.js\"",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Missing file extension \"json\" for \"./package\"",
+     "line": 2,
+     "column": 27,
+     "endLine": 2,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import lib from \"./bar.js\"\nimport component from \"./bar.jsx\"\nimport data from \"./bar.json\"",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/resolve": {
+     "extensions": [
+      ".js",
+      ".jsx",
+      ".json"
+     ]
+    }
+   },
+   "messages": [
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Unexpected use of file extension \"js\" for \"./bar.js\"",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import lib from \"./bar.js\"\nimport component from \"./bar.jsx\"\nimport data from \"./bar.json\"",
+   "options": [
+    {
+     "json": "always",
+     "js": "never",
+     "jsx": "never"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/resolve": {
+     "extensions": [
+      ".js",
+      ".jsx",
+      ".json"
+     ]
+    }
+   },
+   "messages": [
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Unexpected use of file extension \"js\" for \"./bar.js\"",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import component from \"./bar.jsx\"\nimport data from \"./bar.json\"",
+   "options": [
+    {
+     "json": "always",
+     "js": "never",
+     "jsx": "never"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/resolve": {
+     "extensions": [
+      ".jsx",
+      ".json",
+      ".js"
+     ]
+    }
+   },
+   "messages": [
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Unexpected use of file extension \"jsx\" for \"./bar.jsx\"",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import \"./bar.coffee\"",
+   "options": [
+    "never",
+    {
+     "js": "always",
+     "jsx": "always"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/resolve": {
+     "extensions": [
+      ".coffee",
+      ".js"
+     ]
+    }
+   },
+   "messages": [
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Unexpected use of file extension \"coffee\" for \"./bar.coffee\"",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import barjs from \"./bar.js\"\nimport barjson from \"./bar.json\"\nimport barnone from \"./bar\"",
+   "options": [
+    "always",
+    {
+     "json": "always",
+     "js": "never",
+     "jsx": "never"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/resolve": {
+     "extensions": [
+      ".js",
+      ".jsx",
+      ".json"
+     ]
+    }
+   },
+   "messages": [
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Unexpected use of file extension \"js\" for \"./bar.js\"",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import barjs from \".\"\nimport barjs2 from \"..\"",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Missing file extension \"js\" for \".\"",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Missing file extension for \"..\"",
+     "line": 2,
+     "column": 20,
+     "endLine": 2,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import barjs from \"./bar.js\"\nimport barjson from \"./bar.json\"\nimport barnone from \"./bar\"",
+   "options": [
+    "never",
+    {
+     "json": "always",
+     "js": "never",
+     "jsx": "never"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/resolve": {
+     "extensions": [
+      ".js",
+      ".jsx",
+      ".json"
+     ]
+    }
+   },
+   "messages": [
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Unexpected use of file extension \"js\" for \"./bar.js\"",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import thing from \"./fake-file.js\"",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Unexpected use of file extension \"js\" for \"./fake-file.js\"",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import thing from \"non-package/test\"",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Missing file extension for \"non-package/test\"",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import thing from \"@name/pkg/test\"",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Missing file extension for \"@name/pkg/test\"",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import thing from \"@name/pkg/test.js\"",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Unexpected use of file extension \"js\" for \"@name/pkg/test.js\"",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import foo from './foo.js'\n        import bar from './bar.json'\n        import Component from './Component'\n        import baz from 'foo/baz'\n        import baw from '@scoped/baw/import'\n        import chart from '@/configs/chart'\n        import express from 'express'\n      ",
+   "options": [
+    "always",
+    {
+     "ignorePackages": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Missing file extension for \"./Component\"",
+     "line": 4,
+     "column": 31,
+     "endLine": 4,
+     "endColumn": 44,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Missing file extension for \"@/configs/chart\"",
+     "line": 7,
+     "column": 27,
+     "endLine": 7,
+     "endColumn": 44,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import foo from './foo.js'\n        import bar from './bar.json'\n        import Component from './Component'\n        import baz from 'foo/baz'\n        import baw from '@scoped/baw/import'\n        import chart from '@/configs/chart'\n        import express from 'express'\n      ",
+   "options": [
+    "ignorePackages"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Missing file extension for \"./Component\"",
+     "line": 4,
+     "column": 31,
+     "endLine": 4,
+     "endColumn": 44,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Missing file extension for \"@/configs/chart\"",
+     "line": 7,
+     "column": 27,
+     "endLine": 7,
+     "endColumn": 44,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import foo from './foo.js'\n        import bar from './bar.json'\n        import Component from './Component.jsx'\n        import express from 'express'\n      ",
+   "options": [
+    "never",
+    {
+     "ignorePackages": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Unexpected use of file extension \"js\" for \"./foo.js\"",
+     "line": 2,
+     "column": 25,
+     "endLine": 2,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Unexpected use of file extension \"jsx\" for \"./Component.jsx\"",
+     "line": 4,
+     "column": 31,
+     "endLine": 4,
+     "endColumn": 48,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import foo from './foo.js'\n        import bar from './bar.json'\n        import Component from './Component.jsx'\n      ",
+   "options": [
+    "always",
+    {
+     "pattern": {
+      "jsx": "never"
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Unexpected use of file extension \"jsx\" for \"./Component.jsx\"",
+     "line": 4,
+     "column": 31,
+     "endLine": 4,
+     "endColumn": 48,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export { foo } from \"./foo\"\nlet bar; export { bar }",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Missing file extension for \"./foo\"",
+     "line": 1,
+     "column": 21,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export { foo } from \"./foo.js\"\nlet bar; export { bar }",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Unexpected use of file extension \"js\" for \"./foo.js\"",
+     "line": 1,
+     "column": 21,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import withExtension from \"./foo.js?a=True\"",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Unexpected use of file extension \"js\" for \"./foo.js?a=True\"",
+     "line": 1,
+     "column": 27,
+     "endLine": 1,
+     "endColumn": 44,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import withoutExtension from \"./foo?a=True.ext\"",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Missing file extension for \"./foo?a=True.ext\"",
+     "line": 1,
+     "column": 30,
+     "endLine": 1,
+     "endColumn": 48,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const { foo } = require(\"./foo\")\nexport { foo }",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Missing file extension for \"./foo\"",
+     "line": 1,
+     "column": 25,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const { foo } = require(\"./foo.js\")\nexport { foo }",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Unexpected use of file extension \"js\" for \"./foo.js\"",
+     "line": 1,
+     "column": 25,
+     "endLine": 1,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export { foo } from \"./foo\"",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Missing file extension for \"./foo\"",
+     "line": 1,
+     "column": 21,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import foo from \"@/ImNotAScopedModule\";\n        import chart from '@/configs/chart';\n      ",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Missing file extension for \"@/ImNotAScopedModule\"",
+     "line": 2,
+     "column": 25,
+     "endLine": 2,
+     "endColumn": 47,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Missing file extension for \"@/configs/chart\"",
+     "line": 3,
+     "column": 27,
+     "endLine": 3,
+     "endColumn": 44,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export { foo } from \"./foo.js\"",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Unexpected use of file extension \"js\" for \"./foo.js\"",
+     "line": 1,
+     "column": 21,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export * from \"./foo\"",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Missing file extension for \"./foo\"",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export * from \"./foo.js\"",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Unexpected use of file extension \"js\" for \"./foo.js\"",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import foo from \"@/ImNotAScopedModule.js\"",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Unexpected use of file extension \"js\" for \"@/ImNotAScopedModule.js\"",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import * as test from \".\"",
+   "options": [
+    "ignorePackages"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/test.js",
+   "messages": [
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Missing file extension for \".\"",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import * as test from \"..\"",
+   "options": [
+    "ignorePackages"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin.js",
+   "messages": [
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Missing file extension for \"..\"",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

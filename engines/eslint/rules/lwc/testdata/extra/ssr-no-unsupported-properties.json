@@ -1,0 +1,115 @@
+{
+ "rule": "@lwc/lwc/ssr-no-unsupported-properties",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import { LightningElement } from 'lwc'; export default class extends LightningElement { foo() { this.querySelector('a'); } connectedCallback() { this['querySelector'](); this.#children; } #children; }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "this.querySelector('a'); function f() { this.children.x; }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "class A { m() { this.children.x; this.querySelector('a'); this.querySelector?.('b'); this.childNodes[0]; const c = this.firstChild; } }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-unsupported-properties",
+     "fatal": false,
+     "message": "`children` is unsupported in SSR. Consider guarding access to `children` via `import.meta.env.SSR`.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/ssr-no-unsupported-properties",
+     "fatal": false,
+     "message": "`querySelector` is unsupported in SSR. Consider guarding access to `querySelector` via `import.meta.env.SSR`.",
+     "line": 1,
+     "column": 34,
+     "endLine": 1,
+     "endColumn": 52,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/ssr-no-unsupported-properties",
+     "fatal": false,
+     "message": "`querySelector` is unsupported in SSR. Consider guarding access to `querySelector` via `import.meta.env.SSR`.",
+     "line": 1,
+     "column": 59,
+     "endLine": 1,
+     "endColumn": 77,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/ssr-no-unsupported-properties",
+     "fatal": false,
+     "message": "`childNodes` is unsupported in SSR. Consider guarding access to `childNodes` via `import.meta.env.SSR`.",
+     "line": 1,
+     "column": 86,
+     "endLine": 1,
+     "endColumn": 101,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { LightningElement } from 'lwc'; export default class extends LightningElement { connectedCallback() { class B { m() {} } this.children.x; } render() { this.children.y; this.a(); } a() { this.children.z; } }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-unsupported-properties",
+     "fatal": false,
+     "message": "`children` is unsupported in SSR. Consider guarding access to `children` via `import.meta.env.SSR`.",
+     "line": 1,
+     "column": 160,
+     "endLine": 1,
+     "endColumn": 173,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/ssr-no-unsupported-properties",
+     "fatal": false,
+     "message": "`children` is unsupported in SSR. Consider guarding access to `children` via `import.meta.env.SSR`.",
+     "line": 1,
+     "column": 195,
+     "endLine": 1,
+     "endColumn": 208,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { LightningElement } from 'lwc'; export default class extends LightningElement { 'foo'() { this.bar(); } bar() {} connectedCallback() { this.children.x; } }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "error": "Cannot read properties of undefined (reading 'push')",
+   "messages": []
+  }
+ ]
+}

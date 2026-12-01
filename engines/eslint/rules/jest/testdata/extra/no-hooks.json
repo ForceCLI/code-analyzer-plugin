@@ -1,0 +1,72 @@
+{
+ "rule": "jest/no-hooks",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import { beforeEach as setup } from '@jest/globals'; setup(() => {});",
+   "options": [
+    {
+     "allow": [
+      "beforeEach"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { afterAll as teardown } from '@jest/globals'; teardown(() => {}); before(() => {}); beforeAll.each(() => {});",
+   "options": [
+    {
+     "allow": [
+      "beforeEach"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-hooks",
+     "fatal": false,
+     "message": "Unexpected 'afterAll' hook",
+     "line": 1,
+     "column": 55,
+     "endLine": 1,
+     "endColumn": 73,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "setup(() => {});",
+   "options": [],
+   "parser": "babel",
+   "settings": {
+    "jest": {
+     "globalAliases": {
+      "beforeAll": [
+       "setup"
+      ]
+     }
+    }
+   },
+   "messages": [
+    {
+     "ruleId": "jest/no-hooks",
+     "fatal": false,
+     "message": "Unexpected 'beforeAll' hook",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

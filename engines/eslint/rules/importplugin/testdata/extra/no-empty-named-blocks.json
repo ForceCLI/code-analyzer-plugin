@@ -1,0 +1,171 @@
+{
+ "rule": "import/no-empty-named-blocks",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import a, { b } from 'mod'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as ns from 'mod'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import{}from'mod'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-empty-named-blocks",
+     "fatal": false,
+     "message": "Unexpected empty named import block",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove unused import",
+       "fix": {
+        "range": [
+         0,
+         17
+        ],
+        "text": ""
+       }
+      },
+      {
+       "desc": "Remove empty import block",
+       "fix": {
+        "range": [
+         6,
+         12
+        ],
+        "text": " "
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import a, {} from 'mod'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-empty-named-blocks",
+     "fatal": false,
+     "message": "Unexpected empty named import block",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": {
+      "range": [
+       8,
+       12
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import {  } from 'mod'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-empty-named-blocks",
+     "fatal": false,
+     "message": "Unexpected empty named import block",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove unused import",
+       "fix": {
+        "range": [
+         0,
+         22
+        ],
+        "text": ""
+       }
+      },
+      {
+       "desc": "Remove empty import block",
+       "fix": {
+        "range": [
+         7,
+         17
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import a from 'a';\nimport {} from 'mod';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-empty-named-blocks",
+     "fatal": false,
+     "message": "Unexpected empty named import block",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove unused import",
+       "fix": {
+        "range": [
+         19,
+         40
+        ],
+        "text": ""
+       }
+      },
+      {
+       "desc": "Remove empty import block",
+       "fix": {
+        "range": [
+         26,
+         14
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,173 @@
+{
+ "rule": "jest/prefer-hooks-on-top",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "describe('foo', () => {\n  beforeEach(() => {});\n  someSetupFn();\n  afterEach(() => {});\n\n  test('bar', () => {\n    someFn();\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('foo', () => {\n  someSetupFn();\n  beforeEach(() => {});\n  afterEach(() => {});\n\n  test('bar', () => {\n    someFn();\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "describe('foo', () => {\n  beforeEach(() => {});\n  test('bar', () => {\n    someFn();\n  });\n\n  beforeAll(() => {});\n  test('bar', () => {\n    someFn();\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-hooks-on-top",
+     "fatal": false,
+     "message": "Hooks should come before test cases",
+     "line": 7,
+     "column": 3,
+     "endLine": 7,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('foo', () => {\n  beforeEach(() => {});\n  test.each``('bar', () => {\n    someFn();\n  });\n\n  beforeAll(() => {});\n  test.only('bar', () => {\n    someFn();\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-hooks-on-top",
+     "fatal": false,
+     "message": "Hooks should come before test cases",
+     "line": 7,
+     "column": 3,
+     "endLine": 7,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('foo', () => {\n  beforeEach(() => {});\n  test.only.each``('bar', () => {\n    someFn();\n  });\n\n  beforeAll(() => {});\n  test.only('bar', () => {\n    someFn();\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-hooks-on-top",
+     "fatal": false,
+     "message": "Hooks should come before test cases",
+     "line": 7,
+     "column": 3,
+     "endLine": 7,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "describe.skip('foo', () => {\n  beforeEach(() => {});\n  beforeAll(() => {});\n\n  test('bar', () => {\n    someFn();\n  });\n});\n\ndescribe('foo', () => {\n  beforeEach(() => {});\n\n  test('bar', () => {\n    someFn();\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "describe.skip('foo', () => {\n  beforeEach(() => {});\n  test('bar', () => {\n    someFn();\n  });\n\n  beforeAll(() => {});\n  test('bar', () => {\n    someFn();\n  });\n});\ndescribe('foo', () => {\n  beforeEach(() => {});\n  beforeEach(() => {});\n  beforeAll(() => {});\n\n  test('bar', () => {\n    someFn();\n  });\n});\n\ndescribe('foo', () => {\n  test('bar', () => {\n    someFn();\n  });\n\n  beforeEach(() => {});\n  beforeEach(() => {});\n  beforeAll(() => {});\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-hooks-on-top",
+     "fatal": false,
+     "message": "Hooks should come before test cases",
+     "line": 7,
+     "column": 3,
+     "endLine": 7,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-hooks-on-top",
+     "fatal": false,
+     "message": "Hooks should come before test cases",
+     "line": 27,
+     "column": 3,
+     "endLine": 27,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-hooks-on-top",
+     "fatal": false,
+     "message": "Hooks should come before test cases",
+     "line": 28,
+     "column": 3,
+     "endLine": 28,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-hooks-on-top",
+     "fatal": false,
+     "message": "Hooks should come before test cases",
+     "line": 29,
+     "column": 3,
+     "endLine": 29,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "describe('foo', () => {\n  beforeEach(() => {});\n  test('bar', () => {\n    someFn();\n  });\n\n  describe('inner_foo', () => {\n    beforeEach(() => {});\n    test('inner bar', () => {\n      someFn();\n    });\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "describe('foo', () => {\n  beforeAll(() => {});\n  test('bar', () => {\n    someFn();\n  });\n\n  describe('inner_foo', () => {\n    beforeEach(() => {});\n    test('inner bar', () => {\n      someFn();\n    });\n\n    test('inner bar', () => {\n      someFn();\n    });\n\n    beforeAll(() => {});\n    afterAll(() => {});\n    test('inner bar', () => {\n      someFn();\n    });\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-hooks-on-top",
+     "fatal": false,
+     "message": "Hooks should come before test cases",
+     "line": 17,
+     "column": 5,
+     "endLine": 17,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-hooks-on-top",
+     "fatal": false,
+     "message": "Hooks should come before test cases",
+     "line": 18,
+     "column": 5,
+     "endLine": 18,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

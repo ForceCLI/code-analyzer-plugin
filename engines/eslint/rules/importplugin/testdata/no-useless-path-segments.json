@@ -1,0 +1,2174 @@
+{
+ "rule": "import/no-useless-path-segments",
+ "skipped": 12,
+ "cases": [
+  {
+   "valid": true,
+   "code": "require(\"./../files/malformed.js\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import \"./malformed.js\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import \"./test-module\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import \"./bar/\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import \".\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import \"..\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import fs from \"fs\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import \"../index\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import \"../my-custom-index\"",
+   "options": [
+    {
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import \"./bar.js\"",
+   "options": [
+    {
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import \"./bar\"",
+   "options": [
+    {
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import \"./bar/\"",
+   "options": [
+    {
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import \"./malformed.js\"",
+   "options": [
+    {
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import \"./malformed\"",
+   "options": [
+    {
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import \"./importType\"",
+   "options": [
+    {
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "require(\"./../files/malformed.js\")",
+   "options": [
+    {
+     "commonjs": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./../files/malformed.js\", should be \"../files/malformed.js\"",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": {
+      "range": [
+       8,
+       33
+      ],
+      "text": "\"../files/malformed.js\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(\"./../files/malformed\")",
+   "options": [
+    {
+     "commonjs": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./../files/malformed\", should be \"../files/malformed\"",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       8,
+       30
+      ],
+      "text": "\"../files/malformed\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(\"../files/malformed.js\")",
+   "options": [
+    {
+     "commonjs": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"../files/malformed.js\", should be \"./malformed.js\"",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": {
+      "range": [
+       8,
+       31
+      ],
+      "text": "\"./malformed.js\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(\"../files/malformed\")",
+   "options": [
+    {
+     "commonjs": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"../files/malformed\", should be \"./malformed\"",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       8,
+       28
+      ],
+      "text": "\"./malformed\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(\"./test-module/\")",
+   "options": [
+    {
+     "commonjs": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./test-module/\", should be \"./test-module\"",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": {
+      "range": [
+       8,
+       24
+      ],
+      "text": "\"./test-module\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(\"./\")",
+   "options": [
+    {
+     "commonjs": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./\", should be \".\"",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 13,
+     "fix": {
+      "range": [
+       8,
+       12
+      ],
+      "text": "\".\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(\"../\")",
+   "options": [
+    {
+     "commonjs": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"../\", should be \"..\"",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 14,
+     "fix": {
+      "range": [
+       8,
+       13
+      ],
+      "text": "\"..\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(\"./deep//a\")",
+   "options": [
+    {
+     "commonjs": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./deep//a\", should be \"./deep/a\"",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": {
+      "range": [
+       8,
+       19
+      ],
+      "text": "\"./deep/a\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(\"./bar/index.js\")",
+   "options": [
+    {
+     "commonjs": true,
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./bar/index.js\", should be \"./bar/\"",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": {
+      "range": [
+       8,
+       24
+      ],
+      "text": "\"./bar/\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(\"./bar/index\")",
+   "options": [
+    {
+     "commonjs": true,
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./bar/index\", should be \"./bar/\"",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       8,
+       21
+      ],
+      "text": "\"./bar/\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(\"./importPath/\")",
+   "options": [
+    {
+     "commonjs": true,
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./importPath/\", should be \"./importPath\"",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": {
+      "range": [
+       8,
+       23
+      ],
+      "text": "\"./importPath\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(\"./importPath/index.js\")",
+   "options": [
+    {
+     "commonjs": true,
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./importPath/index.js\", should be \"./importPath\"",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": {
+      "range": [
+       8,
+       31
+      ],
+      "text": "\"./importPath\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(\"./importType/index\")",
+   "options": [
+    {
+     "commonjs": true,
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./importType/index\", should be \"./importType\"",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       8,
+       28
+      ],
+      "text": "\"./importType\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(\"./index\")",
+   "options": [
+    {
+     "commonjs": true,
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./index\", should be \".\"",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": {
+      "range": [
+       8,
+       17
+      ],
+      "text": "\".\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(\"../index\")",
+   "options": [
+    {
+     "commonjs": true,
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"../index\", should be \"..\"",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": {
+      "range": [
+       8,
+       18
+      ],
+      "text": "\"..\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(\"../index.js\")",
+   "options": [
+    {
+     "commonjs": true,
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"../index.js\", should be \"..\"",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       8,
+       21
+      ],
+      "text": "\"..\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import \"./../files/malformed.js\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./../files/malformed.js\", should be \"../files/malformed.js\"",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": {
+      "range": [
+       7,
+       32
+      ],
+      "text": "\"../files/malformed.js\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import \"./../files/malformed\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./../files/malformed\", should be \"../files/malformed\"",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 30,
+     "fix": {
+      "range": [
+       7,
+       29
+      ],
+      "text": "\"../files/malformed\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import \"../files/malformed.js\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"../files/malformed.js\", should be \"./malformed.js\"",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       7,
+       30
+      ],
+      "text": "\"./malformed.js\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import \"../files/malformed\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"../files/malformed\", should be \"./malformed\"",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       7,
+       27
+      ],
+      "text": "\"./malformed\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import \"./test-module/\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./test-module/\", should be \"./test-module\"",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": {
+      "range": [
+       7,
+       23
+      ],
+      "text": "\"./test-module\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import \"./\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./\", should be \".\"",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 12,
+     "fix": {
+      "range": [
+       7,
+       11
+      ],
+      "text": "\".\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import \"../\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"../\", should be \"..\"",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 13,
+     "fix": {
+      "range": [
+       7,
+       12
+      ],
+      "text": "\"..\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import \"./deep//a\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./deep//a\", should be \"./deep/a\"",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": {
+      "range": [
+       7,
+       18
+      ],
+      "text": "\"./deep/a\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import \"./bar/index.js\"",
+   "options": [
+    {
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./bar/index.js\", should be \"./bar/\"",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": {
+      "range": [
+       7,
+       23
+      ],
+      "text": "\"./bar/\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import \"./bar/index\"",
+   "options": [
+    {
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./bar/index\", should be \"./bar/\"",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": {
+      "range": [
+       7,
+       20
+      ],
+      "text": "\"./bar/\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import \"./importPath/\"",
+   "options": [
+    {
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./importPath/\", should be \"./importPath\"",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": {
+      "range": [
+       7,
+       22
+      ],
+      "text": "\"./importPath\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import \"./importPath/index.js\"",
+   "options": [
+    {
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./importPath/index.js\", should be \"./importPath\"",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       7,
+       30
+      ],
+      "text": "\"./importPath\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import \"./importPath/index\"",
+   "options": [
+    {
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./importPath/index\", should be \"./importPath\"",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       7,
+       27
+      ],
+      "text": "\"./importPath\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import \"./index\"",
+   "options": [
+    {
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./index\", should be \".\"",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 17,
+     "fix": {
+      "range": [
+       7,
+       16
+      ],
+      "text": "\".\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import \"../index\"",
+   "options": [
+    {
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"../index\", should be \"..\"",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": {
+      "range": [
+       7,
+       17
+      ],
+      "text": "\"..\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import \"../index.js\"",
+   "options": [
+    {
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"../index.js\", should be \"..\"",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": {
+      "range": [
+       7,
+       20
+      ],
+      "text": "\"..\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "require(\"./../files/malformed.js\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import \"./malformed.js\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import \"./test-module\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import \"./bar/\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import \".\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import \"..\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import fs from \"fs\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import \"../index\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import \"../my-custom-index\"",
+   "options": [
+    {
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import \"./bar.js\"",
+   "options": [
+    {
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import \"./bar\"",
+   "options": [
+    {
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import \"./bar/\"",
+   "options": [
+    {
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import \"./malformed.js\"",
+   "options": [
+    {
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import \"./malformed\"",
+   "options": [
+    {
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import \"./importType\"",
+   "options": [
+    {
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "require(\"./../files/malformed.js\")",
+   "options": [
+    {
+     "commonjs": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./../files/malformed.js\", should be \"../files/malformed.js\"",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": {
+      "range": [
+       8,
+       33
+      ],
+      "text": "\"../files/malformed.js\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(\"./../files/malformed\")",
+   "options": [
+    {
+     "commonjs": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./../files/malformed\", should be \"../files/malformed\"",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       8,
+       30
+      ],
+      "text": "\"../files/malformed\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(\"../files/malformed.js\")",
+   "options": [
+    {
+     "commonjs": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"../files/malformed.js\", should be \"./malformed.js\"",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": {
+      "range": [
+       8,
+       31
+      ],
+      "text": "\"./malformed.js\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(\"../files/malformed\")",
+   "options": [
+    {
+     "commonjs": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"../files/malformed\", should be \"./malformed\"",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       8,
+       28
+      ],
+      "text": "\"./malformed\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(\"./test-module/\")",
+   "options": [
+    {
+     "commonjs": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./test-module/\", should be \"./test-module\"",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": {
+      "range": [
+       8,
+       24
+      ],
+      "text": "\"./test-module\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(\"./\")",
+   "options": [
+    {
+     "commonjs": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./\", should be \".\"",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 13,
+     "fix": {
+      "range": [
+       8,
+       12
+      ],
+      "text": "\".\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(\"../\")",
+   "options": [
+    {
+     "commonjs": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"../\", should be \"..\"",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 14,
+     "fix": {
+      "range": [
+       8,
+       13
+      ],
+      "text": "\"..\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(\"./deep//a\")",
+   "options": [
+    {
+     "commonjs": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./deep//a\", should be \"./deep/a\"",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": {
+      "range": [
+       8,
+       19
+      ],
+      "text": "\"./deep/a\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(\"./bar/index.js\")",
+   "options": [
+    {
+     "commonjs": true,
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./bar/index.js\", should be \"./bar/\"",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": {
+      "range": [
+       8,
+       24
+      ],
+      "text": "\"./bar/\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(\"./bar/index\")",
+   "options": [
+    {
+     "commonjs": true,
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./bar/index\", should be \"./bar/\"",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       8,
+       21
+      ],
+      "text": "\"./bar/\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(\"./importPath/\")",
+   "options": [
+    {
+     "commonjs": true,
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./importPath/\", should be \"./importPath\"",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": {
+      "range": [
+       8,
+       23
+      ],
+      "text": "\"./importPath\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(\"./importPath/index.js\")",
+   "options": [
+    {
+     "commonjs": true,
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./importPath/index.js\", should be \"./importPath\"",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": {
+      "range": [
+       8,
+       31
+      ],
+      "text": "\"./importPath\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(\"./importType/index\")",
+   "options": [
+    {
+     "commonjs": true,
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./importType/index\", should be \"./importType\"",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       8,
+       28
+      ],
+      "text": "\"./importType\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(\"./index\")",
+   "options": [
+    {
+     "commonjs": true,
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./index\", should be \".\"",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": {
+      "range": [
+       8,
+       17
+      ],
+      "text": "\".\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(\"../index\")",
+   "options": [
+    {
+     "commonjs": true,
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"../index\", should be \"..\"",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": {
+      "range": [
+       8,
+       18
+      ],
+      "text": "\"..\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(\"../index.js\")",
+   "options": [
+    {
+     "commonjs": true,
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"../index.js\", should be \"..\"",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       8,
+       21
+      ],
+      "text": "\"..\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import \"./../files/malformed.js\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./../files/malformed.js\", should be \"../files/malformed.js\"",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": {
+      "range": [
+       7,
+       32
+      ],
+      "text": "\"../files/malformed.js\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import \"./../files/malformed\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./../files/malformed\", should be \"../files/malformed\"",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 30,
+     "fix": {
+      "range": [
+       7,
+       29
+      ],
+      "text": "\"../files/malformed\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import \"../files/malformed.js\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"../files/malformed.js\", should be \"./malformed.js\"",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       7,
+       30
+      ],
+      "text": "\"./malformed.js\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import \"../files/malformed\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"../files/malformed\", should be \"./malformed\"",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       7,
+       27
+      ],
+      "text": "\"./malformed\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import \"./test-module/\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./test-module/\", should be \"./test-module\"",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": {
+      "range": [
+       7,
+       23
+      ],
+      "text": "\"./test-module\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import \"./\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./\", should be \".\"",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 12,
+     "fix": {
+      "range": [
+       7,
+       11
+      ],
+      "text": "\".\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import \"../\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"../\", should be \"..\"",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 13,
+     "fix": {
+      "range": [
+       7,
+       12
+      ],
+      "text": "\"..\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import \"./deep//a\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./deep//a\", should be \"./deep/a\"",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": {
+      "range": [
+       7,
+       18
+      ],
+      "text": "\"./deep/a\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import \"./bar/index.js\"",
+   "options": [
+    {
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./bar/index.js\", should be \"./bar/\"",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": {
+      "range": [
+       7,
+       23
+      ],
+      "text": "\"./bar/\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import \"./bar/index\"",
+   "options": [
+    {
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./bar/index\", should be \"./bar/\"",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": {
+      "range": [
+       7,
+       20
+      ],
+      "text": "\"./bar/\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import \"./importPath/\"",
+   "options": [
+    {
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./importPath/\", should be \"./importPath\"",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": {
+      "range": [
+       7,
+       22
+      ],
+      "text": "\"./importPath\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import \"./importPath/index.js\"",
+   "options": [
+    {
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./importPath/index.js\", should be \"./importPath\"",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       7,
+       30
+      ],
+      "text": "\"./importPath\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import \"./importPath/index\"",
+   "options": [
+    {
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./importPath/index\", should be \"./importPath\"",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       7,
+       27
+      ],
+      "text": "\"./importPath\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import \"./index\"",
+   "options": [
+    {
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./index\", should be \".\"",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 17,
+     "fix": {
+      "range": [
+       7,
+       16
+      ],
+      "text": "\".\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import \"../index\"",
+   "options": [
+    {
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"../index\", should be \"..\"",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": {
+      "range": [
+       7,
+       17
+      ],
+      "text": "\"..\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import \"../index.js\"",
+   "options": [
+    {
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"../index.js\", should be \"..\"",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": {
+      "range": [
+       7,
+       20
+      ],
+      "text": "\"..\""
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

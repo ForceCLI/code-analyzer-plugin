@@ -1,0 +1,1427 @@
+{
+ "rule": "@typescript-eslint/no-loop-func",
+ "skipped": 0,
+ "skippedReasons": {},
+ "cases": [
+  {
+   "valid": true,
+   "code": "\nfor (let i = 0; i < 10; i++) {\n  function foo() {\n    console.log('A');\n  }\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nlet someArray: MyType[] = [];\nfor (let i = 0; i < 10; i += 1) {\n  someArray = someArray.filter((item: MyType) => !!item);\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nlet someArray: MyType[] = [];\nfor (let i = 0; i < 10; i += 1) {\n  someArray = someArray.filter((item: MyType) => !!item);\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "globals": [
+    {
+     "name": "MyType",
+     "value": "readonly"
+    }
+   ],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nlet someArray: MyType[] = [];\nfor (let i = 0; i < 10; i += 1) {\n  someArray = someArray.filter((item: MyType) => !!item);\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "globals": [
+    {
+     "name": "MyType",
+     "value": "writable"
+    }
+   ],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype MyType = 1;\nlet someArray: MyType[] = [];\nfor (let i = 0; i < 10; i += 1) {\n  someArray = someArray.filter((item: MyType) => !!item);\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare function getResource(): Disposable;\nfor (let i = 0; i < 3; i++) {\n  using resource = getResource();\n  const fn = () => resource;\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare function getResource(): AsyncDisposable;\nasync function f() {\n  for (let i = 0; i < 3; i++) {\n    await using resource = getResource();\n    const fn = () => resource;\n  }\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "string = 'function a() {}';",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfor (var i = 0; i < l; i++) {}\nvar a = function () {\n  i;\n};\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfor (\n  var i = 0,\n    a = function () {\n      i;\n    };\n  i < l;\n  i++\n) {}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfor (var x in xs.filter(function (x) {\n  return x != upper;\n})) {\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfor (var x of xs.filter(function (x) {\n  return x != upper;\n})) {\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfor (var i = 0; i < l; i++) {\n  (function () {});\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfor (var i in {}) {\n  (function () {});\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfor (var i of {}) {\n  (function () {});\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfor (let i = 0; i < l; i++) {\n  (function () {\n    i;\n  });\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfor (let i in {}) {\n  i = 7;\n  (function () {\n    i;\n  });\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfor (const i of {}) {\n  (function () {\n    i;\n  });\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfor (let i = 0; i < 10; ++i) {\n  for (let x in xs.filter(x => x != i)) {\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nlet a = 0;\nfor (let i = 0; i < l; i++) {\n  (function () {\n    a;\n  });\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nlet a = 0;\nfor (let i in {}) {\n  (function () {\n    a;\n  });\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nlet a = 0;\nfor (let i of {}) {\n  (function () {\n    a;\n  });\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nlet a = 0;\nfor (let i = 0; i < l; i++) {\n  (function () {\n    (function () {\n      a;\n    });\n  });\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nlet a = 0;\nfor (let i in {}) {\n  function foo() {\n    (function () {\n      a;\n    });\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nlet a = 0;\nfor (let i of {}) {\n  () => {\n    (function () {\n      a;\n    });\n  };\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nvar a = 0;\nfor (let i = 0; i < l; i++) {\n  (function () {\n    a;\n  });\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nvar a = 0;\nfor (let i in {}) {\n  (function () {\n    a;\n  });\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nvar a = 0;\nfor (let i of {}) {\n  (function () {\n    a;\n  });\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nlet result = {};\nfor (const score in scores) {\n  const letters = scores[score];\n  letters.split('').forEach(letter => {\n    result[letter] = score;\n  });\n}\nresult.__default = 6;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nwhile (true) {\n  (function () {\n    a;\n  });\n  (', ');\n}\nlet a;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nwhile (i) {\n  (function () {\n    i;\n  });\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndo {\n  (function () {\n    i;\n  });\n} while (i);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nvar i;\nwhile (i) {\n  (function () {\n    i;\n  });\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nvar i;\ndo {\n  (function () {\n    i;\n  });\n} while (i);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfor (var i = 0; i < l; i++) {\n  (function () {\n    undeclared;\n  });\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfor (let i = 0; i < l; i++) {\n  (function () {\n    undeclared;\n  });\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfor (var i in {}) {\n  i = 7;\n  (function () {\n    undeclared;\n  });\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfor (let i in {}) {\n  i = 7;\n  (function () {\n    undeclared;\n  });\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfor (const i of {}) {\n  (function () {\n    undeclared;\n  });\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfor (let i = 0; i < 10; ++i) {\n  for (let x in xs.filter(x => x != undeclared)) {\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nlet current = getStart();\nwhile (current) {\n  (() => {\n    current;\n    current.a;\n    current.b;\n    current.c;\n    current.d;\n  })();\n\n  current = current.upper;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfor (\n  var i = 0;\n  (function () {\n    i;\n  })(),\n    i < l;\n  i++\n) {}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfor (\n  var i = 0;\n  i < l;\n  (function () {\n    i;\n  })(),\n    i++\n) {}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfor (var i = 0; i < 10; ++i) {\n  (() => {\n    i;\n  })();\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfor (var i = 0; i < 10; ++i) {\n  (function a() {\n    i;\n  })();\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nvar arr = [];\nfor (var i = 0; i < 5; i++) {\n  arr.push((f => f)((() => i)()));\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nvar arr = [];\nfor (var i = 0; i < 5; i++) {\n  arr.push(\n    (() => {\n      return (() => i)();\n    })(),\n  );\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\nfor (var i = 0; i < l; i++) {\n  (function () {\n    i;\n  });\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'i'.",
+     "line": 3,
+     "column": 4,
+     "endLine": 5,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfor (var i = 0; i < l; i++) {\n  for (var j = 0; j < m; j++) {\n    (function () {\n      i + j;\n    });\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'i', 'j'.",
+     "line": 4,
+     "column": 6,
+     "endLine": 6,
+     "endColumn": 6,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfor (var i in {}) {\n  (function () {\n    i;\n  });\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'i'.",
+     "line": 3,
+     "column": 4,
+     "endLine": 5,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfor (var i of {}) {\n  (function () {\n    i;\n  });\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'i'.",
+     "line": 3,
+     "column": 4,
+     "endLine": 5,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfor (var i = 0; i < l; i++) {\n  () => {\n    i;\n  };\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'i'.",
+     "line": 3,
+     "column": 3,
+     "endLine": 5,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfor (var i = 0; i < l; i++) {\n  var a = function () {\n    i;\n  };\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'i'.",
+     "line": 3,
+     "column": 11,
+     "endLine": 5,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfor (var i = 0; i < l; i++) {\n  function a() {\n    i;\n  }\n  a();\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'i'.",
+     "line": 3,
+     "column": 3,
+     "endLine": 5,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nlet a;\nfor (let i = 0; i < l; i++) {\n  a = 1;\n  (function () {\n    a;\n  });\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'a'.",
+     "line": 5,
+     "column": 4,
+     "endLine": 7,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nlet a;\nfor (let i in {}) {\n  (function () {\n    a;\n  });\n  a = 1;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'a'.",
+     "line": 4,
+     "column": 4,
+     "endLine": 6,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nlet a;\nfor (let i of {}) {\n  (function () {\n    a;\n  });\n}\na = 1;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'a'.",
+     "line": 4,
+     "column": 4,
+     "endLine": 6,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nlet a;\nfor (let i = 0; i < l; i++) {\n  (function () {\n    (function () {\n      a;\n    });\n  });\n  a = 1;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'a'.",
+     "line": 4,
+     "column": 4,
+     "endLine": 8,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nlet a;\nfor (let i in {}) {\n  a = 1;\n  function foo() {\n    (function () {\n      a;\n    });\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'a'.",
+     "line": 5,
+     "column": 3,
+     "endLine": 9,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nlet a;\nfor (let i of {}) {\n  () => {\n    (function () {\n      a;\n    });\n  };\n}\na = 1;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'a'.",
+     "line": 4,
+     "column": 3,
+     "endLine": 8,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfor (var i = 0; i < 10; ++i) {\n  for (let x in xs.filter(x => x != i)) {\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'i'.",
+     "line": 3,
+     "column": 27,
+     "endLine": 3,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfor (let x of xs) {\n  let a;\n  for (let y of ys) {\n    a = 1;\n    (function () {\n      a;\n    });\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'a'.",
+     "line": 6,
+     "column": 6,
+     "endLine": 8,
+     "endColumn": 6,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfor (var x of xs) {\n  for (let y of ys) {\n    (function () {\n      x;\n    });\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'x'.",
+     "line": 4,
+     "column": 6,
+     "endLine": 6,
+     "endColumn": 6,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfor (var x of xs) {\n  (function () {\n    x;\n  });\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'x'.",
+     "line": 3,
+     "column": 4,
+     "endLine": 5,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nvar a;\nfor (let x of xs) {\n  a = 1;\n  (function () {\n    a;\n  });\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'a'.",
+     "line": 5,
+     "column": 4,
+     "endLine": 7,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nvar a;\nfor (let x of xs) {\n  (function () {\n    a;\n  });\n  a = 1;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'a'.",
+     "line": 4,
+     "column": 4,
+     "endLine": 6,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nlet a;\nfunction foo() {\n  a = 10;\n}\nfor (let x of xs) {\n  (function () {\n    a;\n  });\n}\nfoo();\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'a'.",
+     "line": 7,
+     "column": 4,
+     "endLine": 9,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nlet a;\nfunction foo() {\n  a = 10;\n  for (let x of xs) {\n    (function () {\n      a;\n    });\n  }\n}\nfoo();\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": 6,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'a'.",
+     "line": 6,
+     "column": 6,
+     "endLine": 8,
+     "endColumn": 6,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

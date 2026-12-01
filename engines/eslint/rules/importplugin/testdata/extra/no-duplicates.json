@@ -1,0 +1,515 @@
+{
+ "rule": "import/no-duplicates",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import x from './foo?a'; import y from './foo?b';",
+   "options": [
+    {
+     "considerQueryString": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as ns from './foo'; import { y } from './foo';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import x from './foo?a'; import y from './foo?b';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import x from './foo?a'; import { y } from './foo?a';",
+   "options": [
+    {
+     "considerQueryString": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-duplicates",
+     "fatal": false,
+     "message": "'./foo?a' imported multiple times.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": {
+      "range": [
+       8,
+       53
+      ],
+      "text": ", { y } from './foo?a'; "
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-duplicates",
+     "fatal": false,
+     "message": "'./foo?a' imported multiple times.",
+     "line": 1,
+     "column": 44,
+     "endLine": 1,
+     "endColumn": 53,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { x } from './foo'; import { y } from './foo';",
+   "options": [
+    {
+     "prefer-inline": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-duplicates",
+     "fatal": false,
+     "message": "'./foo' imported multiple times.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": {
+      "range": [
+       11,
+       53
+      ],
+      "text": ", y } from './foo'; "
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-duplicates",
+     "fatal": false,
+     "message": "'./foo' imported multiple times.",
+     "line": 1,
+     "column": 46,
+     "endLine": 1,
+     "endColumn": 53,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import './foo'; import x from './foo'; import { y } from './foo';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-duplicates",
+     "fatal": false,
+     "message": "'./foo' imported multiple times.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 15,
+     "fix": {
+      "range": [
+       6,
+       65
+      ],
+      "text": " x, { y } from './foo';  "
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-duplicates",
+     "fatal": false,
+     "message": "'./foo' imported multiple times.",
+     "line": 1,
+     "column": 31,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-duplicates",
+     "fatal": false,
+     "message": "'./foo' imported multiple times.",
+     "line": 1,
+     "column": 58,
+     "endLine": 1,
+     "endColumn": 65,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import x from './foo'; import { y, z, } from './foo'; import {} from './foo';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-duplicates",
+     "fatal": false,
+     "message": "'./foo' imported multiple times.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       8,
+       77
+      ],
+      "text": ", { y, z, } from './foo';  "
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-duplicates",
+     "fatal": false,
+     "message": "'./foo' imported multiple times.",
+     "line": 1,
+     "column": 46,
+     "endLine": 1,
+     "endColumn": 53,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-duplicates",
+     "fatal": false,
+     "message": "'./foo' imported multiple times.",
+     "line": 1,
+     "column": 70,
+     "endLine": 1,
+     "endColumn": 77,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { x, } from './foo'; import { y } from './foo';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-duplicates",
+     "fatal": false,
+     "message": "'./foo' imported multiple times.",
+     "line": 1,
+     "column": 20,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": {
+      "range": [
+       12,
+       54
+      ],
+      "text": " y } from './foo'; "
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-duplicates",
+     "fatal": false,
+     "message": "'./foo' imported multiple times.",
+     "line": 1,
+     "column": 47,
+     "endLine": 1,
+     "endColumn": 54,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import {} from './foo'; import { y } from './foo';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-duplicates",
+     "fatal": false,
+     "message": "'./foo' imported multiple times.",
+     "line": 1,
+     "column": 16,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": {
+      "range": [
+       8,
+       50
+      ],
+      "text": " y } from './foo'; "
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-duplicates",
+     "fatal": false,
+     "message": "'./foo' imported multiple times.",
+     "line": 1,
+     "column": 43,
+     "endLine": 1,
+     "endColumn": 50,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "// comment\nimport { x } from './foo'; import { y } from './foo';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-duplicates",
+     "fatal": false,
+     "message": "'./foo' imported multiple times.",
+     "line": 2,
+     "column": 19,
+     "endLine": 2,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-duplicates",
+     "fatal": false,
+     "message": "'./foo' imported multiple times.",
+     "line": 2,
+     "column": 46,
+     "endLine": 2,
+     "endColumn": 53,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { x } from './foo'; import { y } from './foo'; // trailing",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-duplicates",
+     "fatal": false,
+     "message": "'./foo' imported multiple times.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-duplicates",
+     "fatal": false,
+     "message": "'./foo' imported multiple times.",
+     "line": 1,
+     "column": 46,
+     "endLine": 1,
+     "endColumn": 53,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { x } from './foo'; import /* inside */ { y } from './foo';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-duplicates",
+     "fatal": false,
+     "message": "'./foo' imported multiple times.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-duplicates",
+     "fatal": false,
+     "message": "'./foo' imported multiple times.",
+     "line": 1,
+     "column": 59,
+     "endLine": 1,
+     "endColumn": 66,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import x from './foo'; import y from './foo';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-duplicates",
+     "fatal": false,
+     "message": "'./foo' imported multiple times.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-duplicates",
+     "fatal": false,
+     "message": "'./foo' imported multiple times.",
+     "line": 1,
+     "column": 38,
+     "endLine": 1,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import * as a from './foo'; import * as b from './foo';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-duplicates",
+     "fatal": false,
+     "message": "'./foo' imported multiple times.",
+     "line": 1,
+     "column": 20,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-duplicates",
+     "fatal": false,
+     "message": "'./foo' imported multiple times.",
+     "line": 1,
+     "column": 48,
+     "endLine": 1,
+     "endColumn": 55,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { x } from 'fs'; import { y } from 'fs';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-duplicates",
+     "fatal": false,
+     "message": "'fs' imported multiple times.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": {
+      "range": [
+       11,
+       47
+      ],
+      "text": ", y } from 'fs'; "
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-duplicates",
+     "fatal": false,
+     "message": "'fs' imported multiple times.",
+     "line": 1,
+     "column": 43,
+     "endLine": 1,
+     "endColumn": 47,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { x } from './bar'; import { x as z, y } from './bar';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-duplicates",
+     "fatal": false,
+     "message": "'<testdata>/tests/files/bar.js' imported multiple times.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": {
+      "range": [
+       11,
+       61
+      ],
+      "text": ", x as z, y } from './bar'; "
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-duplicates",
+     "fatal": false,
+     "message": "'<testdata>/tests/files/bar.js' imported multiple times.",
+     "line": 1,
+     "column": 54,
+     "endLine": 1,
+     "endColumn": 61,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

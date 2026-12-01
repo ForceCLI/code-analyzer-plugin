@@ -1,0 +1,63 @@
+{
+ "rule": "jest/prefer-expect-resolves",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "expect(a, await b).toBe(1); expect.soft(await a).toBe(1);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "async () => { expect().toBe(1); }",
+   "options": [],
+   "parser": "babel",
+   "error": "Cannot read properties of undefined (reading 'type')",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "async () => { expect(await /* c */ a, b).not.toBe(1); expect(await (a)).resolves.toBe(1); }",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-resolves",
+     "fatal": false,
+     "message": "Use `await expect(...).resolves instead",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 37,
+     "fix": {
+      "range": [
+       14,
+       40
+      ],
+      "text": "await expect(a, b).resolves"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-expect-resolves",
+     "fatal": false,
+     "message": "Use `await expect(...).resolves instead",
+     "line": 1,
+     "column": 62,
+     "endLine": 1,
+     "endColumn": 71,
+     "fix": {
+      "range": [
+       54,
+       71
+      ],
+      "text": "await expect(a)).resolves"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

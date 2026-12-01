@@ -1,0 +1,133 @@
+{
+ "rule": "jest/consistent-test-it",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "describe('a', () => { test('b', () => {}); });",
+   "options": [
+    {
+     "fn": "test"
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "describe('a', () => { it('b', () => {}); xit('c', () => {}); fit('d', () => {}); it.each([1])('e', () => {}); it.only`x`('f', () => {}); });",
+   "options": [
+    {
+     "fn": "test"
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/consistent-test-it",
+     "fatal": false,
+     "message": "Prefer using 'test' instead of 'it' within describe",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": {
+      "range": [
+       22,
+       24
+      ],
+      "text": "test"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/consistent-test-it",
+     "fatal": false,
+     "message": "Prefer using 'test' instead of 'it' within describe",
+     "line": 1,
+     "column": 42,
+     "endLine": 1,
+     "endColumn": 45,
+     "fix": {
+      "range": [
+       41,
+       44
+      ],
+      "text": "xtest"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/consistent-test-it",
+     "fatal": false,
+     "message": "Prefer using 'test' instead of 'it' within describe",
+     "line": 1,
+     "column": 62,
+     "endLine": 1,
+     "endColumn": 65,
+     "fix": {
+      "range": [
+       61,
+       64
+      ],
+      "text": "test.only"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/consistent-test-it",
+     "fatal": false,
+     "message": "Prefer using 'test' instead of 'it' within describe",
+     "line": 1,
+     "column": 82,
+     "endLine": 1,
+     "endColumn": 94,
+     "fix": {
+      "range": [
+       81,
+       83
+      ],
+      "text": "test"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('a', () => {}); xtest('b', () => {});",
+   "options": [
+    {
+     "withinDescribe": "test"
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { it as check } from '@jest/globals'; check('a', () => {}); describe('b', () => { check('c', () => {}); });",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/consistent-test-it",
+     "fatal": false,
+     "message": "Prefer using 'test' instead of 'it'",
+     "line": 1,
+     "column": 46,
+     "endLine": 1,
+     "endColumn": 51,
+     "fix": {
+      "range": [
+       45,
+       50
+      ],
+      "text": "test"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

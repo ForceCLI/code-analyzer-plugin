@@ -1,0 +1,122 @@
+{
+ "rule": "jest/no-unnecessary-assertion",
+ "skipped": 0,
+ "skippedReasons": {},
+ "cases": [
+  {
+   "valid": true,
+   "code": "expect().toBeNull();\nexpect().toBeNaN();",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "declare const a: number[];\nexpect(...a).toBeUndefined();",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "jest/no-unnecessary-assertion",
+     "fatal": false,
+     "message": "Unnecessary assertion, subject cannot be undefined",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "enum E { A, B = 2 }\nenum S { A = \"a\" }\nexpect(E.A).toBeNaN();\nexpect(S.A).toBeNaN();\nexpect(E.B).not.toBeNull();",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "jest/no-unnecessary-assertion",
+     "fatal": false,
+     "message": "Unnecessary assertion, subject cannot be a number",
+     "line": 4,
+     "column": 1,
+     "endLine": 4,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-unnecessary-assertion",
+     "fatal": false,
+     "message": "Unnecessary assertion, subject cannot be null",
+     "line": 5,
+     "column": 1,
+     "endLine": 5,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const a: string[];\nexpect(...a).toBeNull();",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "jest/no-unnecessary-assertion",
+     "fatal": false,
+     "message": "Unnecessary assertion, subject cannot be null",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

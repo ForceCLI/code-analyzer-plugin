@@ -1,0 +1,206 @@
+{
+ "rule": "import/no-useless-path-segments",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import a from './port-cases/p/amb/index.js'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require('./port-cases/p/../p/amb')",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import a from './port-cases/p/amb/index.js'",
+   "options": [
+    {
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./port-cases/p/amb/index.js\", should be \"./port-cases/p/amb/\"",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 44,
+     "fix": {
+      "range": [
+       14,
+       43
+      ],
+      "text": "\"./port-cases/p/amb/\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import a from './port-cases/p/amb/index'",
+   "options": [
+    {
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./port-cases/p/amb/index\", should be \"./port-cases/p/amb/\"",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 41,
+     "fix": {
+      "range": [
+       14,
+       40
+      ],
+      "text": "\"./port-cases/p/amb/\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import a from './port-cases/p/amb/'",
+   "options": [
+    {
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "require('./port-cases/p/../p/amb')",
+   "options": [
+    {
+     "commonjs": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./port-cases/p/../p/amb\", should be \"./port-cases/p/amb\"",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": {
+      "range": [
+       8,
+       33
+      ],
+      "text": "\"./port-cases/p/amb\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import a from '../files/port-cases/p/amb.js'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"../files/port-cases/p/amb.js\", should be \"./port-cases/p/amb.js\"",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 45,
+     "fix": {
+      "range": [
+       14,
+       44
+      ],
+      "text": "\"./port-cases/p/amb.js\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import a from './port-cases//p/amb.js'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./port-cases//p/amb.js\", should be \"./port-cases/p/amb.js\"",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 39,
+     "fix": {
+      "range": [
+       14,
+       38
+      ],
+      "text": "\"./port-cases/p/amb.js\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import a from './index.js'",
+   "options": [
+    {
+     "noUselessIndex": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-useless-path-segments",
+     "fatal": false,
+     "message": "Useless path segments for \"./index.js\", should be \".\"",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": {
+      "range": [
+       14,
+       26
+      ],
+      "text": "\".\""
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

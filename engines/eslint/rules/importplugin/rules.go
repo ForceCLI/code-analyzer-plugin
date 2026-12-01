@@ -1,10 +1,10 @@
-// Package importplugin ports the rules of eslint-plugin-import 2.32.0 that
-// code analyzer's LWC configuration names: default, export, named and
-// namespace, which it turns on, and no-unresolved, which runs when a user
-// configuration turns it on. They use the module resolution of
-// eslint-module-utils 2.14.0 and eslint-import-resolver-node 0.3.10.
-// Imported modules are parsed with the parser options of the file that
-// imports them, as upstream parses them with the file's parser.
+// Package importplugin ports the 46 rules of eslint-plugin-import 2.32.0.
+// Code analyzer's LWC configuration turns on default, export, named and
+// namespace; the other rules run when a user configuration turns them on.
+// They use the module resolution of eslint-module-utils 2.14.0 and
+// eslint-import-resolver-node 0.3.10. Imported modules are parsed with the
+// parser options of the file that imports them, as upstream parses them
+// with the file's parser.
 package importplugin
 
 import (
@@ -17,11 +17,52 @@ import (
 
 // Rules maps the names of the ported rules to their create functions.
 var Rules = map[string]func(*linter.RuleContext) linter.Listeners{
-	"import/default":       importDefault,
-	"import/export":        importExport,
-	"import/named":         importNamed,
-	"import/namespace":     importNamespace,
-	"import/no-unresolved": importNoUnresolved,
+	"import/consistent-type-specifier-style": importConsistentTypeSpecifierStyle,
+	"import/default":                         importDefault,
+	"import/dynamic-import-chunkname":        importDynamicImportChunkname,
+	"import/enforce-node-protocol-usage":     importEnforceNodeProtocolUsage,
+	"import/export":                          importExport,
+	"import/exports-last":                    importExportsLast,
+	"import/extensions":                      importExtensions,
+	"import/first":                           importFirst,
+	"import/group-exports":                   importGroupExports,
+	"import/imports-first":                   importFirst,
+	"import/max-dependencies":                importMaxDependencies,
+	"import/named":                           importNamed,
+	"import/namespace":                       importNamespace,
+	"import/newline-after-import":            importNewlineAfterImport,
+	"import/no-absolute-path":                importNoAbsolutePath,
+	"import/no-amd":                          importNoAmd,
+	"import/no-anonymous-default-export":     importNoAnonymousDefaultExport,
+	"import/no-commonjs":                     importNoCommonjs,
+	"import/no-cycle":                        importNoCycle,
+	"import/no-default-export":               importNoDefaultExport,
+	"import/no-deprecated":                   importNoDeprecated,
+	"import/no-duplicates":                   importNoDuplicates,
+	"import/no-dynamic-require":              importNoDynamicRequire,
+	"import/no-empty-named-blocks":           importNoEmptyNamedBlocks,
+	"import/no-extraneous-dependencies":      importNoExtraneousDependencies,
+	"import/no-import-module-exports":        importNoImportModuleExports,
+	"import/no-internal-modules":             importNoInternalModules,
+	"import/no-mutable-exports":              importNoMutableExports,
+	"import/no-named-as-default":             importNoNamedAsDefault,
+	"import/no-named-as-default-member":      importNoNamedAsDefaultMember,
+	"import/no-named-default":                importNoNamedDefault,
+	"import/no-named-export":                 importNoNamedExport,
+	"import/no-namespace":                    importNoNamespace,
+	"import/no-nodejs-modules":               importNoNodejsModules,
+	"import/no-relative-packages":            importNoRelativePackages,
+	"import/no-relative-parent-imports":      importNoRelativeParentImports,
+	"import/no-restricted-paths":             importNoRestrictedPaths,
+	"import/no-self-import":                  importNoSelfImport,
+	"import/no-unassigned-import":            importNoUnassignedImport,
+	"import/no-unresolved":                   importNoUnresolved,
+	"import/no-unused-modules":               importNoUnusedModules,
+	"import/no-useless-path-segments":        importNoUselessPathSegments,
+	"import/no-webpack-loader-syntax":        importNoWebpackLoaderSyntax,
+	"import/order":                           importOrder,
+	"import/prefer-default-export":           importPreferDefaultExport,
+	"import/unambiguous":                     importUnambiguous,
 }
 
 // importDefault ports rules/default.js.

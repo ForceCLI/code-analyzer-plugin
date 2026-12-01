@@ -1,0 +1,202 @@
+{
+ "rule": "@typescript-eslint/no-empty-interface",
+ "skipped": 0,
+ "skippedReasons": {},
+ "cases": [
+  {
+   "valid": true,
+   "code": "interface Bar {}\ninterface Foo extends Bar {}",
+   "options": [
+    {
+     "allowSingleExtends": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-empty-interface",
+     "fatal": false,
+     "message": "An empty interface is equivalent to `{}`.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare module \"m\" {\n  interface Foo extends Bar {}\n}",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "test.d.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-empty-interface",
+     "fatal": false,
+     "message": "An interface declaring no members is equivalent to its supertype.",
+     "line": 2,
+     "column": 13,
+     "endLine": 2,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "An interface declaring no members is equivalent to its supertype.",
+       "fix": {
+        "range": [
+         23,
+         51
+        ],
+        "text": "type Foo = Bar"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare namespace N {\n  interface Foo<T> extends Bar<T> {}\n}",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "test.d.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-empty-interface",
+     "fatal": false,
+     "message": "An interface declaring no members is equivalent to its supertype.",
+     "line": 2,
+     "column": 13,
+     "endLine": 2,
+     "endColumn": 16,
+     "fix": {
+      "range": [
+       24,
+       58
+      ],
+      "text": "type Foo<T> = Bar<T>"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "namespace N {\n  interface Foo extends Bar {}\n}",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "test.d.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-empty-interface",
+     "fatal": false,
+     "message": "An interface declaring no members is equivalent to its supertype.",
+     "line": 2,
+     "column": 13,
+     "endLine": 2,
+     "endColumn": 16,
+     "fix": {
+      "range": [
+       16,
+       44
+      ],
+      "text": "type Foo = Bar"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare module \"m\" {\n  interface Foo extends Bar {}\n}",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "test.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-empty-interface",
+     "fatal": false,
+     "message": "An interface declaring no members is equivalent to its supertype.",
+     "line": 2,
+     "column": 13,
+     "endLine": 2,
+     "endColumn": 16,
+     "fix": {
+      "range": [
+       23,
+       51
+      ],
+      "text": "type Foo = Bar"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "interface Foo extends Bar, Baz {}",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  }
+ ]
+}

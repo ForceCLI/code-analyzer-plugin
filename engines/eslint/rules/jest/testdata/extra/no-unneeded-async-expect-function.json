@@ -1,0 +1,77 @@
+{
+ "rule": "jest/no-unneeded-async-expect-function",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "await expect(async () => { await a(); await b(); }).rejects.toThrow();",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "await expect(async () => await a()).rejects.toThrow();",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "await expect(async () => { await a; }).rejects.toThrow();",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "await expect(async function () { await a.b(1, /* c */ 2); }).rejects.toThrow();",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-unneeded-async-expect-function",
+     "fatal": false,
+     "message": "Unnecessary async function wrapper",
+     "line": 1,
+     "column": 14,
+     "endLine": 1,
+     "endColumn": 60,
+     "fix": {
+      "range": [
+       13,
+       59
+      ],
+      "text": "a.b(1, /* c */ 2)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "await expect(async () => { await (x)(); }).resolves.not.toBe(1);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-unneeded-async-expect-function",
+     "fatal": false,
+     "message": "Unnecessary async function wrapper",
+     "line": 1,
+     "column": 14,
+     "endLine": 1,
+     "endColumn": 42,
+     "fix": {
+      "range": [
+       13,
+       41
+      ],
+      "text": "(x)()"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

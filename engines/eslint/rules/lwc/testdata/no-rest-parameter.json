@@ -1,0 +1,42 @@
+{
+ "rule": "@lwc/lwc/no-rest-parameter",
+ "skipped": 6,
+ "cases": [
+  {
+   "valid": true,
+   "code": "function foo(a, b) { console.log(a, b); }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function foo() { console.log(arguments); }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "function foo(a, ...rest) { console.log(a, rest); }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-rest-parameter",
+     "fatal": false,
+     "message": "Invalid usage of rest parameter.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

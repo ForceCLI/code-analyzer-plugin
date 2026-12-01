@@ -1,0 +1,301 @@
+{
+ "rule": "jest/valid-mock-module-path",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "jest.mock(\"node:fs\")",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.mock(\"fs/promises\")",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.mock(\"node:test\")",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.mock(\"eslint/package.json\")",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.mock(\"eslint/use-at-your-own-risk\")",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.mock(\"esutils\")",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.mock(\"esutils/lib/code\")",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.mock(\"esutils/lib/code.js\")",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.mock(\"semver/functions/parse\")",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.mock(\"semver/\")",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.mock(`eslint/nope`)",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.mock(\"esutils/nope\", () => {}, { virtual: true })",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.mock(\"esutils/nope\", () => {}, { virtual: /a/ })",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.mock(\"esutils/nope\", () => {}, { virtual: 1n })",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.mock(\"esutils/nope\", () => {}, { virtual: null, virtual: true })",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "jest.mock(\"test\")",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-mock-module-path",
+     "fatal": false,
+     "message": "Module path \"test\" does not exist or is not exported",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest.mock(\"node:nope\")",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-mock-module-path",
+     "fatal": false,
+     "message": "Module path \"node:nope\" does not exist or is not exported",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest.mock(\"eslint/lib/api.js\")",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-mock-module-path",
+     "fatal": false,
+     "message": "Module path \"eslint/lib/api.js\" does not exist or is not exported",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest.mock(\"eslint/nope\")",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-mock-module-path",
+     "fatal": false,
+     "message": "Module path \"eslint/nope\" does not exist or is not exported",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest.mock(\"eslint/\")",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-mock-module-path",
+     "fatal": false,
+     "message": "Module path \"eslint/\" does not exist or is not exported",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest.mock(\"esutils/nope\")",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-mock-module-path",
+     "fatal": false,
+     "message": "Module path \"esutils/nope\" does not exist or is not exported",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest.mock(\"/nonexistent/module/path\")",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-mock-module-path",
+     "fatal": false,
+     "message": "Module path \"/nonexistent/module/path\" does not exist or is not exported",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest.mock(\"#foo\")",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-mock-module-path",
+     "fatal": false,
+     "message": "Module path \"#foo\" does not exist or is not exported",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest.mock(\"\")",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-mock-module-path",
+     "fatal": false,
+     "message": "Module path \"\" does not exist or is not exported",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest.mock(\"esutils/nope\", () => {}, { virtual: 0n })",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/valid-mock-module-path",
+     "fatal": false,
+     "message": "Module path \"esutils/nope\" does not exist or is not exported",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 53,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

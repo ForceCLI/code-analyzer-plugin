@@ -11,9 +11,25 @@
 //
 // The tests use the dedent package, which code analyzer does not install;
 // <dedent package folder> is an unpacked copy of it (dedent 1.6.0). Cases
-// with a parser other than espree (the TypeScript cases) are left out. An
+// with a parser other than espree (the TypeScript cases) are left out of
+// <rule>.json and counted as skipped there. An
 // argument "<rule>:<file>" records the cases of the rule that <file>
 // exports ({<rule>: {valid, invalid}}) in <output folder>/extra/<rule>.json.
+//
+// The cases with @typescript-eslint/parser are recorded in
+// <output folder>/typescript/<rule>.json, in the form of
+// extract-tseslint-rule-cases.js's cases: parsed with the parser options
+// of code analyzer's .ts configuration without projectService,
+// overridden by those of the test and of the case, as file.ts unless the
+// case names a file. The tests of rules that require type information
+// name the project ./tsconfig.json of the tests' fixtures folder; those
+// cases are linted as files of <output folder>/typed/fixtures, a copy of
+// src/rules/__tests__/fixtures that the Go tests use too, and recorded
+// with the file name relative to that folder and the parser option
+// `project`. A case whose file is in src/rules/__tests__ (the tests of
+// valid-mock-module-path name the test file, next to the fixtures
+// folder) is linted as the file of the same path in <output folder>/typed
+// and recorded with the path relative to that folder.
 
 'use strict';
 
@@ -84,6 +100,10 @@ if (globalThis.describe === undefined) {
 	globalThis.beforeEach = (fn) => hookFrames[hookFrames.length - 1].push(fn);
 	globalThis.it = () => {};
 }
+// The tests of the rules that require type information declare
+// afterAll hooks in describe blocks of tests that the recording does not
+// run.
+globalThis.afterAll ??= () => {};
 
 let runs = [];
 class FakeRuleTester {
@@ -130,7 +150,17 @@ Module._load = function (request, parent, isMain) {
 			espreeParser: espreePath,
 			usingFlatConfig: true,
 			getFixturesRootDir: () => path.join(testsDir, 'fixtures'),
+			// The rules that require type information name their fixture
+			// file through createRuleRequirerTester.
+			createRuleRequirerTester: (rulePath, depName, fixtureFilename) => ({
+				TSESLintPluginRef: {throwWhenRequiring: false},
+				requireRule: () => ({}),
+				withFixtureFilename: (cases) => cases.map((c) => ({filename: fixtureFilename, ...(typeof c === 'string' ? {code: c} : c)})),
+			}),
 		};
+	}
+	if (request === '../utils' && parent && parent.filename.startsWith(testsDir)) {
+		return require(path.join(path.dirname(resolveInstalled('eslint-plugin-jest/package.json')), 'lib/rules/utils'));
 	}
 	if (request.startsWith('../') && parent && parent.filename.startsWith(testsDir)) {
 		return {default: {}};
@@ -156,6 +186,128 @@ function otherParser(config) {
 	return parser !== undefined && parser !== espreePath;
 }
 
+const tsParserPath = globalThis.tryResolve('@typescript-eslint/parser');
+const typedDir = path.join(path.resolve(outputFolder), 'typed');
+const typedFixturesDir = path.join(typedDir, 'fixtures');
+
+// typedCopy returns the path in <output folder>/typed of a file of
+// src/rules/__tests__, copying the tests' fixtures folder there first.
+function typedCopy(file) {
+	if (!fs.existsSync(typedFixturesDir)) {
+		fs.cpSync(path.join(testsDir, 'fixtures'), typedFixturesDir, {recursive: true});
+	}
+	return path.join(typedDir, path.relative(testsDir, file));
+}
+
+function inTestsDir(file) {
+	return typeof file === 'string' && path.isAbsolute(file) && file.startsWith(testsDir + path.sep);
+}
+
+function isObject(v) {
+	return v !== null && typeof v === 'object' && !Array.isArray(v);
+}
+
+function deepMerge(a = {}, b = {}) {
+	const out = {...a};
+	for (const [k, v] of Object.entries(b)) {
+		out[k] = isObject(v) && isObject(out[k]) ? deepMerge(out[k], v) : v;
+	}
+	return out;
+}
+
+function describeMessage(m) {
+	return {
+		ruleId: m.ruleId,
+		fatal: Boolean(m.fatal),
+		message: m.message,
+		line: m.line,
+		column: m.column,
+		endLine: m.endLine ?? null,
+		endColumn: m.endColumn ?? null,
+		fix: describeFix(m.fix),
+		suggestions: (m.suggestions || []).map(s => ({desc: s.desc, fix: describeFix(s.fix)})),
+	};
+}
+
+const tsBaseParserOptions = {...JSON.parse(fs.readFileSync(path.join(__dirname, '../../language_options.json'), 'utf8'))['.ts'].parserOptions};
+delete tsBaseParserOptions.projectService;
+
+// isTypeScriptParser reports whether a tester configuration or case names
+// @typescript-eslint/parser.
+function isTypeScriptParser(config) {
+	const parser = config.parser ?? config.languageOptions?.parser;
+	return parser === tsParserPath;
+}
+
+// parserOptionsOf returns the parser options of a tester configuration or
+// case in either configuration format, with sourceType and ecmaVersion.
+function parserOptionsOf(config) {
+	const options = {...(config.parserOptions || {}), ...(config.languageOptions?.parserOptions || {})};
+	for (const key of ['sourceType', 'ecmaVersion']) {
+		if (config.languageOptions?.[key] !== undefined) {
+			options[key] = config.languageOptions[key];
+		}
+	}
+	return options;
+}
+
+// recordTypeScriptCase lints a case with @typescript-eslint/parser.
+function recordTypeScriptCase(ruleName, run, item, valid) {
+	const parserOptions = deepMerge(deepMerge(deepMerge(tsBaseParserOptions, {sourceType: 'module'}), parserOptionsOf(run.config)), parserOptionsOf(item));
+	let filename = item.filename || 'file.ts';
+	let cwd = process.cwd();
+	let recordedFilename = filename;
+	if (parserOptions.project) {
+		if (inTestsDir(parserOptions.tsconfigRootDir)) {
+			parserOptions.tsconfigRootDir = typedCopy(parserOptions.tsconfigRootDir);
+		}
+		if (inTestsDir(filename)) {
+			filename = typedCopy(filename);
+		}
+		cwd = typedFixturesDir;
+		recordedFilename = path.relative(typedFixturesDir, filename);
+	}
+	const recordedParserOptions = {...parserOptions};
+	delete recordedParserOptions.tsconfigRootDir;
+	if (parserOptions.project) {
+		// The project is recorded relative to the fixtures folder (a case
+		// of no-unnecessary-assertion names the folder unstrict as its
+		// tsconfigRootDir).
+		recordedParserOptions.project = path.relative(typedFixturesDir, path.resolve(parserOptions.tsconfigRootDir || typedFixturesDir, parserOptions.project));
+	}
+	const linter = new Linter({cwd});
+	let messages = [];
+	let error;
+	try {
+		messages = linter.verify(item.code, {
+			files: ['**/*.*', '**/*'],
+			plugins: {jest: plugin},
+			rules: {['jest/' + ruleName]: ['error', ...(item.options || [])]},
+			languageOptions: {
+				parser: require(tsParserPath),
+				parserOptions,
+				globals: item.languageOptions?.globals || {},
+			},
+			settings: item.settings || {},
+			linterOptions: {reportUnusedDisableDirectives: 'off'},
+		}, filename);
+	} catch (e) {
+		error = e.message.split('\n')[0];
+	}
+	return {
+		valid,
+		code: item.code,
+		options: item.options || [],
+		parser: 'typescript',
+		sourceType: parserOptions.sourceType,
+		filename: recordedFilename,
+		parserOptions: recordedParserOptions,
+		settings: item.settings,
+		error,
+		messages: messages.map(describeMessage),
+	};
+}
+
 for (const arg of ruleNames) {
 	runs = [];
 	const [ruleName, casesFile] = arg.split(':');
@@ -170,6 +322,7 @@ for (const arg of ruleNames) {
 	fs.mkdirSync(outputDir, {recursive: true});
 	const rule = plugin.rules[ruleName];
 	const cases = [];
+	const typeScriptCases = [];
 	let skipped = 0;
 	for (const run of runs) {
 		detectModule.detectJestVersion = run.detectJestVersion || realDetectJestVersion;
@@ -178,14 +331,32 @@ for (const arg of ruleNames) {
 			const item = typeof c === 'string' ? {code: c} : c;
 			if (otherParser(run.config) || otherParser(item)) {
 				skipped++;
+				const itemParser = item.parser ?? item.languageOptions?.parser;
+				if (itemParser !== undefined ? isTypeScriptParser(item) : isTypeScriptParser(run.config)) {
+					typeScriptCases.push(recordTypeScriptCase(ruleName, run, item, valid));
+				}
 				continue;
 			}
-			const linter = new Linter({cwd: process.cwd()});
+			let lintedFilename = item.filename || 'test.js';
+			let recordedFilename = item.filename;
+			let cwd = process.cwd();
+			if (inTestsDir(item.filename)) {
+				lintedFilename = typedCopy(item.filename);
+				recordedFilename = path.relative(typedDir, lintedFilename);
+				cwd = typedDir;
+			} else if (item.filename && path.isAbsolute(item.filename)) {
+				// RuleTester lints a file with an absolute path from the
+				// root of its path.
+				cwd = path.parse(item.filename).root;
+			}
+			const linter = new Linter({cwd});
 			let messages = [];
 			let error;
 			try {
 				messages = linter.verify(item.code, {
-					files: ['**/*'],
+					// RuleTester lints a file of any extension (no-large-snapshots
+					// names .jsx and .snap files).
+					files: ['**/*.*', '**/*'],
 					plugins: {jest: plugin},
 					rules: {['jest/' + ruleName]: ['error', ...(item.options || [])]},
 					languageOptions: {
@@ -197,7 +368,7 @@ for (const arg of ruleNames) {
 					},
 					settings: item.settings || {},
 					linterOptions: {reportUnusedDisableDirectives: 'off'},
-				}, item.filename || 'test.js');
+				}, lintedFilename);
 			} catch (e) {
 				error = e.message.split('\n')[0];
 			}
@@ -215,7 +386,7 @@ for (const arg of ruleNames) {
 				code: item.code,
 				options: item.options || [],
 				parser: 'babel',
-				filename: item.filename,
+				filename: recordedFilename,
 				settings: item.settings,
 				detectedJestVersion,
 				detectJestVersionError,
@@ -236,4 +407,9 @@ for (const arg of ruleNames) {
 	}
 	fs.writeFileSync(path.join(outputDir, ruleName + '.json'), JSON.stringify({rule: 'jest/' + ruleName, skipped, cases}, null, 1) + '\n');
 	console.log(`${ruleName}: ${cases.length} cases, ${skipped} with other parsers left out`);
+	if (typeScriptCases.length > 0) {
+		fs.mkdirSync(path.join(outputDir, 'typescript'), {recursive: true});
+		fs.writeFileSync(path.join(outputDir, 'typescript', ruleName + '.json'), JSON.stringify({rule: 'jest/' + ruleName, skipped: 0, skippedReasons: {}, cases: typeScriptCases}, null, 1) + '\n');
+		console.log(`${ruleName}: ${typeScriptCases.length} cases with @typescript-eslint/parser`);
+	}
 }

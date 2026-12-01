@@ -1,0 +1,111 @@
+{
+ "rule": "@typescript-eslint/no-loop-func",
+ "skipped": 0,
+ "skippedReasons": {},
+ "cases": [
+  {
+   "valid": true,
+   "code": "for (var i = 0; i < l; i++) { (function () { i; })(); }",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "for (var i = 0; i < l; i++) { a.push(function () { return i + i; }); }",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'i', 'i'.",
+     "line": 1,
+     "column": 38,
+     "endLine": 1,
+     "endColumn": 67,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "for (var i = 0; i < l; i++) { a.push(() => i + j + i); } var j;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'i', 'i'.",
+     "line": 1,
+     "column": 38,
+     "endLine": 1,
+     "endColumn": 53,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "for (var i = 0; i < l; i++) { a.push(function f() { f; i; }); }",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-loop-func",
+     "fatal": false,
+     "message": "Function declared in a loop contains unsafe references to variable(s) 'i'.",
+     "line": 1,
+     "column": 38,
+     "endLine": 1,
+     "endColumn": 60,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

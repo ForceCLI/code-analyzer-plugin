@@ -6,6 +6,8 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"sort"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -31,6 +33,28 @@ const (
 // whose namespace property gives the ExportMap of that module.
 type exportMeta struct {
 	namespace func() *exportMap
+	// doc is the doc comment of the export (src/exportMap/doc.js).
+	doc *exportDoc
+}
+
+// exportImportDeclaration is a declaration of a module that ExportMap#imports
+// lists (captureDependency.js): its source's value and line, whether it
+// imports types only, the names it imports (an ImportSpecifier's imported
+// name, or the type of a default or namespace specifier), and whether it
+// is an import() expression.
+type exportImportDeclaration struct {
+	value                string
+	line                 int
+	isOnlyImportingTypes bool
+	importedSpecifiers   []string
+	dynamic              bool
+}
+
+// exportImport is an entry of ExportMap#imports: the ExportMap of an
+// imported module and the declarations that import it.
+type exportImport struct {
+	getter       func() *exportMap
+	declarations []*exportImportDeclaration
 }
 
 // reexport is an entry of ExportMap#reexports.
@@ -80,7 +104,14 @@ type exportMap struct {
 	namespace    orderedMap[*exportMeta]
 	reexports    orderedMap[reexport]
 	dependencies []func() *exportMap
-	errors       []parseError
+	// imports are the modules that the module imports, by resolved path,
+	// with the modules of export declarations with a source and of
+	// import() expressions with a string literal.
+	imports orderedMap[*exportImport]
+	// doc is the doc comment of the module: the first block comment
+	// with a @module tag.
+	doc    *exportDoc
+	errors []parseError
 	// parseGoal is "ambiguous" or "Module".
 	parseGoal string
 }
@@ -223,6 +254,12 @@ func (m *exportMap) get(name string, v visiting) (*exportMeta, lookup) {
 		}
 	}
 	return nil, lookupUndefined
+}
+
+// hasDefault ports ExportMap#hasDefault: get('default') != null.
+func (m *exportMap) hasDefault() bool {
+	_, result := m.get("default", nil)
+	return result == lookupFound
 }
 
 // names ports the names ExportMap#forEach visits, in order.
@@ -466,11 +503,13 @@ func parseExportMap(path, content string, c *builderContext) *exportMap {
 		})
 		return m
 	}
+	b := &exportMapBuilder{path: path, context: c, m: m, namespaces: map[string]string{}, program: program}
 	hasDynamicImports := false
 	var visit func(n ast.Node)
 	visit = func(n ast.Node) {
-		if n.Type() == "ImportExpression" {
+		if e, ok := n.(*ast.ImportExpression); ok {
 			hasDynamicImports = true
+			b.processDynamicImport(e.Source)
 		}
 		n.EachChild(visit)
 	}
@@ -485,8 +524,19 @@ func parseExportMap(path, content string, c *builderContext) *exportMap {
 	if !unambiguouslyESM && !hasDynamicImports {
 		return nil
 	}
+	for _, comment := range program.Comments {
+		if comment.Type != "Block" {
+			continue
+		}
+		if doc, ok := doctrineParse(comment.Value); ok {
+			if _, isModule := doc.tag("module"); isModule {
+				m.doc = doc
+				break
+			}
+		}
+	}
 	interop := isESModuleInterop(c.cwd)
-	b := &exportMapBuilder{path: path, context: c, m: m, namespaces: map[string]string{}}
+	b.docStyles = exportDocStyles(c.settings)
 	for _, n := range program.Body {
 		b.visit(n)
 	}
@@ -509,6 +559,196 @@ type exportMapBuilder struct {
 	// depPaths are the paths of m.dependencies: upstream keeps one getter
 	// per resolved path in a Set.
 	depPaths []string
+	program  *ast.Program
+	// docStyles are the names of the import/docstyle setting, in the order
+	// of the keys of the object that upstream makes of them.
+	docStyles []string
+}
+
+// processDynamicImport ports processDynamicImport of builder.js: an
+// import() of a string literal that resolves replaces the entry of its
+// path in imports.
+func (b *exportMapBuilder) processDynamicImport(source ast.Node) {
+	value, ok := literalValue(source)
+	if !ok {
+		return
+	}
+	p := b.resolveRemote(value)
+	if p == "" {
+		return
+	}
+	b.m.imports.set(p, &exportImport{
+		getter: b.thunk(p),
+		declarations: []*exportImportDeclaration{{
+			value:              value,
+			line:               source.GetLoc().Start.Line,
+			importedSpecifiers: []string{"ImportNamespaceSpecifier"},
+			dynamic:            true,
+		}},
+	})
+}
+
+// captureDependency ports captureDependency of captureDependency.js: it
+// adds the declaration of a source to imports and returns the resolved
+// path, or "" when the source does not resolve.
+func (b *exportMapBuilder) captureDependency(source ast.Node, isOnlyImportingTypes bool, importedSpecifiers []string) string {
+	if source == nil {
+		return ""
+	}
+	value, _ := literalValue(source)
+	p := b.resolveRemote(value)
+	if p == "" {
+		return ""
+	}
+	declaration := &exportImportDeclaration{
+		value:                value,
+		line:                 source.GetLoc().Start.Line,
+		isOnlyImportingTypes: isOnlyImportingTypes,
+		importedSpecifiers:   importedSpecifiers,
+	}
+	if existing, ok := b.m.imports.get(p); ok {
+		existing.declarations = append(existing.declarations, declaration)
+		return p
+	}
+	b.m.imports.set(p, &exportImport{getter: b.thunk(p), declarations: []*exportImportDeclaration{declaration}})
+	return p
+}
+
+func exportIsTypeKind(n ast.Node, prop string) bool {
+	kind, _ := n.Prop(prop)
+	return kind == "type" || kind == "typeof"
+}
+
+// captureDependencyWithSpecifiers ports captureDependencyWithSpecifiers:
+// a declaration imports only types when it is a type import or all of its
+// specifiers, of which there is at least one, are type imports.
+func (b *exportMapBuilder) captureDependencyWithSpecifiers(n ast.Node, source ast.Node, specifiers []ast.Node) {
+	declarationIsType := exportIsTypeKind(n, "importKind")
+	specifiersOnlyImportingTypes := len(specifiers) > 0
+	var importedSpecifiers []string
+	addSpecifier := func(name string) {
+		for _, existing := range importedSpecifiers {
+			if existing == name {
+				return
+			}
+		}
+		importedSpecifiers = append(importedSpecifiers, name)
+	}
+	for _, specifier := range specifiers {
+		switch s := specifier.(type) {
+		case *ast.ImportSpecifier:
+			addSpecifier(moduleExportName(s.Imported))
+		case *ast.ImportDefaultSpecifier, *ast.ImportNamespaceSpecifier:
+			addSpecifier(s.Type())
+		}
+		specifiersOnlyImportingTypes = specifiersOnlyImportingTypes && exportIsTypeKind(specifier, "importKind")
+	}
+	b.captureDependency(source, declarationIsType || specifiersOnlyImportingTypes, importedSpecifiers)
+}
+
+// exportDocStyles ports the docStyleParsers object of visitor.js: the
+// import/docstyle setting, or ["jsdoc"], as the keys of an object, which
+// JavaScript orders with the integer keys first. A setting that is not
+// an array has no forEach, and upstream throws.
+func exportDocStyles(settings map[string]any) []string {
+	setting, ok := settings["import/docstyle"]
+	if !ok || !jsTruthy(setting) {
+		return []string{"jsdoc"}
+	}
+	list, ok := setting.([]any)
+	if !ok {
+		panic(linter.TypeError("docstyle.forEach is not a function"))
+	}
+	var integers, others []string
+	seen := map[string]bool{}
+	for _, v := range list {
+		key := jsString(v)
+		if seen[key] {
+			continue
+		}
+		seen[key] = true
+		if exportIsArrayIndex(key) {
+			integers = append(integers, key)
+		} else {
+			others = append(others, key)
+		}
+	}
+	sort.Slice(integers, func(i, j int) bool {
+		a, _ := strconv.ParseUint(integers[i], 10, 32)
+		b, _ := strconv.ParseUint(integers[j], 10, 32)
+		return a < b
+	})
+	return append(integers, others...)
+}
+
+func exportIsArrayIndex(key string) bool {
+	n, err := strconv.ParseUint(key, 10, 32)
+	return err == nil && n < 1<<32-1 && strconv.FormatUint(n, 10) == key
+}
+
+// commentsBefore ports SourceCode#getCommentsBefore: the comments between
+// the token before the node and the node.
+func (b *exportMapBuilder) commentsBefore(n ast.Node) []ast.Comment {
+	start := n.GetRange()[0]
+	tokens := b.program.Tokens
+	i := sort.Search(len(tokens), func(i int) bool { return tokens[i].Range[1] > start })
+	previousEnd := 0
+	if i > 0 {
+		previousEnd = tokens[i-1].Range[1]
+	}
+	var comments []ast.Comment
+	for _, c := range b.program.Comments {
+		if c.Range[0] >= previousEnd && c.Range[1] <= start {
+			comments = append(comments, c)
+		}
+	}
+	return comments
+}
+
+// captureDoc ports captureDoc of doc.js: the doc of the first node with
+// comments directly before it. A doc style that upstream has no parser for
+// throws, and upstream goes on to the next node.
+func (b *exportMapBuilder) captureDoc(nodes ...ast.Node) *exportMeta {
+	meta := &exportMeta{}
+	for _, n := range nodes {
+		comments := b.commentsBefore(n)
+		if len(comments) == 0 {
+			continue
+		}
+		threw := false
+		for _, style := range b.docStyles {
+			var doc *exportDoc
+			switch style {
+			case "jsdoc":
+				for _, c := range comments {
+					if c.Type != "Block" {
+						continue
+					}
+					if parsed, ok := doctrineParse(c.Value); ok {
+						doc = parsed
+					}
+				}
+			case "tomdoc":
+				values := make([]string, len(comments))
+				for i, c := range comments {
+					values[i] = c.Value
+				}
+				doc = tomDocParse(values)
+			default:
+				threw = true
+			}
+			if threw {
+				break
+			}
+			if doc != nil {
+				meta.doc = doc
+			}
+		}
+		if !threw {
+			break
+		}
+	}
+	return meta
 }
 
 // resolveRemote ports RemotePath#resolve: the path of a module named
@@ -578,21 +818,20 @@ func moduleExportName(n ast.Node) string {
 func (b *exportMapBuilder) visit(n ast.Node) {
 	switch node := n.(type) {
 	case *ast.ExportDefaultDeclaration:
-		meta := &exportMeta{}
+		meta := b.captureDoc(node)
 		if node.Declaration.Type() == "Identifier" {
 			b.add(meta, node.Declaration)
 		}
 		b.m.namespace.set("default", meta)
 	case *ast.ExportAllDeclaration:
-		if source, ok := literalValue(node.Source); ok {
-			if p := b.resolveRemote(source); p != "" {
-				b.addDependency(p)
-			}
+		if p := b.captureDependency(node.Source, exportIsTypeKind(node, "exportKind"), nil); p != "" {
+			b.addDependency(p)
 		}
 		if node.Exported != nil {
 			b.m.namespace.set(moduleExportName(node.Exported), &exportMeta{})
 		}
 	case *ast.ImportDeclaration:
+		b.captureDependencyWithSpecifiers(node, node.Source, node.Specifiers)
 		for _, s := range node.Specifiers {
 			if ns, ok := s.(*ast.ImportNamespaceSpecifier); ok {
 				if local, ok := ns.Local.(*ast.Identifier); ok {
@@ -603,24 +842,25 @@ func (b *exportMapBuilder) visit(n ast.Node) {
 			}
 		}
 	case *ast.ExportNamedDeclaration:
+		b.captureDependencyWithSpecifiers(node, node.Source, node.Specifiers)
 		if node.Declaration != nil {
 			switch d := node.Declaration.(type) {
 			case *ast.FunctionDeclaration:
-				b.m.namespace.set(idName(d.ID), &exportMeta{})
+				b.m.namespace.set(idName(d.ID), b.captureDoc(node))
 			case *ast.ClassDeclaration:
-				b.m.namespace.set(idName(d.ID), &exportMeta{})
+				b.m.namespace.set(idName(d.ID), b.captureDoc(node))
 			case *ast.VariableDeclaration:
 				for _, decl := range d.Declarations {
 					recursivePatternCapture(decl.(*ast.VariableDeclarator).ID, func(id ast.Node) {
-						b.m.namespace.set(idName(id), &exportMeta{})
+						b.m.namespace.set(idName(id), b.captureDoc(decl, node))
 					})
 				}
 			default:
 				switch node.Declaration.Type() {
-				case "TSDeclareFunction", "TSEnumDeclaration", "TSTypeAliasDeclaration", "TSInterfaceDeclaration", "TSModuleDeclaration":
+				case "TypeAlias", "InterfaceDeclaration", "DeclareFunction", "TSDeclareFunction", "TSEnumDeclaration", "TSTypeAliasDeclaration", "TSInterfaceDeclaration", "TSAbstractClassDeclaration", "TSModuleDeclaration":
 					v, _ := node.Declaration.Prop("id")
 					id, _ := v.(ast.Node)
-					b.m.namespace.set(idName(id), &exportMeta{})
+					b.m.namespace.set(idName(id), b.captureDoc(node))
 				}
 			}
 		}

@@ -1,0 +1,43 @@
+{
+ "rule": "jest/prefer-hooks-on-top",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "beforeAll(() => {}); describe('a', () => { beforeEach(() => {}); it('b', () => {}); });",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "it('a', () => {}); describe('b', () => { afterEach(() => {}); test('c', () => { beforeEach(() => {}); }); afterAll(() => {}); }); beforeAll(() => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-hooks-on-top",
+     "fatal": false,
+     "message": "Hooks should come before test cases",
+     "line": 1,
+     "column": 107,
+     "endLine": 1,
+     "endColumn": 125,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-hooks-on-top",
+     "fatal": false,
+     "message": "Hooks should come before test cases",
+     "line": 1,
+     "column": 131,
+     "endLine": 1,
+     "endColumn": 150,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

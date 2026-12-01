@@ -1,0 +1,106 @@
+{
+ "rule": "jest/no-restricted-jest-methods",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "jest.fn(); jest.mock(\"a\");",
+   "options": [
+    {
+     "spyOn": null
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "jest.toString(); jest.constructor(); jest.hasOwnProperty(\"a\"); jest[\"valueOf\"]();",
+   "options": [
+    {}
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-restricted-jest-methods",
+     "fatal": false,
+     "message": "function toString() { [native code] }",
+     "line": 1,
+     "column": 6,
+     "endLine": 1,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-restricted-jest-methods",
+     "fatal": false,
+     "message": "function Object() { [native code] }",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-restricted-jest-methods",
+     "fatal": false,
+     "message": "function hasOwnProperty() { [native code] }",
+     "line": 1,
+     "column": 43,
+     "endLine": 1,
+     "endColumn": 57,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-restricted-jest-methods",
+     "fatal": false,
+     "message": "function valueOf() { [native code] }",
+     "line": 1,
+     "column": 69,
+     "endLine": 1,
+     "endColumn": 78,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest.fn().mockReturnValue(1); jest.advanceTimersByTime(1);",
+   "options": [
+    {
+     "fn": "",
+     "advanceTimersByTime": "Use real timers"
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-restricted-jest-methods",
+     "fatal": false,
+     "message": "Use of `fn` is disallowed",
+     "line": 1,
+     "column": 6,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-restricted-jest-methods",
+     "fatal": false,
+     "message": "Use real timers",
+     "line": 1,
+     "column": 36,
+     "endLine": 1,
+     "endColumn": 55,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

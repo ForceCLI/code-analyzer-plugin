@@ -1,0 +1,125 @@
+{
+ "rule": "import/max-dependencies",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import a from './a'; import b from './b'",
+   "options": [
+    {}
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import a from './a'; import a2 from './a'",
+   "options": [
+    {
+     "max": 1
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import a from './a'; const b = require('./b')",
+   "options": [
+    {
+     "max": 1
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/max-dependencies",
+     "fatal": false,
+     "message": "Maximum number of dependencies (1) exceeded.",
+     "line": 1,
+     "column": 40,
+     "endLine": 1,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import a from './a'; import('./b')",
+   "options": [
+    {
+     "max": 1
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/max-dependencies",
+     "fatal": false,
+     "message": "Maximum number of dependencies (1) exceeded.",
+     "line": 1,
+     "column": 29,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import a from './a'; import b from './b'",
+   "options": [
+    {
+     "max": 0.5
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/max-dependencies",
+     "fatal": false,
+     "message": "Maximum number of dependencies (0.5) exceeded.",
+     "line": 1,
+     "column": 36,
+     "endLine": 1,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import a from './a'; import b from './b'",
+   "options": [
+    {
+     "max": 1,
+     "ignoreTypeImports": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/max-dependencies",
+     "fatal": false,
+     "message": "Maximum number of dependencies (1) exceeded.",
+     "line": 1,
+     "column": 36,
+     "endLine": 1,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

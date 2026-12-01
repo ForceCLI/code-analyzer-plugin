@@ -1,0 +1,45 @@
+{
+ "rule": "import/no-named-default",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import bar, { foo } from './bar';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { default as bar, 'default' as baz } from './bar';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-named-default",
+     "fatal": false,
+     "message": "Use default import syntax to import 'bar'.",
+     "line": 1,
+     "column": 21,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-named-default",
+     "fatal": false,
+     "message": "Use default import syntax to import 'baz'.",
+     "line": 1,
+     "column": 39,
+     "endLine": 1,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

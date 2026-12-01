@@ -1,0 +1,455 @@
+{
+ "rule": "jest/require-top-level-describe",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "it.each()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe(\"test suite\", () => { test(\"my test\") });",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe(\"test suite\", () => { it(\"my test\") });",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe(\"test suite\", () => {\n  beforeEach(\"a\", () => {});\n  describe(\"b\", () => {});\n  test(\"c\", () => {})\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe(\"test suite\", () => { beforeAll(\"my beforeAll\") });",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe(\"test suite\", () => { afterEach(\"my afterEach\") });",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe(\"test suite\", () => { afterAll(\"my afterAll\") });",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe(\"test suite\", () => {\n  it(\"my test\", () => {})\n  describe(\"another test suite\", () => {\n  });\n  test(\"my other test\", () => {})\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe.each([1, true])(\"trues\", value => { it(\"an it\", () => expect(value).toBe(true) ); });",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('%s', () => {\n  it('is fine', () => {\n    //\n  });\n});\n\ndescribe.each('world')('%s', () => {\n  it.each([1, 2, 3])('%n', () => {\n    //\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe.each('hello')('%s', () => {\n  it('is fine', () => {\n    //\n  });\n});\n\ndescribe.each('world')('%s', () => {\n  it.each([1, 2, 3])('%n', () => {\n    //\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { jest } from '@jest/globals';\n\njest.doMock('my-module');",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.doMock(\"my-module\")",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "beforeEach(\"my test\", () => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/require-top-level-describe",
+     "fatal": false,
+     "message": "All hooks must be wrapped in a describe block.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test(\"my test\", () => {})\ndescribe(\"test suite\", () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/require-top-level-describe",
+     "fatal": false,
+     "message": "All test cases must be wrapped in a describe block.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test(\"my test\", () => {})\ndescribe(\"test suite\", () => {\n  it(\"test\", () => {})\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/require-top-level-describe",
+     "fatal": false,
+     "message": "All test cases must be wrapped in a describe block.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe(\"test suite\", () => {});\nafterAll(\"my test\", () => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/require-top-level-describe",
+     "fatal": false,
+     "message": "All hooks must be wrapped in a describe block.",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { describe, afterAll as onceEverythingIsDone } from '@jest/globals';\n\ndescribe(\"test suite\", () => {});\nonceEverythingIsDone(\"my test\", () => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/require-top-level-describe",
+     "fatal": false,
+     "message": "All hooks must be wrapped in a describe block.",
+     "line": 4,
+     "column": 1,
+     "endLine": 4,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { 'describe' as describe, afterAll as onceEverythingIsDone } from '@jest/globals';\n\ndescribe(\"test suite\", () => {});\nonceEverythingIsDone(\"my test\", () => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/require-top-level-describe",
+     "fatal": false,
+     "message": "All hooks must be wrapped in a describe block.",
+     "line": 4,
+     "column": 1,
+     "endLine": 4,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it.skip('test', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/require-top-level-describe",
+     "fatal": false,
+     "message": "All test cases must be wrapped in a describe block.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it.each([1, 2, 3])('%n', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/require-top-level-describe",
+     "fatal": false,
+     "message": "All test cases must be wrapped in a describe block.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it.skip.each([1, 2, 3])('%n', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/require-top-level-describe",
+     "fatal": false,
+     "message": "All test cases must be wrapped in a describe block.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it.skip.each``('%n', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/require-top-level-describe",
+     "fatal": false,
+     "message": "All test cases must be wrapped in a describe block.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it.each``('%n', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/require-top-level-describe",
+     "fatal": false,
+     "message": "All test cases must be wrapped in a describe block.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "describe(\"test suite\", () => { test(\"my test\") });",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe.each([1, true])(\"trues\", value => { it(\"an it\", () => expect(value).toBe(true) ); });",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('one', () => {});\ndescribe('two', () => {});\ndescribe('three', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('one', () => {\n  describe('two', () => {});\n  describe('three', () => {});\n});",
+   "options": [
+    {
+     "maxNumberOfTopLevelDescribes": 1
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "describe('one', () => {});\ndescribe('two', () => {});\ndescribe('three', () => {});",
+   "options": [
+    {
+     "maxNumberOfTopLevelDescribes": 2
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/require-top-level-describe",
+     "fatal": false,
+     "message": "There should not be more than 2 describes at the top level",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('one', () => {\n  describe('one (nested)', () => {});\n  describe('two (nested)', () => {});\n});\ndescribe('two', () => {\n  describe('one (nested)', () => {});\n  describe('two (nested)', () => {});\n  describe('three (nested)', () => {});\n});\ndescribe('three', () => {\n  describe('one (nested)', () => {});\n  describe('two (nested)', () => {});\n  describe('three (nested)', () => {});\n});",
+   "options": [
+    {
+     "maxNumberOfTopLevelDescribes": 2
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/require-top-level-describe",
+     "fatal": false,
+     "message": "There should not be more than 2 describes at the top level",
+     "line": 10,
+     "column": 1,
+     "endLine": 14,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import {\n  describe as describe1,\n  describe as describe2,\n  describe as describe3,\n} from '@jest/globals';\n\ndescribe1('one', () => {\n  describe('one (nested)', () => {});\n  describe('two (nested)', () => {});\n});\ndescribe2('two', () => {\n  describe('one (nested)', () => {});\n  describe('two (nested)', () => {});\n  describe('three (nested)', () => {});\n});\ndescribe3('three', () => {\n  describe('one (nested)', () => {});\n  describe('two (nested)', () => {});\n  describe('three (nested)', () => {});\n});",
+   "options": [
+    {
+     "maxNumberOfTopLevelDescribes": 2
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/require-top-level-describe",
+     "fatal": false,
+     "message": "There should not be more than 2 describes at the top level",
+     "line": 16,
+     "column": 1,
+     "endLine": 20,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('one', () => {});\ndescribe('two', () => {});\ndescribe('three', () => {});",
+   "options": [
+    {
+     "maxNumberOfTopLevelDescribes": 1
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/require-top-level-describe",
+     "fatal": false,
+     "message": "There should not be more than 1 describe at the top level",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/require-top-level-describe",
+     "fatal": false,
+     "message": "There should not be more than 1 describe at the top level",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,7 +1,9 @@
 # SLDS Configuration Rules Checklist
 
 The 14 rules of the `slds-html` and `slds-css` rule mappings (catalog.json)
-from @salesforce-ux/eslint-plugin-slds 1.2.1 (`rules/slds`). Test cases are
+from @salesforce-ux/eslint-plugin-slds 1.2.1 (`rules/slds`), and the
+plugin's 3 other rules, which a user's configuration or a directive can turn
+on. Test cases are
 recorded with `generate/extract-slds-rule-cases.js` from the plugin's tests
 (salesforce-ux/slds-linter at tag 1.2.1) and the cases of
 `rules/slds/testdata/cases`, with code analyzer's SLDS language options.
@@ -19,7 +21,11 @@ recorded with `generate/extract-slds-rule-cases.js` from the plugin's tests
       interface with properties and lists from the options)
 - [x] `run.go`: file kinds for the `css` and `html` extensions
 - [x] @salesforce-ux/sds-metadata 1.2.1 files, with JavaScript key order
-      for the entries the rules iterate (`rules/slds/metadata.go`)
+      for the entries the rules iterate (`rules/slds/metadata.go`); the
+      files only the SLDS 1 rules read (valueToStylingHooks.slds.json,
+      auraToLwcTokensMapping.json, globalStylingHooks.metadata.json) load
+      when one of those rules runs
+- [x] isRuleEnabled of the plugin's utils/rule-utils.js (settings.sldsRules)
 - [x] chroma-js 3.2.0: `valid`, `hex`, Lab, `deltaE`, named colors
       (`rules/slds/chroma.go`), compared with the installed chroma-js
 - [x] The plugin's `build/utils` (`rules/slds/values.go`, `html.go`)
@@ -45,11 +51,32 @@ recorded with `generate/extract-slds-rule-cases.js` from the plugin's tests
 - [x] no-unsupported-hooks-slds2
 - [x] reduce-annotations
 
+## Rules code analyzer's SLDS elements do not turn on
+
+- [x] no-deprecated-slds-classes (deprecated): the CSS visitor of
+      no-deprecated-classes-slds2, which runs nothing when settings.sldsRules
+      turns no-deprecated-classes-slds2 on; 29 cases (16 of the plugin's
+      tests, 13 written for the port), all pass as recorded
+- [x] no-deprecated-tokens-slds1: 28 cases (13 of the plugin's tests, 15
+      written for the port); 25 pass as recorded, 3 are upstream errors:
+      `token in auraToLwc` is true for Object.prototype's property names
+      (constructor, toString, __proto__), and the rule then throws
+      "auraToLwc[token].startsWith is not a function"; the port reports
+      nothing for them
+- [x] no-hardcoded-values-slds1: the handlers of no-hardcoded-values-slds2
+      with valueToStylingHooks.slds.json, which run nothing when
+      settings.sldsRules turns no-hardcoded-values-slds2 on; 48 cases (42 of
+      the plugin's tests, 6 written for the port); 46 pass as recorded, 2
+      are the location bugs of no-hardcoded-values-slds2's handlers (a value
+      that ends at a line end without a semicolon, a value on a later line
+      of the declaration value)
+
 ## Tests and parity
 
-- [x] 305 recorded cases of the plugin's tests and 19 cases written for
-      the port: 309 pass as recorded, 15 are upstream bugs the port does
-      not reproduce (`rules/slds/testdata/differences.json`)
+- [x] 376 recorded cases of the plugin's tests and 53 cases written for
+      the port: 409 pass as recorded, 17 are upstream bugs the port does
+      not reproduce and 3 are upstream errors
+      (`rules/slds/testdata/differences.json`)
 - [x] Engine tests: the defaults case and the HTML-only case of
       `engine.test.ts`, the typical workflow of `end-to-end.test.ts`
 - [x] Parity with code analyzer 5.16.0 on lwc-recipes, dreamhouse-lwc,

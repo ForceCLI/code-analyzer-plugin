@@ -1,0 +1,195 @@
+{
+ "rule": "jest/no-hooks",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "test(\"foo\")",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe(\"foo\", () => { it(\"bar\") })",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test(\"foo\", () => { expect(subject.beforeEach()).toBe(true) })",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "afterEach(() => {}); afterAll(() => {});",
+   "options": [
+    {
+     "allow": [
+      "afterEach",
+      "afterAll"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test(\"foo\")",
+   "options": [
+    {}
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "beforeAll(() => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-hooks",
+     "fatal": false,
+     "message": "Unexpected 'beforeAll' hook",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "beforeEach(() => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-hooks",
+     "fatal": false,
+     "message": "Unexpected 'beforeEach' hook",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "afterAll(() => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-hooks",
+     "fatal": false,
+     "message": "Unexpected 'afterAll' hook",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "afterEach(() => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-hooks",
+     "fatal": false,
+     "message": "Unexpected 'afterEach' hook",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { 'afterEach' as afterEachTest } from '@jest/globals';\n\nafterEachTest(() => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-hooks",
+     "fatal": false,
+     "message": "Unexpected 'afterEach' hook",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "beforeEach(() => {}); afterEach(() => { jest.resetModules() });",
+   "options": [
+    {
+     "allow": [
+      "afterEach"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-hooks",
+     "fatal": false,
+     "message": "Unexpected 'beforeEach' hook",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { beforeEach as afterEach, afterEach as beforeEach } from '@jest/globals';\n\nafterEach(() => {});\nbeforeEach(() => { jest.resetModules() });",
+   "options": [
+    {
+     "allow": [
+      "afterEach"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-hooks",
+     "fatal": false,
+     "message": "Unexpected 'beforeEach' hook",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

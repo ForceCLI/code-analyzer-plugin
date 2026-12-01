@@ -1,8 +1,10 @@
 package slds
 
-// no-hardcoded-values-slds2: build/rules/v9/no-hardcoded-values/
-// (noHardcodedValueRule.js and the color, density, font and box-shadow
-// handlers) with handleShorthandAutoFix of hardcoded-shared-utils.js.
+// no-hardcoded-values-slds2 and no-hardcoded-values-slds1:
+// build/rules/v9/no-hardcoded-values/ (noHardcodedValueRule.js and the
+// color, density, font and box-shadow handlers) with handleShorthandAutoFix
+// of hardcoded-shared-utils.js. The two rules differ only in the
+// valueToStylingHooks metadata they read.
 
 import (
 	"regexp"
@@ -282,7 +284,20 @@ func overlapping() []string {
 }
 
 func noHardcodedValuesSlds2(ctx *linter.RuleContext) linter.Listeners {
-	h := &hardcodedContext{ctx: ctx, options: readHardcodedOptions(ctx), hooks: loadMetadata().valueToStylingHooks}
+	return noHardcodedValues(ctx, loadMetadata().valueToStylingHooks)
+}
+
+// noHardcodedValuesSlds1 runs nothing when the settings' sldsRules turn on
+// no-hardcoded-values-slds2.
+func noHardcodedValuesSlds1(ctx *linter.RuleContext) linter.Listeners {
+	if isRuleEnabled(ctx, "@salesforce-ux/slds/no-hardcoded-values-slds2") {
+		return linter.Listeners{}
+	}
+	return noHardcodedValues(ctx, loadSlds1Metadata().valueToStylingHooks)
+}
+
+func noHardcodedValues(ctx *linter.RuleContext, hooks []valueHooks) linter.Listeners {
+	h := &hardcodedContext{ctx: ctx, options: readHardcodedOptions(ctx), hooks: hooks}
 	overlap := overlapping()
 	var colorOnly, densityOnly []string
 	for _, p := range colorProperties {

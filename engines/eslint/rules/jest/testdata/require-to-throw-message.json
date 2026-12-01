@@ -1,0 +1,186 @@
+{
+ "rule": "jest/require-to-throw-message",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "expect(() => { throw new Error('a'); }).toThrow('a');",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "expect(() => { throw new Error('a'); }).toThrowError('a');",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('string', async () => {\n  const throwErrorAsync = async () => { throw new Error('a') };\n  await expect(throwErrorAsync()).rejects.toThrow('a');\n  await expect(throwErrorAsync()).rejects.toThrowError('a');\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const a = 'a'; expect(() => { throw new Error('a'); }).toThrow(`${a}`);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const a = 'a'; expect(() => { throw new Error('a'); }).toThrowError(`${a}`);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('Template literal', async () => {\n  const a = 'a';\n  const throwErrorAsync = async () => { throw new Error('a') };\n  await expect(throwErrorAsync()).rejects.toThrow(`${a}`);\n  await expect(throwErrorAsync()).rejects.toThrowError(`${a}`);\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "expect(() => { throw new Error('a'); }).toThrow(/^a$/);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "expect(() => { throw new Error('a'); }).toThrowError(/^a$/);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('Regex', async () => {\n  const throwErrorAsync = async () => { throw new Error('a') };\n  await expect(throwErrorAsync()).rejects.toThrow(/^a$/);\n  await expect(throwErrorAsync()).rejects.toThrowError(/^a$/);\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "expect(() => { throw new Error('a'); }).toThrow((() => { return 'a'; })());",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "expect(() => { throw new Error('a'); }).toThrowError((() => { return 'a'; })());",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('Function', async () => {\n  const throwErrorAsync = async () => { throw new Error('a') };\n  const fn = () => { return 'a'; };\n  await expect(throwErrorAsync()).rejects.toThrow(fn());\n  await expect(throwErrorAsync()).rejects.toThrowError(fn());\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "expect(() => { throw new Error('a'); }).not.toThrow();",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "expect(() => { throw new Error('a'); }).not.toThrowError();",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('Allow no message for \"not\"', async () => {\n  const throwErrorAsync = async () => { throw new Error('a') };\n  await expect(throwErrorAsync()).resolves.not.toThrow();\n  await expect(throwErrorAsync()).resolves.not.toThrowError();\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "expect(a);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "expect(() => { throw new Error('a'); }).toThrow();",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/require-to-throw-message",
+     "fatal": false,
+     "message": "Add an error message to toThrow()",
+     "line": 1,
+     "column": 41,
+     "endLine": 1,
+     "endColumn": 48,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "expect(() => { throw new Error('a'); }).toThrowError();",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/require-to-throw-message",
+     "fatal": false,
+     "message": "Add an error message to toThrowError()",
+     "line": 1,
+     "column": 41,
+     "endLine": 1,
+     "endColumn": 53,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('empty rejects.toThrow', async () => {\n  const throwErrorAsync = async () => { throw new Error('a') };\n  await expect(throwErrorAsync()).rejects.toThrow();\n  await expect(throwErrorAsync()).rejects.toThrowError();\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/require-to-throw-message",
+     "fatal": false,
+     "message": "Add an error message to toThrow()",
+     "line": 3,
+     "column": 43,
+     "endLine": 3,
+     "endColumn": 50,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/require-to-throw-message",
+     "fatal": false,
+     "message": "Add an error message to toThrowError()",
+     "line": 4,
+     "column": 43,
+     "endLine": 4,
+     "endColumn": 55,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

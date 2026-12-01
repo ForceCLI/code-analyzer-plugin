@@ -1,0 +1,147 @@
+{
+ "rule": "import/no-nodejs-modules",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import fs from 'node:fs'",
+   "options": [
+    {
+     "allow": [
+      "node:fs"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require('path')",
+   "options": [
+    {
+     "allow": [
+      "path"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import x from 'lodash'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import fs from 'node:fs'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-nodejs-modules",
+     "fatal": false,
+     "message": "Do not import Node.js builtin module \"node:fs\"",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import x from 'fs/promises'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-nodejs-modules",
+     "fatal": false,
+     "message": "Do not import Node.js builtin module \"fs/promises\"",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export * from 'path'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-nodejs-modules",
+     "fatal": false,
+     "message": "Do not import Node.js builtin module \"path\"",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import('os')",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-nodejs-modules",
+     "fatal": false,
+     "message": "Do not import Node.js builtin module \"os\"",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import x from 'foo'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/core-modules": [
+     "foo"
+    ]
+   },
+   "messages": [
+    {
+     "ruleId": "import/no-nodejs-modules",
+     "fatal": false,
+     "message": "Do not import Node.js builtin module \"foo\"",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

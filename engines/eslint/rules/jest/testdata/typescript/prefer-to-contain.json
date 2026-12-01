@@ -1,0 +1,73 @@
+{
+ "rule": "jest/prefer-to-contain",
+ "skipped": 0,
+ "skippedReasons": {},
+ "cases": [
+  {
+   "valid": true,
+   "code": "(expect('Model must be bound to an array if the multiple property is true') as any).toHaveBeenTipped()",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "expect(a.includes(b)).toEqual(0 as boolean);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "expect(a.includes(b)).toEqual(false as boolean);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "jest/prefer-to-contain",
+     "fatal": false,
+     "message": "Use toContain() instead",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 30,
+     "fix": {
+      "range": [
+       8,
+       46
+      ],
+      "text": ").not.toContain(b"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

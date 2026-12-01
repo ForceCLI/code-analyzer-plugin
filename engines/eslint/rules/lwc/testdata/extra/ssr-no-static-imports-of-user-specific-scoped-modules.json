@@ -1,0 +1,56 @@
+{
+ "rule": "@lwc/lwc/ssr-no-static-imports-of-user-specific-scoped-modules",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import x from '@salesforce/userPermission'; export * from '@salesforce/user/Id'; import('@salesforce/user/Id');",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import '@salesforce/user/Id'; import y from '@salesforce/customPermission/a.b'; import * as z from '@salesforce/userPermission/c';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-static-imports-of-user-specific-scoped-modules",
+     "fatal": false,
+     "message": "Static import of @salesforce user-specific scoped modules is not allowed in SSR-able components. The recommended declarative solution is to use a data provider to fetch this information.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/ssr-no-static-imports-of-user-specific-scoped-modules",
+     "fatal": false,
+     "message": "Static import of @salesforce user-specific scoped modules is not allowed in SSR-able components. The recommended declarative solution is to use a data provider to fetch this information.",
+     "line": 1,
+     "column": 31,
+     "endLine": 1,
+     "endColumn": 80,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/ssr-no-static-imports-of-user-specific-scoped-modules",
+     "fatal": false,
+     "message": "Static import of @salesforce user-specific scoped modules is not allowed in SSR-able components. The recommended declarative solution is to use a data provider to fetch this information.",
+     "line": 1,
+     "column": 81,
+     "endLine": 1,
+     "endColumn": 131,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

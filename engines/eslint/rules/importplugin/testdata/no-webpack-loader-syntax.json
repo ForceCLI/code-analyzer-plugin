@@ -1,0 +1,254 @@
+{
+ "rule": "import/no-webpack-loader-syntax",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import _ from \"lodash\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import find from \"lodash.find\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import foo from \"./foo.css\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import data from \"@scope/my-package/data.json\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var _ = require(\"lodash\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var find = require(\"lodash.find\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = require(\"./foo\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = require(\"../foo\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = require(\"foo\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = require(\"./\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = require(\"@scope/foo\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import _ from \"babel!lodash\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-webpack-loader-syntax",
+     "fatal": false,
+     "message": "Unexpected '!' in 'babel!lodash'. Do not use import syntax to configure webpack loaders.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import find from \"-babel-loader!lodash.find\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-webpack-loader-syntax",
+     "fatal": false,
+     "message": "Unexpected '!' in '-babel-loader!lodash.find'. Do not use import syntax to configure webpack loaders.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import foo from \"style!css!./foo.css\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-webpack-loader-syntax",
+     "fatal": false,
+     "message": "Unexpected '!' in 'style!css!./foo.css'. Do not use import syntax to configure webpack loaders.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import data from \"json!@scope/my-package/data.json\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-webpack-loader-syntax",
+     "fatal": false,
+     "message": "Unexpected '!' in 'json!@scope/my-package/data.json'. Do not use import syntax to configure webpack loaders.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 52,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var _ = require(\"babel!lodash\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-webpack-loader-syntax",
+     "fatal": false,
+     "message": "Unexpected '!' in 'babel!lodash'. Do not use import syntax to configure webpack loaders.",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var find = require(\"-babel-loader!lodash.find\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-webpack-loader-syntax",
+     "fatal": false,
+     "message": "Unexpected '!' in '-babel-loader!lodash.find'. Do not use import syntax to configure webpack loaders.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 48,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = require(\"style!css!./foo.css\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-webpack-loader-syntax",
+     "fatal": false,
+     "message": "Unexpected '!' in 'style!css!./foo.css'. Do not use import syntax to configure webpack loaders.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var data = require(\"json!@scope/my-package/data.json\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-webpack-loader-syntax",
+     "fatal": false,
+     "message": "Unexpected '!' in 'json!@scope/my-package/data.json'. Do not use import syntax to configure webpack loaders.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 55,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

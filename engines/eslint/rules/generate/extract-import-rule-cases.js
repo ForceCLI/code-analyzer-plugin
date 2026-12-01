@@ -52,9 +52,42 @@ const parserOptions = {
 
 let runs = [];
 class FakeRuleTester {
-	run(name, rule, tests) {
-		runs.push({valid: tests.valid || [], invalid: tests.invalid || []});
+	// config is the configuration of the RuleTester, which RuleTester
+	// merges under the configuration of each case: a parser there leaves
+	// out the tester's cases, and its settings are the cases' settings.
+	constructor(config) {
+		this.config = config || {};
 	}
+
+	run(name, rule, tests) {
+		const config = this.config;
+		const withConfig = (c) => {
+			if (!config.settings && !config.parser && !config.languageOptions?.parser) {
+				return c;
+			}
+			const item = typeof c === 'string' ? {code: c} : c;
+			return {
+				...item,
+				parser: item.parser || config.parser || config.languageOptions?.parser,
+				settings: config.settings ? mergeSettings(config.settings, item.settings) : item.settings,
+			};
+		};
+		runs.push({valid: (tests.valid || []).map(withConfig), invalid: (tests.invalid || []).map(withConfig)});
+	}
+}
+
+// mergeSettings merges the settings of a case over those of its
+// RuleTester, as RuleTester's deep merge of the two configurations does.
+function mergeSettings(base, over) {
+	if (over === undefined) {
+		return base;
+	}
+	const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+	const out = {...base};
+	for (const [key, value] of Object.entries(over)) {
+		out[key] = isObject(value) && isObject(out[key]) ? mergeSettings(out[key], value) : value;
+	}
+	return out;
 }
 
 // transformESM rewrites the import and export statements of the test
@@ -95,8 +128,19 @@ function transformESM(code) {
 	return code;
 }
 
-// The mocha functions the tests call.
-globalThis.context = globalThis.describe = globalThis.it = (name, fn) => fn();
+// The mocha functions the tests call. A suite's function runs at once,
+// with a mocha-like this; describe.skip leaves the suite out. The rule
+// tests call RuleTester.run in suites, not in tests: tests (it) do not
+// run (no-unused-modules' "with eslint 9+" test installs packages with
+// npm). Hooks do not run: the files no-unused-modules' before hooks
+// create (tests/files/no-unused-modules/file-added-*.js) are in the
+// testdata folder for the whole recording, as they are for the Go tests.
+const mochaContext = {timeout() { return this; }, skip() {}, slow() { return this; }};
+globalThis.context = globalThis.describe = (name, fn) => fn.call(mochaContext);
+globalThis.context.skip = globalThis.describe.skip = () => {};
+globalThis.it = () => mochaContext;
+globalThis.it.skip = () => mochaContext;
+globalThis.before = globalThis.after = globalThis.beforeEach = globalThis.afterEach = () => {};
 
 globalThis.tryResolve = (request) => {
 	try {
@@ -120,8 +164,26 @@ const stubs = {
 	'babel-eslint': {},
 	'typescript-eslint-parser': {},
 	'typescript-eslint-parser/package.json': {version: '0.0.0'},
-	'array.prototype.flatmap': (array, fn) => array.flatMap(fn),
+	// The Flow preset of the tests' Flow parser, whose cases are left out.
+	'babel-preset-flow': {},
+	// chai is used only in tests (it), which do not run.
+	'chai': {expect: () => ({})},
+	// The polyfill takes array-likes: a function (getTSParsers, which a
+	// test passes uncalled) has length 0 and gives no items.
+	'array.prototype.flatmap': (array, fn) => Array.prototype.flatMap.call(array, fn),
 };
+// The tests' .eslintrc.js (tests/files), which ESLint's legacy
+// FileEnumerator loads for no-unused-modules, declares the parser
+// babel-eslint, which is not installed; it resolves to the installed
+// @babel/eslint-parser.
+const realResolveFilename = Module._resolveFilename;
+Module._resolveFilename = function (request, ...rest) {
+	if (request === 'babel-eslint') {
+		return resolveInstalled('@babel/eslint-parser');
+	}
+	return realResolveFilename.call(this, request, ...rest);
+};
+
 const realLoad = Module._load;
 Module._load = function (request, parent, isMain) {
 	if (Object.hasOwn(stubs, request)) {
@@ -130,8 +192,14 @@ Module._load = function (request, parent, isMain) {
 	if (request === '../rule-tester') {
 		return {RuleTester: FakeRuleTester, usingFlatConfig: true, withoutAutofixOutput: (t) => t};
 	}
+	// The tests read the messages of the rule they import; they get the
+	// installed plugin's rule.
 	if (request.startsWith('rules/')) {
-		return {};
+		return plugin.rules[request.slice('rules/'.length)] || {};
+	}
+	const srcRules = path.join(checkoutDir, 'src', 'rules') + path.sep;
+	if (request.startsWith('.') && parent && path.resolve(path.dirname(parent.filename), request).startsWith(srcRules)) {
+		return plugin.rules[path.basename(request, '.js')] || {};
 	}
 	if (!request.startsWith('.') && !request.startsWith('node:') && !path.isAbsolute(request)) {
 		try {
@@ -148,7 +216,7 @@ function describeFix(fix) {
 }
 
 // recordedSettings writes the absolute path of <testdata folder> in
-// settings (the tests build some paths from process.cwd()) as
+// settings and options (the tests build some paths from process.cwd()) as
 // "<testdata>", which the Go tests replace with the folder's path.
 function recordedSettings(settings) {
 	if (settings === undefined) {
@@ -157,7 +225,39 @@ function recordedSettings(settings) {
 	return JSON.parse(JSON.stringify(settings, (key, value) => (typeof value === 'string' && value.startsWith(testdataDir) ? '<testdata>' + value.slice(testdataDir.length) : value)));
 }
 
+// survivesJSON reports whether a value is the same after a JSON round
+// trip: options with Infinity, NaN, undefined or functions are not.
+function survivesJSON(value) {
+	if (value === undefined) {
+		return true;
+	}
+	const isEqual = (a, b) => {
+		if (typeof a !== typeof b) {
+			return false;
+		}
+		if (a === null || typeof a !== 'object') {
+			return Object.is(a, b);
+		}
+		if (Array.isArray(a) !== Array.isArray(b)) {
+			return false;
+		}
+		const keys = Object.keys(a);
+		return keys.length === Object.keys(b).length && keys.every((k) => k in b && isEqual(a[k], b[k]));
+	};
+	try {
+		return isEqual(value, JSON.parse(JSON.stringify(value)));
+	} catch {
+		return false;
+	}
+}
+
 function leftOut(item) {
+	// Options that JSON cannot record, and the file name "<text>" (code
+	// passed on standard input), which the Linter's configuration does
+	// not match, are left out.
+	if (!survivesJSON(item.options) || !survivesJSON(item.settings) || item.filename === '<text>') {
+		return true;
+	}
 	if (item.parser || item.languageOptions?.parser) {
 		return true;
 	}
@@ -175,6 +275,43 @@ function leftOut(item) {
 
 const checkoutFiles = path.join(checkoutDir, 'tests', 'files');
 const copyFiles = path.join(testdataDir, 'tests', 'files');
+// The tests name folders of the checkout in options (packageDir of
+// no-extraneous-dependencies): a folder of tests/files is the copy's, and
+// another path of the checkout is the same path under
+// <testdata folder>/tests/plugin-package, which holds a copy of the
+// plugin's package.json.
+const pluginPackage = path.join(testdataDir, 'tests', 'plugin-package');
+function localPaths(value) {
+	if (value === undefined) {
+		return undefined;
+	}
+	return JSON.parse(JSON.stringify(value, (key, v) => {
+		if (typeof v !== 'string') {
+			return v;
+		}
+		if (v.startsWith(checkoutFiles)) {
+			return copyFiles + v.slice(checkoutFiles.length);
+		}
+		if (v === checkoutDir || v.startsWith(checkoutDir + path.sep)) {
+			return pluginPackage + v.slice(checkoutDir.length);
+		}
+		return v;
+	}));
+}
+
+// marked writes "<testdata>" in place of the absolute path of <testdata
+// folder> in a case's code and messages (the upstream tests build import
+// paths from the working directory), so that the recording does not depend
+// on where the repository is; the Go tests replace it with the folder's
+// path. No recorded location depends on the path's length.
+function marked(text) {
+	return typeof text === 'string' ? text.split(testdataDir).join('<testdata>') : text;
+}
+
+function markedFix(fix) {
+	return fix && typeof fix.text === 'string' ? {...fix, text: marked(fix.text)} : fix;
+}
+
 function localFilename(filename) {
 	if (!filename) {
 		return path.join(copyFiles, 'foo.js');
@@ -194,7 +331,9 @@ for (const arg of ruleNames) {
 	let outputDir = testdataDir;
 	if (casesFile) {
 		const tests = require(path.resolve(casesFile))[ruleName] || {};
-		const withFile = (c) => ({...(typeof c === 'string' ? {code: c} : c), filename: path.join(checkoutFiles, (typeof c === 'string' ? undefined : c.filename) || 'foo.js')});
+		// An absolute file name stays outside the fixtures.
+		const fileOf = (c) => (typeof c === 'string' ? undefined : c.filename) || 'foo.js';
+		const withFile = (c) => ({...(typeof c === 'string' ? {code: c} : c), filename: path.isAbsolute(fileOf(c)) ? fileOf(c) : path.join(checkoutFiles, fileOf(c))});
 		runs.push({valid: (tests.valid || []).map(withFile), invalid: (tests.invalid || []).map(withFile)});
 		outputDir = path.join(testdataDir, 'extra');
 		fs.mkdirSync(outputDir, {recursive: true});
@@ -213,21 +352,39 @@ for (const arg of ruleNames) {
 				continue;
 			}
 			const filename = localFilename(item.filename);
-			const linter = new Linter({cwd: testdataDir});
+			const options = localPaths(item.options || []);
+			const settings = localPaths(item.settings);
+			// No configuration matches a file outside the working
+			// directory; such a file is linted with the root folder as
+			// the working directory.
+			const outside = path.relative(testdataDir, filename).startsWith('..');
+			const linter = new Linter({cwd: outside ? path.parse(filename).root : testdataDir});
 			let messages = [];
 			let error;
 			try {
 				messages = linter.verify(item.code, {
-					files: ['**/*'],
+					// ESLint lints a file whose extension no pattern names
+					// (a .jsx file) only when a pattern with the extension
+					// matches it.
+					files: ['**/*', ...(path.extname(filename) ? ['**/*' + path.extname(filename)] : [])],
 					plugins: {import: plugin},
-					rules: {['import/' + ruleName]: ['error', ...(item.options || [])]},
-					languageOptions: {
+					rules: {['import/' + ruleName]: ['error', ...options]},
+					// An extra case with "espree: true" runs with ESLint's
+					// default parser and sourceType "module", which ESLint
+					// copies into the parser options of espree, unlike
+					// code analyzer's Babel configuration: the rules that
+					// check parserOptions.sourceType run for it.
+					languageOptions: item.espree ? {
+						ecmaVersion: 'latest',
+						sourceType: 'module',
+						parserOptions: {ecmaFeatures: {jsx: true}},
+					} : {
 						ecmaVersion: jsOptions.ecmaVersion,
 						sourceType: 'module',
 						parser: babelParser,
 						parserOptions,
 					},
-					settings: item.settings || {},
+					settings: settings || {},
 					linterOptions: {reportUnusedDisableDirectives: 'off'},
 				}, filename);
 			} catch (e) {
@@ -235,22 +392,24 @@ for (const arg of ruleNames) {
 			}
 			cases.push({
 				valid,
-				code: item.code,
-				options: item.options || [],
-				parser: 'babel',
-				filename: path.relative(testdataDir, filename),
-				settings: recordedSettings(item.settings),
-				error,
+				code: marked(item.code),
+				options: recordedSettings(options),
+				...(item.espree ? {sourceType: 'module', jsx: true} : {parser: 'babel'}),
+				// A file outside testdata keeps its absolute name, so that the
+				// cases do not depend on where the repository is.
+				filename: outside ? filename : path.relative(testdataDir, filename),
+				settings: recordedSettings(settings),
+				error: marked(error),
 				messages: messages.map(m => ({
 					ruleId: m.ruleId,
 					fatal: Boolean(m.fatal),
-					message: m.message,
+					message: marked(m.message),
 					line: m.line,
 					column: m.column,
 					endLine: m.endLine ?? null,
 					endColumn: m.endColumn ?? null,
-					fix: describeFix(m.fix),
-					suggestions: (m.suggestions || []).map(s => ({desc: s.desc, fix: describeFix(s.fix)})),
+					fix: markedFix(describeFix(m.fix)),
+					suggestions: (m.suggestions || []).map(s => ({desc: marked(s.desc), fix: markedFix(describeFix(s.fix))})),
 				})),
 			});
 		}

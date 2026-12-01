@@ -1,0 +1,160 @@
+{
+ "rule": "jest/prefer-to-have-length",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "expect(a.size).toBe(1);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "expect(a.length).toBeGreaterThan(1);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "expect().toBe(1);",
+   "options": [],
+   "parser": "babel",
+   "error": "Cannot read properties of undefined (reading 'type')",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "expect(a['length']).toBe(1);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-to-have-length",
+     "fatal": false,
+     "message": "Use toHaveLength() instead",
+     "line": 1,
+     "column": 21,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": {
+      "range": [
+       8,
+       24
+      ],
+      "text": ").toHaveLength"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "expect(a?.length).toBe(1);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "expect(a . length).toBe(1);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-to-have-length",
+     "fatal": false,
+     "message": "Use toHaveLength() instead",
+     "line": 1,
+     "column": 20,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": {
+      "range": [
+       10,
+       23
+      ],
+      "text": ").toHaveLength"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "expect(a[('length')]).toBe(1);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-to-have-length",
+     "fatal": false,
+     "message": "Use toHaveLength() instead",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": {
+      "range": [
+       9,
+       26
+      ],
+      "text": ").toHaveLength"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "expect((a).length).toBe(1);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-to-have-length",
+     "fatal": false,
+     "message": "Use toHaveLength() instead",
+     "line": 1,
+     "column": 20,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": {
+      "range": [
+       10,
+       23
+      ],
+      "text": ").toHaveLength"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "expect(a.length).resolves.not.toEqual(1);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-to-have-length",
+     "fatal": false,
+     "message": "Use toHaveLength() instead",
+     "line": 1,
+     "column": 31,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": {
+      "range": [
+       8,
+       37
+      ],
+      "text": ").resolves.not.toHaveLength"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

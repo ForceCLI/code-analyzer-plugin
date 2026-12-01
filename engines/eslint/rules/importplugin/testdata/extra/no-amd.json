@@ -1,0 +1,70 @@
+{
+ "rule": "import/no-amd",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "function f() { define(['a'], function (a) {}) }",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "define('a', function () {})",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require(['a'])",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "define(['a', 'b'], function (a, b) {})",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-amd",
+     "fatal": false,
+     "message": "Expected imports instead of AMD define().",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require([], function () {})",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-amd",
+     "fatal": false,
+     "message": "Expected imports instead of AMD require().",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

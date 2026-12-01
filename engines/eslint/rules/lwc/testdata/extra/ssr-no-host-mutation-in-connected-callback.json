@@ -1,0 +1,191 @@
+{
+ "rule": "@lwc/lwc/ssr-no-host-mutation-in-connected-callback",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import { LightningElement } from 'lwc'; function f() { class A { connectedCallback() { this.setAttribute('a', 1); } } } export default class extends LightningElement {}",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "if (!import.meta.env.SSR) { class A { connectedCallback() { this.setAttribute('a', 1); } } }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { 'connectedCallback'() { this.setAttribute('a', 1); } connectedCallback = () => { this.setAttribute('a', 1); }; }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class A { connectedCallback() { this.classList['add']('x'); this['setAttribute']('a'); const x = this.setAttribute('a'); } }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "function f() { class A { connectedCallback() { this.setAttribute('a', 1); } } }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-host-mutation-in-connected-callback",
+     "fatal": false,
+     "message": "Mutations to the host element in connectedCallback are not allowed.",
+     "line": 1,
+     "column": 48,
+     "endLine": 1,
+     "endColumn": 74,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { connectedCallback() { this.classList.add('x'); foo.setAttribute(); x.y.classList.add(); this.template.querySelector('div').setAttribute('a', 1); this.classList?.add('y'); } }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-host-mutation-in-connected-callback",
+     "fatal": false,
+     "message": "Mutations to the host element in connectedCallback are not allowed.",
+     "line": 1,
+     "column": 33,
+     "endLine": 1,
+     "endColumn": 57,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/ssr-no-host-mutation-in-connected-callback",
+     "fatal": false,
+     "message": "Mutations to the host element in connectedCallback are not allowed.",
+     "line": 1,
+     "column": 58,
+     "endLine": 1,
+     "endColumn": 77,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/ssr-no-host-mutation-in-connected-callback",
+     "fatal": false,
+     "message": "Mutations to the host element in connectedCallback are not allowed.",
+     "line": 1,
+     "column": 78,
+     "endLine": 1,
+     "endColumn": 98,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/ssr-no-host-mutation-in-connected-callback",
+     "fatal": false,
+     "message": "Mutations to the host element in connectedCallback are not allowed.",
+     "line": 1,
+     "column": 99,
+     "endLine": 1,
+     "endColumn": 155,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { [connectedCallback]() { this.setAttribute('a', 1); } static connectedCallback() { this.setAttribute('b', 1); } }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-host-mutation-in-connected-callback",
+     "fatal": false,
+     "message": "Mutations to the host element in connectedCallback are not allowed.",
+     "line": 1,
+     "column": 35,
+     "endLine": 1,
+     "endColumn": 61,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/ssr-no-host-mutation-in-connected-callback",
+     "fatal": false,
+     "message": "Mutations to the host element in connectedCallback are not allowed.",
+     "line": 1,
+     "column": 93,
+     "endLine": 1,
+     "endColumn": 119,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { LightningElement } from 'lwc'; export default class extends LightningElement { 'foo'() { this.bar(); } bar() {} connectedCallback() { this.setAttribute('a', 1); } }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "error": "Cannot read properties of undefined (reading 'push')",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { LightningElement } from 'lwc'; export default class extends LightningElement { #bar() { this.baz(); } connectedCallback() { this.setAttribute('a', 1); } }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-host-mutation-in-connected-callback",
+     "fatal": false,
+     "message": "Mutations to the host element in connectedCallback are not allowed.",
+     "line": 1,
+     "column": 134,
+     "endLine": 1,
+     "endColumn": 160,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const f = function () { class A { connectedCallback() { this.setAttribute('a', 1); } } };",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-host-mutation-in-connected-callback",
+     "fatal": false,
+     "message": "Mutations to the host element in connectedCallback are not allowed.",
+     "line": 1,
+     "column": 57,
+     "endLine": 1,
+     "endColumn": 83,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,8 +1,10 @@
-// Package lwc ports the rules of @lwc/eslint-plugin-lwc 3.5.0 that code
-// analyzer's LWC configuration turns on, and the deprecated
-// no-dupe-class-members, which a user configuration can turn on. The rules
-// report literal messages, as upstream's do, except no-dupe-class-members,
-// whose message comes from the catalog.
+// Package lwc ports the rules of @lwc/eslint-plugin-lwc 3.5.0: those that
+// code analyzer's LWC configuration turns on, and those that a user
+// configuration can turn on (the deprecated no-dupe-class-members, the
+// syntax rules, consistent-component-name, no-leaky-event-listeners and
+// the SSR rules). Rules whose upstream meta has messages report by message
+// ID, with the messages of the catalog; the others report literal
+// messages, as upstream's do.
 package lwc
 
 import (
@@ -30,6 +32,20 @@ var Rules = map[string]func(*linter.RuleContext) linter.Listeners{
 	"@lwc/lwc/valid-graphql-wire-adapter-callback-parameters": validGraphQLWireAdapterCallbackParameters,
 	"@lwc/lwc/valid-track":                                    validTrack,
 	"@lwc/lwc/valid-wire":                                     validWire,
+
+	"@lwc/lwc/consistent-component-name":                             consistentComponentName,
+	"@lwc/lwc/no-async-await":                                        noAsyncAwait,
+	"@lwc/lwc/no-for-of":                                             noForOf,
+	"@lwc/lwc/no-leaky-event-listeners":                              noLeakyEventListeners,
+	"@lwc/lwc/no-rest-parameter":                                     noRestParameter,
+	"@lwc/lwc/ssr-no-disallowed-lwc-imports":                         ssrNoDisallowedLWCImports,
+	"@lwc/lwc/ssr-no-form-factor":                                    ssrNoFormFactor,
+	"@lwc/lwc/ssr-no-host-mutation-in-connected-callback":            ssrNoHostMutationInConnectedCallback,
+	"@lwc/lwc/ssr-no-node-env":                                       ssrNoNodeEnv,
+	"@lwc/lwc/ssr-no-restricted-browser-globals":                     ssrNoRestrictedBrowserGlobals,
+	"@lwc/lwc/ssr-no-static-imports-of-user-specific-scoped-modules": ssrNoStaticImportsOfUserSpecificScopedModules,
+	"@lwc/lwc/ssr-no-unsupported-node-api":                           ssrNoUnsupportedNodeAPI,
+	"@lwc/lwc/ssr-no-unsupported-properties":                         ssrNoUnsupportedProperties,
 }
 
 func isInnerHTMLForm(id any) bool {

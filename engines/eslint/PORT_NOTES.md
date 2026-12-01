@@ -43,7 +43,7 @@ ESLint itself, in `linter/`:
 | esquery 1.7.0 | `linter/esquery/` | Ported: grammar and matcher, `match` |
 | `lib/rules/utils/ast-utils.js` | `rules/astutils/astutils.go`, `rules/astutils/ast_utils.go` | Ported, except `canTokensBeAdjacent` tokenizes code fragments with skyfire's parser (inside parentheses) and a scanner of words, private names and punctuators for fragments that do not parse, in place of `espree.tokenize` |
 | `lib/rules/utils/fix-tracker.js`, `regular-expressions.js`, `char-source.js`, `unicode/` | `rules/astutils/fix_tracker.go`, `rules/astutils/regex_utils.go` | Ported; `isCombiningCharacter` uses Go's Unicode tables in place of Node's `\p{M}` |
-| `lib/rules/<rule>.js` of the 199 `eslint` plugin rules that upstream describes, and of the 7 deprecated rules of the catalog | `rules/js/` | Ported; see `rules/js/CHECKLIST.md` |
+| `lib/rules/<rule>.js` of the 199 `eslint` plugin rules that upstream describes, and of the 93 deprecated rules | `rules/js/` | Ported (all 292 core rules); see `rules/js/CHECKLIST.md` |
 | `@eslint-community/regexpp` 4.12.2 | `rules/astutils/regexpp/` | Ported: parser, validator with regexpp's messages, visitor |
 | `@eslint-community/eslint-utils` 4.10.1 | `rules/astutils/eslint_utils*.go` | Ported: `findVariable`, `getInnermostScope`, `getPropertyName`, `getStaticValue`, `getStringIfConstant`, `hasSideEffect`, `isParenthesized`, `ReferenceTracker`. `getStaticValue` evaluates `RegExp()` and `new RegExp()` (the pattern validated with `engines/regex/jsregex`), and does not evaluate the other `new` expressions, `Date`, `Map`, `Set`, `Symbol.for`, array methods that take a callback, `Math.random` and getters other than upstream's allowed `RegExp` getters (listed in `eslint_utils_static.go`); for these it gives no value. `PatternMatcher` is not ported |
 | esutils 2.0.3 `keyword.js` (`isIdentifierES5`, `isIdentifierES6`), `ast.js` (`trailingStatement`) | `rules/js/func_name_matching.go`, `rules/astutils/ast_utils.go` | Ported; identifier characters come from Go's Unicode tables |
@@ -539,6 +539,115 @@ upstream's exception does.
   (`assertFunctionNames`, `mustMatch`, `mustNotMatch`, `disallowedWords`)
   and `import/ignore` are compiled with regexp2's ECMAScript mode.
 
+The rules of these plugins that the LWC configuration does not name run
+when a user's configuration file turns them on:
+
+- `@lwc/lwc` 3.5.0: consistent-component-name, no-async-await, no-for-of,
+  no-leaky-event-listeners, no-rest-parameter and the eight `ssr-*` rules
+  (`rules/lwc`). The SSR rules port `analyze-component.js` and
+  `rule-helpers.js` (`lwc/ssr.go`). ssr-no-restricted-browser-globals
+  forbids by default the keys of `globals.browser` without `globalThis` and
+  the keys of `globals.nodeBuiltin`, from the globals 15.14.0 package the
+  plugin loads (`lwc/ssr_globals_gen.go`, written by
+  `generate/extract-lwc-ssr-globals.js`). consistent-component-name
+  computes the expected name with Node's posix
+  `path.basename(p, path.extname(p))` and JavaScript's upper-case mapping
+  of the first UTF-16 code unit. The cases of the plugin's TypeScript
+  tester are left out.
+- `@salesforce/lightning` 2.0.0 (`rules/lightning`): no-aura-localization-service,
+  no-moment and prefer-i18n-service, besides valid-apex-method-invocation.
+- eslint-plugin-import 2.32.0: all 46 rules are ported
+  (`rules/importplugin`); counts per rule are in the import section of
+  `rules/LWC_CHECKLIST.md`. Upstream cases with other parsers (TypeScript,
+  Flow, babel-eslint), the webpack and typescript resolvers,
+  `import/parsers` settings, options that JSON does not keep (`Infinity`)
+  and the file name `<text>` are left out. Code analyzer's Babel
+  configuration sets `parserOptions.sourceType` to undefined, and
+  `sourceType()` of the plugin's `src/core` returns it, so
+  no-named-export, no-default-export and unambiguous do nothing for Babel
+  files, as upstream does in code analyzer; the port's parser options,
+  decoded from JSON, lose the key, and the port returns undefined for
+  `@babel/eslint-parser`. Extra cases with espree and sourceType `module`
+  cover their reports. What is not ported:
+  - Resolvers other than `node` (webpack, typescript): as for
+    no-unresolved, "unable to load resolver" is reported.
+  - dynamic-import-chunkname: upstream checks a webpack comment by running
+    `(function() {return {<comment>}})()` with `vm.runInNewContext`. The
+    port parses it and reports a read of a name that neither a new V8
+    context (Node.js 25.2.1's globals) nor the code declares; it does not
+    run the code, so other evaluation errors (calls of non-functions,
+    properties of undefined) are not found, and both branches of
+    conditional and logical expressions count as evaluated.
+  - no-unused-modules: ESLint 9.39.5's legacy FileEnumerator and the
+    @eslint/eslintrc cascade are ported for JSON, YAML and package.json
+    configurations (root, ignorePatterns, `.eslintignore`, eslintIgnore,
+    the default and dotfile ignores, the "requires an .eslintrc file" error
+    under flat config). `.eslintrc.js` and `.eslintrc.cjs` files are not
+    run (they count as configurations without root or ignorePatterns),
+    `extends`, parsers and plugins of eslintrc files are not loaded,
+    configurations are not validated, and parse errors of configuration
+    files carry Go's JSON and YAML messages. Its module state persists
+    across files, as upstream's does, so its results depend on the order
+    in which the files are linted, which differs between the port's
+    concurrent linting and upstream's.
+  - no-deprecated: doc comments use a port of doctrine 2.1.0's `parse`
+    (unwrap) and type parser, without ranges, line numbers, the sloppy,
+    strict, recoverable and tags options, or the values of types
+    (`generate/extract-import-doctrine-cases.js` records its cases).
+  - order: the minimatch options nocase, nobrace, noglobstar, noext and
+    partial of `pathGroups[].patternOptions` are ignored. Matching follows
+    minimatch 3.1.5 on top of `rules/minimatch` (minimatch 9), handling
+    trimming, comments, nocomment, nonegate, flipNegate, dot and matchBase.
+    alphabetize follows V8's `Array#sort` of Node.js 25, because
+    upstream's path comparison is not consistent.
+  - no-internal-modules compiles patterns with a port of minimatch 3.1.5's
+    `makeRe` and brace-expansion 1.1.16 (checked against 1305 recorded
+    results), whose regular expressions differ from `minimatch()`: `*`
+    matches an empty name before a slash, and `a/**/**` does not match
+    `a/b`.
+  - no-extraneous-dependencies reads the package.json files for each file;
+    upstream keeps them for the whole run, because the `Program:exit` that
+    clears its cache is on the module object, where ESLint never calls it.
+    This differs only when package.json files change during a run.
+    `JSON.parse` messages are V8's (`v8json.go`).
+  - enforce-node-protocol-usage: `import/node-version` uses
+    is-core-module 2.16.2's version ranges (`core_module_ranges_gen.go`).
+  - The TypeScript and Flow branches of order,
+    consistent-type-specifier-style, no-duplicates, extensions and
+    no-extraneous-dependencies are ported but have no recorded cases,
+    because Babel with code analyzer's options does not parse
+    `import type`.
+- eslint-plugin-jest 29.16.0: all 71 rules are ported (`rules/jest`). The
+  plugin's tests give the 52 rules outside the LWC configuration 3149
+  cases with Babel and 535 with @typescript-eslint/parser, all equal but
+  one (a TypeScript 7 difference of jest/unbound-method: for
+  `const { floor } = Math.random() > 0.5 ? new Foo() : Math;`, TypeScript
+  7 sorts the union's constituents by name, so Foo is the first that has
+  the method and the message is `unbound`, where TypeScript 5.9 puts Math
+  first and upstream reports `unboundWithoutThisAnnotation`), plus 380
+  Babel and 12 TypeScript cases written for the port. no-error-equal,
+  no-unnecessary-assertion, unbound-method and valid-expect-with-promise
+  require type information; their tests run against the program of a copy
+  of the plugin's fixtures project, and on a file that
+  @babel/eslint-parser parses they throw typescript-eslint's "You have
+  used a rule which requires type information" error, as upstream does.
+  jest/unbound-method runs the port of @typescript-eslint/unbound-method
+  with jest's exceptions (arguments of `jest.mocked()`, expect calls whose
+  matcher is not a toThrow matcher). What is not ported:
+  - no-restricted-matchers checks the restrictions in sorted key order,
+    because the options are Go maps; upstream uses the configuration's
+    order. The result differs only when two restrictions match one chain.
+  - no-large-snapshots matches regular-expression entries of
+    `allowedSnapshots` with regexp2; the port's configuration loading
+    gives no RegExp values, so the entries are strings.
+  - valid-mock-module-path resolves a bare module name as Node.js 25.2.1's
+    `require.resolve` does from the plugin's folder (built-in modules,
+    node_modules folders, NODE_PATH, the home folders, package `exports`),
+    except Node's `<prefix>/lib/node` folder, an unparsable package.json
+    (which the port treats as missing where Node throws
+    ERR_INVALID_PACKAGE_CONFIG), percent-encoded `exports` targets and `#`
+    specifiers of package `imports`.
+
 ### typescript-eslint Rules
 
 `rules/tseslint` ports the 64 rules of the `typescript-eslint` rule
@@ -619,6 +728,23 @@ TypeScript files with the scope analysis of the
   `Intl.Segmenter`. `member-ordering`'s natural order ports
   natural-compare 1.4.0.
 
+The 9 deprecated rules of @typescript-eslint/eslint-plugin 8.68.0
+(no-empty-interface, no-loop-func, no-loss-of-precision,
+no-restricted-imports, no-type-alias, no-var-requires,
+prefer-ts-expect-error, sort-type-constituents, typedef) are ported in
+`rules/tseslint`. Their 605 cases recorded from the plugin's tests at tag
+v8.68.0 and 58 cases written for the port pass; no upstream bugs or errors
+were found. no-loss-of-precision runs ESLint's rule. no-restricted-imports
+runs ESLint's rule, except that it does not check type-only imports and
+exports whose source a path or pattern with allowTypeImports allows, checks
+`import x = require("y")` as `import x from "y"`, and asks ESLint's rule's
+matcher for the group patterns with allowTypeImports. no-loop-func is
+typescript-eslint's copy of the rule: type references are safe, and the
+message repeats a variable's name for each unsafe reference.
+sort-type-constituents compares with `golang.org/x/text/collate` (English,
+numeric, loose) in place of `Intl.Collator("en", {numeric: true,
+sensitivity: "base"})`; the cases written for the port match ICU's order.
+
 ### React Configuration Rules
 
 The base configuration's React elements (eslint-plugin-react `all` and
@@ -683,6 +809,21 @@ parser of code analyzer gives Flow type annotations. `react/jsx-uses-react`
 and `react/react-in-jsx-scope`, which the catalog has but upstream does
 not describe (the `jsx-runtime` configuration turns them off), are not
 ported.
+
+Eight more rules are ported: the jsx-a11y rules accessible-emoji and
+no-onchange (deprecated) and anchor-ambiguous-text, lang,
+no-aria-hidden-on-focusable and prefer-tag-over-role, which no base
+configuration names (`rules/jsxa11y`), and the deprecated react rules
+jsx-sort-default-props (`rules/react`) and jsx-space-before-closing
+(`rules/reactlayout`). Their 416 recorded upstream cases and 170 cases
+written for the port pass, 42 of them as documented differences.
+`generate/extract-jsx-a11y-rule-data.js` writes `jsxa11y/rule_data_gen.go`
+from emoji-regex 9.2.2, language-tags 1.0.9 with
+language-subtag-registry 0.3.23, and aria-query 5.3.2's roleElements; the
+port compiles emoji-regex's ES2015 (`u`) pattern, and the script checks that
+it agrees with the pattern without `u` on every code point. The deprecation
+notices that upstream's deprecated react rules print once per process are
+not reproduced.
 
 ### SLDS Configuration Rules
 
@@ -757,6 +898,77 @@ upstream bug, below). With the Recommended eslint rules (`-r
 eslint:Recommended`, which includes the 14): dreamhouse-lwc 824 of 824,
 ebikes-lwc 118 of 118 and lwc-recipes 3640 of 3641 violations equal, fixes
 included; the other is the end line above.
+
+The plugin's 3 other rules are ported in `rules/slds`: the deprecated
+no-deprecated-slds-classes, no-deprecated-tokens-slds1 and
+no-hardcoded-values-slds1. Code analyzer's SLDS configuration elements do
+not turn them on; a user's configuration, a directive comment or
+`RunRules` can. no-deprecated-slds-classes runs the CSS visitor of
+no-deprecated-classes-slds2; no-hardcoded-values-slds1 runs the handlers of
+no-hardcoded-values-slds2 with `valueToStylingHooks.slds.json`; each runs
+nothing when `settings.sldsRules` turns on its SLDS 2 replacement (the
+plugin's `isRuleEnabled`). no-deprecated-tokens-slds1 reports the
+identifiers in `token()` and `t()` calls that `auraToLwcTokensMapping`
+maps to an `--lwc-` token; when lwc-to-slds maps that token to an `--slds-`
+hook, the replacement is `var(<slds hook>, var(<lwc token>[, <hook's SLDS
+value>]))`, otherwise `var(<lwc token>)`, and the fix applies only when the
+text of the call is exactly `name(token)`. The SLDS rules now have 429
+recorded cases (376 from the plugin's tests, 53 written for the port): 409
+pass as recorded, 17 are upstream bugs and 3 upstream errors the port does
+not reproduce.
+
+### @eslint/css Rules
+
+The 9 rules of @eslint/css 0.9.0 (css/no-duplicate-imports,
+no-empty-blocks, no-important, no-invalid-at-rules, no-invalid-properties,
+prefer-logical-properties, relative-font-units, use-baseline, use-layers)
+are ported in `rules/css` (see `rules/CSS_CHECKLIST.md`). A user's
+configuration can turn them on for CSS files, which code analyzer lints
+with @eslint/css's language and tolerant parsing. no-invalid-properties and
+no-invalid-at-rules use a port of CSSTree 3.6.9's lexer: tokenizer,
+definition-syntax parser and generator, match graph, matcher, generic types,
+and token generation that records each token's node. The lexer's data is
+the syntax strings of @eslint/css-tree's `data.js` (mdn-data 2.23.0 with
+CSSTree's patch), written by `generate/extract-css-data.js`; all 1209
+syntaxes parse, and their generated text equals CSSTree's. use-baseline uses
+the plugin's generated Baseline data. The package has its own copy of
+CSSTree's tokenizer, because skyfire's is not exported, and
+`raw_prelude.go`, a token scanner that recovers what CSSTree's LayerList and
+`@import` media-prelude parsers build from skyfire's Raw preludes.
+
+Of 333 cases (270 from the plugin's tests, 63 written; 13 upstream cases
+use `customSyntax`, which code analyzer rejects, and are not recorded), 315
+match, 9 are the upstream errors and bugs listed below, and 9 depend on
+media-query nodes (`testdata/skipped.json`). On 1673 CSS files (15057
+file and rule runs) the results are identical except 3 upstream errors and
+1 run with media conditions. skyfire's csstree parses `@media` and
+`@container` preludes as Raw, where CSSTree builds MediaQueryList,
+MediaQuery, Condition, Feature, FeatureRange and GeneralEnclosed nodes, so:
+
+- use-baseline reports no media conditions;
+- prefer-logical-properties does not report units in media or container
+  queries;
+- no-invalid-at-rules reports an invalid `@media` or `@container` prelude
+  at the mismatched Raw token, with the original prelude text in place of
+  CSSTree's generated text; whether a prelude is valid is the same as
+  upstream.
+
+### Deprecated Core Rules
+
+The 93 deprecated core rules of ESLint 9.39.5 are ported in `rules/js`
+(group `deprecated`). Upstream does not describe them, but a flat config or
+a directive comment can turn them on, and `RunRules` can select them. The
+86 ported last pass 12175 of 12176 recorded cases (83 cases with other
+parsers are left out by the extractor). One case is skipped as a parser
+difference: no-extra-parens case 721 (`yield`, a line break and `(b)`),
+which skyfire parses as a call of the yield expression, where espree ends
+the yield at the line break and reports the parentheses of `(b);`. No
+upstream bugs were found. key-spacing, indent-legacy, indent,
+comma-spacing and yield-star-spacing keep upstream's NaN and undefined
+results for options that leave values out. A run of the 93 rules against
+ESLint 9.39.5 on about 1190 code snippets from `rules/js/testdata`, with
+default options and with up to 6 recorded option sets per rule, matched
+upstream.
 
 ### Rule Option Validation
 
@@ -917,8 +1129,13 @@ not give.
       and sfdx-git-delta as with `esnext`, and `jsxFragmentFactory` makes a
       fragment a reference to its first name
 - [ ] The 251 rules of the catalog that the base configurations do not
-      name and that are not ported (`notYetPorted` in
-      `not_yet_ported_test.go`): 102 deprecated rules (86 core, 9
+      name and that were not ported (`notYetPorted` in
+      `not_yet_ported_test.go`). 225 are now ported: the 86 deprecated
+      core rules, 52 jest, 41 import, and 46 of the other plugins (see the
+      sections above). The 26 React Compiler rules of
+      eslint-plugin-react-hooks remain (react-hooks/component-hook-factories,
+      which does nothing, is ported); their port is planned in
+      `rules/reactcompiler/CHECKLIST.md`. The 251 were: 102 deprecated rules (86 core, 9
       typescript-eslint, 2 react, 2 jsx-a11y, 1 import, 1 react-hooks, 1
       SLDS), which upstream never describes, so their violations reach
       only the debug log; and 149 others (52 jest, 40 import, 26
@@ -2540,14 +2757,36 @@ of the rule's package). Source locations are in the installed packages.
 | `jsx-a11y/media-has-caption` | a `<track>` whose `kind` has a literal value that is not a string | `lib/rules/media-has-caption.js:84` calls `toLowerCase` on it | treats it as not `captions` |
 | `jsx-a11y/no-redundant-roles`, `role-supports-aria-props` | a `<menu>` whose `type` has a literal value that is not a string | `lib/util/implicitRoles/menu.js:15` calls `toUpperCase` on it | gives no implicit role |
 | `jsx-a11y/no-redundant-roles`, `role-supports-aria-props` | an `<img>` whose `src` has a literal value that is neither a string nor an array (`src={1}`) | `lib/util/implicitRoles/img.js:26` calls `includes` on it | treats the value as not containing `.svg` |
+| `@lwc/lwc/ssr-no-host-mutation-in-connected-callback`, `ssr-no-node-env`, `ssr-no-restricted-browser-globals`, `ssr-no-unsupported-node-api`, `ssr-no-unsupported-properties` | an LWC class method that calls a method on `this` whose key is a string literal, or a private name that no public method shares | `lib/analyze-component.js:110` reads `key.name`, and `:122` calls `push` on a dependency list that does not exist | does not record the calls of that method |
+| `@lwc/lwc/ssr-no-restricted-browser-globals` | an options object without `restricted-globals` (`[{}]`) | `lib/rules/ssr/ssr-no-restricted-browser-globals.js:51` calls `Object.entries(undefined)` | reads it as no restricted globals |
+| `@lwc/lwc/consistent-component-name` | a default import before `LightningElement` in an import of `lwc` | `lib/util/component.js:32` reads `imported.name` of the default specifier | skips specifiers without an imported name |
+| `@salesforce-ux/slds/no-deprecated-tokens-slds1` | `token(constructor)`, `t(toString)`, `token(__proto__)` or another `Object.prototype` name | `token in auraToLwc` is true for inherited properties, and the rule then calls `startsWith` on a function | no report |
+| `css/no-duplicate-imports`, `css/use-layers` | `@import;` (a null prelude), or an `@import` whose prelude is neither a string nor a url (a Raw prelude without children) | both read `node.prelude.children[...]` | no-duplicate-imports skips the at-rule; use-layers reports the import as missing a layer |
+| `css/no-important` | a flag other than `important` (`!ie`, which tolerant parsing keeps) | the rule's regular expression does not match, and it reads `.index` of null | skips the declaration |
+| `css/prefer-logical-properties` | an empty value of a property with logical values (`text-align: ;`) | it reads `children[0].type` of an empty list | skips the declaration |
+| `css/use-baseline` | an `@supports` declaration with a Raw value (`@supports (--x: 1)`), or `selector()` with a selector list, which CSSTree gives as Raw | `forEach` on undefined; "conditionChild.value.children is not iterable" | records the property without values, or no selectors |
+| `jsx-a11y/anchor-ambiguous-text` | an `aria-label`, or the `alt` of an `<img>`, whose value is truthy and not a string (`<a aria-label>`, `aria-label={1}`, `alt={2}`) | `getAccessibleChildText` calls `trim` on it | converts the value to a string |
+| `jsx-a11y/lang` | a value that is not a string (`<html lang />`, `{1}`, `{true}`, `{["en"]}`) | language-tags calls `trim` on it | reports the value as an invalid language tag |
+| `jsx-a11y/prefer-tag-over-role` | a truthy `role` that is not a string | `lastIndexOf` on a number, `true` or an object; `substring` on an array with a `" "` item | leaves such values unchecked, as upstream does for other arrays |
+| `jest/prefer-comparison-matcher`, `prefer-equality-matcher`, `prefer-to-have-length`, `prefer-to-have-been-called-times`, `prefer-expect-resolves` | `expect()` without an argument | the rules read `.type` of the missing first argument | no report |
+| `jest/prefer-to-have-been-called` | `toHaveBeenCalledTimes()` without an argument | `getFirstMatcherArg` reads the missing argument | no report |
+| `jest/prefer-expect-assertions` | a test nested in another test, then `expect.hasAssertions()` in the next test's arguments | the nested test's exit sets `inTestCaseCall` to false, so the outer function's exit does not decrement `expressionDepth`; `isFirstStatement` finds no block and throws "Could not find BlockStatement" | treats the call as not the first statement and reports |
+| `import/order` | a named require pattern with a rest element | the rule reads `.key.type` of the RestElement | leaves the element out |
+| `import/no-cycle` | a linted file that is not on disk | the rule reads the component map of a null path | compares no components |
+| `import/no-named-as-default` | a named re-export from a module without an ExportMap (CommonJS) | the rule reads `.path` of null | reports |
+| `import/no-unused-modules` | a file without a package.json above it; a hole in an array pattern of an export; a file added to `src` after the preparation | `fileIsInPkg` calls `path.dirname` with an undefined path; `forEachDeclarationIdentifier` reads `.name` of array pattern elements; the rule reads the missing export list of the added file | takes the file as not a package entry; reads nested and rest patterns; takes the added file as having no exports |
+| `import/no-namespace` | a member named `constructor` | a plain object lookup finds `Object.prototype.constructor` | treats it as any other name |
+| `import/no-internal-modules` | a comment pattern (`#...`) | `makeRe` gives false and the rule calls `false.test` | the pattern matches nothing |
+| `import/dynamic-import-chunkname` | an import function called without arguments | the rule reads the comments of an undefined node | checks it as an import without comments |
 
 ## Upstream Rule Bugs the Port Does Not Reproduce
 
-Where an upstream SLDS rule reports a wrong location, fix or message
+Where an upstream rule reports a wrong location, fix, message or result
 because of a bug in the rule, the port reports what the rule intends. Each
-row has a case in `rules/slds/testdata/differences.json` that records
-upstream's result and checks the port's. Source locations are in the
-installed `@salesforce-ux/eslint-plugin-slds` 1.2.1 (`build/`).
+row has a case in the `testdata/differences.json` of the rule's package that
+records upstream's result and checks the port's. Source locations are in
+the installed packages; those of the first table are in
+`@salesforce-ux/eslint-plugin-slds` 1.2.1 (`build/`).
 
 | Rule | Trigger | Upstream cause | Port behavior |
 |---|---|---|---|
@@ -2560,7 +2799,7 @@ installed `@salesforce-ux/eslint-plugin-slds` 1.2.1 (`build/`).
 | `modal-close-button-issue` | a `lightning-button-icon` whose class contains `slds-modal__close` as part of another class (`slds-modal__close-x`) | `rules/modal-close-button-issue.js:76` tests the attribute text with `includes` | tests the class names |
 | `modal-close-button-issue` | a `lightning-button-icon` with both a `class` and an `icon-class` attribute and `variant="bare-inverse"` | the variant is checked inside the check of each of the two attributes (`rules/modal-close-button-issue.js:117`), so it is reported twice | reports it once |
 | `lwc-token-to-slds-hook`, `no-slds-namespace-for-custom-hooks` | a token on a later line of a declaration value | `rules/v9/lwc-token-to-slds-hook.js:155`, `rules/v9/no-slds-namespace-for-custom-hooks.js:88` add the column of the value's start to the token's column on every line | gives the token's column on its line |
-| `no-hardcoded-values-slds2` | a value of a declaration whose value ends on a later line (a last declaration without a semicolon before the line break), or a value on a later line of the declaration value | `utils/hardcoded-shared-utils.js:78` (`handleShorthandAutoFix`) puts the start on the value's first line and the end on the value's last line, with columns counted from the value's start | gives the line and column of the start and end of the reported value |
+| `no-hardcoded-values-slds2`, `no-hardcoded-values-slds1` | a value of a declaration whose value ends on a later line (a last declaration without a semicolon before the line break), or a value on a later line of the declaration value | `utils/hardcoded-shared-utils.js:78` (`handleShorthandAutoFix`) puts the start on the value's first line and the end on the value's last line, with columns counted from the value's start | gives the line and column of the start and end of the reported value |
 
 Where an upstream rule of the LWC configuration reports a wrong result or
 fix because of a bug in the rule, the port reports what the rule intends
@@ -2577,6 +2816,22 @@ and eslint-plugin-jest 29.16.0.
 | `@lwc/lwc/no-dupe-class-members` | class members with different private names (`#a; #b;`), or a private member and a member named `""` | `lib/rules/no-dupe-class-members.js:58` (`getName`) returns `''` for every key that is neither an identifier nor a literal, so all private members get the same name and are reported as duplicates | keeps private names apart from each other and from other names; no report |
 | `@lwc/lwc-platform/valid-offline-wire` | a `@wire` decorator whose configuration fails a check after an earlier decorator of the file failed one | `lib/rules/valid-offline-wire.js:82` and `:83` keep `propertyErrorMessageId` and `propertyValue` for the whole file and set them only on some failures, so a `'$missing'` parameter is reported with the earlier message (`notALiteralProperty`, `notAValidGetterFunction`), and a value it cannot analyze with the earlier value | starts each decorator with `notAPublicProperty` and an empty value, which is upstream's result when the decorator is the first of the file |
 | `jest/no-deprecated-functions` | a template literal as the computed property of the call (``jest[`resetModuleRegistry`]()``) | `lib/rules/no-deprecated-functions.js:72` quotes the replacement only when the property is a `Literal`, so the fix writes `jest[resetModules]`, a reference to a variable | writes the replacement as a template literal: ``jest[`resetModules`]`` |
+| `@lwc/lwc/consistent-component-name` | an anonymous decorated default-export class | `lib/rules/consistent-component-name.js:59` inserts the name after `getFirstToken(node)`, which is the decorator's `@` | inserts the name after `class`, as upstream's code comment says it intends |
+| `jest/prefer-to-be` (removing `not`), `jest/prefer-to-contain` (removing `.includes(...)`), `jest/prefer-to-have-length` (removing `.length`) | an access with brackets or spaces (`['not']`, `[('length')]`, `a . length`) | the fix removes from one character before the property, which is the `.` or `[` token only when the property follows it directly, and leaves code that does not parse (`expect(a)].toBeDefined()`) | removes from the access's `.`, `?.` or `[` token |
+| `jest/prefer-expect-resolves` | `expect(await (a))` | the fix removes from `await` to the start of the awaited expression and gives `await expect(a)).resolves` | removes `await` and the space after it |
+| `jest/prefer-lowercase-title` | a string literal title with escape sequences | the fix writes the literal's cooked value between its quotes, so `\n` becomes a line break (a syntax error) and `\t` a tab | lowercases the first character and keeps the rest of the literal's source text |
+| `css/no-important` | a `\r` or `\f` line break before the flag | `findOffsets` counts only `\n` as a line break, while CSSTree counts `\r\n`, `\r` and `\f` too, so the report is on an earlier line at a wrong column | counts CSSTree's line breaks |
+| `css/prefer-logical-properties` | the values `constructor` and `toString` | the replacements are looked up in an object literal, which finds `Object.prototype` properties, and the function's text is reported as the replacement | looks up only the listed values |
+| `jsx-a11y/accessible-emoji` | several elements with emoji (`<p>🐼</p>; <p>🐼</p>; <p>🐼</p>`) | the emoji pattern is a global regular expression run through safe-regex-test, so it keeps its position after a match, and the next text is searched from there (2 reports instead of 3) | searches each text from its start |
+| `jsx-a11y/lang` | `en-constructor`, `en-__proto__` | language-tags looks subtags up in a plain object, so inherited names count as known | reports them as invalid |
+| `import/order` | statement indexes that differ in digit count (2 and 10) | `canReorderItems` sorts the indexes with `Array#sort` without a comparator (`[2, 10]` becomes `[10, 2]`) and offers fixes across non-import statements | sorts them as numbers |
+| `import/order` | ten pathGroups before rank 0 | `computeRank` returns -1 for no rank, which is also the rank of the first of them | keeps whether there is a rank apart from the rank |
+| `import/no-cycle` | a side effect import (`import './a'`) | `[].every` is true for a declaration without specifiers, so it is never checked | checks it |
+| `import/no-named-as-default` | two re-exports of one module | compared by a `.local` property that ExportMap does not have | compares their local names |
+| `import/no-named-as-default-member` | computed properties (`obj[name]`, `{ [name]: x }`) | read as the property `name` | leaves them out |
+| `import/no-namespace` | a computed member with an identifier (`ns[key]`) | taken as the export `key`, and the fix imports it | treats it as a use of the namespace as an object (no fix) |
+| `import/no-empty-named-blocks` | an empty import block that is not the file's first import | the "Remove empty import block" suggestion uses the first `import` and `from` tokens of the file, so the range's end is before its start | uses the declaration's own tokens |
+| `import/no-extraneous-dependencies` | several `packageDir` folders with bundledDependencies; a package named like an `Object.prototype` property (`constructor`) | the arrays are merged with `Object.assign`, by index; the inherited property counts as declared | keeps every folder's names; checks own keys |
 
 ## Differences From Upstream
 
@@ -2587,7 +2842,11 @@ and eslint-plugin-jest 29.16.0.
 - Errors that ESLint throws are reproduced without the stack trace and the
   dump of the ESLint options.
 - Only ported rules run (see Running Rules).
-- The SLDS and LWC rules do not reproduce the upstream bugs above.
+- The rules do not reproduce the upstream errors and bugs above.
+- `@media` and `@container` preludes are not parsed into nodes, which three
+  `@eslint/css` rules depend on (see @eslint/css Rules).
+- The 26 React Compiler rules of eslint-plugin-react-hooks are not ported
+  yet (see `rules/reactcompiler/CHECKLIST.md`).
 - Parsing error messages are skyfire's, which follow esbuild's wording,
   not those of espree, Babel or typescript-estree: `Unterminated string
   literal` where Babel gives `Unterminated string constant. (2:4)`. Code

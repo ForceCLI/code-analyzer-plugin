@@ -1,0 +1,554 @@
+{
+ "rule": "@lwc/lwc/ssr-no-restricted-browser-globals",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "foo(globalThis); globalThis.document?.title; globalThis.addEventListener?.('x'); globalThis?.document.title;",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `document.title`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis.document?.title`).",
+     "line": 1,
+     "column": 82,
+     "endLine": 1,
+     "endColumn": 102,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "if (!import.meta.env.SSR) { window.foo(); }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "if (typeof window !== 'undefined' && x) { window.foo(); } x && typeof document !== 'undefined' ? document.title : null;",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "document.title; window.foo;",
+   "options": [
+    {
+     "restricted-globals": {
+      "document": false,
+      "window": false
+     }
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function f(window, document) { window.foo; document.bar(); foo(document); }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "window.foo;",
+   "options": [
+    {}
+   ],
+   "parser": "babel",
+   "globals": [],
+   "error": "Error while loading rule 'test/ssr-no-restricted-browser-globals': Cannot convert undefined or null to object",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "window.foo;",
+   "options": [
+    {
+     "other": 1
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "error": "Error while loading rule 'test/ssr-no-restricted-browser-globals': Cannot convert undefined or null to object",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "document.title; navigator.userAgent; process.env; foo(process); window.location.href;",
+   "options": [
+    {
+     "restricted-globals": {
+      "document": false,
+      "process": true
+     }
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `process`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.process`).",
+     "line": 1,
+     "column": 38,
+     "endLine": 1,
+     "endColumn": 49,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `process`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.process`).",
+     "line": 1,
+     "column": 55,
+     "endLine": 1,
+     "endColumn": 62,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `location.href`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis.location?.href`).",
+     "line": 1,
+     "column": 65,
+     "endLine": 1,
+     "endColumn": 80,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "a[window.location]; window.location[0]; window.location[foo]; window[\"foo\"]; window[foo]; window[\"foo\"].bar;",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `location.undefined`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis.location?.undefined`).",
+     "line": 1,
+     "column": 3,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `location.undefined`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis.location?.undefined`).",
+     "line": 1,
+     "column": 21,
+     "endLine": 1,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `location.foo`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis.location?.foo`).",
+     "line": 1,
+     "column": 41,
+     "endLine": 1,
+     "endColumn": 56,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `undefined`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.undefined`).",
+     "line": 1,
+     "column": 63,
+     "endLine": 1,
+     "endColumn": 76,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `foo`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.foo`).",
+     "line": 1,
+     "column": 78,
+     "endLine": 1,
+     "endColumn": 89,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "if (!import.meta.env.SSR) { if (!import.meta.env.SSR) {} window.foo(); }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `foo`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.foo`).",
+     "line": 1,
+     "column": 58,
+     "endLine": 1,
+     "endColumn": 68,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "addEventListener('resize', f); x = addEventListener; window = 1;",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `addEventListener`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.addEventListener`).",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `addEventListener`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.addEventListener`).",
+     "line": 1,
+     "column": 36,
+     "endLine": 1,
+     "endColumn": 52,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `window`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.window`).",
+     "line": 1,
+     "column": 54,
+     "endLine": 1,
+     "endColumn": 60,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "value instanceof Element; Element instanceof value; value in Element;",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `Element`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.Element`).",
+     "line": 1,
+     "column": 18,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "globalThis.document.title; globalThis.addEventListener('x'); globalThis.location?.href; window.location?.href; window?.location.href; foo(window, document);",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `document.title`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis.document?.title`).",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `addEventListener`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.addEventListener`).",
+     "line": 1,
+     "column": 28,
+     "endLine": 1,
+     "endColumn": 55,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `location.href`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis.location?.href`).",
+     "line": 1,
+     "column": 89,
+     "endLine": 1,
+     "endColumn": 104,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `location.href`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis.location?.href`).",
+     "line": 1,
+     "column": 112,
+     "endLine": 1,
+     "endColumn": 128,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `window`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.window`).",
+     "line": 1,
+     "column": 139,
+     "endLine": 1,
+     "endColumn": 145,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `document`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.document`).",
+     "line": 1,
+     "column": 147,
+     "endLine": 1,
+     "endColumn": 155,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { LightningElement } from 'lwc'; export default class extends LightningElement { 'foo'() { this.bar(); } bar() { window.x(); } connectedCallback() { this.foo(); window.y(); } }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "error": "Cannot read properties of undefined (reading 'push')",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { LightningElement } from 'lwc'; export default class extends LightningElement { #helper() { this.bar(); } bar() { window.x(); } connectedCallback() { this.#helper(); } }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "error": "Cannot read properties of undefined (reading 'push')",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { LightningElement } from 'lwc'; export default class extends LightningElement { #bar() { this.baz(); } bar() {} baz() { window.x(); } connectedCallback() { this.bar(); } }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `x`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.x`).",
+     "line": 1,
+     "column": 129,
+     "endLine": 1,
+     "endColumn": 137,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { LightningElement } from 'lwc'; function helper() { window.a(); } const h2 = () => document.title; const h3 = function () { window.b(); }; function unused() { window.c(); } export default class extends LightningElement { connectedCallback() { helper(); h2(); h3(); } renderedCallback() { unused(); } get foo() { return window.d; } field = window.e.f; [connectedCallback]() { window.g(); } }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `a`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.a`).",
+     "line": 1,
+     "column": 61,
+     "endLine": 1,
+     "endColumn": 69,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `document`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.document`).",
+     "line": 1,
+     "column": 92,
+     "endLine": 1,
+     "endColumn": 106,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `b`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.b`).",
+     "line": 1,
+     "column": 133,
+     "endLine": 1,
+     "endColumn": 141,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `d`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.d`).",
+     "line": 1,
+     "column": 328,
+     "endLine": 1,
+     "endColumn": 336,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `g`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.g`).",
+     "line": 1,
+     "column": 384,
+     "endLine": 1,
+     "endColumn": 392,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { LightningElement } from 'lwc'; export default class extends LightningElement { connectedCallback() { class B { m() {} } window.x(); } render() { const o = { m() {} }; window.y(); } }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `y`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.y`).",
+     "line": 1,
+     "column": 177,
+     "endLine": 1,
+     "endColumn": 185,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { LightningElement } from 'lwc'; export default class Foo extends LightningElement { connectedCallback() { this.a(); } a() { if (!import.meta.env.SSR) { this.b(); } this.c(); } b() { window.b(); } c() { window.c(); } } class Other { connectedCallback() { window.d(); } }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `c`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.c`).",
+     "line": 1,
+     "column": 211,
+     "endLine": 1,
+     "endColumn": 219,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `d`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.d`).",
+     "line": 1,
+     "column": 263,
+     "endLine": 1,
+     "endColumn": 271,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A extends LightningElement { connectedCallback() { window.x(); } } function f() { function g() { window.y(); } window.z(); }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `x`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.x`).",
+     "line": 1,
+     "column": 58,
+     "endLine": 1,
+     "endColumn": 66,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `y`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.y`).",
+     "line": 1,
+     "column": 104,
+     "endLine": 1,
+     "endColumn": 112,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+     "fatal": false,
+     "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `z`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.z`).",
+     "line": 1,
+     "column": 118,
+     "endLine": 1,
+     "endColumn": 126,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

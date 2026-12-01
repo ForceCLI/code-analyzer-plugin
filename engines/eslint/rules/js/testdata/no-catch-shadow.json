@@ -1,0 +1,150 @@
+{
+ "rule": "no-catch-shadow",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "var foo = 1; try { bar(); } catch(baz) { }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "'use strict';\n\nfunction broken() {\n  try {\n    throw new Error();\n  } catch (e) {\n    //\n  }\n}\n\nmodule.exports = broken;",
+   "options": [],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "try {} catch (error) {}",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "try {} catch {}",
+   "options": [],
+   "ecmaVersion": 2019,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "var foo = 1; try { bar(); } catch(foo) { }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-catch-shadow",
+     "fatal": false,
+     "message": "Value of 'foo' may be overwritten in IE 8 and earlier.",
+     "line": 1,
+     "column": 29,
+     "endLine": 1,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function foo(){} try { bar(); } catch(foo) { }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-catch-shadow",
+     "fatal": false,
+     "message": "Value of 'foo' may be overwritten in IE 8 and earlier.",
+     "line": 1,
+     "column": 33,
+     "endLine": 1,
+     "endColumn": 47,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function foo(){ try { bar(); } catch(foo) { } }",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-catch-shadow",
+     "fatal": false,
+     "message": "Value of 'foo' may be overwritten in IE 8 and earlier.",
+     "line": 1,
+     "column": 32,
+     "endLine": 1,
+     "endColumn": 46,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = function(){ try { bar(); } catch(foo) { } };",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-catch-shadow",
+     "fatal": false,
+     "message": "Value of 'foo' may be overwritten in IE 8 and earlier.",
+     "line": 1,
+     "column": 38,
+     "endLine": 1,
+     "endColumn": 52,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

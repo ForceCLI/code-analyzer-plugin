@@ -1,0 +1,191 @@
+{
+ "rule": "css/no-duplicate-imports",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "@import url('x.css');",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "@import url('x.css'); @import url('y.css');",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "@import 'x.css'; @import url('y.css'); @import 'z.css';",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "@import url('x.css');\n@import url('x.css');",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-duplicate-imports",
+     "fatal": false,
+     "message": "Unexpected duplicate @import rule for x.css.",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "@import url('x.css');\n@import 'x.css';",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-duplicate-imports",
+     "fatal": false,
+     "message": "Unexpected duplicate @import rule for x.css.",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "@import url('x.css');\n@import 'x.css';\n@import 'x.css';",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-duplicate-imports",
+     "fatal": false,
+     "message": "Unexpected duplicate @import rule for x.css.",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "css/no-duplicate-imports",
+     "fatal": false,
+     "message": "Unexpected duplicate @import rule for x.css.",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "@import url('x.css');\n@import 'x.css';\n@import url('y.css');\n@import 'y.css';",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-duplicate-imports",
+     "fatal": false,
+     "message": "Unexpected duplicate @import rule for x.css.",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "css/no-duplicate-imports",
+     "fatal": false,
+     "message": "Unexpected duplicate @import rule for y.css.",
+     "line": 4,
+     "column": 1,
+     "endLine": 4,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "name": "imports with media queries",
+   "code": "@import url(a.css) screen;\n@import \"b.css\" print;",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "name": "throws: an import without a prelude",
+   "code": "@import;\n@import;",
+   "options": [],
+   "parser": "css",
+   "error": "Cannot read properties of null (reading 'children')",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "name": "throws: an import of an identifier",
+   "code": "@import foo;\n@import foo;",
+   "options": [],
+   "parser": "css",
+   "error": "Cannot read properties of undefined (reading '0')",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "name": "duplicate imports with media queries",
+   "code": "@import url(a.css) screen;\n@import url(a.css) print and (color);",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-duplicate-imports",
+     "fatal": false,
+     "message": "Unexpected duplicate @import rule for a.css.",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "a string and a url with layers and media queries",
+   "code": "@import \"a.css\" layer(x) screen;\n@import url(\"a.css\") layer screen;",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-duplicate-imports",
+     "fatal": false,
+     "message": "Unexpected duplicate @import rule for a.css.",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

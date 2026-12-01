@@ -1,0 +1,446 @@
+{
+ "rule": "import/no-unused-modules",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "export const viaStar = 1;\n",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/port-cases/g3/unused"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/g3/unused/d.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export const f1 = 1;\n",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/port-cases/g3/unused"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/g3/unused/f.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export const h = 1;\n",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/port-cases/g3/unused"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/g3/unused/h.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export const m = 1;\n",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/port-cases/g3/unused"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/g3/unused/pkg/main.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { unused } from '../a';\nexport default unused;\n",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/port-cases/g3/unused"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/g3/unused/skip/skipped.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export const ig = 1;\n",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/port-cases/g3/unused"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/port-cases/g3/unused/ignored-*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/g3/unused/ignored-x.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export * from './d';\n",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/port-cases/g3/unused/**/*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/g3/unused/c.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export const a = 1;",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/port-cases/g3/unused"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/g3/outside.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export const a = 1;",
+   "options": [
+    {
+     "missingExports": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/g3/unused/none.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export * from \"./d\";",
+   "options": [
+    {
+     "missingExports": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/g3/unused/none.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "No exports found",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export const used = 1;\nexport const unused = 2;\nexport default function () {}\n",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/port-cases/g3/unused"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/g3/unused/a.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'unused' not used within other modules",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { used } from './a';\nimport def from './a';\nexport const fromB = [used, def];\n",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/port-cases/g3/unused"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/g3/unused/b.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'fromB' not used within other modules",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export const k = 1;\n",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/port-cases/g3/unused"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/g3/unused/skip/kept.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'k' not used within other modules",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export const notMain = 1;\n",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/port-cases/g3/unused"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/g3/unused/pkg/other.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'notMain' not used within other modules",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export const [x1, , x2] = [1, 2, 3];\nexport const [{ y1 }, ...y2] = [{}];\n",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/port-cases/g3/unused"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/g3/unused/arr.js",
+   "error": "Cannot read properties of null (reading 'name')",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "export const used = 1;\nexport const unused = 2;\nexport default function () {}\n",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/port-cases/g3/unused/a.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/g3/unused/a.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'used' not used within other modules",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'unused' not used within other modules",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'default' not used within other modules",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import * as ns from './f';\nexport const e = ns;\n",
+   "options": [
+    {
+     "unusedExports": true,
+     "missingExports": true,
+     "src": [
+      "<testdata>/tests/files/port-cases/g3/unused"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/g3/unused/e.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'e' not used within other modules",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const a = 1;",
+   "options": [
+    {
+     "missingExports": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/g3/unused/none.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "No exports found",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "// nothing",
+   "options": [
+    {
+     "missingExports": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/g3/unused/none.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "No exports found",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export const a = 1;",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/port-cases/g3/no-such-folder"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/g3/unused/a.js",
+   "error": "Error while loading rule 'import/no-unused-modules': No files matching '<testdata>/tests/files/port-cases/g3/no-such-folder' were found.",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "export const a = 1;",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/port-cases/g3/unused/*.jsx"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/g3/unused/a.js",
+   "error": "Error while loading rule 'import/no-unused-modules': No files matching '<testdata>/tests/files/port-cases/g3/unused/*.jsx' were found.",
+   "messages": []
+  }
+ ]
+}

@@ -193,3 +193,62 @@ flat configuration file can turn them on, and upstream then runs them.
       `<input>` whose `type` has a literal value that is not a string
       (`lib/util/hasAccessibleChild.js:19` calls `isHiddenFromScreenReader`);
       the port treats the input as not hidden
+
+## Rules of the catalog that no base configuration names
+
+No base configuration names these 8 rules. Upstream describes and runs the
+4 that are not deprecated when a user's flat configuration file turns them
+on; the 4 deprecated rules run when a configuration or a directive comment
+turns them on, or when RunRules selects them. Cases are recorded from the
+plugins' tests (eslint-plugin-jsx-a11y at tag v6.10.2, eslint-plugin-react
+at tag v7.37.5) and from case files written for the port
+(`testdata/cases/<rule>-test.js`, recorded in `testdata/extra`).
+
+| Rule | Package | Cases passed | Skipped |
+|---|---|---|---|
+| `jsx-a11y/accessible-emoji` (deprecated) | `rules/jsxa11y` | 50 of 50, and 10 of 10 in `testdata/extra` (6 of them documented differences) | 0 |
+| `jsx-a11y/anchor-ambiguous-text` | `rules/jsxa11y` | 78 of 78, and 24 of 24 in `testdata/extra` (14 of them documented differences) | 0 |
+| `jsx-a11y/lang` | `rules/jsxa11y` | 38 of 38, and 112 of 112 in `testdata/extra` (14 of them documented differences) | 0 |
+| `jsx-a11y/no-aria-hidden-on-focusable` | `rules/jsxa11y` | 26 of 26 | 0 |
+| `jsx-a11y/no-onchange` (deprecated) | `rules/jsxa11y` | 34 of 34 | 0 |
+| `jsx-a11y/prefer-tag-over-role` | `rules/jsxa11y` | 28 of 28, and 24 of 24 in `testdata/extra` (8 of them documented differences) | 0 |
+| `react/jsx-sort-default-props` (deprecated) | `rules/react` | 60 of 60 | 0 |
+| `react/jsx-space-before-closing` (deprecated) | `rules/reactlayout` | 40 of 40 | 0 |
+
+The data of emoji-regex 9.2.2, language-tags 1.0.9 (with
+language-subtag-registry 0.3.23) and aria-query's `roleElements` is
+written to `jsxa11y/rule_data_gen.go` by
+`generate/extract-jsx-a11y-rule-data.js`, which also checks that the
+emoji-regex pattern the rule uses (without the `u` flag) and the pattern
+of the package's ES2015 build, which the port compiles, agree on every
+code point.
+
+- [x] accessible-emoji: upstream tests the text with emoji-regex's global
+      regular expression through safe-regex-test, so after a match the
+      next test in the same file starts at the expression's `lastIndex`
+      and misses an emoji before that position; the port tests each text
+      from its start (`bug` differences)
+- [x] anchor-ambiguous-text: upstream throws for an `aria-label`, or the
+      `alt` of an `<img>`, whose literal value is truthy and not a string
+      (`lib/util/getAccessibleChildText.js` calls `trim` on it); the port
+      converts the value to a string
+- [x] lang: upstream throws for a literal value that is not a string (a
+      number, a boolean, an array, or `true` for an attribute without a
+      value; language-tags' `Tag` constructor calls `trim` on it); the
+      port reports the value as not a valid language tag. language-tags
+      looks up the registry index as a JavaScript object, so the subtags
+      `constructor` and `__proto__` (names of `Object.prototype` that are
+      already lowercase) count as known and `en-constructor` is valid
+      upstream; the port treats them as unknown (`bug` differences)
+- [x] no-aria-hidden-on-focusable
+- [x] no-onchange
+- [x] prefer-tag-over-role: upstream throws for a truthy `role` value that
+      is not a string (`getLastPropValue` calls `lastIndexOf` on a number,
+      `true` or an object, and `substring` on an array with a `" "` item);
+      the port leaves the value unchecked, as upstream does for other
+      arrays, which no role equals
+- [x] jsx-sort-default-props: the create function of sort-default-props
+      (upstream's two rules differ only in metadata and in the deprecation
+      notice the deprecated one logs once per process)
+- [x] jsx-space-before-closing: the deprecation notice upstream logs once
+      per process is not part of the results and is not reproduced

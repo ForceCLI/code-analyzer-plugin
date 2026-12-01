@@ -1,10 +1,16 @@
-// Package jest ports the rules of eslint-plugin-jest 29.16.0 that code
-// analyzer's LWC configuration names (it turns off
-// no-deprecated-functions, which runs when a user configuration turns it
-// on), with the plugin's parseJestFnCall, which recognizes calls of jest's functions (describe,
+// Package jest ports the 71 rules of eslint-plugin-jest 29.16.0: the
+// rules that code analyzer's LWC configuration names, and the others,
+// which run when a user configuration turns them on (the configuration
+// turns off no-deprecated-functions). The rules use the plugin's
+// parseJestFnCall, which recognizes calls of jest's functions (describe,
 // test, expect and the others) that are globals, aliases of globals
 // (settings.jest.globalAliases) or imports from @jest/globals
-// (settings.jest.globalPackage). Messages come from the catalog.
+// (settings.jest.globalPackage). no-error-equal, no-unnecessary-assertion,
+// unbound-method and valid-expect-with-promise require type information
+// (typeinfo); unbound-method runs the port of
+// @typescript-eslint/unbound-method. Messages come from the catalog. The
+// rules that are not in this file or rules_more.go have files of their
+// own, which register them from init.
 package jest
 
 import (
@@ -38,6 +44,12 @@ var Rules = map[string]func(*linter.RuleContext) linter.Listeners{
 	"jest/valid-expect":                  validExpect,
 	"jest/valid-expect-in-promise":       validExpectInPromise,
 	"jest/valid-title":                   validTitle,
+}
+
+// register adds a rule whose implementation is in a file of its own; the
+// file calls it from init.
+func register(name string, create func(*linter.RuleContext) linter.Listeners) {
+	Rules["jest/"+name] = create
 }
 
 // jsSpace is the set of characters of JavaScript's \s, for character

@@ -1,0 +1,315 @@
+{
+ "rule": "jest/prefer-todo",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "test()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test.concurrent()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test.todo(\"i need to write this test\");",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test(obj)",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test.concurrent(obj)",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "fit(\"foo\")",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "fit.concurrent(\"foo\")",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "xit(\"foo\")",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test(\"foo\", 1)",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test(\"stub\", () => expect(1).toBe(1));",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test.concurrent(\"stub\", () => expect(1).toBe(1));",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "supportsDone && params.length < test.length\n  ? done => test(...params, done)\n  : () => test(...params);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "test(\"i need to write this test\");",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-todo",
+     "fatal": false,
+     "message": "Prefer todo test case over unimplemented test case",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": {
+      "range": [
+       0,
+       4
+      ],
+      "text": "test.todo"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test(\"i need to write this test\",);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-todo",
+     "fatal": false,
+     "message": "Prefer todo test case over unimplemented test case",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 35,
+     "fix": {
+      "range": [
+       0,
+       4
+      ],
+      "text": "test.todo"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test(`i need to write this test`);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-todo",
+     "fatal": false,
+     "message": "Prefer todo test case over unimplemented test case",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": {
+      "range": [
+       0,
+       4
+      ],
+      "text": "test.todo"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it(\"foo\", function () {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-todo",
+     "fatal": false,
+     "message": "Prefer todo test case over empty test case",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": {
+      "range": [
+       0,
+       24
+      ],
+      "text": "it.todo(\"foo\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it(\"foo\", () => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-todo",
+     "fatal": false,
+     "message": "Prefer todo test case over empty test case",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": {
+      "range": [
+       0,
+       18
+      ],
+      "text": "it.todo(\"foo\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test.skip(\"i need to write this test\", () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-todo",
+     "fatal": false,
+     "message": "Prefer todo test case over empty test case",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 49,
+     "fix": {
+      "range": [
+       5,
+       47
+      ],
+      "text": "todo(\"i need to write this test\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test.skip(\"i need to write this test\", function() {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-todo",
+     "fatal": false,
+     "message": "Prefer todo test case over empty test case",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 54,
+     "fix": {
+      "range": [
+       5,
+       52
+      ],
+      "text": "todo(\"i need to write this test\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test[\"skip\"](\"i need to write this test\", function() {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-todo",
+     "fatal": false,
+     "message": "Prefer todo test case over empty test case",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 57,
+     "fix": {
+      "range": [
+       5,
+       55
+      ],
+      "text": "'todo'](\"i need to write this test\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test[`skip`](\"i need to write this test\", function() {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-todo",
+     "fatal": false,
+     "message": "Prefer todo test case over empty test case",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 57,
+     "fix": {
+      "range": [
+       5,
+       55
+      ],
+      "text": "'todo'](\"i need to write this test\""
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

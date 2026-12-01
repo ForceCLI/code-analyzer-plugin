@@ -1,0 +1,246 @@
+{
+ "rule": "css/prefer-logical-properties",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "a { margin-block: 10px; }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "a { padding-inline: 20px; }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "a { margin: 10px; }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "a { padding: 20px; }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "a { text-align: start }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "@supports (text-align: left) {}",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "@supports (padding-left: 10px) {}",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "a { padding-left: 20px; }",
+   "options": [
+    {
+     "allowProperties": [
+      "padding-left"
+     ]
+    }
+   ],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "a { inline-size: 100vw; }",
+   "options": [
+    {
+     "allowUnits": [
+      "vw"
+     ]
+    }
+   ],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "a { margin-top: 10px; }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/prefer-logical-properties",
+     "fatal": false,
+     "message": "Expected logical property 'margin-block-start' instead of 'margin-top'.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "a { padding-top: 20px; }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/prefer-logical-properties",
+     "fatal": false,
+     "message": "Expected logical property 'padding-block-start' instead of 'padding-top'.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "a { text-align: left }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/prefer-logical-properties",
+     "fatal": false,
+     "message": "Expected logical value 'start' instead of 'left'.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "a { block-size: 100vh }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/prefer-logical-properties",
+     "fatal": false,
+     "message": "Expected logical unit 'vb' instead of 'vh'.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "name": "throws: a value without children",
+   "code": "a { text-align: ; }",
+   "options": [],
+   "parser": "css",
+   "error": "Cannot read properties of undefined (reading 'type')",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "name": "bug: a value named after an Object.prototype property",
+   "code": "a { float: constructor; }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/prefer-logical-properties",
+     "fatal": false,
+     "message": "Expected logical value 'function Object() { [native code] }' instead of 'constructor'.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "raw: a unit in a media query",
+   "code": "@media (min-width: 50vw) { a { color: red; } }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/prefer-logical-properties",
+     "fatal": false,
+     "message": "Expected logical unit 'vi' instead of 'vw'.",
+     "line": 1,
+     "column": 20,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "raw: a unit in a container query",
+   "code": "@container (min-width: 50vh) { a { color: red; } }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/prefer-logical-properties",
+     "fatal": false,
+     "message": "Expected logical unit 'vb' instead of 'vh'.",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "a unit in a supports condition",
+   "code": "@supports (width: 50vw) { a { color: red; } }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/prefer-logical-properties",
+     "fatal": false,
+     "message": "Expected logical unit 'vi' instead of 'vw'.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,4641 @@
+{
+ "rule": "import/order",
+ "skipped": 156,
+ "cases": [
+  {
+   "valid": true,
+   "code": "\n        var fs = require('fs');\n        var async = require('async');\n        var relParent1 = require('../foo');\n        var relParent2 = require('../foo/bar');\n        var relParent3 = require('../');\n        var relParent4 = require('..');\n        var sibling = require('./foo');\n        var index = require('./');",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import fs from 'fs';\n        import async, {foo1} from 'async';\n        import relParent1 from '../foo';\n        import relParent2, {foo2} from '../foo/bar';\n        import relParent3 from '../';\n        import sibling, {foo3} from './foo';\n        import index from './';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var fs = require('fs');\n        var fs = require('fs');\n        var path = require('path');\n        var _ = require('lodash');\n        var async = require('async');",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var index = require('./');\n        var sibling = require('./foo');\n        var relParent3 = require('../');\n        var relParent2 = require('../foo/bar');\n        var relParent1 = require('../foo');\n        var async = require('async');\n        var fs = require('fs');\n      ",
+   "options": [
+    {
+     "groups": [
+      "index",
+      "sibling",
+      "parent",
+      "external",
+      "builtin"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var path = require('path');\n        var _ = require('lodash');\n        var async = require('async');\n        var fs = require('f' + 's');",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var path = require('path');\n        var result = add(1, 2);\n        var _ = require('lodash');",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var index = require('./');\n        function foo() {\n          var fs = require('fs');\n        }\n        () => require('fs');\n        if (a) {\n          require('fs');\n        }",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const foo = [\n          require('./foo'),\n          require('fs'),\n        ]",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const foo = `${require('./a')} ${require('fs')}`",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var unknown1 = require('/unknown1');\n        var fs = require('fs');\n        var unknown2 = require('/unknown2');\n        var async = require('async');\n        var unknown3 = require('/unknown3');\n        var foo = require('../foo');\n        var unknown4 = require('/unknown4');\n        var bar = require('../foo/bar');\n        var unknown5 = require('/unknown5');\n        var parent = require('../');\n        var unknown6 = require('/unknown6');\n        var foo = require('./foo');\n        var unknown7 = require('/unknown7');\n        var index = require('./');\n        var unknown8 = require('/unknown8');\n    ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        require('./foo');\n        require('fs');\n        var path = require('path');\n    ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import './foo';\n        import 'fs';\n        import path from 'path';\n    ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function add(a, b) {\n          return a + b;\n        }\n        var foo;\n    ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var fs = require('fs');\n        var index = require('./');\n        var path = require('path');\n\n        var sibling = require('./foo');\n        var relParent3 = require('../');\n        var async = require('async');\n        var relParent1 = require('../foo');\n      ",
+   "options": [
+    {
+     "groups": [
+      [
+       "builtin",
+       "index"
+      ],
+      [
+       "sibling",
+       "parent",
+       "external"
+      ]
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import async from 'async';\n        import fs from 'fs';\n        import path from 'path';\n\n        import index from '.';\n        import relParent3 from '../';\n        import relParent1 from '../foo';\n        import sibling from './foo';\n      ",
+   "options": [
+    {
+     "groups": [
+      [
+       "builtin",
+       "external"
+      ]
+     ],
+     "alphabetize": {
+      "order": "asc",
+      "caseInsensitive": true
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n      import { fooz } from '../baz.js'\n      import { foo } from './bar.js'\n      ",
+   "options": [
+    {
+     "alphabetize": {
+      "order": "asc",
+      "caseInsensitive": true
+     },
+     "groups": [
+      "builtin",
+      "external",
+      "internal",
+      [
+       "parent",
+       "sibling",
+       "index"
+      ],
+      "object"
+     ],
+     "newlines-between": "always",
+     "warnOnUnassignedImports": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var index = require('./');\n        var path = require('path');\n      ",
+   "options": [
+    {
+     "groups": [
+      "index",
+      [
+       "sibling",
+       "parent",
+       "external"
+      ]
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import async, {foo1} from 'async';\n        import relParent2, {foo2} from '../foo/bar';\n        import sibling, {foo3} from './foo';\n        var fs = require('fs');\n        var relParent1 = require('../foo');\n        var relParent3 = require('../');\n        var index = require('./');\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import fs from 'fs';\n        import { Input } from '-/components/Input';\n        import { Button } from '-/components/Button';\n        import { add } from './helper';",
+   "options": [
+    {
+     "groups": [
+      "builtin",
+      "external",
+      "unknown",
+      "parent",
+      "sibling",
+      "index"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import { Input } from '-/components/Input';\n        import { Button } from '-/components/Button';\n        import fs from 'fs';\n        import { add } from './helper';",
+   "options": [
+    {
+     "groups": [
+      "unknown",
+      "builtin",
+      "external",
+      "parent",
+      "sibling",
+      "index"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import fs from 'fs';\n\n        import { Input } from '-/components/Input';\n        import { Button } from '-/components/Button';\n\n        import p from '..';\n        import q from '../';\n\n        import { add } from './helper';\n\n        import i from '.';\n        import j from './';",
+   "options": [
+    {
+     "newlines-between": "always",
+     "groups": [
+      "builtin",
+      "external",
+      "unknown",
+      "parent",
+      "sibling",
+      "index"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import fs from 'fs';\n        import _ from 'lodash';\n        import { Input } from '~/components/Input';\n        import { Button } from '#/components/Button';\n        import { add } from './helper';",
+   "options": [
+    {
+     "pathGroups": [
+      {
+       "pattern": "~/**",
+       "group": "external",
+       "position": "after"
+      },
+      {
+       "pattern": "#/**",
+       "group": "external",
+       "position": "after"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import fs from 'fs';\n        import { Input } from '~/components/Input';\n        import async from 'async';\n        import { Button } from '#/components/Button';\n        import _ from 'lodash';\n        import { add } from './helper';",
+   "options": [
+    {
+     "pathGroups": [
+      {
+       "pattern": "~/**",
+       "group": "external"
+      },
+      {
+       "pattern": "#/**",
+       "group": "external"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import fs from 'fs';\n\n        import { Input } from '~/components/Input';\n\n        import { Button } from '#/components/Button';\n\n        import _ from 'lodash';\n\n        import { add } from './helper';",
+   "options": [
+    {
+     "newlines-between": "always",
+     "pathGroups": [
+      {
+       "pattern": "~/**",
+       "group": "external",
+       "position": "before"
+      },
+      {
+       "pattern": "#/**",
+       "group": "external",
+       "position": "before"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import fs from 'fs';\n\n        import _ from 'lodash';\n\n        import { Input } from '~/components/Input';\n\n        import { Button } from '!/components/Button';\n\n        import { add } from './helper';",
+   "options": [
+    {
+     "newlines-between": "always",
+     "pathGroups": [
+      {
+       "pattern": "~/**",
+       "group": "external",
+       "position": "after"
+      },
+      {
+       "pattern": "!/**",
+       "patternOptions": {
+        "nonegate": true
+       },
+       "group": "external",
+       "position": "after"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import fs from 'fs';\n\n        import { Input } from '@app/components/Input';\n\n        import { Button } from '@app2/components/Button';\n\n        import _ from 'lodash';\n\n        import { add } from './helper';",
+   "options": [
+    {
+     "newlines-between": "always",
+     "pathGroupsExcludedImportTypes": [
+      "builtin"
+     ],
+     "pathGroups": [
+      {
+       "pattern": "@app/**",
+       "group": "external",
+       "position": "before"
+      },
+      {
+       "pattern": "@app2/**",
+       "group": "external",
+       "position": "before"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import fs from 'fs';\n        import external from 'external';\n        import externalTooPlease from './make-me-external';\n\n        import sibling from './sibling';",
+   "options": [
+    {
+     "newlines-between": "always",
+     "pathGroupsExcludedImportTypes": [],
+     "pathGroups": [
+      {
+       "pattern": "./make-me-external",
+       "group": "external"
+      }
+     ],
+     "groups": [
+      [
+       "builtin",
+       "external"
+      ],
+      "internal",
+      "parent",
+      "sibling",
+      "index"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import _ from 'lodash';\n        import m from '@test-scope/some-module';\n\n        import bar from './bar';\n      ",
+   "options": [
+    {
+     "newlines-between": "always"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/resolver": "node",
+    "import/external-module-folders": [
+     "node_modules",
+     "symlinked-module"
+    ]
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var fs = require('fs');\n        var index = require('./');\n        var path = require('path');\n\n\n\n        var sibling = require('./foo');\n\n\n        var relParent1 = require('../foo');\n        var relParent3 = require('../');\n        var async = require('async');\n      ",
+   "options": [
+    {
+     "groups": [
+      [
+       "builtin",
+       "index"
+      ],
+      [
+       "sibling"
+      ],
+      [
+       "parent",
+       "external"
+      ]
+     ],
+     "newlines-between": "always"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var fs = require('fs');\n        var index = require('./');\n        var path = require('path');\n        var sibling = require('./foo');\n        var relParent1 = require('../foo');\n        var relParent3 = require('../');\n        var async = require('async');\n      ",
+   "options": [
+    {
+     "groups": [
+      [
+       "builtin",
+       "index"
+      ],
+      [
+       "sibling"
+      ],
+      [
+       "parent",
+       "external"
+      ]
+     ],
+     "newlines-between": "never"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n      var fs = require('fs');\n\n      var index = require('./');\n      var path = require('path');\n      var sibling = require('./foo');\n\n\n      var relParent1 = require('../foo');\n\n      var relParent3 = require('../');\n      var async = require('async');\n      ",
+   "options": [
+    {
+     "groups": [
+      [
+       "builtin",
+       "index"
+      ],
+      [
+       "sibling"
+      ],
+      [
+       "parent",
+       "external"
+      ]
+     ],
+     "newlines-between": "ignore"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n      var fs = require('fs');\n\n      var index = require('./');\n      var path = require('path');\n      var sibling = require('./foo');\n\n\n      var relParent1 = require('../foo');\n\n      var relParent3 = require('../');\n\n      var async = require('async');\n      ",
+   "options": [
+    {
+     "groups": [
+      [
+       "builtin",
+       "index"
+      ],
+      [
+       "sibling"
+      ],
+      [
+       "parent",
+       "external"
+      ]
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import path from 'path';\n\n        import {\n            I,\n            Want,\n            Couple,\n            Imports,\n            Here\n        } from 'bar';\n        import external from 'external'\n      ",
+   "options": [
+    {
+     "newlines-between": "always"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import path from 'path';\n        import net\n          from 'net';\n\n        import external from 'external'\n      ",
+   "options": [
+    {
+     "newlines-between": "always"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import foo\n          from '../../../../this/will/be/very/long/path/and/therefore/this/import/has/to/be/in/two/lines';\n\n        import bar\n          from './sibling';\n      ",
+   "options": [
+    {
+     "newlines-between": "always"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import path from 'path';\n\n        import 'loud-rejection';\n        import 'something-else';\n\n        import _ from 'lodash';\n      ",
+   "options": [
+    {
+     "newlines-between": "always"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import path from 'path';\n        import 'loud-rejection';\n        import 'something-else';\n        import _ from 'lodash';\n      ",
+   "options": [
+    {
+     "newlines-between": "never"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var path = require('path');\n\n        require('loud-rejection');\n        require('something-else');\n\n        var _ = require('lodash');\n      ",
+   "options": [
+    {
+     "newlines-between": "always"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var path = require('path');\n        require('loud-rejection');\n        require('something-else');\n        var _ = require('lodash');\n      ",
+   "options": [
+    {
+     "newlines-between": "never"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var some = require('asdas');\n        var config = {\n          port: 4444,\n          runner: {\n            server_path: require('runner-binary').path,\n\n            cli_args: {\n                'webdriver.chrome.driver': require('browser-binary').path\n            }\n          }\n        }\n      ",
+   "options": [
+    {
+     "newlines-between": "never"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var some = require('asdas');\n        var config = {\n          port: 4444,\n          runner: {\n            server_path: require('runner-binary').path,\n            cli_args: {\n                'webdriver.chrome.driver': require('browser-binary').path\n            }\n          }\n        }\n      ",
+   "options": [
+    {
+     "newlines-between": "always"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var fs = require('fs');\n        var path = require('path');\n\n        var util = require('util');\n\n        var async = require('async');\n\n        var relParent1 = require('../foo');\n        var relParent2 = require('../');\n\n        var relParent3 = require('../bar');\n\n        var sibling = require('./foo');\n        var sibling2 = require('./bar');\n\n        var sibling3 = require('./foobar');\n      ",
+   "options": [
+    {
+     "newlines-between": "always-and-inside-groups"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var fs = require('fs');\n        var path = require('path');\n        var util = require('util');\n\n        var async = require('async');\n\n        var relParent1 = require('../foo');\n\n        var {\n          relParent2 } = require('../');\n\n        var relParent3 = require('../bar');\n\n        var sibling = require('./foo');\n        var sibling2 = require('./bar');\n        var sibling3 = require('./foobar');\n      ",
+   "options": [
+    {
+     "newlines-between": "always-and-inside-groups",
+     "consolidateIslands": "inside-groups"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import a from 'foo';\n        import b from 'bar';\n\n        import index from './';\n      ",
+   "options": [
+    {
+     "groups": [
+      "external",
+      "index"
+     ],
+     "alphabetize": {
+      "order": "ignore"
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import c from 'Bar';\n        import b from 'bar';\n        import a from 'foo';\n\n        import index from './';\n      ",
+   "options": [
+    {
+     "groups": [
+      "external",
+      "index"
+     ],
+     "alphabetize": {
+      "order": "asc"
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import a from 'foo';\n        import b from 'bar';\n        import c from 'Bar';\n\n        import index from './';\n      ",
+   "options": [
+    {
+     "groups": [
+      "external",
+      "index"
+     ],
+     "alphabetize": {
+      "order": "desc"
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import a from \"foo\";\n        import c from \"foo/bar\";\n        import d from \"foo/barfoo\";\n        import b from \"foo-bar\";\n      ",
+   "options": [
+    {
+     "alphabetize": {
+      "order": "asc"
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import a from \"foo\";\n        import c from \"foo/foobar/bar\";\n        import d from \"foo/foobar/barfoo\";\n        import b from \"foo-bar\";\n      ",
+   "options": [
+    {
+     "alphabetize": {
+      "order": "asc"
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import b from \"foo-bar\";\n        import d from \"foo/barfoo\";\n        import c from \"foo/bar\";\n        import a from \"foo\";\n      ",
+   "options": [
+    {
+     "alphabetize": {
+      "order": "desc"
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import b from \"foo-bar\";\n        import c from \"foo,bar\";\n        import d from \"foo/barfoo\";\n        import a from \"foo\";",
+   "options": [
+    {
+     "alphabetize": {
+      "order": "desc"
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import b from 'Bar';\n        import c from 'bar';\n        import a from 'foo';\n\n        import index from './';\n      ",
+   "options": [
+    {
+     "groups": [
+      "external",
+      "index"
+     ],
+     "alphabetize": {
+      "order": "asc"
+     },
+     "newlines-between": "always"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import { hello } from './hello';\n        import { int } from './int';\n        const blah = require('./blah');\n        const { cello } = require('./cello');\n      ",
+   "options": [
+    {
+     "alphabetize": {
+      "order": "asc"
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import React from 'react';\n        import { BrowserRouter } from 'react-router-dom';\n      ",
+   "options": [
+    {
+     "alphabetize": {
+      "order": "asc"
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import { UserInputError } from 'apollo-server-express';\n\n        import { new as assertNewEmail } from '~/Assertions/Email';\n      ",
+   "options": [
+    {
+     "alphabetize": {
+      "caseInsensitive": true,
+      "order": "asc"
+     },
+     "pathGroups": [
+      {
+       "pattern": "~/*",
+       "group": "internal"
+      }
+     ],
+     "groups": [
+      "builtin",
+      "external",
+      "internal",
+      "parent",
+      "sibling",
+      "index"
+     ],
+     "newlines-between": "always"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import { ReactElement, ReactNode } from 'react';\n\n        import { util } from 'Internal/lib';\n\n        import { parent } from '../parent';\n\n        import { sibling } from './sibling';\n      ",
+   "options": [
+    {
+     "alphabetize": {
+      "caseInsensitive": true,
+      "order": "asc"
+     },
+     "pathGroups": [
+      {
+       "pattern": "Internal/**/*",
+       "group": "internal"
+      }
+     ],
+     "groups": [
+      "builtin",
+      "external",
+      "internal",
+      "parent",
+      "sibling",
+      "index"
+     ],
+     "newlines-between": "always",
+     "pathGroupsExcludedImportTypes": []
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import A from 'a';\n\n        import C from 'c';\n\n        import B from 'b';\n      ",
+   "options": [
+    {
+     "newlines-between": "always",
+     "distinctGroup": true,
+     "pathGroupsExcludedImportTypes": [],
+     "pathGroups": [
+      {
+       "pattern": "a",
+       "group": "external",
+       "position": "before"
+      },
+      {
+       "pattern": "b",
+       "group": "external",
+       "position": "after"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import A from 'a';\n        import C from 'c';\n        import B from 'b';\n      ",
+   "options": [
+    {
+     "newlines-between": "always",
+     "distinctGroup": false,
+     "pathGroupsExcludedImportTypes": [],
+     "pathGroups": [
+      {
+       "pattern": "a",
+       "group": "external",
+       "position": "before"
+      },
+      {
+       "pattern": "b",
+       "group": "external",
+       "position": "after"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import A from 'a';\n\n        import b from './b';\n        import B from './B';\n      ",
+   "options": [
+    {
+     "newlines-between": "always",
+     "distinctGroup": false,
+     "pathGroupsExcludedImportTypes": [],
+     "pathGroups": [
+      {
+       "pattern": "a",
+       "group": "external"
+      },
+      {
+       "pattern": "b",
+       "group": "internal",
+       "position": "before"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import A from \"baz\";\n        import B from \"Bar\";\n        import C from \"Foo\";\n\n        import D from \"..\";\n        import E from \"../\";\n        import F from \"../baz\";\n        import G from \"../Bar\";\n        import H from \"../Foo\";\n\n        import I from \".\";\n        import J from \"./baz\";\n        import K from \"./Bar\";\n        import L from \"./Foo\";\n      ",
+   "options": [
+    {
+     "alphabetize": {
+      "caseInsensitive": false,
+      "order": "asc"
+     },
+     "newlines-between": "always",
+     "groups": [
+      [
+       "builtin",
+       "external",
+       "internal",
+       "unknown",
+       "object",
+       "type"
+      ],
+      "parent",
+      [
+       "sibling",
+       "index"
+      ]
+     ],
+     "distinctGroup": false,
+     "pathGroupsExcludedImportTypes": [],
+     "pathGroups": [
+      {
+       "pattern": "./",
+       "group": "sibling",
+       "position": "before"
+      },
+      {
+       "pattern": ".",
+       "group": "sibling",
+       "position": "before"
+      },
+      {
+       "pattern": "..",
+       "group": "parent",
+       "position": "before"
+      },
+      {
+       "pattern": "../",
+       "group": "parent",
+       "position": "before"
+      },
+      {
+       "pattern": "[a-z]*",
+       "group": "external",
+       "position": "before"
+      },
+      {
+       "pattern": "../[a-z]*",
+       "group": "parent",
+       "position": "before"
+      },
+      {
+       "pattern": "./[a-z]*",
+       "group": "sibling",
+       "position": "before"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import B from './B';\n        import b from './b';\n      ",
+   "options": [
+    {
+     "alphabetize": {
+      "order": "asc",
+      "orderImportKind": "asc",
+      "caseInsensitive": true
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import { a, B as C, Z } from './Z';\n        const { D, n: c, Y } = require('./Z');\n        export { C, D };\n        export { A, B, C as default } from \"./Z\";\n\n        const { [\"ignore require-statements with non-identifier imports\"]: z, d } = require(\"./Z\");\n        exports = { [\"ignore exports statements with non-identifiers\"]: Z, D };\n      ",
+   "options": [
+    {
+     "named": true,
+     "alphabetize": {
+      "order": "asc",
+      "caseInsensitive": true
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const { b, A } = require('./Z');\n      ",
+   "options": [
+    {
+     "named": true,
+     "alphabetize": {
+      "order": "desc"
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import { A, B } from \"./Z\";\n        export { Z, A } from \"./Z\";\n        export { N, P } from \"./Z\";\n        const { X, Y } = require(\"./Z\");\n      ",
+   "options": [
+    {
+     "named": {
+      "require": true,
+      "import": true,
+      "export": false
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import { B, A } from \"./Z\";\n        const { D, C } = require(\"./Z\");\n        export { B, A } from \"./Z\";\n      ",
+   "options": [
+    {
+     "named": {
+      "require": false,
+      "import": false,
+      "export": false
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import { B, A, R } from \"foo\";\n        const { D, O, G } = require(\"tunes\");\n        export { B, A, Z } from \"foo\";\n      ",
+   "options": [
+    {
+     "named": {
+      "enabled": false
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import { A as A, A as B, A as C } from \"./Z\";\n        const { a, a: b, a: c } = require(\"./Z\");\n      ",
+   "options": [
+    {
+     "named": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import { A, B, C } from \"./Z\";\n        exports = { A, B, C };\n        module.exports = { a: A, b: B, c: C };\n      ",
+   "options": [
+    {
+     "named": {
+      "cjsExports": true
+     },
+     "alphabetize": {
+      "order": "asc"
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        module.exports.A = { };\n        module.exports.A.B = { };\n        module.exports.B = { };\n        exports.C = { };\n      ",
+   "options": [
+    {
+     "named": {
+      "cjsExports": true
+     },
+     "alphabetize": {
+      "order": "asc"
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        var exports = null;\n        var module = null;\n        exports = { };\n        module = { };\n        module.exports = { };\n        module.exports.U = { };\n        module.exports.N = { };\n        module.exports.C = { };\n        exports.L = { };\n        exports.E = { };\n      ",
+   "options": [
+    {
+     "named": {
+      "cjsExports": true
+     },
+     "alphabetize": {
+      "order": "asc"
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        exports[\"B\"] = { };\n        exports[\"C\"] = { };\n        exports[\"A\"] = { };\n      ",
+   "options": [
+    {
+     "named": {
+      "cjsExports": true
+     },
+     "alphabetize": {
+      "order": "asc"
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\n        var async = require('async');\n        var fs = require('fs');\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`fs` import should occur before import of `async`",
+     "line": 3,
+     "column": 18,
+     "endLine": 3,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       1,
+       71
+      ],
+      "text": "        var fs = require('fs');\n        var async = require('async');\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var async = require('async');\n        var fs = require('fs'); \n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`fs` import should occur before import of `async`",
+     "line": 3,
+     "column": 18,
+     "endLine": 3,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       1,
+       72
+      ],
+      "text": "        var fs = require('fs'); \n        var async = require('async');\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var async = require('async');\n        var fs = require('fs'); /* comment */\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`fs` import should occur before import of `async`",
+     "line": 3,
+     "column": 18,
+     "endLine": 3,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       1,
+       85
+      ],
+      "text": "        var fs = require('fs'); /* comment */\n        var async = require('async');\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        /* comment1 */  var async = require('async'); /* comment2 */\n        /* comment3 */  var fs = require('fs'); /* comment4 */\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`fs` import should occur before import of `async`",
+     "line": 3,
+     "column": 34,
+     "endLine": 3,
+     "endColumn": 47,
+     "fix": {
+      "range": [
+       1,
+       133
+      ],
+      "text": "        /* comment3 */  var fs = require('fs'); /* comment4 */\n        /* comment1 */  var async = require('async'); /* comment2 */\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        /* comment0 */  /* comment1 */  var async = require('async'); /* comment2 */\n        /* comment3 */  var fs = require('fs'); /* comment4 */\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`fs` import should occur before import of `async`",
+     "line": 3,
+     "column": 34,
+     "endLine": 3,
+     "endColumn": 47,
+     "fix": {
+      "range": [
+       1,
+       149
+      ],
+      "text": "        /* comment3 */  var fs = require('fs'); /* comment4 */\n        /* comment0 */  /* comment1 */  var async = require('async'); /* comment2 */\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "/* comment0 */  /* comment1 */  var async = require('async'); /* comment2 */\r\n/* comment3 */  var fs = require('fs'); /* comment4 */\r\n",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`fs` import should occur before import of `async`",
+     "line": 2,
+     "column": 26,
+     "endLine": 2,
+     "endColumn": 39,
+     "fix": {
+      "range": [
+       0,
+       134
+      ],
+      "text": "/* comment3 */  var fs = require('fs'); /* comment4 */\r\n/* comment0 */  /* comment1 */  var async = require('async'); /* comment2 */\r\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        /* multi-line1\n          comment1 */  var async = require('async'); /* multi-line2\n          comment2 */  var fs = require('fs'); /* multi-line3\n          comment3 */\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`fs` import should occur before import of `async`",
+     "line": 4,
+     "column": 33,
+     "endLine": 4,
+     "endColumn": 46,
+     "fix": {
+      "range": [
+       45,
+       139
+      ],
+      "text": "  var fs = require('fs'); \n  var async = require('async'); /* multi-line2\n          comment2 */"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var {b} = require('async');\n        var {a} = require('fs');\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`fs` import should occur before import of `async`",
+     "line": 3,
+     "column": 19,
+     "endLine": 3,
+     "endColumn": 32,
+     "fix": {
+      "range": [
+       1,
+       70
+      ],
+      "text": "        var {a} = require('fs');\n        var {b} = require('async');\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var async = require('async');\n        var fs =\n          require('fs');\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`fs` import should occur before import of `async`",
+     "line": 4,
+     "column": 11,
+     "endLine": 4,
+     "endColumn": 24,
+     "fix": {
+      "range": [
+       1,
+       81
+      ],
+      "text": "        var fs =\n          require('fs');\n        var async = require('async');\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var async = require('async');\n        var fs = require('fs');",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`fs` import should occur before import of `async`",
+     "line": 3,
+     "column": 18,
+     "endLine": 3,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       1,
+       70
+      ],
+      "text": "        var fs = require('fs');\n        var async = require('async');\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import async from 'async';\n        import fs from 'fs';\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`fs` import should occur before import of `async`",
+     "line": 3,
+     "column": 9,
+     "endLine": 3,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       1,
+       65
+      ],
+      "text": "        import fs from 'fs';\n        import async from 'async';\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var async = require('async');\n        import fs from 'fs';\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`fs` import should occur before import of `async`",
+     "line": 3,
+     "column": 9,
+     "endLine": 3,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       1,
+       68
+      ],
+      "text": "        import fs from 'fs';\n        var async = require('async');\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var parent = require('../parent');\n        var async = require('async');\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`async` import should occur before import of `../parent`",
+     "line": 3,
+     "column": 21,
+     "endLine": 3,
+     "endColumn": 37,
+     "fix": {
+      "range": [
+       1,
+       82
+      ],
+      "text": "        var async = require('async');\n        var parent = require('../parent');\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var sibling = require('./sibling');\n        var parent = require('../parent');\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`../parent` import should occur before import of `./sibling`",
+     "line": 3,
+     "column": 22,
+     "endLine": 3,
+     "endColumn": 42,
+     "fix": {
+      "range": [
+       1,
+       88
+      ],
+      "text": "        var parent = require('../parent');\n        var sibling = require('./sibling');\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var index = require('./');\n        var sibling = require('./sibling');\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`./sibling` import should occur before import of `./`",
+     "line": 3,
+     "column": 23,
+     "endLine": 3,
+     "endColumn": 43,
+     "fix": {
+      "range": [
+       1,
+       80
+      ],
+      "text": "        var sibling = require('./sibling');\n        var index = require('./');\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n          var sibling = require('./sibling');\n          var async = require('async');\n          var fs = require('fs');\n        ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`async` import should occur before import of `./sibling`",
+     "line": 3,
+     "column": 23,
+     "endLine": 3,
+     "endColumn": 39,
+     "fix": {
+      "range": [
+       1,
+       87
+      ],
+      "text": "          var async = require('async');\n          var sibling = require('./sibling');\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`fs` import should occur before import of `./sibling`",
+     "line": 4,
+     "column": 20,
+     "endLine": 4,
+     "endColumn": 33,
+     "fix": {
+      "range": [
+       1,
+       121
+      ],
+      "text": "          var fs = require('fs');\n          var sibling = require('./sibling');\n          var async = require('async');\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var index = require('./');\n        var fs = require('fs');\n        var path = require('path');\n        var _ = require('lodash');\n        var foo = require('foo');\n        var bar = require('bar');\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`./` import should occur after import of `bar`",
+     "line": 2,
+     "column": 21,
+     "endLine": 2,
+     "endColumn": 34,
+     "fix": {
+      "range": [
+       1,
+       207
+      ],
+      "text": "        var fs = require('fs');\n        var path = require('path');\n        var _ = require('lodash');\n        var foo = require('foo');\n        var bar = require('bar');\n        var index = require('./');\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var fs = require('fs');\n        var index = require('./');\n      ",
+   "options": [
+    {
+     "groups": [
+      "index",
+      "sibling",
+      "parent",
+      "external",
+      "builtin"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`./` import should occur before import of `fs`",
+     "line": 3,
+     "column": 21,
+     "endLine": 3,
+     "endColumn": 34,
+     "fix": {
+      "range": [
+       1,
+       68
+      ],
+      "text": "        var index = require('./');\n        var fs = require('fs');\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var foo = require('./foo').bar;\n        var fs = require('fs');\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`fs` import should occur before import of `./foo`",
+     "line": 3,
+     "column": 18,
+     "endLine": 3,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var foo = require('./foo').bar.bar.bar;\n        var fs = require('fs');\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`fs` import should occur before import of `./foo`",
+     "line": 3,
+     "column": 18,
+     "endLine": 3,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var foo = require('./foo').bar\n          .bar\n          .bar;\n        var fs = require('fs');\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`fs` import should occur before import of `./foo`",
+     "line": 5,
+     "column": 18,
+     "endLine": 5,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var foo = require('./foo');\n        var fs = require('fs').bar\n          .bar\n          .bar;\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`fs` import should occur before import of `./foo`",
+     "line": 3,
+     "column": 18,
+     "endLine": 3,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var fs = require('fs');\n        var index = require('./');\n        var sibling = require('./foo');\n        var path = require('path');\n      ",
+   "options": [
+    {
+     "groups": [
+      [
+       "builtin",
+       "index"
+      ],
+      [
+       "sibling",
+       "parent",
+       "external"
+      ]
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`path` import should occur before import of `./foo`",
+     "line": 5,
+     "column": 20,
+     "endLine": 5,
+     "endColumn": 35,
+     "fix": {
+      "range": [
+       68,
+       144
+      ],
+      "text": "        var path = require('path');\n        var sibling = require('./foo');\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var path = require('path');\n        var async = require('async');\n      ",
+   "options": [
+    {
+     "groups": [
+      "index",
+      [
+       "sibling",
+       "parent",
+       "external",
+       "internal"
+      ]
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`async` import should occur before import of `path`",
+     "line": 3,
+     "column": 21,
+     "endLine": 3,
+     "endColumn": 37,
+     "fix": {
+      "range": [
+       1,
+       75
+      ],
+      "text": "        var async = require('async');\n        var path = require('path');\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import async, {foo1} from 'async';\n        import relParent2, {foo2} from '../foo/bar';\n        var fs = require('fs');\n        var relParent1 = require('../foo');\n        var relParent3 = require('../');\n        import sibling, {foo3} from './foo';\n        var index = require('./');\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`./foo` import should occur before import of `fs`",
+     "line": 7,
+     "column": 9,
+     "endLine": 7,
+     "endColumn": 45,
+     "fix": {
+      "range": [
+       97,
+       259
+      ],
+      "text": "        import sibling, {foo3} from './foo';\n        var fs = require('fs');\n        var relParent1 = require('../foo');\n        var relParent3 = require('../');\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var fs = require('fs');\n        import async, {foo1} from 'async';\n        import relParent2, {foo2} from '../foo/bar';\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`fs` import should occur after import of `../foo/bar`",
+     "line": 2,
+     "column": 18,
+     "endLine": 2,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       1,
+       129
+      ],
+      "text": "        import async, {foo1} from 'async';\n        import relParent2, {foo2} from '../foo/bar';\n        var fs = require('fs');\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import { Button } from '-/components/Button';\n        import { add } from './helper';\n        import fs from 'fs';\n      ",
+   "options": [
+    {
+     "groups": [
+      "builtin",
+      "external",
+      "unknown",
+      "parent",
+      "sibling",
+      "index"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`fs` import should occur before import of `-/components/Button`",
+     "line": 4,
+     "column": 9,
+     "endLine": 4,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       1,
+       124
+      ],
+      "text": "        import fs from 'fs';\n        import { Button } from '-/components/Button';\n        import { add } from './helper';\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import fs from 'fs';\n        import { Button } from '-/components/Button';\n        import { LinkButton } from '-/components/Link';\n        import { add } from './helper';\n      ",
+   "options": [
+    {
+     "groups": [
+      "builtin",
+      "external",
+      "unknown",
+      "parent",
+      "sibling",
+      "index"
+     ],
+     "newlines-between": "always"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "There should be at least one empty line between import groups",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       29,
+       29
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "There should be at least one empty line between import groups",
+     "line": 4,
+     "column": 9,
+     "endLine": 4,
+     "endColumn": 56,
+     "fix": {
+      "range": [
+       139,
+       139
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var fs = require('fs');\n        var index = require('./');\n        var path = require('path');\n\n        var sibling = require('./foo');\n\n        var relParent1 = require('../foo');\n        var relParent3 = require('../');\n        var async = require('async');\n      ",
+   "options": [
+    {
+     "groups": [
+      [
+       "builtin",
+       "index"
+      ],
+      [
+       "sibling"
+      ],
+      [
+       "parent",
+       "external"
+      ]
+     ],
+     "newlines-between": "never"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "There should be no empty line between import groups",
+     "line": 4,
+     "column": 20,
+     "endLine": 4,
+     "endColumn": 35,
+     "fix": {
+      "range": [
+       104,
+       105
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "There should be no empty line between import groups",
+     "line": 6,
+     "column": 23,
+     "endLine": 6,
+     "endColumn": 39,
+     "fix": {
+      "range": [
+       145,
+       146
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var fs = require('fs'); /* comment */\n\n        var index = require('./');\n      ",
+   "options": [
+    {
+     "groups": [
+      [
+       "builtin"
+      ],
+      [
+       "index"
+      ]
+     ],
+     "newlines-between": "never"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "There should be no empty line between import groups",
+     "line": 2,
+     "column": 18,
+     "endLine": 2,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       47,
+       48
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var fs = require('fs'); /* multi-line\n        comment */\n\n        var index = require('./');\n      ",
+   "options": [
+    {
+     "groups": [
+      [
+       "builtin"
+      ],
+      [
+       "index"
+      ]
+     ],
+     "newlines-between": "never"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "There should be no empty line between import groups",
+     "line": 2,
+     "column": 18,
+     "endLine": 2,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var fs = require('fs');\n        var index = require('./');\n        var path = require('path');\n        var sibling = require('./foo');\n        var relParent1 = require('../foo');\n        var relParent3 = require('../');\n        var async = require('async');\n      ",
+   "options": [
+    {
+     "groups": [
+      [
+       "builtin",
+       "index"
+      ],
+      [
+       "sibling"
+      ],
+      [
+       "parent",
+       "external"
+      ]
+     ],
+     "newlines-between": "always"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "There should be at least one empty line between import groups",
+     "line": 4,
+     "column": 20,
+     "endLine": 4,
+     "endColumn": 35,
+     "fix": {
+      "range": [
+       103,
+       103
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "There should be at least one empty line between import groups",
+     "line": 5,
+     "column": 23,
+     "endLine": 5,
+     "endColumn": 39,
+     "fix": {
+      "range": [
+       143,
+       143
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var fs = require('fs');\n\n        var path = require('path');\n        var index = require('./');\n\n        var sibling = require('./foo');\n\n        var async = require('async');\n      ",
+   "options": [
+    {
+     "groups": [
+      [
+       "builtin",
+       "index"
+      ],
+      [
+       "sibling",
+       "parent",
+       "external"
+      ]
+     ],
+     "newlines-between": "always"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "There should be no empty line within import group",
+     "line": 2,
+     "column": 18,
+     "endLine": 2,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       33,
+       34
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "There should be no empty line within import group",
+     "line": 7,
+     "column": 23,
+     "endLine": 7,
+     "endColumn": 39,
+     "fix": {
+      "range": [
+       146,
+       147
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import path from 'path';\n        import 'loud-rejection';\n\n        import 'something-else';\n        import _ from 'lodash';\n      ",
+   "options": [
+    {
+     "newlines-between": "never",
+     "warnOnUnassignedImports": false
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "There should be no empty line between import groups",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import path from 'path';\n        import 'loud-rejection';\n\n        import 'something-else';\n        import _ from 'lodash';\n      ",
+   "options": [
+    {
+     "newlines-between": "never",
+     "warnOnUnassignedImports": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "There should be no empty line between import groups",
+     "line": 3,
+     "column": 9,
+     "endLine": 3,
+     "endColumn": 33,
+     "fix": {
+      "range": [
+       67,
+       68
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import path from 'path';\n        export const abc = 123;\n\n        import 'something-else';\n        import _ from 'lodash';\n      ",
+   "options": [
+    {
+     "newlines-between": "never"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "There should be no empty line between import groups",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import path from 'path';\n        import 'loud-rejection';\n        import 'something-else';\n        import _ from 'lodash';\n      ",
+   "options": [
+    {
+     "newlines-between": "always"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "There should be at least one empty line between import groups",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 33,
+     "fix": {
+      "range": [
+       33,
+       33
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import path from 'path'; // comment\n        import _ from 'lodash';\n      ",
+   "options": [
+    {
+     "newlines-between": "always"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "There should be at least one empty line between import groups",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 33,
+     "fix": {
+      "range": [
+       44,
+       44
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import path from 'path'; /* comment */ /* comment */\n        import _ from 'lodash';\n      ",
+   "options": [
+    {
+     "newlines-between": "always"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "There should be at least one empty line between import groups",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 33,
+     "fix": {
+      "range": [
+       61,
+       61
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import path from 'path'; /* 1\n        2 */\n        import _ from 'lodash';\n      ",
+   "options": [
+    {
+     "newlines-between": "always"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "There should be at least one empty line between import groups",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 33,
+     "fix": {
+      "range": [
+       33,
+       33
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const local = require('./local');\n\n        fn_call();\n\n        const global1 = require('global1');\n        const global2 = require('global2');\n\n        fn_call();\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`./local` import should occur after import of `global2`",
+     "line": 2,
+     "column": 23,
+     "endLine": 2,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const local = require('./local');\n        fn_call();\n        const global1 = require('global1');\n        const global2 = require('global2');\n\n        fn_call();\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`./local` import should occur after import of `global2`",
+     "line": 2,
+     "column": 23,
+     "endLine": 2,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const local1 = require('./local1');\n        const local2 = require('./local2');\n        const local3 = require('./local3');\n        const local4 = require('./local4');\n        fn_call();\n        const global1 = require('global1');\n        const global2 = require('global2');\n        const global3 = require('global3');\n        const global4 = require('global4');\n        const global5 = require('global5');\n        fn_call();\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`./local1` import should occur after import of `global5`",
+     "line": 2,
+     "column": 24,
+     "endLine": 2,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`./local2` import should occur after import of `global5`",
+     "line": 3,
+     "column": 24,
+     "endLine": 3,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`./local3` import should occur after import of `global5`",
+     "line": 4,
+     "column": 24,
+     "endLine": 4,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`./local4` import should occur after import of `global5`",
+     "line": 5,
+     "column": 24,
+     "endLine": 5,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const local = require('./local');\n        const global1 = require('global1');\n        const global2 = require('global2');\n        fn_call();\n        const global3 = require('global3');\n\n        fn_call();\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`./local` import should occur after import of `global3`",
+     "line": 2,
+     "column": 23,
+     "endLine": 2,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const local1 = require('./local1');\n        const global1 = require('global1');\n        const global2 = require('global2');\n        fn_call();\n        const local2 = require('./local2');\n        const global3 = require('global3');\n        const global4 = require('global4');\n\n        fn_call();\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`./local1` import should occur after import of `global4`",
+     "line": 2,
+     "column": 24,
+     "endLine": 2,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`./local2` import should occur after import of `global4`",
+     "line": 6,
+     "column": 24,
+     "endLine": 6,
+     "endColumn": 43,
+     "fix": {
+      "range": [
+       152,
+       284
+      ],
+      "text": "        const global3 = require('global3');\n        const global4 = require('global4');\n        const local2 = require('./local2');\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import fs from 'fs';\n        import _ from 'lodash';\n        import { add } from './helper';\n        import { Input } from '~/components/Input';\n        ",
+   "options": [
+    {
+     "pathGroups": [
+      {
+       "pattern": "~/**",
+       "group": "external",
+       "position": "after"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`~/components/Input` import should occur before import of `./helper`",
+     "line": 5,
+     "column": 9,
+     "endLine": 5,
+     "endColumn": 52,
+     "fix": {
+      "range": [
+       62,
+       154
+      ],
+      "text": "        import { Input } from '~/components/Input';\n        import { add } from './helper';\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import fs from 'fs';\n        import _ from 'lodash';\n        import { add } from './helper';\n        import { Input } from '~/components/Input';\n        import async from 'async';\n        ",
+   "options": [
+    {
+     "pathGroups": [
+      {
+       "pattern": "~/**",
+       "group": "external"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`./helper` import should occur after import of `async`",
+     "line": 4,
+     "column": 9,
+     "endLine": 4,
+     "endColumn": 40,
+     "fix": {
+      "range": [
+       62,
+       189
+      ],
+      "text": "        import { Input } from '~/components/Input';\n        import async from 'async';\n        import { add } from './helper';\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import fs from 'fs';\n        import _ from 'lodash';\n        import { add } from './helper';\n        import { Input } from '~/components/Input';\n        ",
+   "options": [
+    {
+     "pathGroups": [
+      {
+       "pattern": "~/**",
+       "group": "external",
+       "position": "before"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`~/components/Input` import should occur before import of `lodash`",
+     "line": 5,
+     "column": 9,
+     "endLine": 5,
+     "endColumn": 52,
+     "fix": {
+      "range": [
+       30,
+       154
+      ],
+      "text": "        import { Input } from '~/components/Input';\n        import _ from 'lodash';\n        import { add } from './helper';\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import fs from 'fs';\n        import { Import } from '$/components/Import';\n        import _ from 'lodash';\n        import { Output } from '~/components/Output';\n        import { Input } from '#/components/Input';\n        import { add } from './helper';\n        import { Export } from '-/components/Export';\n        ",
+   "options": [
+    {
+     "pathGroups": [
+      {
+       "pattern": "~/**",
+       "group": "external",
+       "position": "after"
+      },
+      {
+       "pattern": "#/**",
+       "group": "external",
+       "position": "after"
+      },
+      {
+       "pattern": "-/**",
+       "group": "external",
+       "position": "before"
+      },
+      {
+       "pattern": "$/**",
+       "group": "external",
+       "position": "before"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`-/components/Export` import should occur before import of `$/components/Import`",
+     "line": 8,
+     "column": 9,
+     "endLine": 8,
+     "endColumn": 54,
+     "fix": {
+      "range": [
+       30,
+       316
+      ],
+      "text": "        import { Export } from '-/components/Export';\n        import { Import } from '$/components/Import';\n        import _ from 'lodash';\n        import { Output } from '~/components/Output';\n        import { Input } from '#/components/Input';\n        import { add } from './helper';\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import fs from 'fs';\n        import { Export } from '-/components/Export';\n        import { Import } from '$/components/Import';\n        import _ from 'lodash';\n        import { Input } from '#/components/Input';\n        import { add } from './helper';\n        import { Output } from '~/components/Output';\n        ",
+   "options": [
+    {
+     "pathGroups": [
+      {
+       "pattern": "~/**",
+       "group": "external",
+       "position": "after"
+      },
+      {
+       "pattern": "#/**",
+       "group": "external",
+       "position": "after"
+      },
+      {
+       "pattern": "-/**",
+       "group": "external",
+       "position": "before"
+      },
+      {
+       "pattern": "$/**",
+       "group": "external",
+       "position": "before"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`~/components/Output` import should occur before import of `#/components/Input`",
+     "line": 8,
+     "column": 9,
+     "endLine": 8,
+     "endColumn": 54,
+     "fix": {
+      "range": [
+       170,
+       316
+      ],
+      "text": "        import { Output } from '~/components/Output';\n        import { Input } from '#/components/Input';\n        import { add } from './helper';\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import path from 'path';\n        import { namespace } from '@namespace';\n        import { a } from 'a';\n        import { b } from 'b';\n        import { c } from 'c';\n        import { d } from 'd';\n        import { e } from 'e';\n        import { f } from 'f';\n        import { g } from 'g';\n        import { h } from 'h';\n        import { i } from 'i';\n        import { j } from 'j';\n        import { k } from 'k';",
+   "options": [
+    {
+     "groups": [
+      "builtin",
+      "external",
+      "internal"
+     ],
+     "pathGroups": [
+      {
+       "pattern": "@namespace",
+       "group": "external",
+       "position": "after"
+      },
+      {
+       "pattern": "a",
+       "group": "internal",
+       "position": "before"
+      },
+      {
+       "pattern": "b",
+       "group": "internal",
+       "position": "before"
+      },
+      {
+       "pattern": "c",
+       "group": "internal",
+       "position": "before"
+      },
+      {
+       "pattern": "d",
+       "group": "internal",
+       "position": "before"
+      },
+      {
+       "pattern": "e",
+       "group": "internal",
+       "position": "before"
+      },
+      {
+       "pattern": "f",
+       "group": "internal",
+       "position": "before"
+      },
+      {
+       "pattern": "g",
+       "group": "internal",
+       "position": "before"
+      },
+      {
+       "pattern": "h",
+       "group": "internal",
+       "position": "before"
+      },
+      {
+       "pattern": "i",
+       "group": "internal",
+       "position": "before"
+      }
+     ],
+     "newlines-between": "always",
+     "pathGroupsExcludedImportTypes": [
+      "builtin"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/internal-regex": "^(a|b|c|d|e|f|g|h|i|j|k)(\\/|$)"
+   },
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "There should be at least one empty line between import groups",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 33,
+     "fix": {
+      "range": [
+       33,
+       33
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "There should be at least one empty line between import groups",
+     "line": 3,
+     "column": 9,
+     "endLine": 3,
+     "endColumn": 48,
+     "fix": {
+      "range": [
+       81,
+       81
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "There should be at least one empty line between import groups",
+     "line": 4,
+     "column": 9,
+     "endLine": 4,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       112,
+       112
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "There should be at least one empty line between import groups",
+     "line": 5,
+     "column": 9,
+     "endLine": 5,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       143,
+       143
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "There should be at least one empty line between import groups",
+     "line": 6,
+     "column": 9,
+     "endLine": 6,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       174,
+       174
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "There should be at least one empty line between import groups",
+     "line": 7,
+     "column": 9,
+     "endLine": 7,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       205,
+       205
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "There should be at least one empty line between import groups",
+     "line": 8,
+     "column": 9,
+     "endLine": 8,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       236,
+       236
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "There should be at least one empty line between import groups",
+     "line": 9,
+     "column": 9,
+     "endLine": 9,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       267,
+       267
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "There should be at least one empty line between import groups",
+     "line": 10,
+     "column": 9,
+     "endLine": 10,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       298,
+       298
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "There should be at least one empty line between import groups",
+     "line": 11,
+     "column": 9,
+     "endLine": 11,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       329,
+       329
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "There should be at least one empty line between import groups",
+     "line": 12,
+     "column": 9,
+     "endLine": 12,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       360,
+       360
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import external from 'external';\n        import a from '@namespace/a';\n        import b from '@namespace/b';\n        import { parent } from '../../parent';\n        import local from './local';\n        import './side-effect';",
+   "options": [
+    {
+     "alphabetize": {
+      "order": "asc",
+      "caseInsensitive": true
+     },
+     "groups": [
+      "type",
+      "builtin",
+      "external",
+      "internal",
+      "parent",
+      "sibling",
+      "index",
+      "object"
+     ],
+     "newlines-between": "always",
+     "pathGroups": [
+      {
+       "pattern": "@namespace",
+       "group": "external",
+       "position": "after"
+      },
+      {
+       "pattern": "@namespace/**",
+       "group": "external",
+       "position": "after"
+      }
+     ],
+     "pathGroupsExcludedImportTypes": []
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "There should be at least one empty line between import groups",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 41,
+     "fix": {
+      "range": [
+       41,
+       41
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "There should be at least one empty line between import groups",
+     "line": 4,
+     "column": 9,
+     "endLine": 4,
+     "endColumn": 38,
+     "fix": {
+      "range": [
+       117,
+       117
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "There should be at least one empty line between import groups",
+     "line": 5,
+     "column": 9,
+     "endLine": 5,
+     "endColumn": 47,
+     "fix": {
+      "range": [
+       164,
+       164
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var async = require('async');\n        fn_call();\n        var fs = require('fs');\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`fs` import should occur before import of `async`",
+     "line": 4,
+     "column": 18,
+     "endLine": 4,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const env = require('./config');\n\n        Object.keys(env);\n\n        const http = require('http');\n        const express = require('express');\n\n        http.createServer(express());\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`./config` import should occur after import of `express`",
+     "line": 2,
+     "column": 21,
+     "endLine": 2,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var async = require('async');\n        var a = require('./value.js')(a);\n        var fs = require('fs');\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`fs` import should occur before import of `async`",
+     "line": 4,
+     "column": 18,
+     "endLine": 4,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var async = require('async');\n        var fs = require('fs')(a);\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`fs` import should occur before import of `async`",
+     "line": 3,
+     "column": 18,
+     "endLine": 3,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var async = require('async')(a);\n        var fs = require('fs');\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`fs` import should occur before import of `async`",
+     "line": 3,
+     "column": 18,
+     "endLine": 3,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var async = require('async');\n        require('./aa');\n        var fs = require('fs');\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`fs` import should occur before import of `async`",
+     "line": 4,
+     "column": 18,
+     "endLine": 4,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import async from 'async';\n        fn_call();\n        import fs from 'fs';\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`fs` import should occur before import of `async`",
+     "line": 4,
+     "column": 9,
+     "endLine": 4,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import async from 'async';\n        var a = 1;\n        import fs from 'fs';\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`fs` import should occur before import of `async`",
+     "line": 4,
+     "column": 9,
+     "endLine": 4,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import async from 'async';\n        var a = require('./value.js')(a);\n        import fs from 'fs';\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`fs` import should occur before import of `async`",
+     "line": 4,
+     "column": 9,
+     "endLine": 4,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import async from 'async';\n        import './aa';\n        import fs from 'fs';\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`fs` import should occur before import of `async`",
+     "line": 4,
+     "column": 9,
+     "endLine": 4,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import b from 'bar';\n        import c from 'Bar';\n        import a from 'foo';\n\n        import index from './';\n      ",
+   "options": [
+    {
+     "groups": [
+      "external",
+      "index"
+     ],
+     "alphabetize": {
+      "order": "asc"
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`Bar` import should occur before import of `bar`",
+     "line": 3,
+     "column": 9,
+     "endLine": 3,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       1,
+       59
+      ],
+      "text": "        import c from 'Bar';\n        import b from 'bar';\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import a from 'foo';\n        import c from 'Bar';\n        import b from 'bar';\n\n        import index from './';\n      ",
+   "options": [
+    {
+     "groups": [
+      "external",
+      "index"
+     ],
+     "alphabetize": {
+      "order": "desc"
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`bar` import should occur before import of `Bar`",
+     "line": 4,
+     "column": 9,
+     "endLine": 4,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       30,
+       88
+      ],
+      "text": "        import b from 'bar';\n        import c from 'Bar';\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import a from \"foo\";\n        import b from \"foo-bar\";\n        import c from \"foo/bar\";\n        import d from \"foo/barfoo\";\n      ",
+   "options": [
+    {
+     "alphabetize": {
+      "order": "asc"
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`foo-bar` import should occur after import of `foo/barfoo`",
+     "line": 3,
+     "column": 9,
+     "endLine": 3,
+     "endColumn": 33,
+     "fix": {
+      "range": [
+       30,
+       132
+      ],
+      "text": "        import c from \"foo/bar\";\n        import d from \"foo/barfoo\";\n        import b from \"foo-bar\";\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import b from 'foo';\n        import a from 'Bar';\n\n        import index from './';\n      ",
+   "options": [
+    {
+     "groups": [
+      "external",
+      "index"
+     ],
+     "alphabetize": {
+      "order": "asc",
+      "caseInsensitive": true
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`Bar` import should occur before import of `foo`",
+     "line": 3,
+     "column": 9,
+     "endLine": 3,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       1,
+       59
+      ],
+      "text": "        import a from 'Bar';\n        import b from 'foo';\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import a from 'Bar';\n        import b from 'foo';\n\n        import index from './';\n      ",
+   "options": [
+    {
+     "groups": [
+      "external",
+      "index"
+     ],
+     "alphabetize": {
+      "order": "desc",
+      "caseInsensitive": true
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`foo` import should occur before import of `Bar`",
+     "line": 3,
+     "column": 9,
+     "endLine": 3,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       1,
+       59
+      ],
+      "text": "        import b from 'foo';\n        import a from 'Bar';\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const b = require('./b').get();\n        const a = require('./a');\n      ",
+   "options": [
+    {
+     "alphabetize": {
+      "order": "asc"
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`./a` import should occur before import of `./b`",
+     "line": 3,
+     "column": 19,
+     "endLine": 3,
+     "endColumn": 33,
+     "fix": {
+      "range": [
+       1,
+       75
+      ],
+      "text": "        const a = require('./a');\n        const b = require('./b').get();\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import a from '../a';\n        import p from '..';\n      ",
+   "options": [
+    {
+     "groups": [
+      "external",
+      "index"
+     ],
+     "alphabetize": {
+      "order": "asc"
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`..` import should occur before import of `../a`",
+     "line": 3,
+     "column": 9,
+     "endLine": 3,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       1,
+       59
+      ],
+      "text": "        import p from '..';\n        import a from '../a';\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import A from 'a';\n        import C from './c';\n      ",
+   "options": [
+    {
+     "newlines-between": "always",
+     "distinctGroup": false,
+     "pathGroupsExcludedImportTypes": []
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "There should be at least one empty line between import groups",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 27,
+     "fix": {
+      "range": [
+       27,
+       27
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import A from 'a';\n\n        import C from 'c';\n      ",
+   "options": [
+    {
+     "newlines-between": "always",
+     "distinctGroup": false,
+     "pathGroupsExcludedImportTypes": [],
+     "pathGroups": [
+      {
+       "pattern": "a",
+       "group": "external",
+       "position": "before"
+      },
+      {
+       "pattern": "c",
+       "group": "external",
+       "position": "after"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "There should be no empty line within import group",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 27,
+     "fix": {
+      "range": [
+       28,
+       29
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var { B, A: R } = require(\"./Z\");\n        import { O as G, D } from \"./Z\";\n        import { K, L, J } from \"./Z\";\n        export { Z, X, Y } from \"./Z\";\n      ",
+   "options": [
+    {
+     "named": true,
+     "alphabetize": {
+      "order": "asc"
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`A` import should occur before import of `B`",
+     "line": 2,
+     "column": 18,
+     "endLine": 2,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       14,
+       23
+      ],
+      "text": " A: R, B "
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`D` import should occur before import of `O`",
+     "line": 3,
+     "column": 26,
+     "endLine": 3,
+     "endColumn": 27,
+     "fix": {
+      "range": [
+       59,
+       70
+      ],
+      "text": " D, O as G "
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`J` import should occur before import of `K`",
+     "line": 4,
+     "column": 24,
+     "endLine": 4,
+     "endColumn": 25,
+     "fix": {
+      "range": [
+       100,
+       109
+      ],
+      "text": " J, K, L "
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`Z` export should occur after export of `Y`",
+     "line": 5,
+     "column": 18,
+     "endLine": 5,
+     "endColumn": 19,
+     "fix": {
+      "range": [
+       139,
+       148
+      ],
+      "text": " X, Y, Z "
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import { D, C } from \"./Z\";\n        var { B, A } = require(\"./Z\");\n        export { B, A };\n      ",
+   "options": [
+    {
+     "named": {
+      "require": false,
+      "import": true,
+      "export": true
+     },
+     "alphabetize": {
+      "order": "asc"
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`C` import should occur before import of `D`",
+     "line": 2,
+     "column": 21,
+     "endLine": 2,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       17,
+       23
+      ],
+      "text": " C, D "
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`A` export should occur before export of `B`",
+     "line": 4,
+     "column": 21,
+     "endLine": 4,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       92,
+       98
+      ],
+      "text": " A, B "
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import { A as B, A as C, A } from \"./Z\";\n        export { A, A as D, A as B, A as C } from \"./Z\";\n        const { a: b, a: c, a } = require(\"./Z\");\n      ",
+   "options": [
+    {
+     "named": true,
+     "alphabetize": {
+      "order": "asc"
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`A` import should occur before import of `A as B`",
+     "line": 2,
+     "column": 34,
+     "endLine": 2,
+     "endColumn": 35,
+     "fix": {
+      "range": [
+       17,
+       36
+      ],
+      "text": " A, A as B, A as C "
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`A as D` export should occur after export of `A as C`",
+     "line": 3,
+     "column": 21,
+     "endLine": 3,
+     "endColumn": 27,
+     "fix": {
+      "range": [
+       69,
+       93
+      ],
+      "text": " A as B, A as C, A as D "
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`a` import should occur before import of `a as b`",
+     "line": 4,
+     "column": 29,
+     "endLine": 4,
+     "endColumn": 30,
+     "fix": {
+      "range": [
+       122,
+       137
+      ],
+      "text": " a, a: b, a: c "
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import { A, B, C } from \"./Z\";\n        exports = { B, C, A };\n        module.exports = { c: C, a: A, b: B };\n      ",
+   "options": [
+    {
+     "named": {
+      "cjsExports": true
+     },
+     "alphabetize": {
+      "order": "asc"
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`A` export should occur before export of `B`",
+     "line": 3,
+     "column": 27,
+     "endLine": 3,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       59,
+       68
+      ],
+      "text": " A, B, C "
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`c` export should occur after export of `b`",
+     "line": 4,
+     "column": 28,
+     "endLine": 4,
+     "endColumn": 32,
+     "fix": {
+      "range": [
+       97,
+       115
+      ],
+      "text": " a: A, b: B, c: C "
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        exports.B = { };\n        module.exports.A = { };\n        module.exports.C = { };\n      ",
+   "options": [
+    {
+     "named": {
+      "cjsExports": true
+     },
+     "alphabetize": {
+      "order": "asc"
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`A` export should occur before export of `B`",
+     "line": 3,
+     "column": 9,
+     "endLine": 3,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       1,
+       58
+      ],
+      "text": "        module.exports.A = { };\n        exports.B = { };\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        exports.A.C = { };\n        module.exports.A.A = { };\n        exports.A.B = { };\n      ",
+   "options": [
+    {
+     "named": {
+      "cjsExports": true
+     },
+     "alphabetize": {
+      "order": "asc"
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`A.C` export should occur after export of `A.B`",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 26,
+     "fix": {
+      "range": [
+       1,
+       89
+      ],
+      "text": "        module.exports.A.A = { };\n        exports.A.B = { };\n        exports.A.C = { };\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        const {\n          F: O,\n          O: B,\n          /* Hello World */\n          A: R\n        } = require(\"./Z\");\n        import {\n          Y,\n          X,\n        } from \"./Z\";\n        export {\n          Z, A,\n          B\n        } from \"./Z\";\n        module.exports = {\n          a: A, o: O,\n          b: B\n        };\n      ",
+   "options": [
+    {
+     "named": {
+      "enabled": true
+     },
+     "alphabetize": {
+      "order": "asc"
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`A` import should occur before import of `F`",
+     "line": 6,
+     "column": 11,
+     "endLine": 6,
+     "endColumn": 15,
+     "fix": {
+      "range": [
+       16,
+       100
+      ],
+      "text": "\n          /* Hello World */\n          A: R,\n          F: O,\n          O: B\n        "
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`X` import should occur before import of `Y`",
+     "line": 10,
+     "column": 11,
+     "endLine": 10,
+     "endColumn": 12,
+     "fix": {
+      "range": [
+       136,
+       161
+      ],
+      "text": "\n          X,\n          Y"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`Z` export should occur after export of `B`",
+     "line": 13,
+     "column": 11,
+     "endLine": 13,
+     "endColumn": 12,
+     "fix": {
+      "range": [
+       201,
+       238
+      ],
+      "text": " A,\n          B,\n          Z\n        "
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`b` export should occur before export of `o`",
+     "line": 18,
+     "column": 11,
+     "endLine": 18,
+     "endColumn": 15,
+     "fix": {
+      "range": [
+       294,
+       324
+      ],
+      "text": "\n          b: B, o: O\n        "
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n          const { cello } = require('./cello');\n          import { int } from './int';\n          const blah = require('./blah');\n          import { hello } from './hello';\n        ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`./int` import should occur before import of `./cello`",
+     "line": 3,
+     "column": 11,
+     "endLine": 3,
+     "endColumn": 39,
+     "fix": {
+      "range": [
+       1,
+       88
+      ],
+      "text": "          import { int } from './int';\n          const { cello } = require('./cello');\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`./hello` import should occur before import of `./cello`",
+     "line": 5,
+     "column": 11,
+     "endLine": 5,
+     "endColumn": 43,
+     "fix": {
+      "range": [
+       1,
+       173
+      ],
+      "text": "          import { hello } from './hello';\n          const { cello } = require('./cello');\n          import { int } from './int';\n          const blah = require('./blah');\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var fs = require('fs');\n        var path = require('path');\n        var { util1, util2, util3 } = require('util');\n        var async = require('async');\n        var relParent1 = require('../foo');\n        var {\n          relParent21,\n          relParent22,\n          relParent23,\n          relParent24,\n        } = require('../');\n        var relParent3 = require('../bar');\n        var { sibling1,\n          sibling2, sibling3 } = require('./foo');\n        var sibling2 = require('./bar');\n        var sibling3 = require('./foobar');\n      ",
+   "options": [
+    {
+     "newlines-between": "always-and-inside-groups",
+     "consolidateIslands": "inside-groups"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "There should be at least one empty line between import groups",
+     "line": 4,
+     "column": 39,
+     "endLine": 4,
+     "endColumn": 54,
+     "fix": {
+      "range": [
+       123,
+       123
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "There should be at least one empty line between import groups",
+     "line": 5,
+     "column": 21,
+     "endLine": 5,
+     "endColumn": 37,
+     "fix": {
+      "range": [
+       161,
+       161
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "There should be at least one empty line between this import and the multi-line import that follows it",
+     "line": 6,
+     "column": 26,
+     "endLine": 6,
+     "endColumn": 43,
+     "fix": {
+      "range": [
+       205,
+       205
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "There should be at least one empty line between this multi-line import and the import that follows it",
+     "line": 12,
+     "column": 13,
+     "endLine": 12,
+     "endColumn": 27,
+     "fix": {
+      "range": [
+       339,
+       339
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "There should be at least one empty line between import groups",
+     "line": 13,
+     "column": 26,
+     "endLine": 13,
+     "endColumn": 43,
+     "fix": {
+      "range": [
+       383,
+       383
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "There should be at least one empty line between this multi-line import and the import that follows it",
+     "line": 15,
+     "column": 34,
+     "endLine": 15,
+     "endColumn": 50,
+     "fix": {
+      "range": [
+       458,
+       458
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        var fs = require('fs');\n\n        var path = require('path');\n\n        var { util1, util2, util3 } = require('util');\n\n        var async = require('async');\n\n        var relParent1 = require('../foo');\n\n        var {\n          relParent21,\n          relParent22,\n          relParent23,\n          relParent24,\n        } = require('../');\n\n        var relParent3 = require('../bar');\n\n        var { sibling1,\n          sibling2, sibling3 } = require('./foo');\n\n        var sibling2 = require('./bar');\n\n        var sibling3 = require('./foobar');\n      ",
+   "options": [
+    {
+     "newlines-between": "always-and-inside-groups",
+     "consolidateIslands": "inside-groups"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "There should be no empty lines between this single-line import and the single-line import that follows it",
+     "line": 2,
+     "column": 18,
+     "endLine": 2,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       33,
+       34
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "There should be no empty lines between this single-line import and the single-line import that follows it",
+     "line": 4,
+     "column": 20,
+     "endLine": 4,
+     "endColumn": 35,
+     "fix": {
+      "range": [
+       70,
+       71
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "There should be no empty lines between this single-line import and the single-line import that follows it",
+     "line": 24,
+     "column": 24,
+     "endLine": 24,
+     "endColumn": 40,
+     "fix": {
+      "range": [
+       508,
+       509
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "\n              import { useLazyQuery, useQuery } from \"@apollo/client\";\n              import { useEffect } from \"react\";\n            ",
+   "options": [
+    {
+     "groups": [
+      "builtin",
+      "external",
+      "internal",
+      "parent",
+      "sibling",
+      "index",
+      "object",
+      "type"
+     ],
+     "pathGroups": [
+      {
+       "pattern": "react",
+       "group": "external",
+       "position": "before"
+      }
+     ],
+     "newlines-between": "always",
+     "alphabetize": {
+      "order": "asc",
+      "caseInsensitive": true
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import express from 'express';\n                import log4js from 'log4js';\n                import chpro from 'node:child_process';\n                // import fsp from 'node:fs/promises';\n              ",
+   "options": [
+    {
+     "groups": [
+      [
+       "builtin",
+       "external",
+       "internal",
+       "parent",
+       "sibling",
+       "index",
+       "object",
+       "type"
+      ]
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\n              import './local1';\n              import global from 'global1';\n              import local from './local2';\n              import 'global2';\n            ",
+   "options": [
+    {
+     "warnOnUnassignedImports": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`global1` import should occur before import of `./local1`",
+     "line": 3,
+     "column": 15,
+     "endLine": 3,
+     "endColumn": 44,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`global2` import should occur before import of `./local1`",
+     "line": 5,
+     "column": 15,
+     "endLine": 5,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              import local from './local';\n\n              import 'global1';\n\n              import global2 from 'global2';\n              import global3 from 'global3';\n            ",
+   "options": [
+    {
+     "warnOnUnassignedImports": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`./local` import should occur after import of `global3`",
+     "line": 2,
+     "column": 15,
+     "endLine": 2,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                import express from 'express';\n                import log4js from 'log4js';\n                import chpro from 'node:child_process';\n                // import fsp from 'node:fs/promises';\n              ",
+   "options": [
+    {
+     "groups": [
+      "builtin",
+      "external",
+      "internal",
+      "parent",
+      "sibling",
+      "index",
+      "object",
+      "type"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`node:child_process` import should occur before import of `express`",
+     "line": 4,
+     "column": 17,
+     "endLine": 4,
+     "endColumn": 56,
+     "fix": {
+      "range": [
+       1,
+       149
+      ],
+      "text": "                import chpro from 'node:child_process';\n                import express from 'express';\n                import log4js from 'log4js';\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "\n              import { useLazyQuery, useQuery } from \"@apollo/client\";\n              import { useEffect } from \"react\";\n            ",
+   "options": [
+    {
+     "groups": [
+      "builtin",
+      "external",
+      "internal",
+      "parent",
+      "sibling",
+      "index",
+      "object",
+      "type"
+     ],
+     "pathGroups": [
+      {
+       "pattern": "react",
+       "group": "external",
+       "position": "before"
+      }
+     ],
+     "newlines-between": "always",
+     "alphabetize": {
+      "order": "asc",
+      "caseInsensitive": true
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import express from 'express';\n                import log4js from 'log4js';\n                import chpro from 'node:child_process';\n                // import fsp from 'node:fs/promises';\n              ",
+   "options": [
+    {
+     "groups": [
+      [
+       "builtin",
+       "external",
+       "internal",
+       "parent",
+       "sibling",
+       "index",
+       "object",
+       "type"
+      ]
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\n              import './local1';\n              import global from 'global1';\n              import local from './local2';\n              import 'global2';\n            ",
+   "options": [
+    {
+     "warnOnUnassignedImports": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`global1` import should occur before import of `./local1`",
+     "line": 3,
+     "column": 15,
+     "endLine": 3,
+     "endColumn": 44,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`global2` import should occur before import of `./local1`",
+     "line": 5,
+     "column": 15,
+     "endLine": 5,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              import local from './local';\n\n              import 'global1';\n\n              import global2 from 'global2';\n              import global3 from 'global3';\n            ",
+   "options": [
+    {
+     "warnOnUnassignedImports": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`./local` import should occur after import of `global3`",
+     "line": 2,
+     "column": 15,
+     "endLine": 2,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                import express from 'express';\n                import log4js from 'log4js';\n                import chpro from 'node:child_process';\n                // import fsp from 'node:fs/promises';\n              ",
+   "options": [
+    {
+     "groups": [
+      "builtin",
+      "external",
+      "internal",
+      "parent",
+      "sibling",
+      "index",
+      "object",
+      "type"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/order",
+     "fatal": false,
+     "message": "`node:child_process` import should occur before import of `express`",
+     "line": 4,
+     "column": 17,
+     "endLine": 4,
+     "endColumn": 56,
+     "fix": {
+      "range": [
+       1,
+       149
+      ],
+      "text": "                import chpro from 'node:child_process';\n                import express from 'express';\n                import log4js from 'log4js';\n"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

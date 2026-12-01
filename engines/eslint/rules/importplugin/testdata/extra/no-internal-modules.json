@@ -1,0 +1,246 @@
+{
+ "rule": "import/no-internal-modules",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import a from './port-cases/p/amb/named'",
+   "options": [
+    {
+     "allow": [
+      "**/port-cases/p/amb/*"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import a from './port-cases/p/amb/named'",
+   "options": [
+    {
+     "allow": [
+      "./port-cases/{p,q}/amb/named"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-internal-modules",
+     "fatal": false,
+     "message": "Reaching to \"./port-cases/p/amb/named\" is not allowed.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "import a from 'lodash/fp'",
+   "options": [
+    {
+     "allow": [
+      "lodash/*"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import a from './port-cases/p/amb/named'",
+   "options": [
+    {
+     "forbid": [
+      "#comment"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "error": "re.test is not a function",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import a from './port-cases/p/amb/named'",
+   "options": [
+    {
+     "allow": [
+      "#comment"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "error": "re.test is not a function",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import a from './port-cases/p/amb/named'",
+   "options": [
+    {
+     "allow": [
+      "port-cases/p/amb"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-internal-modules",
+     "fatal": false,
+     "message": "Reaching to \"./port-cases/p/amb/named\" is not allowed.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import a from './port-cases/p/amb/named'",
+   "options": [
+    {
+     "forbid": [
+      "port-cases/p/**"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-internal-modules",
+     "fatal": false,
+     "message": "Reaching to \"./port-cases/p/amb/named\" is not allowed.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import a from './port-cases/p/amb/named'",
+   "options": [
+    {
+     "forbid": [
+      "port-cases/*/amb/{named,other}"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-internal-modules",
+     "fatal": false,
+     "message": "Reaching to \"./port-cases/p/amb/named\" is not allowed.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import a from './port-cases/p/amb/named'",
+   "options": [
+    {
+     "forbid": [
+      "!**/nothing"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-internal-modules",
+     "fatal": false,
+     "message": "Reaching to \"./port-cases/p/amb/named\" is not allowed.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import a from './port-cases/p/amb/named'",
+   "options": [
+    {
+     "forbid": [
+      "*(port-cases)/p/amb/+(named)"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-internal-modules",
+     "fatal": false,
+     "message": "Reaching to \"./port-cases/p/amb/named\" is not allowed.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import a from './port-cases/p/amb/named'",
+   "options": [
+    {
+     "forbid": [
+      "port-cases/[a-p]/amb/nam?d"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-internal-modules",
+     "fatal": false,
+     "message": "Reaching to \"./port-cases/p/amb/named\" is not allowed.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+[
+	{
+		"file": "use-baseline.json",
+		"code": "@media (color-gamut: srgb) { a { color: red; } }",
+		"reason": "skyfire's csstree leaves the prelude of @media Raw, where CSSTree builds MediaQueryList, MediaQuery, Condition and Feature nodes; the rule's selector Atrule[name=media] > AtrulePrelude > MediaQueryList > MediaQuery > Condition matches no node, so the port does not report media conditions"
+	},
+	{
+		"file": "use-baseline.json",
+		"code": "@media (device-posture: folded) { a { color: red; } }",
+		"reason": "skyfire's csstree leaves the prelude of @media Raw, where CSSTree builds MediaQueryList, MediaQuery, Condition and Feature nodes; the rule's selector Atrule[name=media] > AtrulePrelude > MediaQueryList > MediaQuery > Condition matches no node, so the port does not report media conditions"
+	},
+	{
+		"file": "use-baseline.json",
+		"code": "@media (height: 600px) and (color-gamut: srgb) and (device-posture: folded) { a { color: red; } }",
+		"reason": "skyfire's csstree leaves the prelude of @media Raw, where CSSTree builds MediaQueryList, MediaQuery, Condition and Feature nodes; the rule's selector Atrule[name=media] > AtrulePrelude > MediaQueryList > MediaQuery > Condition matches no node, so the port does not report media conditions"
+	},
+	{
+		"file": "use-baseline.json",
+		"code": "@media (foo) and (color-gamut: srgb) { a { color: red; } }",
+		"reason": "skyfire's csstree leaves the prelude of @media Raw, where CSSTree builds MediaQueryList, MediaQuery, Condition and Feature nodes; the rule's selector Atrule[name=media] > AtrulePrelude > MediaQueryList > MediaQuery > Condition matches no node, so the port does not report media conditions"
+	},
+	{
+		"file": "use-baseline.json",
+		"code": "@media screen and (color-gamut: srgb) { a { color: red; } }",
+		"reason": "skyfire's csstree leaves the prelude of @media Raw, where CSSTree builds MediaQueryList, MediaQuery, Condition and Feature nodes; the rule's selector Atrule[name=media] > AtrulePrelude > MediaQueryList > MediaQuery > Condition matches no node, so the port does not report media conditions"
+	},
+	{
+		"file": "prefer-logical-properties.json",
+		"code": "@media (min-width: 50vw) { a { color: red; } }",
+		"reason": "skyfire's csstree leaves the prelude of @media Raw, where CSSTree builds a Feature node whose value is a Dimension node; the port does not see the units of media queries"
+	},
+	{
+		"file": "prefer-logical-properties.json",
+		"code": "@container (min-width: 50vh) { a { color: red; } }",
+		"reason": "skyfire's csstree leaves the prelude of @container Raw, where CSSTree builds a Condition with a Feature node whose value is a Dimension node; the port does not see the units of container queries"
+	},
+	{
+		"file": "no-invalid-at-rules.json",
+		"code": "@media dark (&:is(.dark *)) { a { color: red; } }",
+		"reason": "skyfire's csstree leaves the prelude of @media Raw, where CSSTree builds MediaQuery nodes; the match fails as upstream's does, but the location of a mismatch comes from the Raw text (the mismatched token) instead of the node CSSTree builds for it (here a GeneralEnclosed node)"
+	},
+	{
+		"file": "no-invalid-at-rules.json",
+		"code": "@media (min-width: 600px) and foo bar { a { color: red; } }",
+		"reason": "skyfire's csstree leaves the prelude of @media Raw, where CSSTree builds MediaQuery and Feature nodes; the prelude text of the message is the Raw text, where upstream's is the text CSSTree generates from its nodes, which has no space after the colon of a feature"
+	}
+]

@@ -1,0 +1,58 @@
+{
+ "rule": "jest/prefer-called-with",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "expect(a)['not'].toBeCalled();",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "expect(a).resolves.not.toHaveBeenCalled();",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "expect(a)['toHaveBeenCalled']();",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-called-with",
+     "fatal": false,
+     "message": "Prefer toHaveBeenCalledWith(/* expected args */)",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "expect(a).resolves.toBeCalled();",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-called-with",
+     "fatal": false,
+     "message": "Prefer toBeCalledWith(/* expected args */)",
+     "line": 1,
+     "column": 20,
+     "endLine": 1,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

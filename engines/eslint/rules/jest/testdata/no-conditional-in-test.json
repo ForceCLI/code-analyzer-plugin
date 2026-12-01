@@ -1,0 +1,1532 @@
+{
+ "rule": "jest/no-conditional-in-test",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "const x = y ? 1 : 0",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const foo = function (bar) {\n  return foo ? bar : null;\n};\n\nit('foo', () => {\n  foo();\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const foo = function (bar) {\n  return foo ? bar : null;\n};\n\nit.each()('foo', function () {\n  foo();\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "fit.concurrent('foo', () => {\n  switch('bar') {}\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "it('foo', () => {\n  expect(bar ? foo : baz).toBe(boo);\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 2,
+     "column": 10,
+     "endLine": 2,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('foo', function () {\n  const foo = function (bar) {\n    return foo ? bar : null;\n  };\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 3,
+     "column": 12,
+     "endLine": 3,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('foo', () => {\n  const foo = bar ? foo : baz;\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 2,
+     "column": 15,
+     "endLine": 2,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('foo', () => {\n  const foo = bar ? foo : baz;\n})\nconst foo = bar ? foo : baz;",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 2,
+     "column": 15,
+     "endLine": 2,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('foo', () => {\n  const foo = bar ? foo : baz;\n  const anotherFoo = anotherBar ? anotherFoo : anotherBaz;\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 2,
+     "column": 15,
+     "endLine": 2,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 3,
+     "column": 22,
+     "endLine": 3,
+     "endColumn": 58,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "it('foo', () => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "switch (true) {\n  case true: {}\n}",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('foo', () => {});\nfunction myTest() {\n  switch ('bar') {\n  }\n}",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo('bar', () => {\n  switch(baz) {}\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('foo', () => {\n  switch('bar') {}\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe.skip('foo', () => {\n  switch('bar') {}\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe.skip.each()('foo', () => {\n  switch('bar') {}\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "xdescribe('foo', () => {\n  switch('bar') {}\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "fdescribe('foo', () => {\n  switch('bar') {}\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('foo', () => {\n  switch('bar') {}\n})\nswitch('bar') {}",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('foo', () => {\n  afterEach(() => {\n    switch('bar') {}\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const values = something.map(thing => {\n  switch (thing.isFoo) {\n    case true:\n      return thing.foo;\n    default:\n      return thing.bar;\n  }\n});\n\nit('valid', () => {\n  expect(values).toStrictEqual(['foo']);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('valid', () => {\n  const values = something.map(thing => {\n    switch (thing.isFoo) {\n      case true:\n        return thing.foo;\n      default:\n        return thing.bar;\n    }\n  });\n  it('still valid', () => {\n    expect(values).toStrictEqual(['foo']);\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "it('is invalid', () => {\n  const values = something.map(thing => {\n    switch (thing.isFoo) {\n      case true:\n        return thing.foo;\n      default:\n        return thing.bar;\n    }\n  });\n\n  expect(values).toStrictEqual(['foo']);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 3,
+     "column": 5,
+     "endLine": 8,
+     "endColumn": 6,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('foo', () => {\n  switch (true) {\n    case true: {}\n  }\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 2,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('foo', () => {\n  switch('bar') {}\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it.skip('foo', () => {\n  switch('bar') {}\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it.only('foo', () => {\n  switch('bar') {}\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "xit('foo', () => {\n  switch('bar') {}\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "fit('foo', () => {\n  switch('bar') {}\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('foo', () => {\n  switch('bar') {}\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test.skip('foo', () => {\n  switch('bar') {}\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test.only('foo', () => {\n  switch('bar') {}\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "xtest('foo', () => {\n  switch('bar') {}\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "xtest('foo', function () {\n  switch('bar') {}\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('foo', () => {\n  it('bar', () => {\n\n    switch('bar') {}\n  })\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 4,
+     "column": 5,
+     "endLine": 4,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('foo', () => {\n  it('bar', () => {\n    switch('bar') {}\n  })\n  it('baz', () => {\n    switch('qux') {}\n    switch('quux') {}\n  })\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 3,
+     "column": 5,
+     "endLine": 3,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 6,
+     "column": 5,
+     "endLine": 6,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 7,
+     "column": 5,
+     "endLine": 7,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('foo', () => {\n  callExpression()\n  switch ('bar') {}\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('valid', () => {\n  describe('still valid', () => {\n    it('is not valid', () => {\n      const values = something.map((thing) => {\n        switch (thing.isFoo) {\n          case true:\n            return thing.foo;\n          default:\n            return thing.bar;\n        }\n      });\n\n      switch('invalid') {\n        case true:\n          expect(values).toStrictEqual(['foo']);\n      }\n    });\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 5,
+     "column": 9,
+     "endLine": 10,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 13,
+     "column": 7,
+     "endLine": 16,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "if (foo) {}",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('foo', () => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it(\"foo\", function () {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('foo', () => {}); function myTest() { if ('bar') {} }",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo('bar', () => {\n  if (baz) {}\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('foo', () => {\n  if ('bar') {}\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe.skip('foo', () => {\n  if ('bar') {}\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "xdescribe('foo', () => {\n  if ('bar') {}\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "fdescribe('foo', () => {\n  if ('bar') {}\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('foo', () => {\n  if ('bar') {}\n})\nif ('baz') {}",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('foo', () => {\n  afterEach(() => {\n    if ('bar') {}\n  });\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe.each``('foo', () => {\n  afterEach(() => {\n    if ('bar') {}\n  });\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('foo', () => {\n  beforeEach(() => {\n    if ('bar') {}\n  });\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const foo = bar ? foo : baz;",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const values = something.map((thing) => {\n  if (thing.isFoo) {\n    return thing.foo\n  } else {\n    return thing.bar;\n  }\n});\n\ndescribe('valid', () => {\n  it('still valid', () => {\n    expect(values).toStrictEqual(['foo']);\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('valid', () => {\n  const values = something.map((thing) => {\n    if (thing.isFoo) {\n      return thing.foo\n    } else {\n      return thing.bar;\n    }\n  });\n\n  describe('still valid', () => {\n    it('really still valid', () => {\n      expect(values).toStrictEqual(['foo']);\n    });\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "fit.concurrent('foo', () => {\n  if ('bar') {}\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "it('foo', () => {\n  const foo = function(bar) {\n    if (bar) {\n      return 1;\n    } else {\n      return 2;\n    }\n  };\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 3,
+     "column": 5,
+     "endLine": 7,
+     "endColumn": 6,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('foo', () => {\n  function foo(bar) {\n    if (bar) {\n      return 1;\n    } else {\n      return 2;\n    }\n  };\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 3,
+     "column": 5,
+     "endLine": 7,
+     "endColumn": 6,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('foo', () => {\n  if ('bar') {}\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it.skip('foo', () => {\n  if ('bar') {}\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it.skip('foo', function () {\n  if ('bar') {}\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it.only('foo', () => {\n  if ('bar') {}\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "xit('foo', () => {\n  if ('bar') {}\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "fit('foo', () => {\n  if ('bar') {}\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('foo', () => {\n  if ('bar') {}\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test.skip('foo', () => {\n  if ('bar') {}\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test.only('foo', () => {\n  if ('bar') {}\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "xtest('foo', () => {\n  if ('bar') {}\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('foo', () => {\n  it('bar', () => {\n    if ('bar') {}\n  })\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 3,
+     "column": 5,
+     "endLine": 3,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('foo', () => {\n  it('bar', () => {\n    if ('bar') {}\n  })\n  it('baz', () => {\n    if ('qux') {}\n    if ('quux') {}\n  })\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 3,
+     "column": 5,
+     "endLine": 3,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 6,
+     "column": 5,
+     "endLine": 6,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 7,
+     "column": 5,
+     "endLine": 7,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('foo', () => {\n  callExpression()\n  if ('bar') {}\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it.each``('foo', () => {\n  callExpression()\n  if ('bar') {}\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it.each()('foo', () => {\n  callExpression()\n  if ('bar') {}\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it.only.each``('foo', () => {\n  callExpression()\n  if ('bar') {}\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it.only.each()('foo', () => {\n  callExpression()\n  if ('bar') {}\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('valid', () => {\n  describe('still valid', () => {\n    it('is invalid', () => {\n      const values = something.map((thing) => {\n        if (thing.isFoo) {\n          return thing.foo\n        } else {\n          return thing.bar;\n        }\n      });\n\n      if ('invalid') {\n        expect(values).toStrictEqual(['foo']);\n      }\n    });\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 5,
+     "column": 9,
+     "endLine": 9,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 12,
+     "column": 7,
+     "endLine": 14,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test(\"shows error\", () => {\n  if (1 === 2) {\n    expect(true).toBe(false);\n  }\n});\n\ntest(\"does not show error\", () => {\n  setTimeout(() => console.log(\"noop\"));\n  if (1 === 2) {\n    expect(true).toBe(false);\n  }\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 2,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 9,
+     "column": 3,
+     "endLine": 11,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "const x = obj?.foo",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('foo', () => {\n  const value = obj?.bar;\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('foo', () => {\n  obj?.foo?.bar;\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('foo', () => {\n  obj?.foo();\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('foo', () => {\n  obj?.[key];\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('foo', () => {\n  obj?.bar;\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('is valid', () => {\n  const values = something.map(thing => thing?.foo);\n\n  expect(values).toStrictEqual(['foo']);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const x = obj?.foo",
+   "options": [
+    {
+     "allowOptionalChaining": false
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const foo = obj?.bar;\n\nit('foo', () => {\n  expect(foo).toBe(undefined);\n});",
+   "options": [
+    {
+     "allowOptionalChaining": false
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('foo', () => {\n  const val = obj?.bar;\n})",
+   "options": [
+    {
+     "allowOptionalChaining": false
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('foo', () => {\n  beforeEach(() => {\n    const val = obj?.bar;\n  });\n})",
+   "options": [
+    {
+     "allowOptionalChaining": false
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('foo', () => {\n  afterEach(() => {\n    const val = obj?.bar;\n  });\n})",
+   "options": [
+    {
+     "allowOptionalChaining": false
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const values = something.map(thing => thing?.foo);\n\nit('valid', () => {\n  expect(values).toStrictEqual(['foo']);\n});",
+   "options": [
+    {
+     "allowOptionalChaining": false
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('valid', () => {\n  const values = something.map(thing => thing?.foo);\n  it('still valid', () => {\n    expect(values).toStrictEqual(['foo']);\n  });\n});",
+   "options": [
+    {
+     "allowOptionalChaining": false
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "it('foo', () => {\n  const value = obj?.bar;\n})",
+   "options": [
+    {
+     "allowOptionalChaining": false
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 2,
+     "column": 17,
+     "endLine": 2,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('foo', () => {\n  obj?.foo?.bar;\n})",
+   "options": [
+    {
+     "allowOptionalChaining": false
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('foo', () => {\n  obj?.foo();\n})",
+   "options": [
+    {
+     "allowOptionalChaining": false
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('foo', () => {\n  obj?.[key];\n})",
+   "options": [
+    {
+     "allowOptionalChaining": false
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it.skip('foo', () => {\n  obj?.bar;\n})",
+   "options": [
+    {
+     "allowOptionalChaining": false
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it.only('foo', () => {\n  obj?.bar;\n})",
+   "options": [
+    {
+     "allowOptionalChaining": false
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('foo', () => {\n  obj?.bar;\n})",
+   "options": [
+    {
+     "allowOptionalChaining": false
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "xtest('foo', () => {\n  obj?.bar;\n})",
+   "options": [
+    {
+     "allowOptionalChaining": false
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "fit('foo', () => {\n  obj?.bar;\n})",
+   "options": [
+    {
+     "allowOptionalChaining": false
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "xit('foo', () => {\n  obj?.bar;\n})",
+   "options": [
+    {
+     "allowOptionalChaining": false
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('foo', () => {\n  it('bar', () => {\n    obj?.bar;\n  })\n})",
+   "options": [
+    {
+     "allowOptionalChaining": false
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 3,
+     "column": 5,
+     "endLine": 3,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('is invalid', () => {\n  const values = something.map(thing => thing?.foo);\n\n  expect(values).toStrictEqual(['foo']);\n});",
+   "options": [
+    {
+     "allowOptionalChaining": false
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 2,
+     "column": 41,
+     "endLine": 2,
+     "endColumn": 51,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

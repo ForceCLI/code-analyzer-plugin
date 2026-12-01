@@ -1,0 +1,435 @@
+{
+ "rule": "@typescript-eslint/no-restricted-imports",
+ "skipped": 0,
+ "skippedReasons": {},
+ "cases": [
+  {
+   "valid": true,
+   "code": "import type { x } from 'foo';",
+   "options": [
+    {
+     "paths": [
+      "foo"
+     ],
+     "patterns": [
+      {
+       "group": [
+        "foo"
+       ],
+       "allowTypeImports": true
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import type { x } from 'Foo/bar';",
+   "options": [
+    {
+     "patterns": [
+      {
+       "group": [
+        "foo/*"
+       ],
+       "allowTypeImports": true
+      },
+      {
+       "group": [
+        "Foo/*"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import type { x } from 'foo/bar';",
+   "options": [
+    {
+     "patterns": [
+      {
+       "regex": "^FOO/",
+       "allowTypeImports": true
+      },
+      {
+       "group": [
+        "foo/*"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import type foo = require('foo');",
+   "options": [
+    {
+     "paths": [
+      {
+       "name": "foo",
+       "allowTypeImports": true
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export type * from 'foo';",
+   "options": [
+    {
+     "paths": [
+      {
+       "name": "foo",
+       "allowTypeImports": true
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import type { x } from 'Foo/bar';",
+   "options": [
+    {
+     "patterns": [
+      {
+       "group": [
+        "foo/*"
+       ],
+       "caseSensitive": true,
+       "allowTypeImports": true
+      },
+      {
+       "group": [
+        "Foo/*"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-restricted-imports",
+     "fatal": false,
+     "message": "'Foo/bar' import is restricted from being used by a pattern.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import type { x } from 'foo/bar';",
+   "options": [
+    {
+     "patterns": [
+      {
+       "regex": "^FOO/",
+       "caseSensitive": true,
+       "allowTypeImports": true
+      },
+      {
+       "group": [
+        "foo/*"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-restricted-imports",
+     "fatal": false,
+     "message": "'foo/bar' import is restricted from being used by a pattern.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { type x, y } from 'foo';",
+   "options": [
+    {
+     "paths": [
+      "foo"
+     ],
+     "patterns": [
+      {
+       "group": [
+        "foo"
+       ],
+       "allowTypeImports": true
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-restricted-imports",
+     "fatal": false,
+     "message": "'foo' import is restricted from being used.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/no-restricted-imports",
+     "fatal": false,
+     "message": "'foo' import is restricted from being used by a pattern.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import foo = require('foo');",
+   "options": [
+    {
+     "paths": [
+      {
+       "name": "foo",
+       "importNames": [
+        "default"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-restricted-imports",
+     "fatal": false,
+     "message": "'default' import from 'foo' is restricted.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import foo = require(' foo ');",
+   "options": [
+    "foo"
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-restricted-imports",
+     "fatal": false,
+     "message": "'foo' import is restricted from being used.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export type * from 'foo';",
+   "options": [
+    {
+     "patterns": [
+      {
+       "group": [
+        "foo"
+       ],
+       "allowTypeImports": true
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "export * from 'foo';",
+   "options": [
+    {
+     "paths": [
+      {
+       "name": "foo",
+       "allowTypeImports": true
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-restricted-imports",
+     "fatal": false,
+     "message": "'foo' import is restricted from being used.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

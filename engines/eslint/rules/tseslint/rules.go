@@ -1,6 +1,7 @@
 // Package tseslint ports the rules of @typescript-eslint/eslint-plugin
 // 8.68.0 that do not require type information (docs.requiresTypeChecking),
-// and the 61 that do (listed in rules/TSESLINT_CHECKLIST.md), as code
+// the 61 that do and 9 deprecated rules (listed in
+// rules/TSESLINT_CHECKLIST.md), as code
 // analyzer's typescript-eslint configuration runs them. The typed rules get the
 // program and checker of the file's project from the parser services of
 // the typeinfo package (typeutil.GetParserServices). Each

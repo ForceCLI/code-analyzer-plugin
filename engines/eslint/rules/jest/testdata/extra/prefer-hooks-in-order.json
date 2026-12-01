@@ -1,0 +1,66 @@
+{
+ "rule": "jest/prefer-hooks-in-order",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": false,
+   "code": "beforeEach(() => { afterAll(() => {}); beforeAll(() => {}); }); afterEach(() => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-hooks-in-order",
+     "fatal": false,
+     "message": "`beforeAll` hooks should be before any `beforeEach` hooks",
+     "line": 1,
+     "column": 40,
+     "endLine": 1,
+     "endColumn": 59,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "afterAll(() => {}); afterEach(() => {}); beforeAll(() => {}); setup(); afterEach(() => {}); beforeEach(() => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-hooks-in-order",
+     "fatal": false,
+     "message": "`afterEach` hooks should be before any `afterAll` hooks",
+     "line": 1,
+     "column": 21,
+     "endLine": 1,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-hooks-in-order",
+     "fatal": false,
+     "message": "`beforeAll` hooks should be before any `afterAll` hooks",
+     "line": 1,
+     "column": 42,
+     "endLine": 1,
+     "endColumn": 61,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-hooks-in-order",
+     "fatal": false,
+     "message": "`beforeEach` hooks should be before any `afterEach` hooks",
+     "line": 1,
+     "column": 93,
+     "endLine": 1,
+     "endColumn": 113,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "rule": "jest/no-confusing-set-timeout",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": false,
+   "code": "{ jest.setTimeout(1); } if (a) { jest.setTimeout(2); } class A { static { jest.setTimeout(3); } }",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-confusing-set-timeout",
+     "fatal": false,
+     "message": "`jest.setTimeout` should be call in `global` scope",
+     "line": 1,
+     "column": 3,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-confusing-set-timeout",
+     "fatal": false,
+     "message": "`jest.setTimeout` should be call in `global` scope",
+     "line": 1,
+     "column": 34,
+     "endLine": 1,
+     "endColumn": 52,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-confusing-set-timeout",
+     "fatal": false,
+     "message": "Do not call `jest.setTimeout` multiple times, as only the last call will have an effect",
+     "line": 1,
+     "column": 34,
+     "endLine": 1,
+     "endColumn": 52,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-confusing-set-timeout",
+     "fatal": false,
+     "message": "`jest.setTimeout` should be call in `global` scope",
+     "line": 1,
+     "column": 75,
+     "endLine": 1,
+     "endColumn": 93,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-confusing-set-timeout",
+     "fatal": false,
+     "message": "Do not call `jest.setTimeout` multiple times, as only the last call will have an effect",
+     "line": 1,
+     "column": 75,
+     "endLine": 1,
+     "endColumn": 93,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest.useFakeTimers(); jest.setTimeout(1); jest[\"setTimeout\"](2);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-confusing-set-timeout",
+     "fatal": false,
+     "message": "`jest.setTimeout` should be placed before any other jest methods",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

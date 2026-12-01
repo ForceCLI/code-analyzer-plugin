@@ -1,0 +1,291 @@
+{
+ "rule": "jest/no-confusing-set-timeout",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "jest.setTimeout(1000);\ndescribe('A', () => {\n  beforeEach(async () => { await new Promise(resolve => { setTimeout(resolve, 10000).unref(); });});\n  it('A.1', async () => { await new Promise(resolve => { setTimeout(resolve, 10000).unref(); });});\n  it('A.2', async () => { await new Promise(resolve => { setTimeout(resolve, 10000).unref(); });});\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.setTimeout(1000);\nwindow.setTimeout(6000)\ndescribe('A', () => {\n  beforeEach(async () => { await new Promise(resolve => { setTimeout(resolve, 10000).unref(); });});\n  it('test foo', async () => { await new Promise(resolve => { setTimeout(resolve, 10000).unref(); });});\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { handler } from 'dep/mod';\njest.setTimeout(800);\ndescribe('A', () => {\n  beforeEach(async () => { await new Promise(resolve => { setTimeout(resolve, 10000).unref(); });});\n  it('A.1', async () => { await new Promise(resolve => { setTimeout(resolve, 10000).unref(); });});\n  it('A.2', async () => { await new Promise(resolve => { setTimeout(resolve, 10000).unref(); });});\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function handler() {}\njest.setTimeout(800);\ndescribe('A', () => {\n  beforeEach(async () => { await new Promise(resolve => { setTimeout(resolve, 10000).unref(); });});\n  it('A.1', async () => { await new Promise(resolve => { setTimeout(resolve, 10000).unref(); });});\n  it('A.2', async () => { await new Promise(resolve => { setTimeout(resolve, 10000).unref(); });});\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const { handler } = require('dep/mod');\njest.setTimeout(800);\ndescribe('A', () => {\n  beforeEach(async () => { await new Promise(resolve => { setTimeout(resolve, 10000).unref(); });});\n  it('A.1', async () => { await new Promise(resolve => { setTimeout(resolve, 10000).unref(); });});\n  it('A.2', async () => { await new Promise(resolve => { setTimeout(resolve, 10000).unref(); });});\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.setTimeout(1000);\nwindow.setTimeout(60000);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "window.setTimeout(60000);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "setTimeout(1000);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.setTimeout(1000);\ntest('test case', () => {\n  setTimeout(() => {\n    Promise.resolv();\n  }, 5000);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('test case', () => {\n  setTimeout(() => {\n    Promise.resolv();\n  }, 5000);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "jest.setTimeout(1000);\nsetTimeout(1000);\nwindow.setTimeout(1000);\ndescribe('A', () => {\n  beforeEach(async () => { await new Promise(resolve => { setTimeout(resolve, 10000).unref(); });});\n  it('A.1', async () => { await new Promise(resolve => { setTimeout(resolve, 10000).unref(); });});\n  it('A.2', async () => { await new Promise(resolve => { setTimeout(resolve, 10000).unref(); });});\n});\njest.setTimeout(800);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-confusing-set-timeout",
+     "fatal": false,
+     "message": "`jest.setTimeout` should be placed before any other jest methods",
+     "line": 9,
+     "column": 1,
+     "endLine": 9,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-confusing-set-timeout",
+     "fatal": false,
+     "message": "Do not call `jest.setTimeout` multiple times, as only the last call will have an effect",
+     "line": 9,
+     "column": 1,
+     "endLine": 9,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('A', () => {\n  jest.setTimeout(800);\n  beforeEach(async () => { await new Promise(resolve => { setTimeout(resolve, 10000).unref(); });});\n  it('A.1', async () => { await new Promise(resolve => { setTimeout(resolve, 10000).unref(); });});\n  it('A.2', async () => { await new Promise(resolve => { setTimeout(resolve, 10000).unref(); });});\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-confusing-set-timeout",
+     "fatal": false,
+     "message": "`jest.setTimeout` should be call in `global` scope",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-confusing-set-timeout",
+     "fatal": false,
+     "message": "`jest.setTimeout` should be placed before any other jest methods",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('B', () => {\n  it('B.1', async () => {\n    await new Promise((resolve) => {\n      jest.setTimeout(1000);\n      setTimeout(resolve, 10000).unref();\n    });\n  });\n  it('B.2', async () => {\n    await new Promise((resolve) => { setTimeout(resolve, 10000).unref(); });\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-confusing-set-timeout",
+     "fatal": false,
+     "message": "`jest.setTimeout` should be call in `global` scope",
+     "line": 4,
+     "column": 7,
+     "endLine": 4,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-confusing-set-timeout",
+     "fatal": false,
+     "message": "`jest.setTimeout` should be placed before any other jest methods",
+     "line": 4,
+     "column": 7,
+     "endLine": 4,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('test-suite', () => {\n  jest.setTimeout(1000);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-confusing-set-timeout",
+     "fatal": false,
+     "message": "`jest.setTimeout` should be call in `global` scope",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-confusing-set-timeout",
+     "fatal": false,
+     "message": "`jest.setTimeout` should be placed before any other jest methods",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('A', () => {\n  beforeEach(async () => { await new Promise(resolve => { setTimeout(resolve, 10000).unref(); });});\n  it('A.1', async () => { await new Promise(resolve => { setTimeout(resolve, 10000).unref(); });});\n  it('A.2', async () => { await new Promise(resolve => { setTimeout(resolve, 10000).unref(); });});\n});\njest.setTimeout(1000);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-confusing-set-timeout",
+     "fatal": false,
+     "message": "`jest.setTimeout` should be placed before any other jest methods",
+     "line": 6,
+     "column": 1,
+     "endLine": 6,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { jest } from '@jest/globals';\n{\n  jest.setTimeout(800);\n}\ndescribe('A', () => {\n  beforeEach(async () => { await new Promise(resolve => { setTimeout(resolve, 10000).unref(); });});\n  it('A.1', async () => { await new Promise(resolve => { setTimeout(resolve, 10000).unref(); });});\n  it('A.2', async () => { await new Promise(resolve => { setTimeout(resolve, 10000).unref(); });});\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-confusing-set-timeout",
+     "fatal": false,
+     "message": "`jest.setTimeout` should be call in `global` scope",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest.setTimeout(800);\njest.setTimeout(900);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-confusing-set-timeout",
+     "fatal": false,
+     "message": "Do not call `jest.setTimeout` multiple times, as only the last call will have an effect",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "expect(1 + 2).toEqual(3);\njest.setTimeout(800);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-confusing-set-timeout",
+     "fatal": false,
+     "message": "`jest.setTimeout` should be placed before any other jest methods",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { jest as Jest } from '@jest/globals';\n{\n  Jest.setTimeout(800);\n}",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-confusing-set-timeout",
+     "fatal": false,
+     "message": "`jest.setTimeout` should be call in `global` scope",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

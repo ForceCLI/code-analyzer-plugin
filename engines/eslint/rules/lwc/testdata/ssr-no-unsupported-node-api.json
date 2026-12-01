@@ -1,0 +1,124 @@
+{
+ "rule": "@lwc/lwc/ssr-no-unsupported-node-api",
+ "skipped": 10,
+ "cases": [
+  {
+   "valid": true,
+   "code": "\n                // Safe code without the unsupported Node API calls\n                if (import.meta.env.SSR) {\n                    // Safe code\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n            if (!import.meta.env.SSR) {\n                const fs = require('node:fs');\n                fs.writeFileSync('file.txt', 'data');\n            }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\n                const fs = require('fs');\n\n                // the unsupported Node API call\n                fs.writeFileSync('file.txt', 'data');\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-unsupported-node-api",
+     "fatal": false,
+     "message": "The unsupported Node API calls are not allowed in SSR-able components.",
+     "line": 2,
+     "column": 28,
+     "endLine": 2,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/ssr-no-unsupported-node-api",
+     "fatal": false,
+     "message": "The unsupported Node API calls are not allowed in SSR-able components.",
+     "line": 5,
+     "column": 17,
+     "endLine": 5,
+     "endColumn": 53,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n               require('something');\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-unsupported-node-api",
+     "fatal": false,
+     "message": "The unsupported Node API calls are not allowed in SSR-able components.",
+     "line": 2,
+     "column": 16,
+     "endLine": 2,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                const fs = require('node:fs');\n\n                // Unsupported Node API call with node: prefix\n                fs.writeFileSync('file.txt', 'data');\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-unsupported-node-api",
+     "fatal": false,
+     "message": "The unsupported Node API calls are not allowed in SSR-able components.",
+     "line": 2,
+     "column": 28,
+     "endLine": 2,
+     "endColumn": 46,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/ssr-no-unsupported-node-api",
+     "fatal": false,
+     "message": "The unsupported Node API calls are not allowed in SSR-able components.",
+     "line": 5,
+     "column": 17,
+     "endLine": 5,
+     "endColumn": 53,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                require('node:child_process');\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-unsupported-node-api",
+     "fatal": false,
+     "message": "The unsupported Node API calls are not allowed in SSR-able components.",
+     "line": 2,
+     "column": 17,
+     "endLine": 2,
+     "endColumn": 46,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

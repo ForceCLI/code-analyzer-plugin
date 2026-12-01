@@ -1,0 +1,92 @@
+{
+ "rule": "import/exports-last",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "const b = 2; export * from \"x\";",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export default 1;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "export const a = 1; const b = 2;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/exports-last",
+     "fatal": false,
+     "message": "Export statements should appear at the end of the file",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export * from \"x\"; export default 1; foo(); export const c = 1; bar();",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/exports-last",
+     "fatal": false,
+     "message": "Export statements should appear at the end of the file",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/exports-last",
+     "fatal": false,
+     "message": "Export statements should appear at the end of the file",
+     "line": 1,
+     "column": 20,
+     "endLine": 1,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/exports-last",
+     "fatal": false,
+     "message": "Export statements should appear at the end of the file",
+     "line": 1,
+     "column": 45,
+     "endLine": 1,
+     "endColumn": 64,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,602 @@
+{
+ "rule": "import/no-commonjs",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import \"x\";",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import x from \"x\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { x } from \"x\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export default \"x\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export function house() {}",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function someFunc() {\n          const exports = someComputation();\n          expect(exports.someProp).toEqual({ a: 'value' });\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function a() { var x = require(\"y\"); }",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var a = c && require(\"b\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "globalThis.tryResolve(\"help\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require.ensure([])",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require([], function(a, b, c) {})",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var bar = require('./bar', true);",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var bar = proxyquire('./bar');",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var bar = require('./ba' + 'r');",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var bar = require(`x${1}`);",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var zero = require(0);",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require(\"x\")",
+   "options": [
+    {
+     "allowRequire": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require(rootRequire(\"x\"))",
+   "options": [
+    {
+     "allowRequire": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require(String(\"x\"))",
+   "options": [
+    {
+     "allowRequire": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require([\"x\", \"y\", \"z\"].join(\"/\"))",
+   "options": [
+    {
+     "allowRequire": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "rootRequire(\"x\")",
+   "options": [
+    {
+     "allowRequire": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "rootRequire(\"x\")",
+   "options": [
+    {
+     "allowRequire": false
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "module.exports = function () {}",
+   "options": [
+    "allow-primitive-modules"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "module.exports = function () {}",
+   "options": [
+    {
+     "allowPrimitiveModules": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "module.exports = \"foo\"",
+   "options": [
+    "allow-primitive-modules"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "module.exports = \"foo\"",
+   "options": [
+    {
+     "allowPrimitiveModules": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "if (typeof window !== \"undefined\") require(\"x\")",
+   "options": [
+    {
+     "allowRequire": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "if (typeof window !== \"undefined\") require(\"x\")",
+   "options": [
+    {
+     "allowRequire": false
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "if (typeof window !== \"undefined\") { require(\"x\") }",
+   "options": [
+    {
+     "allowRequire": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "if (typeof window !== \"undefined\") { require(\"x\") }",
+   "options": [
+    {
+     "allowRequire": false
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "try { require(\"x\") } catch (error) {}",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "var x = require(\"x\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-commonjs",
+     "fatal": false,
+     "message": "Expected \"import\" instead of \"require()\"",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "x = require(\"x\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-commonjs",
+     "fatal": false,
+     "message": "Expected \"import\" instead of \"require()\"",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(\"x\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-commonjs",
+     "fatal": false,
+     "message": "Expected \"import\" instead of \"require()\"",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(`x`)",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-commonjs",
+     "fatal": false,
+     "message": "Expected \"import\" instead of \"require()\"",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "if (typeof window !== \"undefined\") require(\"x\")",
+   "options": [
+    {
+     "allowConditionalRequire": false
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-commonjs",
+     "fatal": false,
+     "message": "Expected \"import\" instead of \"require()\"",
+     "line": 1,
+     "column": 36,
+     "endLine": 1,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "if (typeof window !== \"undefined\") { require(\"x\") }",
+   "options": [
+    {
+     "allowConditionalRequire": false
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-commonjs",
+     "fatal": false,
+     "message": "Expected \"import\" instead of \"require()\"",
+     "line": 1,
+     "column": 38,
+     "endLine": 1,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "try { require(\"x\") } catch (error) {}",
+   "options": [
+    {
+     "allowConditionalRequire": false
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-commonjs",
+     "fatal": false,
+     "message": "Expected \"import\" instead of \"require()\"",
+     "line": 1,
+     "column": 7,
+     "endLine": 1,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "exports.face = \"palm\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-commonjs",
+     "fatal": false,
+     "message": "Expected \"export\" or \"export default\"",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "module.exports.face = \"palm\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-commonjs",
+     "fatal": false,
+     "message": "Expected \"export\" or \"export default\"",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "module.exports = face",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-commonjs",
+     "fatal": false,
+     "message": "Expected \"export\" or \"export default\"",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "exports = module.exports = {}",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-commonjs",
+     "fatal": false,
+     "message": "Expected \"export\" or \"export default\"",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var x = module.exports = {}",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-commonjs",
+     "fatal": false,
+     "message": "Expected \"export\" or \"export default\"",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "module.exports = {}",
+   "options": [
+    "allow-primitive-modules"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-commonjs",
+     "fatal": false,
+     "message": "Expected \"export\" or \"export default\"",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var x = module.exports",
+   "options": [
+    "allow-primitive-modules"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-commonjs",
+     "fatal": false,
+     "message": "Expected \"export\" or \"export default\"",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

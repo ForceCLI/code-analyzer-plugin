@@ -1,0 +1,109 @@
+{
+ "rule": "jest/prefer-mock-return-shorthand",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "let a = 1; jest.fn().mockImplementation(() => ({ [a]: 1 }));",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let a = 1; jest.fn().mockImplementation(() => f()[a]);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var a = 1; jest.fn().mockImplementation(() => new A(...[a]));",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.fn().mockImplementation(() => { return; });",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "let a = 1; jest.fn().mockImplementation(() => a.b);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 40,
+     "fix": {
+      "range": [
+       21,
+       49
+      ],
+      "text": "mockReturnValue(a.b"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const a = 1; jest.fn().mockImplementation(() => typeof a ? `${a}` : -a);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 42,
+     "fix": {
+      "range": [
+       23,
+       70
+      ],
+      "text": "mockReturnValue(typeof a ? `${a}` : -a"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function f() { let b = 1; return jest.fn().mockImplementationOnce(function () { return { c: 1, ...d }; }); }",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValueOnce",
+     "line": 1,
+     "column": 44,
+     "endLine": 1,
+     "endColumn": 66,
+     "fix": {
+      "range": [
+       43,
+       104
+      ],
+      "text": "mockReturnValueOnce({ c: 1, ...d }"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

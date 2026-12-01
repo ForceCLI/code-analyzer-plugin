@@ -1,0 +1,76 @@
+{
+ "rule": "@salesforce/lightning/prefer-i18n-service",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "new Intl.Collator(); new Intl['NumberFormat'](); new window.Intl.NumberFormat(); Intl.DateTimeFormat(); new Intl();",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "new Intl.DateTimeFormat(); new Intl.RelativeTimeFormat; new Intl.NumberFormat(1, 2).format(3);",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@salesforce/lightning/prefer-i18n-service",
+     "fatal": false,
+     "message": "Prefer using \"@salesforce/i18n-service\" over directly calling \"Intl\".",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@salesforce/lightning/prefer-i18n-service",
+     "fatal": false,
+     "message": "Prefer using \"@salesforce/i18n-service\" over directly calling \"Intl\".",
+     "line": 1,
+     "column": 28,
+     "endLine": 1,
+     "endColumn": 55,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@salesforce/lightning/prefer-i18n-service",
+     "fatal": false,
+     "message": "Prefer using \"@salesforce/i18n-service\" over directly calling \"Intl\".",
+     "line": 1,
+     "column": 57,
+     "endLine": 1,
+     "endColumn": 84,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class C { static #DateTimeFormat; m(Intl) { new Intl.#DateTimeFormat(); } }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@salesforce/lightning/prefer-i18n-service",
+     "fatal": false,
+     "message": "Prefer using \"@salesforce/i18n-service\" over directly calling \"Intl\".",
+     "line": 1,
+     "column": 45,
+     "endLine": 1,
+     "endColumn": 71,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

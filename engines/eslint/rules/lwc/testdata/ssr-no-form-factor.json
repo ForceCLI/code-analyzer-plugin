@@ -1,0 +1,34 @@
+{
+ "rule": "@lwc/lwc/ssr-no-form-factor",
+ "skipped": 4,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import { LightningElement } from 'lwc';\n                   \n                   class MyComponent extends LightningElement {\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\n                import { LightningElement } from 'lwc';\n                import { formFactor } from '@salesforce/client/formFactor';\n\n                export default class MyComponent extends LightningElement {\n                    connectedCallback() {\n                        console.log(formFactor);\n                    }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-form-factor",
+     "fatal": false,
+     "message": "Avoid using '@salesforce/client/formFactor' in SSR-able components. For best practices, to prevent UI shifting on page load, utilize [CSS media queries](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_media_queries/Using_media_queries). For images, use [responsive image](https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images) techniques to embed the appropriate image source for various form factors.",
+     "line": 3,
+     "column": 17,
+     "endLine": 3,
+     "endColumn": 76,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

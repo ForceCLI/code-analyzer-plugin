@@ -1,0 +1,769 @@
+{
+ "rule": "jest/prefer-importing-jest-globals",
+ "skipped": 2,
+ "cases": [
+  {
+   "valid": true,
+   "code": "// with import\nimport { test, expect } from '@jest/globals';\ntest('should pass', () => {\n    expect(true).toBeDefined();\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "// with import\nimport { 'test' as test, expect } from '@jest/globals';\ntest('should pass', () => {\n    expect(true).toBeDefined();\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('should pass', () => {\n    expect(true).toBeDefined();\n});",
+   "options": [
+    {
+     "types": [
+      "jest"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const { it } = require('@jest/globals');\nit('should pass', () => {\n    expect(true).toBeDefined();\n});",
+   "options": [
+    {
+     "types": [
+      "test"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "// with require\nconst { test, expect } = require('@jest/globals');\ntest('should pass', () => {\n    expect(true).toBeDefined();\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const { test, expect } = require(`@jest/globals`);\ntest('should pass', () => {\n    expect(true).toBeDefined();\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { it as itChecks } from '@jest/globals';\nitChecks(\"foo\");",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { 'it' as itChecks } from '@jest/globals';\nitChecks(\"foo\");",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const { test } = require('@jest/globals');\ntest(\"foo\");",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const { test } = require('my-test-library');\ntest(\"foo\");",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import describe from '@jest/globals';\ndescribe(\"suite\", () => {\n  test(\"foo\");\n  expect(true).toBeDefined();\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-importing-jest-globals",
+     "fatal": false,
+     "message": "Import the following Jest functions from '@jest/globals': test, expect",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 7,
+     "fix": {
+      "range": [
+       0,
+       37
+      ],
+      "text": "import { describe, expect, test } from '@jest/globals';"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { describe as context } from '@jest/globals';\ncontext(\"suite\", () => {\n  test(\"foo\");\n  expect(true).toBeDefined();\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-importing-jest-globals",
+     "fatal": false,
+     "message": "Import the following Jest functions from '@jest/globals': test, expect",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 7,
+     "fix": {
+      "range": [
+       0,
+       52
+      ],
+      "text": "import { describe as context, expect, test } from '@jest/globals';"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { describe as context } from '@jest/globals';\ndescribe(\"something\", () => {\n  context(\"suite\", () => {\n    test(\"foo\");\n    expect(true).toBeDefined();\n  })\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-importing-jest-globals",
+     "fatal": false,
+     "message": "Import the following Jest functions from '@jest/globals': describe, test, expect",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 9,
+     "fix": {
+      "range": [
+       0,
+       52
+      ],
+      "text": "import { describe, describe as context, expect, test } from '@jest/globals';"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { 'describe' as describe } from '@jest/globals';\ndescribe(\"suite\", () => {\n  test(\"foo\");\n  expect(true).toBeDefined();\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-importing-jest-globals",
+     "fatal": false,
+     "message": "Import the following Jest functions from '@jest/globals': test, expect",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 7,
+     "fix": {
+      "range": [
+       0,
+       55
+      ],
+      "text": "import { 'describe' as describe, expect, test } from '@jest/globals';"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { 'describe' as context } from '@jest/globals';\ncontext(\"suite\", () => {\n  test(\"foo\");\n  expect(true).toBeDefined();\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-importing-jest-globals",
+     "fatal": false,
+     "message": "Import the following Jest functions from '@jest/globals': test, expect",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 7,
+     "fix": {
+      "range": [
+       0,
+       54
+      ],
+      "text": "import { 'describe' as context, expect, test } from '@jest/globals';"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest.useFakeTimers();\ndescribe(\"suite\", () => {\n  test(\"foo\");\n  expect(true).toBeDefined();\n})",
+   "options": [
+    {
+     "types": [
+      "jest"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-importing-jest-globals",
+     "fatal": false,
+     "message": "Import the following Jest functions from '@jest/globals': jest",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 5,
+     "fix": {
+      "range": [
+       0,
+       0
+      ],
+      "text": "import { jest } from '@jest/globals';\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import React from 'react';\nimport { yourFunction } from './yourFile';\nimport something from \"something\";\nimport { test } from '@jest/globals';\nimport { xit } from '@jest/globals';\ndescribe(\"suite\", () => {\n  test(\"foo\");\n  expect(true).toBeDefined();\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-importing-jest-globals",
+     "fatal": false,
+     "message": "Import the following Jest functions from '@jest/globals': describe, expect",
+     "line": 6,
+     "column": 1,
+     "endLine": 6,
+     "endColumn": 9,
+     "fix": {
+      "range": [
+       105,
+       142
+      ],
+      "text": "import { describe, expect, test } from '@jest/globals';"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "console.log('hello');\nimport * as fs from 'fs';\nconst { test, 'describe': describe } = require('@jest/globals');\ndescribe(\"suite\", () => {\n  test(\"foo\");\n  expect(true).toBeDefined();\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-importing-jest-globals",
+     "fatal": false,
+     "message": "Import the following Jest functions from '@jest/globals': expect",
+     "line": 6,
+     "column": 3,
+     "endLine": 6,
+     "endColumn": 9,
+     "fix": {
+      "range": [
+       48,
+       112
+      ],
+      "text": "import { describe, expect, test } from '@jest/globals';"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "console.log('hello');\nimport jestGlobals from '@jest/globals';\ndescribe(\"suite\", () => {\n  test(\"foo\");\n  expect(true).toBeDefined();\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-importing-jest-globals",
+     "fatal": false,
+     "message": "Import the following Jest functions from '@jest/globals': describe, test, expect",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 9,
+     "fix": {
+      "range": [
+       22,
+       62
+      ],
+      "text": "import { describe, expect, jestGlobals, test } from '@jest/globals';"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { pending } from 'actions';\ndescribe('foo', () => {\n  test.each(['hello', 'world'])(\"%s\", (a) => {});\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-importing-jest-globals",
+     "fatal": false,
+     "message": "Import the following Jest functions from '@jest/globals': describe, test",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 9,
+     "fix": {
+      "range": [
+       0,
+       0
+      ],
+      "text": "import { describe, test } from '@jest/globals';\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const {describe} = require('@jest/globals');\ndescribe(\"suite\", () => {\n  test(\"foo\");\n  expect(true).toBeDefined();\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-importing-jest-globals",
+     "fatal": false,
+     "message": "Import the following Jest functions from '@jest/globals': test, expect",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 7,
+     "fix": {
+      "range": [
+       0,
+       44
+      ],
+      "text": "import { describe, expect, test } from '@jest/globals';"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const {describe: context} = require('@jest/globals');\ncontext(\"suite\", () => {\n  test(\"foo\");\n  expect(true).toBeDefined();\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-importing-jest-globals",
+     "fatal": false,
+     "message": "Import the following Jest functions from '@jest/globals': test, expect",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 7,
+     "fix": {
+      "range": [
+       0,
+       53
+      ],
+      "text": "import { describe: context, expect, test } from '@jest/globals';"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const {describe: context} = require('@jest/globals');\ndescribe(\"something\", () => {\n  context(\"suite\", () => {\n    test(\"foo\");\n    expect(true).toBeDefined();\n  })\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-importing-jest-globals",
+     "fatal": false,
+     "message": "Import the following Jest functions from '@jest/globals': describe, test, expect",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 9,
+     "fix": {
+      "range": [
+       0,
+       53
+      ],
+      "text": "import { describe, describe: context, expect, test } from '@jest/globals';"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const {describe: []} = require('@jest/globals');\ndescribe(\"something\", () => {\n  context(\"suite\", () => {\n    test(\"foo\");\n    expect(true).toBeDefined();\n  })\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-importing-jest-globals",
+     "fatal": false,
+     "message": "Import the following Jest functions from '@jest/globals': describe, test, expect",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 9,
+     "fix": {
+      "range": [
+       0,
+       48
+      ],
+      "text": "import { describe, expect, test } from '@jest/globals';"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const {describe} = require(`@jest/globals`);\ndescribe(\"suite\", () => {\n  test(\"foo\");\n  expect(true).toBeDefined();\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-importing-jest-globals",
+     "fatal": false,
+     "message": "Import the following Jest functions from '@jest/globals': test, expect",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 7,
+     "fix": {
+      "range": [
+       0,
+       44
+      ],
+      "text": "import { describe, expect, test } from '@jest/globals';"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const source = 'globals';\nconst {describe} = require(`@jest/${source}`);\ndescribe(\"suite\", () => {\n  test(\"foo\");\n  expect(true).toBeDefined();\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-importing-jest-globals",
+     "fatal": false,
+     "message": "Import the following Jest functions from '@jest/globals': test, expect",
+     "line": 4,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 7,
+     "fix": {
+      "range": [
+       0,
+       0
+      ],
+      "text": "import { expect, test } from '@jest/globals';\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const { [() => {}]: it } = require('@jest/globals');\ndescribe(\"suite\", () => {\n  test(\"foo\");\n  expect(true).toBeDefined();\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-importing-jest-globals",
+     "fatal": false,
+     "message": "Import the following Jest functions from '@jest/globals': describe, test, expect",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 9,
+     "fix": {
+      "range": [
+       0,
+       52
+      ],
+      "text": "import { describe, expect, test } from '@jest/globals';"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "console.log('hello');\nconst fs = require('fs');\nconst { test, 'describe': describe } = require('@jest/globals');\ndescribe(\"suite\", () => {\n  test(\"foo\");\n  expect(true).toBeDefined();\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-importing-jest-globals",
+     "fatal": false,
+     "message": "Import the following Jest functions from '@jest/globals': expect",
+     "line": 6,
+     "column": 3,
+     "endLine": 6,
+     "endColumn": 9,
+     "fix": {
+      "range": [
+       48,
+       112
+      ],
+      "text": "import { describe, expect, test } from '@jest/globals';"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "console.log('hello');\nconst jestGlobals = require('@jest/globals');\ndescribe(\"suite\", () => {\n  test(\"foo\");\n  expect(true).toBeDefined();\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-importing-jest-globals",
+     "fatal": false,
+     "message": "Import the following Jest functions from '@jest/globals': describe, test, expect",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 9,
+     "fix": {
+      "range": [
+       22,
+       67
+      ],
+      "text": "import { describe, expect, test } from '@jest/globals';"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const { pending } = require('actions');\ndescribe('foo', () => {\n  test.each(['hello', 'world'])(\"%s\", (a) => {});\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-importing-jest-globals",
+     "fatal": false,
+     "message": "Import the following Jest functions from '@jest/globals': describe, test",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 9,
+     "fix": {
+      "range": [
+       0,
+       0
+      ],
+      "text": "import { describe, test } from '@jest/globals';\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe(\"suite\", () => {\n  test(\"foo\");\n  expect(true).toBeDefined();\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-importing-jest-globals",
+     "fatal": false,
+     "message": "Import the following Jest functions from '@jest/globals': describe, test, expect",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 9,
+     "fix": {
+      "range": [
+       0,
+       0
+      ],
+      "text": "import { describe, expect, test } from '@jest/globals';\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "#!/usr/bin/env node\ndescribe(\"suite\", () => {\n  test(\"foo\");\n  expect(true).toBeDefined();\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-importing-jest-globals",
+     "fatal": false,
+     "message": "Import the following Jest functions from '@jest/globals': describe, test, expect",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 9,
+     "fix": {
+      "range": [
+       20,
+       20
+      ],
+      "text": "import { describe, expect, test } from '@jest/globals';\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "// with comment above\ndescribe(\"suite\", () => {\n  test(\"foo\");\n  expect(true).toBeDefined();\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-importing-jest-globals",
+     "fatal": false,
+     "message": "Import the following Jest functions from '@jest/globals': describe, test, expect",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 9,
+     "fix": {
+      "range": [
+       22,
+       22
+      ],
+      "text": "import { describe, expect, test } from '@jest/globals';\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "'use strict';\ndescribe(\"suite\", () => {\n  test(\"foo\");\n  expect(true).toBeDefined();\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-importing-jest-globals",
+     "fatal": false,
+     "message": "Import the following Jest functions from '@jest/globals': describe, test, expect",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 9,
+     "fix": {
+      "range": [
+       13,
+       13
+      ],
+      "text": "\nimport { describe, expect, test } from '@jest/globals';"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "`use strict`;\ndescribe(\"suite\", () => {\n  test(\"foo\");\n  expect(true).toBeDefined();\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-importing-jest-globals",
+     "fatal": false,
+     "message": "Import the following Jest functions from '@jest/globals': describe, test, expect",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 9,
+     "fix": {
+      "range": [
+       13,
+       13
+      ],
+      "text": "\nimport { describe, expect, test } from '@jest/globals';"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "console.log('hello');\nconst onClick = jest.fn();\ndescribe(\"suite\", () => {\n  test(\"foo\");\n  expect(onClick).toHaveBeenCalled();\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-importing-jest-globals",
+     "fatal": false,
+     "message": "Import the following Jest functions from '@jest/globals': jest, describe, test, expect",
+     "line": 2,
+     "column": 17,
+     "endLine": 2,
+     "endColumn": 21,
+     "fix": {
+      "range": [
+       0,
+       0
+      ],
+      "text": "import { describe, expect, jest, test } from '@jest/globals';\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "console.log('hello');\nconst onClick = jest.fn();\ndescribe(\"suite\", () => {\n  test(\"foo\");\n  expect(onClick).toHaveBeenCalled();\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-importing-jest-globals",
+     "fatal": false,
+     "message": "Import the following Jest functions from '@jest/globals': jest, describe, test, expect",
+     "line": 2,
+     "column": 17,
+     "endLine": 2,
+     "endColumn": 21,
+     "fix": {
+      "range": [
+       0,
+       0
+      ],
+      "text": "import { describe, expect, jest, test } from '@jest/globals';\n"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

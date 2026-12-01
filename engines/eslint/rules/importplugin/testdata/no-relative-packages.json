@@ -1,0 +1,94 @@
+{
+ "rule": "import/no-relative-packages",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import foo from \"./index.js\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/package/index.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import bar from \"../bar\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/package/index.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import {foo} from \"a\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/package-named/index.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const bar = require(\"../bar.js\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/package/index.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const bar = require(\"../not/a/file/path.js\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/package/index.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import \"package\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/package/index.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require(\"../bar.js\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/package/index.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import foo from \"./package-named\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/bar.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import foo from \"../package-named\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/package/index.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import foo from \"../package-scoped\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/package/index.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import bar from \"../bar\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/package-named/index.js",
+   "messages": []
+  }
+ ]
+}

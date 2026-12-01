@@ -335,5 +335,361 @@
   ],
   "difference": "an input whose type attribute has a literal value that is not a string: isHiddenFromScreenReader calls toUpperCase on it; the port treats the input as not hidden",
   "messages": []
+ },
+ {
+  "file": "extra/accessible-emoji.json",
+  "code": "<div><span>🐼</span><i>🐼</i></div>",
+  "difference": "upstream tests the text with emoji-regex's global regular expression through safe-regex-test, so after a match the next test in the file starts at the expression's lastIndex, and an emoji before that position in the next element's text is missed; the port tests each text from its start",
+  "bug": true,
+  "messages": [
+   {
+    "ruleId": "jsx-a11y/accessible-emoji",
+    "fatal": false,
+    "message": "Emojis should be wrapped in <span>, have role=\"img\", and have an accessible description with aria-label or aria-labelledby.",
+    "line": 1,
+    "column": 6,
+    "endLine": 1,
+    "endColumn": 12,
+    "fix": null,
+    "suggestions": []
+   },
+   {
+    "ruleId": "jsx-a11y/accessible-emoji",
+    "fatal": false,
+    "message": "Emojis should be wrapped in <span>, have role=\"img\", and have an accessible description with aria-label or aria-labelledby.",
+    "line": 1,
+    "column": 21,
+    "endLine": 1,
+    "endColumn": 24,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "extra/accessible-emoji.json",
+  "code": "<p>🐼</p>; <p>🐼</p>; <p>🐼</p>",
+  "difference": "upstream tests the text with emoji-regex's global regular expression through safe-regex-test, so after a match the next test in the file starts at the expression's lastIndex, and an emoji before that position in the next element's text is missed; the port tests each text from its start",
+  "bug": true,
+  "messages": [
+   {
+    "ruleId": "jsx-a11y/accessible-emoji",
+    "fatal": false,
+    "message": "Emojis should be wrapped in <span>, have role=\"img\", and have an accessible description with aria-label or aria-labelledby.",
+    "line": 1,
+    "column": 1,
+    "endLine": 1,
+    "endColumn": 4,
+    "fix": null,
+    "suggestions": []
+   },
+   {
+    "ruleId": "jsx-a11y/accessible-emoji",
+    "fatal": false,
+    "message": "Emojis should be wrapped in <span>, have role=\"img\", and have an accessible description with aria-label or aria-labelledby.",
+    "line": 1,
+    "column": 12,
+    "endLine": 1,
+    "endColumn": 15,
+    "fix": null,
+    "suggestions": []
+   },
+   {
+    "ruleId": "jsx-a11y/accessible-emoji",
+    "fatal": false,
+    "message": "Emojis should be wrapped in <span>, have role=\"img\", and have an accessible description with aria-label or aria-labelledby.",
+    "line": 1,
+    "column": 23,
+    "endLine": 1,
+    "endColumn": 26,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "extra/accessible-emoji.json",
+  "code": "<p>a 🐼</p>; <p>🐼</p>",
+  "difference": "upstream tests the text with emoji-regex's global regular expression through safe-regex-test, so after a match the next test in the file starts at the expression's lastIndex, and an emoji before that position in the next element's text is missed; the port tests each text from its start",
+  "bug": true,
+  "messages": [
+   {
+    "ruleId": "jsx-a11y/accessible-emoji",
+    "fatal": false,
+    "message": "Emojis should be wrapped in <span>, have role=\"img\", and have an accessible description with aria-label or aria-labelledby.",
+    "line": 1,
+    "column": 1,
+    "endLine": 1,
+    "endColumn": 4,
+    "fix": null,
+    "suggestions": []
+   },
+   {
+    "ruleId": "jsx-a11y/accessible-emoji",
+    "fatal": false,
+    "message": "Emojis should be wrapped in <span>, have role=\"img\", and have an accessible description with aria-label or aria-labelledby.",
+    "line": 1,
+    "column": 14,
+    "endLine": 1,
+    "endColumn": 17,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "extra/anchor-ambiguous-text.json",
+  "code": "<a aria-label>here</a>",
+  "options": [],
+  "difference": "an aria-label, or the alt of an img, whose literal value is truthy and not a string: getAccessibleChildText calls trim on it, which throws; the port converts the value to a string",
+  "messages": []
+ },
+ {
+  "file": "extra/anchor-ambiguous-text.json",
+  "code": "<a aria-label={1}>here</a>",
+  "options": [],
+  "difference": "an aria-label, or the alt of an img, whose literal value is truthy and not a string: getAccessibleChildText calls trim on it, which throws; the port converts the value to a string",
+  "messages": []
+ },
+ {
+  "file": "extra/anchor-ambiguous-text.json",
+  "code": "<a><img alt={2} /></a>",
+  "options": [],
+  "difference": "an aria-label, or the alt of an img, whose literal value is truthy and not a string: getAccessibleChildText calls trim on it, which throws; the port converts the value to a string",
+  "messages": []
+ },
+ {
+  "file": "extra/anchor-ambiguous-text.json",
+  "code": "<a><img alt /></a>",
+  "options": [],
+  "difference": "an aria-label, or the alt of an img, whose literal value is truthy and not a string: getAccessibleChildText calls trim on it, which throws; the port converts the value to a string",
+  "messages": []
+ },
+ {
+  "file": "extra/anchor-ambiguous-text.json",
+  "code": "<a aria-label>here</a>",
+  "options": [
+   {
+    "words": [
+     "true"
+    ]
+   }
+  ],
+  "difference": "an aria-label, or the alt of an img, whose literal value is truthy and not a string: getAccessibleChildText calls trim on it, which throws; the port converts the value to a string",
+  "messages": [
+   {
+    "ruleId": "jsx-a11y/anchor-ambiguous-text",
+    "fatal": false,
+    "message": "Ambiguous text within anchor. Screen reader users rely on link text for context; the words \"true\" are ambiguous and do not provide enough context.",
+    "line": 1,
+    "column": 1,
+    "endLine": 1,
+    "endColumn": 15,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "extra/anchor-ambiguous-text.json",
+  "code": "<a aria-label={1}>here</a>",
+  "options": [
+   {
+    "words": [
+     "1"
+    ]
+   }
+  ],
+  "difference": "an aria-label, or the alt of an img, whose literal value is truthy and not a string: getAccessibleChildText calls trim on it, which throws; the port converts the value to a string",
+  "messages": [
+   {
+    "ruleId": "jsx-a11y/anchor-ambiguous-text",
+    "fatal": false,
+    "message": "Ambiguous text within anchor. Screen reader users rely on link text for context; the words \"1\" are ambiguous and do not provide enough context.",
+    "line": 1,
+    "column": 1,
+    "endLine": 1,
+    "endColumn": 19,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "extra/anchor-ambiguous-text.json",
+  "code": "<a><img alt={2} /></a>",
+  "options": [
+   {
+    "words": [
+     "2"
+    ]
+   }
+  ],
+  "difference": "an aria-label, or the alt of an img, whose literal value is truthy and not a string: getAccessibleChildText calls trim on it, which throws; the port converts the value to a string",
+  "messages": [
+   {
+    "ruleId": "jsx-a11y/anchor-ambiguous-text",
+    "fatal": false,
+    "message": "Ambiguous text within anchor. Screen reader users rely on link text for context; the words \"2\" are ambiguous and do not provide enough context.",
+    "line": 1,
+    "column": 1,
+    "endLine": 1,
+    "endColumn": 4,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "extra/lang.json",
+  "code": "<html lang=\"en-constructor\" />",
+  "difference": "a subtag that is a lowercase name of Object.prototype (constructor, __proto__): language-tags looks up the registry index as a JavaScript object, finds the inherited property and treats the subtag as known; the port treats it as unknown, so the tag is not valid",
+  "bug": true,
+  "messages": [
+   {
+    "ruleId": "jsx-a11y/lang",
+    "fatal": false,
+    "message": "lang attribute must have a valid value.",
+    "line": 1,
+    "column": 7,
+    "endLine": 1,
+    "endColumn": 28,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "extra/lang.json",
+  "code": "<html lang=\"en-__proto__\" />",
+  "difference": "a subtag that is a lowercase name of Object.prototype (constructor, __proto__): language-tags looks up the registry index as a JavaScript object, finds the inherited property and treats the subtag as known; the port treats it as unknown, so the tag is not valid",
+  "bug": true,
+  "messages": [
+   {
+    "ruleId": "jsx-a11y/lang",
+    "fatal": false,
+    "message": "lang attribute must have a valid value.",
+    "line": 1,
+    "column": 7,
+    "endLine": 1,
+    "endColumn": 26,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "extra/lang.json",
+  "code": "<html lang />",
+  "difference": "a lang attribute of an html element whose literal value is not a string (a number, a boolean, an array, or true for an attribute without a value): language-tags calls trim on it, which throws; the port reports the value as not a valid language tag",
+  "messages": [
+   {
+    "ruleId": "jsx-a11y/lang",
+    "fatal": false,
+    "message": "lang attribute must have a valid value.",
+    "line": 1,
+    "column": 7,
+    "endLine": 1,
+    "endColumn": 11,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "extra/lang.json",
+  "code": "<html lang={1} />",
+  "difference": "a lang attribute of an html element whose literal value is not a string (a number, a boolean, an array, or true for an attribute without a value): language-tags calls trim on it, which throws; the port reports the value as not a valid language tag",
+  "messages": [
+   {
+    "ruleId": "jsx-a11y/lang",
+    "fatal": false,
+    "message": "lang attribute must have a valid value.",
+    "line": 1,
+    "column": 7,
+    "endLine": 1,
+    "endColumn": 15,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "extra/lang.json",
+  "code": "<html lang={true} />",
+  "difference": "a lang attribute of an html element whose literal value is not a string (a number, a boolean, an array, or true for an attribute without a value): language-tags calls trim on it, which throws; the port reports the value as not a valid language tag",
+  "messages": [
+   {
+    "ruleId": "jsx-a11y/lang",
+    "fatal": false,
+    "message": "lang attribute must have a valid value.",
+    "line": 1,
+    "column": 7,
+    "endLine": 1,
+    "endColumn": 18,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "extra/lang.json",
+  "code": "<html lang={[\"en\"]} />",
+  "difference": "a lang attribute of an html element whose literal value is not a string (a number, a boolean, an array, or true for an attribute without a value): language-tags calls trim on it, which throws; the port reports the value as not a valid language tag",
+  "messages": [
+   {
+    "ruleId": "jsx-a11y/lang",
+    "fatal": false,
+    "message": "lang attribute must have a valid value.",
+    "line": 1,
+    "column": 7,
+    "endLine": 1,
+    "endColumn": 20,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "extra/lang.json",
+  "code": "<html LANG={false} />",
+  "difference": "a lang attribute of an html element whose literal value is not a string (a number, a boolean, an array, or true for an attribute without a value): language-tags calls trim on it, which throws; the port reports the value as not a valid language tag",
+  "messages": [
+   {
+    "ruleId": "jsx-a11y/lang",
+    "fatal": false,
+    "message": "lang attribute must have a valid value.",
+    "line": 1,
+    "column": 7,
+    "endLine": 1,
+    "endColumn": 19,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "extra/prefer-tag-over-role.json",
+  "code": "<div role={1} />",
+  "difference": "a truthy role value that is not a string (a number, an object, true for an attribute without a value, or an array with a \" \" item): getLastPropValue calls lastIndexOf or substring on it, which throws; the port does not check the value, as upstream does for other arrays, which no role equals",
+  "messages": []
+ },
+ {
+  "file": "extra/prefer-tag-over-role.json",
+  "code": "<div role />",
+  "difference": "a truthy role value that is not a string (a number, an object, true for an attribute without a value, or an array with a \" \" item): getLastPropValue calls lastIndexOf or substring on it, which throws; the port does not check the value, as upstream does for other arrays, which no role equals",
+  "messages": []
+ },
+ {
+  "file": "extra/prefer-tag-over-role.json",
+  "code": "<div role={{}} />",
+  "difference": "a truthy role value that is not a string (a number, an object, true for an attribute without a value, or an array with a \" \" item): getLastPropValue calls lastIndexOf or substring on it, which throws; the port does not check the value, as upstream does for other arrays, which no role equals",
+  "messages": []
+ },
+ {
+  "file": "extra/prefer-tag-over-role.json",
+  "code": "<div role={[\"a\", \" \", \"button\"]} />",
+  "difference": "a truthy role value that is not a string (a number, an object, true for an attribute without a value, or an array with a \" \" item): getLastPropValue calls lastIndexOf or substring on it, which throws; the port does not check the value, as upstream does for other arrays, which no role equals",
+  "messages": []
  }
 ]

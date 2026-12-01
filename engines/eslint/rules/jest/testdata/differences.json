@@ -58,5 +58,430 @@
     "suggestions": []
    }
   ]
+ },
+ {
+  "file": "testdata/extra/prefer-comparison-matcher.json",
+  "code": "expect().toBe(true);",
+  "difference": "expect has no argument: upstream reads the type of expect's first argument, which is undefined, and throws; the port does not report",
+  "messages": []
+ },
+ {
+  "file": "testdata/extra/prefer-equality-matcher.json",
+  "code": "expect().toBe(true);",
+  "difference": "expect has no argument: upstream reads the type of expect's first argument, which is undefined, and throws; the port does not report",
+  "messages": []
+ },
+ {
+  "file": "testdata/extra/prefer-to-have-length.json",
+  "code": "expect().toBe(1);",
+  "difference": "expect has no argument: upstream reads the type of expect's first argument, which is undefined, and throws; the port does not report",
+  "messages": []
+ },
+ {
+  "file": "testdata/extra/prefer-to-be.json",
+  "code": "expect(a)['not'].toBeUndefined();",
+  "difference": "a computed `not` modifier (upstream's fix writes `expect(a)].toBeDefined()`): upstream removes the member access from one character before its property, which is not the `.` or `[` token when there is space or a parenthesis before the property or the access is computed, so the fix leaves part of the access and produces code that does not parse; the port removes the access from its `.`, `?.` or `[` token",
+  "bug": true,
+  "messages": [
+   {
+    "ruleId": "jest/prefer-to-be",
+    "fatal": false,
+    "message": "Use `toBeDefined` instead",
+    "line": 1,
+    "column": 18,
+    "endLine": 1,
+    "endColumn": 31,
+    "fix": {
+     "range": [
+      9,
+      30
+     ],
+     "text": ".toBeDefined"
+    },
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "testdata/extra/prefer-to-be.json",
+  "code": "expect(a)['not']['toBeDefined']();",
+  "difference": "a computed `not` modifier (upstream's fix writes `expect(a)]['toBeUndefined']()`): upstream removes the member access from one character before its property, which is not the `.` or `[` token when there is space or a parenthesis before the property or the access is computed, so the fix leaves part of the access and produces code that does not parse; the port removes the access from its `.`, `?.` or `[` token",
+  "bug": true,
+  "messages": [
+   {
+    "ruleId": "jest/prefer-to-be",
+    "fatal": false,
+    "message": "Use `toBeUndefined` instead",
+    "line": 1,
+    "column": 18,
+    "endLine": 1,
+    "endColumn": 31,
+    "fix": {
+     "range": [
+      9,
+      30
+     ],
+     "text": "['toBeUndefined'"
+    },
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "testdata/extra/prefer-to-be.json",
+  "code": "expect(a). not.toBeUndefined();",
+  "difference": "a space between the `.` and the `not` modifier (upstream's fix writes `expect(a)..toBeDefined()`): upstream removes the member access from one character before its property, which is not the `.` or `[` token when there is space or a parenthesis before the property or the access is computed, so the fix leaves part of the access and produces code that does not parse; the port removes the access from its `.`, `?.` or `[` token",
+  "bug": true,
+  "messages": [
+   {
+    "ruleId": "jest/prefer-to-be",
+    "fatal": false,
+    "message": "Use `toBeDefined` instead",
+    "line": 1,
+    "column": 16,
+    "endLine": 1,
+    "endColumn": 29,
+    "fix": {
+     "range": [
+      9,
+      28
+     ],
+     "text": ".toBeDefined"
+    },
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "testdata/extra/prefer-to-contain.json",
+  "code": "expect(a . includes(b)).toBe(false);",
+  "difference": "a space between the `.` and `includes` (upstream's fix writes `expect(a .).not.toContain(b)`): upstream removes the member access from one character before its property, which is not the `.` or `[` token when there is space or a parenthesis before the property or the access is computed, so the fix leaves part of the access and produces code that does not parse; the port removes the access from its `.`, `?.` or `[` token",
+  "bug": true,
+  "messages": [
+   {
+    "ruleId": "jest/prefer-to-contain",
+    "fatal": false,
+    "message": "Use toContain() instead",
+    "line": 1,
+    "column": 25,
+    "endLine": 1,
+    "endColumn": 29,
+    "fix": {
+     "range": [
+      9,
+      34
+     ],
+     "text": ").not.toContain(b"
+    },
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "testdata/extra/prefer-to-contain.json",
+  "code": "expect((a)[('includes')](b)).toBe(true);",
+  "difference": "a parenthesized computed `includes` (upstream's fix writes `expect((a)[).toContain(b)`): upstream removes the member access from one character before its property, which is not the `.` or `[` token when there is space or a parenthesis before the property or the access is computed, so the fix leaves part of the access and produces code that does not parse; the port removes the access from its `.`, `?.` or `[` token",
+  "bug": true,
+  "messages": [
+   {
+    "ruleId": "jest/prefer-to-contain",
+    "fatal": false,
+    "message": "Use toContain() instead",
+    "line": 1,
+    "column": 30,
+    "endLine": 1,
+    "endColumn": 34,
+    "fix": {
+     "range": [
+      10,
+      38
+     ],
+     "text": ").toContain(b"
+    },
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "testdata/extra/prefer-to-have-length.json",
+  "code": "expect(a . length).toBe(1);",
+  "difference": "a space between the `.` and `length` (upstream's fix writes `expect(a .).toHaveLength(1)`): upstream removes the member access from one character before its property, which is not the `.` or `[` token when there is space or a parenthesis before the property or the access is computed, so the fix leaves part of the access and produces code that does not parse; the port removes the access from its `.`, `?.` or `[` token",
+  "bug": true,
+  "messages": [
+   {
+    "ruleId": "jest/prefer-to-have-length",
+    "fatal": false,
+    "message": "Use toHaveLength() instead",
+    "line": 1,
+    "column": 20,
+    "endLine": 1,
+    "endColumn": 24,
+    "fix": {
+     "range": [
+      9,
+      23
+     ],
+     "text": ").toHaveLength"
+    },
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "testdata/extra/prefer-to-have-length.json",
+  "code": "expect(a[('length')]).toBe(1);",
+  "difference": "a parenthesized computed `length` (upstream's fix writes `expect(a[).toHaveLength(1)`): upstream removes the member access from one character before its property, which is not the `.` or `[` token when there is space or a parenthesis before the property or the access is computed, so the fix leaves part of the access and produces code that does not parse; the port removes the access from its `.`, `?.` or `[` token",
+  "bug": true,
+  "messages": [
+   {
+    "ruleId": "jest/prefer-to-have-length",
+    "fatal": false,
+    "message": "Use toHaveLength() instead",
+    "line": 1,
+    "column": 23,
+    "endLine": 1,
+    "endColumn": 27,
+    "fix": {
+     "range": [
+      8,
+      26
+     ],
+     "text": ").toHaveLength"
+    },
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "testdata/extra/prefer-to-have-been-called.json",
+  "code": "expect(a).toHaveBeenCalledTimes();",
+  "difference": "a matcher call without arguments: upstream reads the type of the matcher's first argument (getFirstMatcherArg) without checking that there is one and throws; the port does not report",
+  "messages": []
+ },
+ {
+  "file": "testdata/extra/prefer-to-have-been-called-times.json",
+  "code": "expect().toHaveLength(1);",
+  "difference": "expect() without arguments: upstream reads the type of expect's first argument without checking that there is one and throws; the port does not report",
+  "messages": []
+ },
+ {
+  "file": "testdata/extra/prefer-expect-resolves.json",
+  "code": "async () => { expect().toBe(1); }",
+  "difference": "expect() without arguments: upstream reads the type of expect's first argument without checking that there is one and throws; the port does not report",
+  "messages": []
+ },
+ {
+  "file": "testdata/extra/prefer-expect-resolves.json",
+  "code": "async () => { expect(await /* c */ a, b).not.toBe(1); expect(await (a)).resolves.toBe(1); }",
+  "difference": "a parenthesized awaited expression: upstream's fix removes the text from `await` to the start of the awaited expression, which leaves its closing parenthesis (`expect(await (a))` becomes `expect(a))`, a syntax error); the port removes the text from `await` to the token after it (`expect((a))`)",
+  "bug": true,
+  "messages": [
+   {
+    "ruleId": "jest/prefer-expect-resolves",
+    "fatal": false,
+    "message": "Use `await expect(...).resolves instead",
+    "line": 1,
+    "column": 22,
+    "endLine": 1,
+    "endColumn": 37,
+    "fix": {
+     "range": [
+      14,
+      40
+     ],
+     "text": "await expect(a, b).resolves"
+    },
+    "suggestions": []
+   },
+   {
+    "ruleId": "jest/prefer-expect-resolves",
+    "fatal": false,
+    "message": "Use `await expect(...).resolves instead",
+    "line": 1,
+    "column": 62,
+    "endLine": 1,
+    "endColumn": 71,
+    "fix": {
+     "range": [
+      54,
+      71
+     ],
+     "text": "await expect((a)).resolves"
+    },
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "testdata/extra/prefer-lowercase-title.json",
+  "code": "test('It\\'s \\\"quoted\\\"\\n', () => {});",
+  "difference": "a title with escape sequences: upstream's fix writes the value of the string (getStringValue gives the value of a string literal, in which escape sequences are replaced by the characters they stand for, and the fix writes that value between the literal's quotes), which ends the literal at the apostrophe and puts a line break in it, a syntax error; the port lowercases the first character and keeps the rest of the literal's source text",
+  "bug": true,
+  "messages": [
+   {
+    "ruleId": "jest/prefer-lowercase-title",
+    "fatal": false,
+    "message": "`test`s should begin with lowercase",
+    "line": 1,
+    "column": 6,
+    "endLine": 1,
+    "endColumn": 26,
+    "fix": {
+     "range": [
+      6,
+      24
+     ],
+     "text": "it\\'s \\\"quoted\\\"\\n"
+    },
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "testdata/extra/prefer-lowercase-title.json",
+  "code": "describe(\"\\u0041bc \\t\", () => {});",
+  "difference": "a title with escape sequences: upstream's fix writes the value of the string (getStringValue gives the value of a string literal, in which escape sequences are replaced by the characters they stand for, and the fix writes that value between the literal's quotes), here a tab character in place of \\t; the port lowercases the first character, given by the escape sequence \\u0041, and keeps the rest of the literal's source text",
+  "bug": true,
+  "messages": [
+   {
+    "ruleId": "jest/prefer-lowercase-title",
+    "fatal": false,
+    "message": "`describe`s should begin with lowercase",
+    "line": 1,
+    "column": 10,
+    "endLine": 1,
+    "endColumn": 23,
+    "fix": {
+     "range": [
+      10,
+      21
+     ],
+     "text": "abc \\t"
+    },
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "testdata/extra/prefer-expect-assertions.json",
+  "code": "test('a', () => { test('b', () => {}); }); test(expect.hasAssertions(), () => {});",
+  "difference": "a test nested in another test: the exit of the nested test ends the test case for the rule, so the exit of the outer test's function does not lower the rule's count of functions, which stays at 1; for the expect.hasAssertions() call in the arguments of the next test, isFirstStatement finds no block or arrow function among its ancestors and throws \"Could not find BlockStatement\"; the port answers that the call is not the first statement of a block; it reports the three tests, none of which starts with an expect.assertions or expect.hasAssertions call",
+  "messages": [
+   {
+    "ruleId": "jest/prefer-expect-assertions",
+    "fatal": false,
+    "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+    "line": 1,
+    "column": 1,
+    "endLine": 1,
+    "endColumn": 42,
+    "fix": null,
+    "suggestions": [
+     {
+      "desc": "Add `expect.hasAssertions()`",
+      "fix": {
+       "range": [
+        17,
+        17
+       ],
+       "text": "expect.hasAssertions();"
+      }
+     },
+     {
+      "desc": "Add `expect.assertions(<number of assertions>)`",
+      "fix": {
+       "range": [
+        17,
+        17
+       ],
+       "text": "expect.assertions();"
+      }
+     }
+    ]
+   },
+   {
+    "ruleId": "jest/prefer-expect-assertions",
+    "fatal": false,
+    "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+    "line": 1,
+    "column": 19,
+    "endLine": 1,
+    "endColumn": 38,
+    "fix": null,
+    "suggestions": [
+     {
+      "desc": "Add `expect.hasAssertions()`",
+      "fix": {
+       "range": [
+        35,
+        35
+       ],
+       "text": "expect.hasAssertions();"
+      }
+     },
+     {
+      "desc": "Add `expect.assertions(<number of assertions>)`",
+      "fix": {
+       "range": [
+        35,
+        35
+       ],
+       "text": "expect.assertions();"
+      }
+     }
+    ]
+   },
+   {
+    "ruleId": "jest/prefer-expect-assertions",
+    "fatal": false,
+    "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+    "line": 1,
+    "column": 44,
+    "endLine": 1,
+    "endColumn": 82,
+    "fix": null,
+    "suggestions": [
+     {
+      "desc": "Add `expect.hasAssertions()`",
+      "fix": {
+       "range": [
+        79,
+        79
+       ],
+       "text": "expect.hasAssertions();"
+      }
+     },
+     {
+      "desc": "Add `expect.assertions(<number of assertions>)`",
+      "fix": {
+       "range": [
+        79,
+        79
+       ],
+       "text": "expect.assertions();"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "file": "testdata/typescript/unbound-method.json",
+  "code": "\nclass Foo {\n  floor = function () {};\n}\n\nconst { floor } = Math.random() > 0.5 ? new Foo() : Math;\n      ",
+  "difference": "The pattern's type is the union of Foo and Math, and @typescript-eslint/unbound-method reports the first constituent whose property is a method. TypeScript 5.9 orders the union by type id, which puts Math first here, so upstream reports Math.floor, a method without a `this` parameter (unboundWithoutThisAnnotation); TypeScript 7 sorts the constituents by name (Foo before Math), so the port reports Foo's floor, a property initialized with a function (unbound). The same case is a documented difference of the port of @typescript-eslint/unbound-method.",
+  "typescript": true,
+  "messages": [
+   {
+    "ruleId": "jest/unbound-method",
+    "fatal": false,
+    "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. ",
+    "line": 6,
+    "column": 9,
+    "endLine": 6,
+    "endColumn": 14,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
  }
 ]

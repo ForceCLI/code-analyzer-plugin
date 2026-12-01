@@ -1,0 +1,214 @@
+{
+ "rule": "jest/no-test-return-statement",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "it(\"noop\", function () {});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test(\"noop\", () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test(\"one\", () => expect(1).toBe(1));",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test(\"empty\")",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test(\"one\", () => {\n  expect(1).toBe(1);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it(\"one\", function () {\n  expect(1).toBe(1);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it(\"one\", myTest);\nfunction myTest() {\n  expect(1).toBe(1);\n}",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it(\"one\", () => expect(1).toBe(1));\nfunction myHelper() {}",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "test(\"one\", () => {\n  return expect(1).toBe(1);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-test-return-statement",
+     "fatal": false,
+     "message": "Jest tests should not return a value",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it(\"one\", function () {\n  return expect(1).toBe(1);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-test-return-statement",
+     "fatal": false,
+     "message": "Jest tests should not return a value",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it.skip(\"one\", function () {\n  return expect(1).toBe(1);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-test-return-statement",
+     "fatal": false,
+     "message": "Jest tests should not return a value",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it.each``(\"one\", function () {\n  return expect(1).toBe(1);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-test-return-statement",
+     "fatal": false,
+     "message": "Jest tests should not return a value",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it.each()(\"one\", function () {\n  return expect(1).toBe(1);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-test-return-statement",
+     "fatal": false,
+     "message": "Jest tests should not return a value",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it.only.each``(\"one\", function () {\n  return expect(1).toBe(1);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-test-return-statement",
+     "fatal": false,
+     "message": "Jest tests should not return a value",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it.only.each()(\"one\", function () {\n  return expect(1).toBe(1);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-test-return-statement",
+     "fatal": false,
+     "message": "Jest tests should not return a value",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it(\"one\", myTest);\nfunction myTest () {\n  return expect(1).toBe(1);\n}",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-test-return-statement",
+     "fatal": false,
+     "message": "Jest tests should not return a value",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

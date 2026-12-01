@@ -1,0 +1,1071 @@
+{
+ "rule": "import/enforce-node-protocol-usage",
+ "skipped": 1,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import unicorn from \"unicorn\";",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import fs from \"./fs\";",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import fs from \"unknown-builtin-module\";",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import fs from \"node:fs\";",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        async function foo() {\n          const fs = await import(fs);\n        }\n      ",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        async function foo() {\n          const fs = await import(0);\n        }\n      ",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        async function foo() {\n          const fs = await import(`fs`);\n        }\n      ",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import \"punycode/\";",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const fs = require(\"node:fs\");",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const fs = require(\"node:fs/promises\");",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/node-version": "16.0.0"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const fs = require(fs);",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const fs = notRequire(\"fs\");",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const fs = foo.require(\"fs\");",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const fs = globalThis.tryResolve(\"fs\");",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const fs = require(`fs`);",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const fs = require?.(\"fs\");",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const fs = require(\"fs\", extra);",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const fs = require();",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const fs = require(...[\"fs\"]);",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const fs = require(\"unicorn\");",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import fs from \"fs\";",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const fs = require(\"fs\");",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const fs = require(\"fs/promises\");",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/node-version": "16.0.0"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import \"punycode/\";",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const fs = require(\"node:test\");",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/node-version": "16.0.0"
+   },
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import x from \"node:fs\";",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/node-version": "16.0.0"
+   },
+   "messages": [
+    {
+     "ruleId": "import/enforce-node-protocol-usage",
+     "fatal": false,
+     "message": "Prefer `fs` over `node:fs`.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": {
+      "range": [
+       15,
+       20
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export {promises} from \"node:fs\";",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/node-version": "16.0.0"
+   },
+   "messages": [
+    {
+     "ruleId": "import/enforce-node-protocol-usage",
+     "fatal": false,
+     "message": "Prefer `fs` over `node:fs`.",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": {
+      "range": [
+       24,
+       29
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        async function foo() {\n          const x = await import('node:fs');\n        }\n      ",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/node-version": "16.0.0"
+   },
+   "messages": [
+    {
+     "ruleId": "import/enforce-node-protocol-usage",
+     "fatal": false,
+     "message": "Prefer `fs` over `node:fs`.",
+     "line": 3,
+     "column": 34,
+     "endLine": 3,
+     "endColumn": 43,
+     "fix": {
+      "range": [
+       66,
+       71
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import x from \"node:fs/promises\";",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/node-version": "16.0.0"
+   },
+   "messages": [
+    {
+     "ruleId": "import/enforce-node-protocol-usage",
+     "fatal": false,
+     "message": "Prefer `fs/promises` over `node:fs/promises`.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": {
+      "range": [
+       15,
+       20
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export {promises} from \"node:fs/promises\";",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/node-version": "16.0.0"
+   },
+   "messages": [
+    {
+     "ruleId": "import/enforce-node-protocol-usage",
+     "fatal": false,
+     "message": "Prefer `fs/promises` over `node:fs/promises`.",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 42,
+     "fix": {
+      "range": [
+       24,
+       29
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        async function foo() {\n          const x = await import('node:fs/promises');\n        }\n      ",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/node-version": "16.0.0"
+   },
+   "messages": [
+    {
+     "ruleId": "import/enforce-node-protocol-usage",
+     "fatal": false,
+     "message": "Prefer `fs/promises` over `node:fs/promises`.",
+     "line": 3,
+     "column": 34,
+     "endLine": 3,
+     "endColumn": 52,
+     "fix": {
+      "range": [
+       66,
+       71
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import x from \"node:buffer\";",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/node-version": "16.0.0"
+   },
+   "messages": [
+    {
+     "ruleId": "import/enforce-node-protocol-usage",
+     "fatal": false,
+     "message": "Prefer `buffer` over `node:buffer`.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       15,
+       20
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export {promises} from \"node:buffer\";",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/node-version": "16.0.0"
+   },
+   "messages": [
+    {
+     "ruleId": "import/enforce-node-protocol-usage",
+     "fatal": false,
+     "message": "Prefer `buffer` over `node:buffer`.",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 37,
+     "fix": {
+      "range": [
+       24,
+       29
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        async function foo() {\n          const x = await import('node:buffer');\n        }\n      ",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/node-version": "16.0.0"
+   },
+   "messages": [
+    {
+     "ruleId": "import/enforce-node-protocol-usage",
+     "fatal": false,
+     "message": "Prefer `buffer` over `node:buffer`.",
+     "line": 3,
+     "column": 34,
+     "endLine": 3,
+     "endColumn": 47,
+     "fix": {
+      "range": [
+       66,
+       71
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import x from \"node:child_process\";",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/node-version": "16.0.0"
+   },
+   "messages": [
+    {
+     "ruleId": "import/enforce-node-protocol-usage",
+     "fatal": false,
+     "message": "Prefer `child_process` over `node:child_process`.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 35,
+     "fix": {
+      "range": [
+       15,
+       20
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export {promises} from \"node:child_process\";",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/node-version": "16.0.0"
+   },
+   "messages": [
+    {
+     "ruleId": "import/enforce-node-protocol-usage",
+     "fatal": false,
+     "message": "Prefer `child_process` over `node:child_process`.",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 44,
+     "fix": {
+      "range": [
+       24,
+       29
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        async function foo() {\n          const x = await import('node:child_process');\n        }\n      ",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/node-version": "16.0.0"
+   },
+   "messages": [
+    {
+     "ruleId": "import/enforce-node-protocol-usage",
+     "fatal": false,
+     "message": "Prefer `child_process` over `node:child_process`.",
+     "line": 3,
+     "column": 34,
+     "endLine": 3,
+     "endColumn": 54,
+     "fix": {
+      "range": [
+       66,
+       71
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import x from \"node:timers/promises\";",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/node-version": "16.0.0"
+   },
+   "messages": [
+    {
+     "ruleId": "import/enforce-node-protocol-usage",
+     "fatal": false,
+     "message": "Prefer `timers/promises` over `node:timers/promises`.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 37,
+     "fix": {
+      "range": [
+       15,
+       20
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export {promises} from \"node:timers/promises\";",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/node-version": "16.0.0"
+   },
+   "messages": [
+    {
+     "ruleId": "import/enforce-node-protocol-usage",
+     "fatal": false,
+     "message": "Prefer `timers/promises` over `node:timers/promises`.",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 46,
+     "fix": {
+      "range": [
+       24,
+       29
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        async function foo() {\n          const x = await import('node:timers/promises');\n        }\n      ",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/node-version": "16.0.0"
+   },
+   "messages": [
+    {
+     "ruleId": "import/enforce-node-protocol-usage",
+     "fatal": false,
+     "message": "Prefer `timers/promises` over `node:timers/promises`.",
+     "line": 3,
+     "column": 34,
+     "endLine": 3,
+     "endColumn": 56,
+     "fix": {
+      "range": [
+       66,
+       71
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import fs from \"node:fs/promises\";",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/node-version": "16.0.0"
+   },
+   "messages": [
+    {
+     "ruleId": "import/enforce-node-protocol-usage",
+     "fatal": false,
+     "message": "Prefer `fs/promises` over `node:fs/promises`.",
+     "line": 1,
+     "column": 16,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": {
+      "range": [
+       16,
+       21
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export {default} from \"node:fs/promises\";",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/node-version": "16.0.0"
+   },
+   "messages": [
+    {
+     "ruleId": "import/enforce-node-protocol-usage",
+     "fatal": false,
+     "message": "Prefer `fs/promises` over `node:fs/promises`.",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 41,
+     "fix": {
+      "range": [
+       23,
+       28
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n      async function foo() {\n        const fs = await import('node:fs/promises');\n      }\n    ",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/node-version": "16.0.0"
+   },
+   "messages": [
+    {
+     "ruleId": "import/enforce-node-protocol-usage",
+     "fatal": false,
+     "message": "Prefer `fs/promises` over `node:fs/promises`.",
+     "line": 3,
+     "column": 33,
+     "endLine": 3,
+     "endColumn": 51,
+     "fix": {
+      "range": [
+       63,
+       68
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import {promises} from \"node:fs\";",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/node-version": "16.0.0"
+   },
+   "messages": [
+    {
+     "ruleId": "import/enforce-node-protocol-usage",
+     "fatal": false,
+     "message": "Prefer `fs` over `node:fs`.",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": {
+      "range": [
+       24,
+       29
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export {default as promises} from \"node:fs\";",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/node-version": "16.0.0"
+   },
+   "messages": [
+    {
+     "ruleId": "import/enforce-node-protocol-usage",
+     "fatal": false,
+     "message": "Prefer `fs` over `node:fs`.",
+     "line": 1,
+     "column": 35,
+     "endLine": 1,
+     "endColumn": 44,
+     "fix": {
+      "range": [
+       35,
+       40
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n      async function foo() {\n        const fs = await import(\"node:fs/promises\");\n      }\n    ",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/node-version": "16.0.0"
+   },
+   "messages": [
+    {
+     "ruleId": "import/enforce-node-protocol-usage",
+     "fatal": false,
+     "message": "Prefer `fs/promises` over `node:fs/promises`.",
+     "line": 3,
+     "column": 33,
+     "endLine": 3,
+     "endColumn": 51,
+     "fix": {
+      "range": [
+       63,
+       68
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import \"node:buffer\";",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/node-version": "16.0.0"
+   },
+   "messages": [
+    {
+     "ruleId": "import/enforce-node-protocol-usage",
+     "fatal": false,
+     "message": "Prefer `buffer` over `node:buffer`.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": {
+      "range": [
+       8,
+       13
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import \"node:child_process\";",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/node-version": "16.0.0"
+   },
+   "messages": [
+    {
+     "ruleId": "import/enforce-node-protocol-usage",
+     "fatal": false,
+     "message": "Prefer `child_process` over `node:child_process`.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       8,
+       13
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import \"node:timers/promises\";",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/node-version": "16.0.0"
+   },
+   "messages": [
+    {
+     "ruleId": "import/enforce-node-protocol-usage",
+     "fatal": false,
+     "message": "Prefer `timers/promises` over `node:timers/promises`.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 30,
+     "fix": {
+      "range": [
+       8,
+       13
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const {promises} = require(\"node:fs\")",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/node-version": "16.0.0"
+   },
+   "messages": [
+    {
+     "ruleId": "import/enforce-node-protocol-usage",
+     "fatal": false,
+     "message": "Prefer `fs` over `node:fs`.",
+     "line": 1,
+     "column": 28,
+     "endLine": 1,
+     "endColumn": 37,
+     "fix": {
+      "range": [
+       28,
+       33
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const fs = require(\"node:fs/promises\")",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/node-version": "16.0.0"
+   },
+   "messages": [
+    {
+     "ruleId": "import/enforce-node-protocol-usage",
+     "fatal": false,
+     "message": "Prefer `fs/promises` over `node:fs/promises`.",
+     "line": 1,
+     "column": 20,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": {
+      "range": [
+       20,
+       25
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

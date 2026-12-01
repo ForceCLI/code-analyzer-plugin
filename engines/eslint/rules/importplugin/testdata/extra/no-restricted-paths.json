@@ -1,0 +1,247 @@
+{
+ "rule": "import/no-restricted-paths",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import a from '../server/one'",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": "<testdata>/tests/files/port-cases/p/restricted/client",
+       "from": "<testdata>/tests/files/port-cases/p/restricted/server",
+       "except": [
+        "./one.js"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/p/restricted/client/index.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import a from '../server/one'",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": "<testdata>/tests/files/port-cases/p/restricted/client",
+       "from": "<testdata>/tests/files/port-cases/p/restricted/server/*.js",
+       "except": [
+        "**/one.js"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/p/restricted/client/index.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import a from '../server/one'",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": "<testdata>/tests/files/port-cases/p/restricted/other",
+       "from": "<testdata>/tests/files/port-cases/p/restricted/server"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/p/restricted/client/index.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import a from '../server/two'",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": "<testdata>/tests/files/port-cases/p/restricted/client",
+       "from": "<testdata>/tests/files/port-cases/p/restricted/server",
+       "except": [
+        "./one.js"
+       ],
+       "message": "Use the API."
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/p/restricted/client/index.js",
+   "messages": [
+    {
+     "ruleId": "import/no-restricted-paths",
+     "fatal": false,
+     "message": "Unexpected path \"../server/two\" imported in restricted zone. Use the API.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import a from '../server/two'",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": "<testdata>/tests/files/port-cases/p/restricted/client",
+       "from": [
+        "<testdata>/tests/files/port-cases/p/restricted/server",
+        "<testdata>/tests/files/port-cases/p/restricted/server/*.js"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/p/restricted/client/index.js",
+   "messages": [
+    {
+     "ruleId": "import/no-restricted-paths",
+     "fatal": false,
+     "message": "Restricted path `from` must contain either only glob patterns or none",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import a from '../server/two'",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": "<testdata>/tests/files/port-cases/p/restricted/client",
+       "from": "<testdata>/tests/files/port-cases/p/restricted/server/*.js",
+       "except": [
+        "./one.js"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/p/restricted/client/index.js",
+   "messages": [
+    {
+     "ruleId": "import/no-restricted-paths",
+     "fatal": false,
+     "message": "Restricted path exceptions must be glob patterns when `from` contains glob patterns",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import a from '../server/two'",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": "<testdata>/tests/files/port-cases/p/restricted/client",
+       "from": "<testdata>/tests/files/port-cases/p/restricted/server",
+       "except": [
+        "../client"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/p/restricted/client/index.js",
+   "messages": [
+    {
+     "ruleId": "import/no-restricted-paths",
+     "fatal": false,
+     "message": "Restricted path exceptions must be descendants of the configured `from` path for that zone.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import a from '../server/two'",
+   "options": [
+    {
+     "basePath": "<testdata>/tests/files/port-cases/p/restricted",
+     "zones": [
+      {
+       "target": "client",
+       "from": [
+        "server",
+        "server"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/p/restricted/client/index.js",
+   "error": "Key \"rules\": Key \"import/no-restricted-paths\":",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import a from '../server/two'",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": "<testdata>/tests/files/port-cases/p/restricted/c*",
+       "from": "<testdata>/tests/files/port-cases/p/restricted/server"
+      },
+      {
+       "target": "<testdata>/tests/files/port-cases/p/restricted/client",
+       "from": "<testdata>/tests/files/port-cases/p/restricted/server/two.js"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/port-cases/p/restricted/client/index.js",
+   "messages": [
+    {
+     "ruleId": "import/no-restricted-paths",
+     "fatal": false,
+     "message": "Unexpected path \"../server/two\" imported in restricted zone.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3573 @@
+{
+ "rule": "jest/prefer-expect-assertions",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "test(\"nonsense\", [])",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test(\"it1\", () => {expect.assertions(0);})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test(\"it1\", function() {expect.assertions(0);})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test(\"it1\", function() {expect.hasAssertions();})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it(\"it1\", function() {expect.assertions(0);})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it(\"it1\", function() {\n  expect.assertions(1);\n  expect(someValue).toBe(true)\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test(\"it1\")",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "itHappensToStartWithIt(\"foo\", function() {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "testSomething(\"bar\", function() {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it(async () => {expect.assertions(0);})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it(\"returns numbers that are greater than four\", function() {\n  expect.assertions(2);\n\n  for(let thing in things) {\n    expect(number).toBeGreaterThan(4);\n  }\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it(\"returns numbers that are greater than four\", function() {\n  expect.hasAssertions();\n\n  for (let i = 0; i < things.length; i++) {\n    expect(number).toBeGreaterThan(4);\n  }\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it(\"it1\", async () => {\n  expect.assertions(1);\n  expect(someValue).toBe(true)\n});",
+   "options": [
+    {
+     "onlyFunctionsWithAsyncKeyword": true
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it(\"it1\", function() {\n  expect(someValue).toBe(true)\n});",
+   "options": [
+    {
+     "onlyFunctionsWithAsyncKeyword": true
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it(\"it1\", () => {})",
+   "options": [
+    {
+     "onlyFunctionsWithAsyncKeyword": true
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it(\"returns numbers that are greater than four\", async () => {\n  expect.assertions(2);\n\n  for(let thing in things) {\n    expect(number).toBeGreaterThan(4);\n  }\n});",
+   "options": [
+    {
+     "onlyFunctionsWithAsyncKeyword": true
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it(\"returns numbers that are greater than four\", () => {\n  for(let thing in things) {\n    expect(number).toBeGreaterThan(4);\n  }\n});",
+   "options": [
+    {
+     "onlyFunctionsWithAsyncKeyword": true
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { expect as pleaseExpect } from '@jest/globals';\n\nit(\"returns numbers that are greater than four\", function() {\n  pleaseExpect.assertions(2);\n\n  for(let thing in things) {\n    pleaseExpect(number).toBeGreaterThan(4);\n  }\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "beforeEach(() => expect.hasAssertions());\n\nit('responds ok', function () {\n  client.get('/user', response => {\n    expect(response.status).toBe(200);\n  });\n});\n\nit(\"is a number that is greater than four\", () => {\n  expect(number).toBeGreaterThan(4);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "afterEach(() => {\n  expect.hasAssertions();\n});\n\nit('responds ok', function () {\n  client.get('/user', response => {\n    expect(response.status).toBe(200);\n  });\n});\n\nit(\"is a number that is greater than four\", () => {\n  expect(number).toBeGreaterThan(4);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "afterEach(() => {\n  expect.hasAssertions();\n});\n\nit('responds ok', function () {\n  client.get('/user', response => {\n    expect(response.status).toBe(200);\n  });\n});\n\nit(\"is a number that is greater than four\", () => {\n  expect.hasAssertions();\n\n  expect(number).toBeGreaterThan(4);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "beforeEach(() => { expect.hasAssertions(); });\n\ndescribe('my tests', () => {\n  it('responds ok', function () {\n    client.get('/user', response => {\n      expect(response.status).toBe(200);\n    });\n  });\n\n  it(\"is a number that is greater than four\", () => {\n    expect.hasAssertions();\n\n    expect(number).toBeGreaterThan(4);\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('my tests', () => {\n  beforeEach(() => { expect.hasAssertions(); });\n\n  describe('left', () => {\n    describe('inner', () => {\n      it('responds ok', function () {\n        client.get('/user', response => {\n          expect(response.status).toBe(200);\n        });\n      });\n    });\n  });\n\n  describe('right', () => {\n    it(\"is a number that is greater than four\", () => {\n      expect(number).toBeGreaterThan(4);\n    });\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('my tests', () => {\n  beforeEach(() => { expect.hasAssertions(); });\n\n  describe('left', () => {\n    it('responds ok', function () {\n      client.get('/user', response => {\n        expect(response.status).toBe(200);\n      });\n    });\n  });\n\n  describe('right', () => {\n    it(\"is a number that is greater than four\", () => {\n      expect(number).toBeGreaterThan(4);\n    });\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('my tests', () => {\n  beforeEach(() => { expect.hasAssertions(); });\n\n  describe('left', () => {\n    beforeEach(() => { expect.hasAssertions(); });\n\n    it('responds ok', function () {\n      client.get('/user', response => {\n        expect(response.status).toBe(200);\n      });\n    });\n  });\n\n  describe('right', () => {\n    it(\"is a number that is greater than four\", () => {\n      expect(number).toBeGreaterThan(4);\n    });\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('my tests', () => {\n  beforeEach(() => { expect.hasAssertions(); });\n\n  describe('left', () => {\n    afterEach(() => { expect.hasAssertions(); });\n\n    it('responds ok', function () {\n      client.get('/user', response => {\n        expect(response.status).toBe(200);\n      });\n    });\n  });\n\n  describe('right', () => {\n    it(\"is a number that is greater than four\", () => {\n      expect(number).toBeGreaterThan(4);\n    });\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('my tests', () => {\n  beforeEach(() => { expect.hasAssertions(); });\n\n  it('responds ok', function () {\n    client.get('/user', response => {\n      expect(response.status).toBe(200);\n    });\n  });\n\n  it(\"is a number that is greater than four\", () => {\n    expect.hasAssertions();\n\n    expect(number).toBeGreaterThan(4);\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "beforeEach(() => {\n  setTimeout(() => expect.hasAssertions(), 5000);\n});\n\nit('only returns numbers that are greater than six', () => {\n  for (const number of getNumbers()) {\n    expect(number).toBeGreaterThan(6);\n  }\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "it(\"it1\", () => foo())",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('resolves', () => expect(staged()).toBe(true));",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 50,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('resolves', async () => expect(await staged()).toBe(true));",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 62,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it(\"it1\", () => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         17,
+         17
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         17,
+         17
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it(\"it1\", () => { foo()})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         17,
+         17
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         17,
+         17
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it(\"it1\", function() {\n  someFunctionToDo();\n  someFunctionToDo2();\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 1,
+     "column": 1,
+     "endLine": 4,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         22,
+         22
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         22,
+         22
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it(\"it1\", function() {\n  someFunctionToDo();\n  someFunctionToDo2();\n});\n\ndescribe('some tests', () => {\n  beforeEach(() => { expect.hasAssertions(); });\n  it(\"it1\", function() {\n    someFunctionToDo();\n    someFunctionToDo2();\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 1,
+     "column": 1,
+     "endLine": 4,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         22,
+         22
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         22,
+         22
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it(\"it1\", function() {\n  someFunctionToDo();\n  someFunctionToDo2();\n});\n\ndescribe('some tests', () => {\n  afterEach(() => { expect.hasAssertions(); });\n  it(\"it1\", function() {\n    someFunctionToDo();\n    someFunctionToDo2();\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 1,
+     "column": 1,
+     "endLine": 4,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         22,
+         22
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         22,
+         22
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('some tests', () => {\n  it(\"it1\", function() {\n    someFunctionToDo();\n    someFunctionToDo2();\n  });\n\n  beforeEach(() => { expect.hasAssertions(); });\n\n  it(\"it1\", function() {\n    someFunctionToDo();\n    someFunctionToDo2();\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 2,
+     "column": 3,
+     "endLine": 5,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         55,
+         55
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         55,
+         55
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('some tests', () => {\n  beforeEach(() => { expect.hasAssertions(); });\n  it(\"it1\", function() {\n    someFunctionToDo();\n    someFunctionToDo2();\n  });\n});\n\nit(\"it1\", function() {\n  someFunctionToDo();\n  someFunctionToDo2();\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 9,
+     "column": 1,
+     "endLine": 12,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         187,
+         187
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         187,
+         187
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('some tests', () => {\n  beforeEach(() => { expect.hasAssertions(); });\n  it(\"it1\", function() {\n    someFunctionToDo();\n    someFunctionToDo2();\n  });\n});\n\ndescribe('more tests', () => {\n  it(\"it1\", function() {\n    someFunctionToDo();\n    someFunctionToDo2();\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 10,
+     "column": 3,
+     "endLine": 13,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         220,
+         220
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         220,
+         220
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it(\"it1\", function() {var a = 2;})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         22,
+         22
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         22,
+         22
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it(\"it1\", function() {expect.assertions();})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "`expect.assertions` expects a single argument of type number",
+     "line": 1,
+     "column": 30,
+     "endLine": 1,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it(\"it1\", function() {expect.assertions(1,2);})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "`expect.assertions` expects a single argument of type number",
+     "line": 1,
+     "column": 43,
+     "endLine": 1,
+     "endColumn": 44,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove extra arguments",
+       "fix": {
+        "range": [
+         42,
+         43
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it(\"it1\", function() {expect.assertions(1,2,);})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "`expect.assertions` expects a single argument of type number",
+     "line": 1,
+     "column": 43,
+     "endLine": 1,
+     "endColumn": 44,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove extra arguments",
+       "fix": {
+        "range": [
+         42,
+         44
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it(\"it1\", function() {expect.assertions(\"1\");})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "This argument should be a number",
+     "line": 1,
+     "column": 41,
+     "endLine": 1,
+     "endColumn": 44,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "beforeEach(() => { expect.hasAssertions(\"1\") })",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "`expect.hasAssertions` expects no arguments",
+     "line": 1,
+     "column": 27,
+     "endLine": 1,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove extra arguments",
+       "fix": {
+        "range": [
+         40,
+         43
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "beforeEach(() => expect.hasAssertions(\"1\"))",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "`expect.hasAssertions` expects no arguments",
+     "line": 1,
+     "column": 25,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove extra arguments",
+       "fix": {
+        "range": [
+         38,
+         41
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "afterEach(() => { expect.hasAssertions(\"1\") })",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "`expect.hasAssertions` expects no arguments",
+     "line": 1,
+     "column": 26,
+     "endLine": 1,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove extra arguments",
+       "fix": {
+        "range": [
+         39,
+         42
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "afterEach(() => expect.hasAssertions(\"1\"))",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "`expect.hasAssertions` expects no arguments",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove extra arguments",
+       "fix": {
+        "range": [
+         37,
+         40
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it(\"it1\", function() {expect.hasAssertions(\"1\");})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "`expect.hasAssertions` expects no arguments",
+     "line": 1,
+     "column": 30,
+     "endLine": 1,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove extra arguments",
+       "fix": {
+        "range": [
+         43,
+         46
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it(\"it1\", function() {expect.hasAssertions(\"1\",);})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "`expect.hasAssertions` expects no arguments",
+     "line": 1,
+     "column": 30,
+     "endLine": 1,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove extra arguments",
+       "fix": {
+        "range": [
+         43,
+         47
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it(\"it1\", function() {expect.hasAssertions(\"1\", \"2\");})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "`expect.hasAssertions` expects no arguments",
+     "line": 1,
+     "column": 30,
+     "endLine": 1,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove extra arguments",
+       "fix": {
+        "range": [
+         43,
+         51
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it(\"it1\", function() {\n  expect.hasAssertions(() => {\n    someFunctionToDo();\n    someFunctionToDo2();\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "`expect.hasAssertions` expects no arguments",
+     "line": 2,
+     "column": 10,
+     "endLine": 2,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove extra arguments",
+       "fix": {
+        "range": [
+         46,
+         106
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it(\"it1\", async function() {\n  expect(someValue).toBe(true);\n});",
+   "options": [
+    {
+     "onlyFunctionsWithAsyncKeyword": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 1,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         28,
+         28
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         28,
+         28
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it(\"returns numbers that are greater than four\", async () => {\n  for(let thing in things) {\n    expect(number).toBeGreaterThan(4);\n  }\n});",
+   "options": [
+    {
+     "onlyFunctionsWithAsyncKeyword": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 1,
+     "column": 1,
+     "endLine": 5,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         62,
+         62
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         62,
+         62
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it(\"returns numbers that are greater than four\", async () => {\n  for (const number of getNumbers()) {\n    expect(number).toBeGreaterThan(4);\n  }\n});",
+   "options": [
+    {
+     "onlyFunctionsWithAsyncKeyword": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 1,
+     "column": 1,
+     "endLine": 5,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         62,
+         62
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         62,
+         62
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it(\"returns numbers that are greater than four\", async () => {\n  for (const number of getNumbers()) {\n    expect(number).toBeGreaterThan(4);\n  }\n});\n\nit(\"returns numbers that are greater than five\", () => {\n  for (const number of getNumbers()) {\n    expect(number).toBeGreaterThan(5);\n  }\n});",
+   "options": [
+    {
+     "onlyFunctionsWithAsyncKeyword": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 1,
+     "column": 1,
+     "endLine": 5,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         62,
+         62
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         62,
+         62
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "beforeAll(() => { expect.hasAssertions(); });\n\nit(\"returns numbers that are greater than four\", async () => {\n  for (const number of getNumbers()) {\n    expect(number).toBeGreaterThan(4);\n  }\n});\n\nit(\"returns numbers that are greater than five\", () => {\n  for (const number of getNumbers()) {\n    expect(number).toBeGreaterThan(5);\n  }\n});",
+   "options": [
+    {
+     "onlyFunctionsWithAsyncKeyword": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 3,
+     "column": 1,
+     "endLine": 7,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         109,
+         109
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         109,
+         109
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "afterAll(() => { expect.hasAssertions(); });\n\nit(\"returns numbers that are greater than four\", async () => {\n  for (const number of getNumbers()) {\n    expect(number).toBeGreaterThan(4);\n  }\n});\n\nit(\"returns numbers that are greater than five\", () => {\n  for (const number of getNumbers()) {\n    expect(number).toBeGreaterThan(5);\n  }\n});",
+   "options": [
+    {
+     "onlyFunctionsWithAsyncKeyword": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 3,
+     "column": 1,
+     "endLine": 7,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         108,
+         108
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         108,
+         108
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "const expectNumbersToBeGreaterThan = (numbers, value) => {\n  for (let number of numbers) {\n    expect(number).toBeGreaterThan(value);\n  }\n};\n\nit('returns numbers that are greater than two', function () {\n  expectNumbersToBeGreaterThan(getNumbers(), 2);\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInLoop": true
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it(\"returns numbers that are greater than five\", function () {\n  expect.assertions(2);\n\n  for (const number of getNumbers()) {\n    expect(number).toBeGreaterThan(5);\n  }\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInLoop": true
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it(\"returns things that are less than ten\", function () {\n  expect.hasAssertions();\n\n  for (const thing in things) {\n    expect(thing).toBeLessThan(10);\n  }\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInLoop": true
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "it('only returns numbers that are greater than six', () => {\n  for (const number of getNumbers()) {\n    expect(number).toBeGreaterThan(6);\n  }\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInLoop": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 1,
+     "column": 1,
+     "endLine": 5,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         60,
+         60
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         60,
+         60
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('returns numbers that are greater than two', function () {\n  const expectNumbersToBeGreaterThan = (numbers, value) => {\n    for (let number of numbers) {\n      expect(number).toBeGreaterThan(value);\n    }\n  };\n\n  expectNumbersToBeGreaterThan(getNumbers(), 2);\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInLoop": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 1,
+     "column": 1,
+     "endLine": 9,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         61,
+         61
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         61,
+         61
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it(\"only returns numbers that are greater than seven\", function () {\n  const numbers = getNumbers();\n\n  for (let i = 0; i < numbers.length; i++) {\n    expect(numbers[i]).toBeGreaterThan(7);\n  }\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInLoop": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 1,
+     "column": 1,
+     "endLine": 7,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         68,
+         68
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         68,
+         68
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('has the number two', () => {\n  expect(number).toBe(2);\n});\n\nit('only returns numbers that are less than twenty', () => {\n  for (const number of getNumbers()) {\n    expect(number).toBeLessThan(20);\n  }\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInLoop": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 5,
+     "column": 1,
+     "endLine": 9,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         124,
+         124
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         124,
+         124
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it(\"is wrong\");\n\nit(\"is a test\", () => {\n  for (const number of getNumbers()) {\n    expect(number).toBeGreaterThan(4);\n  }\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInLoop": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 3,
+     "column": 1,
+     "endLine": 7,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         40,
+         40
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         40,
+         40
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it(\"is a number that is greater than four\", () => {\n  expect(number).toBeGreaterThan(4);\n});\n\nit(\"returns numbers that are greater than four\", () => {\n  for (const number of getNumbers()) {\n    expect(number).toBeGreaterThan(4);\n  }\n});\n\nit(\"returns numbers that are greater than five\", () => {\n  expect(number).toBeGreaterThan(5);\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInLoop": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 5,
+     "column": 1,
+     "endLine": 9,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         150,
+         150
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         150,
+         150
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('my tests', () => {\n  beforeEach(expect.hasAssertions);\n  it(\"is a number that is greater than four\", () => {\n    expect(number).toBeGreaterThan(4);\n  });\n});\n\ndescribe('more tests', () => {\n  it(\"returns numbers that are greater than four\", () => {\n    for (const number of getNumbers()) {\n      expect(number).toBeGreaterThan(4);\n    }\n  });\n});\n\nit(\"returns numbers that are greater than five\", () => {\n  expect(number).toBeGreaterThan(5);\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInLoop": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 9,
+     "column": 3,
+     "endLine": 13,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         258,
+         258
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         258,
+         258
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it.each([1, 2, 3])(\"returns numbers that are greater than four\", () => {\n  for (const number of getNumbers()) {\n    expect(number).toBeGreaterThan(4);\n  }\n});\n\nit(\"is a number that is greater than four\", () => {\n  expect(number).toBeGreaterThan(4);\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInLoop": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 1,
+     "column": 1,
+     "endLine": 5,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         72,
+         72
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         72,
+         72
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it(\"returns numbers that are greater than four\", () => {\n  for (const number of getNumbers()) {\n    expect(number).toBeGreaterThan(4);\n  }\n});\n\nit(\"is a number that is greater than four\", () => {\n  expect(number).toBeGreaterThan(4);\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInLoop": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 1,
+     "column": 1,
+     "endLine": 5,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         56,
+         56
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         56,
+         56
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it(\"returns numbers that are greater than four\", () => {\n  for (const number of getNumbers()) {\n    expect(number).toBeGreaterThan(4);\n  }\n});\n\nit(\"is a number that is greater than four\", () => {\n  expect.hasAssertions();\n\n  expect(number).toBeGreaterThan(4);\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInLoop": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 1,
+     "column": 1,
+     "endLine": 5,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         56,
+         56
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         56,
+         56
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it(\"it1\", () => {\n  expect.hasAssertions();\n\n  for (const number of getNumbers()) {\n    expect(number).toBeGreaterThan(0);\n  }\n});\n\nit(\"it1\", () => {\n  for (const number of getNumbers()) {\n    expect(number).toBeGreaterThan(0);\n  }\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInLoop": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 9,
+     "column": 1,
+     "endLine": 13,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         149,
+         149
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         149,
+         149
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it(\"returns numbers that are greater than four\", async () => {\n  for (const number of await getNumbers()) {\n    expect(number).toBeGreaterThan(4);\n  }\n});\n\nit(\"returns numbers that are greater than five\", () => {\n  for (const number of getNumbers()) {\n    expect(number).toBeGreaterThan(5);\n  }\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInLoop": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 1,
+     "column": 1,
+     "endLine": 5,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         62,
+         62
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         62,
+         62
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 7,
+     "column": 1,
+     "endLine": 11,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         212,
+         212
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         212,
+         212
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it(\"it1\", async () => {\n  expect.hasAssertions();\n\n  for (const number of getNumbers()) {\n    expect(number).toBeGreaterThan(4);\n  }\n});\n\nit(\"it1\", () => {\n  for (const number of getNumbers()) {\n    expect(number).toBeGreaterThan(4);\n  }\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInLoop": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 9,
+     "column": 1,
+     "endLine": 13,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         155,
+         155
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         155,
+         155
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('my tests', () => {\n  beforeEach(() => { expect.hasAssertions(); });\n\n  it(\"it1\", async () => {\n    for (const number of getNumbers()) {\n      expect(number).toBeGreaterThan(4);\n    }\n  });\n});\n\nit(\"it1\", () => {\n  for (const number of getNumbers()) {\n    expect(number).toBeGreaterThan(4);\n  }\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInLoop": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 11,
+     "column": 1,
+     "endLine": 15,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         221,
+         221
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         221,
+         221
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('my tests', () => {\n  afterEach(() => { expect.hasAssertions(); });\n\n  it(\"it1\", async () => {\n    for (const number of getNumbers()) {\n      expect(number).toBeGreaterThan(4);\n    }\n  });\n});\n\nit(\"it1\", () => {\n  for (const number of getNumbers()) {\n    expect(number).toBeGreaterThan(4);\n  }\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInLoop": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 11,
+     "column": 1,
+     "endLine": 15,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         220,
+         220
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         220,
+         220
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it.skip.each``(\"it1\", async () => {\n  expect.hasAssertions();\n\n  for (const number of getNumbers()) {\n    expect(number).toBeGreaterThan(4);\n  }\n});\n\nit(\"it1\", () => {\n  for (const number of getNumbers()) {\n    expect(number).toBeGreaterThan(4);\n  }\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInLoop": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 9,
+     "column": 1,
+     "endLine": 13,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         167,
+         167
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         167,
+         167
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it(\"it1\", async () => {\n  for (const number of getNumbers()) {\n    expect(number).toBeGreaterThan(4);\n  }\n});\n\nit(\"it1\", () => {\n  expect.hasAssertions();\n\n  for (const number of getNumbers()) {\n    expect(number).toBeGreaterThan(4);\n  }\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInLoop": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 1,
+     "column": 1,
+     "endLine": 5,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         23,
+         23
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         23,
+         23
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('my tests', () => {\n  it(\"it1\", async () => {\n    for (const number of getNumbers()) {\n      expect(number).toBeGreaterThan(4);\n    }\n  });\n});\n\nit(\"it1\", () => {\n  expect.hasAssertions();\n\n  for (const number of getNumbers()) {\n    expect(number).toBeGreaterThan(4);\n  }\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInLoop": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 2,
+     "column": 3,
+     "endLine": 6,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         54,
+         54
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         54,
+         54
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "const expectNumbersToBeGreaterThan = (numbers, value) => {\n  numbers.forEach(number => {\n    expect(number).toBeGreaterThan(value);\n  });\n};\n\nit('returns numbers that are greater than two', function () {\n  expectNumbersToBeGreaterThan(getNumbers(), 2);\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInCallback": true
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('returns numbers that are greater than two', function () {\n  expect.assertions(2);\n\n  const expectNumbersToBeGreaterThan = (numbers, value) => {\n    for (let number of numbers) {\n      expect(number).toBeGreaterThan(value);\n    }\n  };\n\n  expectNumbersToBeGreaterThan(getNumbers(), 2);\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInCallback": true
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "beforeEach(() => expect.hasAssertions());\n\nit('returns numbers that are greater than two', function () {\n  const expectNumbersToBeGreaterThan = (numbers, value) => {\n    for (let number of numbers) {\n      expect(number).toBeGreaterThan(value);\n    }\n  };\n\n  expectNumbersToBeGreaterThan(getNumbers(), 2);\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInCallback": true
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it(\"returns numbers that are greater than five\", function () {\n  expect.assertions(2);\n\n  getNumbers().forEach(number => {\n    expect(number).toBeGreaterThan(5);\n  });\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInCallback": true
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it(\"returns things that are less than ten\", function () {\n  expect.hasAssertions();\n\n  things.forEach(thing => {\n    expect(thing).toBeLessThan(10);\n  });\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInCallback": true
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('sends the data as a string', () => {\n  expect.hasAssertions();\n\n  const stream = openStream();\n\n  stream.on('data', data => {\n    expect(data).toBe(expect.any(String));\n  });\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInCallback": true
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('responds ok', function () {\n  expect.assertions(1);\n\n  client.get('/user', response => {\n    expect(response.status).toBe(200);\n  });\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInCallback": true
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it.each([1, 2, 3])(\"returns ok\", id => {\n  expect.assertions(3);\n\n  client.get(`/users/${id}`, response => {\n    expect(response.status).toBe(200);\n  });\n});\n\nit(\"is a number that is greater than four\", () => {\n  expect(number).toBeGreaterThan(4);\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInCallback": true
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('is a test', () => {\n  expect(expected).toBe(actual);\n});\n\ndescribe('my test', () => {\n  it('is another test', () => {\n    expect(expected).toBe(actual);\n  });\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInCallback": true
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('responds ok', function () {\n  expect.assertions(1);\n\n  client.get('/user', response => {\n    expect(response.status).toBe(200);\n  });\n});\n\ndescribe('my test', () => {\n  beforeEach(() => expect.hasAssertions());\n\n  it('responds ok', function () {\n    client.get('/user', response => {\n      expect(response.status).toBe(200);\n    });\n  });\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInCallback": true
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('responds ok', function () {\n  expect.assertions(1);\n\n  client.get('/user', response => {\n    expect(response.status).toBe(200);\n  });\n});\n\ndescribe('my test', () => {\n  afterEach(() => expect.hasAssertions());\n\n  it('responds ok', function () {\n    client.get('/user', response => {\n      expect(response.status).toBe(200);\n    });\n  });\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInCallback": true
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "it('sends the data as a string', () => {\n  const stream = openStream();\n\n  stream.on('data', data => {\n    expect(data).toBe(expect.any(String));\n  });\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInCallback": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 1,
+     "column": 1,
+     "endLine": 7,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         40,
+         40
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         40,
+         40
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('responds ok', function () {\n  client.get('/user', response => {\n    expect(response.status).toBe(200);\n  });\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInCallback": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 1,
+     "column": 1,
+     "endLine": 5,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         31,
+         31
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         31,
+         31
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('responds ok', function () {\n  client.get('/user', response => {\n    expect.assertions(1);\n\n    expect(response.status).toBe(200);\n  });\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInCallback": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 1,
+     "column": 1,
+     "endLine": 7,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         31,
+         31
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         31,
+         31
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('responds ok', function () {\n  const expectOkResponse = response => {\n    expect.assertions(1);\n\n    expect(response.status).toBe(200);\n  };\n\n  client.get('/user', expectOkResponse);\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInCallback": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 1,
+     "column": 1,
+     "endLine": 9,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         31,
+         31
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         31,
+         31
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('returns numbers that are greater than two', function () {\n  const expectNumberToBeGreaterThan = (number, value) => {\n    expect(number).toBeGreaterThan(value);\n  };\n\n  expectNumberToBeGreaterThan(1, 2);\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInCallback": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 1,
+     "column": 1,
+     "endLine": 7,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         61,
+         61
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         61,
+         61
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('returns numbers that are greater than two', function () {\n  const expectNumbersToBeGreaterThan = (numbers, value) => {\n    for (let number of numbers) {\n      expect(number).toBeGreaterThan(value);\n    }\n  };\n\n  expectNumbersToBeGreaterThan(getNumbers(), 2);\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInCallback": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 1,
+     "column": 1,
+     "endLine": 9,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         61,
+         61
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         61,
+         61
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('only returns numbers that are greater than six', () => {\n  getNumbers().forEach(number => {\n    expect(number).toBeGreaterThan(6);\n  });\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInCallback": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 1,
+     "column": 1,
+     "endLine": 5,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         60,
+         60
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         60,
+         60
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it(\"is wrong\");\n\nit('responds ok', function () {\n  const expectOkResponse = response => {\n    expect.assertions(1);\n\n    expect(response.status).toBe(200);\n  };\n\n  client.get('/user', expectOkResponse);\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInCallback": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 3,
+     "column": 1,
+     "endLine": 11,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         48,
+         48
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         48,
+         48
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it(\"is a number that is greater than four\", () => {\n  expect(number).toBeGreaterThan(4);\n});\n\nit('responds ok', function () {\n  const expectOkResponse = response => {\n    expect(response.status).toBe(200);\n  };\n\n  client.get('/user', expectOkResponse);\n});\n\nit(\"returns numbers that are greater than five\", () => {\n  expect(number).toBeGreaterThan(5);\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInCallback": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 5,
+     "column": 1,
+     "endLine": 11,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         125,
+         125
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         125,
+         125
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it(\"is a number that is greater than four\", () => {\n  expect(number).toBeGreaterThan(4);\n});\n\nit(\"returns numbers that are greater than four\", () => {\n  getNumbers().map(number => {\n    expect(number).toBeGreaterThan(0);\n  });\n});\n\nit(\"returns numbers that are greater than five\", () => {\n  expect(number).toBeGreaterThan(5);\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInCallback": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 5,
+     "column": 1,
+     "endLine": 9,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         150,
+         150
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         150,
+         150
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it.each([1, 2, 3])(\"returns ok\", id => {\n  client.get(`/users/${id}`, response => {\n    expect(response.status).toBe(200);\n  });\n});\n\nit(\"is a number that is greater than four\", () => {\n  expect(number).toBeGreaterThan(4);\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInCallback": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 1,
+     "column": 1,
+     "endLine": 5,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         40,
+         40
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         40,
+         40
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('responds ok', function () {\n  client.get('/user', response => {\n    expect(response.status).toBe(200);\n  });\n});\n\nit(\"is a number that is greater than four\", () => {\n  expect(number).toBeGreaterThan(4);\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInCallback": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 1,
+     "column": 1,
+     "endLine": 5,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         31,
+         31
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         31,
+         31
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('responds ok', function () {\n  client.get('/user', response => {\n    expect(response.status).toBe(200);\n  });\n});\n\nit(\"is a number that is greater than four\", () => {\n  expect.hasAssertions();\n\n  expect(number).toBeGreaterThan(4);\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInCallback": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 1,
+     "column": 1,
+     "endLine": 5,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         31,
+         31
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         31,
+         31
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it(\"it1\", () => {\n  expect.hasAssertions();\n\n  getNumbers().forEach(number => {\n    expect(number).toBeGreaterThan(0);\n  });\n});\n\nit(\"it1\", () => {\n  getNumbers().forEach(number => {\n    expect(number).toBeGreaterThan(0);\n  });\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInCallback": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 9,
+     "column": 1,
+     "endLine": 13,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         147,
+         147
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         147,
+         147
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('responds ok', function () {\n  expect.hasAssertions();\n\n  client.get('/user', response => {\n    expect(response.status).toBe(200);\n  });\n});\n\nit('responds not found', function () {\n  client.get('/user', response => {\n    expect(response.status).toBe(404);\n  });\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInCallback": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 9,
+     "column": 1,
+     "endLine": 13,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         183,
+         183
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         183,
+         183
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it.skip.each``(\"it1\", async () => {\n  expect.hasAssertions();\n\n  client.get('/user', response => {\n    expect(response.status).toBe(200);\n  });\n});\n\nit(\"responds ok\", () => {\n  client.get('/user', response => {\n    expect(response.status).toBe(200);\n  });\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInCallback": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 9,
+     "column": 1,
+     "endLine": 13,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         174,
+         174
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         174,
+         174
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it(\"returns numbers that are greater than four\", function(expect) {\n  expect.assertions(2);\n\n  for(let thing in things) {\n    expect(number).toBeGreaterThan(4);\n  }\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 1,
+     "column": 1,
+     "endLine": 7,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         67,
+         67
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         67,
+         67
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "it('only returns numbers that are greater than zero', async () => {\n  expect.hasAssertions();\n\n  for (const number of await getNumbers()) {\n    expect(number).toBeGreaterThan(0);\n  }\n});",
+   "options": [
+    {
+     "onlyFunctionsWithAsyncKeyword": true,
+     "onlyFunctionsWithExpectInLoop": true
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('only returns numbers that are greater than zero', async () => {\n  expect.assertions(2);\n\n  for (const number of await getNumbers()) {\n    expect(number).toBeGreaterThan(0);\n  }\n});",
+   "options": [
+    {
+     "onlyFunctionsWithAsyncKeyword": true,
+     "onlyFunctionsWithExpectInLoop": true
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "it('only returns numbers that are greater than zero', () => {\n  for (const number of getNumbers()) {\n    expect(number).toBeGreaterThan(0);\n  }\n});\n\nit(\"is zero\", () => {\n  expect.hasAssertions();\n\n  expect(0).toBe(0);\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInLoop": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 1,
+     "column": 1,
+     "endLine": 5,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         61,
+         61
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         61,
+         61
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('only returns numbers that are greater than zero', () => {\n  expect.hasAssertions();\n\n  for (const number of getNumbers()) {\n    expect(number).toBeGreaterThan(0);\n  }\n});\n\nit('only returns numbers that are less than 100', () => {\n  for (const number of getNumbers()) {\n    expect(number).toBeLessThan(0);\n  }\n});",
+   "options": [
+    {
+     "onlyFunctionsWithExpectInLoop": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 9,
+     "column": 1,
+     "endLine": 13,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         233,
+         233
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         233,
+         233
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it(\"to be true\", async function() {\n  expect(someValue).toBe(true);\n});",
+   "options": [
+    {
+     "onlyFunctionsWithAsyncKeyword": true,
+     "onlyFunctionsWithExpectInLoop": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 1,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         35,
+         35
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         35,
+         35
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('only returns numbers that are greater than zero', async () => {\n  for (const number of getNumbers()) {\n    expect(number).toBeGreaterThan(0);\n  }\n});",
+   "options": [
+    {
+     "onlyFunctionsWithAsyncKeyword": true,
+     "onlyFunctionsWithExpectInLoop": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 1,
+     "column": 1,
+     "endLine": 5,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         67,
+         67
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         67,
+         67
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "test.each()(\"is fine\", () => { expect.assertions(0); })",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test.each``(\"is fine\", () => { expect.assertions(0); })",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test.each()(\"is fine\", () => { expect.hasAssertions(); })",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test.each``(\"is fine\", () => { expect.hasAssertions(); })",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it.each()(\"is fine\", () => { expect.assertions(0); })",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it.each``(\"is fine\", () => { expect.assertions(0); })",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it.each()(\"is fine\", () => { expect.hasAssertions(); })",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it.each``(\"is fine\", () => { expect.hasAssertions(); })",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test.each()(\"is fine\", () => {})",
+   "options": [
+    {
+     "onlyFunctionsWithAsyncKeyword": true
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test.each``(\"is fine\", () => {})",
+   "options": [
+    {
+     "onlyFunctionsWithAsyncKeyword": true
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it.each()(\"is fine\", () => {})",
+   "options": [
+    {
+     "onlyFunctionsWithAsyncKeyword": true
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it.each``(\"is fine\", () => {})",
+   "options": [
+    {
+     "onlyFunctionsWithAsyncKeyword": true
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe.each(['hello'])('%s', () => {\n  it('is fine', () => {\n    expect.assertions(0);\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe.each``('%s', () => {\n  it('is fine', () => {\n    expect.assertions(0);\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe.each(['hello'])('%s', () => {\n  it('is fine', () => {\n    expect.hasAssertions();\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe.each``('%s', () => {\n  it('is fine', () => {\n    expect.hasAssertions();\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe.each(['hello'])('%s', () => {\n  it.each()('is fine', () => {\n    expect.assertions(0);\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe.each``('%s', () => {\n  it.each()('is fine', () => {\n    expect.assertions(0);\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe.each(['hello'])('%s', () => {\n  it.each()('is fine', () => {\n    expect.hasAssertions();\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe.each``('%s', () => {\n  it.each()('is fine', () => {\n    expect.hasAssertions();\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "test.each()(\"is not fine\", () => {\n  expect(someValue).toBe(true);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 1,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         34,
+         34
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         34,
+         34
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe.each()('something', () => {\n  it(\"is not fine\", () => {\n    expect(someValue).toBe(true);\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 2,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         64,
+         64
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         64,
+         64
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe.each()('something', () => {\n  test.each()(\"is not fine\", () => {\n    expect(someValue).toBe(true);\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 2,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         73,
+         73
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         73,
+         73
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test.each()(\"is not fine\", async () => {\n  expect(someValue).toBe(true);\n});",
+   "options": [
+    {
+     "onlyFunctionsWithAsyncKeyword": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 1,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         40,
+         40
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         40,
+         40
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it.each()(\"is not fine\", async () => {\n  expect(someValue).toBe(true);\n});",
+   "options": [
+    {
+     "onlyFunctionsWithAsyncKeyword": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 1,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         38,
+         38
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         38,
+         38
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe.each()('something', () => {\n  test.each()(\"is not fine\", async () => {\n    expect(someValue).toBe(true);\n  });\n});",
+   "options": [
+    {
+     "onlyFunctionsWithAsyncKeyword": true
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-expect-assertions",
+     "fatal": false,
+     "message": "Every test should have either `expect.assertions(<number of assertions>)` or `expect.hasAssertions()` as its first expression",
+     "line": 2,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add `expect.hasAssertions()`",
+       "fix": {
+        "range": [
+         79,
+         79
+        ],
+        "text": "expect.hasAssertions();"
+       }
+      },
+      {
+       "desc": "Add `expect.assertions(<number of assertions>)`",
+       "fix": {
+        "range": [
+         79,
+         79
+        ],
+        "text": "expect.assertions();"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

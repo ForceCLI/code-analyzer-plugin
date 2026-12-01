@@ -1,0 +1,134 @@
+{
+ "rule": "import/no-named-as-default",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import foo from './port-cases/g2/nad/same-binding';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import foo from './port-cases/g2/nad/cjs';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import bar from './port-cases/g2/nad/esm';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { default as foo } from './port-cases/g2/nad/esm';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as foo from './port-cases/g2/nad/esm';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import foo from './port-cases/g2/nad/esm';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-named-as-default",
+     "fatal": false,
+     "message": "Using exported name 'foo' as identifier for default import.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import foo from './port-cases/g2/nad/local-and-reexport';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-named-as-default",
+     "fatal": false,
+     "message": "Using exported name 'foo' as identifier for default import.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import foo from './port-cases/g2/nad/two-bindings';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import foo from './port-cases/g2/nad/cjs-reexport';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "error": "Cannot read properties of null (reading 'path')",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import foo, { foo as bar } from './port-cases/g2/nad/esm'; import foo2 from './port-cases/syntax-error';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-named-as-default",
+     "fatal": false,
+     "message": "Using exported name 'foo' as identifier for default import.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-named-as-default",
+     "fatal": false,
+     "message": "Parse errors in imported module './port-cases/syntax-error': Unexpected token (1:13) (1:13)",
+     "line": 1,
+     "column": 77,
+     "endLine": 1,
+     "endColumn": 104,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

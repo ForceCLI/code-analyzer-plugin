@@ -1,5 +1,8 @@
-// Package lightning ports the rule of @salesforce/eslint-plugin-lightning
-// 2.0.0 that code analyzer's LWC configuration turns on.
+// Package lightning ports the rules of @salesforce/eslint-plugin-lightning
+// 2.0.0: valid-apex-method-invocation, which code analyzer's LWC
+// configuration turns on, and the three rules that a user configuration
+// can turn on. Those three have no messages in their meta and report
+// literal messages.
 package lightning
 
 import (
@@ -13,6 +16,9 @@ import (
 // Rules maps the names of the ported rules to their create functions.
 var Rules = map[string]func(*linter.RuleContext) linter.Listeners{
 	"@salesforce/lightning/valid-apex-method-invocation": validApexMethodInvocation,
+	"@salesforce/lightning/no-aura-localization-service": noAuraLocalizationService,
+	"@salesforce/lightning/no-moment":                    noMoment,
+	"@salesforce/lightning/prefer-i18n-service":          preferI18nService,
 }
 
 var apexModulePattern = regexp.MustCompile(`^@salesforce/apex(Continuation)?/`)

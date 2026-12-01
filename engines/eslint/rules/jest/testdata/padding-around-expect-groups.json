@@ -1,0 +1,371 @@
+{
+ "rule": "jest/padding-around-expect-groups",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "\nfoo();\nbar();\n\nconst someText = 'abc';\nconst someObject = {\n  one: 1,\n  two: 2,\n};\n\ntest('thing one', () => {\n  let abc = 123;\n\n  expect(abc).toEqual(123);\n  expect(123).toEqual(abc); // Line comment\n\n  abc = 456;\n\n  expect(abc).toEqual(456);\n});\n\ntest('thing one', () => {\n  const abc = 123;\n\n  expect(abc).toEqual(123);\n\n  const xyz = 987;\n\n  expect(123).toEqual(abc); // Line comment\n});\n\ndescribe('someText', () => {\n  describe('some condition', () => {\n    test('foo', () => {\n      const xyz = 987;\n\n      // Comment\n      expect(xyz).toEqual(987);\n      expect(1)\n        .toEqual(1);\n      expect(true).toEqual(true);\n    });\n  });\n});\n\ntest('awaited expect', async () => {\n  const abc = 123;\n  const hasAPromise = () => Promise.resolve('foo');\n\n  await expect(hasAPromise()).resolves.toEqual('foo');\n  expect(abc).toEqual(123);\n\n  const efg = 456;\n\n  expect(123).toEqual(abc);\n  await expect(hasAPromise()).resolves.toEqual('foo');\n\n  const hij = 789;\n\n  await expect(hasAPromise()).resolves.toEqual('foo');\n  await expect(hasAPromise()).resolves.toEqual('foo');\n\n  const somethingElseAsync = () => Promise.resolve('bar');\n  await somethingElseAsync();\n\n  await expect(hasAPromise()).resolves.toEqual('foo');\n});\n",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\nfoo();\nbar();\n\nconst someText = 'abc';\nconst someObject = {\n  one: 1,\n  two: 2,\n};\n\ntest('thing one', () => {\n  let abc = 123;\n  expect(abc).toEqual(123);\n  expect(123).toEqual(abc); // Line comment\n  abc = 456;\n  expect(abc).toEqual(456);\n});\n\ntest('thing one', () => {\n  const abc = 123;\n  expect(abc).toEqual(123);\n\n  const xyz = 987;\n  expect(123).toEqual(abc); // Line comment\n});\n\ndescribe('someText', () => {\n  describe('some condition', () => {\n    test('foo', () => {\n      const xyz = 987;\n      // Comment\n      expect(xyz).toEqual(987);\n      expect(1)\n        .toEqual(1);\n      expect(true).toEqual(true);\n    });\n  });\n});\n\ntest('awaited expect', async () => {\n  const abc = 123;\n  const hasAPromise = () => Promise.resolve('foo');\n  await expect(hasAPromise()).resolves.toEqual('foo');\n  expect(abc).toEqual(123);\n\n  const efg = 456;\n  expect(123).toEqual(abc);\n  await expect(hasAPromise()).resolves.toEqual('foo');\n\n  const hij = 789;\n  await expect(hasAPromise()).resolves.toEqual('foo');\n  await expect(hasAPromise()).resolves.toEqual('foo');\n\n  const somethingElseAsync = () => Promise.resolve('bar');\n  await somethingElseAsync();\n  await expect(hasAPromise()).resolves.toEqual('foo');\n});\n",
+   "options": [],
+   "parser": "babel",
+   "filename": "src/component.test.jsx",
+   "messages": [
+    {
+     "ruleId": "jest/padding-around-expect-groups",
+     "fatal": false,
+     "message": "Expected blank line before this statement.",
+     "line": 13,
+     "column": 3,
+     "endLine": 13,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       127,
+       127
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/padding-around-expect-groups",
+     "fatal": false,
+     "message": "Expected blank line before this statement.",
+     "line": 15,
+     "column": 3,
+     "endLine": 15,
+     "endColumn": 13,
+     "fix": {
+      "range": [
+       199,
+       199
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/padding-around-expect-groups",
+     "fatal": false,
+     "message": "Expected blank line before this statement.",
+     "line": 16,
+     "column": 3,
+     "endLine": 16,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       212,
+       212
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/padding-around-expect-groups",
+     "fatal": false,
+     "message": "Expected blank line before this statement.",
+     "line": 21,
+     "column": 3,
+     "endLine": 21,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       290,
+       290
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/padding-around-expect-groups",
+     "fatal": false,
+     "message": "Expected blank line before this statement.",
+     "line": 24,
+     "column": 3,
+     "endLine": 24,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       338,
+       338
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/padding-around-expect-groups",
+     "fatal": false,
+     "message": "Expected blank line before this statement.",
+     "line": 32,
+     "column": 7,
+     "endLine": 32,
+     "endColumn": 32,
+     "fix": {
+      "range": [
+       500,
+       500
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/padding-around-expect-groups",
+     "fatal": false,
+     "message": "Expected blank line before this statement.",
+     "line": 43,
+     "column": 3,
+     "endLine": 43,
+     "endColumn": 55,
+     "fix": {
+      "range": [
+       747,
+       747
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/padding-around-expect-groups",
+     "fatal": false,
+     "message": "Expected blank line before this statement.",
+     "line": 47,
+     "column": 3,
+     "endLine": 47,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       850,
+       850
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/padding-around-expect-groups",
+     "fatal": false,
+     "message": "Expected blank line before this statement.",
+     "line": 51,
+     "column": 3,
+     "endLine": 51,
+     "endColumn": 55,
+     "fix": {
+      "range": [
+       953,
+       953
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/padding-around-expect-groups",
+     "fatal": false,
+     "message": "Expected blank line before this statement.",
+     "line": 56,
+     "column": 3,
+     "endLine": 56,
+     "endColumn": 55,
+     "fix": {
+      "range": [
+       1153,
+       1153
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfoo();\nbar();\n\nconst someText = 'abc';\nconst someObject = {\n  one: 1,\n  two: 2,\n};\n\ntest('thing one', () => {\n  let abc = 123;\n  expect(abc).toEqual(123);\n  expect(123).toEqual(abc); // Line comment\n  abc = 456;\n  expect(abc).toEqual(456);\n});\n\ntest('thing one', () => {\n  const abc = 123;\n  expect(abc).toEqual(123);\n\n  const xyz = 987;\n  expect(123).toEqual(abc); // Line comment\n});\n\ndescribe('someText', () => {\n  describe('some condition', () => {\n    test('foo', () => {\n      const xyz = 987;\n      // Comment\n      expect(xyz).toEqual(987);\n      expect(1)\n        .toEqual(1);\n      expect(true).toEqual(true);\n    });\n  });\n});\n\ntest('awaited expect', async () => {\n  const abc = 123;\n  const hasAPromise = () => Promise.resolve('foo');\n  await expect(hasAPromise()).resolves.toEqual('foo');\n  expect(abc).toEqual(123);\n\n  const efg = 456;\n  expect(123).toEqual(abc);\n  await expect(hasAPromise()).resolves.toEqual('foo');\n\n  const hij = 789;\n  await expect(hasAPromise()).resolves.toEqual('foo');\n  await expect(hasAPromise()).resolves.toEqual('foo');\n\n  const somethingElseAsync = () => Promise.resolve('bar');\n  await somethingElseAsync();\n  await expect(hasAPromise()).resolves.toEqual('foo');\n});\n",
+   "options": [],
+   "parser": "babel",
+   "filename": "src/component.test.js",
+   "messages": [
+    {
+     "ruleId": "jest/padding-around-expect-groups",
+     "fatal": false,
+     "message": "Expected blank line before this statement.",
+     "line": 13,
+     "column": 3,
+     "endLine": 13,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       127,
+       127
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/padding-around-expect-groups",
+     "fatal": false,
+     "message": "Expected blank line before this statement.",
+     "line": 15,
+     "column": 3,
+     "endLine": 15,
+     "endColumn": 13,
+     "fix": {
+      "range": [
+       199,
+       199
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/padding-around-expect-groups",
+     "fatal": false,
+     "message": "Expected blank line before this statement.",
+     "line": 16,
+     "column": 3,
+     "endLine": 16,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       212,
+       212
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/padding-around-expect-groups",
+     "fatal": false,
+     "message": "Expected blank line before this statement.",
+     "line": 21,
+     "column": 3,
+     "endLine": 21,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       290,
+       290
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/padding-around-expect-groups",
+     "fatal": false,
+     "message": "Expected blank line before this statement.",
+     "line": 24,
+     "column": 3,
+     "endLine": 24,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       338,
+       338
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/padding-around-expect-groups",
+     "fatal": false,
+     "message": "Expected blank line before this statement.",
+     "line": 32,
+     "column": 7,
+     "endLine": 32,
+     "endColumn": 32,
+     "fix": {
+      "range": [
+       500,
+       500
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/padding-around-expect-groups",
+     "fatal": false,
+     "message": "Expected blank line before this statement.",
+     "line": 43,
+     "column": 3,
+     "endLine": 43,
+     "endColumn": 55,
+     "fix": {
+      "range": [
+       747,
+       747
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/padding-around-expect-groups",
+     "fatal": false,
+     "message": "Expected blank line before this statement.",
+     "line": 47,
+     "column": 3,
+     "endLine": 47,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       850,
+       850
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/padding-around-expect-groups",
+     "fatal": false,
+     "message": "Expected blank line before this statement.",
+     "line": 51,
+     "column": 3,
+     "endLine": 51,
+     "endColumn": 55,
+     "fix": {
+      "range": [
+       953,
+       953
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/padding-around-expect-groups",
+     "fatal": false,
+     "message": "Expected blank line before this statement.",
+     "line": 56,
+     "column": 3,
+     "endLine": 56,
+     "endColumn": 55,
+     "fix": {
+      "range": [
+       1153,
+       1153
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

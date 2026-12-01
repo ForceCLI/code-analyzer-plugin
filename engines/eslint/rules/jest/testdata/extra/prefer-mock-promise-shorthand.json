@@ -1,0 +1,91 @@
+{
+ "rule": "jest/prefer-mock-promise-shorthand",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "jest.fn().mockImplementation(async () => 1); jest.fn().mockReturnValue(Promise.all([]));",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "jest.fn().mockReturnValue(Promise.resolve(...args)); jest.fn().mockReturnValueOnce(Promise.reject(1, 2));",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-promise-shorthand",
+     "fatal": false,
+     "message": "Prefer mockResolvedValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": {
+      "range": [
+       10,
+       50
+      ],
+      "text": "mockResolvedValue(...args"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-mock-promise-shorthand",
+     "fatal": false,
+     "message": "Prefer mockRejectedValueOnce",
+     "line": 1,
+     "column": 64,
+     "endLine": 1,
+     "endColumn": 83,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest.fn().mockImplementation(function () { return Promise[\"resolve\"](x); }); jest.fn()[\"mockImplementationOnce\"](() => Promise.reject());",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-promise-shorthand",
+     "fatal": false,
+     "message": "Prefer mockResolvedValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       74
+      ],
+      "text": "mockResolvedValue(x"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-mock-promise-shorthand",
+     "fatal": false,
+     "message": "Prefer mockRejectedValueOnce",
+     "line": 1,
+     "column": 88,
+     "endLine": 1,
+     "endColumn": 112,
+     "fix": {
+      "range": [
+       87,
+       135
+      ],
+      "text": "mockRejectedValueOnce](undefined"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

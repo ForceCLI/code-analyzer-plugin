@@ -1,0 +1,118 @@
+{
+ "rule": "import/no-self-import",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "require('./no-self-import', 2)",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/no-self-import.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require(`./no-self-import`)",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/no-self-import.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "define(['./no-self-import'], function (s) {})",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/no-self-import.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import x from './no-self-import.json'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/no-self-import.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import('./no-self-import')",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/no-self-import.js",
+   "messages": [
+    {
+     "ruleId": "import/no-self-import",
+     "fatal": false,
+     "message": "Module imports itself.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export * from './no-self-import'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/no-self-import.js",
+   "messages": [
+    {
+     "ruleId": "import/no-self-import",
+     "fatal": false,
+     "message": "Module imports itself.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export { a } from './no-self-import.js'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/no-self-import.js",
+   "messages": [
+    {
+     "ruleId": "import/no-self-import",
+     "fatal": false,
+     "message": "Module imports itself.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import x from '.'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/no-self-import-folder/index.js",
+   "messages": [
+    {
+     "ruleId": "import/no-self-import",
+     "fatal": false,
+     "message": "Module imports itself.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

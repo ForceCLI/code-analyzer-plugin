@@ -1,0 +1,100 @@
+{
+ "rule": "@lwc/lwc/ssr-no-disallowed-lwc-imports",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import * as lwc from 'lwc'; import { readonly } from 'lwc/foo'; import readonly2 from 'lwc';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { readonly } from 'lwc';",
+   "options": [
+    {
+     "disallowlist": []
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { readonly as r, 'readonly' as s, default as d, api } from 'lwc';",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-disallowed-lwc-imports",
+     "fatal": false,
+     "message": "Invalid import. \"readonly\" from \"lwc\" cannot be used in SSR context.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import api, { wire, track, 'api' as a } from 'lwc';",
+   "options": [
+    {
+     "disallowlist": [
+      "wire",
+      "api",
+      "default"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-disallowed-lwc-imports",
+     "fatal": false,
+     "message": "Invalid import. \"wire\" from \"lwc\" cannot be used in SSR context.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { default as d } from 'lwc';",
+   "options": [
+    {
+     "disallowlist": [
+      "default"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-disallowed-lwc-imports",
+     "fatal": false,
+     "message": "Invalid import. \"default\" from \"lwc\" cannot be used in SSR context.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

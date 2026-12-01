@@ -1,0 +1,212 @@
+{
+ "rule": "import/enforce-node-protocol-usage",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import x from 'node:test'",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import x from 'fs'",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/node-version": "14.17.0"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export { x } from 'node:fs'",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export const a = 1",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require?.('fs')",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import(`fs`)",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "export { x } from 'fs'",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/enforce-node-protocol-usage",
+     "fatal": false,
+     "message": "Prefer `node:fs` over `fs`.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": {
+      "range": [
+       19,
+       19
+      ],
+      "text": "node:"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export { x } from 'node:fs'",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/enforce-node-protocol-usage",
+     "fatal": false,
+     "message": "Prefer `fs` over `node:fs`.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       19,
+       24
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import('fs')",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/enforce-node-protocol-usage",
+     "fatal": false,
+     "message": "Prefer `node:fs` over `fs`.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 12,
+     "fix": {
+      "range": [
+       8,
+       8
+      ],
+      "text": "node:"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import x from 'fs'",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/node-version": "16.0.0"
+   },
+   "messages": [
+    {
+     "ruleId": "import/enforce-node-protocol-usage",
+     "fatal": false,
+     "message": "Prefer `node:fs` over `fs`.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": {
+      "range": [
+       15,
+       15
+      ],
+      "text": "node:"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import x from 'fs'",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/node-version": "v16"
+   },
+   "error": "`import/node-version` setting must be a string in the format \"10.23.45\" (a semver version, with no leading zero)",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import x from 'fs'",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/node-version": 16
+   },
+   "error": "`import/node-version` setting must be a string in the format \"10.23.45\" (a semver version, with no leading zero)",
+   "messages": []
+  }
+ ]
+}

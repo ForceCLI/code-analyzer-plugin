@@ -4,6 +4,7 @@ import (
 	"math"
 	"sort"
 	"strings"
+	"unicode"
 	"unicode/utf16"
 
 	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/linter"
@@ -886,4 +887,26 @@ func firstCodeUnitString(s string) string {
 
 func jsToUpperCase(s string) string {
 	return strings.ToUpper(s)
+}
+
+// jsToLowerCase is String.prototype.toLowerCase: Unicode's lowercase
+// mapping with the special cases that change the length (İ) or depend on
+// the context (final Σ).
+func jsToLowerCase(s string) string {
+	runes := []rune(s)
+	var b strings.Builder
+	for i, r := range runes {
+		switch r {
+		case 0x130:
+			b.WriteString("i̇")
+			continue
+		case 0x3a3:
+			if i > 0 && unicode.IsLetter(runes[i-1]) && (i+1 == len(runes) || !unicode.IsLetter(runes[i+1])) {
+				b.WriteRune(0x3c2)
+				continue
+			}
+		}
+		b.WriteRune(unicode.ToLower(r))
+	}
+	return b.String()
 }

@@ -1,0 +1,126 @@
+#!/usr/bin/env node
+// Records doctrine.parse(value, { unwrap: true }) for comment values: the
+// title and description of each tag, or the error doctrine throws. The
+// results are the expected values of the doctrine port that
+// import/no-deprecated uses (rules/importplugin/doctrine.go).
+//
+// Usage:
+//   node extract-import-doctrine-cases.js <node_modules folder> ../importplugin/testdata/doctrine_cases.json
+'use strict';
+const path = require('path');
+const fs = require('fs');
+const [nodeModules, out] = process.argv.slice(2);
+const doctrine = require(require.resolve('doctrine', {paths: [nodeModules]}));
+const comments = [
+	'*\n * this function is terrible\n * @deprecated please use \'x\' instead.\n * @return null\n ',
+	'*\n * @deprecated this is awful, use NotAsBadClass.\n ',
+	'*\n * some flux action type maybe\n * @deprecated please stop sending/handling this action type.\n * @type {String}\n ',
+	'*\n * this one is fine\n * @return {String} - great!\n ',
+	'*\n * ugh!\n * @module some/deprecated\n * @deprecated this module is the worst.\n ',
+	'* @deprecated',
+	'* @deprecated   ',
+	'* @Deprecated old',
+	'* @deprecated - dash prefixed',
+	'* @deprecated -nodash',
+	'* @type String\n * @deprecated after bad type',
+	'* @type {String\n * @deprecated after unbalanced',
+	'* @type {String<}\n * @deprecated after invalid type',
+	'* @returns\n * @deprecated after empty returns',
+	'* @returns {}\n * @deprecated after empty braces',
+	'* @param {string} name the name\n * @deprecated after param',
+	'* @param {string}\n * @deprecated param without name',
+	'* @param {function(string)}\n * @deprecated param function without name',
+	'* @param {string} [name]\n * @deprecated param in brackets',
+	'* @param name\n * @deprecated param without type',
+	'* @param -x\n * @deprecated name null',
+	'* @param {x} foo.\n * @deprecated name ends with dot',
+	'* @param {x} foo.bar#baz~q-r/s\n * @deprecated nested name',
+	'* @param {x} module:foo\n * @deprecated module name',
+	'* @param {x} foo[]\n * @deprecated array name',
+	'* @param {...number} nums\n * @deprecated rest param',
+	'* @param {number=} n\n * @deprecated optional param',
+	'* @param {?} n\n * @deprecated nullable literal',
+	'* @param {!Object} n\n * @deprecated non null',
+	'* @param {Array.<string>} n\n * @deprecated array application',
+	'* @param {Array<string, number>} n\n * @deprecated application',
+	'* @param {{a: number, b}} n\n * @deprecated record',
+	'* @param {{,}} n\n * @deprecated record comma',
+	'* @param {(number|string)} n\n * @deprecated union',
+	'* @param {number|string} n\n * @deprecated top union',
+	'* @param {function(this:Foo, number=, ...string): void} n\n * @deprecated function type',
+	'* @param {function(new:Foo)} n\n * @deprecated new function',
+	'* @param {function(number=, string)} n\n * @deprecated bad optional sequence',
+	'* @param {function} n\n * @deprecated function name',
+	'* @param {[number, ...string]} n\n * @deprecated array type',
+	'* @param {"a"|\'b\'|1|0x1F|-2.5e3|.5} n\n * @deprecated literals',
+	'* @param {0x} n\n * @deprecated bad hex',
+	'* @param {09} n\n * @deprecated bad octal',
+	'* @param {1e} n\n * @deprecated bad exponent',
+	'* @param {"abc} n\n * @deprecated unterminated string',
+	'* @param {"a\\u0041\\x4\\101"} n\n * @deprecated escapes',
+	'* @param {Foo.} n\n * @deprecated name with dot end',
+	'* @param {string[]} n\n * @deprecated array suffix',
+	'* @param {string[} n\n * @deprecated bad array suffix',
+	'* @param {*} n\n * @deprecated all',
+	'* @param {null|undefined|true|false} n\n * @deprecated keywords',
+	'* @param {module:foo/bar} n\n * @deprecated module type',
+	'* @param {?number} n\n * @deprecated prefix nullable',
+	'* @param {number?} n\n * @deprecated postfix nullable',
+	'* @param {number!} n\n * @deprecated postfix non null',
+	'* @param {a b} n\n * @deprecated two names',
+	'* @this {Foo}\n * @deprecated this',
+	'* @this {Foo|Bar}\n * @deprecated this union',
+	'* @this {function()}\n * @deprecated this function',
+	'* @this {Foo<}\n * @deprecated this bad',
+	'* @this Foo\n * @deprecated this name path',
+	'* @kind class\n * @deprecated kind',
+	'* @kind banana\n * @deprecated bad kind',
+	'* @access private\n * @deprecated access',
+	'* @access secret\n * @deprecated bad access',
+	'* @variation 2\n * @deprecated variation',
+	'* @variation x\n * @deprecated bad variation',
+	'* @static extra\n * @deprecated ensure end',
+	'* @static\n * @deprecated static',
+	'* @alias\n * @deprecated alias without name',
+	'* @example <caption>x</caption> foo()\n * @deprecated example',
+	'* @\n * @deprecated empty title',
+	'* @1abc\n * @deprecated numeric title',
+	'* @foo {Bar} baz qux\n * @deprecated unknown tag',
+	'* @foo [bar]\n * @deprecated unknown tag with bracket description',
+	'* @property {string}\n * @deprecated property without name',
+	'* @property [x]\n * @deprecated property bracket',
+	'* @typedef {Object} Foo\n * @deprecated typedef',
+	'* @typedef Foo\n * @deprecated typedef without type',
+	'* @enum\n * @deprecated enum without type',
+	'* @module\n * @deprecated module without name',
+	'* @module {Foo<} x\n * @deprecated module with bad type',
+	'* @class Foo extra\n * @deprecated class with extra',
+	'* @namespace {Foo} Bar\n * @deprecated namespace',
+	'* @requires foo\n * @deprecated requires',
+	'* @const {number} X\n * @deprecated const',
+	'* @deprecated first\n * @deprecated second',
+	'* @deprecated multi\n * line description\n * @since 1',
+	' plain block @deprecated inline',
+	' plain block\n @deprecated at line start',
+	'*\r\n * @deprecated crlf\r\n * @since 1\r\n ',
+	'*\n * desc with email foo@bar.com\n * @deprecated email',
+	'* @param {x} a b\n\n @deprecated blank line',
+	'* @param {Object} options.\n * @deprecated param name ending dot then newline',
+	'* @deprecated été accented',
+	'* @param {x} été\n * @deprecated accented name',
+	'* @param {x} \u{1d49c}\n * @deprecated astral name',
+	'* @returns {Promise<Array<{a: string}>>}\n * @deprecated nested',
+	'* @param {function(): number} f\n * @deprecated function result',
+	'* @param {function(...): number} f\n * @deprecated rest only',
+	'* @param {{a: function(string): void}} f\n * @deprecated record with function',
+	'* @param {String} - name without name dash\n * @deprecated x',
+];
+const results = comments.map((value) => {
+	try {
+		const doc = doctrine.parse(value, {unwrap: true});
+		return {value, description: doc.description, tags: doc.tags.map((t) => ({title: t.title, description: t.description}))};
+	} catch (e) {
+		return {value, error: e.message};
+	}
+});
+fs.writeFileSync(out, JSON.stringify(results, null, 1) + '\n');

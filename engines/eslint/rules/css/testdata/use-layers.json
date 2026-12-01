@@ -1,0 +1,778 @@
+{
+ "rule": "css/use-layers",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "@layer bar { a { color: red; } }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "@layer foo { a { color: red; } }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "@import 'foo.css' layer(foo);",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "@media (min-width: 600px) {\n\t@layer foo {\n\t\ta { color: bar }\n\t}\n}",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "@media (min-width: 600px) {\n\t@layer foo {\n\t\ta { color: bar }\n\t\t@layer bar {\n\t\t\tb { color: red; }\n\t\t}\n\t}\n}",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "@layer { a { color: red; } }",
+   "options": [
+    {
+     "allowUnnamedLayers": true
+    }
+   ],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "@import 'foo.css' layer;",
+   "options": [
+    {
+     "allowUnnamedLayers": true
+    }
+   ],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "@import 'foo.css';",
+   "options": [
+    {
+     "requireImportLayers": false
+    }
+   ],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "@layer foo.bar { a { color: red; } }",
+   "options": [
+    {
+     "layerNamePattern": "^(foo|bar)$"
+    }
+   ],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "@layer foo.bar.baz { a { color: red; } }",
+   "options": [
+    {
+     "layerNamePattern": "^(foo|bar|baz)$"
+    }
+   ],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "@import 'foo.css' layer(foo.bar);",
+   "options": [
+    {
+     "layerNamePattern": "^(foo|bar)$"
+    }
+   ],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "@layer foo, bar.baz, baz.qux;",
+   "options": [
+    {
+     "layerNamePattern": "^(foo|bar|baz|qux)$"
+    }
+   ],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "a { color: bar }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/use-layers",
+     "fatal": false,
+     "message": "Expected rule to be within a layer.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "a { color: bar }\n@layer { a { color: red; } }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/use-layers",
+     "fatal": false,
+     "message": "Expected rule to be within a layer.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "css/use-layers",
+     "fatal": false,
+     "message": "Expected layer to have a name.",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "@layer { a { color: red; } }\na { color: bar }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/use-layers",
+     "fatal": false,
+     "message": "Expected layer to have a name.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "css/use-layers",
+     "fatal": false,
+     "message": "Expected rule to be within a layer.",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "@media (min-width: 600px) {\n\ta { color: bar }\n}",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/use-layers",
+     "fatal": false,
+     "message": "Expected rule to be within a layer.",
+     "line": 2,
+     "column": 2,
+     "endLine": 2,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "@media (min-width: 600px) {\n\t@layer foo {\n\t\ta { color: bar }\n\t\t@layer bar {\n\t\t\tb { color: red; }\n\t\t}\n\t}\n}\n\np { color: red; }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/use-layers",
+     "fatal": false,
+     "message": "Expected rule to be within a layer.",
+     "line": 10,
+     "column": 1,
+     "endLine": 10,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "@import 'foo.css';",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/use-layers",
+     "fatal": false,
+     "message": "Expected import to be within a layer.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "@import 'foo.css' layer;",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/use-layers",
+     "fatal": false,
+     "message": "Expected layer to have a name.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "@layer foo, baz { a { color: bar } }",
+   "options": [
+    {
+     "layerNamePattern": "bar"
+    }
+   ],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/use-layers",
+     "fatal": false,
+     "message": "Expected layer name 'foo' to match pattern 'bar'.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "css/use-layers",
+     "fatal": false,
+     "message": "Expected layer name 'baz' to match pattern 'bar'.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "@layer foo, bar, baz;",
+   "options": [
+    {
+     "layerNamePattern": "bar"
+    }
+   ],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/use-layers",
+     "fatal": false,
+     "message": "Expected layer name 'foo' to match pattern 'bar'.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "css/use-layers",
+     "fatal": false,
+     "message": "Expected layer name 'baz' to match pattern 'bar'.",
+     "line": 1,
+     "column": 18,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "@import 'foo.css' layer(baz);",
+   "options": [
+    {
+     "layerNamePattern": "bar"
+    }
+   ],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/use-layers",
+     "fatal": false,
+     "message": "Expected layer name 'baz' to match pattern 'bar'.",
+     "line": 1,
+     "column": 25,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "@import 'foo.css'",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/use-layers",
+     "fatal": false,
+     "message": "Expected import to be within a layer.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "@layer foo.bar { a { color: red; } }",
+   "options": [
+    {
+     "layerNamePattern": "bar"
+    }
+   ],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/use-layers",
+     "fatal": false,
+     "message": "Expected layer name 'foo' to match pattern 'bar'.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "@layer foo.baz { a { color: red; } }",
+   "options": [
+    {
+     "layerNamePattern": "bar"
+    }
+   ],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/use-layers",
+     "fatal": false,
+     "message": "Expected layer name 'foo' to match pattern 'bar'.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "css/use-layers",
+     "fatal": false,
+     "message": "Expected layer name 'baz' to match pattern 'bar'.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "@layer foo.bar, baz.qux { a { color: red; } }",
+   "options": [
+    {
+     "layerNamePattern": "bar"
+    }
+   ],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/use-layers",
+     "fatal": false,
+     "message": "Expected layer name 'foo' to match pattern 'bar'.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "css/use-layers",
+     "fatal": false,
+     "message": "Expected layer name 'baz' to match pattern 'bar'.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "css/use-layers",
+     "fatal": false,
+     "message": "Expected layer name 'qux' to match pattern 'bar'.",
+     "line": 1,
+     "column": 21,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "@import 'style.css' layer(foo.bar);",
+   "options": [
+    {
+     "layerNamePattern": "bar"
+    }
+   ],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/use-layers",
+     "fatal": false,
+     "message": "Expected layer name 'foo' to match pattern 'bar'.",
+     "line": 1,
+     "column": 27,
+     "endLine": 1,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "@import 'style.css' layer(foo.baz);",
+   "options": [
+    {
+     "layerNamePattern": "bar"
+    }
+   ],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/use-layers",
+     "fatal": false,
+     "message": "Expected layer name 'foo' to match pattern 'bar'.",
+     "line": 1,
+     "column": 27,
+     "endLine": 1,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "css/use-layers",
+     "fatal": false,
+     "message": "Expected layer name 'baz' to match pattern 'bar'.",
+     "line": 1,
+     "column": 31,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "name": "a layer name that matches the pattern after a comment",
+   "code": "@layer /* x */ foo, bar.baz { a { color: red; } }",
+   "options": [
+    {
+     "layerNamePattern": "^[a-z]+$"
+    }
+   ],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "name": "an import with a layer and a media query",
+   "code": "@import url(a.css) layer(x) screen;",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "name": "an import with an unnamed layer and a media query",
+   "code": "@import url(a.css) layer screen;",
+   "options": [
+    {
+     "allowUnnamedLayers": true
+    }
+   ],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "name": "layer names in a statement",
+   "code": "@layer Foo, bar.Baz, qux;",
+   "options": [
+    {
+     "layerNamePattern": "^[a-z]+$"
+    }
+   ],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/use-layers",
+     "fatal": false,
+     "message": "Expected layer name 'Foo' to match pattern '^[a-z]+$'.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "css/use-layers",
+     "fatal": false,
+     "message": "Expected layer name 'Baz' to match pattern '^[a-z]+$'.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "layer names in a block at-rule",
+   "code": "@layer Foo.bar {\n  a { color: red; }\n}",
+   "options": [
+    {
+     "layerNamePattern": "^[a-z]+$"
+    }
+   ],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/use-layers",
+     "fatal": false,
+     "message": "Expected layer name 'Foo' to match pattern '^[a-z]+$'.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "layer names after a line break",
+   "code": "@layer\n  a,\n  B.c;",
+   "options": [
+    {
+     "layerNamePattern": "^[a-z]+$"
+    }
+   ],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/use-layers",
+     "fatal": false,
+     "message": "Expected layer name 'B' to match pattern '^[a-z]+$'.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "a layer prelude CSSTree does not parse",
+   "code": "@layer Foo Bar;",
+   "options": [
+    {
+     "layerNamePattern": "^[a-z]+$"
+    }
+   ],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "name": "a layer prelude with a space before a dot",
+   "code": "@layer Foo .bar;",
+   "options": [
+    {
+     "layerNamePattern": "^[a-z]+$"
+    }
+   ],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "name": "a layer name of an import",
+   "code": "@import url(a.css) layer(Foo.bar);",
+   "options": [
+    {
+     "layerNamePattern": "^[a-z]+$"
+    }
+   ],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/use-layers",
+     "fatal": false,
+     "message": "Expected layer name 'Foo' to match pattern '^[a-z]+$'.",
+     "line": 1,
+     "column": 26,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "raw: a layer name of an import with a media query",
+   "code": "@import url(a.css) layer(Foo.bar) screen;",
+   "options": [
+    {
+     "layerNamePattern": "^[a-z]+$"
+    }
+   ],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/use-layers",
+     "fatal": false,
+     "message": "Expected layer name 'Foo' to match pattern '^[a-z]+$'.",
+     "line": 1,
+     "column": 26,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "an import with a media query",
+   "code": "@import url(a.css) screen;",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/use-layers",
+     "fatal": false,
+     "message": "Expected import to be within a layer.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "an import with an unnamed layer and a media query",
+   "code": "@import url(a.css) layer screen;",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/use-layers",
+     "fatal": false,
+     "message": "Expected layer to have a name.",
+     "line": 1,
+     "column": 20,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "throws: an import without a prelude",
+   "code": "@import;",
+   "options": [],
+   "parser": "css",
+   "error": "Cannot read properties of null (reading 'children')",
+   "messages": []
+  }
+ ]
+}

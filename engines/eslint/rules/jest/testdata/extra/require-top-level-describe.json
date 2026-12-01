@@ -1,0 +1,115 @@
+{
+ "rule": "jest/require-top-level-describe",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": false,
+   "code": "describe('a', () => { describe('b', () => {}); }); describe('c', () => {}); describe('d', () => {});",
+   "options": [
+    {
+     "maxNumberOfTopLevelDescribes": 1
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/require-top-level-describe",
+     "fatal": false,
+     "message": "There should not be more than 1 describe at the top level",
+     "line": 1,
+     "column": 52,
+     "endLine": 1,
+     "endColumn": 75,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/require-top-level-describe",
+     "fatal": false,
+     "message": "There should not be more than 1 describe at the top level",
+     "line": 1,
+     "column": 77,
+     "endLine": 1,
+     "endColumn": 100,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('a', () => {}); describe('b', () => {}); describe('c', () => {});",
+   "options": [
+    {
+     "maxNumberOfTopLevelDescribes": 1.5
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/require-top-level-describe",
+     "fatal": false,
+     "message": "There should not be more than 1.5 describes at the top level",
+     "line": 1,
+     "column": 26,
+     "endLine": 1,
+     "endColumn": 49,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/require-top-level-describe",
+     "fatal": false,
+     "message": "There should not be more than 1.5 describes at the top level",
+     "line": 1,
+     "column": 51,
+     "endLine": 1,
+     "endColumn": 74,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('a', () => {}); afterEach(() => {}); describe.each([1])('b', () => { it('c', () => {}); }); it.todo('d');",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/require-top-level-describe",
+     "fatal": false,
+     "message": "All test cases must be wrapped in a describe block.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/require-top-level-describe",
+     "fatal": false,
+     "message": "All hooks must be wrapped in a describe block.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/require-top-level-describe",
+     "fatal": false,
+     "message": "All test cases must be wrapped in a describe block.",
+     "line": 1,
+     "column": 98,
+     "endLine": 1,
+     "endColumn": 110,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

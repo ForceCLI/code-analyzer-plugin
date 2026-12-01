@@ -1,0 +1,723 @@
+{
+ "rule": "import/no-internal-modules",
+ "skipped": 2,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import a from \"./plugin2\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const a = require(\"./plugin2\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const a = require(\"./plugin2/\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const dynamic = \"./plugin2/\"; const a = require(dynamic)",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import b from \"./internal.js\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/index.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import get from \"lodash.get\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/index.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import b from \"@org/package\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/internal.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import b from \"../../api/service\"",
+   "options": [
+    {
+     "allow": [
+      "**/api/*"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/internal.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import \"jquery/dist/jquery\"",
+   "options": [
+    {
+     "allow": [
+      "jquery/dist/*"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/internal.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import \"./app/index.js\";\nimport \"./app/index\"",
+   "options": [
+    {
+     "allow": [
+      "**/index{.js,}"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/internal.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import a from \"./plugin2/thing\"",
+   "options": [
+    {
+     "forbid": [
+      "**/api/*"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const a = require(\"./plugin2/thing\")",
+   "options": [
+    {
+     "forbid": [
+      "**/api/*"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import b from \"app/a\"",
+   "options": [
+    {
+     "forbid": [
+      "app/**/**"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/internal.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import b from \"@org/package\"",
+   "options": [
+    {
+     "forbid": [
+      "@org/package/*"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/internal.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export {a} from \"./internal.js\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/index.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export * from \"lodash.get\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/index.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export {b} from \"@org/package\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/internal.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export {b} from \"../../api/service\"",
+   "options": [
+    {
+     "allow": [
+      "**/api/*"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/internal.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export * from \"jquery/dist/jquery\"",
+   "options": [
+    {
+     "allow": [
+      "jquery/dist/*"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/internal.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export * from \"./app/index.js\";\nexport * from \"./app/index\"",
+   "options": [
+    {
+     "allow": [
+      "**/index{.js,}"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/internal.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        export class AuthHelper {\n\n          static checkAuth(auth) {\n          }\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export * from \"./plugin2/thing\"",
+   "options": [
+    {
+     "forbid": [
+      "**/api/*"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export * from \"app/a\"",
+   "options": [
+    {
+     "forbid": [
+      "app/**/**"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/internal.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export { b } from \"@org/package\"",
+   "options": [
+    {
+     "forbid": [
+      "@org/package/*"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/internal.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export * from \"./app/index.js\";\nexport * from \"./app/index\"",
+   "options": [
+    {
+     "forbid": [
+      "**/index.ts"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/internal.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import \"./plugin2/index.js\";\nimport \"./plugin2/app/index\"",
+   "options": [
+    {
+     "allow": [
+      "*/index.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin.js",
+   "messages": [
+    {
+     "ruleId": "import/no-internal-modules",
+     "fatal": false,
+     "message": "Reaching to \"./plugin2/app/index\" is not allowed.",
+     "line": 2,
+     "column": 8,
+     "endLine": 2,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import \"./app/index.js\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/internal.js",
+   "messages": [
+    {
+     "ruleId": "import/no-internal-modules",
+     "fatal": false,
+     "message": "Reaching to \"./app/index.js\" is not allowed.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import b from \"./plugin2/internal\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin.js",
+   "messages": [
+    {
+     "ruleId": "import/no-internal-modules",
+     "fatal": false,
+     "message": "Reaching to \"./plugin2/internal\" is not allowed.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import a from \"../api/service/index\"",
+   "options": [
+    {
+     "allow": [
+      "**/internal-modules/*"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin.js",
+   "messages": [
+    {
+     "ruleId": "import/no-internal-modules",
+     "fatal": false,
+     "message": "Reaching to \"../api/service/index\" is not allowed.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import b from \"@org/package/internal\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/internal.js",
+   "messages": [
+    {
+     "ruleId": "import/no-internal-modules",
+     "fatal": false,
+     "message": "Reaching to \"@org/package/internal\" is not allowed.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import get from \"debug/node\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import \"./app/index.js\"",
+   "options": [
+    {
+     "forbid": [
+      "*/app/*"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/internal.js",
+   "messages": [
+    {
+     "ruleId": "import/no-internal-modules",
+     "fatal": false,
+     "message": "Reaching to \"./app/index.js\" is not allowed.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import b from \"@org/package\"",
+   "options": [
+    {
+     "forbid": [
+      "@org/**"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/internal.js",
+   "messages": [
+    {
+     "ruleId": "import/no-internal-modules",
+     "fatal": false,
+     "message": "Reaching to \"@org/package\" is not allowed.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import b from \"app/a/b\"",
+   "options": [
+    {
+     "forbid": [
+      "app/**/**"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/internal.js",
+   "messages": [
+    {
+     "ruleId": "import/no-internal-modules",
+     "fatal": false,
+     "message": "Reaching to \"app/a/b\" is not allowed.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import get from \"lodash.get\"",
+   "options": [
+    {
+     "forbid": [
+      "lodash.*"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/index.js",
+   "messages": [
+    {
+     "ruleId": "import/no-internal-modules",
+     "fatal": false,
+     "message": "Reaching to \"lodash.get\" is not allowed.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import \"./app/index.js\";\nimport \"./app/index\"",
+   "options": [
+    {
+     "forbid": [
+      "**/index{.js,}"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/internal.js",
+   "messages": [
+    {
+     "ruleId": "import/no-internal-modules",
+     "fatal": false,
+     "message": "Reaching to \"./app/index.js\" is not allowed.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-internal-modules",
+     "fatal": false,
+     "message": "Reaching to \"./app/index\" is not allowed.",
+     "line": 2,
+     "column": 8,
+     "endLine": 2,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export * from \"./plugin2/index.js\";\nexport * from \"./plugin2/app/index\"",
+   "options": [
+    {
+     "allow": [
+      "*/index.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin.js",
+   "messages": [
+    {
+     "ruleId": "import/no-internal-modules",
+     "fatal": false,
+     "message": "Reaching to \"./plugin2/app/index\" is not allowed.",
+     "line": 2,
+     "column": 15,
+     "endLine": 2,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export * from \"./app/index.js\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/internal.js",
+   "messages": [
+    {
+     "ruleId": "import/no-internal-modules",
+     "fatal": false,
+     "message": "Reaching to \"./app/index.js\" is not allowed.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export {b} from \"./plugin2/internal\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin.js",
+   "messages": [
+    {
+     "ruleId": "import/no-internal-modules",
+     "fatal": false,
+     "message": "Reaching to \"./plugin2/internal\" is not allowed.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export {a} from \"../api/service/index\"",
+   "options": [
+    {
+     "allow": [
+      "**/internal-modules/*"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin.js",
+   "messages": [
+    {
+     "ruleId": "import/no-internal-modules",
+     "fatal": false,
+     "message": "Reaching to \"../api/service/index\" is not allowed.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export {b} from \"@org/package/internal\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/internal.js",
+   "messages": [
+    {
+     "ruleId": "import/no-internal-modules",
+     "fatal": false,
+     "message": "Reaching to \"@org/package/internal\" is not allowed.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export {get} from \"debug/node\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "export * from \"./plugin2/thing\"",
+   "options": [
+    {
+     "forbid": [
+      "**/plugin2/*"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin.js",
+   "messages": [
+    {
+     "ruleId": "import/no-internal-modules",
+     "fatal": false,
+     "message": "Reaching to \"./plugin2/thing\" is not allowed.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export * from \"app/a\"",
+   "options": [
+    {
+     "forbid": [
+      "**"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/internal.js",
+   "messages": [
+    {
+     "ruleId": "import/no-internal-modules",
+     "fatal": false,
+     "message": "Reaching to \"app/a\" is not allowed.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

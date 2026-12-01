@@ -157,5 +157,194 @@
   "difference": "private names: upstream's getName returns the empty string for a PrivateIdentifier key, so members with different private names, and a member named \"\", are reported as duplicates; the port keeps private names apart",
   "bug": true,
   "messages": []
+ },
+ {
+  "file": "testdata/extra/consistent-component-name.json",
+  "code": "import { LightningElement } from 'lwc'; export default @api class extends LightningElement {}",
+  "difference": "an anonymous decorated default export class: upstream's fix inserts the name after the first token of the class, the @ of the decorator; the port inserts it after the class keyword, as upstream's comment intends",
+  "bug": true,
+  "messages": [
+   {
+    "ruleId": "@lwc/lwc/consistent-component-name",
+    "fatal": false,
+    "message": "Lightning component class should be named \"Foo\".",
+    "line": 1,
+    "column": 56,
+    "endLine": 1,
+    "endColumn": 94,
+    "fix": {
+     "range": [
+      65,
+      65
+     ],
+     "text": " Foo"
+    },
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "testdata/extra/consistent-component-name.json",
+  "code": "import lwc, { LightningElement } from 'lwc'; class Foo extends LightningElement {}",
+  "difference": "a default import before LightningElement in an import of lwc: upstream reads imported.name of the default specifier and throws; the port skips specifiers without an imported name",
+  "messages": [
+   {
+    "ruleId": "@lwc/lwc/consistent-component-name",
+    "fatal": false,
+    "message": "Lightning component class should be named \"Bar\".",
+    "line": 1,
+    "column": 46,
+    "endLine": 1,
+    "endColumn": 83,
+    "fix": {
+     "range": [
+      51,
+      54
+     ],
+     "text": "Bar"
+    },
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "testdata/extra/ssr-no-host-mutation-in-connected-callback.json",
+  "code": "import { LightningElement } from 'lwc'; export default class extends LightningElement { 'foo'() { this.bar(); } bar() {} connectedCallback() { this.setAttribute('a', 1); } }",
+  "difference": "a class with a method whose key is a string literal, or a private method that no public method shares a name with, and that calls a method on this: upstream's analysis of the component (analyze-component.js) pushes the call to the calls of the method's key.name, finds no list for it and throws; the port does not record the calls of such a method",
+  "messages": [
+   {
+    "ruleId": "@lwc/lwc/ssr-no-host-mutation-in-connected-callback",
+    "fatal": false,
+    "message": "Mutations to the host element in connectedCallback are not allowed.",
+    "line": 1,
+    "column": 144,
+    "endLine": 1,
+    "endColumn": 170,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "testdata/extra/ssr-no-node-env.json",
+  "code": "import { LightningElement } from 'lwc'; export default class extends LightningElement { 'foo'() { this.bar(); } bar() {} connectedCallback() { process.env.NODE_ENV; } }",
+  "difference": "a class with a method whose key is a string literal, or a private method that no public method shares a name with, and that calls a method on this: upstream's analysis of the component (analyze-component.js) pushes the call to the calls of the method's key.name, finds no list for it and throws; the port does not record the calls of such a method",
+  "messages": [
+   {
+    "ruleId": "@lwc/lwc/ssr-no-node-env",
+    "fatal": false,
+    "message": "process.env.NODE_ENV is unsupported in SSR.",
+    "line": 1,
+    "column": 144,
+    "endLine": 1,
+    "endColumn": 164,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "testdata/extra/ssr-no-node-env.json",
+  "code": "import { LightningElement } from 'lwc'; export default class extends LightningElement { #helper() { this.baz(); } baz() {} connectedCallback() { this.#helper(); process.env.NODE_ENV; } }",
+  "difference": "a class with a method whose key is a string literal, or a private method that no public method shares a name with, and that calls a method on this: upstream's analysis of the component (analyze-component.js) pushes the call to the calls of the method's key.name, finds no list for it and throws; the port does not record the calls of such a method",
+  "messages": [
+   {
+    "ruleId": "@lwc/lwc/ssr-no-node-env",
+    "fatal": false,
+    "message": "process.env.NODE_ENV is unsupported in SSR.",
+    "line": 1,
+    "column": 162,
+    "endLine": 1,
+    "endColumn": 182,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "testdata/extra/ssr-no-restricted-browser-globals.json",
+  "code": "window.foo;",
+  "options": [
+   {}
+  ],
+  "difference": "an option object without restricted-globals: upstream reads Object.entries of the missing restricted-globals property and throws; the port reads it as an object without restricted globals",
+  "messages": [
+   {
+    "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+    "fatal": false,
+    "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `foo`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.foo`).",
+    "line": 1,
+    "column": 1,
+    "endLine": 1,
+    "endColumn": 11,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "testdata/extra/ssr-no-restricted-browser-globals.json",
+  "code": "window.foo;",
+  "options": [
+   {
+    "other": 1
+   }
+  ],
+  "difference": "an option object without restricted-globals: upstream reads Object.entries of the missing restricted-globals property and throws; the port reads it as an object without restricted globals",
+  "messages": [
+   {
+    "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+    "fatal": false,
+    "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `foo`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.foo`).",
+    "line": 1,
+    "column": 1,
+    "endLine": 1,
+    "endColumn": 11,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "testdata/extra/ssr-no-restricted-browser-globals.json",
+  "code": "import { LightningElement } from 'lwc'; export default class extends LightningElement { 'foo'() { this.bar(); } bar() { window.x(); } connectedCallback() { this.foo(); window.y(); } }",
+  "difference": "a class with a method whose key is a string literal, or a private method that no public method shares a name with, and that calls a method on this: upstream's analysis of the component (analyze-component.js) pushes the call to the calls of the method's key.name, finds no list for it and throws; the port does not record the calls of such a method",
+  "messages": [
+   {
+    "ruleId": "@lwc/lwc/ssr-no-restricted-browser-globals",
+    "fatal": false,
+    "message": "Invalid usage of a browser global API during SSR. Consider guarding access to `y`, e.g. via the `import.meta.env.SSR` flag, or optional chaining (`globalThis?.y`).",
+    "line": 1,
+    "column": 169,
+    "endLine": 1,
+    "endColumn": 177,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "testdata/extra/ssr-no-restricted-browser-globals.json",
+  "code": "import { LightningElement } from 'lwc'; export default class extends LightningElement { #helper() { this.bar(); } bar() { window.x(); } connectedCallback() { this.#helper(); } }",
+  "difference": "a class with a method whose key is a string literal, or a private method that no public method shares a name with, and that calls a method on this: upstream's analysis of the component (analyze-component.js) pushes the call to the calls of the method's key.name, finds no list for it and throws; the port does not record the calls of such a method",
+  "messages": []
+ },
+ {
+  "file": "testdata/extra/ssr-no-unsupported-properties.json",
+  "code": "import { LightningElement } from 'lwc'; export default class extends LightningElement { 'foo'() { this.bar(); } bar() {} connectedCallback() { this.children.x; } }",
+  "difference": "a class with a method whose key is a string literal, or a private method that no public method shares a name with, and that calls a method on this: upstream's analysis of the component (analyze-component.js) pushes the call to the calls of the method's key.name, finds no list for it and throws; the port does not record the calls of such a method",
+  "messages": [
+   {
+    "ruleId": "@lwc/lwc/ssr-no-unsupported-properties",
+    "fatal": false,
+    "message": "`children` is unsupported in SSR. Consider guarding access to `children` via `import.meta.env.SSR`.",
+    "line": 1,
+    "column": 144,
+    "endLine": 1,
+    "endColumn": 157,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
  }
 ]

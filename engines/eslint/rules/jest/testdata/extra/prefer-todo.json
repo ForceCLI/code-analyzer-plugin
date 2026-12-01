@@ -1,0 +1,136 @@
+{
+ "rule": "jest/prefer-todo",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "it.only('a');",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "fit('a', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test(name, () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "test['skip']('a', () => {}); test.skip(`b`);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-todo",
+     "fatal": false,
+     "message": "Prefer todo test case over empty test case",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       5,
+       26
+      ],
+      "text": "'todo']('a'"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-todo",
+     "fatal": false,
+     "message": "Prefer todo test case over unimplemented test case",
+     "line": 1,
+     "column": 30,
+     "endLine": 1,
+     "endColumn": 44,
+     "fix": {
+      "range": [
+       34,
+       38
+      ],
+      "text": "todo"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { test as t } from '@jest/globals'; t('a', function () {}); t('b');",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-todo",
+     "fatal": false,
+     "message": "Prefer todo test case over empty test case",
+     "line": 1,
+     "column": 44,
+     "endLine": 1,
+     "endColumn": 66,
+     "fix": {
+      "range": [
+       43,
+       64
+      ],
+      "text": "t.todo('a'"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-todo",
+     "fatal": false,
+     "message": "Prefer todo test case over unimplemented test case",
+     "line": 1,
+     "column": 68,
+     "endLine": 1,
+     "endColumn": 74,
+     "fix": {
+      "range": [
+       67,
+       68
+      ],
+      "text": "t.todo"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('a', /* c */ () => {}, 5);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-todo",
+     "fatal": false,
+     "message": "Prefer todo test case over empty test case",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       0,
+       24
+      ],
+      "text": "it.todo('a'"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

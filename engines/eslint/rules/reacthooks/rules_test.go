@@ -22,10 +22,11 @@ func TestRules_match_plugin_rule_tests(t *testing.T) {
 // TestRules_match_extra_cases runs the cases written for this port
 // (testdata/cases/<rule>.js, recorded in testdata/extra/<rule>.json the
 // same way): code on which the upstream rules throw, which
-// testdata/differences.json documents.
+// testdata/differences.json documents, and the deprecated
+// component-hook-factories, which reports nothing.
 func TestRules_match_extra_cases(t *testing.T) {
 	differences := ruletest.LoadDifferences(t, "testdata/differences.json")
-	for _, rule := range []string{"rules-of-hooks", "exhaustive-deps"} {
+	for _, rule := range []string{"rules-of-hooks", "exhaustive-deps", "component-hook-factories"} {
 		t.Run(rule, func(t *testing.T) {
 			ruletest.RunPluginCases(t, "testdata/extra/"+rule+".json", skips, differences...)
 		})

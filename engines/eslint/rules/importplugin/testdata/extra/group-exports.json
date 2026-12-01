@@ -1,0 +1,295 @@
+{
+ "rule": "import/group-exports",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "export const a = 1;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export { a } from \"./x\"; export { b } from \"./y\";",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "module.exports.a.b = 1; module.exports = {};",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "this.exports = 1; foo.bar = 2; exports.a.b = 1; exports.c = 2;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "module[\"exports\"] = 1; module.exports = 2;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export const a = 1; export * from \"./x\";",
+   "options": [],
+   "sourceType": "module",
+   "jsx": true,
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "export const a = 1; export const b = 2;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/group-exports",
+     "fatal": false,
+     "message": "Multiple named export declarations; consolidate all named exports into a single export declaration",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/group-exports",
+     "fatal": false,
+     "message": "Multiple named export declarations; consolidate all named exports into a single export declaration",
+     "line": 1,
+     "column": 21,
+     "endLine": 1,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export { a } from \"./x\"; export { b } from \"./x\"; export const c = 1;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/group-exports",
+     "fatal": false,
+     "message": "Multiple named export declarations; consolidate all named exports into a single export declaration",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/group-exports",
+     "fatal": false,
+     "message": "Multiple named export declarations; consolidate all named exports into a single export declaration",
+     "line": 1,
+     "column": 26,
+     "endLine": 1,
+     "endColumn": 50,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export { a } from \"1\"; export { b } from \"0\"; export { c } from \"1\"; export { d } from \"0\";",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/group-exports",
+     "fatal": false,
+     "message": "Multiple named export declarations; consolidate all named exports into a single export declaration",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/group-exports",
+     "fatal": false,
+     "message": "Multiple named export declarations; consolidate all named exports into a single export declaration",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 46,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/group-exports",
+     "fatal": false,
+     "message": "Multiple named export declarations; consolidate all named exports into a single export declaration",
+     "line": 1,
+     "column": 47,
+     "endLine": 1,
+     "endColumn": 69,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/group-exports",
+     "fatal": false,
+     "message": "Multiple named export declarations; consolidate all named exports into a single export declaration",
+     "line": 1,
+     "column": 70,
+     "endLine": 1,
+     "endColumn": 92,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "module.exports = {}; module.exports.a = 1;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/group-exports",
+     "fatal": false,
+     "message": "Multiple CommonJS exports; consolidate all exports into a single assignment to `module.exports`",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/group-exports",
+     "fatal": false,
+     "message": "Multiple CommonJS exports; consolidate all exports into a single assignment to `module.exports`",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "exports.a = 1; exports.b = 2;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/group-exports",
+     "fatal": false,
+     "message": "Multiple CommonJS exports; consolidate all exports into a single assignment to `module.exports`",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/group-exports",
+     "fatal": false,
+     "message": "Multiple CommonJS exports; consolidate all exports into a single assignment to `module.exports`",
+     "line": 1,
+     "column": 16,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "module.exports = {}; exports.a = 1; module.exports.b.c = 1;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/group-exports",
+     "fatal": false,
+     "message": "Multiple CommonJS exports; consolidate all exports into a single assignment to `module.exports`",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/group-exports",
+     "fatal": false,
+     "message": "Multiple CommonJS exports; consolidate all exports into a single assignment to `module.exports`",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export const a = 1; export function b() {}",
+   "options": [],
+   "sourceType": "module",
+   "jsx": true,
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/group-exports",
+     "fatal": false,
+     "message": "Multiple named export declarations; consolidate all named exports into a single export declaration",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/group-exports",
+     "fatal": false,
+     "message": "Multiple named export declarations; consolidate all named exports into a single export declaration",
+     "line": 1,
+     "column": 21,
+     "endLine": 1,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

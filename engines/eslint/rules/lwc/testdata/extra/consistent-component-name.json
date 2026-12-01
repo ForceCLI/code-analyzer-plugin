@@ -1,0 +1,410 @@
+{
+ "rule": "@lwc/lwc/consistent-component-name",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import { LightningElement } from 'lwc'; export class Foo extends LightningElement {}",
+   "options": [],
+   "parser": "babel",
+   "filename": "foo.js",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { LightningElement } from 'lwc'; export default class Foo extends lwc.LightningElement {}",
+   "options": [],
+   "parser": "babel",
+   "filename": "bar.js",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { LightningElement } from 'lwc'; const Bar = class extends LightningElement {};",
+   "options": [],
+   "parser": "babel",
+   "filename": "foo.js",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { foo } from 'lwc'; import { LightningElement } from 'lwc'; class Bar extends LightningElement {}",
+   "options": [],
+   "parser": "babel",
+   "filename": "foo.js",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { 'LightningElement' as LE } from 'lwc'; class Bar extends LE {}",
+   "options": [],
+   "parser": "babel",
+   "filename": "foo.js",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { LightningElement } from 'lwc'; class Foo extends LightningElement {}",
+   "options": [],
+   "parser": "babel",
+   "filename": "some.dir/foo.js",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { LightningElement } from 'lwc'; class Foo extends LightningElement {}",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/consistent-component-name",
+     "fatal": false,
+     "message": "Lightning component class should be named \"Test\".",
+     "line": 1,
+     "column": 41,
+     "endLine": 1,
+     "endColumn": 78,
+     "fix": {
+      "range": [
+       46,
+       49
+      ],
+      "text": "Test"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { LightningElement as LE } from 'lwc'; export default class Bar extends LE {}",
+   "options": [],
+   "parser": "babel",
+   "filename": "a/b/myCmp/myCmp.js",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/consistent-component-name",
+     "fatal": false,
+     "message": "Lightning component class should be named \"MyCmp\".",
+     "line": 1,
+     "column": 62,
+     "endLine": 1,
+     "endColumn": 85,
+     "fix": {
+      "range": [
+       67,
+       70
+      ],
+      "text": "MyCmp"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { LightningElement } from 'lwc'; export default @api class extends LightningElement {}",
+   "options": [],
+   "parser": "babel",
+   "filename": "foo.js",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/consistent-component-name",
+     "fatal": false,
+     "message": "Lightning component class should be named \"Foo\".",
+     "line": 1,
+     "column": 56,
+     "endLine": 1,
+     "endColumn": 94,
+     "fix": {
+      "range": [
+       56,
+       56
+      ],
+      "text": " Foo"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { LightningElement } from 'lwc'; export default class /* c */ extends LightningElement {}",
+   "options": [],
+   "parser": "babel",
+   "filename": "foo.js",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/consistent-component-name",
+     "fatal": false,
+     "message": "Lightning component class should be named \"Foo\".",
+     "line": 1,
+     "column": 56,
+     "endLine": 1,
+     "endColumn": 97,
+     "fix": {
+      "range": [
+       60,
+       60
+      ],
+      "text": " Foo"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { LightningElement } from 'lwc'; class Foo extends LightningElement {}",
+   "options": [],
+   "parser": "babel",
+   "filename": "ßtraße.js",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/consistent-component-name",
+     "fatal": false,
+     "message": "Lightning component class should be named \"SStraße\".",
+     "line": 1,
+     "column": 41,
+     "endLine": 1,
+     "endColumn": 78,
+     "fix": {
+      "range": [
+       46,
+       49
+      ],
+      "text": "SStraße"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { LightningElement } from 'lwc'; class Foo extends LightningElement {}",
+   "options": [],
+   "parser": "babel",
+   "filename": "ŉx.js",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/consistent-component-name",
+     "fatal": false,
+     "message": "Lightning component class should be named \"ʼNx\".",
+     "line": 1,
+     "column": 41,
+     "endLine": 1,
+     "endColumn": 78,
+     "fix": {
+      "range": [
+       46,
+       49
+      ],
+      "text": "ʼNx"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { LightningElement } from 'lwc'; class Foo extends LightningElement {}",
+   "options": [],
+   "parser": "babel",
+   "filename": "éclair.js",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/consistent-component-name",
+     "fatal": false,
+     "message": "Lightning component class should be named \"Éclair\".",
+     "line": 1,
+     "column": 41,
+     "endLine": 1,
+     "endColumn": 78,
+     "fix": {
+      "range": [
+       46,
+       49
+      ],
+      "text": "Éclair"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { LightningElement } from 'lwc'; class Foo extends LightningElement {}",
+   "options": [],
+   "parser": "babel",
+   "filename": "😀x.js",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/consistent-component-name",
+     "fatal": false,
+     "message": "Lightning component class should be named \"😀x\".",
+     "line": 1,
+     "column": 41,
+     "endLine": 1,
+     "endColumn": 78,
+     "fix": {
+      "range": [
+       46,
+       49
+      ],
+      "text": "😀x"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { LightningElement } from 'lwc'; class Foo extends LightningElement {}",
+   "options": [],
+   "parser": "babel",
+   "filename": ".hidden.js",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/consistent-component-name",
+     "fatal": false,
+     "message": "Lightning component class should be named \".hidden\".",
+     "line": 1,
+     "column": 41,
+     "endLine": 1,
+     "endColumn": 78,
+     "fix": {
+      "range": [
+       46,
+       49
+      ],
+      "text": ".hidden"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { LightningElement } from 'lwc'; class Foo extends LightningElement {}",
+   "options": [],
+   "parser": "babel",
+   "filename": "a.b.c.js",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/consistent-component-name",
+     "fatal": false,
+     "message": "Lightning component class should be named \"A.b.c\".",
+     "line": 1,
+     "column": 41,
+     "endLine": 1,
+     "endColumn": 78,
+     "fix": {
+      "range": [
+       46,
+       49
+      ],
+      "text": "A.b.c"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { LightningElement } from 'lwc'; class Foo extends LightningElement {}",
+   "options": [],
+   "parser": "babel",
+   "filename": "some.dir/bar.d.js",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/consistent-component-name",
+     "fatal": false,
+     "message": "Lightning component class should be named \"Bar.d\".",
+     "line": 1,
+     "column": 41,
+     "endLine": 1,
+     "endColumn": 78,
+     "fix": {
+      "range": [
+       46,
+       49
+      ],
+      "text": "Bar.d"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import lwc, { LightningElement } from 'lwc'; class Foo extends LightningElement {}",
+   "options": [],
+   "parser": "babel",
+   "filename": "bar.js",
+   "globals": [],
+   "error": "Cannot read properties of undefined (reading 'name')",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { LightningElement } from 'lwc'; class Foo extends LightningElement {} class Baz extends LightningElement {} export default class extends LightningElement {}",
+   "options": [],
+   "parser": "babel",
+   "filename": "baz.js",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/consistent-component-name",
+     "fatal": false,
+     "message": "Lightning component class should be named \"Baz\".",
+     "line": 1,
+     "column": 41,
+     "endLine": 1,
+     "endColumn": 78,
+     "fix": {
+      "range": [
+       46,
+       49
+      ],
+      "text": "Baz"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/consistent-component-name",
+     "fatal": false,
+     "message": "Lightning component class should be named \"Baz\".",
+     "line": 1,
+     "column": 132,
+     "endLine": 1,
+     "endColumn": 165,
+     "fix": {
+      "range": [
+       136,
+       136
+      ],
+      "text": " Baz"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

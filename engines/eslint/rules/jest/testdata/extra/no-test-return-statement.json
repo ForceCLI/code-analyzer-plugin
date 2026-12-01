@@ -1,0 +1,50 @@
+{
+ "rule": "jest/no-test-return-statement",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "test('a', () => expect(1).toBe(1));",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('a', () => { if (x) { return 1; } });",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "function check() { return expect(1).toBe(1); } function other() { return 1; } test('a', check); test('b', function () { return 2; });",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-test-return-statement",
+     "fatal": false,
+     "message": "Jest tests should not return a value",
+     "line": 1,
+     "column": 20,
+     "endLine": 1,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-test-return-statement",
+     "fatal": false,
+     "message": "Jest tests should not return a value",
+     "line": 1,
+     "column": 121,
+     "endLine": 1,
+     "endColumn": 130,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

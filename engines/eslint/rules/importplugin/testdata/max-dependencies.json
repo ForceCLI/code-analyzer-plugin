@@ -1,0 +1,142 @@
+{
+ "rule": "import/max-dependencies",
+ "skipped": 5,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import \"./foo.js\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import \"./foo.js\"; import \"./bar.js\";",
+   "options": [
+    {
+     "max": 2
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import \"./foo.js\"; import \"./bar.js\"; const a = require(\"./foo.js\"); const b = require(\"./bar.js\");",
+   "options": [
+    {
+     "max": 2
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import {x, y, z} from \"./foo\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { x } from './foo'; import { y } from './foo'; import {z} from './bar';",
+   "options": [
+    {
+     "max": 1
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/max-dependencies",
+     "fatal": false,
+     "message": "Maximum number of dependencies (1) exceeded.",
+     "line": 1,
+     "column": 71,
+     "endLine": 1,
+     "endColumn": 78,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { x } from './foo'; import { y } from './bar'; import { z } from './baz';",
+   "options": [
+    {
+     "max": 2
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/max-dependencies",
+     "fatal": false,
+     "message": "Maximum number of dependencies (2) exceeded.",
+     "line": 1,
+     "column": 73,
+     "endLine": 1,
+     "endColumn": 80,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { x } from './foo'; require(\"./bar\"); import { z } from './baz';",
+   "options": [
+    {
+     "max": 2
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/max-dependencies",
+     "fatal": false,
+     "message": "Maximum number of dependencies (2) exceeded.",
+     "line": 1,
+     "column": 64,
+     "endLine": 1,
+     "endColumn": 71,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { x } from './foo'; import { z } from './foo'; require(\"./bar\"); const path = require(\"path\");",
+   "options": [
+    {
+     "max": 2
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/max-dependencies",
+     "fatal": false,
+     "message": "Maximum number of dependencies (2) exceeded.",
+     "line": 1,
+     "column": 94,
+     "endLine": 1,
+     "endColumn": 100,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

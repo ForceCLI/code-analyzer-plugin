@@ -1,0 +1,336 @@
+{
+ "rule": "jest/prefer-spy-on",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "Date.now = () => 10",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "window.fetch = jest.fn",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Date.now = fn()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "obj.mock = jest.something()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const mock = jest.fn()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "mock = jest.fn()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const mockObj = { mock: jest.fn() }",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "mockObj = { mock: jest.fn() }",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "window[`${name}`] = jest[`fn${expression}`]()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "obj.a = jest.fn(); const test = 10;",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-spy-on",
+     "fatal": false,
+     "message": "Use jest.spyOn() instead",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": {
+      "range": [
+       0,
+       17
+      ],
+      "text": "jest.spyOn(obj, 'a').mockImplementation()"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "Date['now'] = jest['fn']()",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-spy-on",
+     "fatal": false,
+     "message": "Use jest.spyOn() instead",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": {
+      "range": [
+       0,
+       26
+      ],
+      "text": "jest.spyOn(Date, 'now').mockImplementation()"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "window[`${name}`] = jest[`fn`]()",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-spy-on",
+     "fatal": false,
+     "message": "Use jest.spyOn() instead",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": {
+      "range": [
+       0,
+       32
+      ],
+      "text": "jest.spyOn(window, `${name}`).mockImplementation()"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "obj['prop' + 1] = jest['fn']()",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-spy-on",
+     "fatal": false,
+     "message": "Use jest.spyOn() instead",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       0,
+       30
+      ],
+      "text": "jest.spyOn(obj, 'prop' + 1).mockImplementation()"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "obj.one.two = jest.fn(); const test = 10;",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-spy-on",
+     "fatal": false,
+     "message": "Use jest.spyOn() instead",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": {
+      "range": [
+       0,
+       23
+      ],
+      "text": "jest.spyOn(obj.one, 'two').mockImplementation()"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "obj.a = jest.fn(() => 10,)",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-spy-on",
+     "fatal": false,
+     "message": "Use jest.spyOn() instead",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": {
+      "range": [
+       0,
+       26
+      ],
+      "text": "jest.spyOn(obj, 'a').mockImplementation(() => 10)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "obj.a.b = jest.fn(() => ({})).mockReturnValue('default').mockReturnValueOnce('first call'); test();",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-spy-on",
+     "fatal": false,
+     "message": "Use jest.spyOn() instead",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 91,
+     "fix": {
+      "range": [
+       0,
+       29
+      ],
+      "text": "jest.spyOn(obj.a, 'b').mockImplementation(() => ({}))"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "window.fetch = jest.fn(() => ({})).one.two().three().four",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-spy-on",
+     "fatal": false,
+     "message": "Use jest.spyOn() instead",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 58,
+     "fix": {
+      "range": [
+       0,
+       34
+      ],
+      "text": "jest.spyOn(window, 'fetch').mockImplementation(() => ({}))"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo[bar] = jest.fn().mockReturnValue(undefined)",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-spy-on",
+     "fatal": false,
+     "message": "Use jest.spyOn() instead",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 48,
+     "fix": {
+      "range": [
+       0,
+       20
+      ],
+      "text": "jest.spyOn(foo, bar).mockImplementation()"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        foo.bar = jest.fn().mockImplementation(baz => baz)\n        foo.bar = jest.fn(a => b).mockImplementation(baz => baz)\n      ",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-spy-on",
+     "fatal": false,
+     "message": "Use jest.spyOn() instead",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 59,
+     "fix": {
+      "range": [
+       9,
+       28
+      ],
+      "text": "jest.spyOn(foo, 'bar')"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-spy-on",
+     "fatal": false,
+     "message": "Use jest.spyOn() instead",
+     "line": 3,
+     "column": 9,
+     "endLine": 3,
+     "endColumn": 65,
+     "fix": {
+      "range": [
+       68,
+       93
+      ],
+      "text": "jest.spyOn(foo, 'bar')"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3408 @@
+{
+ "rule": "id-blacklist",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "foo = \"bar\"",
+   "options": [
+    "bar"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "bar = \"bar\"",
+   "options": [
+    "foo"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo = \"bar\"",
+   "options": [
+    "f",
+    "fo",
+    "fooo",
+    "bar"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function foo(){}",
+   "options": [
+    "bar"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo()",
+   "options": [
+    "f",
+    "fo",
+    "fooo",
+    "bar"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { foo as bar } from 'mod'",
+   "options": [
+    "foo"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export { foo as bar } from 'mod'",
+   "options": [
+    "foo"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.bar()",
+   "options": [
+    "f",
+    "fo",
+    "fooo",
+    "b",
+    "ba",
+    "baz"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = bar.baz;",
+   "options": [
+    "f",
+    "fo",
+    "fooo",
+    "b",
+    "ba",
+    "barr",
+    "bazz"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = bar.baz.bing;",
+   "options": [
+    "f",
+    "fo",
+    "fooo",
+    "b",
+    "ba",
+    "barr",
+    "bazz",
+    "bingg"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.bar.baz = bing.bong.bash;",
+   "options": [
+    "f",
+    "fo",
+    "fooo",
+    "b",
+    "ba",
+    "barr",
+    "bazz",
+    "bingg"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "if (foo.bar) {}",
+   "options": [
+    "f",
+    "fo",
+    "fooo",
+    "b",
+    "ba",
+    "barr",
+    "bazz",
+    "bingg"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var obj = { key: foo.bar };",
+   "options": [
+    "f",
+    "fo",
+    "fooo",
+    "b",
+    "ba",
+    "barr",
+    "bazz",
+    "bingg"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const {foo: bar} = baz",
+   "options": [
+    "foo"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const {foo: {bar: baz}} = qux",
+   "options": [
+    "foo",
+    "bar"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function foo({ bar: baz }) {}",
+   "options": [
+    "bar"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function foo({ bar: {baz: qux} }) {}",
+   "options": [
+    "bar",
+    "baz"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function foo({baz} = obj.qux) {}",
+   "options": [
+    "qux"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function foo({ foo: {baz} = obj.qux }) {}",
+   "options": [
+    "qux"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "({a: bar = obj.baz});",
+   "options": [
+    "baz"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "({foo: {a: bar = obj.baz}} = qux);",
+   "options": [
+    "baz"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var arr = [foo.bar];",
+   "options": [
+    "f",
+    "fo",
+    "fooo",
+    "b",
+    "ba",
+    "barr",
+    "bazz",
+    "bingg"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "[foo.bar]",
+   "options": [
+    "f",
+    "fo",
+    "fooo",
+    "b",
+    "ba",
+    "barr",
+    "bazz",
+    "bingg"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "[foo.bar.nesting]",
+   "options": [
+    "f",
+    "fo",
+    "fooo",
+    "b",
+    "ba",
+    "barr",
+    "bazz",
+    "bingg"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "if (foo.bar === bar.baz) { [foo.bar] }",
+   "options": [
+    "f",
+    "fo",
+    "fooo",
+    "b",
+    "ba",
+    "barr",
+    "bazz",
+    "bingg"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var myArray = new Array(); var myDate = new Date();",
+   "options": [
+    "array",
+    "date",
+    "mydate",
+    "myarray",
+    "new",
+    "var"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo()",
+   "options": [
+    "foo"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.bar()",
+   "options": [
+    "bar"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.bar",
+   "options": [
+    "bar"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "({foo: obj.bar.bar.bar.baz} = {});",
+   "options": [
+    "foo",
+    "bar"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "({[obj.bar]: a = baz} = qux);",
+   "options": [
+    "bar"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "Number.parseInt()",
+   "options": [
+    "Number"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "x = Number.NaN;",
+   "options": [
+    "Number"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = undefined;",
+   "options": [
+    "undefined"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "if (foo === undefined);",
+   "options": [
+    "undefined"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "obj[undefined] = 5;",
+   "options": [
+    "undefined"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo = { [myGlobal]: 1 };",
+   "options": [
+    "myGlobal"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [
+    {
+     "name": "myGlobal",
+     "value": "readonly"
+    }
+   ],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "({ myGlobal } = foo);",
+   "options": [
+    "myGlobal"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [
+    {
+     "name": "myGlobal",
+     "value": "writable"
+    }
+   ],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "/* global myGlobal: readonly */ myGlobal = 5;",
+   "options": [
+    "myGlobal"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = [Map];",
+   "options": [
+    "Map"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = { bar: window.baz };",
+   "options": [
+    "window"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [
+    {
+     "name": "window",
+     "value": "readonly"
+    }
+   ],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "foo = \"bar\"",
+   "options": [
+    "foo"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "bar = \"bar\"",
+   "options": [
+    "bar"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'bar' is restricted.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo = \"bar\"",
+   "options": [
+    "f",
+    "fo",
+    "foo",
+    "bar"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function foo(){}",
+   "options": [
+    "f",
+    "fo",
+    "foo",
+    "bar"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import foo from 'mod'",
+   "options": [
+    "foo"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import * as foo from 'mod'",
+   "options": [
+    "foo"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export * as foo from 'mod'",
+   "options": [
+    "foo"
+   ],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { foo } from 'mod'",
+   "options": [
+    "foo"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { foo as bar } from 'mod'",
+   "options": [
+    "bar"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'bar' is restricted.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { foo as bar } from 'mod'",
+   "options": [
+    "foo",
+    "bar"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'bar' is restricted.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { foo as foo } from 'mod'",
+   "options": [
+    "foo"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { foo, foo as bar } from 'mod'",
+   "options": [
+    "foo"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { foo as bar, foo } from 'mod'",
+   "options": [
+    "foo"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import foo, { foo as bar } from 'mod'",
+   "options": [
+    "foo"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo; export { foo as bar };",
+   "options": [
+    "bar"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'bar' is restricted.",
+     "line": 1,
+     "column": 26,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo; export { foo };",
+   "options": [
+    "foo"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo; export { foo as bar };",
+   "options": [
+    "foo"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo; export { foo as foo };",
+   "options": [
+    "foo"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 26,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo; export { foo as bar };",
+   "options": [
+    "foo",
+    "bar"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'bar' is restricted.",
+     "line": 1,
+     "column": 26,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export { foo } from 'mod'",
+   "options": [
+    "foo"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export { foo as bar } from 'mod'",
+   "options": [
+    "bar"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'bar' is restricted.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export { foo as bar } from 'mod'",
+   "options": [
+    "foo",
+    "bar"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'bar' is restricted.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export { foo as foo } from 'mod'",
+   "options": [
+    "foo"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export { foo, foo as bar } from 'mod'",
+   "options": [
+    "foo"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export { foo as bar, foo } from 'mod'",
+   "options": [
+    "foo"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.bar()",
+   "options": [
+    "f",
+    "fo",
+    "foo",
+    "b",
+    "ba",
+    "baz"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo[bar] = baz;",
+   "options": [
+    "bar"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'bar' is restricted.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "baz = foo[bar];",
+   "options": [
+    "bar"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'bar' is restricted.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = bar.baz;",
+   "options": [
+    "f",
+    "fo",
+    "foo",
+    "b",
+    "ba",
+    "barr",
+    "bazz"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = bar.baz;",
+   "options": [
+    "f",
+    "fo",
+    "fooo",
+    "b",
+    "ba",
+    "bar",
+    "bazz"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'bar' is restricted.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "if (foo.bar) {}",
+   "options": [
+    "f",
+    "fo",
+    "foo",
+    "b",
+    "ba",
+    "barr",
+    "bazz",
+    "bingg"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var obj = { key: foo.bar };",
+   "options": [
+    "obj"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'obj' is restricted.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var obj = { key: foo.bar };",
+   "options": [
+    "key"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'key' is restricted.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var obj = { key: foo.bar };",
+   "options": [
+    "foo"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 18,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var arr = [foo.bar];",
+   "options": [
+    "arr"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'arr' is restricted.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var arr = [foo.bar];",
+   "options": [
+    "foo"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "[foo.bar]",
+   "options": [
+    "f",
+    "fo",
+    "foo",
+    "b",
+    "ba",
+    "barr",
+    "bazz",
+    "bingg"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 2,
+     "endLine": 1,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "if (foo.bar === bar.baz) { [bing.baz] }",
+   "options": [
+    "f",
+    "fo",
+    "foo",
+    "b",
+    "ba",
+    "barr",
+    "bazz",
+    "bingg"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "if (foo.bar === bar.baz) { [foo.bar] }",
+   "options": [
+    "f",
+    "fo",
+    "fooo",
+    "b",
+    "ba",
+    "bar",
+    "bazz",
+    "bingg"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'bar' is restricted.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var myArray = new Array(); var myDate = new Date();",
+   "options": [
+    "array",
+    "date",
+    "myDate",
+    "myarray",
+    "new",
+    "var"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'myDate' is restricted.",
+     "line": 1,
+     "column": 32,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var myArray = new Array(); var myDate = new Date();",
+   "options": [
+    "array",
+    "date",
+    "mydate",
+    "myArray",
+    "new",
+    "var"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'myArray' is restricted.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.bar = 1",
+   "options": [
+    "bar"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'bar' is restricted.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.bar.baz = 1",
+   "options": [
+    "bar",
+    "baz"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'baz' is restricted.",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const {foo} = baz",
+   "options": [
+    "foo"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const {foo: bar} = baz",
+   "options": [
+    "foo",
+    "bar"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'bar' is restricted.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const {[foo]: bar} = baz",
+   "options": [
+    "foo",
+    "bar"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'bar' is restricted.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const {foo: {bar: baz}} = qux",
+   "options": [
+    "foo",
+    "bar",
+    "baz"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'baz' is restricted.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const {foo: {[bar]: baz}} = qux",
+   "options": [
+    "foo",
+    "bar",
+    "baz"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'bar' is restricted.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'baz' is restricted.",
+     "line": 1,
+     "column": 21,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const {[foo]: {[bar]: baz}} = qux",
+   "options": [
+    "foo",
+    "bar",
+    "baz"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'bar' is restricted.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'baz' is restricted.",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function foo({ bar: baz }) {}",
+   "options": [
+    "bar",
+    "baz"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'baz' is restricted.",
+     "line": 1,
+     "column": 21,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function foo({ bar: {baz: qux} }) {}",
+   "options": [
+    "bar",
+    "baz",
+    "qux"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'qux' is restricted.",
+     "line": 1,
+     "column": 27,
+     "endLine": 1,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "({foo: obj.bar} = baz);",
+   "options": [
+    "foo",
+    "bar"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'bar' is restricted.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "({foo: obj.bar.bar.bar.baz} = {});",
+   "options": [
+    "foo",
+    "bar",
+    "baz"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'baz' is restricted.",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "({[foo]: obj.bar} = baz);",
+   "options": [
+    "foo",
+    "bar"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 4,
+     "endLine": 1,
+     "endColumn": 7,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'bar' is restricted.",
+     "line": 1,
+     "column": 14,
+     "endLine": 1,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "({foo: { a: obj.bar }} = baz);",
+   "options": [
+    "bar"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'bar' is restricted.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "({a: obj.bar = baz} = qux);",
+   "options": [
+    "bar"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'bar' is restricted.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "({a: obj.bar.bar.baz = obj.qux} = obj.qux);",
+   "options": [
+    "a",
+    "bar",
+    "baz",
+    "qux"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'baz' is restricted.",
+     "line": 1,
+     "column": 18,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "({a: obj[bar] = obj.qux} = obj.qux);",
+   "options": [
+    "a",
+    "bar",
+    "baz",
+    "qux"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'bar' is restricted.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "({a: [obj.bar] = baz} = qux);",
+   "options": [
+    "bar"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'bar' is restricted.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "({foo: { a: obj.bar = baz}} = qux);",
+   "options": [
+    "bar"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'bar' is restricted.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "({foo: { [a]: obj.bar }} = baz);",
+   "options": [
+    "bar"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'bar' is restricted.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "({...obj.bar} = baz);",
+   "options": [
+    "bar"
+   ],
+   "ecmaVersion": 9,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'bar' is restricted.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "([obj.bar] = baz);",
+   "options": [
+    "bar"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'bar' is restricted.",
+     "line": 1,
+     "column": 7,
+     "endLine": 1,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const [bar] = baz;",
+   "options": [
+    "bar"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'bar' is restricted.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.undefined = 1;",
+   "options": [
+    "undefined"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'undefined' is restricted.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = { undefined: 1 };",
+   "options": [
+    "undefined"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'undefined' is restricted.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = { undefined: undefined };",
+   "options": [
+    "undefined"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'undefined' is restricted.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = { Number() {} };",
+   "options": [
+    "Number"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'Number' is restricted.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class Foo { Number() {} }",
+   "options": [
+    "Number"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'Number' is restricted.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "myGlobal: while(foo) { break myGlobal; } ",
+   "options": [
+    "myGlobal"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [
+    {
+     "name": "myGlobal",
+     "value": "readonly"
+    }
+   ],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'myGlobal' is restricted.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 9,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'myGlobal' is restricted.",
+     "line": 1,
+     "column": 30,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const foo = 1; bar = foo;",
+   "options": [
+    "foo"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 7,
+     "endLine": 1,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let foo; foo = bar;",
+   "options": [
+    "foo"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "bar = foo; var foo;",
+   "options": [
+    "foo"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 7,
+     "endLine": 1,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 16,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function foo() {} var bar = foo;",
+   "options": [
+    "foo"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'foo' is restricted.",
+     "line": 1,
+     "column": 29,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class Foo {} var bar = Foo;",
+   "options": [
+    "Foo"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'Foo' is restricted.",
+     "line": 1,
+     "column": 7,
+     "endLine": 1,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'Foo' is restricted.",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let undefined; undefined = 1;",
+   "options": [
+    "undefined"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'undefined' is restricted.",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'undefined' is restricted.",
+     "line": 1,
+     "column": 16,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo = undefined; var undefined;",
+   "options": [
+    "undefined"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'undefined' is restricted.",
+     "line": 1,
+     "column": 7,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'undefined' is restricted.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function undefined(){} x = undefined;",
+   "options": [
+    "undefined"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'undefined' is restricted.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'undefined' is restricted.",
+     "line": 1,
+     "column": 28,
+     "endLine": 1,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class Number {} x = Number.NaN;",
+   "options": [
+    "Number"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'Number' is restricted.",
+     "line": 1,
+     "column": 7,
+     "endLine": 1,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'Number' is restricted.",
+     "line": 1,
+     "column": 21,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "/* globals myGlobal */ window.myGlobal = 5; foo = myGlobal;",
+   "options": [
+    "myGlobal"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [
+    {
+     "name": "window",
+     "value": "readonly"
+    }
+   ],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'myGlobal' is restricted.",
+     "line": 1,
+     "column": 31,
+     "endLine": 1,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = undefined;",
+   "options": [
+    "undefined"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [
+    {
+     "name": "undefined",
+     "value": "off"
+    }
+   ],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'undefined' is restricted.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "/* globals Number: off */ Number.parseInt()",
+   "options": [
+    "Number"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'Number' is restricted.",
+     "line": 1,
+     "column": 27,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = [Map];",
+   "options": [
+    "Map"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'Map' is restricted.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "if (foo) { let undefined; bar = undefined; }",
+   "options": [
+    "undefined"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'undefined' is restricted.",
+     "line": 1,
+     "column": 16,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'undefined' is restricted.",
+     "line": 1,
+     "column": 33,
+     "endLine": 1,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function foo(Number) { var x = Number.NaN; }",
+   "options": [
+    "Number"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'Number' is restricted.",
+     "line": 1,
+     "column": 14,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'Number' is restricted.",
+     "line": 1,
+     "column": 32,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function foo() { var myGlobal; x = myGlobal; }",
+   "options": [
+    "myGlobal"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [
+    {
+     "name": "myGlobal",
+     "value": "readonly"
+    }
+   ],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'myGlobal' is restricted.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'myGlobal' is restricted.",
+     "line": 1,
+     "column": 36,
+     "endLine": 1,
+     "endColumn": 44,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function foo(bar) { return Number.parseInt(bar); } const Number = 1;",
+   "options": [
+    "Number"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'Number' is restricted.",
+     "line": 1,
+     "column": 28,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'Number' is restricted.",
+     "line": 1,
+     "column": 58,
+     "endLine": 1,
+     "endColumn": 64,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import Number from 'myNumber'; const foo = Number.parseInt(bar);",
+   "options": [
+    "Number"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'Number' is restricted.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'Number' is restricted.",
+     "line": 1,
+     "column": 44,
+     "endLine": 1,
+     "endColumn": 50,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = function undefined() {};",
+   "options": [
+    "undefined"
+   ],
+   "ecmaVersion": 5,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'undefined' is restricted.",
+     "line": 1,
+     "column": 20,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = { undefined }",
+   "options": [
+    "undefined"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "script",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "id-blacklist",
+     "fatal": false,
+     "message": "Identifier 'undefined' is restricted.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,6 +1,8 @@
-// Package slds ports the 14 rules of @salesforce-ux/eslint-plugin-slds 1.2.1
-// that Salesforce Code Analyzer 5.16.0's SLDS configuration elements turn
-// on, with the helpers of the plugin's build/utils, the metadata of
+// Package slds ports the 17 rules of @salesforce-ux/eslint-plugin-slds
+// 1.2.1: the 14 that Salesforce Code Analyzer 5.16.0's SLDS configuration
+// elements turn on, the deprecated no-deprecated-slds-classes, and
+// no-deprecated-tokens-slds1 and no-hardcoded-values-slds1, with the
+// helpers of the plugin's build/utils, the metadata of
 // @salesforce-ux/sds-metadata 1.2.1 and the part of chroma-js 3.2.0 they
 // use. CSS files are parsed with skyfire's csstree package (the tree of
 // @eslint/css), HTML files with skyfire's eshtml package (the tree of
@@ -37,6 +39,9 @@ var Rules = map[string]func(*linter.RuleContext) linter.Listeners{
 	"@salesforce-ux/slds/no-slds-private-var":                      noSldsPrivateVar,
 	"@salesforce-ux/slds/no-hardcoded-values-slds2":                noHardcodedValuesSlds2,
 	"@salesforce-ux/slds/reduce-annotations":                       reduceAnnotations,
+	"@salesforce-ux/slds/no-deprecated-slds-classes":               noDeprecatedSldsClasses,
+	"@salesforce-ux/slds/no-deprecated-tokens-slds1":               noDeprecatedTokensSlds1,
+	"@salesforce-ux/slds/no-hardcoded-values-slds1":                noHardcodedValuesSlds1,
 }
 
 // isCSSFile is the check of the rules that have an HTML and a CSS visitor:

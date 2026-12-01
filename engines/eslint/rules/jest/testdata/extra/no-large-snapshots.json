@@ -1,0 +1,188 @@
+{
+ "rule": "jest/no-large-snapshots",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "exports.a + `\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\n`;",
+   "options": [
+    {
+     "allowedSnapshots": {
+      "/a.jsx.snap": [
+       "a"
+      ]
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "/a.jsx.snap",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "exports[`a`] = `\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\n`;",
+   "options": [
+    {
+     "allowedSnapshots": {
+      "/b.snap": [
+       1
+      ],
+      "/a.jsx.snap": [
+       "b",
+       "a"
+      ]
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "/a.jsx.snap",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "expect(a).toMatchInlineSnapshot(`\nline\nline\nline\n`);",
+   "options": [
+    {
+     "inlineMaxSize": 4,
+     "maxSize": 1
+    }
+   ],
+   "parser": "babel",
+   "filename": "a.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "exports[`a`] = `\nline\nline\nline\n`;",
+   "options": [
+    {
+     "allowedSnapshots": {
+      "a.jsx.snap": [
+       "a"
+      ]
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "/a.jsx.snap",
+   "error": "All paths for allowedSnapshots must be absolute. You can use JS config and `path.resolve`",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "expect(a).toMatchInlineSnapshot(`\nline\nline\nline\n`);",
+   "options": [
+    {
+     "allowedSnapshots": {
+      "/a.js": [
+       "a"
+      ],
+      "b": []
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "a.js",
+   "error": "All paths for allowedSnapshots must be absolute. You can use JS config and `path.resolve`",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "exports[`a`] = `\nline\nline\nline\n`;",
+   "options": [
+    {
+     "allowedSnapshots": {
+      "/a.jsx.snap": [
+       1
+      ]
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "/a.jsx.snap",
+   "error": "name.test is not a function",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "exports[`a`] = `\nline\nline\nline\n`;",
+   "options": [
+    {
+     "allowedSnapshots": {
+      "/a.jsx.snap": [
+       null
+      ]
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "/a.jsx.snap",
+   "error": "Cannot read properties of null (reading 'test')",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "exports.a = `\nline\nline\nline\n`;\nexports.b || `\nline\nline\n`;\nfoo(`\nline\nline\nline\nline\n`);",
+   "options": [
+    {
+     "maxSize": 1.5,
+     "allowedSnapshots": {
+      "/a.jsx.snap": [
+       "b"
+      ]
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "/a.jsx.snap",
+   "messages": [
+    {
+     "ruleId": "jest/no-large-snapshots",
+     "fatal": false,
+     "message": "Expected Jest snapshot to be smaller than 1.5 lines but was 4 lines long",
+     "line": 1,
+     "column": 1,
+     "endLine": 5,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-large-snapshots",
+     "fatal": false,
+     "message": "Expected Jest snapshot to be smaller than 1.5 lines but was 5 lines long",
+     "line": 10,
+     "column": 1,
+     "endLine": 15,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "expect(a).toMatchInlineSnapshot(`\nline\n`); expect(a).toThrowErrorMatchingInlineSnapshot(`x`, `\nline\nline\nline\n`);",
+   "options": [
+    {
+     "inlineMaxSize": 0
+    }
+   ],
+   "parser": "babel",
+   "filename": "a.js",
+   "messages": [
+    {
+     "ruleId": "jest/no-large-snapshots",
+     "fatal": false,
+     "message": "Expected to not encounter a Jest snapshot but one was found that is 2 lines long",
+     "line": 1,
+     "column": 33,
+     "endLine": 3,
+     "endColumn": 2,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

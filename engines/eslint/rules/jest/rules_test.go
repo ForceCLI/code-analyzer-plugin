@@ -19,8 +19,10 @@ import (
 // 29.16.0's tests (src/rules/__tests__/<rule>.test.ts, in testdata) and the
 // cases of testdata/cases/extra-cases.js (in testdata/extra) with the
 // messages the installed plugin reports for them with code analyzer's
-// Babel options, except the documented differences of
-// testdata/differences.json.
+// Babel options, and the cases of the tests with @typescript-eslint/parser
+// (in testdata/typescript, those of the rules that require type
+// information with the program of testdata/typed/fixtures), except the
+// documented differences of testdata/differences.json.
 func TestRules_match_plugin_rule_tests(t *testing.T) {
 	var names []string
 	for name := range jest.Rules {
@@ -35,11 +37,27 @@ func TestRules_match_plugin_rule_tests(t *testing.T) {
 			// these cases with the jest version their tests detect.
 			continue
 		}
+		if name == "jest/no-large-snapshots" {
+			// TestNoLargeSnapshots_matches_plugin_rule_tests_with_their_regular_expressions
+			// runs these cases with the regular expressions of their
+			// options, which the recording writes as {}.
+			continue
+		}
+		if name == "jest/valid-mock-module-path" {
+			// TestValidMockModulePath_matches_plugin_rule_tests runs
+			// these cases with the files they name.
+			continue
+		}
 		t.Run(name, func(t *testing.T) {
 			ruletest.Run(t, "testdata/"+file, differences...)
 			if _, err := os.Stat("testdata/extra/" + file); err == nil {
 				t.Run("extra", func(t *testing.T) {
 					ruletest.Run(t, "testdata/extra/"+file, differences...)
+				})
+			}
+			if _, err := os.Stat("testdata/typescript/" + file); err == nil {
+				t.Run("typescript", func(t *testing.T) {
+					ruletest.RunTS(t, "testdata/typescript/"+file, nil, nil, differences...)
 				})
 			}
 		})

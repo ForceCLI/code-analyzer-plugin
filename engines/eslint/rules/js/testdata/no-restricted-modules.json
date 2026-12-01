@@ -1,0 +1,943 @@
+{
+ "rule": "no-restricted-modules",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "require(\"fs\")",
+   "options": [
+    "crypto"
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require(\"path\")",
+   "options": [
+    "crypto",
+    "stream",
+    "os"
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require(\"fs \")",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require(2)",
+   "options": [
+    "crypto"
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require(foo)",
+   "options": [
+    "crypto"
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = bar('crypto');",
+   "options": [
+    "crypto"
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require(\"foo/bar\");",
+   "options": [
+    "foo"
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var withPaths = require(\"foo/bar\");",
+   "options": [
+    {
+     "paths": [
+      "foo",
+      "bar"
+     ]
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var withPatterns = require(\"foo/bar\");",
+   "options": [
+    {
+     "patterns": [
+      "foo/c*"
+     ]
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var withPatternsAndPaths = require(\"foo/bar\");",
+   "options": [
+    {
+     "paths": [
+      "foo"
+     ],
+     "patterns": [
+      "foo/c*"
+     ]
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var withGitignores = require(\"foo/bar\");",
+   "options": [
+    {
+     "paths": [
+      "foo"
+     ],
+     "patterns": [
+      "foo/*",
+      "!foo/bar"
+     ]
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require(`fs`)",
+   "options": [
+    "crypto"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require(`foo${bar}`)",
+   "options": [
+    "foo"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = require('foo');",
+   "options": [
+    "../foo"
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = require('foo');",
+   "options": [
+    {
+     "paths": [
+      "../foo"
+     ]
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = require('foo');",
+   "options": [
+    {
+     "patterns": [
+      "../foo"
+     ]
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = require('foo');",
+   "options": [
+    "/foo"
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = require('foo');",
+   "options": [
+    {
+     "paths": [
+      "/foo"
+     ]
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var relative = require('../foo');",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var relative = require('../foo');",
+   "options": [
+    "../notFoo"
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var relativeWithPaths = require('../foo');",
+   "options": [
+    {
+     "paths": [
+      "../notFoo"
+     ]
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var relativeWithPatterns = require('../foo');",
+   "options": [
+    {
+     "patterns": [
+      "notFoo"
+     ]
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var absolute = require('/foo');",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var absolute = require('/foo');",
+   "options": [
+    "/notFoo"
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var absoluteWithPaths = require('/foo');",
+   "options": [
+    {
+     "paths": [
+      "/notFoo"
+     ]
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var absoluteWithPatterns = require('/foo');",
+   "options": [
+    {
+     "patterns": [
+      "notFoo"
+     ]
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "require(\"fs\")",
+   "options": [
+    "fs"
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-restricted-modules",
+     "fatal": false,
+     "message": "'fs' module is restricted from being used.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(\"os \")",
+   "options": [
+    "fs",
+    "crypto ",
+    "stream",
+    "os"
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-restricted-modules",
+     "fatal": false,
+     "message": "'os' module is restricted from being used.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(\"foo/bar\");",
+   "options": [
+    "foo/bar"
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-restricted-modules",
+     "fatal": false,
+     "message": "'foo/bar' module is restricted from being used.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var withPaths = require(\"foo/bar\");",
+   "options": [
+    {
+     "paths": [
+      "foo/bar"
+     ]
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-restricted-modules",
+     "fatal": false,
+     "message": "'foo/bar' module is restricted from being used.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var withPatterns = require(\"foo/bar\");",
+   "options": [
+    {
+     "patterns": [
+      "foo/*"
+     ]
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-restricted-modules",
+     "fatal": false,
+     "message": "'foo/bar' module is restricted from being used by a pattern.",
+     "line": 1,
+     "column": 20,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var withPatternsAndPaths = require(\"foo/bar\");",
+   "options": [
+    {
+     "patterns": [
+      "foo/*"
+     ],
+     "paths": [
+      "foo"
+     ]
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-restricted-modules",
+     "fatal": false,
+     "message": "'foo/bar' module is restricted from being used by a pattern.",
+     "line": 1,
+     "column": 28,
+     "endLine": 1,
+     "endColumn": 46,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var withGitignores = require(\"foo/bar\");",
+   "options": [
+    {
+     "patterns": [
+      "foo/*",
+      "!foo/baz"
+     ],
+     "paths": [
+      "foo"
+     ]
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-restricted-modules",
+     "fatal": false,
+     "message": "'foo/bar' module is restricted from being used by a pattern.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var withGitignores = require(\"foo\");",
+   "options": [
+    {
+     "name": "foo",
+     "message": "Please use 'bar' module instead."
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-restricted-modules",
+     "fatal": false,
+     "message": "'foo' module is restricted from being used. Please use 'bar' module instead.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var withGitignores = require(\"bar\");",
+   "options": [
+    "foo",
+    {
+     "name": "bar",
+     "message": "Please use 'baz' module instead."
+    },
+    "baz"
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-restricted-modules",
+     "fatal": false,
+     "message": "'bar' module is restricted from being used. Please use 'baz' module instead.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var withGitignores = require(\"foo\");",
+   "options": [
+    {
+     "paths": [
+      {
+       "name": "foo",
+       "message": "Please use 'bar' module instead."
+      }
+     ]
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-restricted-modules",
+     "fatal": false,
+     "message": "'foo' module is restricted from being used. Please use 'bar' module instead.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(`fs`)",
+   "options": [
+    "fs"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-restricted-modules",
+     "fatal": false,
+     "message": "'fs' module is restricted from being used.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(`crypt\\o`);",
+   "options": [
+    "crypto"
+   ],
+   "ecmaVersion": 6,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-restricted-modules",
+     "fatal": false,
+     "message": "'crypto' module is restricted from being used.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var relative = require('../foo');",
+   "options": [
+    "../foo"
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-restricted-modules",
+     "fatal": false,
+     "message": "'../foo' module is restricted from being used.",
+     "line": 1,
+     "column": 16,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var relativeWithPaths = require('../foo');",
+   "options": [
+    {
+     "paths": [
+      "../foo"
+     ]
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-restricted-modules",
+     "fatal": false,
+     "message": "'../foo' module is restricted from being used.",
+     "line": 1,
+     "column": 25,
+     "endLine": 1,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var relativeWithPatterns = require('../foo');",
+   "options": [
+    {
+     "patterns": [
+      "../foo"
+     ]
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-restricted-modules",
+     "fatal": false,
+     "message": "'../foo' module is restricted from being used by a pattern.",
+     "line": 1,
+     "column": 28,
+     "endLine": 1,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var absolute = require('/foo');",
+   "options": [
+    "/foo"
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-restricted-modules",
+     "fatal": false,
+     "message": "'/foo' module is restricted from being used.",
+     "line": 1,
+     "column": 16,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var absoluteWithPaths = require('/foo');",
+   "options": [
+    {
+     "paths": [
+      "/foo"
+     ]
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-restricted-modules",
+     "fatal": false,
+     "message": "'/foo' module is restricted from being used.",
+     "line": 1,
+     "column": 25,
+     "endLine": 1,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var absoluteWithPatterns = require('/foo');",
+   "options": [
+    {
+     "patterns": [
+      "foo"
+     ]
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-restricted-modules",
+     "fatal": false,
+     "message": "'/foo' module is restricted from being used by a pattern.",
+     "line": 1,
+     "column": 28,
+     "endLine": 1,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

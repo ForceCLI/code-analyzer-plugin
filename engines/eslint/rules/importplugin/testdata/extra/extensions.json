@@ -1,0 +1,282 @@
+{
+ "rule": "import/extensions",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import a from './port-cases/p/amb'",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import a from './port-cases/p/amb.js?raw'",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import a from '#/a'",
+   "options": [
+    "always",
+    {
+     "pathGroupOverrides": [
+      {
+       "pattern": "#/**",
+       "action": "ignore"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Missing file extension for \"#/a\"",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "import a from 'lib/a'",
+   "options": [
+    "always",
+    {
+     "pathGroupOverrides": [
+      {
+       "pattern": "LIB/**",
+       "patternOptions": {
+        "nocase": false
+       },
+       "action": "ignore"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Missing file extension for \"lib/a\"",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "import a from './port-cases/p/amb'",
+   "options": [
+    {
+     "pattern": {
+      "js": "never"
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import a from './port-cases/p/amb.js'",
+   "options": [
+    "never",
+    {
+     "js": "always"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import x from ''",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import a from './port-cases/p/amb?raw'",
+   "options": [
+    "always"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Missing file extension \"js\" for \"./port-cases/p/amb?raw\"",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import a from './port-cases/p/amb.js'",
+   "options": [
+    "never"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Unexpected use of file extension \"js\" for \"./port-cases/p/amb.js\"",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import a from 'lodash/fp'",
+   "options": [
+    "always",
+    {
+     "pathGroupOverrides": [
+      {
+       "pattern": "lodash/**",
+       "action": "enforce"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Missing file extension for \"lodash/fp\"",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import a from '@scope/pkg/a'",
+   "options": [
+    "ignorePackages"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import a from './port-cases/p/amb'",
+   "options": [
+    {
+     "pattern": {
+      "js": "always"
+     },
+     "ignorePackages": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Missing file extension \"js\" for \"./port-cases/p/amb\"",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import a from './port-cases/p/amb'",
+   "options": [
+    {
+     "checkTypeImports": true,
+     "pattern": {
+      "js": "always"
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/extensions",
+     "fatal": false,
+     "message": "Missing file extension \"js\" for \"./port-cases/p/amb\"",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import a from 'fs/x'",
+   "options": [
+    "always",
+    {
+     "pathGroupOverrides": [
+      {
+       "pattern": "fs/*",
+       "action": "enforce"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  }
+ ]
+}

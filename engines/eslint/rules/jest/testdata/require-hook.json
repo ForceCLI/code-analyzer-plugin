@@ -1,0 +1,412 @@
+{
+ "rule": "jest/require-hook",
+ "skipped": 2,
+ "cases": [
+  {
+   "valid": true,
+   "code": "describe()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe(\"just a title\")",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('a test', () =>\n  test('something', () => {\n    expect(true).toBe(true);\n  }));",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('it', () => {\n  //\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const { myFn } = require('../functions');\n\ntest('myFn', () => {\n  expect(myFn()).toBe(1);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { myFn } from '../functions';\n\ntest('myFn', () => {\n  expect(myFn()).toBe(1);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class MockLogger {\n  log() {}\n}\n\ntest('myFn', () => {\n  expect(myFn()).toBe(1);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const { myFn } = require('../functions');\n\ndescribe('myFn', () => {\n  it('returns one', () => {\n    expect(myFn()).toBe(1);\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('some tests', () => {\n  it('is true', () => {\n    expect(true).toBe(true);\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('some tests', () => {\n  it('is true', () => {\n    expect(true).toBe(true);\n  });\n\n  describe('more tests', () => {\n    it('is false', () => {\n      expect(true).toBe(false);\n    });\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('some tests', () => {\n  let consoleLogSpy;\n\n  beforeEach(() => {\n    consoleLogSpy = jest.spyOn(console, 'log');\n  });\n\n  it('prints a message', () => {\n    printMessage('hello world');\n\n    expect(consoleLogSpy).toHaveBeenCalledWith('hello world');\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let consoleErrorSpy = null;\n\nbeforeEach(() => {\n  consoleErrorSpy = jest.spyOn(console, 'error');\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let consoleErrorSpy = undefined;\n\nbeforeEach(() => {\n  consoleErrorSpy = jest.spyOn(console, 'error');\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('some tests', () => {\n  beforeEach(() => {\n    setup();\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "beforeEach(() => {\n  initializeCityDatabase();\n});\n\nafterEach(() => {\n  clearCityDatabase();\n});\n\ntest('city database has Vienna', () => {\n  expect(isCity('Vienna')).toBeTruthy();\n});\n\ntest('city database has San Juan', () => {\n  expect(isCity('San Juan')).toBeTruthy();\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('cities', () => {\n  beforeEach(() => {\n    initializeCityDatabase();\n  });\n\n  test('city database has Vienna', () => {\n    expect(isCity('Vienna')).toBeTruthy();\n  });\n\n  test('city database has San Juan', () => {\n    expect(isCity('San Juan')).toBeTruthy();\n  });\n\n  afterEach(() => {\n    clearCityDatabase();\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "enableAutoDestroy(afterEach);\n\ndescribe('some tests', () => {\n  it('is false', () => {\n    expect(true).toBe(true);\n  });\n});",
+   "options": [
+    {
+     "allowedFunctionCalls": [
+      "enableAutoDestroy"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "setup();",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/require-hook",
+     "fatal": false,
+     "message": "This should be done within a hook",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 9,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('some tests', () => {\n  setup();\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/require-hook",
+     "fatal": false,
+     "message": "This should be done within a hook",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let { setup } = require('./test-utils');\n\ndescribe('some tests', () => {\n  setup();\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/require-hook",
+     "fatal": false,
+     "message": "This should be done within a hook",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/require-hook",
+     "fatal": false,
+     "message": "This should be done within a hook",
+     "line": 4,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('some tests', () => {\n  setup();\n\n  it('is true', () => {\n    expect(true).toBe(true);\n  });\n\n  describe('more tests', () => {\n    setup();\n\n    it('is false', () => {\n      expect(true).toBe(false);\n    });\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/require-hook",
+     "fatal": false,
+     "message": "This should be done within a hook",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/require-hook",
+     "fatal": false,
+     "message": "This should be done within a hook",
+     "line": 9,
+     "column": 5,
+     "endLine": 9,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let consoleErrorSpy = jest.spyOn(console, 'error');\n\ndescribe('when loading cities from the api', () => {\n  let consoleWarnSpy = jest.spyOn(console, 'warn');\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/require-hook",
+     "fatal": false,
+     "message": "This should be done within a hook",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 52,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/require-hook",
+     "fatal": false,
+     "message": "This should be done within a hook",
+     "line": 4,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 52,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let consoleErrorSpy = null;\n\ndescribe('when loading cities from the api', () => {\n  let consoleWarnSpy = jest.spyOn(console, 'warn');\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/require-hook",
+     "fatal": false,
+     "message": "This should be done within a hook",
+     "line": 4,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 52,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let value = 1",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/require-hook",
+     "fatal": false,
+     "message": "This should be done within a hook",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let consoleErrorSpy, consoleWarnSpy = jest.spyOn(console, 'error');",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/require-hook",
+     "fatal": false,
+     "message": "This should be done within a hook",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 68,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let consoleErrorSpy = jest.spyOn(console, 'error'), consoleWarnSpy;",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/require-hook",
+     "fatal": false,
+     "message": "This should be done within a hook",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 68,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { database, isCity } from '../database';\nimport { loadCities } from '../api';\n\njest.mock('../api');\n\nconst initializeCityDatabase = () => {\n  database.addCity('Vienna');\n  database.addCity('San Juan');\n  database.addCity('Wellington');\n};\n\nconst clearCityDatabase = () => {\n  database.clear();\n};\n\ninitializeCityDatabase();\n\ntest('that persists cities', () => {\n  expect(database.cities.length).toHaveLength(3);\n});\n\ntest('city database has Vienna', () => {\n  expect(isCity('Vienna')).toBeTruthy();\n});\n\ntest('city database has San Juan', () => {\n  expect(isCity('San Juan')).toBeTruthy();\n});\n\ndescribe('when loading cities from the api', () => {\n  let consoleWarnSpy = jest.spyOn(console, 'warn');\n\n  loadCities.mockResolvedValue(['Wellington', 'London']);\n\n  it('does not duplicate cities', async () => {\n    await database.loadCities();\n\n    expect(database.cities).toHaveLength(4);\n  });\n\n  it('logs any duplicates', async () => {\n    await database.loadCities();\n\n    expect(consoleWarnSpy).toHaveBeenCalledWith(\n      'Ignored duplicate cities: Wellington',\n    );\n  });\n});\n\nclearCityDatabase();",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/require-hook",
+     "fatal": false,
+     "message": "This should be done within a hook",
+     "line": 16,
+     "column": 1,
+     "endLine": 16,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/require-hook",
+     "fatal": false,
+     "message": "This should be done within a hook",
+     "line": 31,
+     "column": 3,
+     "endLine": 31,
+     "endColumn": 52,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/require-hook",
+     "fatal": false,
+     "message": "This should be done within a hook",
+     "line": 33,
+     "column": 3,
+     "endLine": 33,
+     "endColumn": 58,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/require-hook",
+     "fatal": false,
+     "message": "This should be done within a hook",
+     "line": 50,
+     "column": 1,
+     "endLine": 50,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "enableAutoDestroy(afterEach);\n\ndescribe('some tests', () => {\n  it('is false', () => {\n    expect(true).toBe(true);\n  });\n});",
+   "options": [
+    {
+     "allowedFunctionCalls": [
+      "someOtherName"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/require-hook",
+     "fatal": false,
+     "message": "This should be done within a hook",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

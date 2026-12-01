@@ -1,0 +1,243 @@
+{
+ "rule": "import/no-named-default",
+ "skipped": 3,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import bar from \"./bar\";",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import bar, { foo } from \"./bar\";",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "for (let { foo, bar } of baz) {}",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "for (let [ foo, bar ] of baz) {}",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const { x, y } = bar",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let x; export { x }",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let x; export { x as y }",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export const x = null",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export var x = null",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export let x = null",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export default x",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export default class x {}",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import json from \"./data.json\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/extensions": [
+     ".js"
+    ]
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import foo from \"./foobar.json\";",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/extensions": [
+     ".js"
+    ]
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import foo from \"./foobar\";",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/extensions": [
+     ".js"
+    ]
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { foo } from \"./issue-370-commonjs-namespace/bar\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/ignore": [
+     "foo"
+    ]
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export * from \"./issue-370-commonjs-namespace/bar\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/ignore": [
+     "foo"
+    ]
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as a from \"./commonjs-namespace/a\"; a.b",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { foo } from \"./ignore.invalid.extension\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { default as bar } from \"./bar\";",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-named-default",
+     "fatal": false,
+     "message": "Use default import syntax to import 'bar'.",
+     "line": 1,
+     "column": 21,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { foo, default as bar } from \"./bar\";",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-named-default",
+     "fatal": false,
+     "message": "Use default import syntax to import 'bar'.",
+     "line": 1,
+     "column": 26,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { \"default\" as bar } from \"./bar\";",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-named-default",
+     "fatal": false,
+     "message": "Use default import syntax to import 'bar'.",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

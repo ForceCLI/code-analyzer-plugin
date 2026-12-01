@@ -1,0 +1,126 @@
+{
+ "rule": "import/no-absolute-path",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import x from '/foo'",
+   "options": [
+    {
+     "esmodule": false
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require('/foo')",
+   "options": [
+    {
+     "commonjs": false
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import x from '/foo'",
+   "options": [
+    {
+     "ignore": [
+      "^/foo"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "define(['/foo'], function (foo) {})",
+   "options": [
+    {
+     "amd": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "/foo/bar/index.js",
+   "messages": [
+    {
+     "ruleId": "import/no-absolute-path",
+     "fatal": false,
+     "message": "Do not import modules using an absolute path",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 15,
+     "fix": {
+      "range": [
+       8,
+       14
+      ],
+      "text": "\"..\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import x from '/foo'",
+   "options": [],
+   "parser": "babel",
+   "filename": "/some/deeper/folder/named.js",
+   "messages": [
+    {
+     "ruleId": "import/no-absolute-path",
+     "fatal": false,
+     "message": "Do not import modules using an absolute path",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": {
+      "range": [
+       14,
+       20
+      ],
+      "text": "\"../../../foo\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import x from '/'",
+   "options": [],
+   "parser": "babel",
+   "filename": "/foo/index.js",
+   "messages": [
+    {
+     "ruleId": "import/no-absolute-path",
+     "fatal": false,
+     "message": "Do not import modules using an absolute path",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": {
+      "range": [
+       14,
+       17
+      ],
+      "text": "\"..\""
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

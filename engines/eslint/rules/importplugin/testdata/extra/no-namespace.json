@@ -1,0 +1,239 @@
+{
+ "rule": "import/no-namespace",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import * as ns from 'lib/foo';",
+   "options": [
+    {
+     "ignore": [
+      "foo"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as ns from './foo.css';",
+   "options": [
+    {
+     "ignore": [
+      "*.css"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import * as ns from './foo'; ns.a; ns.b; ns.a;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-namespace",
+     "fatal": false,
+     "message": "Unexpected namespace import.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 15,
+     "fix": {
+      "range": [
+       7,
+       45
+      ],
+      "text": "{ a, b } from './foo'; a; b; a"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import * as ns from './foo'; const a = 1; ns.a;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-namespace",
+     "fatal": false,
+     "message": "Unexpected namespace import.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 15,
+     "fix": {
+      "range": [
+       7,
+       46
+      ],
+      "text": "{ a as ns_a } from './foo'; const a = 1; ns_a"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import * as ns from './foo'; const a = 1, ns_a = 2; ns.a;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-namespace",
+     "fatal": false,
+     "message": "Unexpected namespace import.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 15,
+     "fix": {
+      "range": [
+       7,
+       56
+      ],
+      "text": "{ a as ns_a_1 } from './foo'; const a = 1, ns_a = 2; ns_a_1"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import * as ns from './foo'; ns['a b']; ns[0];",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-namespace",
+     "fatal": false,
+     "message": "Unexpected namespace import.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 15,
+     "fix": {
+      "range": [
+       7,
+       45
+      ],
+      "text": "{ 0, a b } from './foo'; a b; 0"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import * as ns from './foo'; ns.b; ns[1]; ns[0];",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-namespace",
+     "fatal": false,
+     "message": "Unexpected namespace import.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 15,
+     "fix": {
+      "range": [
+       7,
+       47
+      ],
+      "text": "{ 0, 1, b } from './foo'; b; 1; 0"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import * as ns from './foo'; ns.a(); f(ns);",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-namespace",
+     "fatal": false,
+     "message": "Unexpected namespace import.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import * as ns from './foo';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-namespace",
+     "fatal": false,
+     "message": "Unexpected namespace import.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import * as ns from './foo'; ns[key];",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-namespace",
+     "fatal": false,
+     "message": "Unexpected namespace import.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 15,
+     "fix": {
+      "range": [
+       7,
+       36
+      ],
+      "text": "{ key } from './foo'; key"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import * as ns from './foo'; ns.constructor;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "error": "importNameConflicts[importName].add is not a function",
+   "messages": []
+  }
+ ]
+}

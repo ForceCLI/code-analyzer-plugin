@@ -1,0 +1,109 @@
+{
+ "rule": "import/no-mutable-exports",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "const a = 1; export { a }",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function f() {} export default f",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export { x } from './foo'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "class C {} export { C as D }",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "let a = 1, b = 2; export { a, b as c }",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-mutable-exports",
+     "fatal": false,
+     "message": "Exporting mutable 'let' binding, use 'const' instead.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-mutable-exports",
+     "fatal": false,
+     "message": "Exporting mutable 'let' binding, use 'const' instead.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a; export default a",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-mutable-exports",
+     "fatal": false,
+     "message": "Exporting mutable 'var' binding, use 'const' instead.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 7,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "for (var i of []) {} export { i }",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-mutable-exports",
+     "fatal": false,
+     "message": "Exporting mutable 'var' binding, use 'const' instead.",
+     "line": 1,
+     "column": 6,
+     "endLine": 1,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

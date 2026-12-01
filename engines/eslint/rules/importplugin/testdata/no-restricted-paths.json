@@ -1,0 +1,992 @@
+{
+ "rule": "import/no-restricted-paths",
+ "skipped": 19,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import a from \"../client/a.js\"",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": "./tests/files/restricted-paths/server",
+       "from": "./tests/files/restricted-paths/other"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/restricted-paths/server/b.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import a from \"../client/a.js\"",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": "**/*",
+       "from": "./tests/files/restricted-paths/other"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/restricted-paths/server/b.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import a from \"../client/a.js\"",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": "./tests/files/restricted-paths/!(client)/**/*",
+       "from": "./tests/files/restricted-paths/client/**/*"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/restricted-paths/client/b.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const a = require(\"../client/a.js\")",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": "./tests/files/restricted-paths/server",
+       "from": "./tests/files/restricted-paths/other"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/restricted-paths/server/b.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import b from \"../server/b.js\"",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": "./tests/files/restricted-paths/client",
+       "from": "./tests/files/restricted-paths/other"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/restricted-paths/client/a.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import a from \"./a.js\"",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": "./tests/files/restricted-paths/server/one",
+       "from": "./tests/files/restricted-paths/server",
+       "except": [
+        "./one"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/restricted-paths/server/one/a.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import a from \"../two/a.js\"",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": "./tests/files/restricted-paths/server/one",
+       "from": "./tests/files/restricted-paths/server",
+       "except": [
+        "./two"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/restricted-paths/server/one/a.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import a from \"../one/a.js\"",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": "./tests/files/restricted-paths/server/two",
+       "from": "./tests/files/restricted-paths/server",
+       "except": []
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/restricted-paths/server/two-new/a.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import A from \"../two/a.js\"",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": "**/*",
+       "from": "./tests/files/restricted-paths/server/**/*",
+       "except": [
+        "**/a.js"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/restricted-paths/server/one/a.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import a from \"../client/a.js\"",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": [
+        "./tests/files/restricted-paths/server"
+       ],
+       "from": "./tests/files/restricted-paths/other"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/restricted-paths/server/b.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import a from \"../client/a.js\"",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": "./tests/files/restricted-paths/server",
+       "from": [
+        "./tests/files/restricted-paths/other"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/restricted-paths/server/b.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import a from \"../one/a.js\"",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": [
+        "./tests/files/restricted-paths/server/two",
+        "./tests/files/restricted-paths/server/three"
+       ],
+       "from": "./tests/files/restricted-paths/server"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/restricted-paths/server/two-new/a.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import a from \"../one/a.js\"",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": "./tests/files/restricted-paths/server",
+       "from": [
+        "./tests/files/restricted-paths/server/two",
+        "./tests/files/restricted-paths/server/three"
+       ],
+       "except": []
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/restricted-paths/server/two-new/a.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import a from \"../client/a.js\"",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": "./tests/files/restricted-paths/!(client)/**/*",
+       "from": [
+        "./tests/files/restricted-paths/client/*",
+        "./tests/files/restricted-paths/client/one/*"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/restricted-paths/client/b.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import a from \"../client/a.js\"",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": [
+        "./tests/files/restricted-paths/!(client)/**/*",
+        "./tests/files/restricted-paths/client/a/"
+       ],
+       "from": "./tests/files/restricted-paths/client/**/*"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/restricted-paths/client/b.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "notrequire(\"../server/b.js\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "notrequire(\"../server/b.js\")",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": "./tests/files/restricted-paths/client",
+       "from": "./tests/files/restricted-paths/server"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/restricted-paths/client/a.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require(\"../server/b.js\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import b from \"../server/b.js\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require(\"os\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import b from \"../server/b.js\"; // 1",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": "./tests/files/restricted-paths/client",
+       "from": "./tests/files/restricted-paths/server"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/restricted-paths/client/a.js",
+   "messages": [
+    {
+     "ruleId": "import/no-restricted-paths",
+     "fatal": false,
+     "message": "Unexpected path \"../server/b.js\" imported in restricted zone.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import b from \"../server/b.js\"; // 2",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": "./tests/files/restricted-paths/client/**/*",
+       "from": "./tests/files/restricted-paths/server"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/restricted-paths/client/a.js",
+   "messages": [
+    {
+     "ruleId": "import/no-restricted-paths",
+     "fatal": false,
+     "message": "Unexpected path \"../server/b.js\" imported in restricted zone.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import b from \"../server/b.js\";",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": "./tests/files/restricted-paths/client/*.js",
+       "from": "./tests/files/restricted-paths/server"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/restricted-paths/client/a.js",
+   "messages": [
+    {
+     "ruleId": "import/no-restricted-paths",
+     "fatal": false,
+     "message": "Unexpected path \"../server/b.js\" imported in restricted zone.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import b from \"../server/b.js\"; // 2 ter",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": "./tests/files/restricted-paths/client/**",
+       "from": "./tests/files/restricted-paths/server"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/restricted-paths/client/a.js",
+   "messages": [
+    {
+     "ruleId": "import/no-restricted-paths",
+     "fatal": false,
+     "message": "Unexpected path \"../server/b.js\" imported in restricted zone.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import a from \"../client/a\"\nimport c from \"./c\"",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": "./tests/files/restricted-paths/server",
+       "from": "./tests/files/restricted-paths/client"
+      },
+      {
+       "target": "./tests/files/restricted-paths/server",
+       "from": "./tests/files/restricted-paths/server/c.js"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/restricted-paths/server/b.js",
+   "messages": [
+    {
+     "ruleId": "import/no-restricted-paths",
+     "fatal": false,
+     "message": "Unexpected path \"../client/a\" imported in restricted zone.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-restricted-paths",
+     "fatal": false,
+     "message": "Unexpected path \"./c\" imported in restricted zone.",
+     "line": 2,
+     "column": 15,
+     "endLine": 2,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import b from \"../server/b.js\"; // 3",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": "./client",
+       "from": "./server"
+      }
+     ],
+     "basePath": "<testdata>/tests/files/restricted-paths"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/restricted-paths/client/a.js",
+   "messages": [
+    {
+     "ruleId": "import/no-restricted-paths",
+     "fatal": false,
+     "message": "Unexpected path \"../server/b.js\" imported in restricted zone.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const b = require(\"../server/b.js\")",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": "./tests/files/restricted-paths/client",
+       "from": "./tests/files/restricted-paths/server"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/restricted-paths/client/a.js",
+   "messages": [
+    {
+     "ruleId": "import/no-restricted-paths",
+     "fatal": false,
+     "message": "Unexpected path \"../server/b.js\" imported in restricted zone.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import b from \"../two/a.js\"",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": "./tests/files/restricted-paths/server/one",
+       "from": "./tests/files/restricted-paths/server",
+       "except": [
+        "./one"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/restricted-paths/server/one/a.js",
+   "messages": [
+    {
+     "ruleId": "import/no-restricted-paths",
+     "fatal": false,
+     "message": "Unexpected path \"../two/a.js\" imported in restricted zone.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import b from \"../two/a.js\"",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": "./tests/files/restricted-paths/server/one",
+       "from": "./tests/files/restricted-paths/server",
+       "except": [
+        "./one"
+       ],
+       "message": "Custom message"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/restricted-paths/server/one/a.js",
+   "messages": [
+    {
+     "ruleId": "import/no-restricted-paths",
+     "fatal": false,
+     "message": "Unexpected path \"../two/a.js\" imported in restricted zone. Custom message",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import b from \"../two/a.js\"",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": "./tests/files/restricted-paths/server/one",
+       "from": "./tests/files/restricted-paths/server",
+       "except": [
+        "../client/a"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/restricted-paths/server/one/a.js",
+   "messages": [
+    {
+     "ruleId": "import/no-restricted-paths",
+     "fatal": false,
+     "message": "Restricted path exceptions must be descendants of the configured `from` path for that zone.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import A from \"../two/a.js\"",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": "**/*",
+       "from": "./tests/files/restricted-paths/server/**/*"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/restricted-paths/server/one/a.js",
+   "messages": [
+    {
+     "ruleId": "import/no-restricted-paths",
+     "fatal": false,
+     "message": "Unexpected path \"../two/a.js\" imported in restricted zone.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import A from \"../two/a.js\"",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": "**/*",
+       "from": "./tests/files/restricted-paths/server/**/*",
+       "except": [
+        "a.js"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/restricted-paths/server/one/a.js",
+   "messages": [
+    {
+     "ruleId": "import/no-restricted-paths",
+     "fatal": false,
+     "message": "Restricted path exceptions must be glob patterns when `from` contains glob patterns",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import b from \"../server/b.js\"; // 4",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": [
+        "./tests/files/restricted-paths/client"
+       ],
+       "from": "./tests/files/restricted-paths/server"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/restricted-paths/client/a.js",
+   "messages": [
+    {
+     "ruleId": "import/no-restricted-paths",
+     "fatal": false,
+     "message": "Unexpected path \"../server/b.js\" imported in restricted zone.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import b from \"../server/b.js\"; // 5",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": "./tests/files/restricted-paths/client",
+       "from": [
+        "./tests/files/restricted-paths/server"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/restricted-paths/client/a.js",
+   "messages": [
+    {
+     "ruleId": "import/no-restricted-paths",
+     "fatal": false,
+     "message": "Unexpected path \"../server/b.js\" imported in restricted zone.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import b from \"../server/b.js\"; // 6",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": [
+        "./tests/files/restricted-paths/client/one",
+        "./tests/files/restricted-paths/client"
+       ],
+       "from": "./tests/files/restricted-paths/server"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/restricted-paths/client/a.js",
+   "messages": [
+    {
+     "ruleId": "import/no-restricted-paths",
+     "fatal": false,
+     "message": "Unexpected path \"../server/b.js\" imported in restricted zone.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import b from \"../server/one/b.js\"\nimport a from \"../server/two/a.js\"",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": "./tests/files/restricted-paths/client",
+       "from": [
+        "./tests/files/restricted-paths/server/one",
+        "./tests/files/restricted-paths/server/two"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/restricted-paths/client/a.js",
+   "messages": [
+    {
+     "ruleId": "import/no-restricted-paths",
+     "fatal": false,
+     "message": "Unexpected path \"../server/one/b.js\" imported in restricted zone.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-restricted-paths",
+     "fatal": false,
+     "message": "Unexpected path \"../server/two/a.js\" imported in restricted zone.",
+     "line": 2,
+     "column": 15,
+     "endLine": 2,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import b from \"../server/one/b.js\"\nimport a from \"../server/two/a.js\"",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": "./tests/files/restricted-paths/client",
+       "from": [
+        "./tests/files/restricted-paths/server/one/*",
+        "./tests/files/restricted-paths/server/two/*"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/restricted-paths/client/a.js",
+   "messages": [
+    {
+     "ruleId": "import/no-restricted-paths",
+     "fatal": false,
+     "message": "Unexpected path \"../server/one/b.js\" imported in restricted zone.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-restricted-paths",
+     "fatal": false,
+     "message": "Unexpected path \"../server/two/a.js\" imported in restricted zone.",
+     "line": 2,
+     "column": 15,
+     "endLine": 2,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import b from \"../server/b.js\"; // 7",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": [
+        "./tests/files/restricted-paths/client/one",
+        "./tests/files/restricted-paths/client/**/*"
+       ],
+       "from": "./tests/files/restricted-paths/server"
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/restricted-paths/client/a.js",
+   "messages": [
+    {
+     "ruleId": "import/no-restricted-paths",
+     "fatal": false,
+     "message": "Unexpected path \"../server/b.js\" imported in restricted zone.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import A from \"../two/a.js\"",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": "**/*",
+       "from": [
+        "./tests/files/restricted-paths/server/**/*"
+       ],
+       "except": [
+        "a.js"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/restricted-paths/server/one/a.js",
+   "messages": [
+    {
+     "ruleId": "import/no-restricted-paths",
+     "fatal": false,
+     "message": "Restricted path exceptions must be glob patterns when `from` contains glob patterns",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import b from \"../server/one/b.js\"",
+   "options": [
+    {
+     "zones": [
+      {
+       "target": "./tests/files/restricted-paths/client",
+       "from": [
+        "./tests/files/restricted-paths/server/one",
+        "./tests/files/restricted-paths/server/two/*"
+       ]
+      }
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/restricted-paths/client/a.js",
+   "messages": [
+    {
+     "ruleId": "import/no-restricted-paths",
+     "fatal": false,
+     "message": "Restricted path `from` must contain either only glob patterns or none",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

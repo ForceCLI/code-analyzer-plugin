@@ -1,0 +1,95 @@
+{
+ "rule": "jest/prefer-ending-with-an-expect",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "test('a', () => { (a || b)(); });",
+   "options": [
+    {
+     "assertFunctionNames": [
+      "nul*"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test('a', async () => { await request.get().expect(200); });",
+   "options": [
+    {
+     "assertFunctionNames": [
+      "request.**.expect"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "test('a', () => { (a || b)(); });",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-ending-with-an-expect",
+     "fatal": false,
+     "message": "Tests should end with an assertion",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "test('a', function () { expect(1).toBe(1); return; });",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-ending-with-an-expect",
+     "fatal": false,
+     "message": "Tests should end with an assertion",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "check('a', () => {});",
+   "options": [
+    {
+     "additionalTestBlockFunctions": [
+      "check"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-ending-with-an-expect",
+     "fatal": false,
+     "message": "Tests should end with an assertion",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 6,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

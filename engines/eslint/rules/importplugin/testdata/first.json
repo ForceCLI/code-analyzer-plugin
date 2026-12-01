@@ -1,0 +1,239 @@
+{
+ "rule": "import/first",
+ "skipped": 3,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import { x } from './foo'; import { y } from './bar';            export { x, y }",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { x } from 'foo'; import { y } from './bar'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { x } from './foo'; import { y } from 'bar'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { x } from './foo'; import { y } from 'bar'",
+   "options": [
+    "disable-absolute-first"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "'use directive';            import { x } from 'foo';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { x } from './foo';              export { x };              import { y } from './bar';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/first",
+     "fatal": false,
+     "message": "Import in body of module; reorder to top.",
+     "line": 1,
+     "column": 68,
+     "endLine": 1,
+     "endColumn": 94,
+     "fix": {
+      "range": [
+       0,
+       93
+      ],
+      "text": "import { x } from './foo';              import { y } from './bar';              export { x };"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { x } from './foo';              export { x };              import { y } from './bar';              import { z } from './baz';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/first",
+     "fatal": false,
+     "message": "Import in body of module; reorder to top.",
+     "line": 1,
+     "column": 68,
+     "endLine": 1,
+     "endColumn": 94,
+     "fix": {
+      "range": [
+       93,
+       93
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/first",
+     "fatal": false,
+     "message": "Import in body of module; reorder to top.",
+     "line": 1,
+     "column": 108,
+     "endLine": 1,
+     "endColumn": 134,
+     "fix": {
+      "range": [
+       0,
+       133
+      ],
+      "text": "import { x } from './foo';              import { y } from './bar';              import { z } from './baz';              export { x };"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { x } from './foo'; import { y } from 'bar'",
+   "options": [
+    "absolute-first"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/first",
+     "fatal": false,
+     "message": "Absolute imports should come before relative imports.",
+     "line": 1,
+     "column": 46,
+     "endLine": 1,
+     "endColumn": 51,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { x } from 'foo';              'use directive';              import { y } from 'bar';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/first",
+     "fatal": false,
+     "message": "Import in body of module; reorder to top.",
+     "line": 1,
+     "column": 69,
+     "endLine": 1,
+     "endColumn": 93,
+     "fix": {
+      "range": [
+       0,
+       92
+      ],
+      "text": "import { x } from 'foo';              import { y } from 'bar';              'use directive';"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = 1;              import { y } from './bar';              if (true) { x() };              import { x } from './foo';              import { z } from './baz';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/first",
+     "fatal": false,
+     "message": "Import in body of module; reorder to top.",
+     "line": 1,
+     "column": 25,
+     "endLine": 1,
+     "endColumn": 51,
+     "fix": {
+      "range": [
+       0,
+       50
+      ],
+      "text": "import { y } from './bar';              var a = 1;"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/first",
+     "fatal": false,
+     "message": "Import in body of module; reorder to top.",
+     "line": 1,
+     "column": 97,
+     "endLine": 1,
+     "endColumn": 123,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/first",
+     "fatal": false,
+     "message": "Import in body of module; reorder to top.",
+     "line": 1,
+     "column": 137,
+     "endLine": 1,
+     "endColumn": 163,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "if (true) { console.log(1) }import a from 'b'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/first",
+     "fatal": false,
+     "message": "Import in body of module; reorder to top.",
+     "line": 1,
+     "column": 29,
+     "endLine": 1,
+     "endColumn": 46,
+     "fix": {
+      "range": [
+       0,
+       45
+      ],
+      "text": "import a from 'b'\nif (true) { console.log(1) }"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

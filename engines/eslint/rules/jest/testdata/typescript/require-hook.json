@@ -1,0 +1,51 @@
+{
+ "rule": "jest/require-hook",
+ "skipped": 0,
+ "skippedReasons": {},
+ "cases": [
+  {
+   "valid": true,
+   "code": "import { myFn } from '../functions';\n\n// todo: https://github.com/DefinitelyTyped/DefinitelyTyped/pull/56545\ndeclare module 'eslint' {\n  namespace ESLint {\n    interface LintResult {\n      fatalErrorCount: number;\n    }\n  }\n}\n\ntest('myFn', () => {\n  expect(myFn()).toBe(1);\n});",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { setup } from '../test-utils';\n\n// todo: https://github.com/DefinitelyTyped/DefinitelyTyped/pull/56545\ndeclare module 'eslint' {\n  namespace ESLint {\n    interface LintResult {\n      fatalErrorCount: number;\n    }\n  }\n}\n\ndescribe('some tests', () => {\n  setup();\n});",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "jest/require-hook",
+     "fatal": false,
+     "message": "This should be done within a hook",
+     "line": 13,
+     "column": 3,
+     "endLine": 13,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

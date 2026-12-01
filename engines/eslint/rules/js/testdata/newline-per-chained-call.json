@@ -1,0 +1,1149 @@
+{
+ "rule": "newline-per-chained-call",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "_\n.chain({})\n.map(foo)\n.filter(bar)\n.value();",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "a.b.c.d.e.f",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "a()\n.b()\n.c\n.e",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var a = m1.m2(); var b = m1.m2();\nvar c = m1.m2()",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var a = m1()\n.m2();",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var a = m1();",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "a()\n.b().c.e.d()",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "a().b().c.e.d()",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "a.b.c.e.d()",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var a = window\n.location\n.href\n.match(/(^[^#]*)/)[0];",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var a = window['location']\n.href\n.match(/(^[^#]*)/)[0];",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var a = window['location'].href.match(/(^[^#]*)/)[0];",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var a = m1().m2.m3();",
+   "options": [
+    {
+     "ignoreChainWithDepth": 3
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var a = m1().m2.m3().m4.m5().m6.m7().m8;",
+   "options": [
+    {
+     "ignoreChainWithDepth": 8
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "_\n.chain({}).map(foo).filter(bar).value();",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "newline-per-chained-call",
+     "fatal": false,
+     "message": "Expected line break before `.filter`.",
+     "line": 2,
+     "column": 20,
+     "endLine": 2,
+     "endColumn": 27,
+     "fix": {
+      "range": [
+       21,
+       21
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "newline-per-chained-call",
+     "fatal": false,
+     "message": "Expected line break before `.value`.",
+     "line": 2,
+     "column": 32,
+     "endLine": 2,
+     "endColumn": 38,
+     "fix": {
+      "range": [
+       33,
+       33
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "_\n.chain({})\n.map(foo)\n.filter(bar).value();",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "newline-per-chained-call",
+     "fatal": false,
+     "message": "Expected line break before `.value`.",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 19,
+     "fix": {
+      "range": [
+       35,
+       35
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "a().b().c().e.d()",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "newline-per-chained-call",
+     "fatal": false,
+     "message": "Expected line break before `.c`.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 10,
+     "fix": {
+      "range": [
+       7,
+       7
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "a.b.c().e().d()",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "newline-per-chained-call",
+     "fatal": false,
+     "message": "Expected line break before `.d`.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 14,
+     "fix": {
+      "range": [
+       11,
+       11
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "_.chain({}).map(a).value(); ",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "newline-per-chained-call",
+     "fatal": false,
+     "message": "Expected line break before `.value`.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": {
+      "range": [
+       18,
+       18
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = m1.m2();\n var b = m1.m2().m3().m4().m5();",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "newline-per-chained-call",
+     "fatal": false,
+     "message": "Expected line break before `.m4`.",
+     "line": 2,
+     "column": 22,
+     "endLine": 2,
+     "endColumn": 25,
+     "fix": {
+      "range": [
+       38,
+       38
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "newline-per-chained-call",
+     "fatal": false,
+     "message": "Expected line break before `.m5`.",
+     "line": 2,
+     "column": 27,
+     "endLine": 2,
+     "endColumn": 30,
+     "fix": {
+      "range": [
+       43,
+       43
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = m1.m2();\n var b = m1.m2().m3()\n.m4().m5();",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "newline-per-chained-call",
+     "fatal": false,
+     "message": "Expected line break before `.m5`.",
+     "line": 3,
+     "column": 6,
+     "endLine": 3,
+     "endColumn": 9,
+     "fix": {
+      "range": [
+       44,
+       44
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = m1().m2\n.m3().m4().m5().m6().m7();",
+   "options": [
+    {
+     "ignoreChainWithDepth": 3
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "newline-per-chained-call",
+     "fatal": false,
+     "message": "Expected line break before `.m6`.",
+     "line": 2,
+     "column": 16,
+     "endLine": 2,
+     "endColumn": 19,
+     "fix": {
+      "range": [
+       31,
+       31
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "newline-per-chained-call",
+     "fatal": false,
+     "message": "Expected line break before `.m7`.",
+     "line": 2,
+     "column": 21,
+     "endLine": 2,
+     "endColumn": 24,
+     "fix": {
+      "range": [
+       36,
+       36
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "http.request({\n    // Param\n    // Param\n    // Param\n}).on('response', function(response) {\n    // Do something with response.\n    // Do something with response.\n    // Do something with response.\n    // Do something with response.\n    // Do something with response.\n    // Do something with response.\n    // Do something with response.\n    // Do something with response.\n    // Do something with response.\n    // Do something with response.\n}).on('error', function(error) {\n    // Do something with error.\n    // Do something with error.\n    // Do something with error.\n    // Do something with error.\n    // Do something with error.\n    // Do something with error.\n    // Do something with error.\n    // Do something with error.\n    // Do something with error.\n    // Do something with error.\n}).end();",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "newline-per-chained-call",
+     "fatal": false,
+     "message": "Expected line break before `.on`.",
+     "line": 16,
+     "column": 3,
+     "endLine": 16,
+     "endColumn": 6,
+     "fix": {
+      "range": [
+       445,
+       445
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "newline-per-chained-call",
+     "fatal": false,
+     "message": "Expected line break before `.end`.",
+     "line": 27,
+     "column": 3,
+     "endLine": 27,
+     "endColumn": 7,
+     "fix": {
+      "range": [
+       798,
+       798
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "anObject.method1().method2()['method' + n]()[aCondition ?\n    'method3' :\n    'method4']()",
+   "options": [],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "newline-per-chained-call",
+     "fatal": false,
+     "message": "Expected line break before `['method' + n]`.",
+     "line": 1,
+     "column": 29,
+     "endLine": 1,
+     "endColumn": 43,
+     "fix": {
+      "range": [
+       28,
+       28
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "newline-per-chained-call",
+     "fatal": false,
+     "message": "Expected line break before `[aCondition ?`.",
+     "line": 1,
+     "column": 45,
+     "endLine": 3,
+     "endColumn": 15,
+     "fix": {
+      "range": [
+       44,
+       44
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.bar()['foo' +   + 'bar']()",
+   "options": [
+    {
+     "ignoreChainWithDepth": 1
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "newline-per-chained-call",
+     "fatal": false,
+     "message": "Expected line break before `['foo' + `.",
+     "line": 1,
+     "column": 10,
+     "endLine": 2,
+     "endColumn": 10,
+     "fix": {
+      "range": [
+       9,
+       9
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.bar()[(biz)]()",
+   "options": [
+    {
+     "ignoreChainWithDepth": 1
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "newline-per-chained-call",
+     "fatal": false,
+     "message": "Expected line break before `[biz]`.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 17,
+     "fix": {
+      "range": [
+       9,
+       9
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "(foo).bar().biz()",
+   "options": [
+    {
+     "ignoreChainWithDepth": 1
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "newline-per-chained-call",
+     "fatal": false,
+     "message": "Expected line break before `.biz`.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": {
+      "range": [
+       11,
+       11
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.bar(). /* comment */ biz()",
+   "options": [
+    {
+     "ignoreChainWithDepth": 1
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "newline-per-chained-call",
+     "fatal": false,
+     "message": "Expected line break before `.biz`.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       9,
+       9
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo.bar() /* comment */ .biz()",
+   "options": [
+    {
+     "ignoreChainWithDepth": 1
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "newline-per-chained-call",
+     "fatal": false,
+     "message": "Expected line break before `.biz`.",
+     "line": 1,
+     "column": 25,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       24,
+       24
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "((foo.bar()) . baz()).quux();",
+   "options": [
+    {
+     "ignoreChainWithDepth": 1
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "newline-per-chained-call",
+     "fatal": false,
+     "message": "Expected line break before `.baz`.",
+     "line": 1,
+     "column": 14,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": {
+      "range": [
+       13,
+       13
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "newline-per-chained-call",
+     "fatal": false,
+     "message": "Expected line break before `.quux`.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": {
+      "range": [
+       21,
+       21
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "((foo.bar()) [a + b] ()) [(c + d)]()",
+   "options": [
+    {
+     "ignoreChainWithDepth": 1
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "newline-per-chained-call",
+     "fatal": false,
+     "message": "Expected line break before `[a + b]`.",
+     "line": 1,
+     "column": 14,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": {
+      "range": [
+       13,
+       13
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "newline-per-chained-call",
+     "fatal": false,
+     "message": "Expected line break before `[c + d]`.",
+     "line": 1,
+     "column": 26,
+     "endLine": 1,
+     "endColumn": 35,
+     "fix": {
+      "range": [
+       25,
+       25
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "obj?.foo1()?.foo2()?.foo3()",
+   "options": [
+    {
+     "ignoreChainWithDepth": 1
+    }
+   ],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "newline-per-chained-call",
+     "fatal": false,
+     "message": "Expected line break before `?.foo2`.",
+     "line": 1,
+     "column": 12,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": {
+      "range": [
+       11,
+       11
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "newline-per-chained-call",
+     "fatal": false,
+     "message": "Expected line break before `?.foo3`.",
+     "line": 1,
+     "column": 20,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": {
+      "range": [
+       19,
+       19
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "(obj?.foo1()?.foo2)()?.foo3()",
+   "options": [
+    {
+     "ignoreChainWithDepth": 1
+    }
+   ],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "newline-per-chained-call",
+     "fatal": false,
+     "message": "Expected line break before `?.foo2`.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": {
+      "range": [
+       12,
+       12
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "newline-per-chained-call",
+     "fatal": false,
+     "message": "Expected line break before `?.foo3`.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       21,
+       21
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "(obj?.foo1())?.foo2()?.foo3()",
+   "options": [
+    {
+     "ignoreChainWithDepth": 1
+    }
+   ],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "newline-per-chained-call",
+     "fatal": false,
+     "message": "Expected line break before `?.foo2`.",
+     "line": 1,
+     "column": 14,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": {
+      "range": [
+       13,
+       13
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "newline-per-chained-call",
+     "fatal": false,
+     "message": "Expected line break before `?.foo3`.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       21,
+       21
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "obj?.[foo1]()?.[foo2]()?.[foo3]()",
+   "options": [
+    {
+     "ignoreChainWithDepth": 1
+    }
+   ],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "newline-per-chained-call",
+     "fatal": false,
+     "message": "Expected line break before `?.[foo2]`.",
+     "line": 1,
+     "column": 14,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       13,
+       13
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "newline-per-chained-call",
+     "fatal": false,
+     "message": "Expected line break before `?.[foo3]`.",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": {
+      "range": [
+       23,
+       23
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "(obj?.[foo1]()?.[foo2])()?.[foo3]()",
+   "options": [
+    {
+     "ignoreChainWithDepth": 1
+    }
+   ],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "newline-per-chained-call",
+     "fatal": false,
+     "message": "Expected line break before `?.[foo2]`.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": {
+      "range": [
+       14,
+       14
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "newline-per-chained-call",
+     "fatal": false,
+     "message": "Expected line break before `?.[foo3]`.",
+     "line": 1,
+     "column": 26,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": {
+      "range": [
+       25,
+       25
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "(obj?.[foo1]())?.[foo2]()?.[foo3]()",
+   "options": [
+    {
+     "ignoreChainWithDepth": 1
+    }
+   ],
+   "ecmaVersion": 2020,
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "newline-per-chained-call",
+     "fatal": false,
+     "message": "Expected line break before `?.[foo2]`.",
+     "line": 1,
+     "column": 16,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": {
+      "range": [
+       15,
+       15
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "newline-per-chained-call",
+     "fatal": false,
+     "message": "Expected line break before `?.[foo3]`.",
+     "line": 1,
+     "column": 26,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": {
+      "range": [
+       25,
+       25
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

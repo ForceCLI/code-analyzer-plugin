@@ -1,0 +1,316 @@
+{
+ "rule": "import/imports-first",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import { x } from './foo'; import { y } from 'bar';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { x } from 'foo'; import { y } from './bar';",
+   "options": [
+    "absolute-first"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { x } from './foo'; import { y } from 'bar';",
+   "options": [
+    "disable-absolute-first"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "'use strict';\n'use asm';\nimport a from 'a';\nfoo();",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { x } from './foo'; import { y } from 'bar'; import z from '../z';",
+   "options": [
+    "absolute-first"
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/imports-first",
+     "fatal": false,
+     "message": "Absolute imports should come before relative imports.",
+     "line": 1,
+     "column": 46,
+     "endLine": 1,
+     "endColumn": 51,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "'use strict';\nfoo();\nimport a from 'a';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/imports-first",
+     "fatal": false,
+     "message": "Import in body of module; reorder to top.",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 19,
+     "fix": {
+      "range": [
+       0,
+       39
+      ],
+      "text": "import a from 'a';\n'use strict';\nfoo();"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "foo();\nimport a from 'a';\nbar();\nimport b from 'b';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/imports-first",
+     "fatal": false,
+     "message": "Import in body of module; reorder to top.",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 19,
+     "fix": {
+      "range": [
+       25,
+       25
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/imports-first",
+     "fatal": false,
+     "message": "Import in body of module; reorder to top.",
+     "line": 4,
+     "column": 1,
+     "endLine": 4,
+     "endColumn": 19,
+     "fix": {
+      "range": [
+       0,
+       51
+      ],
+      "text": "import a from 'a';\nimport b from 'b';\nfoo();\nbar();"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "x();\nimport { x } from 'a';\nimport b from 'b';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/imports-first",
+     "fatal": false,
+     "message": "Import in body of module; reorder to top.",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 23,
+     "fix": {
+      "range": [
+       0,
+       27
+      ],
+      "text": "import { x } from 'a';\nx();"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/imports-first",
+     "fatal": false,
+     "message": "Import in body of module; reorder to top.",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var s = '😀';\nimport a from 'a'; /* after */\nvar t = 2;\n  import b from 'b';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/imports-first",
+     "fatal": false,
+     "message": "Import in body of module; reorder to top.",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 19,
+     "fix": {
+      "range": [
+       32,
+       32
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/imports-first",
+     "fatal": false,
+     "message": "Import in body of module; reorder to top.",
+     "line": 4,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 21,
+     "fix": {
+      "range": [
+       0,
+       76
+      ],
+      "text": "import a from 'a';\n  import b from 'b';\nvar s = '😀'; /* after */\nvar t = 2;"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import a from 'a';\nvar s = '😀';\nimport b from 'b';\nb();\nimport c from 'c';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/imports-first",
+     "fatal": false,
+     "message": "Import in body of module; reorder to top.",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 19,
+     "fix": {
+      "range": [
+       51,
+       51
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/imports-first",
+     "fatal": false,
+     "message": "Import in body of module; reorder to top.",
+     "line": 5,
+     "column": 1,
+     "endLine": 5,
+     "endColumn": 19,
+     "fix": {
+      "range": [
+       0,
+       75
+      ],
+      "text": "import a from 'a';\nimport b from 'b';\nimport c from 'c';\nvar s = '😀';\nb();"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import a from 'a';\nfoo();\nimport { b } from 'b';\nb();\nimport c from 'c';\nimport { d } from 'd';\nexport { d };",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/imports-first",
+     "fatal": false,
+     "message": "Import in body of module; reorder to top.",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 23,
+     "fix": {
+      "range": [
+       48,
+       48
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/imports-first",
+     "fatal": false,
+     "message": "Import in body of module; reorder to top.",
+     "line": 5,
+     "column": 1,
+     "endLine": 5,
+     "endColumn": 19,
+     "fix": {
+      "range": [
+       72,
+       72
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/imports-first",
+     "fatal": false,
+     "message": "Import in body of module; reorder to top.",
+     "line": 6,
+     "column": 1,
+     "endLine": 6,
+     "endColumn": 23,
+     "fix": {
+      "range": [
+       0,
+       95
+      ],
+      "text": "import a from 'a';\nimport { b } from 'b';\nimport c from 'c';\nimport { d } from 'd';\nfoo();\nb();"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

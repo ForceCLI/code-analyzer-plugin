@@ -1,0 +1,2752 @@
+{
+ "rule": "jest/prefer-mock-return-shorthand",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "describe()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe.skip()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it.skip()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test.skip()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var appliedOnly = describe.only; appliedOnly.apply(describe)",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var calledOnly = it.only; calledOnly.call(it)",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it.each()()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it.each`table`()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test.each()()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test.each`table`()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "test.concurrent()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.fn().mockReturnValue(42)",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.fn(() => Promise.resolve(42))",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.fn(() => 42)",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.fn(() => ({}))",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "aVariable.mockImplementation",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "aVariable.mockImplementation()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.fn().mockImplementation(async () => 1);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.fn().mockImplementation(async function () {});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.fn().mockImplementation(async function () {\n  return 42;\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "aVariable.mockImplementation(() => {\n  if (true) {\n    return 1;\n  }\n\n  return 2;\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "aVariable.mockImplementation(() => value++)",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "aVariable.mockImplementationOnce(() => --value)",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const aValue = 0;\naVariable.mockImplementation(() => {\n  return aValue++;\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "aVariable.mockImplementation(() => {\n  aValue += 1;\n\n  return aValue;\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "aVariable.mockImplementation(() => {\n  aValue++;\n\n  return aValue;\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "aVariable.mockReturnValue()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "aVariable.mockReturnValue(1)",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "aVariable.mockReturnValue(\"hello world\")",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.spyOn(Thingy, 'method').mockImplementation(param => param * 2);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.spyOn(Thingy, 'method').mockImplementation(param => true ? param : 0);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "aVariable.mockImplementation(() => {\n  const value = new Date();\n\n  return Promise.resolve(value);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "aVariable.mockImplementation(() => {\n  throw new Error('oh noes!');\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "aVariable.mockImplementation(() => { /* do something */ });",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "aVariable.mockImplementation(() => {\n  const x = 1;\n\n  console.log(x + 2);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "aVariable.mockReturnValue(Promise.all([1, 2, 3]));",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let currentX = 0;\njest.spyOn(X, getCount).mockImplementation(() => currentX);\n\n// stuff happens\n\ncurrentX++;\n\n// more stuff happens",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let currentX = 0;\njest.spyOn(X, getCount).mockImplementation(() => currentX);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let currentX = 0;\ncurrentX = 0;\njest.spyOn(X, getCount).mockImplementation(() => currentX);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var currentX = 0;\ncurrentX = 0;\njest.spyOn(X, getCount).mockImplementation(() => currentX);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var currentX = 0;\nvar currentX = 0;\njest.spyOn(X, getCount).mockImplementation(() => currentX);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let doSomething = () => {};\n\njest.spyOn(X, getCount).mockImplementation(() => doSomething);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let currentX = 0;\njest.spyOn(X, getCount).mockImplementation(() => {\n  currentX += 1;\n\n  return currentX;\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const currentX = 0;\njest.spyOn(X, getCount).mockImplementation(() => {\n  console.log('returning', currentX);\n\n  return currentX;\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let value = 1;\n\njest.fn().mockImplementation(() => ({ value }));",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let value = 1;\n\naVariable.mockImplementation(() => [value]);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var value = 1;\n\naVariable.mockImplementation(() => [0, value, 2]);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let value = 1;\n\naVariable.mockImplementation(() => value + 1);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let value = 1;\n\naVariable.mockImplementation(() => 1 - value);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var value = 1;\n\naVariable.mockImplementation(() => {\n  return { value: value + 1 };\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var value = 1;\n\naVariable.mockImplementation(() => value * value + 1);\naVariable.mockImplementation(() => 1 + value / 2);\naVariable.mockImplementation(() => (1 + value) / 2);\naVariable.mockImplementation(() => {\n  return { value: value + 1 };\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let value = 1;\n\naVariable.mockImplementation(function () {\n  return { items: [value] };\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let value = 1;\n\naVariable.mockImplementation(() => {\n  return {\n    type: 'object',\n    with: { value },\n  }\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let value = 1;\n\njest.fn().mockImplementationOnce(() => {\n  return [{\n    type: 'object',\n    with: [1, 2, value],\n  }]\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let value = 1;\n\njest.fn().mockImplementationOnce(() => {\n  return [\n    1,\n    {type: 'object', with: [1, 2, 3]},\n    {type: 'object', with: [1, 2, value]}\n  ];\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let value = 1;\n\njest.fn().mockImplementationOnce(() => {\n  return [\n    1,\n    {type: 'object', with: [1, 3]},\n    {type: 'object', with: [1, value]}\n  ];\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let value = 1;\n\naVariable.mockImplementation(() => {\n  return {\n    type: 'object',\n    with: {\n      inner: {\n        value,\n      },\n    },\n  }\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let value = 1;\n\naVariable.mockImplementation(() => {\n  return {\n    type: 'object',\n    with: {\n      inner: {\n        items: [1, 2, value],\n      },\n    },\n  }\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let value = 1;\n\naVariable.mockImplementation(() => {\n  return [{\n    type: 'object',\n    with: {\n      inner: {\n        items: [1, 2, value],\n      },\n    },\n  }]\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let value = 1;\n\naVariable.mockImplementation(() => value & 1);\naVariable.mockImplementation(() => value | 1);\naVariable.mockImplementation(() => 1 & value);\naVariable.mockImplementation(() => 1 | value);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let value = 1;\n\naVariable.mockImplementation(() => !value);\naVariable.mockImplementation(() => ~value);\naVariable.mockImplementation(() => typeof value);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const mx = 1\nlet my = 2;\n\naVariable.mockImplementation(() => mx & my);\naVariable.mockImplementation(() => my | mx);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let value = 1;\n\naVariable.mockImplementation(() => value || 0);\naVariable.mockImplementation(() => 1 && value);\naVariable.mockImplementation(() => 1 ?? value);\naVariable.mockImplementation(() => 1 ?? (value && 0));",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const mx = 1\nlet my = 2;\n\naVariable.mockImplementation(() => mx || my);\naVariable.mockImplementation(() => my && mx);\naVariable.mockImplementation(() => my ?? mx);\naVariable.mockImplementation(() => mx ?? (7 && my));",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let value = [1];\n\naVariable.mockImplementation(() => {\n  return [{\n    type: 'object',\n    with: {\n      inner: {\n        items: [1, 2, ...value],\n      },\n    },\n  }]\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let value = 1;\n\naVariable.mockImplementation(() => {\n  return [{\n    type: 'object',\n    with: {\n      inner: {\n        items: [1, 2, ...[value]],\n      },\n    },\n  }]\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let obj = {};\n\naVariable.mockImplementation(() => {\n  return {\n    type: 'object',\n    ...obj,\n  }\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let value = 1;\n\naVariable.mockImplementation(function () {\n  function mx() {\n    return value;\n  }\n  return mx();\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let value = 1;\n\njest.fn().mockImplementation(() => new Mx(value));\njest.fn().mockImplementation(() => new Mx(() => value));\njest.fn().mockImplementation(() => new Mx(() => { return value }));",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let value = 1;\n\njest.fn().mockImplementation(() => mx(value));\njest.fn().mockImplementation(() => mx(value));\njest.fn().mockImplementation(() => mx?.(value));\njest.fn().mockImplementation(() => mx(value).my());\njest.fn().mockImplementation(() => mx(value).my);\njest.fn().mockImplementation(() => mx.my(value));\njest.fn().mockImplementation(() => mx?.my(value));\njest.fn().mockImplementation(() => mx?.my?.(value));\njest.fn().mockImplementation(() => mx.my?.(value));\njest.fn().mockImplementation(() => mx().my(value));\njest.fn().mockImplementation(() => mx()?.my(value));\njest.fn().mockImplementation(() => mx.my(value));\njest.fn().mockImplementation(() => mx(value).my(value));\njest.fn().mockImplementation(() => mx?.(value)?.my?.(value));\njest.fn().mockImplementation(() => new Mx().add(value));\njest.fn().mockImplementation(() => {\n  return mx([{\n    type: 'object',\n    with: {\n      inner: {\n        items: [1, 2, value],\n      },\n    },\n  }])\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let propName = 'world';\n\naVariable.mockImplementation(() => mx[propName]());\naVariable.mockImplementation(() => mx[propName]);\naVariable.mockImplementation(() => ({ [propName]: 1 }));",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const x = true;\nlet value = 1;\n\naVariable.mockImplementation(() => value ? true : false);\naVariable.mockImplementation(() => x ? value : false);\naVariable.mockImplementation(() => x ? true : value);\naVariable.mockImplementation(() => true ? true : value);\naVariable.mockImplementation(() => true ? true : value ? true : false);\naVariable.mockImplementation(() => true ? true : true ? value : false);\naVariable.mockImplementation(() => true ? true : true ? false : value);\n\naVariable.mockImplementation(function() {\n  if (x) {\n    return value;\n  } else {\n    return 0;\n  }\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "jest.fn().mockImplementation(() => \"hello sunshine\")",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       51
+      ],
+      "text": "mockReturnValue(\"hello sunshine\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest.fn().mockImplementation(() => null)",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       39
+      ],
+      "text": "mockReturnValue(null"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest.fn().mockImplementation(() => {\n  return null;\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       53
+      ],
+      "text": "mockReturnValue(null"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "aVariable.mockImplementation(() => null)",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       39
+      ],
+      "text": "mockReturnValue(null"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "aVariable.mockImplementation(() => {\n  return null;\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       53
+      ],
+      "text": "mockReturnValue(null"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest.fn().mockImplementation(() => 0)",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       36
+      ],
+      "text": "mockReturnValue(0"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest.fn().mockImplementation(() => {\n  return 0;\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       50
+      ],
+      "text": "mockReturnValue(0"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "aVariable.mockImplementation(() => 0)",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       36
+      ],
+      "text": "mockReturnValue(0"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "aVariable.mockImplementation(() => {\n  return 0;\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       50
+      ],
+      "text": "mockReturnValue(0"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest.fn().mockImplementation(() => Promise.resolve(42))",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       54
+      ],
+      "text": "mockReturnValue(Promise.resolve(42)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest.fn().mockImplementation(() => {\n  return Promise.resolve(42);\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       68
+      ],
+      "text": "mockReturnValue(Promise.resolve(42)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "aVariable.mockImplementation(() => Promise.resolve(42))",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       54
+      ],
+      "text": "mockReturnValue(Promise.resolve(42)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "aVariable.mockImplementation(() => {\n  return Promise.resolve(42);\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       68
+      ],
+      "text": "mockReturnValue(Promise.resolve(42)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest.fn().mockImplementation(() => Promise.reject(13))",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       53
+      ],
+      "text": "mockReturnValue(Promise.reject(13)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest.fn().mockImplementation(() => {\n  return Promise.reject(13);\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       67
+      ],
+      "text": "mockReturnValue(Promise.reject(13)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "aVariable.mockImplementation(() => Promise.reject(13))",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       53
+      ],
+      "text": "mockReturnValue(Promise.reject(13)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "aVariable.mockImplementation(() => {\n  return Promise.reject(13);\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       67
+      ],
+      "text": "mockReturnValue(Promise.reject(13)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest.fn().mockImplementation(() => [])",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       37
+      ],
+      "text": "mockReturnValue([]"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest.fn().mockImplementation(() => {\n  return [];\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       51
+      ],
+      "text": "mockReturnValue([]"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "aVariable.mockImplementation(() => [])",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       37
+      ],
+      "text": "mockReturnValue([]"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "aVariable.mockImplementation(() => {\n  return [];\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       51
+      ],
+      "text": "mockReturnValue([]"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest.fn().mockImplementation(() => ({}))",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       39
+      ],
+      "text": "mockReturnValue({}"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest.fn().mockImplementation(() => x)",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       36
+      ],
+      "text": "mockReturnValue(x"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest.fn().mockImplementation(() => true ? x : y)",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       47
+      ],
+      "text": "mockReturnValue(true ? x : y"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest.fn().mockImplementation(function () {\n  return \"hello world\";\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       68
+      ],
+      "text": "mockReturnValue(\"hello world\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest.fn().mockImplementation(() => \"hello world\")",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       48
+      ],
+      "text": "mockReturnValue(\"hello world\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest.fn().mockImplementation(() => {\n  return \"hello world\";\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       62
+      ],
+      "text": "mockReturnValue(\"hello world\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "aVariable.mockImplementation(() => \"hello world\")",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       48
+      ],
+      "text": "mockReturnValue(\"hello world\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "aVariable.mockImplementation(() => {\n  return \"hello world\";\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       62
+      ],
+      "text": "mockReturnValue(\"hello world\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest.fn().mockImplementationOnce(() => \"hello world\")",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValueOnce",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": {
+      "range": [
+       10,
+       52
+      ],
+      "text": "mockReturnValueOnce(\"hello world\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "aVariable.mockImplementationOnce(() => \"hello world\")",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValueOnce",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": {
+      "range": [
+       10,
+       52
+      ],
+      "text": "mockReturnValueOnce(\"hello world\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "aVariable.mockImplementation(() => ({\n  target: 'world',\n  message: 'hello'\n}))",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       78
+      ],
+      "text": "mockReturnValue({\n  target: 'world',\n  message: 'hello'\n}"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "aVariable\n  .mockImplementation(() => 42)\n  .mockImplementation(async () => 42)\n  .mockImplementation(() => Promise.resolve(42))\n  .mockReturnValue(\"hello world\")",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 2,
+     "column": 4,
+     "endLine": 2,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       13,
+       40
+      ],
+      "text": "mockReturnValue(42"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 4,
+     "column": 4,
+     "endLine": 4,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       83,
+       127
+      ],
+      "text": "mockReturnValue(Promise.resolve(42)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "aVariable\n  .mockImplementationOnce(() => Promise.reject(42))\n  .mockImplementation(() => \"hello sunshine\")\n  .mockReturnValueOnce(Promise.reject(42))",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValueOnce",
+     "line": 2,
+     "column": 4,
+     "endLine": 2,
+     "endColumn": 26,
+     "fix": {
+      "range": [
+       13,
+       60
+      ],
+      "text": "mockReturnValueOnce(Promise.reject(42)"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 3,
+     "column": 4,
+     "endLine": 3,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       65,
+       106
+      ],
+      "text": "mockReturnValue(\"hello sunshine\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest.fn().mockImplementation(() => [], xyz)",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       37
+      ],
+      "text": "mockReturnValue([]"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest.spyOn(fs, \"readFile\").mockImplementation(() => new Error(\"oh noes!\"))",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 1,
+     "column": 28,
+     "endLine": 1,
+     "endColumn": 46,
+     "fix": {
+      "range": [
+       27,
+       73
+      ],
+      "text": "mockReturnValue(new Error(\"oh noes!\")"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "aVariable.mockImplementation(() => {\n  return Promise.resolve(value)\n    .then(value => value + 1);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       101
+      ],
+      "text": "mockReturnValue(Promise.resolve(value)\n    .then(value => value + 1)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "aVariable.mockImplementation(() => {\n  return Promise.all([1, 2, 3]);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       71
+      ],
+      "text": "mockReturnValue(Promise.all([1, 2, 3])"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const currentX = 0;\njest.spyOn(X, getCount).mockImplementation(() => currentX);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 2,
+     "column": 25,
+     "endLine": 2,
+     "endColumn": 43,
+     "fix": {
+      "range": [
+       44,
+       77
+      ],
+      "text": "mockReturnValue(currentX"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { currentX } from './elsewhere';\njest.spyOn(X, getCount).mockImplementation(() => currentX);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 2,
+     "column": 25,
+     "endLine": 2,
+     "endColumn": 43,
+     "fix": {
+      "range": [
+       64,
+       97
+      ],
+      "text": "mockReturnValue(currentX"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const currentX = 0;\n\ndescribe('some tests', () => {\n  it('works', () => {\n    jest.spyOn(X, getCount).mockImplementation(() => currentX);\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 5,
+     "column": 29,
+     "endLine": 5,
+     "endColumn": 47,
+     "fix": {
+      "range": [
+       102,
+       135
+      ],
+      "text": "mockReturnValue(currentX"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function doSomething() {};\n\njest.spyOn(X, getCount).mockImplementation(() => doSomething);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 3,
+     "column": 25,
+     "endLine": 3,
+     "endColumn": 43,
+     "fix": {
+      "range": [
+       52,
+       88
+      ],
+      "text": "mockReturnValue(doSomething"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const doSomething = () => {};\n\njest.spyOn(X, getCount).mockImplementation(() => doSomething);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 3,
+     "column": 25,
+     "endLine": 3,
+     "endColumn": 43,
+     "fix": {
+      "range": [
+       55,
+       91
+      ],
+      "text": "mockReturnValue(doSomething"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const value = 1;\n\naVariable.mockImplementation(() => [value]);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 3,
+     "column": 11,
+     "endLine": 3,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       28,
+       60
+      ],
+      "text": "mockReturnValue([value]"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const value = 1;\n\naVariable.mockImplementation(() => [0, value, 2]);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 3,
+     "column": 11,
+     "endLine": 3,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       28,
+       66
+      ],
+      "text": "mockReturnValue([0, value, 2]"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const value = 1;\n\naVariable.mockImplementation(() => [0,, value, 2]);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 3,
+     "column": 11,
+     "endLine": 3,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       28,
+       67
+      ],
+      "text": "mockReturnValue([0,, value, 2]"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const value = 1;\n\njest.fn().mockImplementation(() => ({ value }));",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 3,
+     "column": 11,
+     "endLine": 3,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       28,
+       64
+      ],
+      "text": "mockReturnValue({ value }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const value = 1;\n\naVariable.mockImplementation(() => ({ items: [value] }));",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 3,
+     "column": 11,
+     "endLine": 3,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       28,
+       73
+      ],
+      "text": "mockReturnValue({ items: [value] }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const value = 1;\n\naVariable.mockImplementation(() => {\n  return {\n    type: 'object',\n    with: { value },\n  }\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 3,
+     "column": 11,
+     "endLine": 3,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       28,
+       112
+      ],
+      "text": "mockReturnValue({\n    type: 'object',\n    with: { value },\n  }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const vX = 1;\nlet vY = 1;\n\ngetPoint.mockImplementation(() => vX + vY);\ngetPoint.mockImplementation(() => {\n  return { x: vX, y: 1 }\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 5,
+     "column": 10,
+     "endLine": 5,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       80,
+       133
+      ],
+      "text": "mockReturnValue({ x: vX, y: 1 }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const value = 1;\n\naVariable.mockImplementation(() => value & 0);\naVariable.mockImplementation(() => 0 & value);\naVariable.mockImplementation(() => value | 1);\naVariable.mockImplementation(() => 1 | value);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 3,
+     "column": 11,
+     "endLine": 3,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       28,
+       62
+      ],
+      "text": "mockReturnValue(value & 0"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 4,
+     "column": 11,
+     "endLine": 4,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       75,
+       109
+      ],
+      "text": "mockReturnValue(0 & value"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 5,
+     "column": 11,
+     "endLine": 5,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       122,
+       156
+      ],
+      "text": "mockReturnValue(value | 1"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 6,
+     "column": 11,
+     "endLine": 6,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       169,
+       203
+      ],
+      "text": "mockReturnValue(1 | value"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const value = 1;\n\naVariable.mockImplementation(() => ~value);\naVariable.mockImplementation(() => !value);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 3,
+     "column": 11,
+     "endLine": 3,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       28,
+       59
+      ],
+      "text": "mockReturnValue(~value"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 4,
+     "column": 11,
+     "endLine": 4,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       72,
+       103
+      ],
+      "text": "mockReturnValue(!value"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const value = 1;\n\naVariable.mockImplementation(() => value + 1);\naVariable.mockImplementation(() => 1 + value);\naVariable.mockImplementation(() => value * value + 1);\naVariable.mockImplementation(() => 1 + value / 2);\naVariable.mockImplementation(() => (1 + value) / 2);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 3,
+     "column": 11,
+     "endLine": 3,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       28,
+       62
+      ],
+      "text": "mockReturnValue(value + 1"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 4,
+     "column": 11,
+     "endLine": 4,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       75,
+       109
+      ],
+      "text": "mockReturnValue(1 + value"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 5,
+     "column": 11,
+     "endLine": 5,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       122,
+       164
+      ],
+      "text": "mockReturnValue(value * value + 1"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 6,
+     "column": 11,
+     "endLine": 6,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       177,
+       215
+      ],
+      "text": "mockReturnValue(1 + value / 2"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 7,
+     "column": 11,
+     "endLine": 7,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       228,
+       268
+      ],
+      "text": "mockReturnValue((1 + value) / 2"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const value = 1;\n\naVariable.mockImplementation(() => {\n  return {\n    type: 'object',\n    with: [1, 2, value],\n  }\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 3,
+     "column": 11,
+     "endLine": 3,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       28,
+       116
+      ],
+      "text": "mockReturnValue({\n    type: 'object',\n    with: [1, 2, value],\n  }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const obj = {};\n\naVariable.mockImplementation(() => {\n  return {\n    type: 'object',\n    ...obj,\n  }\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 3,
+     "column": 11,
+     "endLine": 3,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       27,
+       102
+      ],
+      "text": "mockReturnValue({\n    type: 'object',\n    ...obj,\n  }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const value = 1;\n\njest.fn().mockImplementationOnce(() => {\n  return [\n    1,\n    {type: 'object', with: [1, 2, 3]},\n    {type: 'object', with: [1, 2, value]}\n  ];\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValueOnce",
+     "line": 3,
+     "column": 11,
+     "endLine": 3,
+     "endColumn": 33,
+     "fix": {
+      "range": [
+       28,
+       164
+      ],
+      "text": "mockReturnValueOnce([\n    1,\n    {type: 'object', with: [1, 2, 3]},\n    {type: 'object', with: [1, 2, value]}\n  ]"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const value = 1;\n\njest.fn().mockImplementationOnce(() => {\n  return [\n    1,\n    {type: 'object', with: [1, 2, 3]},\n    {type: 'object', with: [1, 2, 0 + value]}\n  ];\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValueOnce",
+     "line": 3,
+     "column": 11,
+     "endLine": 3,
+     "endColumn": 33,
+     "fix": {
+      "range": [
+       28,
+       168
+      ],
+      "text": "mockReturnValueOnce([\n    1,\n    {type: 'object', with: [1, 2, 3]},\n    {type: 'object', with: [1, 2, 0 + value]}\n  ]"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const value = 1;\n\naVariable.mockImplementationOnce(() => {\n  return {\n    type: 'object',\n    with: {\n      inner: {\n        value,\n      },\n    },\n  }\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValueOnce",
+     "line": 3,
+     "column": 11,
+     "endLine": 3,
+     "endColumn": 33,
+     "fix": {
+      "range": [
+       28,
+       153
+      ],
+      "text": "mockReturnValueOnce({\n    type: 'object',\n    with: {\n      inner: {\n        value,\n      },\n    },\n  }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const value = 1;\n\naVariable.mockImplementationOnce(() => {\n  return {\n    type: 'object',\n    with: {\n      inner: {\n        ...{ value },\n      },\n    },\n  }\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValueOnce",
+     "line": 3,
+     "column": 11,
+     "endLine": 3,
+     "endColumn": 33,
+     "fix": {
+      "range": [
+       28,
+       160
+      ],
+      "text": "mockReturnValueOnce({\n    type: 'object',\n    with: {\n      inner: {\n        ...{ value },\n      },\n    },\n  }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const value = 1;\n\njest.fn().mockImplementation(() => {\n  return {\n    type: 'object',\n    with: {\n      inner: {\n        items: [1, 2, value],\n      },\n    },\n  }\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 3,
+     "column": 11,
+     "endLine": 3,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       28,
+       164
+      ],
+      "text": "mockReturnValue({\n    type: 'object',\n    with: {\n      inner: {\n        items: [1, 2, value],\n      },\n    },\n  }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const value = 1;\n\njest.fn().mockImplementation(() => {\n  return [{\n    type: 'object',\n    with: {\n      inner: {\n        items: [1, 2, value],\n      },\n    },\n  }]\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 3,
+     "column": 11,
+     "endLine": 3,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       28,
+       166
+      ],
+      "text": "mockReturnValue([{\n    type: 'object',\n    with: {\n      inner: {\n        items: [1, 2, value],\n      },\n    },\n  }]"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const mx = 1\nlet my = 2;\n\naVariable.mockImplementation(() => mx || my);\naVariable.mockImplementation(() => mx || 0);\naVariable.mockImplementation(() => my && mx);\naVariable.mockImplementation(() => mx ?? (7 && my));\naVariable.mockImplementation(() => mx ?? (7 && 0));",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 5,
+     "column": 11,
+     "endLine": 5,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       82,
+       114
+      ],
+      "text": "mockReturnValue(mx || 0"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 8,
+     "column": 11,
+     "endLine": 8,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       226,
+       265
+      ],
+      "text": "mockReturnValue(mx ?? (7 && 0)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const value = 1;\n\njest.fn().mockImplementation(() => new Mx(value));\njest.fn().mockImplementation(() => new Mx(() => value));\njest.fn().mockImplementation(() => new Mx(() => { return value }));",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 3,
+     "column": 11,
+     "endLine": 3,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       28,
+       66
+      ],
+      "text": "mockReturnValue(new Mx(value)"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 4,
+     "column": 11,
+     "endLine": 4,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       79,
+       123
+      ],
+      "text": "mockReturnValue(new Mx(() => value)"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 5,
+     "column": 11,
+     "endLine": 5,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       136,
+       191
+      ],
+      "text": "mockReturnValue(new Mx(() => { return value })"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const value = 1;\n\njest.fn().mockImplementation(() => mx(value));\njest.fn().mockImplementation(() => mx?.(value));\njest.fn().mockImplementation(() => mx().my());\njest.fn().mockImplementation(() => mx().my);\njest.fn().mockImplementation(() => mx.my());\njest.fn().mockImplementation(() => mx?.my());\njest.fn().mockImplementation(() => mx.my);\njest.fn().mockImplementation(() => mx(value).my());\njest.fn().mockImplementation(() => mx(value)?.my());\njest.fn().mockImplementation(() => mx(value).my);\njest.fn().mockImplementation(() => mx.my(value));\njest.fn().mockImplementation(() => mx().my(value));\njest.fn().mockImplementation(() => mx.my(value));\njest.fn().mockImplementation(() => mx.my?.(value));\njest.fn().mockImplementation(() => mx(value).my(value));\njest.fn().mockImplementation(() => mx?.(value)?.my?.(value));\njest.fn().mockImplementation(() => new Mx().add(value));\njest.fn().mockImplementation(() => {\n  return mx([{\n    type: 'object',\n    with: {\n      inner: {\n        items: [1, 2, value],\n      },\n    },\n  }])\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 3,
+     "column": 11,
+     "endLine": 3,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       28,
+       62
+      ],
+      "text": "mockReturnValue(mx(value)"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 4,
+     "column": 11,
+     "endLine": 4,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       75,
+       111
+      ],
+      "text": "mockReturnValue(mx?.(value)"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 5,
+     "column": 11,
+     "endLine": 5,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       124,
+       158
+      ],
+      "text": "mockReturnValue(mx().my()"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 6,
+     "column": 11,
+     "endLine": 6,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       171,
+       203
+      ],
+      "text": "mockReturnValue(mx().my"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 7,
+     "column": 11,
+     "endLine": 7,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       216,
+       248
+      ],
+      "text": "mockReturnValue(mx.my()"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 8,
+     "column": 11,
+     "endLine": 8,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       261,
+       294
+      ],
+      "text": "mockReturnValue(mx?.my()"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 9,
+     "column": 11,
+     "endLine": 9,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       307,
+       337
+      ],
+      "text": "mockReturnValue(mx.my"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 10,
+     "column": 11,
+     "endLine": 10,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       350,
+       389
+      ],
+      "text": "mockReturnValue(mx(value).my()"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 11,
+     "column": 11,
+     "endLine": 11,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       402,
+       442
+      ],
+      "text": "mockReturnValue(mx(value)?.my()"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 12,
+     "column": 11,
+     "endLine": 12,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       455,
+       492
+      ],
+      "text": "mockReturnValue(mx(value).my"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 13,
+     "column": 11,
+     "endLine": 13,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       505,
+       542
+      ],
+      "text": "mockReturnValue(mx.my(value)"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 14,
+     "column": 11,
+     "endLine": 14,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       555,
+       594
+      ],
+      "text": "mockReturnValue(mx().my(value)"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 15,
+     "column": 11,
+     "endLine": 15,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       607,
+       644
+      ],
+      "text": "mockReturnValue(mx.my(value)"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 16,
+     "column": 11,
+     "endLine": 16,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       657,
+       696
+      ],
+      "text": "mockReturnValue(mx.my?.(value)"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 17,
+     "column": 11,
+     "endLine": 17,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       709,
+       753
+      ],
+      "text": "mockReturnValue(mx(value).my(value)"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 18,
+     "column": 11,
+     "endLine": 18,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       766,
+       815
+      ],
+      "text": "mockReturnValue(mx?.(value)?.my?.(value)"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 19,
+     "column": 11,
+     "endLine": 19,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       828,
+       872
+      ],
+      "text": "mockReturnValue(new Mx().add(value)"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 20,
+     "column": 11,
+     "endLine": 20,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       885,
+       1027
+      ],
+      "text": "mockReturnValue(mx([{\n    type: 'object',\n    with: {\n      inner: {\n        items: [1, 2, value],\n      },\n    },\n  }])"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const propName = 'world';\n\naVariable.mockImplementation(() => mx[propName]());\naVariable.mockImplementation(() => mx[propName]);\naVariable.mockImplementation(() => ({ [propName]: 1 }));",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 3,
+     "column": 11,
+     "endLine": 3,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       37,
+       76
+      ],
+      "text": "mockReturnValue(mx[propName]()"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 4,
+     "column": 11,
+     "endLine": 4,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       89,
+       126
+      ],
+      "text": "mockReturnValue(mx[propName]"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 5,
+     "column": 11,
+     "endLine": 5,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       139,
+       183
+      ],
+      "text": "mockReturnValue({ [propName]: 1 }"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const x = true;\nlet value = 1;\n\naVariable.mockImplementation(() => value ? true : false);\naVariable.mockImplementation(() => x ? true : false);\naVariable.mockImplementation(() => x ? true : value);\naVariable.mockImplementation(() => true ? true : value);\naVariable.mockImplementation(() => true ? true : true ? value : false);\naVariable.mockImplementation(() => true ? true : true ? x : false);\naVariable.mockImplementation(() => true ? true : true ? true : false);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 5,
+     "column": 11,
+     "endLine": 5,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       100,
+       141
+      ],
+      "text": "mockReturnValue(x ? true : false"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 9,
+     "column": 11,
+     "endLine": 9,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       337,
+       392
+      ],
+      "text": "mockReturnValue(true ? true : true ? x : false"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-mock-return-shorthand",
+     "fatal": false,
+     "message": "Prefer mockReturnValue",
+     "line": 10,
+     "column": 11,
+     "endLine": 10,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       405,
+       463
+      ],
+      "text": "mockReturnValue(true ? true : true ? true : false"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,190 @@
+{
+ "rule": "@lwc/lwc/ssr-no-node-env",
+ "skipped": 11,
+ "cases": [
+  {
+   "valid": true,
+   "code": "\n                import { LightningElement } from 'lwc';\n                import tmplA from './a.html';\n\n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    // we can't use process.env.NODE_ENV here\n                  }\n                  renderedCallback() {\n                    if (process.env.NODE_ENV === 'development') {\n                      console.log('test');\n                    }\n                  }\n                  bar() {\n                    if (process.env.NODE_ENV === 'development') {\n                      console.log('test');\n                    }\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import { LightningElement } from 'lwc';\n                import tmplA from './a.html';\n\n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    // we can't use process.env.NODE_ENV here\n                  }\n                  renderedCallback() {\n                    this.bar();\n                  }\n                  bar() {\n                    if (process.env.NODE_ENV === 'development') {\n                      console.log('test');\n                    }\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import { LightningElement } from 'lwc';\n                import tmplA from './a.html';\n\n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    // we can't use process.env.NODE_ENV here\n                  }\n                  bar() {\n                    doSomething(process.emv.NODE_ENV);\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\n                import { LightningElement } from 'lwc';\n                import tmplA from './a.html';\n\n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    if (process.env.NODE_ENV === 'development') {\n                      console.log('test');\n                    }\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-node-env",
+     "fatal": false,
+     "message": "process.env.NODE_ENV is unsupported in SSR.",
+     "line": 7,
+     "column": 25,
+     "endLine": 7,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                import { LightningElement } from 'lwc';\n                import tmplA from './a.html';\n\n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    this.foo();\n                  }\n                  foo() {\n                    if (process.env.NODE_ENV === 'development') {\n                      console.log('test');\n                    }\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-node-env",
+     "fatal": false,
+     "message": "process.env.NODE_ENV is unsupported in SSR.",
+     "line": 10,
+     "column": 25,
+     "endLine": 10,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                import { LightningElement } from 'lwc';\n                import tmplA from './a.html';\n\n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    doSomethingWith(process.env.NODE_ENV);\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-node-env",
+     "fatal": false,
+     "message": "process.env.NODE_ENV is unsupported in SSR.",
+     "line": 7,
+     "column": 37,
+     "endLine": 7,
+     "endColumn": 57,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                import { LightningElement } from 'lwc';\n                import tmplA from './a.html';\n\n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    this.foo();\n                  }\n                  renderedCallback() {\n                    this.foo();\n                  }\n                  foo() {\n                    doSomethingWith(process.env.NODE_ENV);\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-node-env",
+     "fatal": false,
+     "message": "process.env.NODE_ENV is unsupported in SSR.",
+     "line": 13,
+     "column": 37,
+     "endLine": 13,
+     "endColumn": 57,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              import { LightningElement } from 'lwc';\n              import tmplA from './a.html';\n\n              export default class Foo extends LightningElement {\n                connectedCallback() {\n                  this.foo();\n                }\n                renderedCallback() {\n                  this.foo();\n                }\n                foo() {\n                  doSomethingWith(process.env.NODE_ENV);\n                }\n              }\n          ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-node-env",
+     "fatal": false,
+     "message": "process.env.NODE_ENV is unsupported in SSR.",
+     "line": 13,
+     "column": 35,
+     "endLine": 13,
+     "endColumn": 55,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n            import { LightningElement } from 'lwc';\n            import tmplA from './a.html';\n\n            export default class Foo extends LightningElement {\n              constructor() {\n                if (process.env.NODE_ENV === 'development') {\n                  console.log('test');\n                }\n              }\n            }\n        ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-node-env",
+     "fatal": false,
+     "message": "process.env.NODE_ENV is unsupported in SSR.",
+     "line": 7,
+     "column": 21,
+     "endLine": 7,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n            import { LightningElement } from 'lwc';\n            import tmplA from './a.html';\n\n            export default class Foo extends LightningElement {\n              constructor() {\n                this.foo();\n              }\n              foo() {\n                doSomethingWith(process.env.NODE_ENV);\n              }\n            }\n        ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-node-env",
+     "fatal": false,
+     "message": "process.env.NODE_ENV is unsupported in SSR.",
+     "line": 10,
+     "column": 33,
+     "endLine": 10,
+     "endColumn": 53,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n            import { LightningElement } from 'lwc';\n            import tmplA from './a.html';\n\n            export default class Foo extends LightningElement {\n              foo = process.env.NODE_ENV;              \n            }\n        ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-node-env",
+     "fatal": false,
+     "message": "process.env.NODE_ENV is unsupported in SSR.",
+     "line": 6,
+     "column": 21,
+     "endLine": 6,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

@@ -12,6 +12,10 @@ import (
 
 func init() {
 	Rules["react/sort-default-props"] = sortDefaultProps
+	// The deprecated jsx-sort-default-props has the same create function
+	// as sort-default-props; it differs only in its metadata and in the
+	// deprecation notice it logs once per process.
+	Rules["react/jsx-sort-default-props"] = sortDefaultProps
 }
 
 var spreadTypePattern = regexp.MustCompile(`Spread(?:Property|Element)$`)

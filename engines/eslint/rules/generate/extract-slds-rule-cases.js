@@ -15,22 +15,22 @@
 // require the plugin's TypeScript sources (src/rules/...); the script loads
 // the installed plugin's build of the same module (build/rules/...)
 // instead. A test runs its cases with RuleTester; the rule of the cases is
-// the rule the test requires, except that the tests of the deprecated
-// no-deprecated-slds-classes rule are recorded with no-deprecated-classes-
-// slds2, whose CSS visitor is the same function. The tests of rules that
-// code analyzer does not configure (no-hardcoded-values-slds1,
-// no-deprecated-tokens-slds1) and of enforce-bem-usage's CSS visitor
-// (enforce-bem-usage-v9.test.js; code analyzer configures enforce-bem-usage
-// for HTML files only) are not recorded.
+// the rule the test requires. The tests of the deprecated
+// no-deprecated-slds-classes rule are recorded with that rule and also with
+// no-deprecated-classes-slds2, whose CSS visitor is the same function; the
+// cases of case files are recorded with their rule only. The
+// tests of enforce-bem-usage's CSS visitor (enforce-bem-usage-v9.test.js;
+// code analyzer configures enforce-bem-usage for HTML files only) are not
+// recorded.
 //
 // A case file written for this port is a module that exports
 // {rule, language, valid, invalid}, or a list of them. The cases of all
 // the files of a run are written together, per rule.
 //
 // For each rule it writes <output folder>/<rule>.json: the code, options,
-// filename and language of every case, and the messages ESLint's Linter
-// gives with the rule turned on, or the first line of the error ESLint
-// throws.
+// settings, filename and language of every case, and the messages ESLint's
+// Linter gives with the rule turned on, or the first line of the error
+// ESLint throws.
 
 'use strict';
 
@@ -115,6 +115,7 @@ function verify(ruleName, language, item) {
 		plugins: {'@salesforce-ux/slds': {rules: {[ruleName]: rule}}},
 		rules: {['@salesforce-ux/slds/' + ruleName]: ruleConfig},
 		linterOptions: {reportUnusedDisableDirectives: 'off'},
+		...(item.settings ? {settings: item.settings} : {}),
 	};
 	const config = language === 'css'
 		? {...base, language: 'css/css', plugins: {...base.plugins, css: cssPlugin}, languageOptions: {tolerant: true}}
@@ -144,6 +145,7 @@ function record(ruleName, language, items, valid) {
 			name: item.name,
 			code: item.code,
 			options: item.options || [],
+			settings: item.settings,
 			parser: language,
 			filename: item.filename,
 			error,
@@ -162,10 +164,10 @@ function record(ruleName, language, items, valid) {
 	}
 }
 
-const ruleOfTest = {
+const alsoRecordedWith = {
 	'no-deprecated-slds-classes': 'no-deprecated-classes-slds2',
 };
-const notRecorded = new Set(['no-hardcoded-values-slds1', 'no-deprecated-tokens-slds1', 'enforce-bem-usage-v9']);
+const notRecorded = new Set(['enforce-bem-usage-v9']);
 
 for (const testFile of testFiles) {
 	const base = path.basename(testFile).replace(/(\.test)?\.js$/, '');
@@ -175,7 +177,8 @@ for (const testFile of testFiles) {
 	runs = [];
 	requiredRule = null;
 	const exported = require(path.resolve(testFile));
-	if (runs.length === 0) {
+	const isCaseFile = runs.length === 0;
+	if (isCaseFile) {
 		for (const set of Array.isArray(exported) ? exported : [exported]) {
 			if (set.rule) {
 				runs.push({config: {language: set.language === 'css' ? 'css/css' : undefined, languageOptions: set.language === 'html' ? {parser: htmlParser} : undefined}, rule: set.rule, valid: set.valid || [], invalid: set.invalid || []});
@@ -183,16 +186,13 @@ for (const testFile of testFiles) {
 		}
 	}
 	for (const run of runs) {
-		const ruleName = ruleOfTest[run.rule] || run.rule;
-		const language = ruleOfTest[run.rule] ? 'css' : null;
-		for (const [items, valid] of [[run.valid, true], [run.invalid, false]]) {
-			for (const c of items) {
-				const item = typeof c === 'string' ? {code: c} : c;
-				const lang = language || languageOf(run.config, item);
-				if (ruleOfTest[run.rule] && !item.filename) {
-					item.filename = 'test.css';
+		const ruleNames = isCaseFile ? [run.rule] : [run.rule, alsoRecordedWith[run.rule]].filter(Boolean);
+		for (const ruleName of ruleNames) {
+			for (const [items, valid] of [[run.valid, true], [run.invalid, false]]) {
+				for (const c of items) {
+					const item = typeof c === 'string' ? {code: c} : c;
+					record(ruleName, languageOf(run.config, item), [item], valid);
 				}
-				record(ruleName, lang, [item], valid);
 			}
 		}
 	}

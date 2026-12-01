@@ -1,0 +1,627 @@
+{
+ "rule": "css/no-important",
+ "skipped": 1,
+ "cases": [
+  {
+   "valid": true,
+   "code": "a { color: red; }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "a { color: red; background-color: blue; }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "a { color: red; transition: none; }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "body { --custom-property: red; }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "body { --custom-property: important; }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "body { padding: 0; }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "a { color: red; -moz-transition: bar }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "@font-face { font-weight: 100 400 }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "@property --foo { syntax: \"*\"; inherits: false; }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "a { --my-color: red; color: var(--my-color) }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "@keyframes important { from { margin: 1px; } }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "@-webkit-keyframes important { from { margin: 1px; } }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "@-WEBKIT-KEYFRAMES important { from { margin: 1px; } }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "a { color: red !important; }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-important",
+     "fatal": false,
+     "message": "Unexpected !important flag found.",
+     "line": 1,
+     "column": 16,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "a { color:red!important; }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-important",
+     "fatal": false,
+     "message": "Unexpected !important flag found.",
+     "line": 1,
+     "column": 14,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "a { padding: 10px 20px 30px 40px ! important; }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-important",
+     "fatal": false,
+     "message": "Unexpected !important flag found.",
+     "line": 1,
+     "column": 34,
+     "endLine": 1,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "a { border: 0 !IMPORTANT; }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-important",
+     "fatal": false,
+     "message": "Unexpected !important flag found.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "a { color: red !important; margin: 0 ! important; }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-important",
+     "fatal": false,
+     "message": "Unexpected !important flag found.",
+     "line": 1,
+     "column": 16,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "css/no-important",
+     "fatal": false,
+     "message": "Unexpected !important flag found.",
+     "line": 1,
+     "column": 38,
+     "endLine": 1,
+     "endColumn": 49,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "a {\n\tcolor: red\n\t\t!important;\n}",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-important",
+     "fatal": false,
+     "message": "Unexpected !important flag found.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "a {\n\tcolor: red\n\t\t! important;\n}",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-important",
+     "fatal": false,
+     "message": "Unexpected !important flag found.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "a { color: red /* comment */ !important; }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-important",
+     "fatal": false,
+     "message": "Unexpected !important flag found.",
+     "line": 1,
+     "column": 30,
+     "endLine": 1,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "a {\n\tcolor: red /* comment */\n\t\t!important;\n}",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-important",
+     "fatal": false,
+     "message": "Unexpected !important flag found.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "a { color: red !/* comment */important; }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-important",
+     "fatal": false,
+     "message": "Unexpected !important flag found.",
+     "line": 1,
+     "column": 16,
+     "endLine": 1,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "a { color: red ! /* comment */ important; }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-important",
+     "fatal": false,
+     "message": "Unexpected !important flag found.",
+     "line": 1,
+     "column": 16,
+     "endLine": 1,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "a {\n\tcolor: red\n\t\t!/* comment */important;\n}",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-important",
+     "fatal": false,
+     "message": "Unexpected !important flag found.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "a {\n\tcolor: red\n\t\t! /* comment */ important;\n}",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-important",
+     "fatal": false,
+     "message": "Unexpected !important flag found.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "a {\n\tcolor: red\n\t\t!important;\n\tmargin: 0\n\t\t! important;\n}",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-important",
+     "fatal": false,
+     "message": "Unexpected !important flag found.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "css/no-important",
+     "fatal": false,
+     "message": "Unexpected !important flag found.",
+     "line": 5,
+     "column": 3,
+     "endLine": 5,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "@keyframes important { from { margin: 1px !important; } }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-important",
+     "fatal": false,
+     "message": "Unexpected !important flag found.",
+     "line": 1,
+     "column": 43,
+     "endLine": 1,
+     "endColumn": 53,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "@-webkit-keyframes important { from { margin: 1px !important; } }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-important",
+     "fatal": false,
+     "message": "Unexpected !important flag found.",
+     "line": 1,
+     "column": 51,
+     "endLine": 1,
+     "endColumn": 61,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "@-WEBKIT-KEYFRAMES important { from { margin: 1px !important; } }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-important",
+     "fatal": false,
+     "message": "Unexpected !important flag found.",
+     "line": 1,
+     "column": 51,
+     "endLine": 1,
+     "endColumn": 61,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "@keyframes important { from { margin: 1px!important; } }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-important",
+     "fatal": false,
+     "message": "Unexpected !important flag found.",
+     "line": 1,
+     "column": 42,
+     "endLine": 1,
+     "endColumn": 52,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "@keyframes important { from { margin: 1px ! important; } }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-important",
+     "fatal": false,
+     "message": "Unexpected !important flag found.",
+     "line": 1,
+     "column": 43,
+     "endLine": 1,
+     "endColumn": 54,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "@kEyFrAmEs important { from { margin: 1px !important; } }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-important",
+     "fatal": false,
+     "message": "Unexpected !important flag found.",
+     "line": 1,
+     "column": 43,
+     "endLine": 1,
+     "endColumn": 53,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "@KEYFRAMES important { from { margin: 1px !important; } }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-important",
+     "fatal": false,
+     "message": "Unexpected !important flag found.",
+     "line": 1,
+     "column": 43,
+     "endLine": 1,
+     "endColumn": 53,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "name": "throws: a flag other than important",
+   "code": "a { color: red !ie; }",
+   "options": [],
+   "parser": "css",
+   "error": "Cannot read properties of null (reading 'index')",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "name": "bug: important after a carriage return",
+   "code": "a {\r  color: red\r    !important;\r}",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-important",
+     "fatal": false,
+     "message": "Unexpected !important flag found.",
+     "line": 2,
+     "column": 18,
+     "endLine": 2,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "important after a carriage return and line feed",
+   "code": "a {\r\n  color: red\r\n    !important;\r\n}",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-important",
+     "fatal": false,
+     "message": "Unexpected !important flag found.",
+     "line": 3,
+     "column": 5,
+     "endLine": 3,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "a comment between ! and important",
+   "code": "a { color: red ! /* x */ important; }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-important",
+     "fatal": false,
+     "message": "Unexpected !important flag found.",
+     "line": 1,
+     "column": 16,
+     "endLine": 1,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "important in upper case",
+   "code": "a { color: red !IMPORTANT; }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-important",
+     "fatal": false,
+     "message": "Unexpected !important flag found.",
+     "line": 1,
+     "column": 16,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "a value with characters outside the BMP",
+   "code": "a { content: \"😀😀\" !important; }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-important",
+     "fatal": false,
+     "message": "Unexpected !important flag found.",
+     "line": 1,
+     "column": 21,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

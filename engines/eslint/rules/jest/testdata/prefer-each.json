@@ -1,0 +1,321 @@
+{
+ "rule": "jest/prefer-each",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "it(\"is true\", () => { expect(true).toBe(false) });",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it.each(getNumbers())(\"only returns numbers that are greater than seven\", number => {\n  expect(number).toBeGreaterThan(7);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it(\"returns numbers that are greater than five\", function () {\n  for (const number of getNumbers()) {\n    expect(number).toBeGreaterThan(5);\n  }\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it(\"returns things that are less than ten\", function () {\n  for (const thing in things) {\n    expect(thing).toBeLessThan(10);\n  }\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it(\"only returns numbers that are greater than seven\", function () {\n  const numbers = getNumbers();\n\n  for (let i = 0; i < numbers.length; i++) {\n    expect(numbers[i]).toBeGreaterThan(7);\n  }\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "for (const [input, expected] of data) {\n  it(`results in ${expected}`, () => {\n    expect(fn(input)).toBe(expected)\n  });\n}",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-each",
+     "fatal": false,
+     "message": "prefer using `it.each` rather than a manual loop",
+     "line": 1,
+     "column": 1,
+     "endLine": 5,
+     "endColumn": 2,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "for (const [input, expected] of data) {\n  describe(`when the input is ${input}`, () => {\n    it(`results in ${expected}`, () => {\n      expect(fn(input)).toBe(expected)\n    });\n  });\n}",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-each",
+     "fatal": false,
+     "message": "prefer using `describe.each` rather than a manual loop",
+     "line": 1,
+     "column": 1,
+     "endLine": 7,
+     "endColumn": 2,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "for (const [input, expected] of data) {\n  describe(`when the input is ${input}`, () => {\n    it(`results in ${expected}`, () => {\n      expect(fn(input)).toBe(expected)\n    });\n  });\n}\n\nfor (const [input, expected] of data) {\n  it.skip(`results in ${expected}`, () => {\n    expect(fn(input)).toBe(expected)\n  });\n}",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-each",
+     "fatal": false,
+     "message": "prefer using `describe.each` rather than a manual loop",
+     "line": 1,
+     "column": 1,
+     "endLine": 7,
+     "endColumn": 2,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-each",
+     "fatal": false,
+     "message": "prefer using `it.each` rather than a manual loop",
+     "line": 9,
+     "column": 1,
+     "endLine": 13,
+     "endColumn": 2,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "for (const [input, expected] of data) {\n  it.skip(`results in ${expected}`, () => {\n    expect(fn(input)).toBe(expected)\n  });\n}",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-each",
+     "fatal": false,
+     "message": "prefer using `it.each` rather than a manual loop",
+     "line": 1,
+     "column": 1,
+     "endLine": 5,
+     "endColumn": 2,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('is true', () => {\n  expect(true).toBe(false);\n});\n\nfor (const [input, expected] of data) {\n  it.skip(`results in ${expected}`, () => {\n    expect(fn(input)).toBe(expected)\n  });\n}",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-each",
+     "fatal": false,
+     "message": "prefer using `it.each` rather than a manual loop",
+     "line": 5,
+     "column": 1,
+     "endLine": 9,
+     "endColumn": 2,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "for (const [input, expected] of data) {\n  it.skip(`results in ${expected}`, () => {\n    expect(fn(input)).toBe(expected)\n  });\n}\n\nit('is true', () => {\n  expect(true).toBe(false);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-each",
+     "fatal": false,
+     "message": "prefer using `it.each` rather than a manual loop",
+     "line": 1,
+     "column": 1,
+     "endLine": 5,
+     "endColumn": 2,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('is true', () => {\n  expect(true).toBe(false);\n});\n\nfor (const [input, expected] of data) {\n  it.skip(`results in ${expected}`, () => {\n    expect(fn(input)).toBe(expected)\n  });\n}\n\nit('is true', () => {\n  expect(true).toBe(false);\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-each",
+     "fatal": false,
+     "message": "prefer using `it.each` rather than a manual loop",
+     "line": 5,
+     "column": 1,
+     "endLine": 9,
+     "endColumn": 2,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "for (const [input, expected] of data) {\n  it(`results in ${expected}`, () => {\n    expect(fn(input)).toBe(expected)\n  });\n\n  it(`results in ${expected}`, () => {\n    expect(fn(input)).toBe(expected)\n  });\n}",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-each",
+     "fatal": false,
+     "message": "prefer using `describe.each` rather than a manual loop",
+     "line": 1,
+     "column": 1,
+     "endLine": 9,
+     "endColumn": 2,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "for (const [input, expected] of data) {\n  it(`results in ${expected}`, () => {\n    expect(fn(input)).toBe(expected)\n  });\n}\n\nfor (const [input, expected] of data) {\n  it(`results in ${expected}`, () => {\n    expect(fn(input)).toBe(expected)\n  });\n}",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-each",
+     "fatal": false,
+     "message": "prefer using `it.each` rather than a manual loop",
+     "line": 1,
+     "column": 1,
+     "endLine": 5,
+     "endColumn": 2,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-each",
+     "fatal": false,
+     "message": "prefer using `it.each` rather than a manual loop",
+     "line": 7,
+     "column": 1,
+     "endLine": 11,
+     "endColumn": 2,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "for (const [input, expected] of data) {\n  it(`results in ${expected}`, () => {\n    expect(fn(input)).toBe(expected)\n  });\n}\n\nfor (const [input, expected] of data) {\n  test(`results in ${expected}`, () => {\n    expect(fn(input)).toBe(expected)\n  });\n}",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-each",
+     "fatal": false,
+     "message": "prefer using `it.each` rather than a manual loop",
+     "line": 1,
+     "column": 1,
+     "endLine": 5,
+     "endColumn": 2,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-each",
+     "fatal": false,
+     "message": "prefer using `it.each` rather than a manual loop",
+     "line": 7,
+     "column": 1,
+     "endLine": 11,
+     "endColumn": 2,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "for (const [input, expected] of data) {\n  beforeEach(() => setupSomething(input));\n\n  test(`results in ${expected}`, () => {\n    expect(doSomething()).toBe(expected)\n  });\n}",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-each",
+     "fatal": false,
+     "message": "prefer using `describe.each` rather than a manual loop",
+     "line": 1,
+     "column": 1,
+     "endLine": 7,
+     "endColumn": 2,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "for (const [input, expected] of data) {\n  it(\"only returns numbers that are greater than seven\", function () {\n    const numbers = getNumbers(input);\n\n    for (let i = 0; i < numbers.length; i++) {\n      expect(numbers[i]).toBeGreaterThan(7);\n    }\n  });\n}",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-each",
+     "fatal": false,
+     "message": "prefer using `it.each` rather than a manual loop",
+     "line": 1,
+     "column": 1,
+     "endLine": 9,
+     "endColumn": 2,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "for (const [input, expected] of data) {\n  beforeEach(() => setupSomething(input));\n\n  it(\"only returns numbers that are greater than seven\", function () {\n    const numbers = getNumbers();\n\n    for (let i = 0; i < numbers.length; i++) {\n      expect(numbers[i]).toBeGreaterThan(7);\n    }\n  });\n}",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-each",
+     "fatal": false,
+     "message": "prefer using `describe.each` rather than a manual loop",
+     "line": 1,
+     "column": 1,
+     "endLine": 11,
+     "endColumn": 2,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

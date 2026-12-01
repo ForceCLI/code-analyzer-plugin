@@ -1,0 +1,74 @@
+{
+ "rule": "jest/max-expects",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "test('a', () => { expect.assertions(2); expect.hasAssertions(); expect(1).toBe(1); });",
+   "options": [
+    {
+     "max": 1
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "test('a', async () => { await Promise.all([1, 2].map(async (x) => { expect(x).toBe(x); })); expect(1).toBe(1); expect(2).toBe(2); });",
+   "options": [
+    {
+     "max": 1
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/max-expects",
+     "fatal": false,
+     "message": "Too many assertion calls (2) - maximum allowed is 1",
+     "line": 1,
+     "column": 93,
+     "endLine": 1,
+     "endColumn": 110,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/max-expects",
+     "fatal": false,
+     "message": "Too many assertion calls (3) - maximum allowed is 1",
+     "line": 1,
+     "column": 112,
+     "endLine": 1,
+     "endColumn": 129,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "function helper() { expect(1).toBe(1); expect(2).toBe(2); }",
+   "options": [
+    {
+     "max": 1
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/max-expects",
+     "fatal": false,
+     "message": "Too many assertion calls (2) - maximum allowed is 1",
+     "line": 1,
+     "column": 40,
+     "endLine": 1,
+     "endColumn": 57,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

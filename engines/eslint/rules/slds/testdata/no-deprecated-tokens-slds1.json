@@ -1,0 +1,574 @@
+{
+ "rule": "@salesforce-ux/slds/no-deprecated-tokens-slds1",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": ".example { color: var(--lwc-brandPrimary, #123456); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ".example { background: #fff; }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ".example { color: red; }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ".example { color: var(--slds-c-button-brand-color-background); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ".example { color: var(--slds-c-button-brand-color-background, token(brandPrimary)); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": ".example { color: token(unknownToken); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": ".example { color: token(account); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-deprecated-tokens-slds1",
+     "fatal": false,
+     "message": "Consider removing token(account) or replacing it with var(--lwc-account). Set the fallback to token(account). For more info, see Styling Hooks on lightningdesignsystem.com.",
+     "line": 1,
+     "column": 25,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": {
+      "range": [
+       18,
+       32
+      ],
+      "text": "var(--lwc-account)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": ".example { color: t(accountInfo); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-deprecated-tokens-slds1",
+     "fatal": false,
+     "message": "Consider removing t(accountInfo) or replacing it with var(--lwc-accountInfo). Set the fallback to t(accountInfo). For more info, see Styling Hooks on lightningdesignsystem.com.",
+     "line": 1,
+     "column": 21,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": {
+      "range": [
+       18,
+       32
+      ],
+      "text": "var(--lwc-accountInfo)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": ".example { \n        color: token(account); \n        background: token(accountInfo);\n      }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-deprecated-tokens-slds1",
+     "fatal": false,
+     "message": "Consider removing token(account) or replacing it with var(--lwc-account). Set the fallback to token(account). For more info, see Styling Hooks on lightningdesignsystem.com.",
+     "line": 2,
+     "column": 22,
+     "endLine": 2,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       27,
+       41
+      ],
+      "text": "var(--lwc-account)"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "@salesforce-ux/slds/no-deprecated-tokens-slds1",
+     "fatal": false,
+     "message": "Consider removing token(accountInfo) or replacing it with var(--lwc-accountInfo). Set the fallback to token(accountInfo). For more info, see Styling Hooks on lightningdesignsystem.com.",
+     "line": 3,
+     "column": 27,
+     "endLine": 3,
+     "endColumn": 38,
+     "fix": {
+      "range": [
+       64,
+       82
+      ],
+      "text": "var(--lwc-accountInfo)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": ".container .example:hover { \n        border: 1px solid token(account); \n        margin: 10px;\n      }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-deprecated-tokens-slds1",
+     "fatal": false,
+     "message": "Consider removing token(account) or replacing it with var(--lwc-account). Set the fallback to token(account). For more info, see Styling Hooks on lightningdesignsystem.com.",
+     "line": 2,
+     "column": 33,
+     "endLine": 2,
+     "endColumn": 40,
+     "fix": {
+      "range": [
+       55,
+       69
+      ],
+      "text": "var(--lwc-account)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": ".example { \n        width: calc(100% - token(account)); \n      }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-deprecated-tokens-slds1",
+     "fatal": false,
+     "message": "Consider removing token(account) or replacing it with var(--lwc-account). Set the fallback to token(account). For more info, see Styling Hooks on lightningdesignsystem.com.",
+     "line": 2,
+     "column": 34,
+     "endLine": 2,
+     "endColumn": 41,
+     "fix": {
+      "range": [
+       39,
+       53
+      ],
+      "text": "var(--lwc-account)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": ".example { \n        color: token(brandPrimary); \n      }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-deprecated-tokens-slds1",
+     "fatal": false,
+     "message": "Consider removing token(brandPrimary) or replacing it with var(--slds-g-color-accent-1, var(--lwc-brandPrimary, #1b96ff)). Set the fallback to token(brandPrimary). For more info, see Styling Hooks on lightningdesignsystem.com.",
+     "line": 2,
+     "column": 22,
+     "endLine": 2,
+     "endColumn": 34,
+     "fix": {
+      "range": [
+       27,
+       46
+      ],
+      "text": "var(--slds-g-color-accent-1, var(--lwc-brandPrimary, #1b96ff))"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": ".example { color: t(brandPrimary); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-deprecated-tokens-slds1",
+     "fatal": false,
+     "message": "Consider removing t(brandPrimary) or replacing it with var(--slds-g-color-accent-1, var(--lwc-brandPrimary, #1b96ff)). Set the fallback to t(brandPrimary). For more info, see Styling Hooks on lightningdesignsystem.com.",
+     "line": 1,
+     "column": 21,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": {
+      "range": [
+       18,
+       33
+      ],
+      "text": "var(--slds-g-color-accent-1, var(--lwc-brandPrimary, #1b96ff))"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "name": "t with an upper case name",
+   "code": ".a { color: T(account); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "name": "a token outside token()",
+   "code": ".a { color: account; }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "name": "error: the name of an Object.prototype function",
+   "code": ".a { color: token(constructor); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "error": "auraToLwc[token].startsWith is not a function",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "name": "error: toString in t()",
+   "code": ".a { color: t(toString); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "error": "auraToLwc[token].startsWith is not a function",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "name": "error: __proto__",
+   "code": ".a { color: token(__proto__); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "error": "auraToLwc[token].startsWith is not a function",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "name": "t()",
+   "code": ".a { color: t(account); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-deprecated-tokens-slds1",
+     "fatal": false,
+     "message": "Consider removing t(account) or replacing it with var(--lwc-account). Set the fallback to t(account). For more info, see Styling Hooks on lightningdesignsystem.com.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       12,
+       22
+      ],
+      "text": "var(--lwc-account)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "spaces in the call",
+   "code": ".a { color: token( account ); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-deprecated-tokens-slds1",
+     "fatal": false,
+     "message": "Consider removing token(account) or replacing it with var(--lwc-account). Set the fallback to token(account). For more info, see Styling Hooks on lightningdesignsystem.com.",
+     "line": 1,
+     "column": 20,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "a token in a nested function",
+   "code": ".a { color: token(calc(account)); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-deprecated-tokens-slds1",
+     "fatal": false,
+     "message": "Consider removing token(account) or replacing it with var(--lwc-account). Set the fallback to token(account). For more info, see Styling Hooks on lightningdesignsystem.com.",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "a t() call in a token() call",
+   "code": ".a { color: token(account, t(brandPrimary)); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-deprecated-tokens-slds1",
+     "fatal": false,
+     "message": "Consider removing token(account) or replacing it with var(--lwc-account). Set the fallback to token(account). For more info, see Styling Hooks on lightningdesignsystem.com.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@salesforce-ux/slds/no-deprecated-tokens-slds1",
+     "fatal": false,
+     "message": "Consider removing t(brandPrimary) or replacing it with var(--slds-g-color-accent-1, var(--lwc-brandPrimary, #1b96ff)). Set the fallback to t(brandPrimary). For more info, see Styling Hooks on lightningdesignsystem.com.",
+     "line": 1,
+     "column": 30,
+     "endLine": 1,
+     "endColumn": 42,
+     "fix": {
+      "range": [
+       27,
+       42
+      ],
+      "text": "var(--slds-g-color-accent-1, var(--lwc-brandPrimary, #1b96ff))"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "@salesforce-ux/slds/no-deprecated-tokens-slds1",
+     "fatal": false,
+     "message": "Consider removing token(brandPrimary) or replacing it with var(--slds-g-color-accent-1, var(--lwc-brandPrimary, #1b96ff)). Set the fallback to token(brandPrimary). For more info, see Styling Hooks on lightningdesignsystem.com.",
+     "line": 1,
+     "column": 30,
+     "endLine": 1,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "two tokens",
+   "code": ".a { color: token(account); background: t(brandPrimary); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-deprecated-tokens-slds1",
+     "fatal": false,
+     "message": "Consider removing token(account) or replacing it with var(--lwc-account). Set the fallback to token(account). For more info, see Styling Hooks on lightningdesignsystem.com.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": {
+      "range": [
+       12,
+       26
+      ],
+      "text": "var(--lwc-account)"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "@salesforce-ux/slds/no-deprecated-tokens-slds1",
+     "fatal": false,
+     "message": "Consider removing t(brandPrimary) or replacing it with var(--slds-g-color-accent-1, var(--lwc-brandPrimary, #1b96ff)). Set the fallback to t(brandPrimary). For more info, see Styling Hooks on lightningdesignsystem.com.",
+     "line": 1,
+     "column": 43,
+     "endLine": 1,
+     "endColumn": 55,
+     "fix": {
+      "range": [
+       40,
+       55
+      ],
+      "text": "var(--slds-g-color-accent-1, var(--lwc-brandPrimary, #1b96ff))"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "a hook with a plain value",
+   "code": ".a { padding: token(spacingXSmall); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-deprecated-tokens-slds1",
+     "fatal": false,
+     "message": "Consider removing token(spacingXSmall) or replacing it with var(--slds-g-spacing-2, var(--lwc-spacingXSmall, 0.5rem)). Set the fallback to token(spacingXSmall). For more info, see Styling Hooks on lightningdesignsystem.com.",
+     "line": 1,
+     "column": 21,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": {
+      "range": [
+       14,
+       34
+      ],
+      "text": "var(--slds-g-spacing-2, var(--lwc-spacingXSmall, 0.5rem))"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "a hook whose value is a var() of another hook",
+   "code": ".a { color: token(brandContrast); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-deprecated-tokens-slds1",
+     "fatal": false,
+     "message": "Consider removing token(brandContrast) or replacing it with var(--slds-g-color-on-accent-1, var(--lwc-brandContrast, var(--slds-g-color-neutral-base-100))). Set the fallback to token(brandContrast). For more info, see Styling Hooks on lightningdesignsystem.com.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": {
+      "range": [
+       12,
+       32
+      ],
+      "text": "var(--slds-g-color-on-accent-1, var(--lwc-brandContrast, var(--slds-g-color-neutral-base-100)))"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "text before the token in UTF-16",
+   "code": "/* é😀 */\n.a { color: token(account); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-deprecated-tokens-slds1",
+     "fatal": false,
+     "message": "Consider removing token(account) or replacing it with var(--lwc-account). Set the fallback to token(account). For more info, see Styling Hooks on lightningdesignsystem.com.",
+     "line": 2,
+     "column": 19,
+     "endLine": 2,
+     "endColumn": 26,
+     "fix": {
+      "range": [
+       22,
+       36
+      ],
+      "text": "var(--lwc-account)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "a token at the start of a line",
+   "code": ".a {\n  color: token(\naccount);\n}",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": [
+    {
+     "ruleId": "@salesforce-ux/slds/no-deprecated-tokens-slds1",
+     "fatal": false,
+     "message": "Consider removing token(account) or replacing it with var(--lwc-account). Set the fallback to token(account). For more info, see Styling Hooks on lightningdesignsystem.com.",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "a token in a custom property",
+   "code": ".a { --x: token(account); }",
+   "options": [],
+   "parser": "css",
+   "filename": "test.css",
+   "messages": []
+  }
+ ]
+}

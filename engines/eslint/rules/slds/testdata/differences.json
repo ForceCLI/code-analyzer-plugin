@@ -399,5 +399,73 @@
 				"suggestions": []
 			}
 		]
+	},
+	{
+		"file": "no-hardcoded-values-slds1.json",
+		"code": ".a {\n  padding: 16px\n}",
+		"difference": "upstream ends the report on the line where the declaration value ends, which is the next line when the value has no semicolon before the line break; the port ends it where the reported value ends (the handlers of no-hardcoded-values-slds2)",
+		"bug": true,
+		"messages": [
+			{
+				"ruleId": "@salesforce-ux/slds/no-hardcoded-values-slds1",
+				"fatal": false,
+				"message": "Replace the 16px static value with an SLDS 1 styling hook: --slds-g-spacing-4.",
+				"line": 2,
+				"column": 12,
+				"endLine": 2,
+				"endColumn": 16,
+				"fix": {
+					"range": [
+						16,
+						21
+					],
+					"text": "var(--slds-g-spacing-4, 16px)\n"
+				},
+				"suggestions": []
+			}
+		]
+	},
+	{
+		"file": "no-hardcoded-values-slds1.json",
+		"code": ".a {\n  margin: 0\n    16px;\n}",
+		"difference": "upstream starts the report on the line where the declaration value starts and counts the column from the value's start; the port gives the line and column of the reported value (the handlers of no-hardcoded-values-slds2)",
+		"bug": true,
+		"messages": [
+			{
+				"ruleId": "@salesforce-ux/slds/no-hardcoded-values-slds1",
+				"fatal": false,
+				"message": "Replace the 16px static value with an SLDS 1 styling hook: --slds-g-spacing-4.",
+				"line": 3,
+				"column": 5,
+				"endLine": 3,
+				"endColumn": 9,
+				"fix": {
+					"range": [
+						15,
+						25
+					],
+					"text": "0\n    var(--slds-g-spacing-4, 16px)"
+				},
+				"suggestions": []
+			}
+		]
+	},
+	{
+		"file": "no-deprecated-tokens-slds1.json",
+		"code": ".a { color: token(constructor); }",
+		"difference": "upstream checks token in auraToLwc, which is also true for the names of Object.prototype's properties, and then calls auraToLwc[token].startsWith, which is not a function of Object.prototype's properties, so the rule throws a TypeError; the port looks up the mapping's own entries and reports nothing",
+		"messages": []
+	},
+	{
+		"file": "no-deprecated-tokens-slds1.json",
+		"code": ".a { color: t(toString); }",
+		"difference": "upstream checks token in auraToLwc, which is also true for the names of Object.prototype's properties, and then calls auraToLwc[token].startsWith, which is not a function of Object.prototype's properties, so the rule throws a TypeError; the port looks up the mapping's own entries and reports nothing",
+		"messages": []
+	},
+	{
+		"file": "no-deprecated-tokens-slds1.json",
+		"code": ".a { color: token(__proto__); }",
+		"difference": "upstream checks token in auraToLwc, which is also true for the names of Object.prototype's properties, and then calls auraToLwc[token].startsWith, which is not a function of Object.prototype's properties, so the rule throws a TypeError; the port looks up the mapping's own entries and reports nothing",
+		"messages": []
 	}
 ]

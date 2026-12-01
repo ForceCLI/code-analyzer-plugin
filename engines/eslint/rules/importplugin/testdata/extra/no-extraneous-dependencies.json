@@ -1,0 +1,209 @@
+{
+ "rule": "import/no-extraneous-dependencies",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import a from 'a'",
+   "options": [
+    {
+     "packageDir": [
+      "<testdata>/tests/files/port-cases/p/bundled-b",
+      "<testdata>/tests/files/port-cases/p/bundled-a"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-extraneous-dependencies",
+     "fatal": false,
+     "message": "'a' should be listed in the project's dependencies. Run 'npm i -S a' to add it",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "import x from 'chai'",
+   "options": [
+    {
+     "devDependencies": [
+      "**/foo.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-extraneous-dependencies",
+     "fatal": false,
+     "message": "'chai' should be listed in the project's dependencies. Run 'npm i -S chai' to add it",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import chai from 'chai'",
+   "options": [
+    {
+     "packageDir": [
+      "<testdata>/tests/files/port-cases/p/bundled-a",
+      "<testdata>/tests/files/port-cases/p/bundled-b"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-extraneous-dependencies",
+     "fatal": false,
+     "message": "'chai' should be listed in the project's dependencies. Run 'npm i -S chai' to add it",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import x from 'chai'",
+   "options": [
+    {
+     "bundledDependencies": false,
+     "packageDir": "<testdata>/tests/files/port-cases/p/bundled-a"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-extraneous-dependencies",
+     "fatal": false,
+     "message": "'chai' should be listed in the project's dependencies. Run 'npm i -S chai' to add it",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import x from 'chai'",
+   "options": [
+    {
+     "devDependencies": [
+      "**/other.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-extraneous-dependencies",
+     "fatal": false,
+     "message": "'chai' should be listed in the project's dependencies. Run 'npm i -S chai' to add it",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import x from 'chai'",
+   "options": [
+    {
+     "packageDir": "<testdata>/tests/files/port-cases/p/missing"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-extraneous-dependencies",
+     "fatal": false,
+     "message": "The package.json file could not be found.",
+     "line": 0,
+     "column": 1,
+     "endLine": null,
+     "endColumn": null,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-extraneous-dependencies",
+     "fatal": false,
+     "message": "'chai' should be listed in the project's dependencies. Run 'npm i -S chai' to add it",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import x from 'chai'",
+   "options": [
+    {
+     "packageDir": [
+      "<testdata>/tests/files/port-cases/p/missing"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-extraneous-dependencies",
+     "fatal": false,
+     "message": "The package.json file could not be found.",
+     "line": 0,
+     "column": 1,
+     "endLine": null,
+     "endColumn": null,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-extraneous-dependencies",
+     "fatal": false,
+     "message": "'chai' should be listed in the project's dependencies. Run 'npm i -S chai' to add it",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

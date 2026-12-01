@@ -1,0 +1,190 @@
+{
+ "rule": "import/no-namespace",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import { a, b } from 'foo';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { a, b } from './foo';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import bar from 'bar';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import bar from './bar';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as bar from './ignored-module.ext';",
+   "options": [
+    {
+     "ignore": [
+      "*.ext"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import * as foo from 'foo';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-namespace",
+     "fatal": false,
+     "message": "Unexpected namespace import.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import defaultExport, * as foo from 'foo';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-namespace",
+     "fatal": false,
+     "message": "Unexpected namespace import.",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import * as foo from './foo';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-namespace",
+     "fatal": false,
+     "message": "Unexpected namespace import.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import * as foo from './foo';\n      florp(foo.bar);\n      florp(foo['baz']);",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-namespace",
+     "fatal": false,
+     "message": "Unexpected namespace import.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": {
+      "range": [
+       7,
+       74
+      ],
+      "text": "{ bar, baz } from './foo';\n      florp(bar);\n      florp(baz"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import * as foo from './foo';\n      const bar = 'name conflict';\n      const baz = 'name conflict';\n      const foo_baz = 'name conflict';\n      florp(foo.bar);\n      florp(foo['baz']);",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-namespace",
+     "fatal": false,
+     "message": "Unexpected namespace import.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": {
+      "range": [
+       7,
+       183
+      ],
+      "text": "{ bar as foo_bar, baz as foo_baz_1 } from './foo';\n      const bar = 'name conflict';\n      const baz = 'name conflict';\n      const foo_baz = 'name conflict';\n      florp(foo_bar);\n      florp(foo_baz_1"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import * as foo from './foo';\n      function func(arg) {\n        florp(foo.func);\n        florp(foo['arg']);\n      }",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-namespace",
+     "fatal": false,
+     "message": "Unexpected namespace import.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": {
+      "range": [
+       7,
+       106
+      ],
+      "text": "{ func as foo_func, arg as foo_arg } from './foo';\n      function func(arg) {\n        florp(foo_func);\n        florp(foo_arg"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

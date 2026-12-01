@@ -225,10 +225,125 @@ turns them on.
 
 | Rule | Group | Infrastructure | State | Cases passed | Skipped |
 |---|---|---|---|---|---|
+| `array-bracket-newline` | deprecated | comments, tokens | ported | 209 of 209 | 0 |
+| `array-bracket-spacing` | deprecated | tokens | ported | 139 of 139 | 4 |
+| `array-element-newline` | deprecated | comments, tokens | ported | 155 of 155 | 0 |
+| `arrow-parens` | deprecated | comments, tokens | ported | 88 of 88 | 21 |
+| `arrow-spacing` | deprecated | tokens | ported | 42 of 42 | 0 |
+| `block-spacing` | deprecated | tokens | ported | 101 of 101 | 0 |
+| `brace-style` | deprecated | comments, tokens | ported | 168 of 168 | 0 |
+| `callback-return` | deprecated | AST | ported | 78 of 78 | 0 |
+| `comma-dangle` | deprecated | tokens | ported | 259 of 259 | 8 |
+| `comma-spacing` | deprecated | comments, tokens | ported | 173 of 173 | 0 |
+| `comma-style` | deprecated | comments, tokens | ported | 96 of 96 | 0 |
+| `computed-property-spacing` | deprecated | tokens | ported | 125 of 125 | 0 |
+| `dot-location` | deprecated | tokens | ported | 78 of 78 | 0 |
+| `eol-last` | deprecated | AST | ported | 35 of 35 | 0 |
+| `func-call-spacing` | deprecated | comments, tokens | ported | 151 of 151 | 0 |
+| `function-call-argument-newline` | deprecated | comments, tokens | ported | 58 of 58 | 0 |
+| `function-paren-newline` | deprecated | tokens | ported | 175 of 175 | 2 |
+| `generator-star-spacing` | deprecated | tokens | ported | 201 of 201 | 0 |
+| `global-require` | deprecated | scope | ported | 22 of 22 | 0 |
 | `handle-callback-err` | deprecated | scope | ported | 45 of 45 | 0 |
+| `id-blacklist` | deprecated | scope | ported | 131 of 131 | 0 |
+| `implicit-arrow-linebreak` | deprecated | comments, tokens | ported | 62 of 62 | 0 |
+| `indent` | deprecated | comments, tokens | ported | 1076 of 1076 | 14 |
+| `indent-legacy` | deprecated | tokens | ported | 317 of 317 | 0 |
+| `jsx-quotes` | deprecated | AST | ported | 18 of 18 | 0 |
+| `key-spacing` | deprecated | comments, tokens | ported | 153 of 153 | 0 |
+| `keyword-spacing` | deprecated | tokens | ported | 1069 of 1069 | 9 |
+| `line-comment-position` | deprecated | comments | ported | 38 of 38 | 0 |
+| `linebreak-style` | deprecated | AST | ported | 12 of 12 | 0 |
+| `lines-around-comment` | deprecated | comments | ported | 199 of 199 | 0 |
+| `lines-around-directive` | deprecated | comments, tokens | ported | 239 of 239 | 0 |
+| `lines-between-class-members` | deprecated | comments, tokens | ported | 112 of 112 | 0 |
+| `max-len` | deprecated | comments, tokens | ported | 108 of 108 | 0 |
+| `max-statements-per-line` | deprecated | tokens | ported | 96 of 96 | 0 |
+| `multiline-comment-style` | deprecated | comments | ported | 110 of 110 | 0 |
+| `multiline-ternary` | deprecated | comments, tokens | ported | 144 of 144 | 0 |
+| `new-parens` | deprecated | tokens | ported | 41 of 41 | 1 |
+| `newline-after-var` | deprecated | comments, tokens | ported | 117 of 117 | 0 |
+| `newline-before-return` | deprecated | comments, tokens | ported | 93 of 93 | 0 |
+| `newline-per-chained-call` | deprecated | tokens | ported | 37 of 37 | 0 |
+| `no-buffer-constructor` | deprecated | AST | ported | 13 of 13 | 0 |
+| `no-catch-shadow` | deprecated | scope | ported | 8 of 8 | 0 |
 | `no-confusing-arrow` | deprecated | tokens | ported | 30 of 30 | 0 |
+| `no-extra-parens` | deprecated | comments, tokens | ported | 1070 of 1071 (1 skipped: parser difference) | 1 |
+| `no-extra-semi` | deprecated | tokens | ported | 53 of 53 | 0 |
 | `no-floating-decimal` | deprecated | tokens | ported | 8 of 8 | 0 |
+| `no-mixed-operators` | deprecated | tokens | ported | 40 of 40 | 0 |
+| `no-mixed-requires` | deprecated | AST | ported | 23 of 23 | 0 |
+| `no-mixed-spaces-and-tabs` | deprecated | comments | ported | 61 of 61 | 0 |
+| `no-multi-spaces` | deprecated | comments, tokens | ported | 130 of 130 | 0 |
+| `no-multiple-empty-lines` | deprecated | AST | ported | 46 of 46 | 0 |
+| `no-native-reassign` | deprecated | scope | ported | 18 of 18 | 0 |
+| `no-negated-in-lhs` | deprecated | AST | ported | 3 of 3 | 0 |
 | `no-new-object` | deprecated | scope | ported | 10 of 10 | 0 |
+| `no-new-require` | deprecated | AST | ported | 5 of 5 | 0 |
 | `no-new-symbol` | deprecated | scope | ported | 7 of 7 | 0 |
+| `no-path-concat` | deprecated | AST | ported | 8 of 8 | 0 |
+| `no-process-env` | deprecated | AST | ported | 7 of 7 | 0 |
+| `no-process-exit` | deprecated | AST | ported | 6 of 6 | 0 |
+| `no-restricted-modules` | deprecated | AST | ported | 44 of 44 | 0 |
 | `no-return-await` | deprecated | tokens | ported | 71 of 71 | 0 |
+| `no-spaced-func` | deprecated | tokens | ported | 28 of 28 | 0 |
+| `no-sync` | deprecated | AST | ported | 10 of 10 | 0 |
+| `no-tabs` | deprecated | AST | ported | 11 of 11 | 0 |
+| `no-trailing-spaces` | deprecated | comments | ported | 54 of 54 | 0 |
+| `no-whitespace-before-property` | deprecated | comments, tokens | ported | 192 of 192 | 0 |
+| `nonblock-statement-body-position` | deprecated | comments, tokens | ported | 48 of 48 | 0 |
+| `object-curly-newline` | deprecated | comments, tokens | ported | 136 of 136 | 8 |
+| `object-curly-spacing` | deprecated | tokens | ported | 176 of 176 | 2 |
+| `object-property-newline` | deprecated | tokens | ported | 75 of 75 | 0 |
+| `one-var-declaration-per-line` | deprecated | tokens | ported | 38 of 38 | 0 |
+| `operator-linebreak` | deprecated | comments, tokens | ported | 104 of 104 | 0 |
+| `padded-blocks` | deprecated | comments, tokens | ported | 133 of 133 | 0 |
+| `padding-line-between-statements` | deprecated | comments, tokens | ported | 624 of 624 | 0 |
+| `prefer-reflect` | deprecated | AST | ported | 49 of 49 | 0 |
+| `quote-props` | deprecated | AST | ported | 104 of 104 | 0 |
+| `quotes` | deprecated | tokens | ported | 113 of 113 | 0 |
+| `rest-spread-spacing` | deprecated | tokens | ported | 82 of 82 | 0 |
+| `semi` | deprecated | tokens | ported | 308 of 308 | 0 |
+| `semi-spacing` | deprecated | tokens | ported | 62 of 62 | 0 |
+| `semi-style` | deprecated | comments, tokens | ported | 81 of 81 | 0 |
+| `space-before-blocks` | deprecated | tokens | ported | 159 of 159 | 2 |
+| `space-before-function-paren` | deprecated | tokens | ported | 74 of 74 | 1 |
+| `space-in-parens` | deprecated | tokens | ported | 139 of 139 | 0 |
+| `space-infix-ops` | deprecated | tokens | ported | 67 of 67 | 7 |
+| `space-unary-ops` | deprecated | tokens | ported | 112 of 112 | 0 |
+| `spaced-comment` | deprecated | comments | ported | 99 of 99 | 0 |
+| `switch-colon-spacing` | deprecated | comments, tokens | ported | 46 of 46 | 0 |
+| `template-curly-spacing` | deprecated | comments, tokens | ported | 57 of 57 | 0 |
+| `template-tag-spacing` | deprecated | comments, tokens | ported | 63 of 63 | 0 |
 | `wrap-iife` | deprecated | tokens | ported | 128 of 128 | 0 |
+| `wrap-regex` | deprecated | tokens | ported | 8 of 8 | 0 |
+| `yield-star-spacing` | deprecated | tokens | ported | 48 of 48 | 0 |
+
+Notes on the deprecated rules:
+
+- No upstream rule bugs were found in the 93 deprecated rules, so
+  `testdata/differences*.json` (documented differences from upstream,
+  which the table test loads) has no entries for them.
+- `no-extra-parens` case 721 is skipped as a parser difference: for
+  `function *a() {\n    yield\n    (b);\n}` skyfire parses `yield`, the
+  line break and `(b)` as a call whose callee is the yield expression.
+  espree ends the yield expression at the line break, inserts a semicolon
+  and parses `(b);` as an expression statement, whose parentheses the rule
+  reports.
+- Several rules keep upstream's results for options that leave values
+  undefined, since the results come from JavaScript arithmetic and not
+  from wrong code: `key-spacing` with a `multiLine.align` object without
+  `beforeColon` or `afterColon` (NaN widths, no alignment reports),
+  `indent-legacy` with a `VariableDeclarator` kind that is not configured
+  ("NaN spaces", an empty fix), `indent` with a per-kind `"off"` (NaN
+  repeated as 0), and `comma-spacing` and `yield-star-spacing` with an
+  object option that leaves out `before` or `after`.
+- `quote-props` does not run espree's tokenizer on the key's value; it
+  treats quotes as redundant when the value is exactly one ES5 identifier
+  name (BMP characters, `\uXXXX` escapes decoded) or a number whose
+  `String(+value)` equals the value, which are the cases where upstream's
+  single-token check succeeds.
+- `id-blacklist` is `id-denylist` as ESLint 7.5.0 left it: it checks only
+  `Identifier` nodes, does not check the key of a renamed destructuring
+  property (`a` in `({ a: b } = c)`), and reports a reference to an
+  undeclared global in a shorthand property of an object literal.

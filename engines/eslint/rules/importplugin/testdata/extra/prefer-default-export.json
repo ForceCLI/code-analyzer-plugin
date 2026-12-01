@@ -1,0 +1,151 @@
+{
+ "rule": "import/prefer-default-export",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "export const { a, b: [c] } = obj;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const a = 1; export { a as default };",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export * from \"./x\"; export const a = 1;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export const a = 1;",
+   "options": [
+    {
+     "target": "any"
+    }
+   ],
+   "sourceType": "module",
+   "jsx": true,
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/prefer-default-export",
+     "fatal": false,
+     "message": "Prefer default export to be present on every file that has export.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export const { ...rest } = obj;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/prefer-default-export",
+     "fatal": false,
+     "message": "Prefer default export on a file with single export.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export const [, b] = arr;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "const a = 1; export { a };",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/prefer-default-export",
+     "fatal": false,
+     "message": "Prefer default export on a file with single export.",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export const a = 1; export function b() {}",
+   "options": [
+    {
+     "target": "any"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/prefer-default-export",
+     "fatal": false,
+     "message": "Prefer default export to be present on every file that has export.",
+     "line": 1,
+     "column": 21,
+     "endLine": 1,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export class A {}",
+   "options": [
+    {
+     "target": "single"
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/prefer-default-export",
+     "fatal": false,
+     "message": "Prefer default export on a file with single export.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

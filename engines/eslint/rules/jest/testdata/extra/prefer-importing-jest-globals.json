@@ -1,0 +1,123 @@
+{
+ "rule": "jest/prefer-importing-jest-globals",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "expect(1).toBe(1);",
+   "options": [
+    {
+     "types": []
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "const x = 1, { test: t } = require('@jest/globals');\ntest('a', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-importing-jest-globals",
+     "fatal": false,
+     "message": "Import the following Jest functions from '@jest/globals': test",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 5,
+     "fix": {
+      "range": [
+       0,
+       52
+      ],
+      "text": "import { test } from '@jest/globals';"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const { 'describe': d, it = 1, ...rest } = require('@jest/globals');\ndescribe('a', () => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-importing-jest-globals",
+     "fatal": false,
+     "message": "Import the following Jest functions from '@jest/globals': describe",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 9,
+     "fix": {
+      "range": [
+       0,
+       68
+      ],
+      "text": "import { describe, describe: d, it } from '@jest/globals';"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { b, a } from '@jest/globals';\nimport c from 'c';\ndescribe('a', () => { it('b', () => {}); beforeEach(() => {}); });",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-importing-jest-globals",
+     "fatal": false,
+     "message": "Import the following Jest functions from '@jest/globals': describe, it, beforeEach",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 9,
+     "fix": {
+      "range": [
+       0,
+       37
+      ],
+      "text": "import { a, b, beforeEach, describe, it } from '@jest/globals';"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('a', () => { expect(1).toBe(1); });",
+   "options": [
+    {
+     "types": [
+      "expect"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-importing-jest-globals",
+     "fatal": false,
+     "message": "Import the following Jest functions from '@jest/globals': expect",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": {
+      "range": [
+       0,
+       0
+      ],
+      "text": "import { expect } from '@jest/globals';\n"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,386 @@
+{
+ "rule": "jest/no-large-snapshots",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "expect(something)",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "expect(something).toBe(1)",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "expect(something).toMatchInlineSnapshot",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "expect(something).toMatchInlineSnapshot()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "expect(something).toMatchInlineSnapshot(`\nline\nline\n`);",
+   "options": [],
+   "parser": "babel",
+   "filename": "mock.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "expect(something).toThrowErrorMatchingInlineSnapshot(`\nline\nline\n`);",
+   "options": [],
+   "parser": "babel",
+   "filename": "mock.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "expect(something).toMatchInlineSnapshot(`\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\n`);",
+   "options": [
+    {
+     "maxSize": 19,
+     "inlineMaxSize": 21
+    }
+   ],
+   "parser": "babel",
+   "filename": "mock.jsx",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "expect(something).toMatchInlineSnapshot(`\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\n`);",
+   "options": [
+    {
+     "maxSize": 61
+    }
+   ],
+   "parser": "babel",
+   "filename": "mock.jsx",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "expect(\n  functionUnderTest(\n    arg1,\n    arg2,\n    arg3\n  )\n).toMatchInlineSnapshot(`\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\n`);",
+   "options": [
+    {
+     "maxSize": 61
+    }
+   ],
+   "parser": "babel",
+   "filename": "mock.jsx",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "exports[`a big component 1`] = `\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\n`;",
+   "options": [],
+   "parser": "babel",
+   "filename": "/mock-component.jsx.snap",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "exports[`a big component 1`] = `\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\n`;",
+   "options": [
+    {
+     "allowedSnapshots": {
+      "/mock-component.jsx.snap": [
+       "a big component 1"
+      ]
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "/mock-component.jsx.snap",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "exports[`a big component 1`] = `\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\n`;",
+   "options": [
+    {
+     "maxSize": 21,
+     "inlineMaxSize": 19
+    }
+   ],
+   "parser": "babel",
+   "filename": "/mock-component.jsx.snap",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "expect(something).toMatchInlineSnapshot(`\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\n`);",
+   "options": [],
+   "parser": "babel",
+   "filename": "mock.js",
+   "messages": [
+    {
+     "ruleId": "jest/no-large-snapshots",
+     "fatal": false,
+     "message": "Expected Jest snapshot to be smaller than 50 lines but was 51 lines long",
+     "line": 1,
+     "column": 41,
+     "endLine": 52,
+     "endColumn": 2,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "expect(something).toThrowErrorMatchingInlineSnapshot(`\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\n`);",
+   "options": [],
+   "parser": "babel",
+   "filename": "mock.js",
+   "messages": [
+    {
+     "ruleId": "jest/no-large-snapshots",
+     "fatal": false,
+     "message": "Expected Jest snapshot to be smaller than 50 lines but was 51 lines long",
+     "line": 1,
+     "column": 54,
+     "endLine": 52,
+     "endColumn": 2,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "expect(something).toThrowErrorMatchingInlineSnapshot(`\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\n`);",
+   "options": [
+    {
+     "maxSize": 51,
+     "inlineMaxSize": 50
+    }
+   ],
+   "parser": "babel",
+   "filename": "mock.js",
+   "messages": [
+    {
+     "ruleId": "jest/no-large-snapshots",
+     "fatal": false,
+     "message": "Expected Jest snapshot to be smaller than 50 lines but was 51 lines long",
+     "line": 1,
+     "column": 54,
+     "endLine": 52,
+     "endColumn": 2,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "expect(something).toMatchInlineSnapshot(`\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\n`);",
+   "options": [],
+   "parser": "babel",
+   "filename": "mock.jsx",
+   "messages": [
+    {
+     "ruleId": "jest/no-large-snapshots",
+     "fatal": false,
+     "message": "Expected Jest snapshot to be smaller than 50 lines but was 51 lines long",
+     "line": 1,
+     "column": 41,
+     "endLine": 52,
+     "endColumn": 2,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "exports[`a big component 1`] = `\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\n`;",
+   "options": [],
+   "parser": "babel",
+   "filename": "/mock-component.jsx.snap",
+   "messages": [
+    {
+     "ruleId": "jest/no-large-snapshots",
+     "fatal": false,
+     "message": "Expected Jest snapshot to be smaller than 50 lines but was 52 lines long",
+     "line": 1,
+     "column": 1,
+     "endLine": 53,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "exports[`a big component 1`] = `\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\n`;",
+   "options": [
+    {
+     "maxSize": 70
+    }
+   ],
+   "parser": "babel",
+   "filename": "/mock-component.jsx.snap",
+   "messages": [
+    {
+     "ruleId": "jest/no-large-snapshots",
+     "fatal": false,
+     "message": "Expected Jest snapshot to be smaller than 70 lines but was 100 lines long",
+     "line": 1,
+     "column": 1,
+     "endLine": 101,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "exports[`a big component 1`] = `\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\n`;",
+   "options": [
+    {
+     "maxSize": 70,
+     "inlineMaxSize": 101
+    }
+   ],
+   "parser": "babel",
+   "filename": "/mock-component.jsx.snap",
+   "messages": [
+    {
+     "ruleId": "jest/no-large-snapshots",
+     "fatal": false,
+     "message": "Expected Jest snapshot to be smaller than 70 lines but was 100 lines long",
+     "line": 1,
+     "column": 1,
+     "endLine": 101,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "exports[`a big component 1`] = `\n`;",
+   "options": [
+    {
+     "maxSize": 0
+    }
+   ],
+   "parser": "babel",
+   "filename": "/mock-component.jsx.snap",
+   "messages": [
+    {
+     "ruleId": "jest/no-large-snapshots",
+     "fatal": false,
+     "message": "Expected to not encounter a Jest snapshot but one was found that is 1 lines long",
+     "line": 1,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "exports[`a big component 1`] = `\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\n`;",
+   "options": [
+    {
+     "allowedSnapshots": {
+      "/another-mock-component.jsx.snap": [
+       {}
+      ]
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "/mock-component.jsx.snap",
+   "messages": [
+    {
+     "ruleId": "jest/no-large-snapshots",
+     "fatal": false,
+     "message": "Expected Jest snapshot to be smaller than 50 lines but was 58 lines long",
+     "line": 1,
+     "column": 1,
+     "endLine": 59,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "exports[`a big component w/ text`] = `\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\n`;\n\nexports[`a big component 2`] = `\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\n`;",
+   "options": [
+    {
+     "allowedSnapshots": {
+      "/mock-component.jsx.snap": [
+       {}
+      ]
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "/mock-component.jsx.snap",
+   "messages": [
+    {
+     "ruleId": "jest/no-large-snapshots",
+     "fatal": false,
+     "message": "Expected Jest snapshot to be smaller than 50 lines but was 58 lines long",
+     "line": 1,
+     "column": 1,
+     "endLine": 59,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "exports[`a big component w/ text`] = `\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\n`;\n\nexports[`a big component 2`] = `\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\n`;",
+   "options": [
+    {
+     "allowedSnapshots": {
+      "/mock-component.jsx.snap": [
+       "a big component 2"
+      ]
+     }
+    }
+   ],
+   "parser": "babel",
+   "filename": "/mock-component.jsx.snap",
+   "messages": [
+    {
+     "ruleId": "jest/no-large-snapshots",
+     "fatal": false,
+     "message": "Expected Jest snapshot to be smaller than 50 lines but was 58 lines long",
+     "line": 1,
+     "column": 1,
+     "endLine": 59,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

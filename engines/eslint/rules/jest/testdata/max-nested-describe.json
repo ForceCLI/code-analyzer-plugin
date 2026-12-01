@@ -1,0 +1,215 @@
+{
+ "rule": "jest/max-nested-describe",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "describe('foo', function() {\n  describe('bar', function () {\n    describe('baz', function () {\n      describe('qux', function () {\n        describe('qux', function () {\n          it('should get something', () => {\n            expect(getSomething()).toBe('Something');\n          });\n        })\n      })\n    })\n  })\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('foo', function() {\n  describe('bar', function () {\n    describe('baz', function () {\n      describe('qux', function () {\n        describe('qux', function () {\n          it('should get something', () => {\n            expect(getSomething()).toBe('Something');\n          });\n        });\n\n        fdescribe('qux', () => {\n          it('something', async () => {\n            expect('something').toBe('something');\n          });\n        });\n      })\n    })\n  })\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('foo', () => {\n  describe('bar', () => {\n    it('hello', async () => {\n      expect('hello').toBe('hello');\n    });\n  });\n});\n\nxdescribe('foo', function() {\n  describe('bar', function() {\n    it('something', async () => {\n      expect('something').toBe('something');\n    });\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('foo', () => {\n  describe.only('bar', () => {\n    describe.skip('baz', () => {\n      it('something', async () => {\n        expect('something').toBe('something');\n      });\n    });\n  });\n});",
+   "options": [
+    {
+     "max": 3
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('something', async () => {\n  expect('something').toBe('something');\n});",
+   "options": [
+    {
+     "max": 0
+    }
+   ],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('foo', () => {\n  describe.each(['hello', 'world'])(\"%s\", (a) => {});\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('foo', () => {\n  describe.each`\n  foo  | bar\n  1 | 2\n  `('$foo $bar', ({ foo, bar }) => {});\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "describe('foo', function() {\n  describe('bar', function () {\n    describe('baz', function () {\n      describe('qux', function () {\n        describe('quxx', function () {\n          describe('over limit', function () {\n            it('should get something', () => {\n              expect(getSomething()).toBe('Something');\n            });\n          });\n        });\n      });\n    });\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/max-nested-describe",
+     "fatal": false,
+     "message": "Too many nested describe calls (6) - maximum allowed is 5",
+     "line": 6,
+     "column": 11,
+     "endLine": 10,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('foo', () => {\n  describe('bar', () => {\n    describe('baz', () => {\n      describe('baz1', () => {\n        describe('baz2', () => {\n          describe('baz3', () => {\n            it('should get something', () => {\n              expect(getSomething()).toBe('Something');\n            });\n          });\n\n          describe('baz4', () => {\n            it('should get something', () => {\n              expect(getSomething()).toBe('Something');\n            });\n          });\n        });\n      });\n    });\n\n    describe('qux', function () {\n      it('should get something', () => {\n        expect(getSomething()).toBe('Something');\n      });\n    });\n  })\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/max-nested-describe",
+     "fatal": false,
+     "message": "Too many nested describe calls (6) - maximum allowed is 5",
+     "line": 6,
+     "column": 11,
+     "endLine": 10,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/max-nested-describe",
+     "fatal": false,
+     "message": "Too many nested describe calls (6) - maximum allowed is 5",
+     "line": 12,
+     "column": 11,
+     "endLine": 16,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "fdescribe('foo', () => {\n  describe.only('bar', () => {\n    describe.skip('baz', () => {\n      it('should get something', () => {\n        expect(getSomething()).toBe('Something');\n      });\n    });\n\n    describe('baz', () => {\n      it('should get something', () => {\n        expect(getSomething()).toBe('Something');\n      });\n    });\n  });\n});\n\nxdescribe('qux', () => {\n  it('should get something', () => {\n    expect(getSomething()).toBe('Something');\n  });\n});",
+   "options": [
+    {
+     "max": 2
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/max-nested-describe",
+     "fatal": false,
+     "message": "Too many nested describe calls (3) - maximum allowed is 2",
+     "line": 3,
+     "column": 5,
+     "endLine": 7,
+     "endColumn": 7,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/max-nested-describe",
+     "fatal": false,
+     "message": "Too many nested describe calls (3) - maximum allowed is 2",
+     "line": 9,
+     "column": 5,
+     "endLine": 13,
+     "endColumn": 7,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('qux', () => {\n  it('should get something', () => {\n    expect(getSomething()).toBe('Something');\n  });\n});",
+   "options": [
+    {
+     "max": 0
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/max-nested-describe",
+     "fatal": false,
+     "message": "Too many nested describe calls (1) - maximum allowed is 0",
+     "line": 1,
+     "column": 1,
+     "endLine": 5,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('foo', () => {\n  describe.each(['hello', 'world'])(\"%s\", (a) => {});\n});",
+   "options": [
+    {
+     "max": 1
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/max-nested-describe",
+     "fatal": false,
+     "message": "Too many nested describe calls (2) - maximum allowed is 1",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 53,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('foo', () => {\n  describe.each`\n  foo  | bar\n  1 | 2\n  `('$foo $bar', ({ foo, bar }) => {});\n});",
+   "options": [
+    {
+     "max": 1
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/max-nested-describe",
+     "fatal": false,
+     "message": "Too many nested describe calls (2) - maximum allowed is 1",
+     "line": 2,
+     "column": 3,
+     "endLine": 5,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

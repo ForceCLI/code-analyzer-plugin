@@ -1,0 +1,95 @@
+{
+ "rule": "import/unambiguous",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "function x() {}",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import x from \"y\";",
+   "options": [],
+   "sourceType": "module",
+   "jsx": true,
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export {};",
+   "options": [],
+   "sourceType": "module",
+   "jsx": true,
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "function x() {}",
+   "options": [],
+   "sourceType": "module",
+   "jsx": true,
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/unambiguous",
+     "fatal": false,
+     "message": "This module could be parsed as a valid script.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "",
+   "options": [],
+   "sourceType": "module",
+   "jsx": true,
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/unambiguous",
+     "fatal": false,
+     "message": "This module could be parsed as a valid script.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 1,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const a = import(\"x\");",
+   "options": [],
+   "sourceType": "module",
+   "jsx": true,
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/unambiguous",
+     "fatal": false,
+     "message": "This module could be parsed as a valid script.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

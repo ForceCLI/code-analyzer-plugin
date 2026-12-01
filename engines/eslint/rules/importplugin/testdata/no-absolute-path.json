@@ -1,0 +1,512 @@
+{
+ "rule": "import/no-absolute-path",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import _ from \"lodash\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import find from \"lodash.find\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import foo from \"./foo\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import foo from \"../foo\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import foo from \"foo\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import foo from \"./\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import foo from \"@scope/foo\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var _ = require(\"lodash\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var find = require(\"lodash.find\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = require(\"./foo\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = require(\"../foo\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = require(\"foo\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = require(\"./\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = require(\"@scope/foo\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import events from \"events\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import path from \"path\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var events = require(\"events\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var path = require(\"path\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import path from \"path\";import events from \"events\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import path from \"path\"",
+   "options": [
+    {
+     "amd": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require([\"/some/path\"], function (f) { /* ... */ })",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "define([\"/some/path\"], function (f) { /* ... */ })",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require([\"./some/path\"], function (f) { /* ... */ })",
+   "options": [
+    {
+     "amd": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "define([\"./some/path\"], function (f) { /* ... */ })",
+   "options": [
+    {
+     "amd": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import f from \"/foo\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "/foo/bar/index.js",
+   "messages": [
+    {
+     "ruleId": "import/no-absolute-path",
+     "fatal": false,
+     "message": "Do not import modules using an absolute path",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": {
+      "range": [
+       14,
+       20
+      ],
+      "text": "\"..\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import f from \"/foo/bar/baz.js\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "/foo/bar/index.js",
+   "messages": [
+    {
+     "ruleId": "import/no-absolute-path",
+     "fatal": false,
+     "message": "Do not import modules using an absolute path",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": {
+      "range": [
+       14,
+       31
+      ],
+      "text": "\"./baz.js\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import f from \"/foo/path\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "/foo/bar/index.js",
+   "messages": [
+    {
+     "ruleId": "import/no-absolute-path",
+     "fatal": false,
+     "message": "Do not import modules using an absolute path",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": {
+      "range": [
+       14,
+       25
+      ],
+      "text": "\"../path\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import f from \"/some/path\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "/foo/bar/index.js",
+   "messages": [
+    {
+     "ruleId": "import/no-absolute-path",
+     "fatal": false,
+     "message": "Do not import modules using an absolute path",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": {
+      "range": [
+       14,
+       26
+      ],
+      "text": "\"../../some/path\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import f from \"/some/path\"",
+   "options": [
+    {
+     "amd": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "/foo/bar/index.js",
+   "messages": [
+    {
+     "ruleId": "import/no-absolute-path",
+     "fatal": false,
+     "message": "Do not import modules using an absolute path",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": {
+      "range": [
+       14,
+       26
+      ],
+      "text": "\"../../some/path\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var f = require(\"/foo\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "/foo/bar/index.js",
+   "messages": [
+    {
+     "ruleId": "import/no-absolute-path",
+     "fatal": false,
+     "message": "Do not import modules using an absolute path",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": {
+      "range": [
+       16,
+       22
+      ],
+      "text": "\"..\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var f = require(\"/foo/path\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "/foo/bar/index.js",
+   "messages": [
+    {
+     "ruleId": "import/no-absolute-path",
+     "fatal": false,
+     "message": "Do not import modules using an absolute path",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       16,
+       27
+      ],
+      "text": "\"../path\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var f = require(\"/some/path\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "/foo/bar/index.js",
+   "messages": [
+    {
+     "ruleId": "import/no-absolute-path",
+     "fatal": false,
+     "message": "Do not import modules using an absolute path",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       16,
+       28
+      ],
+      "text": "\"../../some/path\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var f = require(\"/some/path\")",
+   "options": [
+    {
+     "amd": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "/foo/bar/index.js",
+   "messages": [
+    {
+     "ruleId": "import/no-absolute-path",
+     "fatal": false,
+     "message": "Do not import modules using an absolute path",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       16,
+       28
+      ],
+      "text": "\"../../some/path\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require([\"/some/path\"], function (f) { /* ... */ })",
+   "options": [
+    {
+     "amd": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "/foo/bar/index.js",
+   "messages": [
+    {
+     "ruleId": "import/no-absolute-path",
+     "fatal": false,
+     "message": "Do not import modules using an absolute path",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       9,
+       21
+      ],
+      "text": "\"../../some/path\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "define([\"/some/path\"], function (f) { /* ... */ })",
+   "options": [
+    {
+     "amd": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "/foo/bar/index.js",
+   "messages": [
+    {
+     "ruleId": "import/no-absolute-path",
+     "fatal": false,
+     "message": "Do not import modules using an absolute path",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": {
+      "range": [
+       8,
+       20
+      ],
+      "text": "\"../../some/path\""
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

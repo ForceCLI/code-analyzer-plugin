@@ -1,0 +1,395 @@
+{
+ "rule": "jest/no-duplicate-hooks",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "describe(\"foo\", () => {\n  beforeEach(() => {})\n  test(\"bar\", () => {\n    someFn();\n  })\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "beforeEach(() => {})\ntest(\"bar\", () => {\n  someFn();\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe(\"foo\", () => {\n  beforeAll(() => {}),\n  beforeEach(() => {})\n  afterEach(() => {})\n  afterAll(() => {})\n\n  test(\"bar\", () => {\n    someFn();\n  })\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "describe(\"foo\", () => {\n  beforeEach(() => {}),\n  beforeEach(() => {}),\n  test(\"bar\", () => {\n    someFn();\n  })\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-duplicate-hooks",
+     "fatal": false,
+     "message": "Duplicate beforeEach in describe block",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe.skip(\"foo\", () => {\n  beforeEach(() => {}),\n  beforeAll(() => {}),\n  beforeAll(() => {}),\n  test(\"bar\", () => {\n    someFn();\n  })\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-duplicate-hooks",
+     "fatal": false,
+     "message": "Duplicate beforeAll in describe block",
+     "line": 4,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe.skip(\"foo\", () => {\n  afterEach(() => {}),\n  afterEach(() => {}),\n  test(\"bar\", () => {\n    someFn();\n  })\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-duplicate-hooks",
+     "fatal": false,
+     "message": "Duplicate afterEach in describe block",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { afterEach } from '@jest/globals';\n\ndescribe.skip(\"foo\", () => {\n  afterEach(() => {}),\n  afterEach(() => {}),\n  test(\"bar\", () => {\n    someFn();\n  })\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-duplicate-hooks",
+     "fatal": false,
+     "message": "Duplicate afterEach in describe block",
+     "line": 5,
+     "column": 3,
+     "endLine": 5,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { afterEach, afterEach as somethingElse } from '@jest/globals';\n\ndescribe.skip(\"foo\", () => {\n  afterEach(() => {}),\n  somethingElse(() => {}),\n  test(\"bar\", () => {\n    someFn();\n  })\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-duplicate-hooks",
+     "fatal": false,
+     "message": "Duplicate afterEach in describe block",
+     "line": 5,
+     "column": 3,
+     "endLine": 5,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe.skip(\"foo\", () => {\n  afterAll(() => {}),\n  afterAll(() => {}),\n  test(\"bar\", () => {\n    someFn();\n  })\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-duplicate-hooks",
+     "fatal": false,
+     "message": "Duplicate afterAll in describe block",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "afterAll(() => {}),\nafterAll(() => {}),\ntest(\"bar\", () => {\n  someFn();\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-duplicate-hooks",
+     "fatal": false,
+     "message": "Duplicate afterAll in describe block",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe(\"foo\", () => {\n  beforeEach(() => {}),\n  beforeEach(() => {}),\n  beforeEach(() => {}),\n  test(\"bar\", () => {\n    someFn();\n  })\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-duplicate-hooks",
+     "fatal": false,
+     "message": "Duplicate beforeEach in describe block",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-duplicate-hooks",
+     "fatal": false,
+     "message": "Duplicate beforeEach in describe block",
+     "line": 4,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe.skip(\"foo\", () => {\n  afterAll(() => {}),\n  afterAll(() => {}),\n  beforeAll(() => {}),\n  beforeAll(() => {}),\n  test(\"bar\", () => {\n    someFn();\n  })\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-duplicate-hooks",
+     "fatal": false,
+     "message": "Duplicate afterAll in describe block",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-duplicate-hooks",
+     "fatal": false,
+     "message": "Duplicate beforeAll in describe block",
+     "line": 5,
+     "column": 3,
+     "endLine": 5,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "describe.skip(\"foo\", () => {\n  beforeEach(() => {}),\n  beforeAll(() => {}),\n  test(\"bar\", () => {\n    someFn();\n  })\n})\ndescribe(\"foo\", () => {\n  beforeEach(() => {}),\n  beforeAll(() => {}),\n  test(\"bar\", () => {\n    someFn();\n  })\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "describe.skip(\"foo\", () => {\n  beforeEach(() => {}),\n  beforeAll(() => {}),\n  test(\"bar\", () => {\n    someFn();\n  })\n})\ndescribe(\"foo\", () => {\n  beforeEach(() => {}),\n  beforeEach(() => {}),\n  beforeAll(() => {}),\n  test(\"bar\", () => {\n    someFn();\n  })\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-duplicate-hooks",
+     "fatal": false,
+     "message": "Duplicate beforeEach in describe block",
+     "line": 10,
+     "column": 3,
+     "endLine": 10,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "describe(\"foo\", () => {\n  beforeEach(() => {}),\n  test(\"bar\", () => {\n    someFn();\n  })\n  describe(\"inner_foo\", () => {\n    beforeEach(() => {})\n    test(\"inner bar\", () => {\n      someFn();\n    })\n  })\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "describe(\"foo\", () => {\n  beforeAll(() => {}),\n  test(\"bar\", () => {\n    someFn();\n  })\n  describe(\"inner_foo\", () => {\n    beforeEach(() => {})\n    beforeEach(() => {})\n    test(\"inner bar\", () => {\n      someFn();\n    })\n  })\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-duplicate-hooks",
+     "fatal": false,
+     "message": "Duplicate beforeEach in describe block",
+     "line": 8,
+     "column": 5,
+     "endLine": 8,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "describe.each(['hello'])('%s', () => {\n  beforeEach(() => {});\n\n  it('is fine', () => {});\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('something', () => {\n  describe.each(['hello'])('%s', () => {\n    beforeEach(() => {});\n\n    it('is fine', () => {});\n  });\n\n  describe.each(['world'])('%s', () => {\n    beforeEach(() => {});\n\n    it('is fine', () => {});\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe.each``('%s', () => {\n  beforeEach(() => {});\n\n  it('is fine', () => {});\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('something', () => {\n  describe.each``('%s', () => {\n    beforeEach(() => {});\n\n    it('is fine', () => {});\n  });\n\n  describe.each``('%s', () => {\n    beforeEach(() => {});\n\n    it('is fine', () => {});\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "describe.each(['hello'])('%s', () => {\n  beforeEach(() => {});\n  beforeEach(() => {});\n\n  it('is not fine', () => {});\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-duplicate-hooks",
+     "fatal": false,
+     "message": "Duplicate beforeEach in describe block",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('something', () => {\n  describe.each(['hello'])('%s', () => {\n    beforeEach(() => {});\n\n    it('is fine', () => {});\n  });\n\n  describe.each(['world'])('%s', () => {\n    beforeEach(() => {});\n    beforeEach(() => {});\n\n    it('is not fine', () => {});\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-duplicate-hooks",
+     "fatal": false,
+     "message": "Duplicate beforeEach in describe block",
+     "line": 10,
+     "column": 5,
+     "endLine": 10,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('something', () => {\n  describe.each(['hello'])('%s', () => {\n    beforeEach(() => {});\n\n    it('is fine', () => {});\n  });\n\n  describe.each(['world'])('%s', () => {\n    describe('some more', () => {\n      beforeEach(() => {});\n      beforeEach(() => {});\n\n      it('is not fine', () => {});\n    });\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-duplicate-hooks",
+     "fatal": false,
+     "message": "Duplicate beforeEach in describe block",
+     "line": 11,
+     "column": 7,
+     "endLine": 11,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe.each``('%s', () => {\n  beforeEach(() => {});\n  beforeEach(() => {});\n\n  it('is fine', () => {});\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-duplicate-hooks",
+     "fatal": false,
+     "message": "Duplicate beforeEach in describe block",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('something', () => {\n  describe.each``('%s', () => {\n    beforeEach(() => {});\n\n    it('is fine', () => {});\n  });\n\n  describe.each``('%s', () => {\n    beforeEach(() => {});\n    beforeEach(() => {});\n\n    it('is not fine', () => {});\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-duplicate-hooks",
+     "fatal": false,
+     "message": "Duplicate beforeEach in describe block",
+     "line": 10,
+     "column": 5,
+     "endLine": 10,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

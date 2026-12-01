@@ -1,0 +1,414 @@
+{
+ "rule": "css/no-invalid-at-rules",
+ "skipped": 10,
+ "cases": [
+  {
+   "valid": true,
+   "code": "@import url('styles.css');",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "@font-face { font-family: 'MyFont'; src: url('myfont.woff2') format('woff2'); }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "@keyframes slidein { from { transform: translateX(0%); } to { transform: translateX(100%); } }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "@supports (display: grid) { .grid-container { display: grid; } }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "@namespace url(http://www.w3.org/1999/xhtml);",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "@media screen and (max-width: 600px) { body { font-size: 12px; } }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "@foobar { }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-at-rules",
+     "fatal": false,
+     "message": "Unknown at-rule '@foobar' found.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "@charse \"test\";",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-at-rules",
+     "fatal": false,
+     "message": "Unknown at-rule '@charse' found.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "@foobaz { }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-at-rules",
+     "fatal": false,
+     "message": "Unknown at-rule '@foobaz' found.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "@unknownrule { } @anotherunknown { }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-at-rules",
+     "fatal": false,
+     "message": "Unknown at-rule '@unknownrule' found.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "css/no-invalid-at-rules",
+     "fatal": false,
+     "message": "Unknown at-rule '@anotherunknown' found.",
+     "line": 1,
+     "column": 18,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "@property foo {  }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-at-rules",
+     "fatal": false,
+     "message": "Invalid prelude 'foo' found for at-rule '@property'. Expected '<custom-property-name>'.",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "@property --foo { baz: red; }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-at-rules",
+     "fatal": false,
+     "message": "Unknown descriptor 'baz' found for at-rule '@property'.",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "@property --foo { syntax: red; }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-at-rules",
+     "fatal": false,
+     "message": "Invalid value 'red' for descriptor 'syntax' found for at-rule '@property'. Expected <string>.",
+     "line": 1,
+     "column": 27,
+     "endLine": 1,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "@supports { a {} }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-at-rules",
+     "fatal": false,
+     "message": "At-rule '@supports' should contain a prelude.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 10,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "@font-face foo { }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-at-rules",
+     "fatal": false,
+     "message": "At-rule '@font-face' should not contain a prelude.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "name": "a valid media query list",
+   "code": "@media screen and (min-width: 600px), print { a { color: red; } }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "name": "a valid container query",
+   "code": "@container sidebar (min-width: 400px) { a { color: red; } }",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "name": "a valid layer list",
+   "code": "@layer a, b.c;",
+   "options": [],
+   "parser": "css",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "name": "raw: an invalid media query whose nodes CSSTree builds",
+   "code": "@media dark (&:is(.dark *)) { a { color: red; } }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-at-rules",
+     "fatal": false,
+     "message": "Invalid prelude 'dark (&:is(.dark *))' found for at-rule '@media'. Expected '<media-query-list>'.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "raw: an invalid media query with a space after a colon",
+   "code": "@media (min-width: 600px) and foo bar { a { color: red; } }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-at-rules",
+     "fatal": false,
+     "message": "Invalid prelude '(min-width:600px) and foo bar' found for at-rule '@media'. Expected '<media-query-list>'.",
+     "line": 1,
+     "column": 31,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "an invalid media query CSSTree leaves raw",
+   "code": "@media \"foo\" { a { color: red; } }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-at-rules",
+     "fatal": false,
+     "message": "Invalid prelude '\"foo\"' found for at-rule '@media'. Expected '<media-query-list>'.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 13,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "an invalid layer prelude",
+   "code": "@layer a b;",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-at-rules",
+     "fatal": false,
+     "message": "Invalid prelude 'a b' found for at-rule '@layer'. Expected '[ <layer-name># | <layer-name>? ]'.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "an at-rule with a vendor prefix",
+   "code": "@-webkit-keyframes 1x { from { color: red; } }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-at-rules",
+     "fatal": false,
+     "message": "Invalid prelude '1x' found for at-rule '@-webkit-keyframes'. Expected '<keyframes-name>'.",
+     "line": 1,
+     "column": 20,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "a descriptor with a vendor prefix",
+   "code": "@font-face { -webkit-font-display: foo; }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-at-rules",
+     "fatal": false,
+     "message": "Invalid value 'foo' for descriptor '-webkit-font-display' found for at-rule '@font-face'. Expected auto | block | swap | fallback | optional.",
+     "line": 1,
+     "column": 36,
+     "endLine": 1,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "a page without a prelude",
+   "code": "@page { margin: foo; }",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-at-rules",
+     "fatal": false,
+     "message": "Unknown descriptor 'margin' found for at-rule '@page'.",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "a value on a later line",
+   "code": "@font-face {\n  font-display:\n    foo bar;\n}",
+   "options": [],
+   "parser": "css",
+   "messages": [
+    {
+     "ruleId": "css/no-invalid-at-rules",
+     "fatal": false,
+     "message": "Invalid value 'foo bar' for descriptor 'font-display' found for at-rule '@font-face'. Expected auto | block | swap | fallback | optional.",
+     "line": 3,
+     "column": 5,
+     "endLine": 3,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

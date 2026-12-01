@@ -1,0 +1,70 @@
+{
+ "rule": "@lwc/lwc/ssr-no-host-mutation-in-connected-callback",
+ "skipped": 9,
+ "cases": [
+  {
+   "valid": true,
+   "code": "\n                import { LightningElement } from 'lwc';\n                export default class Cmp extends LightningElement {\n                    @api fromOutside;\n                    get theClassMyChildNeeds() {\n                        return `my-child-needs-${this.fromOutside}`;\n                    }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import { LightningElement } from 'lwc';\n                export default class Cmp extends LightningElement {\n                    @api fromOutside;\n                    get customAttributes() {\n                        return { class: `my-child-${this.fromOutside}` };\n                    }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import { LightningElement } from 'lwc';\n                export default class Cmp extends LightningElement {\n                    connectedCallback() {\n                        if(!import.meta.env.SSR){\n                            this.setAttribute('class', `my-child-${this.fromOutside}`);\n                        }\n                    }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\n                import { LightningElement } from 'lwc';\n                export default class Cmp extends LightningElement {\n                    connectedCallback() {\n                        this.setAttribute('class', `my-child-${this.fromOutside}`);\n                    }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-host-mutation-in-connected-callback",
+     "fatal": false,
+     "message": "Mutations to the host element in connectedCallback are not allowed.",
+     "line": 5,
+     "column": 25,
+     "endLine": 5,
+     "endColumn": 84,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                import { LightningElement } from 'lwc';\n                export default class Cmp extends LightningElement {\n                    connectedCallback() {\n                        this.classList.add(`my-child-needs-${this.fromOutside}`);\n                    }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-host-mutation-in-connected-callback",
+     "fatal": false,
+     "message": "Mutations to the host element in connectedCallback are not allowed.",
+     "line": 5,
+     "column": 25,
+     "endLine": 5,
+     "endColumn": 82,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

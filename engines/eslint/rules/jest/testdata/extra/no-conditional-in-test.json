@@ -1,0 +1,66 @@
+{
+ "rule": "jest/no-conditional-in-test",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "test('a', () => { const x = a?.b; });",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "test('a', () => { const x = a?.b; const y = c?.(); });",
+   "options": [
+    {
+     "allowOptionalChaining": false
+    }
+   ],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 1,
+     "column": 29,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 1,
+     "column": 45,
+     "endLine": 1,
+     "endColumn": 50,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it.each([1])('a', (x) => { x ?? 1; });",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-conditional-in-test",
+     "fatal": false,
+     "message": "Avoid having conditionals in tests",
+     "line": 1,
+     "column": 28,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

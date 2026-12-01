@@ -1,0 +1,157 @@
+{
+ "rule": "import/no-named-export",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "export default function bar() {};",
+   "options": [],
+   "sourceType": "module",
+   "jsx": true,
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const foo = 1; export { foo as default }",
+   "options": [],
+   "sourceType": "module",
+   "jsx": true,
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export { default } from './bar';",
+   "options": [],
+   "sourceType": "module",
+   "jsx": true,
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export const foo = 'foo';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "export const foo = 'foo'; export function bar() {};",
+   "options": [],
+   "sourceType": "module",
+   "jsx": true,
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-named-export",
+     "fatal": false,
+     "message": "Named exports are not allowed.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-named-export",
+     "fatal": false,
+     "message": "Named exports are not allowed.",
+     "line": 1,
+     "column": 27,
+     "endLine": 1,
+     "endColumn": 51,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export * from './foo';",
+   "options": [],
+   "sourceType": "module",
+   "jsx": true,
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-named-export",
+     "fatal": false,
+     "message": "Named exports are not allowed.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export * as ns from './foo';",
+   "options": [],
+   "sourceType": "module",
+   "jsx": true,
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-named-export",
+     "fatal": false,
+     "message": "Named exports are not allowed.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const foo = 1; export { foo as default, foo as bar };",
+   "options": [],
+   "sourceType": "module",
+   "jsx": true,
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-named-export",
+     "fatal": false,
+     "message": "Named exports are not allowed.",
+     "line": 1,
+     "column": 16,
+     "endLine": 1,
+     "endColumn": 54,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export { 'default' as default, x as 'y' } from './foo';",
+   "options": [],
+   "sourceType": "module",
+   "jsx": true,
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-named-export",
+     "fatal": false,
+     "message": "Named exports are not allowed.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 56,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+{
+ "rule": "jest/prefer-equality-matcher",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "expect(a == b).toBe(true);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "expect(a === b).toBe(1);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "expect().toBe(true);",
+   "options": [],
+   "parser": "babel",
+   "error": "Cannot read properties of undefined (reading 'type')",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "expect(a !== b)['not'].toEqual(false);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-equality-matcher",
+     "fatal": false,
+     "message": "Prefer using one of the equality matchers instead",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Use `toBe`",
+       "fix": {
+        "range": [
+         7,
+         36
+        ],
+        "text": "a).not.toBe(b"
+       }
+      },
+      {
+       "desc": "Use `toEqual`",
+       "fix": {
+        "range": [
+         7,
+         36
+        ],
+        "text": "a).not.toEqual(b"
+       }
+      },
+      {
+       "desc": "Use `toStrictEqual`",
+       "fix": {
+        "range": [
+         7,
+         36
+        ],
+        "text": "a).not.toStrictEqual(b"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "expect(a === b).resolves.toStrictEqual(true);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-equality-matcher",
+     "fatal": false,
+     "message": "Prefer using one of the equality matchers instead",
+     "line": 1,
+     "column": 26,
+     "endLine": 1,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Use `toBe`",
+       "fix": {
+        "range": [
+         7,
+         43
+        ],
+        "text": "a).resolves.toBe(b"
+       }
+      },
+      {
+       "desc": "Use `toEqual`",
+       "fix": {
+        "range": [
+         7,
+         43
+        ],
+        "text": "a).resolves.toEqual(b"
+       }
+      },
+      {
+       "desc": "Use `toStrictEqual`",
+       "fix": {
+        "range": [
+         7,
+         43
+        ],
+        "text": "a).resolves.toStrictEqual(b"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

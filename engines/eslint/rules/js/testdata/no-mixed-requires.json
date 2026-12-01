@@ -1,0 +1,456 @@
+{
+ "rule": "no-mixed-requires",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "var a, b = 42, c = doStuff()",
+   "options": [
+    false
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var a = require(42), b = require(), c = require('y'), d = require(doStuff())",
+   "options": [
+    false
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var fs = require('fs'), foo = require('foo')",
+   "options": [
+    false
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var exec = require('child_process').exec, foo = require('foo')",
+   "options": [
+    false
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var fs = require('fs'), foo = require('./foo')",
+   "options": [
+    false
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = require('foo'), foo2 = require('./foo')",
+   "options": [
+    false
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var emitter = require('events').EventEmitter, fs = require('fs')",
+   "options": [
+    false
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = require(42), bar = require(getName())",
+   "options": [
+    false
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = require(42), bar = require(getName())",
+   "options": [
+    true
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var fs = require('fs'), foo = require('./foo')",
+   "options": [
+    {
+     "grouping": false
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = require('foo'), bar = require(getName())",
+   "options": [
+    false
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var a;",
+   "options": [
+    true
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var async = require('async'), debug = require('diagnostics')('my-module')",
+   "options": [
+    {
+     "allowCall": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "var fs = require('fs'), foo = 42",
+   "options": [
+    false
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-mixed-requires",
+     "fatal": false,
+     "message": "Do not mix 'require' and other declarations.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var fs = require('fs'), foo",
+   "options": [
+    false
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-mixed-requires",
+     "fatal": false,
+     "message": "Do not mix 'require' and other declarations.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var a = require(42), b = require(), c = require('y'), d = require(doStuff())",
+   "options": [
+    true
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-mixed-requires",
+     "fatal": false,
+     "message": "Do not mix core, module, file and computed requires.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 77,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var fs = require('fs'), foo = require('foo')",
+   "options": [
+    true
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-mixed-requires",
+     "fatal": false,
+     "message": "Do not mix core, module, file and computed requires.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var fs = require('fs'), foo = require('foo')",
+   "options": [
+    {
+     "grouping": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-mixed-requires",
+     "fatal": false,
+     "message": "Do not mix core, module, file and computed requires.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var exec = require('child_process').exec, foo = require('foo')",
+   "options": [
+    true
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-mixed-requires",
+     "fatal": false,
+     "message": "Do not mix core, module, file and computed requires.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 63,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var fs = require('fs'), foo = require('./foo')",
+   "options": [
+    true
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-mixed-requires",
+     "fatal": false,
+     "message": "Do not mix core, module, file and computed requires.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 47,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = require('foo'), foo2 = require('./foo')",
+   "options": [
+    true
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-mixed-requires",
+     "fatal": false,
+     "message": "Do not mix core, module, file and computed requires.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 50,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = require('foo'), bar = require(getName())",
+   "options": [
+    true
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-mixed-requires",
+     "fatal": false,
+     "message": "Do not mix core, module, file and computed requires.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 51,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var async = require('async'), debug = require('diagnostics').someFun('my-module')",
+   "options": [
+    {
+     "allowCall": true
+    }
+   ],
+   "ecmaVersion": "latest",
+   "sourceType": "module",
+   "jsx": false,
+   "globalReturn": false,
+   "impliedStrict": false,
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "no-mixed-requires",
+     "fatal": false,
+     "message": "Do not mix 'require' and other declarations.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 82,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

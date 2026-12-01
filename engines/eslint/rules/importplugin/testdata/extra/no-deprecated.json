@@ -1,0 +1,449 @@
+{
+ "rule": "import/no-deprecated",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import { hidden, wrongCase, plain } from './port-cases/g2/dep/tags';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { 'noDescription' as nd } from './port-cases/g2/dep/tags';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export { noDescription } from './port-cases/g2/dep/tags';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { tomBlock } from './port-cases/g2/dep/tags';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { y } from './port-cases/g2/dep/module-without-tag';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as ns from './port-cases/g2/dep/ns'; ns['inner']; ns.inner.hidden; ns.missing.y;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { noDescription } from './port-cases/g2/dep/tags';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/docstyle": [
+     "tomdoc"
+    ]
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { noDescription } from './port-cases/g2/dep/tags';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/docstyle": [
+     "other",
+     "jsdoc"
+    ]
+   },
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { noDescription, twoComments, lineAfter, declaratorDoc, Dashed, emptyReturns, applied } from './port-cases/g2/dep/tags';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated: second comment",
+     "line": 1,
+     "column": 25,
+     "endLine": 1,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated: before a line comment",
+     "line": 1,
+     "column": 38,
+     "endLine": 1,
+     "endColumn": 47,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated: of the declarator",
+     "line": 1,
+     "column": 49,
+     "endLine": 1,
+     "endColumn": 62,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated: with a dash",
+     "line": 1,
+     "column": 64,
+     "endLine": 1,
+     "endColumn": 70,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated: after an empty returns tag",
+     "line": 1,
+     "column": 72,
+     "endLine": 1,
+     "endColumn": 84,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated: after a type application",
+     "line": 1,
+     "column": 86,
+     "endLine": 1,
+     "endColumn": 93,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import def from './port-cases/g2/dep/tags'; def(); const o = { def };",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated: the default function",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated: the default function",
+     "line": 1,
+     "column": 45,
+     "endLine": 1,
+     "endColumn": 48,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated: the default function",
+     "line": 1,
+     "column": 64,
+     "endLine": 1,
+     "endColumn": 67,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated: the default function",
+     "line": 1,
+     "column": 64,
+     "endLine": 1,
+     "endColumn": 67,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { noDescription } from './port-cases/g2/dep/tags'; noDescription(); function f(noDescription) { noDescription(); } ({ noDescription: 1 });",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated.",
+     "line": 1,
+     "column": 59,
+     "endLine": 1,
+     "endColumn": 72,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated.",
+     "line": 1,
+     "column": 126,
+     "endLine": 1,
+     "endColumn": 139,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import * as ns from './port-cases/g2/dep/ns'; ns.inner.noDescription(); ns.noDescription(); ns.inner.twoComments.x;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated.",
+     "line": 1,
+     "column": 56,
+     "endLine": 1,
+     "endColumn": 69,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated.",
+     "line": 1,
+     "column": 76,
+     "endLine": 1,
+     "endColumn": 89,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated: second comment",
+     "line": 1,
+     "column": 102,
+     "endLine": 1,
+     "endColumn": 113,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { inner } from './port-cases/g2/dep/ns'; inner.lineAfter; inner.plain;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated: before a line comment",
+     "line": 1,
+     "column": 55,
+     "endLine": 1,
+     "endColumn": 64,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { x } from './port-cases/g2/dep/module-no-description';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 63,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { y } from './port-cases/g2/dep/module-no-description'; import d from './deprecated-file';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 63,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated: this module is the worst.",
+     "line": 1,
+     "column": 64,
+     "endLine": 1,
+     "endColumn": 98,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { tomBlock, noDescription } from './port-cases/g2/dep/tags';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/docstyle": [
+     "tomdoc"
+    ]
+   },
+   "messages": [
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated: a TomDoc block comment.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { noDescription } from './port-cases/g2/dep/tags';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/docstyle": [
+     "jsdoc",
+     "other"
+    ]
+   },
+   "messages": [
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { noDescription } from './port-cases/g2/dep/tags';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/docstyle": "jsdoc"
+   },
+   "error": "docstyle.forEach is not a function",
+   "messages": []
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "rule": "jest/prefer-importing-jest-globals",
+ "skipped": 0,
+ "skippedReasons": {},
+ "cases": [
+  {
+   "valid": false,
+   "code": "import describe from '@jest/globals';\ndescribe(\"suite\", () => {\n  test(\"foo\");\n  expect(true).toBeDefined();\n})",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "jest/prefer-importing-jest-globals",
+     "fatal": false,
+     "message": "Import the following Jest functions from '@jest/globals': test, expect",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 7,
+     "fix": {
+      "range": [
+       0,
+       37
+      ],
+      "text": "import { describe, expect, test } from '@jest/globals';"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const {describe} = require('@jest/globals');\ndescribe(\"suite\", () => {\n  test(\"foo\");\n  expect(true).toBeDefined();\n})",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "script",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "script"
+   },
+   "messages": [
+    {
+     "ruleId": "jest/prefer-importing-jest-globals",
+     "fatal": false,
+     "message": "Import the following Jest functions from '@jest/globals': test, expect",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 7,
+     "fix": {
+      "range": [
+       0,
+       44
+      ],
+      "text": "import { describe, expect, test } from '@jest/globals';"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

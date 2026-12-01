@@ -1,0 +1,268 @@
+{
+ "rule": "@lwc/lwc/no-leaky-event-listeners",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "window.addEventListener('x', ...handlers);",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "window['addEventListener']('x', () => {});",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "window.addEventListener('x', h['bind'](this));",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "window.addEventListener('x', h.bind);",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function f(window) { window.addEventListener('x', () => {}); }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "globalThis.addEventListener('x', () => {});",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "this.template.addEventListener('x', () => {});",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "window.addEventListener(() => {});",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const addEventListener = f; addEventListener('x', () => {});",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "window?.addEventListener('x', () => {});",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-leaky-event-listeners",
+     "fatal": false,
+     "message": "Event listener will leak. Make sure to keep a reference to the handler to remove it subsequently.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "window.addEventListener?.('x', function () {});",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-leaky-event-listeners",
+     "fatal": false,
+     "message": "Event listener will leak. Make sure to keep a reference to the handler to remove it subsequently.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 47,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "document.querySelector('a').addEventListener('x', h.bind(this));",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-leaky-event-listeners",
+     "fatal": false,
+     "message": "Event listener will leak. Make sure to keep a reference to the handler to remove it subsequently.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 64,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "addEventListener('x', () => {}, true); removeEventListener('x', function () {});",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-leaky-event-listeners",
+     "fatal": false,
+     "message": "Event listener will leak. Make sure to keep a reference to the handler to remove it subsequently.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/no-leaky-event-listeners",
+     "fatal": false,
+     "message": "Event listener will leak. The passed handler is different than the registered one.",
+     "line": 1,
+     "column": 40,
+     "endLine": 1,
+     "endColumn": 80,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "(window).addEventListener('x', async () => {});",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-leaky-event-listeners",
+     "fatal": false,
+     "message": "Event listener will leak. Make sure to keep a reference to the handler to remove it subsequently.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 47,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "window.document.body.removeEventListener('x', () => {});",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-leaky-event-listeners",
+     "fatal": false,
+     "message": "Event listener will leak. The passed handler is different than the registered one.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 56,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "window.foo().bar[0].addEventListener('x', () => {});",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-leaky-event-listeners",
+     "fatal": false,
+     "message": "Event listener will leak. Make sure to keep a reference to the handler to remove it subsequently.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 52,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A { m() { document.addEventListener('x', this.h.bind(this)); } f = () => window.addEventListener('y', () => {}); }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/no-leaky-event-listeners",
+     "fatal": false,
+     "message": "Event listener will leak. Make sure to keep a reference to the handler to remove it subsequently.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 66,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/no-leaky-event-listeners",
+     "fatal": false,
+     "message": "Event listener will leak. Make sure to keep a reference to the handler to remove it subsequently.",
+     "line": 1,
+     "column": 80,
+     "endLine": 1,
+     "endColumn": 118,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "window.addEventListener('x', h.bind?.(this));",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  }
+ ]
+}

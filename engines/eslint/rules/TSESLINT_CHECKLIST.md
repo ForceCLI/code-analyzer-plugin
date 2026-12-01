@@ -85,6 +85,35 @@ packages of code analyzer 5.16.0 and its TypeScript parser options.
 - [x] prefer-literal-enum-member
 - [x] unified-signatures
 
+## Deprecated rules (9)
+
+Rules no base configuration names; they run when a configuration file or
+a directive comment turns them on, or when RunRules selects them. Their
+cases are recorded by the same script from the tests at tag v8.68.0, and
+the cases written for the port from `tseslint/testdata/cases/extra-cases.js`.
+
+- [x] no-empty-interface (15 of 15; plus 6 cases written for the port)
+- [x] no-loop-func (68 of 68; plus 4 cases written for the port). Unlike
+      ESLint's rule, it treats type references as safe and repeats a
+      variable's name in its message for each unsafe reference.
+- [x] no-loss-of-precision (10 of 10; runs ESLint's rule)
+- [x] no-restricted-imports (64 of 64; plus 12 cases written for the
+      port). It runs ESLint's rule; for the gitignore patterns of a group
+      with allowTypeImports it asks ESLint's rule's matcher (the port of
+      the ignore package in `rules/js`).
+- [x] no-type-alias (240 of 240; plus 4 cases written for the port)
+- [x] no-var-requires (27 of 27; plus 6 cases written for the port)
+- [x] prefer-ts-expect-error (20 of 20; plus 6 cases written for the port)
+- [x] sort-type-constituents (62 of 62; plus 16 cases written for the
+      port). Intl.Collator("en", {numeric: true, sensitivity: "base"}) is
+      golang.org/x/text/collate's English collation with the Numeric and
+      Loose options; the cases written for the port compare it with ICU
+      on case, accents, digits, punctuation, CJK and emoji.
+- [x] typedef (99 of 99; plus 4 cases written for the port)
+
+605 recorded cases and 58 cases written for the port, all of which pass;
+none skipped, no upstream bugs or errors found.
+
 ## Results
 
 - Recorded cases: 5031, all of which pass, none skipped; 1 case of

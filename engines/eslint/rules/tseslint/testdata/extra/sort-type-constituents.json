@@ -1,0 +1,521 @@
+{
+ "rule": "@typescript-eslint/sort-type-constituents",
+ "skipped": 0,
+ "skippedReasons": {},
+ "cases": [
+  {
+   "valid": true,
+   "code": "type T = 'a' | 'A' | 'b';",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/sort-type-constituents",
+     "fatal": false,
+     "message": "Union type T constituents must be sorted.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": {
+      "range": [
+       9,
+       24
+      ],
+      "text": "'A' | 'a' | 'b'"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "type T = 'A' | 'a' | 'b';",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "type T = 'a9' | 'a10' | 'a100';",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "type T = T2 | T10;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "type T = 'a10' | 'a9';",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/sort-type-constituents",
+     "fatal": false,
+     "message": "Union type T constituents must be sorted.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       9,
+       21
+      ],
+      "text": "'a9' | 'a10'"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "type T = 'b' | 'A' | 'a';",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/sort-type-constituents",
+     "fatal": false,
+     "message": "Union type T constituents must be sorted.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": {
+      "range": [
+       9,
+       24
+      ],
+      "text": "'A' | 'a' | 'b'"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "type T = 'é' | 'e' | 'f' | 'E';",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/sort-type-constituents",
+     "fatal": false,
+     "message": "Union type T constituents must be sorted.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       9,
+       30
+      ],
+      "text": "'E' | 'e' | 'é' | 'f'"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "type T = 'a-b' | 'a_b' | 'ab' | 'a b' | 'a.b' | 'a$b';",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/sort-type-constituents",
+     "fatal": false,
+     "message": "Union type T constituents must be sorted.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 54,
+     "fix": {
+      "range": [
+       9,
+       53
+      ],
+      "text": "'a b' | 'a_b' | 'a-b' | 'a.b' | 'a$b' | 'ab'"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "type T = _a | $a | a | A;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/sort-type-constituents",
+     "fatal": false,
+     "message": "Union type T constituents must be sorted.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": {
+      "range": [
+       9,
+       24
+      ],
+      "text": "_a | $a | A | a"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "type T = 'ä' | 'z' | 'a';",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/sort-type-constituents",
+     "fatal": false,
+     "message": "Union type T constituents must be sorted.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": {
+      "range": [
+       9,
+       24
+      ],
+      "text": "'a' | 'ä' | 'z'"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "type T = '😀' | 'a' | '中' | 'Z';",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/sort-type-constituents",
+     "fatal": false,
+     "message": "Union type T constituents must be sorted.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": {
+      "range": [
+       9,
+       31
+      ],
+      "text": "'😀' | 'a' | 'Z' | '中'"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "type T = 'x2' | 'x02' | 'x1';",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/sort-type-constituents",
+     "fatal": false,
+     "message": "Union type T constituents must be sorted.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       9,
+       28
+      ],
+      "text": "'x1' | 'x02' | 'x2'"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "type T = B | C | A;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/sort-type-constituents",
+     "fatal": false,
+     "message": "Union type T constituents must be sorted.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": {
+      "range": [
+       9,
+       18
+      ],
+      "text": "A | B | C"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "type T = 'b' | 'A' | 'a';",
+   "options": [
+    {
+     "caseSensitive": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/sort-type-constituents",
+     "fatal": false,
+     "message": "Union type T constituents must be sorted.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": {
+      "range": [
+       9,
+       24
+      ],
+      "text": "'A' | 'a' | 'b'"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "type T = (B | C) & A & (D & E);",
+   "options": [
+    {
+     "checkUnions": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/sort-type-constituents",
+     "fatal": false,
+     "message": "Intersection type T constituents must be sorted.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       9,
+       30
+      ],
+      "text": "A & D & E & (B | C)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "let x: B | A = null!;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/sort-type-constituents",
+     "fatal": false,
+     "message": "Union type constituents must be sorted.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 13,
+     "fix": {
+      "range": [
+       7,
+       12
+      ],
+      "text": "A | B"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

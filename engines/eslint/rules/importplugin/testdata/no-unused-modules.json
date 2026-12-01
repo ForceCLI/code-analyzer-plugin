@@ -1,0 +1,2338 @@
+{
+ "rule": "import/no-unused-modules",
+ "skipped": 43,
+ "cases": [
+  {
+   "valid": true,
+   "code": "export default function noOptions() {}",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export default () => 1",
+   "options": [
+    {
+     "missingExports": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export const a = 1",
+   "options": [
+    {
+     "missingExports": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const a = 1; export { a }",
+   "options": [
+    {
+     "missingExports": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function a() { return true }; export { a }",
+   "options": [
+    {
+     "missingExports": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const a = 1; const b = 2; export { a, b }",
+   "options": [
+    {
+     "missingExports": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const a = 1; export default a",
+   "options": [
+    {
+     "missingExports": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export class Foo {}",
+   "options": [
+    {
+     "missingExports": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export const [foobar] = [];",
+   "options": [
+    {
+     "missingExports": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export const [foobar] = foobarFactory();",
+   "options": [
+    {
+     "missingExports": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        export default function NewComponent () {\n          return 'I am new component'\n        }\n      ",
+   "options": [
+    {
+     "missingExports": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "const a = 1",
+   "options": [
+    {
+     "missingExports": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "No exports found",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "/* const a = 1 */",
+   "options": [
+    {
+     "missingExports": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "No exports found",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "\n        export const [o0, o2] = createLoadingAndErrorSelectors(\n          AUTH_USER\n        );\n      ",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-o.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\n        import eslint from 'eslint'\n        import fileA from './file-a'\n        import { b } from './file-b'\n        import { c1, c2 } from './file-c'\n        import { d } from './file-d'\n        import { e } from './file-e'\n        import { e2 } from './file-e'\n        import { h2 } from './file-h'\n        import * as l from './file-l'\n        export * from './file-n'\n        export { default, o0, o3 } from './file-o'\n        export { p } from './file-p'\n        import s from './file-s'\n      ",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-0.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'default' not used within other modules",
+     "line": 12,
+     "column": 18,
+     "endLine": 12,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'o0' not used within other modules",
+     "line": 12,
+     "column": 27,
+     "endLine": 12,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'o3' not used within other modules",
+     "line": 12,
+     "column": 31,
+     "endLine": 12,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'p' not used within other modules",
+     "line": 13,
+     "column": 18,
+     "endLine": 13,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const n0 = 'n0'; const n1 = 42; export { n0, n1 }; export default () => {}",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-n.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'default' not used within other modules",
+     "line": 1,
+     "column": 52,
+     "endLine": 1,
+     "endColumn": 75,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export default () => 13",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-f.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'default' not used within other modules",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export const g = 2",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-g.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'g' not used within other modules",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const h1 = 3; function h2() { return 3 }; const h3 = true; export { h1, h2, h3 }",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-h.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'h1' not used within other modules",
+     "line": 1,
+     "column": 69,
+     "endLine": 1,
+     "endColumn": 71,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const i1 = 3; function i2() { return 3 }; export { i1, i2 }",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-i.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'i1' not used within other modules",
+     "line": 1,
+     "column": 52,
+     "endLine": 1,
+     "endColumn": 54,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'i2' not used within other modules",
+     "line": 1,
+     "column": 56,
+     "endLine": 1,
+     "endColumn": 58,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export function j() { return 4 }",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-j.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'j' not used within other modules",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export class q { q0() {} }",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-q.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'q' not used within other modules",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const k0 = 5; export { k0 as k }",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-k.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'k' not used within other modules",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "export { default } from './file-o'",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-s.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "export { k } from '<testdata>/tests/files/no-unused-modules/file-k.js'",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-j.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'k' not used within other modules",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "const k0 = 5; export { k0 as k }",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-k.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export default () => 14",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-ignored-a.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export const b = 2",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-ignored-b.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const c1 = 3; function c2() { return 3 }; export { c1, c2 }",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-ignored-c.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export function d() { return 4 }",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-ignored-d.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const f = 5; export { f as e }",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-ignored-e.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const l0 = 5; const l = 10; export { l0 as l1, l }; export default () => {}",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-ignored-l.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { f } from '<testdata>/tests/files/no-unused-modules/file-f.js'",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-0.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "export default () => 15",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-f.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'default' not used within other modules",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "import f from '<testdata>/tests/files/no-unused-modules/file-f.js'",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-0.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export default () => 16",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-f.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import g from '<testdata>/tests/files/no-unused-modules/file-g.js';import {h} from '<testdata>/tests/files/no-unused-modules/file-gg.js'",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-0.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "export const g = 2",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-g.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'g' not used within other modules",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "import { g } from '<testdata>/tests/files/no-unused-modules/file-g.js'; import eslint from 'eslint'",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-0.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export const g = 2",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-g.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { c } from '<testdata>/tests/files/no-unused-modules/file-b.js'",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-0.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "export const b = 2",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-b.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'b' not used within other modules",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "import { g as g1 } from '<testdata>/tests/files/no-unused-modules/file-g.js'; import eslint from 'eslint'",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-0.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export const g = 2",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-g.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { g1 as g } from '<testdata>/tests/files/no-unused-modules/file-g.js'",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-0.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "export const g = 2",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-g.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'g' not used within other modules",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "import { a1, a2 } from '<testdata>/tests/files/no-unused-modules/file-a.js'",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-0.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "export default () => 17",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-a.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'default' not used within other modules",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const m0 = 5; const m = 10; export { m0 as m1, m }; export default () => {}",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-m.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'm1' not used within other modules",
+     "line": 1,
+     "column": 38,
+     "endLine": 1,
+     "endColumn": 46,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'm' not used within other modules",
+     "line": 1,
+     "column": 48,
+     "endLine": 1,
+     "endColumn": 49,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'default' not used within other modules",
+     "line": 1,
+     "column": 53,
+     "endLine": 1,
+     "endColumn": 76,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "import * as m from '<testdata>/tests/files/no-unused-modules/file-m.js'; import unknown from 'unknown-module'",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-0.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const m0 = 5; const m = 10; export { m0 as m1, m }; export default () => {}",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-m.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "/* import * as m from '<testdata>/tests/files/no-unused-modules/file-m.js' */",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-0.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "const m0 = 5; const m = 10; export { m0 as m1, m }; export default () => {}",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-m.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'm1' not used within other modules",
+     "line": 1,
+     "column": 38,
+     "endLine": 1,
+     "endColumn": 46,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'm' not used within other modules",
+     "line": 1,
+     "column": 48,
+     "endLine": 1,
+     "endColumn": 49,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'default' not used within other modules",
+     "line": 1,
+     "column": 53,
+     "endLine": 1,
+     "endColumn": 76,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "export * from '<testdata>/tests/files/no-unused-modules/file-m.js';",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-0.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "const m0 = 5; const m = 10; export { m0 as m1, m }; export default () => {}",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-m.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'default' not used within other modules",
+     "line": 1,
+     "column": 53,
+     "endLine": 1,
+     "endColumn": 76,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export { m1, m} from '<testdata>/tests/files/no-unused-modules/file-m.js';",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-0.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'm1' not used within other modules",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'm' not used within other modules",
+     "line": 1,
+     "column": 14,
+     "endLine": 1,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const m0 = 5; const m = 10; export { m0 as m1, m }; export default () => {}",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-m.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'default' not used within other modules",
+     "line": 1,
+     "column": 53,
+     "endLine": 1,
+     "endColumn": 76,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export { default, m1 } from '<testdata>/tests/files/no-unused-modules/file-m.js';",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-0.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'default' not used within other modules",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'm1' not used within other modules",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const m0 = 5; const m = 10; export { m0 as m1, m }; export default () => {}",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-m.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'm' not used within other modules",
+     "line": 1,
+     "column": 48,
+     "endLine": 1,
+     "endColumn": 49,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "export const a = 5;export const b = 't1'",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/import-export-1.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export { default as Component } from \"./Component\"",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/renameDefault/components.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export default function Component() {}",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/renameDefault/Component.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export { default as ComponentA } from \"./ComponentA\";export { default as ComponentB } from \"./ComponentB\";",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/renameDefault-2/components.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export default function ComponentA() {};",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/renameDefault-2/ComponentA.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as m from '<testdata>/tests/files/no-unused-modules/file-m.js'",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-added-0.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const m0 = 5; const m = 10; export { m0 as m1, m }; export default () => {}",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-m.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "export default () => {2}",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-added-0.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'default' not used within other modules",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "import def from '<testdata>/tests/files/no-unused-modules/file-added-0.js'",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-0.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export default () => {}",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-added-0.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export * from '<testdata>/tests/files/no-unused-modules/file-added-0.js'",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-0.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export * from 'external-compiled-library'",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-r.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "export const z = 'z';export default () => {}",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-added-0.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'default' not used within other modules",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "export const a = 2",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-added-0.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "export { a } from '<testdata>/tests/files/no-unused-modules/file-added-0.js'",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-0.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'a' not used within other modules",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export const z = 'z';export default () => {}",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-added-0.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'z' not used within other modules",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'default' not used within other modules",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "export * from '<testdata>/tests/files/no-unused-modules/file-added-1.js'",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-0.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "export const z = 'z';export default () => {}",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-added-1.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'default' not used within other modules",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "import added from '<testdata>/tests/files/no-unused-modules/file-added-2.js'",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-added-1.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export default () => {}",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-added-2.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { added } from '<testdata>/tests/files/no-unused-modules/file-added-3.js'",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-added-1.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export const added = () => {}",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-added-3.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { destructured } from '<testdata>/tests/files/no-unused-modules/file-destructured-1.js'",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-destructured-2.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export const { destructured } = {};",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-destructured-1.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "export const { destructured2 } = {};",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-destructured-1.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'destructured2' not used within other modules",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "import * as added from '<testdata>/tests/files/no-unused-modules/file-added-4.js.js'",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-added-1.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export const added = () => {}; export default () => {}",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-added-4.js.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export const test = true",
+   "options": [
+    {
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ],
+     "missingExports": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/file-ignored-a.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export const jsxFoo = 'foo'; export const jsxBar = 'bar'",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/jsx/named.jsx",
+   "error": "The \"path\" argument must be of type string. Received undefined",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export const bin = \"bin\"",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/bin.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export const binObject = \"binObject\"",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/binObject/index.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export const browser = \"browser\"",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/browser.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export const browserObject = \"browserObject\"",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/browserObject/index.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export const main = \"main\"",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/main/index.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "export const privatePkg = \"privatePkg\"",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/privatePkg/index.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'privatePkg' not used within other modules",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "export * from '<testdata>/tests/files/no-unused-modules/bin.js'",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/main/index.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { \"foo\" as foo } from \"./arbitrary-module-namespace-identifier-name-a\"",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/arbitrary-module-namespace-identifier-name-b.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const foo = 333;\nexport { foo as \"foo\" }",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/arbitrary-module-namespace-identifier-name-a.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "const foo = 333\nexport { foo as \"foo\" }",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/arbitrary-module-namespace-identifier-name-c.js",
+   "messages": [
+    {
+     "ruleId": "import/no-unused-modules",
+     "fatal": false,
+     "message": "exported declaration 'foo' not used within other modules",
+     "line": 2,
+     "column": 10,
+     "endLine": 2,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "export const foo = 1;\n",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/prefix-child.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "﻿#!/usr/bin/env node\nimport {foo} from './prefix-child.js';\n",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/prefix-parent-bom.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export const foo = 1;\n",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/prefix-child.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "#!/usr/bin/env node\nimport {foo} from './prefix-child.js';\n",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/prefix-parent-hashbang.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export const foo = 1;\n",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/prefix-child.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "﻿#!/usr/bin/env node\nimport {foo} from './prefix-child.js';\n",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/prefix-parent-bomhashbang.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export const foo = 1;\n",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/prefix-child.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import {foo} from './prefix-child.js';\n",
+   "options": [
+    {
+     "unusedExports": true,
+     "src": [
+      "<testdata>/tests/files/no-unused-modules/**/*.js"
+     ],
+     "ignoreExports": [
+      "<testdata>/tests/files/no-unused-modules/*ignored*.js"
+     ]
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/no-unused-modules/prefix-parent.js",
+   "messages": []
+  }
+ ]
+}

@@ -1,0 +1,171 @@
+{
+ "rule": "import/no-named-as-default-member",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import bar from './bar'; bar['foo']; const { 'foo': x, ...rest } = bar;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import bar from './bar'; bar.default; bar.baz.foo; foo.bar; this.foo;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import foo from './port-cases/g2/nad/two-bindings'; foo.foo;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import foo from './port-cases/g2/nad/cjs'; foo.foo;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import bar from './bar'; bar[foo];",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-named-as-default-member",
+     "fatal": false,
+     "message": "Caution: `bar` also has a named export `foo`. Check if you meant to write `import {foo} from './bar'` instead.",
+     "line": 1,
+     "column": 26,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import bar from './bar'; const { [foo]: x } = bar;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-named-as-default-member",
+     "fatal": false,
+     "message": "Caution: `bar` also has a named export `foo`. Check if you meant to write `import {foo} from './bar'` instead.",
+     "line": 1,
+     "column": 35,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import a from './bar'; import b from './named-exports'; b.a; a.foo; b.b; const { d, foo } = b;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-named-as-default-member",
+     "fatal": false,
+     "message": "Caution: `b` also has a named export `a`. Check if you meant to write `import {a} from './named-exports'` instead.",
+     "line": 1,
+     "column": 57,
+     "endLine": 1,
+     "endColumn": 60,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-named-as-default-member",
+     "fatal": false,
+     "message": "Caution: `a` also has a named export `foo`. Check if you meant to write `import {foo} from './bar'` instead.",
+     "line": 1,
+     "column": 62,
+     "endLine": 1,
+     "endColumn": 67,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-named-as-default-member",
+     "fatal": false,
+     "message": "Caution: `b` also has a named export `b`. Check if you meant to write `import {b} from './named-exports'` instead.",
+     "line": 1,
+     "column": 69,
+     "endLine": 1,
+     "endColumn": 72,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-named-as-default-member",
+     "fatal": false,
+     "message": "Caution: `b` also has a named export `d`. Check if you meant to write `import {d} from './named-exports'` instead.",
+     "line": 1,
+     "column": 82,
+     "endLine": 1,
+     "endColumn": 83,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import bar from './malformed.js'; bar.foo;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-named-as-default-member",
+     "fatal": false,
+     "message": "Parse errors in imported module './malformed.js': Missing semicolon. (1:10) (1:10)",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import foo from './port-cases/g2/nad/local-and-reexport'; foo.foo;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-named-as-default-member",
+     "fatal": false,
+     "message": "Caution: `foo` also has a named export `foo`. Check if you meant to write `import {foo} from './port-cases/g2/nad/local-and-reexport'` instead.",
+     "line": 1,
+     "column": 59,
+     "endLine": 1,
+     "endColumn": 66,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

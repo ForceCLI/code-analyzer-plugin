@@ -1,0 +1,274 @@
+{
+ "rule": "import/no-relative-parent-imports",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import foo from \"./internal.js\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/index.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import foo from \"./app/index.js\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/index.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import foo from \"package\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/index.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require(\"./internal.js\")",
+   "options": [
+    {
+     "commonjs": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/index.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require(\"./app/index.js\")",
+   "options": [
+    {
+     "commonjs": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/index.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require(\"package\")",
+   "options": [
+    {
+     "commonjs": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/index.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import(\"./internal.js\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/index.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import(\"./app/index.js\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/index.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import(\".\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/index.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import(\"path\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/index.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import(\"package\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/index.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import(\"@scope/package\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/index.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import foo from \"../not-found\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/index.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require(\"../plugin.js\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/index.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import foo from \"../plugin.js\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/index.js",
+   "messages": [
+    {
+     "ruleId": "import/no-relative-parent-imports",
+     "fatal": false,
+     "message": "Relative imports from parent directories are not allowed. Please either pass what you're importing through at runtime (dependency injection), move `index.js` to same directory as `../plugin.js` or consider making `../plugin.js` a package.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require(\"../plugin.js\")",
+   "options": [
+    {
+     "commonjs": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/index.js",
+   "messages": [
+    {
+     "ruleId": "import/no-relative-parent-imports",
+     "fatal": false,
+     "message": "Relative imports from parent directories are not allowed. Please either pass what you're importing through at runtime (dependency injection), move `index.js` to same directory as `../plugin.js` or consider making `../plugin.js` a package.",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import(\"../plugin.js\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/index.js",
+   "messages": [
+    {
+     "ruleId": "import/no-relative-parent-imports",
+     "fatal": false,
+     "message": "Relative imports from parent directories are not allowed. Please either pass what you're importing through at runtime (dependency injection), move `index.js` to same directory as `../plugin.js` or consider making `../plugin.js` a package.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import foo from \"./../plugin.js\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/index.js",
+   "messages": [
+    {
+     "ruleId": "import/no-relative-parent-imports",
+     "fatal": false,
+     "message": "Relative imports from parent directories are not allowed. Please either pass what you're importing through at runtime (dependency injection), move `index.js` to same directory as `./../plugin.js` or consider making `./../plugin.js` a package.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import foo from \"../../api/service\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/index.js",
+   "messages": [
+    {
+     "ruleId": "import/no-relative-parent-imports",
+     "fatal": false,
+     "message": "Relative imports from parent directories are not allowed. Please either pass what you're importing through at runtime (dependency injection), move `index.js` to same directory as `../../api/service` or consider making `../../api/service` a package.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import(\"../../api/service\")",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/index.js",
+   "messages": [
+    {
+     "ruleId": "import/no-relative-parent-imports",
+     "fatal": false,
+     "message": "Relative imports from parent directories are not allowed. Please either pass what you're importing through at runtime (dependency injection), move `index.js` to same directory as `../../api/service` or consider making `../../api/service` a package.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export * from \"../plugin.js\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/internal-modules/plugins/plugin2/index.js",
+   "messages": [
+    {
+     "ruleId": "import/no-relative-parent-imports",
+     "fatal": false,
+     "message": "Relative imports from parent directories are not allowed. Please either pass what you're importing through at runtime (dependency injection), move `index.js` to same directory as `../plugin.js` or consider making `../plugin.js` a package.",
+     "line": 1,
+     "column": 15,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

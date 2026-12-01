@@ -1,0 +1,54 @@
+{
+ "rule": "jest/no-duplicate-hooks",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "beforeEach(() => {}); describe('a', () => { beforeEach(() => {}); });",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import { afterAll as after } from '@jest/globals'; after(() => {}); after(() => {}); describe('a', () => { after(() => {}); after(() => {}); }); after(() => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-duplicate-hooks",
+     "fatal": false,
+     "message": "Duplicate afterAll in describe block",
+     "line": 1,
+     "column": 69,
+     "endLine": 1,
+     "endColumn": 84,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-duplicate-hooks",
+     "fatal": false,
+     "message": "Duplicate afterAll in describe block",
+     "line": 1,
+     "column": 125,
+     "endLine": 1,
+     "endColumn": 140,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-duplicate-hooks",
+     "fatal": false,
+     "message": "Duplicate afterAll in describe block",
+     "line": 1,
+     "column": 146,
+     "endLine": 1,
+     "endColumn": 161,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "rule": "import/no-webpack-loader-syntax",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "define(['style!css!./a'], function (a) {})",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "export * from 'style!css!./a'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-webpack-loader-syntax",
+     "fatal": false,
+     "message": "Unexpected '!' in 'style!css!./a'. Do not use import syntax to configure webpack loaders.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import('style!./a')",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-webpack-loader-syntax",
+     "fatal": false,
+     "message": "Unexpected '!' in 'style!./a'. Do not use import syntax to configure webpack loaders.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

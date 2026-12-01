@@ -1,0 +1,169 @@
+{
+ "rule": "import/exports-last",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "// comment",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const foo = 'bar'\n        const bar = 'baz'\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const foo = 'bar'\n        export {foo}\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const foo = 'bar'\n        export default foo\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        export default foo\n        export const bar = true\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const foo = 'bar'\n        export default foo\n        export const bar = true\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const foo = 'bar'\n        export default function bar () {\n          const very = 'multiline'\n        }\n        export const baz = true\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const foo = 'bar'\n        export default foo\n        export const so = 'many'\n        export const exports = ':)'\n        export const i = 'cant'\n        export const even = 'count'\n        export const how = 'many'\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        export * from './foo'\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\n        export default 'bar'\n        const bar = true\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/exports-last",
+     "fatal": false,
+     "message": "Export statements should appear at the end of the file",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        export const foo = 'bar'\n        const bar = true\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/exports-last",
+     "fatal": false,
+     "message": "Export statements should appear at the end of the file",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        export * from './foo'\n        const bar = true\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/exports-last",
+     "fatal": false,
+     "message": "Export statements should appear at the end of the file",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        export default 'such foo many bar'\n        export const so = 'many'\n        const foo = 'bar'\n        export const exports = ':)'\n        export const i = 'cant'\n        export const even = 'count'\n        export const how = 'many'\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/exports-last",
+     "fatal": false,
+     "message": "Export statements should appear at the end of the file",
+     "line": 2,
+     "column": 9,
+     "endLine": 2,
+     "endColumn": 43,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/exports-last",
+     "fatal": false,
+     "message": "Export statements should appear at the end of the file",
+     "line": 3,
+     "column": 9,
+     "endLine": 3,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

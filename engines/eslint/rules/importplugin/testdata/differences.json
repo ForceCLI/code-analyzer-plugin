@@ -58,5 +58,341 @@
   "code": "export * from './b';\nexport const a = 1;\n",
   "difference": "export * cycle through the linted module: upstream exceeds the call stack (RangeError); the port counts the linted module as visited, so its own exports do not come back as conflicts",
   "messages": []
+ },
+ {
+  "file": "testdata/extra/order.json",
+  "code": "const { a, ...rest } = require('x');",
+  "difference": "named require with a rest element: upstream reads .key.type of the RestElement, which has no key, and throws; the port leaves the pattern out, as it does other patterns whose keys and values are not identifiers",
+  "messages": []
+ },
+ {
+  "file": "testdata/extra/order.json",
+  "code": "foo();\nbar();\nvar a = require('./a');\nx();\nx();\nx();\nx();\nx();\nx();\nx();\nvar fs = require('fs');",
+  "bug": true,
+  "difference": "canReorderItems sorts the indexes of the two statements with Array#sort without a comparator, which compares them as strings ([2, 10] sorts to [10, 2]); the slice between them is then empty and upstream offers a fix that moves the require across the calls between them; the port sorts the indexes as numbers and offers no fix, as upstream does when the indexes have the same number of digits",
+  "messages": [
+   {
+    "ruleId": "import/order",
+    "fatal": false,
+    "message": "`fs` import should occur before import of `./a`",
+    "line": 11,
+    "column": 10,
+    "endLine": 11,
+    "endColumn": 23,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "testdata/extra/order.json",
+  "code": "import b from 'b';\nimport a from 'p0';",
+  "bug": true,
+  "difference": "computeRank returns -1 for an import without a rank, which is also the rank the first of ten pathGroups positioned before a group of rank 0 gives (0 + -10/10); upstream then leaves the import out of the order check; the port keeps whether there is a rank apart from the rank",
+  "messages": [
+   {
+    "ruleId": "import/order",
+    "fatal": false,
+    "message": "`p0` import should occur before import of `b`",
+    "line": 2,
+    "column": 1,
+    "endLine": 2,
+    "endColumn": 20,
+    "fix": {
+     "range": [
+      0,
+      38
+     ],
+     "text": "import a from 'p0';\nimport b from 'b';\n"
+    },
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "testdata/extra/no-cycle.json",
+  "code": "import \"./es6/depth-one\"",
+  "bug": true,
+  "difference": "side effect import: upstream leaves out an import declaration when every specifier is a type import, and [].every gives true for a declaration without specifiers, so it never checks import './a', which its ExportMap counts as a value import; the port checks side effect imports",
+  "messages": [
+   {
+    "ruleId": "import/no-cycle",
+    "fatal": false,
+    "message": "Dependency cycle detected.",
+    "line": 1,
+    "column": 1,
+    "endLine": 1,
+    "endColumn": 25,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "testdata/extra/no-cycle.json",
+  "code": "import { foo } from \"./es6/depth-one\" // not on disk",
+  "difference": "a linted file that is not on disk: resolve gives null for it, upstream's map of components is null and it throws when it reads the component of the file; the port compares no components, as with disableScc",
+  "messages": []
+ },
+ {
+  "file": "testdata/extra/no-named-as-default.json",
+  "code": "import foo from './port-cases/g2/nad/two-bindings';",
+  "bug": true,
+  "difference": "named and default re-exports of different bindings of one module: upstream compares the local property of the two ExportMaps that the re-exports import, which ExportMap does not have (undefined === undefined), so that any two re-exports from one module count as the same binding; the port compares the local names of the re-exports",
+  "messages": [
+   {
+    "ruleId": "import/no-named-as-default",
+    "fatal": false,
+    "message": "Using exported name 'foo' as identifier for default import.",
+    "line": 1,
+    "column": 8,
+    "endLine": 1,
+    "endColumn": 11,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "testdata/extra/no-named-as-default.json",
+  "code": "import foo from './port-cases/g2/nad/cjs-reexport';",
+  "difference": "a named re-export from a CommonJS module: its ExportMap is null and upstream reads .path of null and throws; the port compares nothing and reports",
+  "messages": [
+   {
+    "ruleId": "import/no-named-as-default",
+    "fatal": false,
+    "message": "Using exported name 'foo' as identifier for default import.",
+    "line": 1,
+    "column": 8,
+    "endLine": 1,
+    "endColumn": 11,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "testdata/extra/no-named-as-default-member.json",
+  "code": "import bar from './bar'; bar[foo];",
+  "bug": true,
+  "difference": "computed member: upstream reads the name of the property node also for a computed property, so that bar[foo] counts as the property foo; the port leaves out computed properties, whose name is not known",
+  "messages": []
+ },
+ {
+  "file": "testdata/extra/no-named-as-default-member.json",
+  "code": "import bar from './bar'; const { [foo]: x } = bar;",
+  "bug": true,
+  "difference": "computed destructuring key: upstream reads the name of the key also for a computed key, so that { [foo]: x } counts as the property foo; the port leaves out computed keys, whose name is not known",
+  "messages": []
+ },
+ {
+  "file": "testdata/no-unused-modules.json",
+  "code": "export const jsxFoo = 'foo'; export const jsxBar = 'bar'",
+  "difference": "a file without a package.json in its folder or any parent folder (tests/jsx/named.jsx): upstream's fileIsInPkg calls path.dirname with the undefined path that readPkgUp gives and throws a TypeError; the port takes the file as not being an entry of a package, and the file, outside the src files, gets no report",
+  "messages": []
+ },
+ {
+  "file": "testdata/extra/no-unused-modules.json",
+  "code": "export const [x1, , x2] = [1, 2, 3];\nexport const [{ y1 }, ...y2] = [{}];\n",
+  "difference": "array patterns in exported declarations: upstream's forEachDeclarationIdentifier reads the name of each array element, which throws a TypeError for a hole and gives undefined for an element that is not an identifier (a nested pattern, a rest element); the port skips holes and takes the identifiers of nested patterns and rest elements, as it does for object patterns",
+  "messages": [
+   {
+    "ruleId": "import/no-unused-modules",
+    "fatal": false,
+    "message": "exported declaration 'x1' not used within other modules",
+    "line": 1,
+    "column": 1,
+    "endLine": 1,
+    "endColumn": 37,
+    "fix": null,
+    "suggestions": []
+   },
+   {
+    "ruleId": "import/no-unused-modules",
+    "fatal": false,
+    "message": "exported declaration 'x2' not used within other modules",
+    "line": 1,
+    "column": 1,
+    "endLine": 1,
+    "endColumn": 37,
+    "fix": null,
+    "suggestions": []
+   },
+   {
+    "ruleId": "import/no-unused-modules",
+    "fatal": false,
+    "message": "exported declaration 'y1' not used within other modules",
+    "line": 2,
+    "column": 1,
+    "endLine": 2,
+    "endColumn": 37,
+    "fix": null,
+    "suggestions": []
+   },
+   {
+    "ruleId": "import/no-unused-modules",
+    "fatal": false,
+    "message": "exported declaration 'y2' not used within other modules",
+    "line": 2,
+    "column": 1,
+    "endLine": 2,
+    "endColumn": 37,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "testdata/extra/dynamic-import-chunkname.json",
+  "code": "dynamicImport()",
+  "difference": "an import function called without arguments: upstream reads the comments before the missing argument and throws; the port checks the call as a dynamic import without comments",
+  "messages": [
+   {
+    "ruleId": "import/dynamic-import-chunkname",
+    "fatal": false,
+    "message": "dynamic imports require a leading comment with the webpack chunkname",
+    "line": 1,
+    "column": 1,
+    "endLine": 1,
+    "endColumn": 16,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "testdata/extra/no-empty-named-blocks.json",
+  "code": "import a from 'a';\nimport {} from 'mod';",
+  "bug": true,
+  "difference": "the second suggestion takes the first \"import\" and \"from\" tokens of the file, which belong to another declaration when this one is not the first, and gives a range whose end is before its start; the port takes the declaration's own tokens",
+  "messages": [
+   {
+    "ruleId": "import/no-empty-named-blocks",
+    "fatal": false,
+    "message": "Unexpected empty named import block",
+    "line": 2,
+    "column": 1,
+    "endLine": 2,
+    "endColumn": 22,
+    "fix": null,
+    "suggestions": [
+     {
+      "desc": "Remove unused import",
+      "fix": {
+       "range": [
+        19,
+        40
+       ],
+       "text": ""
+      }
+     },
+     {
+      "desc": "Remove empty import block",
+      "fix": {
+       "range": [
+        26,
+        34
+       ],
+       "text": ""
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "file": "testdata/extra/no-extraneous-dependencies.json",
+  "code": "import a from 'a'",
+  "bug": true,
+  "difference": "the bundledDependencies arrays of several packageDir folders are merged with Object.assign, which writes the later folder's names over the earlier folder's at the same indexes; the port keeps the names of every folder",
+  "messages": []
+ },
+ {
+  "file": "testdata/extra/no-extraneous-dependencies.json",
+  "code": "import chai from 'chai'",
+  "bug": true,
+  "difference": "the bundledDependencies arrays of several packageDir folders are merged with Object.assign, which writes the later folder's names over the earlier folder's at the same indexes; the port keeps the names of every folder",
+  "messages": []
+ },
+ {
+  "file": "testdata/extra/no-internal-modules.json",
+  "code": "import a from './port-cases/p/amb/named'",
+  "options": [
+   {
+    "forbid": [
+     "#comment"
+    ]
+   }
+  ],
+  "difference": "a comment pattern: minimatch.makeRe gives false for it and upstream throws when it calls false.test; the port's pattern matches nothing",
+  "messages": []
+ },
+ {
+  "file": "testdata/extra/no-internal-modules.json",
+  "code": "import a from './port-cases/p/amb/named'",
+  "options": [
+   {
+    "allow": [
+     "#comment"
+    ]
+   }
+  ],
+  "difference": "a comment pattern: minimatch.makeRe gives false for it and upstream throws when it calls false.test; the port's pattern matches nothing",
+  "messages": [
+   {
+    "ruleId": "import/no-internal-modules",
+    "fatal": false,
+    "message": "Reaching to \"./port-cases/p/amb/named\" is not allowed.",
+    "line": 1,
+    "column": 15,
+    "endLine": 1,
+    "endColumn": 41,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "testdata/extra/no-namespace.json",
+  "code": "import * as ns from './foo'; ns[key];",
+  "bug": true,
+  "difference": "a computed member with an identifier (ns[key]): upstream takes the identifier's name as the name of an export and its fix imports an export called key; the port treats the namespace as used as an object, which has no fix",
+  "messages": [
+   {
+    "ruleId": "import/no-namespace",
+    "fatal": false,
+    "message": "Unexpected namespace import.",
+    "line": 1,
+    "column": 8,
+    "endLine": 1,
+    "endColumn": 15,
+    "fix": null,
+    "suggestions": []
+   }
+  ]
+ },
+ {
+  "file": "testdata/extra/no-namespace.json",
+  "code": "import * as ns from './foo'; ns.constructor;",
+  "difference": "a member named constructor: upstream keeps the names in a plain object, finds Object.prototype.constructor for it and throws when it calls .add of that function; the port treats the name as any other",
+  "messages": [
+   {
+    "ruleId": "import/no-namespace",
+    "fatal": false,
+    "message": "Unexpected namespace import.",
+    "line": 1,
+    "column": 8,
+    "endLine": 1,
+    "endColumn": 15,
+    "fix": {
+     "range": [
+      7,
+      43
+     ],
+     "text": "{ constructor as ns_constructor } from './foo'; ns_constructor"
+    },
+    "suggestions": []
+   }
+  ]
  }
 ]

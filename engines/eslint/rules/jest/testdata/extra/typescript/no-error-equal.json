@@ -1,0 +1,76 @@
+{
+ "rule": "jest/no-error-equal",
+ "skipped": 0,
+ "skippedReasons": {},
+ "cases": [
+  {
+   "valid": false,
+   "code": "expect().toEqual(new Error('a'));\nexpect(...[new Error('a')]).toEqual(1);\nexpect(new Error('a')).toBe(e);\nexpect.toEqual(new Error('a'));",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module",
+    "project": "tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "jest/no-error-equal",
+     "fatal": false,
+     "message": "Avoid using equality matchers to check errors",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class MyError extends TypeError {}\nexpect(new MyError('a')).toStrictEqual(e);\nexpect(Math.random() > 0.5 ? new RangeError() : new SyntaxError()).not.toEqual(e);\nexpect(new Error() as Error | undefined).resolves['toEqual'](e);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module",
+    "project": "tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "jest/no-error-equal",
+     "fatal": false,
+     "message": "Avoid using equality matchers to check errors",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/no-error-equal",
+     "fatal": false,
+     "message": "Avoid using equality matchers to check errors",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 82,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

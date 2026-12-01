@@ -1,0 +1,1430 @@
+{
+ "rule": "import/newline-after-import",
+ "skipped": 17,
+ "cases": [
+  {
+   "valid": true,
+   "code": "var path = require('path');\nvar foo = require('foo');\n",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require('foo');",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "switch ('foo') { case 'bar': require('baz'); }",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const x = () => require('baz')\n            , y = () => require('bar')",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const x = () => require('baz')\n            , y = () => require('bar')\n\n        // some comment here\n      ",
+   "options": [
+    {
+     "considerComments": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const x = () => require('baz') && require('bar')",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const x = () => require('baz') && require('bar')\n\n        // Some random single line comment\n        var bar = 42;\n      ",
+   "options": [
+    {
+     "considerComments": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const x = () => require('baz') && require('bar')\n\n        // Some random single line comment\n        var bar = 42;\n      ",
+   "options": [
+    {
+     "considerComments": true,
+     "count": 1,
+     "exactCount": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        const x = () => require('baz') && require('bar')\n        /**\n         * some multiline comment here\n         * another line of comment\n        **/\n        var bar = 42;\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function x() { require('baz'); }",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "a(require('b'), require('c'), require('d'));",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function foo() {\n      switch (renderData.modalViewKey) {\n        case 'value':\n          var bar = require('bar');\n          return bar(renderData, options)\n        default:\n          return renderData.mainModalContent.clone()\n      }\n    }",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "//issue 441\n    function bar() {\n      switch (foo) {\n        case '1':\n          return require('../path/to/file1.jst.hbs')(renderData, options);\n        case '2':\n          return require('../path/to/file2.jst.hbs')(renderData, options);\n        case '3':\n          return require('../path/to/file3.jst.hbs')(renderData, options);\n        case '4':\n          return require('../path/to/file4.jst.hbs')(renderData, options);\n        case '5':\n          return require('../path/to/file5.jst.hbs')(renderData, options);\n        case '6':\n          return require('../path/to/file6.jst.hbs')(renderData, options);\n        case '7':\n          return require('../path/to/file7.jst.hbs')(renderData, options);\n        case '8':\n          return require('../path/to/file8.jst.hbs')(renderData, options);\n        case '9':\n          return require('../path/to/file9.jst.hbs')(renderData, options);\n        case '10':\n          return require('../path/to/file10.jst.hbs')(renderData, options);\n        case '11':\n          return require('../path/to/file11.jst.hbs')(renderData, options);\n        case '12':\n          return something();\n        default:\n          return somethingElse();\n      }\n    }",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import path from 'path';\nimport foo from 'foo';\n",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import path from 'path';import foo from 'foo';\n",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import path from 'path';import foo from 'foo';\n\nvar bar = 42;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import foo from 'foo';\n\nvar bar = 'bar';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import foo from 'foo';\n\n\nvar bar = 'bar';",
+   "options": [
+    {
+     "count": 2
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import foo from 'foo';\n\n\nvar bar = 'bar';",
+   "options": [
+    {
+     "count": 2,
+     "exactCount": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import foo from 'foo';\n\nvar bar = 'bar';",
+   "options": [
+    {
+     "count": 1,
+     "exactCount": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import foo from 'foo';\n\n// Some random comment\nvar bar = 'bar';",
+   "options": [
+    {
+     "count": 2,
+     "exactCount": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import foo from 'foo';\n// Some random comment\nvar bar = 'bar';",
+   "options": [
+    {
+     "count": 1,
+     "exactCount": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import foo from 'foo';\n\n\n// Some random comment\nvar bar = 'bar';",
+   "options": [
+    {
+     "count": 2,
+     "exactCount": true,
+     "considerComments": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import foo from 'foo';\n\n// Some random comment\nvar bar = 'bar';",
+   "options": [
+    {
+     "count": 1,
+     "exactCount": true,
+     "considerComments": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "/**\n * A leading comment\n */\nimport foo from 'foo';\n\n// Some random comment\nexport {foo};",
+   "options": [
+    {
+     "count": 2,
+     "exactCount": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import foo from 'foo';\n\n\nvar bar = 'bar';",
+   "options": [
+    {
+     "count": 1
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import foo from 'foo';\n\n\n\n\nvar bar = 'bar';",
+   "options": [
+    {
+     "count": 4
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = require('foo-module');\n\nvar foo = 'bar';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = require('foo-module');\n\n\nvar foo = 'bar';",
+   "options": [
+    {
+     "count": 2
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = require('foo-module');\n\n\n\n\nvar foo = 'bar';",
+   "options": [
+    {
+     "count": 4
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = require('foo-module');\n\n\n\n\nvar foo = 'bar';",
+   "options": [
+    {
+     "count": 4,
+     "exactCount": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = require('foo-module');\n\n// Some random comment\n\n\nvar foo = 'bar';",
+   "options": [
+    {
+     "count": 4,
+     "exactCount": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = require('foo-module');\n\n\n\n\n// Some random comment\nvar foo = 'bar';",
+   "options": [
+    {
+     "count": 4,
+     "exactCount": true,
+     "considerComments": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "require('foo-module');\n\nvar foo = 'bar';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import foo from 'foo';\nimport { bar } from './bar-lib';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import foo from 'foo';\n\nvar a = 123;\n\nimport { bar } from './bar-lib';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = require('foo-module');\n\nvar a = 123;\n\nvar bar = require('bar-lib');",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function foo() {\n          var foo = require('foo');\n          foo();\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        if (true) {\n          var foo = require('foo');\n          foo();\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        function a() {\n          var assign = Object.assign || require('object-assign');\n          var foo = require('foo');\n          var bar = 42;\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import stub from './stub';\n\n        export {\n            stub\n        }\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import path from 'path';\n        import foo from 'foo';\n        /**\n         * some multiline comment here\n         * another line of comment\n        **/\n        var bar = 42;\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import path from 'path';import foo from 'foo';\n\n        /**\n         * some multiline comment here\n         * another line of comment\n        **/\n        var bar = 42;\n      ",
+   "options": [
+    {
+     "considerComments": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n        import path from 'path';\n        import foo from 'foo';\n\n        // Some random single line comment\n        var bar = 42;\n      ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = require('foo-module');\n\n\n// Some random comment\nvar foo = 'bar';",
+   "options": [
+    {
+     "count": 2,
+     "considerComments": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "var foo = require('foo-module');\n\n\n/**\n * Test comment\n */\nvar foo = 'bar';",
+   "options": [
+    {
+     "count": 2,
+     "considerComments": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const foo = require('foo');\n\n\n// some random comment\nconst bar = function() {};",
+   "options": [
+    {
+     "count": 2,
+     "exactCount": true,
+     "considerComments": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\n        import { A, B, C, D } from\n        '../path/to/my/module/in/very/far/directory'\n        // some comment\n        var foo = 'bar';\n      ",
+   "options": [
+    {
+     "considerComments": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/newline-after-import",
+     "fatal": false,
+     "message": "Expected 1 empty line after import statement not followed by another import.",
+     "line": 3,
+     "column": 1,
+     "endLine": null,
+     "endColumn": null,
+     "fix": {
+      "range": [
+       88,
+       88
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import path from 'path';\n        import foo from 'foo';\n        /**\n         * some multiline comment here\n         * another line of comment\n        **/\n        var bar = 42;\n      ",
+   "options": [
+    {
+     "considerComments": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/newline-after-import",
+     "fatal": false,
+     "message": "Expected 1 empty line after import statement not followed by another import.",
+     "line": 3,
+     "column": 9,
+     "endLine": null,
+     "endColumn": null,
+     "fix": {
+      "range": [
+       64,
+       64
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import path from 'path';\n        import foo from 'foo';\n        // Some random single line comment\n        var bar = 42;\n      ",
+   "options": [
+    {
+     "considerComments": true,
+     "count": 1
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/newline-after-import",
+     "fatal": false,
+     "message": "Expected 1 empty line after import statement not followed by another import.",
+     "line": 3,
+     "column": 9,
+     "endLine": null,
+     "endColumn": null,
+     "fix": {
+      "range": [
+       64,
+       64
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import foo from 'foo';\nexport default function() {};",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/newline-after-import",
+     "fatal": false,
+     "message": "Expected 1 empty line after import statement not followed by another import.",
+     "line": 1,
+     "column": 1,
+     "endLine": null,
+     "endColumn": null,
+     "fix": {
+      "range": [
+       22,
+       22
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import foo from 'foo';\n\nexport default function() {};",
+   "options": [
+    {
+     "count": 2
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/newline-after-import",
+     "fatal": false,
+     "message": "Expected 2 empty lines after import statement not followed by another import.",
+     "line": 1,
+     "column": 1,
+     "endLine": null,
+     "endColumn": null,
+     "fix": {
+      "range": [
+       22,
+       22
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = require('foo-module');\nvar something = 123;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/newline-after-import",
+     "fatal": false,
+     "message": "Expected 1 empty line after require statement not followed by another require.",
+     "line": 1,
+     "column": 1,
+     "endLine": null,
+     "endColumn": null,
+     "fix": {
+      "range": [
+       32,
+       32
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import foo from 'foo';\nexport default function() {};",
+   "options": [
+    {
+     "count": 1
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/newline-after-import",
+     "fatal": false,
+     "message": "Expected 1 empty line after import statement not followed by another import.",
+     "line": 1,
+     "column": 1,
+     "endLine": null,
+     "endColumn": null,
+     "fix": {
+      "range": [
+       22,
+       22
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import foo from 'foo';\nvar a = 123;\n\nimport { bar } from './bar-lib';\nvar b=456;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/newline-after-import",
+     "fatal": false,
+     "message": "Expected 1 empty line after import statement not followed by another import.",
+     "line": 1,
+     "column": 1,
+     "endLine": null,
+     "endColumn": null,
+     "fix": {
+      "range": [
+       22,
+       22
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/newline-after-import",
+     "fatal": false,
+     "message": "Expected 1 empty line after import statement not followed by another import.",
+     "line": 4,
+     "column": 1,
+     "endLine": null,
+     "endColumn": null,
+     "fix": {
+      "range": [
+       69,
+       69
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = require('foo-module');\nvar a = 123;\n\nvar bar = require('bar-lib');\nvar b=456;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/newline-after-import",
+     "fatal": false,
+     "message": "Expected 1 empty line after require statement not followed by another require.",
+     "line": 1,
+     "column": 1,
+     "endLine": null,
+     "endColumn": null,
+     "fix": {
+      "range": [
+       32,
+       32
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/newline-after-import",
+     "fatal": false,
+     "message": "Expected 1 empty line after require statement not followed by another require.",
+     "line": 4,
+     "column": 1,
+     "endLine": null,
+     "endColumn": null,
+     "fix": {
+      "range": [
+       76,
+       76
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = require('foo-module');\nvar a = 123;\n\nrequire('bar-lib');\nvar b=456;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/newline-after-import",
+     "fatal": false,
+     "message": "Expected 1 empty line after require statement not followed by another require.",
+     "line": 1,
+     "column": 1,
+     "endLine": null,
+     "endColumn": null,
+     "fix": {
+      "range": [
+       32,
+       32
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/newline-after-import",
+     "fatal": false,
+     "message": "Expected 1 empty line after require statement not followed by another require.",
+     "line": 4,
+     "column": 1,
+     "endLine": null,
+     "endColumn": null,
+     "fix": {
+      "range": [
+       66,
+       66
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var path = require('path');\nvar foo = require('foo');\nvar bar = 42;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/newline-after-import",
+     "fatal": false,
+     "message": "Expected 1 empty line after require statement not followed by another require.",
+     "line": 2,
+     "column": 1,
+     "endLine": null,
+     "endColumn": null,
+     "fix": {
+      "range": [
+       53,
+       53
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var assign = Object.assign || require('object-assign');\nvar foo = require('foo');\nvar bar = 42;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/newline-after-import",
+     "fatal": false,
+     "message": "Expected 1 empty line after require statement not followed by another require.",
+     "line": 2,
+     "column": 1,
+     "endLine": null,
+     "endColumn": null,
+     "fix": {
+      "range": [
+       81,
+       81
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require('a');\nfoo(require('b'), require('c'), require('d'));\nrequire('d');\nvar foo = 'bar';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/newline-after-import",
+     "fatal": false,
+     "message": "Expected 1 empty line after require statement not followed by another require.",
+     "line": 3,
+     "column": 1,
+     "endLine": null,
+     "endColumn": null,
+     "fix": {
+      "range": [
+       74,
+       74
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "require('a');\nfoo(\nrequire('b'),\nrequire('c'),\nrequire('d')\n);\nvar foo = 'bar';",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/newline-after-import",
+     "fatal": false,
+     "message": "Expected 1 empty line after require statement not followed by another require.",
+     "line": 6,
+     "column": 1,
+     "endLine": null,
+     "endColumn": null,
+     "fix": {
+      "range": [
+       62,
+       62
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import path from 'path';\nimport foo from 'foo';\nvar bar = 42;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/newline-after-import",
+     "fatal": false,
+     "message": "Expected 1 empty line after import statement not followed by another import.",
+     "line": 2,
+     "column": 1,
+     "endLine": null,
+     "endColumn": null,
+     "fix": {
+      "range": [
+       47,
+       47
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import path from 'path';import foo from 'foo';var bar = 42;",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/newline-after-import",
+     "fatal": false,
+     "message": "Expected 1 empty line after import statement not followed by another import.",
+     "line": 1,
+     "column": 25,
+     "endLine": null,
+     "endColumn": null,
+     "fix": {
+      "range": [
+       46,
+       46
+      ],
+      "text": "\n\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import foo from 'foo';\n\nexport default function() {};",
+   "options": [
+    {
+     "count": 2,
+     "exactCount": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/newline-after-import",
+     "fatal": false,
+     "message": "Expected 2 empty lines after import statement not followed by another import.",
+     "line": 1,
+     "column": 1,
+     "endLine": null,
+     "endColumn": null,
+     "fix": {
+      "range": [
+       22,
+       22
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import foo from 'foo';\n\n\n\nexport default function() {};",
+   "options": [
+    {
+     "count": 2,
+     "exactCount": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/newline-after-import",
+     "fatal": false,
+     "message": "Expected 2 empty lines after import statement not followed by another import.",
+     "line": 1,
+     "column": 1,
+     "endLine": null,
+     "endColumn": null,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import foo from 'foo';\n\n\n\n\nexport default function() {};",
+   "options": [
+    {
+     "count": 2,
+     "exactCount": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/newline-after-import",
+     "fatal": false,
+     "message": "Expected 2 empty lines after import statement not followed by another import.",
+     "line": 1,
+     "column": 1,
+     "endLine": null,
+     "endColumn": null,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import foo from 'foo';\n// some random comment\nexport default function() {};",
+   "options": [
+    {
+     "count": 2,
+     "exactCount": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/newline-after-import",
+     "fatal": false,
+     "message": "Expected 2 empty lines after import statement not followed by another import.",
+     "line": 1,
+     "column": 1,
+     "endLine": null,
+     "endColumn": null,
+     "fix": {
+      "range": [
+       22,
+       22
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import foo from 'foo';\n// some random comment\n\n\nexport default function() {};",
+   "options": [
+    {
+     "count": 2,
+     "exactCount": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/newline-after-import",
+     "fatal": false,
+     "message": "Expected 2 empty lines after import statement not followed by another import.",
+     "line": 1,
+     "column": 1,
+     "endLine": null,
+     "endColumn": null,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import foo from 'foo';\n// some random comment\n\n\n\nexport default function() {};",
+   "options": [
+    {
+     "count": 2,
+     "exactCount": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/newline-after-import",
+     "fatal": false,
+     "message": "Expected 2 empty lines after import statement not followed by another import.",
+     "line": 1,
+     "column": 1,
+     "endLine": null,
+     "endColumn": null,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import foo from 'foo';\n// some random comment\nexport default function() {};",
+   "options": [
+    {
+     "count": 2,
+     "exactCount": true,
+     "considerComments": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/newline-after-import",
+     "fatal": false,
+     "message": "Expected 2 empty lines after import statement not followed by another import.",
+     "line": 1,
+     "column": 1,
+     "endLine": null,
+     "endColumn": null,
+     "fix": {
+      "range": [
+       22,
+       22
+      ],
+      "text": "\n\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import foo from 'foo';\n\n// some random comment\nexport default function() {};",
+   "options": [
+    {
+     "count": 2,
+     "exactCount": true,
+     "considerComments": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/newline-after-import",
+     "fatal": false,
+     "message": "Expected 2 empty lines after import statement not followed by another import.",
+     "line": 1,
+     "column": 1,
+     "endLine": null,
+     "endColumn": null,
+     "fix": {
+      "range": [
+       22,
+       22
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import foo from 'foo';\n\n\n\n// some random comment\nexport default function() {};",
+   "options": [
+    {
+     "count": 2,
+     "exactCount": true,
+     "considerComments": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/newline-after-import",
+     "fatal": false,
+     "message": "Expected 2 empty lines after import statement not followed by another import.",
+     "line": 1,
+     "column": 1,
+     "endLine": null,
+     "endColumn": null,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n        import foo from 'foo';\n\n\n        // Some random single line comment\n        var bar = 42;\n      ",
+   "options": [
+    {
+     "considerComments": true,
+     "count": 1,
+     "exactCount": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/newline-after-import",
+     "fatal": false,
+     "message": "Expected 1 empty line after import statement not followed by another import.",
+     "line": 2,
+     "column": 9,
+     "endLine": null,
+     "endColumn": null,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import foo from 'foo';export default function() {};",
+   "options": [
+    {
+     "count": 1,
+     "exactCount": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/newline-after-import",
+     "fatal": false,
+     "message": "Expected 1 empty line after import statement not followed by another import.",
+     "line": 1,
+     "column": 1,
+     "endLine": null,
+     "endColumn": null,
+     "fix": {
+      "range": [
+       22,
+       22
+      ],
+      "text": "\n\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const foo = require('foo');\n\n\n\nconst bar = function() {};",
+   "options": [
+    {
+     "count": 2,
+     "exactCount": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/newline-after-import",
+     "fatal": false,
+     "message": "Expected 2 empty lines after require statement not followed by another require.",
+     "line": 1,
+     "column": 1,
+     "endLine": null,
+     "endColumn": null,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const foo = require('foo');\n\n\n\n// some random comment\nconst bar = function() {};",
+   "options": [
+    {
+     "count": 2,
+     "exactCount": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/newline-after-import",
+     "fatal": false,
+     "message": "Expected 2 empty lines after require statement not followed by another require.",
+     "line": 1,
+     "column": 1,
+     "endLine": null,
+     "endColumn": null,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import foo from 'foo';// some random comment\nexport default function() {};",
+   "options": [
+    {
+     "count": 1,
+     "exactCount": true,
+     "considerComments": true
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/newline-after-import",
+     "fatal": false,
+     "message": "Expected 1 empty line after import statement not followed by another import.",
+     "line": 1,
+     "column": 1,
+     "endLine": null,
+     "endColumn": null,
+     "fix": {
+      "range": [
+       22,
+       22
+      ],
+      "text": "\n\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = require('foo-module');\nvar foo = require('foo-module');\n\n// Some random comment\nvar foo = 'bar';",
+   "options": [
+    {
+     "considerComments": true,
+     "count": 2
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/newline-after-import",
+     "fatal": false,
+     "message": "Expected 2 empty lines after require statement not followed by another require.",
+     "line": 2,
+     "column": 1,
+     "endLine": null,
+     "endColumn": null,
+     "fix": {
+      "range": [
+       65,
+       65
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "var foo = require('foo-module');\n\n/**\n * Test comment\n */\nvar foo = 'bar';",
+   "options": [
+    {
+     "considerComments": true,
+     "count": 2
+    }
+   ],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/newline-after-import",
+     "fatal": false,
+     "message": "Expected 2 empty lines after require statement not followed by another require.",
+     "line": 1,
+     "column": 1,
+     "endLine": null,
+     "endColumn": null,
+     "fix": {
+      "range": [
+       32,
+       32
+      ],
+      "text": "\n"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

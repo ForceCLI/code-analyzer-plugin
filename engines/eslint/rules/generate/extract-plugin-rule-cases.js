@@ -132,8 +132,11 @@ function recordRule(ruleName, selectedRuns) {
 			let messages = [];
 			let error;
 			try {
+				// ESLint does not match a file by '**/*' alone, so files
+				// with other extensions than .js, .mjs and .cjs (the .ts
+				// files of some cases) need '**/*.*'.
 				messages = linter.verify(item.code, {
-					files: ['**/*'],
+					files: ['**/*', '**/*.*'],
 					plugins: {test: {rules: {[ruleName]: rule}}},
 					rules: {['test/' + ruleName]: ruleConfig},
 					languageOptions: {

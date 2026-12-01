@@ -1,0 +1,247 @@
+{
+ "rule": "jest/no-unneeded-async-expect-function",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "expect.hasAssertions()",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('pass', async () => {\n  expect();\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('pass', async () => {\n  await expect(doSomethingAsync()).rejects.toThrow();\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('pass', async () => {\n  await expect(doSomethingAsync(1, 2)).resolves.toBe(1);\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('pass', async () => {\n  await expect(async () => {\n    await doSomethingAsync();\n    await doSomethingTwiceAsync(1, 2);\n  }).rejects.toThrow();\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { expect as pleaseExpect } from '@jest/globals';\nit('pass', async () => {\n  await pleaseExpect(doSomethingAsync()).rejects.toThrow();\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('pass', async () => {\n  await expect(async () => {\n    doSomethingAsync();\n  }).rejects.toThrow();\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('pass', async () => {\n  await expect(async () => {\n    const a = 1;\n    await doSomethingAsync(a);\n  }).rejects.toThrow();\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('pass for non-async expect', async () => {\n  await expect(() => {\n    doSomethingSync(a);\n  }).rejects.toThrow();\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('pass for await in expect', async () => {\n  await expect(await doSomethingAsync()).rejects.toThrow();\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('pass for different matchers', async () => {\n  await expect(await doSomething()).not.toThrow();\n  await expect(await doSomething()).toHaveLength(2);\n  await expect(await doSomething()).toHaveReturned();\n  await expect(await doSomething()).not.toHaveBeenCalled();\n  await expect(await doSomething()).not.toBeDefined();\n  await expect(await doSomething()).toEqual(2);\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('pass for using await within for-loop', async () => {\n  const b = [async () => Promise.resolve(1), async () => Promise.reject(2)];\n  await expect(async() => {\n    for (const a of b) {\n      await b();\n    }\n  }).rejects.toThrow();\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "it('pass for using await within array', async () => {\n  await expect(async() => [await Promise.reject(2)]).rejects.toThrow(2);\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "it('should be fixed', async () => {\n  await expect(async () => {\n    await doSomethingAsync();\n  }).rejects.toThrow(); \n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-unneeded-async-expect-function",
+     "fatal": false,
+     "message": "Unnecessary async function wrapper",
+     "line": 2,
+     "column": 16,
+     "endLine": 4,
+     "endColumn": 4,
+     "fix": {
+      "range": [
+       51,
+       98
+      ],
+      "text": "doSomethingAsync()"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('should be fixed', async () => {\n  await expect(async function () {\n    await doSomethingAsync();\n  }).rejects.toThrow(); \n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-unneeded-async-expect-function",
+     "fatal": false,
+     "message": "Unnecessary async function wrapper",
+     "line": 2,
+     "column": 16,
+     "endLine": 4,
+     "endColumn": 4,
+     "fix": {
+      "range": [
+       51,
+       104
+      ],
+      "text": "doSomethingAsync()"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('should be fixed for async arrow function', async () => {\n  await expect(async () => {\n    await doSomethingAsync(1, 2);\n  }).rejects.toThrow(); \n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-unneeded-async-expect-function",
+     "fatal": false,
+     "message": "Unnecessary async function wrapper",
+     "line": 2,
+     "column": 16,
+     "endLine": 4,
+     "endColumn": 4,
+     "fix": {
+      "range": [
+       76,
+       127
+      ],
+      "text": "doSomethingAsync(1, 2)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('should be fixed for async normal function', async () => {\n  await expect(async function () {\n    await doSomethingAsync(1, 2);\n  }).rejects.toThrow(); \n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-unneeded-async-expect-function",
+     "fatal": false,
+     "message": "Unnecessary async function wrapper",
+     "line": 2,
+     "column": 16,
+     "endLine": 4,
+     "endColumn": 4,
+     "fix": {
+      "range": [
+       77,
+       134
+      ],
+      "text": "doSomethingAsync(1, 2)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('should be fixed for Promise.all', async () => {\n  await expect(async function () {\n    await Promise.all([doSomethingAsync(1, 2), doSomethingAsync()]);\n  }).rejects.toThrow(); \n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-unneeded-async-expect-function",
+     "fatal": false,
+     "message": "Unnecessary async function wrapper",
+     "line": 2,
+     "column": 16,
+     "endLine": 4,
+     "endColumn": 4,
+     "fix": {
+      "range": [
+       67,
+       159
+      ],
+      "text": "Promise.all([doSomethingAsync(1, 2), doSomethingAsync()])"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "it('should be fixed for async ref to expect', async () => {\n  const a = async () => { await doSomethingAsync() };\n  await expect(async () => {\n    await a();\n  }).rejects.toThrow();\n})",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/no-unneeded-async-expect-function",
+     "fatal": false,
+     "message": "Unnecessary async function wrapper",
+     "line": 3,
+     "column": 16,
+     "endLine": 5,
+     "endColumn": 4,
+     "fix": {
+      "range": [
+       129,
+       161
+      ],
+      "text": "a()"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

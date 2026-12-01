@@ -1,0 +1,309 @@
+{
+ "rule": "jest/prefer-to-be",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "expect(a).toEqual(/a/u);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "expect(a).toEqual(...b);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "expect(a).toBe(1);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "expect(a).toEqual(-b);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "expect(a)['not'].toBeUndefined();",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-to-be",
+     "fatal": false,
+     "message": "Use `toBeDefined` instead",
+     "line": 1,
+     "column": 18,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       9,
+       30
+      ],
+      "text": "].toBeDefined"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "expect(a)['not']['toBeDefined']();",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-to-be",
+     "fatal": false,
+     "message": "Use `toBeUndefined` instead",
+     "line": 1,
+     "column": 18,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       9,
+       30
+      ],
+      "text": "]['toBeUndefined'"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "expect(a). not.toBeUndefined();",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-to-be",
+     "fatal": false,
+     "message": "Use `toBeDefined` instead",
+     "line": 1,
+     "column": 16,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       28
+      ],
+      "text": ".toBeDefined"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "expect(a)\n\t.not\n\t.toBeUndefined();",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-to-be",
+     "fatal": false,
+     "message": "Use `toBeDefined` instead",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 16,
+     "fix": {
+      "range": [
+       11,
+       31
+      ],
+      "text": "\n\t.toBeDefined"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "expect(a).toEqual(1n);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-to-be",
+     "fatal": false,
+     "message": "Use `toBe` when expecting primitive literals",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": {
+      "range": [
+       10,
+       17
+      ],
+      "text": "toBe"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "expect(a).toEqual(-1n);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-to-be",
+     "fatal": false,
+     "message": "Use `toBe` when expecting primitive literals",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": {
+      "range": [
+       10,
+       17
+      ],
+      "text": "toBe"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "expect(a).toStrictEqual(`a${b}`);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-to-be",
+     "fatal": false,
+     "message": "Use `toBe` when expecting primitive literals",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": {
+      "range": [
+       10,
+       23
+      ],
+      "text": "toBe"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "expect(a).resolves.not.toEqual(undefined);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-to-be",
+     "fatal": false,
+     "message": "Use `toBeDefined` instead",
+     "line": 1,
+     "column": 24,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       18,
+       40
+      ],
+      "text": ".toBeDefined("
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "expect(a).toEqual(null, b,);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-to-be",
+     "fatal": false,
+     "message": "Use `toBeNull` instead",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": {
+      "range": [
+       10,
+       26
+      ],
+      "text": "toBeNull("
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "expect(a)['toEqual'](NaN);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-to-be",
+     "fatal": false,
+     "message": "Use `toBeNaN` instead",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 20,
+     "fix": {
+      "range": [
+       10,
+       24
+      ],
+      "text": "'toBeNaN']("
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "expect(a).toEqual(undefined /* c */);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-to-be",
+     "fatal": false,
+     "message": "Use `toBeUndefined` instead",
+     "line": 1,
+     "column": 11,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": {
+      "range": [
+       10,
+       35
+      ],
+      "text": "toBeUndefined("
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

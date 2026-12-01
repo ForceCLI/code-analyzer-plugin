@@ -1,7 +1,8 @@
 // Cases for branches of the @lwc/eslint-plugin-lwc rules that the plugin's
 // tests do not cover: nodes for which the rules read a property of
-// undefined and throw, private names, string literal import names and
-// keys of Object.prototype. generate/extract-plugin-rule-cases.js records
+// undefined and throw, private names, string literal import names, keys of
+// Object.prototype, file names, options and the reachability analysis of
+// the SSR rules. generate/extract-plugin-rule-cases.js records
 // what the installed plugin reports for them in testdata/extra.
 'use strict';
 
@@ -148,6 +149,163 @@ module.exports = {
 			'class A { #a; #b; }',
 			'class A { #a() {} get #b() {} set #c(v) {} static #d; static #e() {} }',
 			'class A { #a; ""() {} a; }',
+		],
+	},
+	'consistent-component-name': {
+		valid: [
+			{code: "import { LightningElement } from 'lwc'; export class Foo extends LightningElement {}", filename: 'foo.js'},
+			{code: "import { LightningElement } from 'lwc'; export default class Foo extends lwc.LightningElement {}", filename: 'bar.js'},
+			{code: "import { LightningElement } from 'lwc'; const Bar = class extends LightningElement {};", filename: 'foo.js'},
+			{code: "import { foo } from 'lwc'; import { LightningElement } from 'lwc'; class Bar extends LightningElement {}", filename: 'foo.js'},
+			{code: "import { 'LightningElement' as LE } from 'lwc'; class Bar extends LE {}", filename: 'foo.js'},
+			{code: "import { LightningElement } from 'lwc'; class Foo extends LightningElement {}", filename: 'some.dir/foo.js'},
+		],
+		invalid: [
+			"import { LightningElement } from 'lwc'; class Foo extends LightningElement {}",
+			{code: "import { LightningElement as LE } from 'lwc'; export default class Bar extends LE {}", filename: 'a/b/myCmp/myCmp.js'},
+			{code: "import { LightningElement } from 'lwc'; export default @api class extends LightningElement {}", filename: 'foo.js'},
+			{code: "import { LightningElement } from 'lwc'; export default class /* c */ extends LightningElement {}", filename: 'foo.js'},
+			{code: "import { LightningElement } from 'lwc'; class Foo extends LightningElement {}", filename: 'ßtraße.js'},
+			{code: "import { LightningElement } from 'lwc'; class Foo extends LightningElement {}", filename: 'ŉx.js'},
+			{code: "import { LightningElement } from 'lwc'; class Foo extends LightningElement {}", filename: 'éclair.js'},
+			{code: "import { LightningElement } from 'lwc'; class Foo extends LightningElement {}", filename: '\u{1F600}x.js'},
+			{code: "import { LightningElement } from 'lwc'; class Foo extends LightningElement {}", filename: '.hidden.js'},
+			{code: "import { LightningElement } from 'lwc'; class Foo extends LightningElement {}", filename: 'a.b.c.js'},
+			{code: "import { LightningElement } from 'lwc'; class Foo extends LightningElement {}", filename: 'some.dir/bar.d.js'},
+			{code: "import lwc, { LightningElement } from 'lwc'; class Foo extends LightningElement {}", filename: 'bar.js'},
+			{code: "import { LightningElement } from 'lwc'; class Foo extends LightningElement {} class Baz extends LightningElement {} export default class extends LightningElement {}", filename: 'baz.js'},
+		],
+	},
+	'no-async-await': {
+		valid: ['function* g() { yield 1; } const f = () => {};'],
+		invalid: ['class A { async m() {} static async *g() {} } const o = { async p() {}, q: async function () {} }; (async () => {})(); async function f() {}'],
+	},
+	'no-for-of': {
+		valid: [],
+		invalid: ['async function f() { for await (const x of y) {} for (const [a, b] of c) for (x of d); }'],
+	},
+	'no-rest-parameter': {
+		valid: ['f(...args); const o = {...p}; const a = [...b];'],
+		invalid: ['const {a, ...rest} = obj; const [b, ...more] = arr; function f(x, ...args) {} const g = (...[c, d]) => {}; ({...e} = obj);'],
+	},
+	'no-leaky-event-listeners': {
+		valid: [
+			"window.addEventListener('x', ...handlers);",
+			"window['addEventListener']('x', () => {});",
+			"window.addEventListener('x', h['bind'](this));",
+			"window.addEventListener('x', h.bind);",
+			"function f(window) { window.addEventListener('x', () => {}); }",
+			"globalThis.addEventListener('x', () => {});",
+			"this.template.addEventListener('x', () => {});",
+			"window.addEventListener(() => {});",
+			"const addEventListener = f; addEventListener('x', () => {});",
+		],
+		invalid: [
+			"window?.addEventListener('x', () => {});",
+			"window.addEventListener?.('x', function () {});",
+			"document.querySelector('a').addEventListener('x', h.bind(this));",
+			"addEventListener('x', () => {}, true); removeEventListener('x', function () {});",
+			"(window).addEventListener('x', async () => {});",
+			"window.document.body.removeEventListener('x', () => {});",
+			"window.foo().bar[0].addEventListener('x', () => {});",
+			"class A { m() { document.addEventListener('x', this.h.bind(this)); } f = () => window.addEventListener('y', () => {}); }",
+			"window.addEventListener('x', h.bind?.(this));",
+		],
+	},
+	'ssr-no-disallowed-lwc-imports': {
+		valid: [
+			"import * as lwc from 'lwc'; import { readonly } from 'lwc/foo'; import readonly2 from 'lwc';",
+			{code: "import { readonly } from 'lwc';", options: [{disallowlist: []}]},
+		],
+		invalid: [
+			"import { readonly as r, 'readonly' as s, default as d, api } from 'lwc';",
+			{code: "import api, { wire, track, 'api' as a } from 'lwc';", options: [{disallowlist: ['wire', 'api', 'default']}]},
+			{code: "import { default as d } from 'lwc';", options: [{disallowlist: ['default']}]},
+		],
+	},
+	'ssr-no-form-factor': {
+		valid: ["export * from '@salesforce/client/formFactor'; import x from '@salesforce/client/formFactorX'; import('@salesforce/client/formFactor');"],
+		invalid: ["import x from '@salesforce/client/formFactor'; import '@salesforce/client/formFactor';"],
+	},
+	'ssr-no-static-imports-of-user-specific-scoped-modules': {
+		valid: ["import x from '@salesforce/userPermission'; export * from '@salesforce/user/Id'; import('@salesforce/user/Id');"],
+		invalid: ["import '@salesforce/user/Id'; import y from '@salesforce/customPermission/a.b'; import * as z from '@salesforce/userPermission/c';"],
+	},
+	'ssr-no-host-mutation-in-connected-callback': {
+		valid: [
+			"import { LightningElement } from 'lwc'; function f() { class A { connectedCallback() { this.setAttribute('a', 1); } } } export default class extends LightningElement {}",
+			"if (!import.meta.env.SSR) { class A { connectedCallback() { this.setAttribute('a', 1); } } }",
+			"class A { 'connectedCallback'() { this.setAttribute('a', 1); } connectedCallback = () => { this.setAttribute('a', 1); }; }",
+			"class A { connectedCallback() { this.classList['add']('x'); this['setAttribute']('a'); const x = this.setAttribute('a'); } }",
+		],
+		invalid: [
+			"function f() { class A { connectedCallback() { this.setAttribute('a', 1); } } }",
+			"class A { connectedCallback() { this.classList.add('x'); foo.setAttribute(); x.y.classList.add(); this.template.querySelector('div').setAttribute('a', 1); this.classList?.add('y'); } }",
+			"class A { [connectedCallback]() { this.setAttribute('a', 1); } static connectedCallback() { this.setAttribute('b', 1); } }",
+			"import { LightningElement } from 'lwc'; export default class extends LightningElement { 'foo'() { this.bar(); } bar() {} connectedCallback() { this.setAttribute('a', 1); } }",
+			"import { LightningElement } from 'lwc'; export default class extends LightningElement { #bar() { this.baz(); } connectedCallback() { this.setAttribute('a', 1); } }",
+			"const f = function () { class A { connectedCallback() { this.setAttribute('a', 1); } } };",
+		],
+	},
+	'ssr-no-node-env': {
+		valid: [
+			"process.env['NODE_ENV']; globalThis.process.env.NODE_ENV; process.env.NODE_ENV_X;",
+			"if (!import.meta.env.SSR) { process.env.NODE_ENV; }",
+			"!import.meta.env.SSR ? process.env.NODE_ENV : null;",
+		],
+		invalid: [
+			"process.env.NODE_ENV; process?.env.NODE_ENV; process.env?.NODE_ENV; process.env[NODE_ENV];",
+			"if (x && !import.meta.env.SSR) { if (!import.meta.env.SSR) {} process.env.NODE_ENV; }",
+			"import { LightningElement } from 'lwc'; export default class extends LightningElement { 'foo'() { this.bar(); } bar() {} connectedCallback() { process.env.NODE_ENV; } }",
+			"import { LightningElement } from 'lwc'; export default class extends LightningElement { #bar() { this.baz(); } bar() {} baz() { process.env.NODE_ENV; } connectedCallback() { this.bar(); } }",
+			"import { LightningElement } from 'lwc'; export default class extends LightningElement { #helper() { this.baz(); } baz() {} connectedCallback() { this.#helper(); process.env.NODE_ENV; } }",
+		],
+	},
+	'ssr-no-restricted-browser-globals': {
+		valid: [
+			"foo(globalThis); globalThis.document?.title; globalThis.addEventListener?.('x'); globalThis?.document.title;",
+			"if (!import.meta.env.SSR) { window.foo(); }",
+			"if (typeof window !== 'undefined' && x) { window.foo(); } x && typeof document !== 'undefined' ? document.title : null;",
+			{code: 'document.title; window.foo;', options: [{'restricted-globals': {document: false, window: false}}]},
+			"function f(window, document) { window.foo; document.bar(); foo(document); }",
+		],
+		invalid: [
+			{code: 'window.foo;', options: [{}]},
+			{code: 'window.foo;', options: [{other: 1}]},
+			{code: 'document.title; navigator.userAgent; process.env; foo(process); window.location.href;', options: [{'restricted-globals': {document: false, process: true}}]},
+			'a[window.location]; window.location[0]; window.location[foo]; window["foo"]; window[foo]; window["foo"].bar;',
+			"if (!import.meta.env.SSR) { if (!import.meta.env.SSR) {} window.foo(); }",
+			"addEventListener('resize', f); x = addEventListener; window = 1;",
+			'value instanceof Element; Element instanceof value; value in Element;',
+			"globalThis.document.title; globalThis.addEventListener('x'); globalThis.location?.href; window.location?.href; window?.location.href; foo(window, document);",
+			"import { LightningElement } from 'lwc'; export default class extends LightningElement { 'foo'() { this.bar(); } bar() { window.x(); } connectedCallback() { this.foo(); window.y(); } }",
+			"import { LightningElement } from 'lwc'; export default class extends LightningElement { #helper() { this.bar(); } bar() { window.x(); } connectedCallback() { this.#helper(); } }",
+			"import { LightningElement } from 'lwc'; export default class extends LightningElement { #bar() { this.baz(); } bar() {} baz() { window.x(); } connectedCallback() { this.bar(); } }",
+			"import { LightningElement } from 'lwc'; function helper() { window.a(); } const h2 = () => document.title; const h3 = function () { window.b(); }; function unused() { window.c(); } export default class extends LightningElement { connectedCallback() { helper(); h2(); h3(); } renderedCallback() { unused(); } get foo() { return window.d; } field = window.e.f; [connectedCallback]() { window.g(); } }",
+			"import { LightningElement } from 'lwc'; export default class extends LightningElement { connectedCallback() { class B { m() {} } window.x(); } render() { const o = { m() {} }; window.y(); } }",
+			"import { LightningElement } from 'lwc'; export default class Foo extends LightningElement { connectedCallback() { this.a(); } a() { if (!import.meta.env.SSR) { this.b(); } this.c(); } b() { window.b(); } c() { window.c(); } } class Other { connectedCallback() { window.d(); } }",
+			"class A extends LightningElement { connectedCallback() { window.x(); } } function f() { function g() { window.y(); } window.z(); }",
+		],
+	},
+	'ssr-no-unsupported-node-api': {
+		valid: [
+			"!import.meta.env.SSR ? fs.x() : 0; if (!import.meta.env.SSR) require('fs');",
+			"import { LightningElement } from 'lwc'; export default class extends LightningElement { foo() { require('fs'); } }",
+		],
+		invalid: [
+			"require('fs'); fs.readFileSync(); fs['x'](); child_process.exec(); perf_hooks.now?.(); fs?.y(); class A extends B { m() { super.x(); fs.z(); } }",
+			"import { LightningElement } from 'lwc'; function helper() { fs.a(); } export default class extends LightningElement { connectedCallback() { helper(); } }",
+		],
+	},
+	'ssr-no-unsupported-properties': {
+		valid: [
+			"import { LightningElement } from 'lwc'; export default class extends LightningElement { foo() { this.querySelector('a'); } connectedCallback() { this['querySelector'](); this.#children; } #children; }",
+			"this.querySelector('a'); function f() { this.children.x; }",
+		],
+		invalid: [
+			"class A { m() { this.children.x; this.querySelector('a'); this.querySelector?.('b'); this.childNodes[0]; const c = this.firstChild; } }",
+			"import { LightningElement } from 'lwc'; export default class extends LightningElement { connectedCallback() { class B { m() {} } this.children.x; } render() { this.children.y; this.a(); } a() { this.children.z; } }",
+			"import { LightningElement } from 'lwc'; export default class extends LightningElement { 'foo'() { this.bar(); } bar() {} connectedCallback() { this.children.x; } }",
 		],
 	},
 };

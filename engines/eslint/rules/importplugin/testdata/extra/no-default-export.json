@@ -1,0 +1,137 @@
+{
+ "rule": "import/no-default-export",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "export const foo = 'foo';",
+   "options": [],
+   "sourceType": "module",
+   "jsx": true,
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export { default as foo } from './bar';",
+   "options": [],
+   "sourceType": "module",
+   "jsx": true,
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export default function bar() {};",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "export default function bar() {};",
+   "options": [],
+   "sourceType": "module",
+   "jsx": true,
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-default-export",
+     "fatal": false,
+     "message": "Prefer named exports.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export default {};",
+   "options": [],
+   "sourceType": "module",
+   "jsx": true,
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-default-export",
+     "fatal": false,
+     "message": "Prefer named exports.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const foo = 1; export { foo as default };",
+   "options": [],
+   "sourceType": "module",
+   "jsx": true,
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-default-export",
+     "fatal": false,
+     "message": "Do not alias `foo` as `default`. Just export `foo` itself instead.",
+     "line": 1,
+     "column": 23,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export { default } from './bar';",
+   "options": [],
+   "sourceType": "module",
+   "jsx": true,
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-default-export",
+     "fatal": false,
+     "message": "Do not alias `default` as `default`. Just export `default` itself instead.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 9,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "export { 'default' as default } from './bar';",
+   "options": [],
+   "sourceType": "module",
+   "jsx": true,
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-default-export",
+     "fatal": false,
+     "message": "Do not alias `undefined` as `default`. Just export `undefined` itself instead.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 9,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

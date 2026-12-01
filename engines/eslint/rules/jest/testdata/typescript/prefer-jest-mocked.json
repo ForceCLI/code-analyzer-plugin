@@ -1,0 +1,913 @@
+{
+ "rule": "jest/prefer-jest-mocked",
+ "skipped": 0,
+ "skippedReasons": {},
+ "cases": [
+  {
+   "valid": true,
+   "code": "foo();",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.mocked(foo).mockReturnValue(1);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "bar.mockReturnValue(1);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "sinon.stub(foo).returns(1);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "foo.mockImplementation(() => 1);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "obj.foo();",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "mockFn.mockReturnValue(1);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "arr[0]();",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "obj.foo.mockReturnValue(1);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.spyOn(obj, 'foo').mockReturnValue(1);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "(foo as Mock.jest).mockReturnValue(1);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "type MockType = jest.Mock;\nconst mockFn = jest.fn();\n(mockFn as MockType).mockReturnValue(1);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "(foo as jest.Mock).mockReturnValue(1);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "jest/prefer-jest-mocked",
+     "fatal": false,
+     "message": "Prefer `jest.mocked()`",
+     "line": 1,
+     "column": 2,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": {
+      "range": [
+       1,
+       17
+      ],
+      "text": "jest.mocked(foo)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "(foo as unknown as string as unknown as jest.Mock).mockReturnValue(1);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "jest/prefer-jest-mocked",
+     "fatal": false,
+     "message": "Prefer `jest.mocked()`",
+     "line": 1,
+     "column": 2,
+     "endLine": 1,
+     "endColumn": 50,
+     "fix": {
+      "range": [
+       1,
+       49
+      ],
+      "text": "jest.mocked(foo)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "(foo as unknown as jest.Mock as unknown as jest.Mock).mockReturnValue(1);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "jest/prefer-jest-mocked",
+     "fatal": false,
+     "message": "Prefer `jest.mocked()`",
+     "line": 1,
+     "column": 2,
+     "endLine": 1,
+     "endColumn": 53,
+     "fix": {
+      "range": [
+       1,
+       52
+      ],
+      "text": "jest.mocked(foo)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "(<jest.Mock>foo).mockReturnValue(1);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "jest/prefer-jest-mocked",
+     "fatal": false,
+     "message": "Prefer `jest.mocked()`",
+     "line": 1,
+     "column": 2,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": {
+      "range": [
+       1,
+       15
+      ],
+      "text": "jest.mocked(foo)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "(foo as jest.Mock).mockImplementation(1);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "jest/prefer-jest-mocked",
+     "fatal": false,
+     "message": "Prefer `jest.mocked()`",
+     "line": 1,
+     "column": 2,
+     "endLine": 1,
+     "endColumn": 18,
+     "fix": {
+      "range": [
+       1,
+       17
+      ],
+      "text": "jest.mocked(foo)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "(foo as unknown as jest.Mock).mockReturnValue(1);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "jest/prefer-jest-mocked",
+     "fatal": false,
+     "message": "Prefer `jest.mocked()`",
+     "line": 1,
+     "column": 2,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       1,
+       28
+      ],
+      "text": "jest.mocked(foo)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "(<jest.Mock>foo as unknown).mockReturnValue(1);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "jest/prefer-jest-mocked",
+     "fatal": false,
+     "message": "Prefer `jest.mocked()`",
+     "line": 1,
+     "column": 2,
+     "endLine": 1,
+     "endColumn": 16,
+     "fix": {
+      "range": [
+       1,
+       15
+      ],
+      "text": "jest.mocked(foo)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "(Obj.foo as jest.Mock).mockReturnValue(1);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "jest/prefer-jest-mocked",
+     "fatal": false,
+     "message": "Prefer `jest.mocked()`",
+     "line": 1,
+     "column": 2,
+     "endLine": 1,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       1,
+       21
+      ],
+      "text": "jest.mocked(Obj.foo)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "([].foo as jest.Mock).mockReturnValue(1);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "jest/prefer-jest-mocked",
+     "fatal": false,
+     "message": "Prefer `jest.mocked()`",
+     "line": 1,
+     "column": 2,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": {
+      "range": [
+       1,
+       20
+      ],
+      "text": "jest.mocked([].foo)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "(foo as jest.MockedFunction).mockReturnValue(1);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "jest/prefer-jest-mocked",
+     "fatal": false,
+     "message": "Prefer `jest.mocked()`",
+     "line": 1,
+     "column": 2,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       1,
+       27
+      ],
+      "text": "jest.mocked(foo)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "(foo as jest.MockedFunction).mockImplementation(1);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "jest/prefer-jest-mocked",
+     "fatal": false,
+     "message": "Prefer `jest.mocked()`",
+     "line": 1,
+     "column": 2,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       1,
+       27
+      ],
+      "text": "jest.mocked(foo)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "(foo as unknown as jest.MockedFunction).mockReturnValue(1);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "jest/prefer-jest-mocked",
+     "fatal": false,
+     "message": "Prefer `jest.mocked()`",
+     "line": 1,
+     "column": 2,
+     "endLine": 1,
+     "endColumn": 39,
+     "fix": {
+      "range": [
+       1,
+       38
+      ],
+      "text": "jest.mocked(foo)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "(Obj.foo as jest.MockedFunction).mockReturnValue(1);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "jest/prefer-jest-mocked",
+     "fatal": false,
+     "message": "Prefer `jest.mocked()`",
+     "line": 1,
+     "column": 2,
+     "endLine": 1,
+     "endColumn": 32,
+     "fix": {
+      "range": [
+       1,
+       31
+      ],
+      "text": "jest.mocked(Obj.foo)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "(new Array(0).fill(null).foo as jest.MockedFunction).mockReturnValue(1);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "jest/prefer-jest-mocked",
+     "fatal": false,
+     "message": "Prefer `jest.mocked()`",
+     "line": 1,
+     "column": 2,
+     "endLine": 1,
+     "endColumn": 52,
+     "fix": {
+      "range": [
+       1,
+       51
+      ],
+      "text": "jest.mocked(new Array(0).fill(null).foo)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "(jest.fn(() => foo) as jest.MockedFunction).mockReturnValue(1);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "jest/prefer-jest-mocked",
+     "fatal": false,
+     "message": "Prefer `jest.mocked()`",
+     "line": 1,
+     "column": 2,
+     "endLine": 1,
+     "endColumn": 43,
+     "fix": {
+      "range": [
+       1,
+       42
+      ],
+      "text": "jest.mocked(jest.fn(() => foo))"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const mockedUseFocused = useFocused as jest.MockedFunction<typeof useFocused>;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "jest/prefer-jest-mocked",
+     "fatal": false,
+     "message": "Prefer `jest.mocked()`",
+     "line": 1,
+     "column": 26,
+     "endLine": 1,
+     "endColumn": 78,
+     "fix": {
+      "range": [
+       25,
+       77
+      ],
+      "text": "jest.mocked(useFocused)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const filter = (MessageService.getMessage as jest.Mock).mock.calls[0][0];",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "jest/prefer-jest-mocked",
+     "fatal": false,
+     "message": "Prefer `jest.mocked()`",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 55,
+     "fix": {
+      "range": [
+       16,
+       54
+      ],
+      "text": "jest.mocked(MessageService.getMessage)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "class A {}\n(foo as jest.MockedClass<A>)",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "jest/prefer-jest-mocked",
+     "fatal": false,
+     "message": "Prefer `jest.mocked()`",
+     "line": 2,
+     "column": 2,
+     "endLine": 2,
+     "endColumn": 28,
+     "fix": {
+      "range": [
+       12,
+       38
+      ],
+      "text": "jest.mocked(foo)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "(foo as jest.MockedObject<{method: () => void}>)",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "jest/prefer-jest-mocked",
+     "fatal": false,
+     "message": "Prefer `jest.mocked()`",
+     "line": 1,
+     "column": 2,
+     "endLine": 1,
+     "endColumn": 48,
+     "fix": {
+      "range": [
+       1,
+       47
+      ],
+      "text": "jest.mocked(foo)"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "(Obj['foo'] as jest.MockedFunction).mockReturnValue(1);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "jest/prefer-jest-mocked",
+     "fatal": false,
+     "message": "Prefer `jest.mocked()`",
+     "line": 1,
+     "column": 2,
+     "endLine": 1,
+     "endColumn": 35,
+     "fix": {
+      "range": [
+       1,
+       34
+      ],
+      "text": "jest.mocked(Obj['foo'])"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "(\n  new Array(100)\n    .fill(undefined)\n    .map(x => x.value)\n    .filter(v => !!v).myProperty as jest.MockedFunction<{\n    method: () => void;\n  }>\n).mockReturnValue(1);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "jest/prefer-jest-mocked",
+     "fatal": false,
+     "message": "Prefer `jest.mocked()`",
+     "line": 2,
+     "column": 3,
+     "endLine": 7,
+     "endColumn": 5,
+     "fix": {
+      "range": [
+       4,
+       149
+      ],
+      "text": "jest.mocked(new Array(100)\n    .fill(undefined)\n    .map(x => x.value)\n    .filter(v => !!v).myProperty)"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

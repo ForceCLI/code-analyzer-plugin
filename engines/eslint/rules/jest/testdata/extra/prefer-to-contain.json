@@ -1,0 +1,159 @@
+{
+ "rule": "jest/prefer-to-contain",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "expect(a.includes(...b)).toBe(true);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "expect(a.includes(b, c)).toBe(true);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "expect().toBe(true);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "expect(a['includes'](b)).toBe(true);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-to-contain",
+     "fatal": false,
+     "message": "Use toContain() instead",
+     "line": 1,
+     "column": 26,
+     "endLine": 1,
+     "endColumn": 30,
+     "fix": {
+      "range": [
+       8,
+       34
+      ],
+      "text": ").toContain(b"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "expect(a?.includes(b)).toBe(true);",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "expect(a.includes(b)).resolves.not.toEqual(false);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-to-contain",
+     "fatal": false,
+     "message": "Use toContain() instead",
+     "line": 1,
+     "column": 36,
+     "endLine": 1,
+     "endColumn": 43,
+     "fix": {
+      "range": [
+       8,
+       48
+      ],
+      "text": ").toContain(b"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "expect(a . includes(b)).toBe(false);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-to-contain",
+     "fatal": false,
+     "message": "Use toContain() instead",
+     "line": 1,
+     "column": 25,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       34
+      ],
+      "text": ").not.toContain(b"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "expect((a)[('includes')](b)).toBe(true);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-to-contain",
+     "fatal": false,
+     "message": "Use toContain() instead",
+     "line": 1,
+     "column": 30,
+     "endLine": 1,
+     "endColumn": 34,
+     "fix": {
+      "range": [
+       11,
+       38
+      ],
+      "text": ").toContain(b"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "expect((a).includes(b)).toBe(true);",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-to-contain",
+     "fatal": false,
+     "message": "Use toContain() instead",
+     "line": 1,
+     "column": 25,
+     "endLine": 1,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       10,
+       33
+      ],
+      "text": ").toContain(b"
+     },
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

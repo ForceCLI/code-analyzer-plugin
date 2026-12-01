@@ -1,0 +1,531 @@
+{
+ "rule": "jest/prefer-hooks-in-order",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "beforeAll(() => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "beforeEach(() => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "afterEach(() => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "afterAll(() => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe(() => {})",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "beforeAll(() => {});\nbeforeEach(() => {});\nafterEach(() => {});\nafterAll(() => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('foo', () => {\n  someSetupFn();\n  beforeEach(() => {});\n  afterEach(() => {});\n\n  test('bar', () => {\n    someFn();\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "beforeAll(() => {});\nafterAll(() => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "beforeEach(() => {});\nafterEach(() => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "beforeAll(() => {});\nafterEach(() => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "beforeAll(() => {});\nbeforeEach(() => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "afterEach(() => {});\nafterAll(() => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "beforeAll(() => {});\nbeforeAll(() => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('my test', () => {\n  afterEach(() => {});\n  afterAll(() => {});\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('my test', () => {\n  afterEach(() => {});\n  afterAll(() => {});\n\n  doSomething();\n\n  beforeAll(() => {});\n  beforeEach(() => {});\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('my test', () => {\n  afterEach(() => {});\n  afterAll(() => {});\n\n  it('is a test', () => {});\n\n  beforeAll(() => {});\n  beforeEach(() => {});\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('my test', () => {\n  afterAll(() => {});\n\n  describe('when something is true', () => {\n    beforeAll(() => {});\n    beforeEach(() => {});\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('my test', () => {\n  afterAll(() => {});\n\n  describe('when something is true', () => {\n    beforeAll(() => {});\n    beforeEach(() => {});\n\n    it('does something', () => {});\n\n    beforeAll(() => {});\n    beforeEach(() => {});\n  });\n\n  beforeAll(() => {});\n  beforeEach(() => {});\n});\n\ndescribe('my test', () => {\n  beforeAll(() => {});\n  beforeEach(() => {});\n  afterAll(() => {});\n\n  describe('when something is true', () => {\n    it('does something', () => {});\n\n    beforeAll(() => {});\n    beforeEach(() => {});\n  });\n\n  beforeAll(() => {});\n  beforeEach(() => {});\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const withDatabase = () => {\n  beforeAll(() => {\n    createMyDatabase();\n  });\n  afterAll(() => {\n    removeMyDatabase();\n  });\n};\n\ndescribe('my test', () => {\n  withDatabase();\n\n  afterAll(() => {});\n\n  describe('when something is true', () => {\n    beforeAll(() => {});\n    beforeEach(() => {});\n\n    it('does something', () => {});\n\n    beforeAll(() => {});\n    beforeEach(() => {});\n  });\n\n  beforeAll(() => {});\n  beforeEach(() => {});\n});\n\ndescribe('my test', () => {\n  beforeAll(() => {});\n  beforeEach(() => {});\n  afterAll(() => {});\n\n  withDatabase();\n\n  describe('when something is true', () => {\n    it('does something', () => {});\n\n    beforeAll(() => {});\n    beforeEach(() => {});\n  });\n\n  beforeAll(() => {});\n  beforeEach(() => {});\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('foo', () => {\n  beforeAll(() => {\n    createMyDatabase();\n  });\n\n  beforeEach(() => {\n    seedMyDatabase();\n  });\n\n  it('accepts this input', () => {\n    // ...\n  });\n\n  it('returns that value', () => {\n    // ...\n  });\n\n  describe('when the database has specific values', () => {\n    const specificValue = '...';\n\n    beforeEach(() => {\n      seedMyDatabase(specificValue);\n    });\n\n    it('accepts that input', () => {\n      // ...\n    });\n\n    it('throws an error', () => {\n      // ...\n    });\n\n    beforeEach(() => {\n      mockLogger();\n    });\n\n    afterEach(() => {\n      clearLogger();\n    });\n\n    it('logs a message', () => {\n      // ...\n    });\n  });\n\n  afterAll(() => {\n    removeMyDatabase();\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "describe('A file with a lot of test', () => {\n  beforeAll(() => {\n    setupTheDatabase();\n    createMocks();\n  });\n\n  beforeAll(() => {\n    doEvenMore();\n  });\n\n  beforeEach(() => {\n    cleanTheDatabase();\n    resetSomeThings();\n  });\n\n  afterEach(() => {\n    cleanTheDatabase();\n    resetSomeThings();\n  });\n\n  afterAll(() => {\n    closeTheDatabase();\n    stop();\n  });\n\n  it('does something', () => {\n    const thing = getThing();\n    expect(thing).toBe('something');\n  });\n\n  it('throws', () => {\n    // Do something that throws\n  });\n\n  describe('Also have tests in here', () => {\n    afterAll(() => {});\n    it('tests something', () => {});\n    it('tests something else', () => {});\n    beforeAll(()=>{});\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "const withDatabase = () => {\n  afterAll(() => {\n    removeMyDatabase();\n  });\n  beforeAll(() => {\n    createMyDatabase();\n  });\n};",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-hooks-in-order",
+     "fatal": false,
+     "message": "`beforeAll` hooks should be before any `afterAll` hooks",
+     "line": 5,
+     "column": 3,
+     "endLine": 7,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "afterAll(() => {\n  removeMyDatabase();\n});\nbeforeAll(() => {\n  createMyDatabase();\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-hooks-in-order",
+     "fatal": false,
+     "message": "`beforeAll` hooks should be before any `afterAll` hooks",
+     "line": 4,
+     "column": 1,
+     "endLine": 6,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "afterAll(() => {});\nbeforeAll(() => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-hooks-in-order",
+     "fatal": false,
+     "message": "`beforeAll` hooks should be before any `afterAll` hooks",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "afterEach(() => {});\nbeforeEach(() => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-hooks-in-order",
+     "fatal": false,
+     "message": "`beforeEach` hooks should be before any `afterEach` hooks",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "afterEach(() => {});\nbeforeAll(() => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-hooks-in-order",
+     "fatal": false,
+     "message": "`beforeAll` hooks should be before any `afterEach` hooks",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "beforeEach(() => {});\nbeforeAll(() => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-hooks-in-order",
+     "fatal": false,
+     "message": "`beforeAll` hooks should be before any `beforeEach` hooks",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "afterAll(() => {});\nafterEach(() => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-hooks-in-order",
+     "fatal": false,
+     "message": "`afterEach` hooks should be before any `afterAll` hooks",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "afterAll(() => {});\n// The afterEach should do this\n// This comment does not matter for the order\nafterEach(() => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-hooks-in-order",
+     "fatal": false,
+     "message": "`afterEach` hooks should be before any `afterAll` hooks",
+     "line": 4,
+     "column": 1,
+     "endLine": 4,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "afterAll(() => {});\nafterAll(() => {});\nafterEach(() => {});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-hooks-in-order",
+     "fatal": false,
+     "message": "`afterEach` hooks should be before any `afterAll` hooks",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('my test', () => {\n  afterAll(() => {});\n  afterEach(() => {});\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-hooks-in-order",
+     "fatal": false,
+     "message": "`afterEach` hooks should be before any `afterAll` hooks",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('my test', () => {\n  afterAll(() => {});\n  afterEach(() => {});\n\n  doSomething();\n\n  beforeEach(() => {});\n  beforeAll(() => {});\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-hooks-in-order",
+     "fatal": false,
+     "message": "`afterEach` hooks should be before any `afterAll` hooks",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-hooks-in-order",
+     "fatal": false,
+     "message": "`beforeAll` hooks should be before any `beforeEach` hooks",
+     "line": 8,
+     "column": 3,
+     "endLine": 8,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('my test', () => {\n  afterAll(() => {});\n  afterEach(() => {});\n\n  it('is a test', () => {});\n\n  beforeEach(() => {});\n  beforeAll(() => {});\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-hooks-in-order",
+     "fatal": false,
+     "message": "`afterEach` hooks should be before any `afterAll` hooks",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-hooks-in-order",
+     "fatal": false,
+     "message": "`beforeAll` hooks should be before any `beforeEach` hooks",
+     "line": 8,
+     "column": 3,
+     "endLine": 8,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('my test', () => {\n  afterAll(() => {});\n\n  describe('when something is true', () => {\n    beforeEach(() => {});\n    beforeAll(() => {});\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-hooks-in-order",
+     "fatal": false,
+     "message": "`beforeAll` hooks should be before any `beforeEach` hooks",
+     "line": 6,
+     "column": 5,
+     "endLine": 6,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('my test', () => {\n  beforeAll(() => {});\n  afterAll(() => {});\n  beforeAll(() => {});\n\n  describe('when something is true', () => {\n    beforeAll(() => {});\n    afterEach(() => {});\n    beforeEach(() => {});\n    afterEach(() => {});\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-hooks-in-order",
+     "fatal": false,
+     "message": "`beforeAll` hooks should be before any `afterAll` hooks",
+     "line": 4,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-hooks-in-order",
+     "fatal": false,
+     "message": "`beforeEach` hooks should be before any `afterEach` hooks",
+     "line": 9,
+     "column": 5,
+     "endLine": 9,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('my test', () => {\n  beforeAll(() => {});\n  beforeAll(() => {});\n  afterAll(() => {});\n\n  it('foo nested', () => {\n    // this is a test\n  });\n\n  describe('when something is true', () => {\n    beforeAll(() => {});\n    afterEach(() => {});\n\n    it('foo nested', () => {\n      // this is a test\n    });\n\n    describe('deeply nested', () => {\n      afterAll(() => {});\n      afterAll(() => {});\n      // This comment does nothing\n      afterEach(() => {});\n\n      it('foo nested', () => {\n        // this is a test\n      });\n    })\n    beforeEach(() => {});\n    afterEach(() => {});\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-hooks-in-order",
+     "fatal": false,
+     "message": "`afterEach` hooks should be before any `afterAll` hooks",
+     "line": 22,
+     "column": 7,
+     "endLine": 22,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('my test', () => {\n  const setupDatabase = () => {\n    beforeEach(() => {\n      initDatabase();\n      fillWithData();\n    });\n    beforeAll(() => {\n      setupMocks();\n    });\n  };\n\n  it('foo', () => {\n    // this is a test\n  });\n\n  describe('my nested test', () => {\n    afterAll(() => {});\n    afterEach(() => {});\n\n    it('foo nested', () => {\n      // this is a test\n    });\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-hooks-in-order",
+     "fatal": false,
+     "message": "`beforeAll` hooks should be before any `beforeEach` hooks",
+     "line": 7,
+     "column": 5,
+     "endLine": 9,
+     "endColumn": 7,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-hooks-in-order",
+     "fatal": false,
+     "message": "`afterEach` hooks should be before any `afterAll` hooks",
+     "line": 18,
+     "column": 5,
+     "endLine": 18,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "describe('foo', () => {\n  beforeEach(() => {\n    seedMyDatabase();\n  });\n\n  beforeAll(() => {\n    createMyDatabase();\n  });\n\n  it('accepts this input', () => {\n    // ...\n  });\n\n  it('returns that value', () => {\n    // ...\n  });\n\n  describe('when the database has specific values', () => {\n    const specificValue = '...';\n\n    beforeEach(() => {\n      seedMyDatabase(specificValue);\n    });\n\n    it('accepts that input', () => {\n      // ...\n    });\n\n    it('throws an error', () => {\n      // ...\n    });\n\n    afterEach(() => {\n      clearLogger();\n    });\n\n    beforeEach(() => {\n      mockLogger();\n    });\n\n    it('logs a message', () => {\n      // ...\n    });\n  });\n\n  afterAll(() => {\n    removeMyDatabase();\n  });\n});",
+   "options": [],
+   "parser": "babel",
+   "messages": [
+    {
+     "ruleId": "jest/prefer-hooks-in-order",
+     "fatal": false,
+     "message": "`beforeAll` hooks should be before any `beforeEach` hooks",
+     "line": 6,
+     "column": 3,
+     "endLine": 8,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "jest/prefer-hooks-in-order",
+     "fatal": false,
+     "message": "`beforeEach` hooks should be before any `afterEach` hooks",
+     "line": 37,
+     "column": 5,
+     "endLine": 39,
+     "endColumn": 7,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

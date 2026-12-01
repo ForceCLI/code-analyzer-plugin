@@ -1,0 +1,131 @@
+{
+ "rule": "jest/valid-expect-with-promise",
+ "skipped": 0,
+ "skippedReasons": {},
+ "cases": [
+  {
+   "valid": true,
+   "code": "expect().toBe(1);\nexpect().resolves.toBe(1);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-with-promise",
+     "fatal": false,
+     "message": "Subject is not a promise so resolves is not needed",
+     "line": 2,
+     "column": 10,
+     "endLine": 2,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const t: { then(...args: Array<(v: unknown) => void>): void };\nexpect(t).toBe(1);\nexpect(t).resolves.toBe(1);",
+   "options": [
+    {
+     "checkThenables": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-with-promise",
+     "fatal": false,
+     "message": "Subject is not a promise so resolves is not needed",
+     "line": 3,
+     "column": 11,
+     "endLine": 3,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const t: { then(a: (v: unknown) => void, b: ((e: unknown) => void) | string): void };\nexpect(t).toBe(1);\nexpect(t).resolves.toBe(1);",
+   "options": [
+    {
+     "checkThenables": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-with-promise",
+     "fatal": false,
+     "message": "Subject is a promise so resolve or reject should be used",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare const p: Promise<number> | number;\nexpect(p).toBe(1);\nexpect(p).rejects.not.toBe(1);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+   },
+   "messages": [
+    {
+     "ruleId": "jest/valid-expect-with-promise",
+     "fatal": false,
+     "message": "Subject is not a promise so rejects is not needed",
+     "line": 3,
+     "column": 11,
+     "endLine": 3,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

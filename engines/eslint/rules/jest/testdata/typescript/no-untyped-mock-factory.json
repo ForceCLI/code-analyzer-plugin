@@ -1,0 +1,397 @@
+{
+ "rule": "jest/no-untyped-mock-factory",
+ "skipped": 0,
+ "skippedReasons": {},
+ "cases": [
+  {
+   "valid": true,
+   "code": "jest.mock('random-number');",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.mock<typeof import('../moduleName')>('../moduleName', () => {\n  return jest.fn(() => 42);\n});",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.mock<typeof import('./module')>('./module', () => ({\n  ...jest.requireActual('./module'),\n  foo: jest.fn()\n}));",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.mock<typeof import('foo')>('bar', () => ({\n  ...jest.requireActual('bar'),\n  foo: jest.fn()\n}));",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.doMock('./module', (): typeof import('./module') => ({\n  ...jest.requireActual('./module'),\n  foo: jest.fn()\n}));",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.mock('../moduleName', function (): typeof import('../moduleName') {\n  return jest.fn(() => 42);\n});",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.mock<() => number>('random-num', () => {\n  return jest.fn(() => 42);\n});",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest['doMock']<() => number>('random-num', () => {\n  return jest.fn(() => 42);\n});",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.mock<any>('random-num', () => {\n  return jest.fn(() => 42);\n});",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.mock(\n  '../moduleName',\n  () => {\n    return jest.fn(() => 42)\n  },\n  {virtual: true},\n);",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "jest.mock('../moduleName', function (): (() => number) {\n  return jest.fn(() => 42);\n});",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "mockito<() => number>('foo', () => {\n  return jest.fn(() => 42);\n});",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "jest.mock('../moduleName', () => {\n  return jest.fn(() => 42);\n});",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "jest/no-untyped-mock-factory",
+     "fatal": false,
+     "message": "Add a type parameter to the mock factory such as `typeof import('../moduleName')`",
+     "line": 1,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 3,
+     "fix": {
+      "range": [
+       9,
+       9
+      ],
+      "text": "<typeof import('../moduleName')>"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest.mock(\"./module\", () => ({\n  ...jest.requireActual('./module'),\n  foo: jest.fn()\n}));",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "jest/no-untyped-mock-factory",
+     "fatal": false,
+     "message": "Add a type parameter to the mock factory such as `typeof import(\"./module\")`",
+     "line": 1,
+     "column": 1,
+     "endLine": 4,
+     "endColumn": 4,
+     "fix": {
+      "range": [
+       9,
+       9
+      ],
+      "text": "<typeof import(\"./module\")>"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest.mock('random-num', () => {\n  return jest.fn(() => 42);\n});",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "jest/no-untyped-mock-factory",
+     "fatal": false,
+     "message": "Add a type parameter to the mock factory such as `typeof import('random-num')`",
+     "line": 1,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 3,
+     "fix": {
+      "range": [
+       9,
+       9
+      ],
+      "text": "<typeof import('random-num')>"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest.doMock('random-num', () => {\n  return jest.fn(() => 42);\n});",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "jest/no-untyped-mock-factory",
+     "fatal": false,
+     "message": "Add a type parameter to the mock factory such as `typeof import('random-num')`",
+     "line": 1,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 3,
+     "fix": {
+      "range": [
+       11,
+       11
+      ],
+      "text": "<typeof import('random-num')>"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "jest['mock']('random-num', () => {\n  return jest.fn(() => 42);\n});",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "jest/no-untyped-mock-factory",
+     "fatal": false,
+     "message": "Add a type parameter to the mock factory such as `typeof import('random-num')`",
+     "line": 1,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 3,
+     "fix": {
+      "range": [
+       12,
+       12
+      ],
+      "text": "<typeof import('random-num')>"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const moduleToMock = 'random-num';\njest.mock(moduleToMock, () => {\n  return jest.fn(() => 42);\n});",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "jest/no-untyped-mock-factory",
+     "fatal": false,
+     "message": "Add a type parameter to the mock factory such as `typeof import(./module-name)`",
+     "line": 2,
+     "column": 1,
+     "endLine": 4,
+     "endColumn": 3,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

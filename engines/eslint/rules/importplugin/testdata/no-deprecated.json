@@ -1,0 +1,771 @@
+{
+ "rule": "import/no-deprecated",
+ "skipped": 3,
+ "cases": [
+  {
+   "valid": true,
+   "code": "import { x } from './fake' ",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import bar from './bar'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { fine } from './deprecated'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { _undocumented } from './deprecated'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { fn } from './deprecated'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/docstyle": [
+     "tomdoc"
+    ]
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { fine } from './tomdoc-deprecated'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/docstyle": [
+     "tomdoc"
+    ]
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { _undocumented } from './tomdoc-deprecated'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/docstyle": [
+     "tomdoc"
+    ]
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as depd from './deprecated'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as depd from './deprecated'; console.log(depd.fine())",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { deepDep } from './deep-deprecated'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { deepDep } from './deep-deprecated'; console.log(deepDep.fine())",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { deepDep } from './deep-deprecated'; function x(deepDep) { console.log(deepDep.MY_TERRIBLE_ACTION) }",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "for (let { foo, bar } of baz) {}",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "for (let [ foo, bar ] of baz) {}",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "const { x, y } = bar",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let x; export { x }",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "let x; export { x as y }",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export const x = null",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export var x = null",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export let x = null",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export default x",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export default class x {}",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import json from \"./data.json\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/extensions": [
+     ".js"
+    ]
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import foo from \"./foobar.json\";",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/extensions": [
+     ".js"
+    ]
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import foo from \"./foobar\";",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/extensions": [
+     ".js"
+    ]
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { foo } from \"./issue-370-commonjs-namespace/bar\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/ignore": [
+     "foo"
+    ]
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "export * from \"./issue-370-commonjs-namespace/bar\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/ignore": [
+     "foo"
+    ]
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import * as a from \"./commonjs-namespace/a\"; a.b",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { foo } from \"./ignore.invalid.extension\"",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "import './malformed.js'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Parse errors in imported module './malformed.js': Missing semicolon. (1:10) (1:10)",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { fn } from './deprecated'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated: please use 'x' instead.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import TerribleClass from './deprecated'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated: this is awful, use NotAsBadClass.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { MY_TERRIBLE_ACTION } from './deprecated'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated: please stop sending/handling this action type.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { fn } from './deprecated'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/docstyle": [
+     "jsdoc",
+     "tomdoc"
+    ]
+   },
+   "messages": [
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated: please use 'x' instead.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { fn } from './tomdoc-deprecated'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/docstyle": [
+     "tomdoc"
+    ]
+   },
+   "messages": [
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated: This function is terrible.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import TerribleClass from './tomdoc-deprecated'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/docstyle": [
+     "tomdoc"
+    ]
+   },
+   "messages": [
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated: this is awful, use NotAsBadClass.",
+     "line": 1,
+     "column": 8,
+     "endLine": 1,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { MY_TERRIBLE_ACTION } from './tomdoc-deprecated'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "settings": {
+    "import/docstyle": [
+     "tomdoc"
+    ]
+   },
+   "messages": [
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated: Please stop sending/handling this action type.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { MY_TERRIBLE_ACTION } from './deprecated'; function shadow(MY_TERRIBLE_ACTION) { console.log(MY_TERRIBLE_ACTION); }",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated: please stop sending/handling this action type.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { MY_TERRIBLE_ACTION, fine } from './deprecated'; console.log(fine)",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated: please stop sending/handling this action type.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { MY_TERRIBLE_ACTION } from './deprecated'; console.log(MY_TERRIBLE_ACTION)",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated: please stop sending/handling this action type.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated: please stop sending/handling this action type.",
+     "line": 1,
+     "column": 64,
+     "endLine": 1,
+     "endColumn": 82,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { MY_TERRIBLE_ACTION } from './deprecated'; console.log(someOther.MY_TERRIBLE_ACTION)",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated: please stop sending/handling this action type.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { MY_TERRIBLE_ACTION } from './deprecated'; console.log(MY_TERRIBLE_ACTION.whatever())",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated: please stop sending/handling this action type.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated: please stop sending/handling this action type.",
+     "line": 1,
+     "column": 64,
+     "endLine": 1,
+     "endColumn": 82,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { MY_TERRIBLE_ACTION } from './deprecated'; console.log(MY_TERRIBLE_ACTION(this, is, the, worst))",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated: please stop sending/handling this action type.",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated: please stop sending/handling this action type.",
+     "line": 1,
+     "column": 64,
+     "endLine": 1,
+     "endColumn": 82,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import Thing from './deprecated-file'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated: this module is the worst.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import Thing from './deprecated-file'; console.log(other.Thing)",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated: this module is the worst.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import * as depd from './deprecated'; console.log(depd.MY_TERRIBLE_ACTION)",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated: please stop sending/handling this action type.",
+     "line": 1,
+     "column": 56,
+     "endLine": 1,
+     "endColumn": 74,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import * as deep from './deep-deprecated'; console.log(deep.deepDep.MY_TERRIBLE_ACTION)",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated: please stop sending/handling this action type.",
+     "line": 1,
+     "column": 69,
+     "endLine": 1,
+     "endColumn": 87,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { deepDep } from './deep-deprecated'; console.log(deepDep.MY_TERRIBLE_ACTION)",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated: please stop sending/handling this action type.",
+     "line": 1,
+     "column": 66,
+     "endLine": 1,
+     "endColumn": 84,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { deepDep } from './deep-deprecated'; function x(deepNDep) { console.log(deepDep.MY_TERRIBLE_ACTION) }",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated: please stop sending/handling this action type.",
+     "line": 1,
+     "column": 89,
+     "endLine": 1,
+     "endColumn": 107,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": true,
+   "code": "function x(deepDep) { console.log(deepDep.MY_TERRIBLE_ACTION) } import { deepDep } from './deep-deprecated'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "console.log(MY_TERRIBLE_ACTION); import { MY_TERRIBLE_ACTION } from './deprecated'",
+   "options": [],
+   "parser": "babel",
+   "filename": "tests/files/foo.js",
+   "messages": [
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated: please stop sending/handling this action type.",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "import/no-deprecated",
+     "fatal": false,
+     "message": "Deprecated: please stop sending/handling this action type.",
+     "line": 1,
+     "column": 43,
+     "endLine": 1,
+     "endColumn": 61,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+{
+ "rule": "@lwc/lwc/ssr-no-unsupported-node-api",
+ "skipped": 0,
+ "cases": [
+  {
+   "valid": true,
+   "code": "!import.meta.env.SSR ? fs.x() : 0; if (!import.meta.env.SSR) require('fs');",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "import { LightningElement } from 'lwc'; export default class extends LightningElement { foo() { require('fs'); } }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "require('fs'); fs.readFileSync(); fs['x'](); child_process.exec(); perf_hooks.now?.(); fs?.y(); class A extends B { m() { super.x(); fs.z(); } }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-unsupported-node-api",
+     "fatal": false,
+     "message": "The unsupported Node API calls are not allowed in SSR-able components.",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/ssr-no-unsupported-node-api",
+     "fatal": false,
+     "message": "The unsupported Node API calls are not allowed in SSR-able components.",
+     "line": 1,
+     "column": 16,
+     "endLine": 1,
+     "endColumn": 33,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/ssr-no-unsupported-node-api",
+     "fatal": false,
+     "message": "The unsupported Node API calls are not allowed in SSR-able components.",
+     "line": 1,
+     "column": 35,
+     "endLine": 1,
+     "endColumn": 44,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/ssr-no-unsupported-node-api",
+     "fatal": false,
+     "message": "The unsupported Node API calls are not allowed in SSR-able components.",
+     "line": 1,
+     "column": 46,
+     "endLine": 1,
+     "endColumn": 66,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/ssr-no-unsupported-node-api",
+     "fatal": false,
+     "message": "The unsupported Node API calls are not allowed in SSR-able components.",
+     "line": 1,
+     "column": 68,
+     "endLine": 1,
+     "endColumn": 86,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/ssr-no-unsupported-node-api",
+     "fatal": false,
+     "message": "The unsupported Node API calls are not allowed in SSR-able components.",
+     "line": 1,
+     "column": 88,
+     "endLine": 1,
+     "endColumn": 95,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@lwc/lwc/ssr-no-unsupported-node-api",
+     "fatal": false,
+     "message": "The unsupported Node API calls are not allowed in SSR-able components.",
+     "line": 1,
+     "column": 134,
+     "endLine": 1,
+     "endColumn": 140,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "import { LightningElement } from 'lwc'; function helper() { fs.a(); } export default class extends LightningElement { connectedCallback() { helper(); } }",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-unsupported-node-api",
+     "fatal": false,
+     "message": "The unsupported Node API calls are not allowed in SSR-able components.",
+     "line": 1,
+     "column": 61,
+     "endLine": 1,
+     "endColumn": 67,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

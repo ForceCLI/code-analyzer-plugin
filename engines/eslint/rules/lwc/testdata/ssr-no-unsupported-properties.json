@@ -1,0 +1,498 @@
+{
+ "rule": "@lwc/lwc/ssr-no-unsupported-properties",
+ "skipped": 33,
+ "cases": [
+  {
+   "valid": true,
+   "code": "\n                import { LightningElement } from 'lwc';\n                import tmplA from './a.html';\n\n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    // we can't use this.querySelector here\n                  }\n                  renderedCallback() {\n                    this.querySelector('span')?.foo();\n                  }\n                  bar() {\n                    this.querySelector('span')?.foo();\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import { LightningElement } from 'lwc';\n                import tmplA from './a.html';\n\n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    // we can't use this.querySelector here\n                  }\n                  renderedCallback() {\n                    this.bar();\n                  }\n                  bar() {\n                    this.querySelector('span')?.foo();\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import { LightningElement } from 'lwc';\n                import tmplA from './a.html';\n\n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    // we can't use this.lastChild here\n                  }\n                  renderedCallback() {\n                    this.bar();\n                  }\n                  bar() {\n                    doSomething(this.lastChild);\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import { LightningElement } from 'lwc';\n                import tmplA from './a.html';\n\n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    // we can't use this.ownerDocument here\n                  }\n                  bar() {\n                    doSomething(this.ownerDocument);\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import { LightningElement } from 'lwc';\n\n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    if(typeof document !== 'undefined') {\n                      doSomething(this.lastElementChild);\n                    }\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import { LightningElement } from 'lwc';\n\n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    if (!import.meta.env.SSR) {\n                      this.querySelector('span').getAttribute('role');\n                    }\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n                import { LightningElement } from 'lwc';\n                \n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    if (!import.meta.env.SSR && !randomOtherCheck) {\n                      this.querySelector('span').getAttribute('role');\n                    }\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n              import { LightningElement } from 'lwc';\n              \n              export default class Foo extends LightningElement {\n                connectedCallback() {\n                  if (!import.meta.env.SSR && randomOtherCheck) {\n                    this.querySelector('span').getAttribute('role');\n                  }\n                }\n              }\n          ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n              import { LightningElement } from 'lwc';\n              \n              export default class Foo extends LightningElement {\n                connectedCallback() {\n                  if (randomOtherCheck && !import.meta.env.SSR) {\n                    this.querySelector('span').getAttribute('role');\n                  }\n                }\n              }\n          ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n              import { LightningElement } from 'lwc';\n              \n              export default class Foo extends LightningElement {\n                connectedCallback() {\n                  if (!a && b && !c && d && !import.meta.env.SSR) {\n                    this.querySelector('span').getAttribute('role');\n                  }\n                }\n              }\n          ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n              import { LightningElement } from 'lwc';\n              \n              export default class Foo extends LightningElement {\n                connectedCallback() {\n                  if (a && (b && !import.meta.env.SSR)) {\n                    this.querySelector('span').getAttribute('role');\n                  }\n                }\n              }\n          ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n              import { LightningElement } from 'lwc';\n\n              export default class Foo extends LightningElement {\n                connectedCallback() {\n                  return !import.meta.env.SSR ? this.querySelector('button') : null;\n                }\n              }\n          ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n              import { LightningElement } from 'lwc';\n              \n              export default class Foo extends LightningElement {\n                connectedCallback() {\n                  if (randomOtherCheck && typeof window !== 'undefined') {\n                    this.querySelector('span').getAttribute('role');\n                  }\n                }\n              }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\n              import { LightningElement } from 'lwc';\n\n              export default class Foo extends LightningElement {\n                handleFocus() {\n                  this.dispatchEvent(new CustomEvent('focus'));\n                }\n              }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\n                import { LightningElement } from 'lwc';\n                import tmplA from './a.html';\n\n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    this.querySelector('span')?.foo();\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-unsupported-properties",
+     "fatal": false,
+     "message": "`querySelector` is unsupported in SSR. Consider guarding access to `querySelector` via `import.meta.env.SSR`.",
+     "line": 7,
+     "column": 21,
+     "endLine": 7,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                import { LightningElement } from 'lwc';\n                import tmplA from './a.html';\n\n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    this.foo();\n                  }\n                  foo() {\n                    this.querySelectorAll('span')?.foo();\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-unsupported-properties",
+     "fatal": false,
+     "message": "`querySelectorAll` is unsupported in SSR. Consider guarding access to `querySelectorAll` via `import.meta.env.SSR`.",
+     "line": 10,
+     "column": 21,
+     "endLine": 10,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                import { LightningElement } from 'lwc';\n                import tmplA from './a.html';\n\n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    this.foo();\n                  }\n                  foo() {\n                    doSomethingWith(this.lastChild);\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-unsupported-properties",
+     "fatal": false,
+     "message": "`lastChild` is unsupported in SSR. Consider guarding access to `lastChild` via `import.meta.env.SSR`.",
+     "line": 10,
+     "column": 37,
+     "endLine": 10,
+     "endColumn": 51,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                import { LightningElement } from 'lwc';\n                import tmplA from './a.html';\n\n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    doSomethingWith(this.dispatchEvent);\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-unsupported-properties",
+     "fatal": false,
+     "message": "`dispatchEvent` is unsupported in SSR. Consider guarding access to `dispatchEvent` via `import.meta.env.SSR`.",
+     "line": 7,
+     "column": 37,
+     "endLine": 7,
+     "endColumn": 55,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                import { LightningElement } from 'lwc';\n                import tmplA from './a.html';\n\n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    this.foo();\n                  }\n                  renderedCallback() {\n                    this.foo();\n                  }\n                  foo() {\n                    doSomethingWith(this.getBoundingClientRect);\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-unsupported-properties",
+     "fatal": false,
+     "message": "`getBoundingClientRect` is unsupported in SSR. Consider guarding access to `getBoundingClientRect` via `import.meta.env.SSR`.",
+     "line": 13,
+     "column": 37,
+     "endLine": 13,
+     "endColumn": 63,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              import { LightningElement } from 'lwc';\n              import tmplA from './a.html';\n\n              export default class Foo extends LightningElement {\n                connectedCallback() {\n                  this.foo();\n                }\n                renderedCallback() {\n                  this.foo();\n                }\n                foo() {\n                  doSomethingWith(this.querySelector);\n                }\n              }\n          ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-unsupported-properties",
+     "fatal": false,
+     "message": "`querySelector` is unsupported in SSR. Consider guarding access to `querySelector` via `import.meta.env.SSR`.",
+     "line": 13,
+     "column": 35,
+     "endLine": 13,
+     "endColumn": 53,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              import { LightningElement } from 'lwc';\n              import tmplA from './a.html';\n\n              export default class Foo extends LightningElement {\n                connectedCallback() {\n                  this.foo();\n                }\n                renderedCallbac() {\n                  this.foo();\n                }\n                foo() {\n                  doSomethingWith(this.querySelectorAll);\n                }\n              }\n          ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-unsupported-properties",
+     "fatal": false,
+     "message": "`querySelectorAll` is unsupported in SSR. Consider guarding access to `querySelectorAll` via `import.meta.env.SSR`.",
+     "line": 13,
+     "column": 35,
+     "endLine": 13,
+     "endColumn": 56,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                import { LightningElement } from 'lwc';\n\n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    this.querySelector?.('span').foo();\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-unsupported-properties",
+     "fatal": false,
+     "message": "`querySelector` is unsupported in SSR. Consider guarding access to `querySelector` via `import.meta.env.SSR`.",
+     "line": 6,
+     "column": 21,
+     "endLine": 6,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                import { LightningElement } from 'lwc';\n\n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    this.querySelector?.('span')?.getAttribute('role');\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-unsupported-properties",
+     "fatal": false,
+     "message": "`querySelector` is unsupported in SSR. Consider guarding access to `querySelector` via `import.meta.env.SSR`.",
+     "line": 6,
+     "column": 21,
+     "endLine": 6,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                import { LightningElement } from 'lwc';\n\n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    this.querySelector?.('span')?.firstElementChild?.id;\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-unsupported-properties",
+     "fatal": false,
+     "message": "`querySelector` is unsupported in SSR. Consider guarding access to `querySelector` via `import.meta.env.SSR`.",
+     "line": 6,
+     "column": 21,
+     "endLine": 6,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                import { LightningElement } from 'lwc';\n\n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    this.querySelector?.('span').getAttribute('role');\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-unsupported-properties",
+     "fatal": false,
+     "message": "`querySelector` is unsupported in SSR. Consider guarding access to `querySelector` via `import.meta.env.SSR`.",
+     "line": 6,
+     "column": 21,
+     "endLine": 6,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                import { LightningElement } from 'lwc';\n\n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    this.querySelector?.('span').getAttribute?.('role').startsWith('button');\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-unsupported-properties",
+     "fatal": false,
+     "message": "`querySelector` is unsupported in SSR. Consider guarding access to `querySelector` via `import.meta.env.SSR`.",
+     "line": 6,
+     "column": 21,
+     "endLine": 6,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                import { LightningElement } from 'lwc';\n\n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    this.querySelector?.('span')?.children?.item?.(0);\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-unsupported-properties",
+     "fatal": false,
+     "message": "`querySelector` is unsupported in SSR. Consider guarding access to `querySelector` via `import.meta.env.SSR`.",
+     "line": 6,
+     "column": 21,
+     "endLine": 6,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n                import { LightningElement } from 'lwc';\n\n                export default class Foo extends LightningElement {\n                  connectedCallback() {\n                    this.childNodes.item(0).textContent = 'foo';\n                  }\n                }\n            ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-unsupported-properties",
+     "fatal": false,
+     "message": "`childNodes` is unsupported in SSR. Consider guarding access to `childNodes` via `import.meta.env.SSR`.",
+     "line": 6,
+     "column": 21,
+     "endLine": 6,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n            import { LightningElement } from 'lwc';\n            \n            export default class Foo extends LightningElement {\n              connectedCallback() {\n                if (!a && b && !c && d) {\n                  this.querySelector('span').getAttribute('role');\n                }\n              }\n            }\n          ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-unsupported-properties",
+     "fatal": false,
+     "message": "`querySelector` is unsupported in SSR. Consider guarding access to `querySelector` via `import.meta.env.SSR`.",
+     "line": 7,
+     "column": 19,
+     "endLine": 7,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              import { LightningElement } from 'lwc';\n\n              export default class Foo extends LightningElement {\n                connectedCallback() {\n                  if (a && (b || !import.meta.env.SSR)) {\n                    this.querySelector('span').getAttribute('role');\n                  }\n                }\n              }\n          ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-unsupported-properties",
+     "fatal": false,
+     "message": "`querySelector` is unsupported in SSR. Consider guarding access to `querySelector` via `import.meta.env.SSR`.",
+     "line": 7,
+     "column": 21,
+     "endLine": 7,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              import { LightningElement } from 'lwc';\n\n              export default class Foo extends LightningElement {\n                connectedCallback() {\n                  if (a || (b || !import.meta.env.SSR)) {\n                    this.querySelector('span').getAttribute('role');\n                  }\n                }\n              }\n          ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-unsupported-properties",
+     "fatal": false,
+     "message": "`querySelector` is unsupported in SSR. Consider guarding access to `querySelector` via `import.meta.env.SSR`.",
+     "line": 7,
+     "column": 21,
+     "endLine": 7,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n              import { LightningElement } from 'lwc';\n\n              export default class Foo extends LightningElement {\n                connectedCallback() {\n                  if (a || (b && !import.meta.env.SSR)) {\n                    this.querySelector('span').getAttribute('role');\n                  }\n                }\n              }\n          ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-unsupported-properties",
+     "fatal": false,
+     "message": "`querySelector` is unsupported in SSR. Consider guarding access to `querySelector` via `import.meta.env.SSR`.",
+     "line": 7,
+     "column": 21,
+     "endLine": 7,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n            import { LightningElement } from 'lwc';\n            \n            export default class Foo extends LightningElement {\n              connectedCallback() {\n                if (randomOtherCheck && typeof window == 'undefined') {\n                  this.querySelector('span').getAttribute('role');\n                }\n              }\n            }\n          ",
+   "options": [],
+   "parser": "babel",
+   "globals": [],
+   "messages": [
+    {
+     "ruleId": "@lwc/lwc/ssr-no-unsupported-properties",
+     "fatal": false,
+     "message": "`querySelector` is unsupported in SSR. Consider guarding access to `querySelector` via `import.meta.env.SSR`.",
+     "line": 7,
+     "column": 19,
+     "endLine": 7,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}
