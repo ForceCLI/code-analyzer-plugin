@@ -72,6 +72,8 @@ The language is never detected from the file extension, because `--language` def
 - The eslint engine reads a user flat configuration file (`eslint_config_file`) without running it, so it supports a subset of what upstream supports: a file that calls functions other than `defineConfig` and `globalIgnores`, reads `process.env`, uses operators or conditionals, imports packages other than `globals`, `@eslint/js`, `eslint/config` and the base configuration's plugins, or imports other versions of them gives an error that names the construct and its line, where upstream runs the file. It does not print upstream's warning that the file's top-level code will run. Errors of the configuration have ESLint's message without the stack trace and the ESLint options.
 - The workspace listing does not enter `node_modules` folders and folders whose names start with a dot, whose files the workspace leaves out, unless a workspace path or target is in them. Upstream lists their files first, following symbolic links, and leaves them out afterwards; in a repository whose `node_modules` holds links between packages this takes minutes (salesforcedx-vscode: 3.75 million files, of which 10,049 remain), and a broken symbolic link in such a folder fails upstream's run. The files of the workspace are the same.
 - The eslint engine's React Compiler rules (`react-hooks/immutability` and the 25 others of eslint-plugin-react-hooks) do not reproduce sixteen upstream bugs of the compiler, its code frames and hermes-parser, 13 of them with test cases (engines/eslint/PORT_NOTES.md, Upstream Rule Errors and Upstream Rule Bugs the Port Does Not Reproduce): the code frame in a message whose location spans three or more lines marks each line with its own length, where @babel/code-frame gives every middle line the length of the second line; functions named by an assignment, an object property or a default value are compiled; and the port reports the diagnostics that upstream drops when the compiler or hermes-parser throws because of a bug.
+- The eslint engine's other rules do not reproduce 62 upstream errors, in which a rule throws on valid code or on options its schema accepts and so stops upstream's engine, and 31 upstream bugs, in which a rule reports a wrong location, fix, message or result. They are rules of `@lwc/lwc`, `@lwc/lwc-platform`, `import`, `jest`, `jsx-a11y`, `react`, `@typescript-eslint`, `@eslint/css` and the SLDS plugin, and each case has a test (engines/eslint/PORT_NOTES.md, Upstream Rule Errors and Upstream Rule Bugs the Port Does Not Reproduce). The port does what the rule intends.
+- The eslint engine's parsing error messages are skyfire's, which follow esbuild's wording (`Unterminated string literal` where Babel gives `Unterminated string constant. (2:4)`). Code Analyzer reports a parsing error as a log message that names the file, not as a violation, so only that message differs.
 - The pmd engine keeps the single quotes of rule messages that PMD's message formatting removes ("Avoid empty 'if' statements", where sf prints "Avoid empty if statements"), and matches configured file extensions without regard to case (upstream matches no file for an extension written with an upper case letter).
 - The pmd engine's JavaScript rules do not reproduce thirteen upstream bugs (engines/pmd/PORT_NOTES.md, bugs 17 to 29): GlobalVariable reporting assignments whose right side is a global name such as `undefined`, UnreachableCode reporting a `return` followed only by a comment, rules run on the tree Rhino rebuilds after syntax errors, ScopeForInVariable's message naming the variable 'null', AssignmentInOperand violations reported once for each enclosing conditional, names that Rhino does not define (in arrow functions, `catch` parameters and destructuring declarations) reported as global variables, wrong locations (labeled loops, unary expressions, arrow functions, characters outside the Basic Multilingual Plane), `NOPMD` comments that Rhino loses, and processing errors for tagged templates, a `catch` without a parameter and large hexadecimal literals.
 - The pmd engine's Apex Java rules do not reproduce eleven upstream bugs (engines/pmd/PORT_NOTES.md, bugs 6 to 16): variables kept from earlier files, violations reported twice, exceptions that lose a file's violations, results that change from run to run, "highest -2147483648" in complexity messages, a cyclomatic complexity that counts the wrong condition of a `for` loop, and calls and assignments nested in others that some AppExchange rules do not check.
@@ -87,9 +89,45 @@ Each package lists its own differences in detail:
 [engines/sfge/README.md](engines/sfge/README.md),
 [engines/flow/PORT_NOTES.md](engines/flow/PORT_NOTES.md),
 [engines/eslint/PORT_NOTES.md](engines/eslint/PORT_NOTES.md),
+[engines/uibundle/PORT_NOTES.md](engines/uibundle/PORT_NOTES.md),
 [engines/pmd/PORT_NOTES.md](engines/pmd/PORT_NOTES.md),
 [engines/cpd/PORT_NOTES.md](engines/cpd/PORT_NOTES.md),
 [cmd/PORT_CHECKLIST.md](cmd/PORT_CHECKLIST.md).
+
+## Comparison With sf
+
+`sf code-analyzer run` with the default rule selection (the Recommended rules of every engine) was run with sf (Code Analyzer 5.16.0) and with force on folders of 21 open-source Salesforce projects, one run at a time, on an Intel Core i7-14700HX with 28 logical CPUs running Linux. Both report 34,213 violations. 998 of them differ in a message or a location, each because of a difference listed above:
+
+- 633 pmd messages keep the single quotes that PMD's message formatting removes ("Avoid using 'if...else' statements without curly braces"; engines/pmd/PORT_NOTES.md, bug 1).
+- 5 CognitiveComplexity and NcssCount messages say "highest 0" where upstream says "highest -2147483648" (bug 11).
+- 360 cpd violations have a location in one of two NebulaLogger test classes that contain emoji. After each emoji, upstream's columns are one less than the port's, which are those of the source (engines/cpd/PORT_NOTES.md, bug 1).
+
+The times are the elapsed time of the whole command, and the memory is the largest resident set size of any one process of the command.
+
+| Project (folder) | Violations | sf (s) | force (s) | sf time / force time | sf memory (MB) | force memory (MB) |
+|---|--:|--:|--:|--:|--:|--:|
+| declarative-lookup-rollup-summaries (`dlrs`) | 13,463 | 11.5 | 2.3 | 5.0 | 2,334 | 686 |
+| fflib-apex-mocks (`sfdx-source/apex-mocks`) and fflib-apex-common (`sfdx-source/apex-common`) | 4,918 | 8.3 | 1.2 | 6.7 | 1,250 | 331 |
+| trigger-actions-framework (`trigger-actions-framework`) | 536 | 7.3 | 0.9 | 8.2 | 747 | 317 |
+| jira-sf-integration | 188 | 9.6 | 0.9 | 10.9 | 1,051 | 323 |
+| jsonparse | 112 | 7.1 | 0.8 | 8.7 | 738 | 322 |
+| ApexKit (`force-app/main/default`) | 2,941 | 8.1 | 0.9 | 8.6 | 1,125 | 327 |
+| R.apex | 760 | 8.2 | 1.1 | 7.1 | 1,112 | 326 |
+| universalmock | 129 | 7.2 | 0.9 | 7.9 | 743 | 324 |
+| Salesforce-Moxygen (`moxygen`) | 1,111 | 8.2 | 1.4 | 6.0 | 1,864 | 342 |
+| apex-recipes (`force-app`) | 1,625 | 9.2 | 1.0 | 8.8 | 1,117 | 370 |
+| closinator (`force-app`) | 1,570 | 8.2 | 1.0 | 8.3 | 1,057 | 325 |
+| async-lib (`force-app`) | 403 | 8.1 | 1.0 | 8.1 | 721 | 323 |
+| soql-lib (`force-app`) | 512 | 8.2 | 1.4 | 5.6 | 952 | 328 |
+| dml-lib (`force-app`) | 97 | 8.4 | 1.1 | 7.3 | 825 | 315 |
+| http-mock-lib (`force-app`) | 100 | 8.2 | 0.9 | 9.5 | 749 | 324 |
+| apex-consts (`force-app`) | 21 | 8.3 | 0.8 | 10.3 | 744 | 317 |
+| cache-manager (`force-app`) | 39 | 7.2 | 0.8 | 8.7 | 724 | 323 |
+| NebulaLogger (`nebula-logger/core`) | 2,587 | 10.4 | 1.9 | 5.5 | 2,437 | 496 |
+| apex-dml-mocking (`force-app`) | 395 | 8.1 | 0.9 | 9.5 | 757 | 323 |
+| TestDataFactory (`force-app`) | 409 | 7.1 | 0.9 | 7.9 | 725 | 316 |
+| Apex-Opensource-Library (`force-app/commons`) | 2,297 | 8.2 | 1.1 | 7.8 | 1,548 | 350 |
+| All 21 | 34,213 | 175.2 | 23.3 | 7.5 | | |
 
 ## Development
 
