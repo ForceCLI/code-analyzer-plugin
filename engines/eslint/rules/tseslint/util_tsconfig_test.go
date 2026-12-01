@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/linter"
+	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/typeinfo"
 )
 
 func TestDecoratorMetadataOptions_read_the_project_tsconfig_with_the_project_service(t *testing.T) {
@@ -34,6 +35,7 @@ func TestDecoratorMetadataOptions_read_the_project_tsconfig_with_the_project_ser
 		{"own options over extended ones", &linter.RuleContext{PhysicalFilename: filepath.Join(dir, "app/src/a.ts"), ParserOptions: map[string]any{"projectService": true}}, true, true},
 		{"extended options only", &linter.RuleContext{PhysicalFilename: filepath.Join(dir, "lib/a.ts"), ParserOptions: map[string]any{"projectService": true}}, false, true},
 		{"no tsconfig", &linter.RuleContext{PhysicalFilename: filepath.Join(dir, "a.ts"), ParserOptions: map[string]any{"projectService": true}}, false, false},
+		{"the configuration of the file's project", &linter.RuleContext{PhysicalFilename: filepath.Join(dir, "app/src/a.ts"), ParserOptions: map[string]any{"projectService": true}, SourceCode: &linter.SourceCode{ParserServices: map[string]any{typeinfo.ConfigKey: filepath.Join(dir, "lib/tsconfig.json")}}}, false, true},
 		{"parser options without the project service", &linter.RuleContext{PhysicalFilename: filepath.Join(dir, "app/a.ts"), ParserOptions: map[string]any{"emitDecoratorMetadata": true}}, true, false},
 	}
 	for _, c := range cases {

@@ -48,10 +48,10 @@ func TestRunRules_runs_rules_that_require_type_information_with_the_program_of_t
 	}
 }
 
-func TestRunRules_gives_the_project_service_error_for_a_file_that_the_program_does_not_have(t *testing.T) {
-	// The configuration extends one that sets "include"; the port's own
-	// lookup does not follow extends, the program does. Without a lib,
-	// TypeScript 5.9's ES5 lib does not declare the Promise constructor.
+func TestRunRules_gives_the_project_service_error_for_a_file_that_the_project_does_not_have(t *testing.T) {
+	// The configuration extends one that sets "include", which it
+	// inherits. Without a lib, TypeScript 5.9's ES5 lib does not declare
+	// the Promise constructor.
 	dir := writeTypedWorkspace(t, map[string]string{
 		"base.json":     `{"compilerOptions": {"lib": ["es2015"]}, "include": ["src"]}`,
 		"tsconfig.json": `{"extends": "./base.json"}`,
@@ -69,6 +69,35 @@ func TestRunRules_gives_the_project_service_error_for_a_file_that_the_program_do
 	}
 	if errors := events.logMessages(engineapi.LogLevelError); !strings.Contains(errors, filepath.Join(dir, "other", "b.ts")+" was not found by the project service") {
 		t.Errorf("no project service error for b.ts: %s", errors)
+	}
+}
+
+func TestRunRules_lints_a_file_of_a_solution_style_tsconfig_with_the_program_of_the_referenced_project(t *testing.T) {
+	// The root tsconfig.json lists no files and references the
+	// configuration that has them. The project service gives src/a.ts the
+	// program of tsconfig.lib.json, whose lib declares the Promise
+	// constructor; other.ts is in no project.
+	dir := writeTypedWorkspace(t, map[string]string{
+		"tsconfig.json":     `{"files": [], "references": [{"path": "./tsconfig.lib.json"}]}`,
+		"tsconfig.lib.json": `{"compilerOptions": {"lib": ["es2022"]}, "include": ["src"]}`,
+		"src/a.ts":          "Promise.resolve(1);\n",
+		"other.ts":          "Promise.resolve(1);\n",
+	})
+	engine := createEngineFromPlugin(t, defaultConfigForTesting(t))
+	events := collectEvents(engine)
+	results, err := engine.RunRules(context.Background(), []string{"@typescript-eslint/no-floating-promises"}, runOptions(t, newWorkspace(dir)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(results.Violations) != 1 || results.Violations[0].CodeLocations[0].File != filepath.Join(dir, "src", "a.ts") {
+		t.Errorf("violations %v", results.Violations)
+	}
+	errors := events.logMessages(engineapi.LogLevelError)
+	if !strings.Contains(errors, filepath.Join(dir, "other.ts")+" was not found by the project service") {
+		t.Errorf("no project service error for other.ts: %s", errors)
+	}
+	if strings.Contains(errors, filepath.Join(dir, "src", "a.ts")) {
+		t.Errorf("error for src/a.ts: %s", errors)
 	}
 }
 

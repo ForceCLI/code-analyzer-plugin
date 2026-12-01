@@ -28,4 +28,4 @@ require (
 
 replace github.com/knroy/go-xml/v2 => github.com/cwarden/go-xml/v2 v2.3.1-typedvalue.1
 
-replace github.com/microsoft/typescript-go => github.com/cwarden/TypeScript/tsc v0.7.0-tsapi.3
+replace github.com/microsoft/typescript-go => github.com/cwarden/TypeScript/tsc v0.7.0-tsapi.4

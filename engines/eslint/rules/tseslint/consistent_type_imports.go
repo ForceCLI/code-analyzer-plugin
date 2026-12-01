@@ -10,6 +10,7 @@ import (
 	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/linter"
 	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/rules/astutils"
 	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/rules/tseslint/tsutil"
+	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/typeinfo"
 	"github.com/octoberswimmer/skyfire/estree/ast"
 )
 
@@ -44,6 +45,16 @@ type reportValueImport struct {
 // service builds a program for it, otherwise from the parser options.
 func decoratorMetadataOptions(ctx *linter.RuleContext) (emitDecoratorMetadata, experimentalDecorators bool) {
 	if ctx.ParserOptions["projectService"] == true {
+		if ctx.SourceCode != nil {
+			if config, ok := ctx.SourceCode.ParserServices[typeinfo.ConfigKey].(string); ok {
+				if options := typeinfo.ConfigOptions(config); options != nil {
+					return options.EmitDecoratorMetadata.IsTrue(), options.ExperimentalDecorators.IsTrue()
+				}
+				return false, false
+			}
+		}
+		// The rule tests give no project; RuleTester's default project is
+		// the nearest tsconfig.json.
 		file := ctx.PhysicalFilename
 		if file == "" {
 			file = ctx.Filename

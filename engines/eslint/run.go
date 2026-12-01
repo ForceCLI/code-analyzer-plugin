@@ -431,23 +431,32 @@ func (e *Engine) runFiles(eslintCtx *eslintContext, ruleNames []string) []lintRe
 		return selected[ruleID] && isPorted(ruleID)
 	}
 
-	// The TypeScript files get the programs of their projects when a rule
-	// that requires type information runs, as upstream's project service
-	// gives them. The files of a project are linted together, and each
+	// The project service of upstream's TypeScript base configuration
+	// opens each TypeScript file with the current directory as its project
+	// root path and gives it the program of its default configured
+	// project, or a parsing error when it has none. The project's
+	// compiler options choose the libs of the scope analysis, and when a
+	// rule that requires type information runs, its program gives the
+	// types. The files of a project are then linted together, and each
 	// program is built once and dropped after the last file of its
 	// project.
 	var projects *typeinfo.Projects
 	tsconfigs := make([]string, len(files))
-	if slices.ContainsFunc(ruleNames, func(name string) bool { return isPorted(name) && RequiresTypeChecking(name) }) && !e.config.DisableTypeScriptBaseConfig {
-		projects = newProjects()
+	var groups []string
+	if !e.config.DisableTypeScriptBaseConfig {
+		lookup := typeinfo.NewProjectLookup(cwd)
 		for i, file := range files {
 			if e.fileKind(file) == kindTypeScript {
-				tsconfigs[i] = typeinfo.ConfigFileOf(file)
+				tsconfigs[i] = lookup.DefaultProject(file)
 			}
+		}
+		if slices.ContainsFunc(ruleNames, func(name string) bool { return isPorted(name) && RequiresTypeChecking(name) }) {
+			projects = newProjects()
+			groups = tsconfigs
 		}
 	}
 
-	lintInParallel(files, tsconfigs, maxPrograms, func(i int) {
+	lintInParallel(files, groups, maxPrograms, func(i int) {
 		results[i] = e.lintFile(l, configs, files[i], tsconfigs[i], ruleFilter, fileScanned, projects)
 	}, func(tsconfig string) {
 		projects.Drop(tsconfig)
@@ -662,19 +671,21 @@ func (e *Engine) lintFile(l *linter.Linter, configs *configArray, file string, t
 	}
 	var services *typeinfo.Services
 	if kind == kindTypeScript && !e.config.DisableTypeScriptBaseConfig {
-		message := projectServiceError(file)
+		// tsconfig is the file's default configured project, or "".
+		var message string
+		if tsconfig == "" {
+			message = projectServiceNotFound(file)
+		}
 		var program *tsapi.Program
 		var sourceFile *tsapi.SourceFile
-		if projects != nil {
-			if tsconfig != "" && message == "" {
-				program = projects.Program(tsconfig)
-			}
-			if program != nil {
+		if projects != nil && message == "" {
+			if program = projects.Program(tsconfig); program != nil {
 				sourceFile = program.SourceFile(file)
 			}
-			if message == "" && sourceFile == nil {
-				// The project's program, which follows "extends" and the
-				// compiler's own include rules, does not have the file.
+			if sourceFile == nil {
+				// The program could not be built, or it lacks a file that
+				// the lookup found in the configuration's file list or in
+				// the program it built.
 				message = projectServiceNotFound(file)
 			}
 		}
@@ -690,16 +701,12 @@ func (e *Engine) lintFile(l *linter.Linter, configs *configArray, file string, t
 			}()
 		}
 		onSourceCode := func(sc *linter.SourceCode) {
+			sc.ParserServices[typeinfo.ConfigKey] = tsconfig
 			if sourceFile != nil && sc.AST != nil {
 				services = typeinfo.NewServices(program, sourceFile, sc.AST, sc.Text)
 				sc.ParserServices[typeinfo.ServicesKey] = services
 			}
 			fileScanned()
-		}
-		// The project service gives every file it finds a program, whose
-		// compiler options choose the libs of the scope analysis.
-		if tsconfig == "" {
-			tsconfig = typeinfo.ConfigFileOf(file)
 		}
 		var programScope *linter.ProgramScope
 		if options, ok := typeinfo.ScopeOptionsOfConfig(tsconfig); ok {

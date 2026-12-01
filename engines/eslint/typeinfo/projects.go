@@ -45,8 +45,10 @@ func NewProjectsWithCache(cache *tsapi.SourceFileCache) *Projects {
 	return &Projects{cache: cache, projects: map[string]*project{}}
 }
 
-// ConfigFileOf returns the tsconfig.json nearest to a file, as the project
-// service finds it, or "".
+// ConfigFileOf returns the tsconfig.json nearest to a file, or "". The
+// rule tests take the program of a case from it, as typescript-eslint's
+// RuleTester takes the default project of its fixtures folder; the engine
+// finds a file's project with ProjectLookup.
 func ConfigFileOf(file string) string {
 	for dir := filepath.Dir(file); ; {
 		config := filepath.Join(dir, "tsconfig.json")
@@ -90,24 +92,31 @@ func (p *Projects) Program(config string) *tsapi.Program {
 	}
 	p.mu.Unlock()
 	e.once.Do(func() {
-		var es5Lib bool
-		e.program, _ = tsapi.NewProgram(tsapi.ProgramOptions{
-			ConfigFile: filepath.ToSlash(config),
-			Checkers:   p.Checkers,
-			Files:      p.Files,
-			Cache:      p.cache,
-			AdjustOptions: func(options *tsapi.CompilerOptions) {
-				es5Lib = TypeScript5Defaults(options)
-			},
-			LibFiles: func(*tsapi.CompilerOptions) map[string]string {
-				if es5Lib {
-					return typeScript5ES5Lib()
-				}
-				return nil
-			},
-		})
+		e.program = p.build(config)
 	})
 	return e.program
+}
+
+// build builds the program of a tsconfig.json with p's settings, without
+// keeping it.
+func (p *Projects) build(config string) *tsapi.Program {
+	var es5Lib bool
+	program, _ := tsapi.NewProgram(tsapi.ProgramOptions{
+		ConfigFile: filepath.ToSlash(config),
+		Checkers:   p.Checkers,
+		Files:      p.Files,
+		Cache:      p.cache,
+		AdjustOptions: func(options *tsapi.CompilerOptions) {
+			es5Lib = TypeScript5Defaults(options)
+		},
+		LibFiles: func(*tsapi.CompilerOptions) map[string]string {
+			if es5Lib {
+				return typeScript5ES5Lib()
+			}
+			return nil
+		},
+	})
+	return program
 }
 
 // TypeScript5Defaults gives the compiler options that a configuration

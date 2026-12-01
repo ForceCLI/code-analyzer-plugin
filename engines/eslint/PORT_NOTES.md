@@ -710,9 +710,13 @@ TypeScript files with the scope analysis of the
 - `consistent-type-imports` reads `emitDecoratorMetadata` and
   `experimentalDecorators` from the compiler options of the file's
   program when the parser options set `projectService`, as code analyzer
-  does: the nearest `tsconfig.json`, with `extends` followed for relative
-  paths and packages. Otherwise (the rule tests) they come from the parser
-  options, as @typescript-eslint/parser gives them.
+  does: those of the configuration file of the file's project (The Project
+  Lookup), which the engine gives as the parser service
+  `typeinfo.ConfigKey`, read with tsapi. The rule tests give no project:
+  with `projectService` the options are those of the nearest
+  `tsconfig.json`, with `extends` followed for relative paths and
+  packages, and otherwise they come from the parser options, as
+  @typescript-eslint/parser gives them.
 - `consistent-type-assertions` takes the operator precedence of the
   TypeScript parent node, which its `as` fix needs, from the ESTree
   parent.
@@ -1113,8 +1117,9 @@ not give.
       it is selected and is ignored when it is not, as upstream's rule
       filter does
 - [x] TypeScript scope analysis takes `lib`, `jsxPragma` and
-      `jsxFragmentName` from the compiler options of the file's tsconfig
-      when the parser options leave them unset, as @typescript-eslint/parser
+      `jsxFragmentName` from the compiler options of the configuration
+      of the file's project (The Project Lookup) when the parser options
+      leave them unset, as @typescript-eslint/parser
       does for a file the project service gives a program (every TypeScript
       file while the TypeScript base configuration is on, whether or not a
       rule requires type information). `typeinfo.ScopeOptionsOf` ports the
@@ -1556,7 +1561,8 @@ whose type checking follows TypeScript 6.0), through the package
   `IsSourceFileDefaultLibrary` (TypeScript 5.9's: a declaration file with
   `/// <reference no-default-lib="true"/>`, or without `noLib` a lib file
   of the program; TypeScript 7's program counts only the lib files it
-  loaded), `IsSourceFileFromExternalLibrary`, and
+  loaded), `IsSourceFileFromExternalLibrary`,
+  `IsSourceOfProjectReferenceRedirect`, and
   `Program.Checker(file)`, the file's checker with a function that
   releases it: the compiler assigns files to its checkers in turn, and a
   checker is used by one goroutine at a time;
@@ -1588,10 +1594,11 @@ only of its target.
 
 ### Programs
 
-`typeinfo.Projects` builds the program of each `tsconfig.json` once per
-run, on the first file of its project, and drops it after the last file
-of the project. The project of a file is the nearest `tsconfig.json`, as
-the project service finds it. The programs share the parsed lib files.
+`typeinfo.Projects` builds the program of each configuration file once
+per run, on the first file of its project, and drops it after the last
+file of the project. The project of a file is the one the project service
+gives it (The Project Lookup, below). The programs share the parsed lib
+files.
 Each file's `Services` acquire the file's checker on the first query and
 release it after the file is linted; files of one project are linted in
 parallel on the program's 4 checkers. A program, with the types its
@@ -1774,6 +1781,10 @@ that come from TypeScript 7's API:
 - A property declared by a call (`Object.defineProperty`) exists only in
   JavaScript files, which the typed rules do not lint; the port does not
   check for one.
+- `ReadConfig` (a configuration's compiler options) and `ParseConfig`, a
+  configuration parsed as `NewProgram` parses it, without parsing source
+  files: `CompilerOptions`, `FileNames`, `HasReferences` and
+  `ProjectReferences` (The Project Lookup);
 - A tuple type's `combinedFlags`, which no-unsafe-argument reads, is not
   exported; the port combines the `ElementFlags` of the tuple's elements,
   as TypeScript computes it.
@@ -1841,6 +1852,139 @@ The 18 rules of batch C add these helpers and differences:
   and the checker's `getAllJSDocTags` stop at the first location that has
   a comment, so the port does not use them. A `TypeError` that TypeScript
   5.9 throws in `findBaseOfDeclaration` for a member declaration without a
+#### The Project Lookup
+
+With `projectService: true`, @typescript-eslint/parser 8.68.0
+(`useProgramFromProjectService`) opens each TypeScript file in TypeScript
+5.9.3's `ProjectService` (`openClientFile`, with
+`parserOptions.tsconfigRootDir` as the project root path) and lints it with
+the program of the file's default project (`getDefaultProjectForFile`).
+Upstream's base configuration does not set `tsconfigRootDir`, and no
+`eslint.config.*` file is on the call stack when it reads
+typescript-eslint's configurations, so typescript-eslint takes the current
+directory. When the service finds no configured project, the parser
+throws `<file> was not found by the project service. Consider either
+including it in the tsconfig.json or including it in
+allowDefaultProject.` (code analyzer does not set `allowDefaultProject`),
+which ESLint reports as the file's parsing error. The parser does this for
+every TypeScript file, whether or not a rule requires type information.
+
+`ProjectService.tryFindDefaultConfiguredProjectForOpenScriptInfo` (with
+`tryFindDefaultConfiguredProjectForOpenScriptInfoOrClosedFileInfo`, kind
+`Create`) finds the default project:
+
+1. `getConfigFileNameForFile` (`forEachConfigFileLocation`) looks for
+   `tsconfig.json` and then `jsconfig.json` in the file's folder and in
+   each parent folder. It stops after a folder named `node_modules` and,
+   when the file's folder is inside the project root path, after the
+   project root path; a file outside it searches up to the file system
+   root.
+2. A composite configuration or a solution (`isSolutionConfig`: an empty
+   file list and a `references` property) contains the file when its file
+   list has it (`isMatchedByConfig`; the service does not load the
+   program). For another configuration the service loads the project,
+   which contains the files of its program
+   (`containsScriptInfo`): those of the file list and the files they import
+   or reference.
+3. Otherwise the service walks the configuration's `references` breadth
+   first (`forEachResolvedProjectReferenceProjectLoad`): each referenced
+   configuration in order, then the references of each of those. A
+   referenced project is the default when its file list has the file. A
+   configuration with `disableReferencedProjectLoad` makes the walk below
+   it consider only projects that are already loaded (`FindOptimized`).
+4. Otherwise, unless the configuration sets `disableSolutionSearching`,
+   the service takes the next configuration file above it
+   (`forEachAncestorProjectLoad`), searched as in 1 from the
+   configuration's own folder, where beside a `tsconfig.json` only
+   `jsconfig.json` is looked for, and repeats 2 to 4.
+
+A project that contains the file only as the source of one of its project
+references (`isSourceOfProjectReferenceRedirect`: the file list of a
+configuration that it references, directly or through other references,
+has the file) is the default only when the search finds no other project.
+
+`typeinfo.ProjectLookup.DefaultProject` ports this search. `runFiles` calls
+it for each TypeScript file before linting, with the current directory as
+the project root path. Its result, a configuration file or none, decides
+the parsing error, the program (`Projects.Program`), the libs of the
+scope analysis (`ScopeOptionsOfConfig`), and the compiler options that
+consistent-type-imports reads (the parser service `typeinfo.ConfigKey`).
+The lookup reads a configuration with `tsapi.ParseConfig`, which parses it
+as `NewProgram` does (TypeScript's `ParsedCommandLine`) without parsing a
+source file: its compiler options, its file list (`FileNames`, which
+follows `extends` and the compiler's `files`, `include` and `exclude`
+rules), whether it has a `references` property (`HasReferences`, which
+`isSolutionConfig` needs; `references` is not inherited through
+`extends`), and its project references in order (`ProjectReferences`, each
+with the configuration file it names). A configuration is read once per
+run. The lookup builds a configuration's program, with the settings of
+`Projects.Program`, only where the search needs it, and keeps the paths of
+its files, not the program: in step 2, for a configuration that is neither
+composite nor a solution and whose file list does not have the file; and
+when a project that contains the file has project references, to ask the
+program whether the file is the source of one of them
+(`Program.IsSourceOfProjectReferenceRedirect`, TypeScript 7's
+`IsSourceFromProjectReference`). The three were added to the fork's
+`tsapi` for this lookup. Over all TypeScript files of a workspace, the
+lookup takes 3 to 4 ms on reactodia-workspace's 172 files and 2 ms on
+sfdx-core's 90 `src` files; when it read file lists with a program that
+parsed each listed file, it took 69 to 110 ms and 13 to 22 ms.
+
+Parity: on a workspace of 11 cases (a solution whose two references both
+list the file, a composite reference that the referencing project also
+lists, an ancestor configuration, a file that a project's file list
+imports, a `jsconfig.json` beside a `tsconfig.json`, a composite project
+with an imported file, `disableReferencedProjectLoad` with and without the
+file in the referencing project's list, references of references,
+`disableSolutionSearching`, and the project root path, run from outside
+the workspace and from inside it), each configuration with a lib that
+decides whether no-floating-promises reports `Promise.resolve(1);`, sf
+and the port give the same 11 violations and the same 4 parsing errors,
+and from inside the workspace the same violation and parsing error. On
+reactodia-workspace (commit `960941d`, run from its root with its
+solution-style `tsconfig.json`), sf and the port parse its 172 TypeScript
+files with the program of `tsconfig.lib.json`; before the lookup, the port
+reported all 172 as not found. With no-floating-promises, await-thenable,
+no-unnecessary-type-assertion, no-misused-promises,
+restrict-template-expressions, no-undef and no-unused-vars, sf gives 22
+violations and the port 27; with `-r eslint`, sf gives 26,854 and the port
+26,858. No parsing error in either. The differences are the type
+checker's:
+
+- 5 no-unnecessary-type-assertion `contextuallyUnnecessary` in the port
+  only, on `this.source as EventSource<any>` returned from a getter typed
+  `EventSource<DataDiagramModelEvents>`, where `this.source` is an
+  `EventSource<DiagramModelEvents>`. With reactodia's `EventSource` class
+  and `interface B extends A` adding a property, TypeScript 7 (the fork's
+  `tsgo`) accepts `const b: EventSource<B> = a` for `a: EventSource<A>`,
+  and TypeScript 5.9.3's `tsc` rejects it (TS2322), so `isTypeAssignableTo`
+  differs.
+- 12 messages (no-unsafe-argument, switch-exhaustiveness-check) that print
+  a union with its constituents in TypeScript 7's order (Measured
+  Differences).
+- 1 no-deprecated of `navigator.platform` in sf only: TypeScript 5.9.3's
+  `lib.dom.d.ts` marks it `@deprecated` and TypeScript 7's does not; the
+  configuration sets `target`, so the program has TypeScript 7's lib
+  files.
+
+The port's results on sfdx-core, source-deploy-retrieve and
+sfdx-git-delta (`src`, `-r eslint`, run from outside the checkouts) are the
+same before and after the lookup: 11,906, 10,191 and 7,055 violations.
+
+What remains different:
+
+- Below a configuration with `disableReferencedProjectLoad`, the project
+  service also finds a referenced project that it loaded for an earlier
+  file of the run; which projects are loaded depends on the order in which
+  ESLint lints the files. The port considers no referenced project there.
+- A user's ESLint configuration that sets `parserOptions.tsconfigRootDir`
+  does not change the project root path of the port's lookup.
+- The port builds a program for the lookup (step 2 for a file outside a
+  configuration's file list, or a project with references that contains
+  the file) and builds it again for linting when that project's files are
+  linted with a rule that requires type information. The project service
+  loads such a project once.
+
   symbol, which the rule catches (typescript-eslint issue 60024), gives no
   tags, as upstream.
 - consistent-type-exports takes the module of `export * from` from the

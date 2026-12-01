@@ -25,6 +25,21 @@ type ScopeOptions struct {
 // configScopeOptions caches the scope options of each tsconfig.json.
 var configScopeOptions sync.Map
 
+// configOptions caches the compiler options of each tsconfig.json.
+var configOptions sync.Map
+
+// ConfigOptions returns the compiler options of a tsconfig.json, following
+// "extends", reading the configuration once per path. It returns nil when
+// the configuration file cannot be read. The options must not be changed.
+func ConfigOptions(config string) *tsapi.CompilerOptions {
+	if v, ok := configOptions.Load(config); ok {
+		return v.(*tsapi.CompilerOptions)
+	}
+	options, _ := tsapi.ReadConfig(config)
+	v, _ := configOptions.LoadOrStore(config, options)
+	return v.(*tsapi.CompilerOptions)
+}
+
 // ScopeOptionsOfConfig returns the scope options of the program of a
 // tsconfig.json, reading the configuration once per path. It returns false
 // when the configuration file cannot be read.
@@ -37,7 +52,7 @@ func ScopeOptionsOfConfig(config string) (ScopeOptions, bool) {
 		return *o, true
 	}
 	var result *ScopeOptions
-	if options, _ := tsapi.ReadConfig(config); options != nil {
+	if options := ConfigOptions(config); options != nil {
 		o := ScopeOptionsOf(options)
 		result = &o
 	}

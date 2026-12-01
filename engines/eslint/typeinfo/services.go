@@ -15,6 +15,10 @@ import (
 // ServicesKey is the key of the Services in SourceCode.ParserServices.
 const ServicesKey = "typeinfo"
 
+// ConfigKey is the key, in SourceCode.ParserServices, of the configuration
+// file of the project that the project service gives a TypeScript file.
+const ConfigKey = "typeinfo.config"
+
 // Services are the parser services of a file with type information.
 type Services struct {
 	Program *tsapi.Program
