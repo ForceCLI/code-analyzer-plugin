@@ -1,0 +1,11 @@
+{
+ "note": "Violations of the workspaces of this folder that the port reports differently from sf code-analyzer 5.16.0 (sf_results.json) because it does not reproduce an upstream bug; each with the port's violation and the cause (engines/eslint/PORT_NOTES.md).",
+ "differences": [
+  {
+   "case": "react_compiler",
+   "sf": "react-hooks/void-use-memo src/plain.js:13:10 Error: useMemo() callbacks must return a value\n\nThis useMemo() callback doesn't return a value. useMemo() is for computing and caching values, not for arbitrary side effects.\n\n  11 | \tconst [state, setState] = useState(0);\n  12 |\n> 13 | \tuseMemo(() => {\n     | \t        ^^^^^^^\n> 14 | \t\tif (cond) {\n     | ^^^^^^^^^^^^^\n> 15 | \t\t\tsetPrevItem(item);\n     | ^^^^^^^^^^^^^\n> 16 | \t\t\tsetState(0);\n     | ^^^^^^^^^^^^^\n> 17 | \t\t}\n     | ^^^^^^^^^^^^^\n> 18 | \t}, [cond, key, init]);\n     | ^^^ useMemo() callbacks must return a value\n  19 |\n  20 | \treturn state;\n  21 | }",
+   "port": "react-hooks/void-use-memo src/plain.js:13:10 Error: useMemo() callbacks must return a value\n\nThis useMemo() callback doesn't return a value. useMemo() is for computing and caching values, not for arbitrary side effects.\n\n  11 | \tconst [state, setState] = useState(0);\n  12 |\n> 13 | \tuseMemo(() => {\n     | \t        ^^^^^^^\n> 14 | \t\tif (cond) {\n     | ^^^^^^^^^^^^^\n> 15 | \t\t\tsetPrevItem(item);\n     | ^^^^^^^^^^^^^^^^^^^^^\n> 16 | \t\t\tsetState(0);\n     | ^^^^^^^^^^^^^^^\n> 17 | \t\t}\n     | ^^^\n> 18 | \t}, [cond, key, init]);\n     | ^^^ useMemo() callbacks must return a value\n  19 |\n  20 | \treturn state;\n  21 | }",
+   "cause": "@babel/code-frame 7.29 marks each middle line of a location of three or more lines with the length of the second line (source[lineNumber - i] in getMarkerLines); the port marks each line with its own length (decision 8 of engines/eslint/rules/reactcompiler/CHECKLIST.md)."
+  }
+ ]
+}

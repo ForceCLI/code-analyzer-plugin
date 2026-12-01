@@ -1,0 +1,366 @@
+[
+	{
+		"source": "/project/error.hoist-optional-member-expression-with-conditional-optional.js",
+		"start": {
+			"Line": 4,
+			"Column": 24
+		},
+		"end": {
+			"Line": 11,
+			"Column": 4
+		},
+		"message": "Could not preserve existing manual memoization",
+		"upstream": "   2 | import {ValidateMemoization} from 'shared-runtime';\n   3 | function Component(props) {\n\u003e  4 |   const data = useMemo(() =\u003e {\n     |                        ^^^^^^^\n\u003e  5 |     const x = [];\n     | ^^^^^^^^^^^^^^^^^\n\u003e  6 |     x.push(props?.items);\n     | ^^^^^^^^^^^^^^^^^\n\u003e  7 |     if (props.cond) {\n     | ^^^^^^^^^^^^^^^^^\n\u003e  8 |       x.push(props?.items);\n     | ^^^^^^^^^^^^^^^^^\n\u003e  9 |     }\n     | ^^^^^^^^^^^^^^^^^\n\u003e 10 |     return x;\n     | ^^^^^^^^^^^^^^^^^\n\u003e 11 |   }, [props?.items, props.cond]);\n     | ^^^^ Could not preserve existing manual memoization\n  12 |   return (\n  13 |     \u003cValidateMemoization inputs={[props?.items, props.cond]} output={data} /\u003e\n  14 |   );",
+		"port": "   2 | import {ValidateMemoization} from 'shared-runtime';\n   3 | function Component(props) {\n\u003e  4 |   const data = useMemo(() =\u003e {\n     |                        ^^^^^^^\n\u003e  5 |     const x = [];\n     | ^^^^^^^^^^^^^^^^^\n\u003e  6 |     x.push(props?.items);\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e  7 |     if (props.cond) {\n     | ^^^^^^^^^^^^^^^^^^^^^\n\u003e  8 |       x.push(props?.items);\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e  9 |     }\n     | ^^^^^\n\u003e 10 |     return x;\n     | ^^^^^^^^^^^^^\n\u003e 11 |   }, [props?.items, props.cond]);\n     | ^^^^ Could not preserve existing manual memoization\n  12 |   return (\n  13 |     \u003cValidateMemoization inputs={[props?.items, props.cond]} output={data} /\u003e\n  14 |   );"
+	},
+	{
+		"source": "/project/error.hoist-optional-member-expression-with-conditional.js",
+		"start": {
+			"Line": 4,
+			"Column": 24
+		},
+		"end": {
+			"Line": 11,
+			"Column": 4
+		},
+		"message": "Could not preserve existing manual memoization",
+		"upstream": "   2 | import {ValidateMemoization} from 'shared-runtime';\n   3 | function Component(props) {\n\u003e  4 |   const data = useMemo(() =\u003e {\n     |                        ^^^^^^^\n\u003e  5 |     const x = [];\n     | ^^^^^^^^^^^^^^^^^\n\u003e  6 |     x.push(props?.items);\n     | ^^^^^^^^^^^^^^^^^\n\u003e  7 |     if (props.cond) {\n     | ^^^^^^^^^^^^^^^^^\n\u003e  8 |       x.push(props.items);\n     | ^^^^^^^^^^^^^^^^^\n\u003e  9 |     }\n     | ^^^^^^^^^^^^^^^^^\n\u003e 10 |     return x;\n     | ^^^^^^^^^^^^^^^^^\n\u003e 11 |   }, [props?.items, props.cond]);\n     | ^^^^ Could not preserve existing manual memoization\n  12 |   return (\n  13 |     \u003cValidateMemoization inputs={[props?.items, props.cond]} output={data} /\u003e\n  14 |   );",
+		"port": "   2 | import {ValidateMemoization} from 'shared-runtime';\n   3 | function Component(props) {\n\u003e  4 |   const data = useMemo(() =\u003e {\n     |                        ^^^^^^^\n\u003e  5 |     const x = [];\n     | ^^^^^^^^^^^^^^^^^\n\u003e  6 |     x.push(props?.items);\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e  7 |     if (props.cond) {\n     | ^^^^^^^^^^^^^^^^^^^^^\n\u003e  8 |       x.push(props.items);\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e  9 |     }\n     | ^^^^^\n\u003e 10 |     return x;\n     | ^^^^^^^^^^^^^\n\u003e 11 |   }, [props?.items, props.cond]);\n     | ^^^^ Could not preserve existing manual memoization\n  12 |   return (\n  13 |     \u003cValidateMemoization inputs={[props?.items, props.cond]} output={data} /\u003e\n  14 |   );"
+	},
+	{
+		"source": "/project/error.invalid-conditional-setState-in-useMemo.js",
+		"start": {
+			"Line": 5,
+			"Column": 11
+		},
+		"end": {
+			"Line": 10,
+			"Column": 4
+		},
+		"message": "useMemo() callbacks must return a value",
+		"upstream": "   3 |   const [state, setState] = useState(0);\n   4 |\n\u003e  5 |   useMemo(() =\u003e {\n     |           ^^^^^^^\n\u003e  6 |     if (cond) {\n     | ^^^^^^^^^^^^^^^\n\u003e  7 |       setPrevItem(item);\n     | ^^^^^^^^^^^^^^^\n\u003e  8 |       setState(0);\n     | ^^^^^^^^^^^^^^^\n\u003e  9 |     }\n     | ^^^^^^^^^^^^^^^\n\u003e 10 |   }, [cond, key, init]);\n     | ^^^^ useMemo() callbacks must return a value\n  11 |\n  12 |   return state;\n  13 | }",
+		"port": "   3 |   const [state, setState] = useState(0);\n   4 |\n\u003e  5 |   useMemo(() =\u003e {\n     |           ^^^^^^^\n\u003e  6 |     if (cond) {\n     | ^^^^^^^^^^^^^^^\n\u003e  7 |       setPrevItem(item);\n     | ^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e  8 |       setState(0);\n     | ^^^^^^^^^^^^^^^^^^\n\u003e  9 |     }\n     | ^^^^^\n\u003e 10 |   }, [cond, key, init]);\n     | ^^^^ useMemo() callbacks must return a value\n  11 |\n  12 |   return state;\n  13 | }"
+	},
+	{
+		"source": "/project/error.invalid-optional-member-expression-as-memo-dep-non-optional-in-body.js",
+		"start": {
+			"Line": 3,
+			"Column": 24
+		},
+		"end": {
+			"Line": 7,
+			"Column": 4
+		},
+		"message": "Could not preserve existing manual memoization",
+		"upstream": "   1 | // @validatePreserveExistingMemoizationGuarantees\n   2 | function Component(props) {\n\u003e  3 |   const data = useMemo(() =\u003e {\n     |                        ^^^^^^^\n\u003e  4 |     // actual code is non-optional\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e  5 |     return props.items.edges.nodes ?? [];\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e  6 |     // deps are optional\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e  7 |   }, [props.items?.edges?.nodes]);\n     | ^^^^ Could not preserve existing manual memoization\n   8 |   return \u003cFoo data={data} /\u003e;\n   9 | }\n  10 |",
+		"port": "   1 | // @validatePreserveExistingMemoizationGuarantees\n   2 | function Component(props) {\n\u003e  3 |   const data = useMemo(() =\u003e {\n     |                        ^^^^^^^\n\u003e  4 |     // actual code is non-optional\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e  5 |     return props.items.edges.nodes ?? [];\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e  6 |     // deps are optional\n     | ^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e  7 |   }, [props.items?.edges?.nodes]);\n     | ^^^^ Could not preserve existing manual memoization\n   8 |   return \u003cFoo data={data} /\u003e;\n   9 | }\n  10 |"
+	},
+	{
+		"source": "/project/error.invalid-setState-in-useMemo.js",
+		"start": {
+			"Line": 5,
+			"Column": 11
+		},
+		"end": {
+			"Line": 8,
+			"Column": 4
+		},
+		"message": "useMemo() callbacks must return a value",
+		"upstream": "   3 |   const [state, setState] = useState(init);\n   4 |\n\u003e  5 |   useMemo(() =\u003e {\n     |           ^^^^^^^\n\u003e  6 |     setPrevKey(key);\n     | ^^^^^^^^^^^^^^^^^^^^\n\u003e  7 |     setState(init);\n     | ^^^^^^^^^^^^^^^^^^^^\n\u003e  8 |   }, [key, init]);\n     | ^^^^ useMemo() callbacks must return a value\n   9 |\n  10 |   return state;\n  11 | }",
+		"port": "   3 |   const [state, setState] = useState(init);\n   4 |\n\u003e  5 |   useMemo(() =\u003e {\n     |           ^^^^^^^\n\u003e  6 |     setPrevKey(key);\n     | ^^^^^^^^^^^^^^^^^^^^\n\u003e  7 |     setState(init);\n     | ^^^^^^^^^^^^^^^^^^^\n\u003e  8 |   }, [key, init]);\n     | ^^^^ useMemo() callbacks must return a value\n   9 |\n  10 |   return state;\n  11 | }"
+	},
+	{
+		"source": "/project/error.invalid-uncalled-function-capturing-mutable-values-memoizes-with-captures-values.js",
+		"start": {
+			"Line": 21,
+			"Column": 10
+		},
+		"end": {
+			"Line": 37,
+			"Column": 12
+		},
+		"message": "This function may (indirectly) reassign or modify `cache` after render",
+		"upstream": "  19 |   map: TInput =\u003e TOutput\n  20 | ): TInput =\u003e TOutput {\n\u003e 21 |   return useMemo(() =\u003e {\n     |          ^^^^^^^^^^^^^^^\n\u003e 22 |     // The original issue is that `cache` was not memoized together with the returned\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 23 |     // function. This was because neither appears to ever be mutated — the function\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 24 |     // is known to mutate `cache` but the function isn't called.\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 25 |     //\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 26 |     // The fix is to detect cases like this — functions that are mutable but not called -\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 27 |     // and ensure that their mutable captures are aliased together into the same scope.\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 28 |     const cache = new WeakMap\u003cTInput, TOutput\u003e();\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 29 |     return input =\u003e {\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 30 |       let output = cache.get(input);\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 31 |       if (output == null) {\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 32 |         output = map(input);\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 33 |         cache.set(input, output);\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 34 |       }\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 35 |       return output;\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 36 |     };\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 37 |   }, [map]);\n     | ^^^^^^^^^^^^ This function may (indirectly) reassign or modify `cache` after render\n  38 | }\n  39 |",
+		"port": "  19 |   map: TInput =\u003e TOutput\n  20 | ): TInput =\u003e TOutput {\n\u003e 21 |   return useMemo(() =\u003e {\n     |          ^^^^^^^^^^^^^^^\n\u003e 22 |     // The original issue is that `cache` was not memoized together with the returned\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 23 |     // function. This was because neither appears to ever be mutated — the function\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 24 |     // is known to mutate `cache` but the function isn't called.\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 25 |     //\n     | ^^^^^^\n\u003e 26 |     // The fix is to detect cases like this — functions that are mutable but not called -\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 27 |     // and ensure that their mutable captures are aliased together into the same scope.\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 28 |     const cache = new WeakMap\u003cTInput, TOutput\u003e();\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 29 |     return input =\u003e {\n     | ^^^^^^^^^^^^^^^^^^^^^\n\u003e 30 |       let output = cache.get(input);\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 31 |       if (output == null) {\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 32 |         output = map(input);\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 33 |         cache.set(input, output);\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 34 |       }\n     | ^^^^^^^\n\u003e 35 |       return output;\n     | ^^^^^^^^^^^^^^^^^^^^\n\u003e 36 |     };\n     | ^^^^^^\n\u003e 37 |   }, [map]);\n     | ^^^^^^^^^^^^ This function may (indirectly) reassign or modify `cache` after render\n  38 | }\n  39 |"
+	},
+	{
+		"source": "/project/error.todo-for-in-loop-with-context-variable-iterator.js",
+		"start": {
+			"Line": 8,
+			"Column": 3
+		},
+		"end": {
+			"Line": 15,
+			"Column": 4
+		},
+		"message": "Support non-trivial for..in inits",
+		"upstream": "   6 |   // NOTE: `item` is a context variable because it's reassigned and also referenced\n   7 |   // within a closure, the `onClick` handler of each item\n\u003e  8 |   for (let key in props.data) {\n     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e  9 |     key = key ?? null; // no-op reassignment to force a context variable\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 10 |     items.push(\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 11 |       \u003cdiv key={key} onClick={() =\u003e data.set(key)}\u003e\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 12 |         {key}\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 13 |       \u003c/div\u003e\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 14 |     );\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 15 |   }\n     | ^^^^ Support non-trivial for..in inits\n  16 |   return \u003cdiv\u003e{items}\u003c/div\u003e;\n  17 | }\n  18 |",
+		"port": "   6 |   // NOTE: `item` is a context variable because it's reassigned and also referenced\n   7 |   // within a closure, the `onClick` handler of each item\n\u003e  8 |   for (let key in props.data) {\n     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e  9 |     key = key ?? null; // no-op reassignment to force a context variable\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 10 |     items.push(\n     | ^^^^^^^^^^^^^^^\n\u003e 11 |       \u003cdiv key={key} onClick={() =\u003e data.set(key)}\u003e\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 12 |         {key}\n     | ^^^^^^^^^^^^^\n\u003e 13 |       \u003c/div\u003e\n     | ^^^^^^^^^^^^\n\u003e 14 |     );\n     | ^^^^^^\n\u003e 15 |   }\n     | ^^^^ Support non-trivial for..in inits\n  16 |   return \u003cdiv\u003e{items}\u003c/div\u003e;\n  17 | }\n  18 |"
+	},
+	{
+		"source": "/project/error.todo-for-of-loop-with-context-variable-iterator.js",
+		"start": {
+			"Line": 8,
+			"Column": 3
+		},
+		"end": {
+			"Line": 15,
+			"Column": 4
+		},
+		"message": "Support non-trivial for..of inits",
+		"upstream": "   6 |   // NOTE: `item` is a context variable because it's reassigned and also referenced\n   7 |   // within a closure, the `onClick` handler of each item\n\u003e  8 |   for (let item of props.data) {\n     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e  9 |     item = item ?? {}; // reassignment to force a context variable\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 10 |     items.push(\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 11 |       \u003cdiv key={item.id} onClick={() =\u003e data.set(item)}\u003e\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 12 |         {item.id}\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 13 |       \u003c/div\u003e\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 14 |     );\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 15 |   }\n     | ^^^^ Support non-trivial for..of inits\n  16 |   return \u003cdiv\u003e{items}\u003c/div\u003e;\n  17 | }\n  18 |",
+		"port": "   6 |   // NOTE: `item` is a context variable because it's reassigned and also referenced\n   7 |   // within a closure, the `onClick` handler of each item\n\u003e  8 |   for (let item of props.data) {\n     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e  9 |     item = item ?? {}; // reassignment to force a context variable\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 10 |     items.push(\n     | ^^^^^^^^^^^^^^^\n\u003e 11 |       \u003cdiv key={item.id} onClick={() =\u003e data.set(item)}\u003e\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 12 |         {item.id}\n     | ^^^^^^^^^^^^^^^^^\n\u003e 13 |       \u003c/div\u003e\n     | ^^^^^^^^^^^^\n\u003e 14 |     );\n     | ^^^^^^\n\u003e 15 |   }\n     | ^^^^ Support non-trivial for..of inits\n  16 |   return \u003cdiv\u003e{items}\u003c/div\u003e;\n  17 | }\n  18 |"
+	},
+	{
+		"source": "/project/error.todo-invalid-jsx-in-catch-in-outer-try-with-finally.js",
+		"start": {
+			"Line": 6,
+			"Column": 3
+		},
+		"end": {
+			"Line": 15,
+			"Column": 4
+		},
+		"message": "(BuildHIR::lowerStatement) Handle TryStatement without a catch clause",
+		"upstream": "   4 | function Component(props) {\n   5 |   let el;\n\u003e  6 |   try {\n     |   ^^^^^\n\u003e  7 |     let value;\n     | ^^^^^^^^^^^^^^\n\u003e  8 |     try {\n     | ^^^^^^^^^^^^^^\n\u003e  9 |       value = identity(props.foo);\n     | ^^^^^^^^^^^^^^\n\u003e 10 |     } catch {\n     | ^^^^^^^^^^^^^^\n\u003e 11 |       el = \u003cdiv value={value} /\u003e;\n     | ^^^^^^^^^^^^^^\n\u003e 12 |     }\n     | ^^^^^^^^^^^^^^\n\u003e 13 |   } finally {\n     | ^^^^^^^^^^^^^^\n\u003e 14 |     console.log(el);\n     | ^^^^^^^^^^^^^^\n\u003e 15 |   }\n     | ^^^^ (BuildHIR::lowerStatement) Handle TryStatement without a catch clause\n  16 |   return el;\n  17 | }\n  18 |",
+		"port": "   4 | function Component(props) {\n   5 |   let el;\n\u003e  6 |   try {\n     |   ^^^^^\n\u003e  7 |     let value;\n     | ^^^^^^^^^^^^^^\n\u003e  8 |     try {\n     | ^^^^^^^^^\n\u003e  9 |       value = identity(props.foo);\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 10 |     } catch {\n     | ^^^^^^^^^^^^^\n\u003e 11 |       el = \u003cdiv value={value} /\u003e;\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 12 |     }\n     | ^^^^^\n\u003e 13 |   } finally {\n     | ^^^^^^^^^^^^^\n\u003e 14 |     console.log(el);\n     | ^^^^^^^^^^^^^^^^^^^^\n\u003e 15 |   }\n     | ^^^^ (BuildHIR::lowerStatement) Handle TryStatement without a catch clause\n  16 |   return el;\n  17 | }\n  18 |"
+	},
+	{
+		"source": "/project/error.todo-invalid-jsx-in-try-with-finally.js",
+		"start": {
+			"Line": 4,
+			"Column": 3
+		},
+		"end": {
+			"Line": 8,
+			"Column": 4
+		},
+		"message": "(BuildHIR::lowerStatement) Handle TryStatement without a catch clause",
+		"upstream": "   2 | function Component(props) {\n   3 |   let el;\n\u003e  4 |   try {\n     |   ^^^^^\n\u003e  5 |     el = \u003cdiv /\u003e;\n     | ^^^^^^^^^^^^^^^^^\n\u003e  6 |   } finally {\n     | ^^^^^^^^^^^^^^^^^\n\u003e  7 |     console.log(el);\n     | ^^^^^^^^^^^^^^^^^\n\u003e  8 |   }\n     | ^^^^ (BuildHIR::lowerStatement) Handle TryStatement without a catch clause\n   9 |   return el;\n  10 | }\n  11 |",
+		"port": "   2 | function Component(props) {\n   3 |   let el;\n\u003e  4 |   try {\n     |   ^^^^^\n\u003e  5 |     el = \u003cdiv /\u003e;\n     | ^^^^^^^^^^^^^^^^^\n\u003e  6 |   } finally {\n     | ^^^^^^^^^^^^^\n\u003e  7 |     console.log(el);\n     | ^^^^^^^^^^^^^^^^^^^^\n\u003e  8 |   }\n     | ^^^^ (BuildHIR::lowerStatement) Handle TryStatement without a catch clause\n   9 |   return el;\n  10 | }\n  11 |"
+	},
+	{
+		"source": "/project/error.todo-preserve-memo-deps-mixed-optional-nonoptional-property-chain.js",
+		"start": {
+			"Line": 7,
+			"Column": 26
+		},
+		"end": {
+			"Line": 18,
+			"Column": 4
+		},
+		"message": "Could not preserve existing manual memoization",
+		"upstream": "   5 |\n   6 | function Component({x}) {\n\u003e  7 |   const object = useMemo(() =\u003e {\n     |                          ^^^^^^^\n\u003e  8 |     return identity({\n     | ^^^^^^^^^^^^^^^^^^^^^\n\u003e  9 |       callback: () =\u003e {\n     | ^^^^^^^^^^^^^^^^^^^^^\n\u003e 10 |         // This is a bug in our dependency inference: we stop capturing dependencies\n     | ^^^^^^^^^^^^^^^^^^^^^\n\u003e 11 |         // after x.a.b?.c. But what this dependency is telling us is that if `x.a.b`\n     | ^^^^^^^^^^^^^^^^^^^^^\n\u003e 12 |         // was non-nullish, then we can access `.c.d?.e`. Thus we should take the\n     | ^^^^^^^^^^^^^^^^^^^^^\n\u003e 13 |         // full property chain, exactly as-is with optionals/non-optionals, as a\n     | ^^^^^^^^^^^^^^^^^^^^^\n\u003e 14 |         // dependency\n     | ^^^^^^^^^^^^^^^^^^^^^\n\u003e 15 |         return identity(x.a.b?.c.d?.e);\n     | ^^^^^^^^^^^^^^^^^^^^^\n\u003e 16 |       },\n     | ^^^^^^^^^^^^^^^^^^^^^\n\u003e 17 |     });\n     | ^^^^^^^^^^^^^^^^^^^^^\n\u003e 18 |   }, [x.a.b?.c.d?.e]);\n     | ^^^^ Could not preserve existing manual memoization\n  19 |   const result = useMemo(() =\u003e {\n  20 |     return [object.callback()];\n  21 |   }, [object]);",
+		"port": "   5 |\n   6 | function Component({x}) {\n\u003e  7 |   const object = useMemo(() =\u003e {\n     |                          ^^^^^^^\n\u003e  8 |     return identity({\n     | ^^^^^^^^^^^^^^^^^^^^^\n\u003e  9 |       callback: () =\u003e {\n     | ^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 10 |         // This is a bug in our dependency inference: we stop capturing dependencies\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 11 |         // after x.a.b?.c. But what this dependency is telling us is that if `x.a.b`\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 12 |         // was non-nullish, then we can access `.c.d?.e`. Thus we should take the\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 13 |         // full property chain, exactly as-is with optionals/non-optionals, as a\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 14 |         // dependency\n     | ^^^^^^^^^^^^^^^^^^^^^\n\u003e 15 |         return identity(x.a.b?.c.d?.e);\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 16 |       },\n     | ^^^^^^^^\n\u003e 17 |     });\n     | ^^^^^^^\n\u003e 18 |   }, [x.a.b?.c.d?.e]);\n     | ^^^^ Could not preserve existing manual memoization\n  19 |   const result = useMemo(() =\u003e {\n  20 |     return [object.callback()];\n  21 |   }, [object]);"
+	},
+	{
+		"source": "/project/fault-tolerance/error.try-finally-and-mutation-of-props.js",
+		"start": {
+			"Line": 9,
+			"Column": 3
+		},
+		"end": {
+			"Line": 13,
+			"Column": 4
+		},
+		"message": "(BuildHIR::lowerStatement) Handle TryStatement without a catch clause",
+		"upstream": "   7 | function Component(props) {\n   8 |   // Error: try/finally (Todo from BuildHIR)\n\u003e  9 |   try {\n     |   ^^^^^\n\u003e 10 |     doWork();\n     | ^^^^^^^^^^^^^\n\u003e 11 |   } finally {\n     | ^^^^^^^^^^^^^\n\u003e 12 |     doCleanup();\n     | ^^^^^^^^^^^^^\n\u003e 13 |   }\n     | ^^^^ (BuildHIR::lowerStatement) Handle TryStatement without a catch clause\n  14 |\n  15 |   // Error: mutating frozen props\n  16 |   props.value = 1;",
+		"port": "   7 | function Component(props) {\n   8 |   // Error: try/finally (Todo from BuildHIR)\n\u003e  9 |   try {\n     |   ^^^^^\n\u003e 10 |     doWork();\n     | ^^^^^^^^^^^^^\n\u003e 11 |   } finally {\n     | ^^^^^^^^^^^^^\n\u003e 12 |     doCleanup();\n     | ^^^^^^^^^^^^^^^^\n\u003e 13 |   }\n     | ^^^^ (BuildHIR::lowerStatement) Handle TryStatement without a catch clause\n  14 |\n  15 |   // Error: mutating frozen props\n  16 |   props.value = 1;"
+	},
+	{
+		"source": "/project/fault-tolerance/error.try-finally-and-ref-access.js",
+		"start": {
+			"Line": 12,
+			"Column": 3
+		},
+		"end": {
+			"Line": 16,
+			"Column": 4
+		},
+		"message": "(BuildHIR::lowerStatement) Handle TryStatement without a catch clause",
+		"upstream": "  10 |\n  11 |   // Error: try/finally (Todo from BuildHIR)\n\u003e 12 |   try {\n     |   ^^^^^\n\u003e 13 |     doSomething();\n     | ^^^^^^^^^^^^^^^^^^\n\u003e 14 |   } finally {\n     | ^^^^^^^^^^^^^^^^^^\n\u003e 15 |     cleanup();\n     | ^^^^^^^^^^^^^^^^^^\n\u003e 16 |   }\n     | ^^^^ (BuildHIR::lowerStatement) Handle TryStatement without a catch clause\n  17 |\n  18 |   // Error: reading ref during render\n  19 |   const value = ref.current;",
+		"port": "  10 |\n  11 |   // Error: try/finally (Todo from BuildHIR)\n\u003e 12 |   try {\n     |   ^^^^^\n\u003e 13 |     doSomething();\n     | ^^^^^^^^^^^^^^^^^^\n\u003e 14 |   } finally {\n     | ^^^^^^^^^^^^^\n\u003e 15 |     cleanup();\n     | ^^^^^^^^^^^^^^\n\u003e 16 |   }\n     | ^^^^ (BuildHIR::lowerStatement) Handle TryStatement without a catch clause\n  17 |\n  18 |   // Error: reading ref during render\n  19 |   const value = ref.current;"
+	},
+	{
+		"source": "/project/fault-tolerance/error.try-finally-ref-access-and-mutation.js",
+		"start": {
+			"Line": 13,
+			"Column": 3
+		},
+		"end": {
+			"Line": 17,
+			"Column": 4
+		},
+		"message": "(BuildHIR::lowerStatement) Handle TryStatement without a catch clause",
+		"upstream": "  11 |\n  12 |   // Error: try/finally (Todo from BuildHIR)\n\u003e 13 |   try {\n     |   ^^^^^\n\u003e 14 |     doWork();\n     | ^^^^^^^^^^^^^\n\u003e 15 |   } finally {\n     | ^^^^^^^^^^^^^\n\u003e 16 |     cleanup();\n     | ^^^^^^^^^^^^^\n\u003e 17 |   }\n     | ^^^^ (BuildHIR::lowerStatement) Handle TryStatement without a catch clause\n  18 |\n  19 |   // Error: reading ref during render\n  20 |   const value = ref.current;",
+		"port": "  11 |\n  12 |   // Error: try/finally (Todo from BuildHIR)\n\u003e 13 |   try {\n     |   ^^^^^\n\u003e 14 |     doWork();\n     | ^^^^^^^^^^^^^\n\u003e 15 |   } finally {\n     | ^^^^^^^^^^^^^\n\u003e 16 |     cleanup();\n     | ^^^^^^^^^^^^^^\n\u003e 17 |   }\n     | ^^^^ (BuildHIR::lowerStatement) Handle TryStatement without a catch clause\n  18 |\n  19 |   // Error: reading ref during render\n  20 |   const value = ref.current;"
+	},
+	{
+		"source": "/project/panresponder-ref-in-callback.js",
+		"start": {
+			"Line": 13,
+			"Column": 27
+		},
+		"end": {
+			"Line": 17,
+			"Column": 8
+		},
+		"message": "Passing a ref to a function may read its value during render",
+		"upstream": "  11 |   const panResponder = useMemo(\n  12 |     () =\u003e\n\u003e 13 |       PanResponder.create({\n     |                           ^\n\u003e 14 |         onPanResponderTerminate: () =\u003e {\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 15 |           onDragEndRef.current();\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 16 |         },\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 17 |       }),\n     | ^^^^^^^^ Passing a ref to a function may read its value during render\n  18 |     []\n  19 |   );\n  20 |   return \u003cStringify responder={panResponder} /\u003e;",
+		"port": "  11 |   const panResponder = useMemo(\n  12 |     () =\u003e\n\u003e 13 |       PanResponder.create({\n     |                           ^\n\u003e 14 |         onPanResponderTerminate: () =\u003e {\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 15 |           onDragEndRef.current();\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 16 |         },\n     | ^^^^^^^^^^\n\u003e 17 |       }),\n     | ^^^^^^^^ Passing a ref to a function may read its value during render\n  18 |     []\n  19 |   );\n  20 |   return \u003cStringify responder={panResponder} /\u003e;"
+	},
+	{
+		"source": "/project/preserve-memo-validation/maybe-invalid-useMemo-no-memoblock-sideeffect.ts",
+		"start": {
+			"Line": 9,
+			"Column": 11
+		},
+		"end": {
+			"Line": 13,
+			"Column": 4
+		},
+		"message": "useMemo() callbacks must return a value",
+		"upstream": "   7 | // (i.e. inferred non-mutable or non-escaping values don't get memoized)\n   8 | function useFoo({minWidth, styles, setStyles}) {\n\u003e  9 |   useMemo(() =\u003e {\n     |           ^^^^^^^\n\u003e 10 |     if (styles.width \u003e minWidth) {\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 11 |       setStyles(styles);\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 12 |     }\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 13 |   }, [styles, minWidth, setStyles]);\n     | ^^^^ useMemo() callbacks must return a value\n  14 | }\n  15 |\n  16 | export const FIXTURE_ENTRYPOINT = {",
+		"port": "   7 | // (i.e. inferred non-mutable or non-escaping values don't get memoized)\n   8 | function useFoo({minWidth, styles, setStyles}) {\n\u003e  9 |   useMemo(() =\u003e {\n     |           ^^^^^^^\n\u003e 10 |     if (styles.width \u003e minWidth) {\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 11 |       setStyles(styles);\n     | ^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 12 |     }\n     | ^^^^^\n\u003e 13 |   }, [styles, minWidth, setStyles]);\n     | ^^^^ useMemo() callbacks must return a value\n  14 | }\n  15 |\n  16 | export const FIXTURE_ENTRYPOINT = {"
+	},
+	{
+		"source": "/project/propagate-scope-deps-hir-fork/error.todo-optional-member-expression-with-conditional-optional.js",
+		"start": {
+			"Line": 4,
+			"Column": 24
+		},
+		"end": {
+			"Line": 11,
+			"Column": 4
+		},
+		"message": "Could not preserve existing manual memoization",
+		"upstream": "   2 | import {ValidateMemoization} from 'shared-runtime';\n   3 | function Component(props) {\n\u003e  4 |   const data = useMemo(() =\u003e {\n     |                        ^^^^^^^\n\u003e  5 |     const x = [];\n     | ^^^^^^^^^^^^^^^^^\n\u003e  6 |     x.push(props?.items);\n     | ^^^^^^^^^^^^^^^^^\n\u003e  7 |     if (props.cond) {\n     | ^^^^^^^^^^^^^^^^^\n\u003e  8 |       x.push(props?.items);\n     | ^^^^^^^^^^^^^^^^^\n\u003e  9 |     }\n     | ^^^^^^^^^^^^^^^^^\n\u003e 10 |     return x;\n     | ^^^^^^^^^^^^^^^^^\n\u003e 11 |   }, [props?.items, props.cond]);\n     | ^^^^ Could not preserve existing manual memoization\n  12 |   return (\n  13 |     \u003cValidateMemoization inputs={[props?.items, props.cond]} output={data} /\u003e\n  14 |   );",
+		"port": "   2 | import {ValidateMemoization} from 'shared-runtime';\n   3 | function Component(props) {\n\u003e  4 |   const data = useMemo(() =\u003e {\n     |                        ^^^^^^^\n\u003e  5 |     const x = [];\n     | ^^^^^^^^^^^^^^^^^\n\u003e  6 |     x.push(props?.items);\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e  7 |     if (props.cond) {\n     | ^^^^^^^^^^^^^^^^^^^^^\n\u003e  8 |       x.push(props?.items);\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e  9 |     }\n     | ^^^^^\n\u003e 10 |     return x;\n     | ^^^^^^^^^^^^^\n\u003e 11 |   }, [props?.items, props.cond]);\n     | ^^^^ Could not preserve existing manual memoization\n  12 |   return (\n  13 |     \u003cValidateMemoization inputs={[props?.items, props.cond]} output={data} /\u003e\n  14 |   );"
+	},
+	{
+		"source": "/project/propagate-scope-deps-hir-fork/error.todo-optional-member-expression-with-conditional.js",
+		"start": {
+			"Line": 4,
+			"Column": 24
+		},
+		"end": {
+			"Line": 11,
+			"Column": 4
+		},
+		"message": "Could not preserve existing manual memoization",
+		"upstream": "   2 | import {ValidateMemoization} from 'shared-runtime';\n   3 | function Component(props) {\n\u003e  4 |   const data = useMemo(() =\u003e {\n     |                        ^^^^^^^\n\u003e  5 |     const x = [];\n     | ^^^^^^^^^^^^^^^^^\n\u003e  6 |     x.push(props?.items);\n     | ^^^^^^^^^^^^^^^^^\n\u003e  7 |     if (props.cond) {\n     | ^^^^^^^^^^^^^^^^^\n\u003e  8 |       x.push(props.items);\n     | ^^^^^^^^^^^^^^^^^\n\u003e  9 |     }\n     | ^^^^^^^^^^^^^^^^^\n\u003e 10 |     return x;\n     | ^^^^^^^^^^^^^^^^^\n\u003e 11 |   }, [props?.items, props.cond]);\n     | ^^^^ Could not preserve existing manual memoization\n  12 |   return (\n  13 |     \u003cValidateMemoization inputs={[props?.items, props.cond]} output={data} /\u003e\n  14 |   );",
+		"port": "   2 | import {ValidateMemoization} from 'shared-runtime';\n   3 | function Component(props) {\n\u003e  4 |   const data = useMemo(() =\u003e {\n     |                        ^^^^^^^\n\u003e  5 |     const x = [];\n     | ^^^^^^^^^^^^^^^^^\n\u003e  6 |     x.push(props?.items);\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e  7 |     if (props.cond) {\n     | ^^^^^^^^^^^^^^^^^^^^^\n\u003e  8 |       x.push(props.items);\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e  9 |     }\n     | ^^^^^\n\u003e 10 |     return x;\n     | ^^^^^^^^^^^^^\n\u003e 11 |   }, [props?.items, props.cond]);\n     | ^^^^ Could not preserve existing manual memoization\n  12 |   return (\n  13 |     \u003cValidateMemoization inputs={[props?.items, props.cond]} output={data} /\u003e\n  14 |   );"
+	},
+	{
+		"source": "/project/repro-retain-source-when-bailout.js",
+		"start": {
+			"Line": 10,
+			"Column": 3
+		},
+		"end": {
+			"Line": 13,
+			"Column": 4
+		},
+		"message": "Support functions with unreachable code that may contain hoisted declarations",
+		"upstream": "   8 |   return useNoAlias({});\n   9 |\n\u003e 10 |   function bar() {\n     |   ^^^^^^^^^^^^^^^^\n\u003e 11 |     console.log('bar called');\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 12 |     return 5;\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 13 |   }\n     | ^^^^ Support functions with unreachable code that may contain hoisted declarations\n  14 | }\n  15 |\n  16 | export const FIXTURE_ENTRYPOINT = {",
+		"port": "   8 |   return useNoAlias({});\n   9 |\n\u003e 10 |   function bar() {\n     |   ^^^^^^^^^^^^^^^^\n\u003e 11 |     console.log('bar called');\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 12 |     return 5;\n     | ^^^^^^^^^^^^^\n\u003e 13 |   }\n     | ^^^^ Support functions with unreachable code that may contain hoisted declarations\n  14 | }\n  15 |\n  16 | export const FIXTURE_ENTRYPOINT = {"
+	},
+	{
+		"source": "/project/repro.js",
+		"start": {
+			"Line": 6,
+			"Column": 11
+		},
+		"end": {
+			"Line": 13,
+			"Column": 4
+		},
+		"message": "useMemo() callbacks must return a value",
+		"upstream": "   4 |   const thumbnails = [];\n   5 |   const baseVideos = getBaseVideos(item);\n\u003e  6 |   useMemo(() =\u003e {\n     |           ^^^^^^^\n\u003e  7 |     baseVideos.forEach(video =\u003e {\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e  8 |       const baseVideo = video.hasBaseVideo;\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e  9 |       if (Boolean(baseVideo)) {\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 10 |         thumbnails.push({extraVideo: true});\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 11 |       }\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 12 |     });\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 13 |   });\n     | ^^^^ useMemo() callbacks must return a value\n  14 |   return \u003cFlatList baseVideos={baseVideos} items={thumbnails} /\u003e;\n  15 | }\n  16 |",
+		"port": "   4 |   const thumbnails = [];\n   5 |   const baseVideos = getBaseVideos(item);\n\u003e  6 |   useMemo(() =\u003e {\n     |           ^^^^^^^\n\u003e  7 |     baseVideos.forEach(video =\u003e {\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e  8 |       const baseVideo = video.hasBaseVideo;\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e  9 |       if (Boolean(baseVideo)) {\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 10 |         thumbnails.push({extraVideo: true});\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e 11 |       }\n     | ^^^^^^^\n\u003e 12 |     });\n     | ^^^^^^^\n\u003e 13 |   });\n     | ^^^^ useMemo() callbacks must return a value\n  14 |   return \u003cFlatList baseVideos={baseVideos} items={thumbnails} /\u003e;\n  15 | }\n  16 |"
+	},
+	{
+		"source": "synthetic",
+		"start": {
+			"Line": 7,
+			"Column": 9
+		},
+		"end": {
+			"Line": 16,
+			"Column": 2
+		},
+		"message": "long",
+		"upstream": "   5 |     return \u003cdiv\u003e{x}\u003c/div\u003e;\n   6 |   }\n\u003e  7 |   const y = {\n     |         ^^^^^\n\u003e  8 |     a: 1,\n     | ^^^^^^^^^\n\u003e  9 |     b: 2,\n     | ^^^^^^^^^\n\u003e 10 |     c: 3,\n     | ^^^^^^^^^\n\u003e 11 |     d: 4,\n     | ^^^^^^^^^\n\u003e 12 |     e: 5,\n     | ^^^^^^^^^\n\u003e 13 |     f: 6,\n     | ^^^^^^^^^\n\u003e 14 |   };\n     | ^^^^^^^^^\n\u003e 15 |   return y;\n     | ^^^^^^^^^\n\u003e 16 | }\n     | ^^ long\n  17 |",
+		"port": "   5 |     return \u003cdiv\u003e{x}\u003c/div\u003e;\n   6 |   }\n\u003e  7 |   const y = {\n     |         ^^^^^\n\u003e  8 |     a: 1,\n     | ^^^^^^^^^\n\u003e  9 |     b: 2,\n     | ^^^^^^^^^\n\u003e 10 |     c: 3,\n     | ^^^^^^^^^\n\u003e 11 |     d: 4,\n     | ^^^^^^^^^\n\u003e 12 |     e: 5,\n     | ^^^^^^^^^\n\u003e 13 |     f: 6,\n     | ^^^^^^^^^\n\u003e 14 |   };\n     | ^^^^\n\u003e 15 |   return y;\n     | ^^^^^^^^^^^\n\u003e 16 | }\n     | ^^ long\n  17 |"
+	},
+	{
+		"source": "synthetic",
+		"start": {
+			"Line": 1,
+			"Column": 1
+		},
+		"end": {
+			"Line": 11,
+			"Column": 3
+		},
+		"message": "ten lines",
+		"upstream": "\u003e  1 | function Component(props) {\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e  2 |   const x = [];\n     | ^^^^^^^^^^^^^^^\n\u003e  3 |   x.push(props.value);\n     | ^^^^^^^^^^^^^^^\n\u003e  4 | \tif (props.cond) {\n     | ^^^^^^^^^^^^^^^\n\u003e  5 |     return \u003cdiv\u003e{x}\u003c/div\u003e;\n     | ^^^^^^^^^^^^^^^\n\u003e  6 |   }\n     | ^^^^^^^^^^^^^^^\n\u003e  7 |   const y = {\n     | ^^^^^^^^^^^^^^^\n\u003e  8 |     a: 1,\n     | ^^^^^^^^^^^^^^^\n\u003e  9 |     b: 2,\n     | ^^^^^^^^^^^^^^^\n\u003e 10 |     c: 3,\n     | ^^^^^^^^^^^^^^^\n\u003e 11 |     d: 4,\n     | ^^^ ten lines\n  12 |     e: 5,\n  13 |     f: 6,\n  14 |   };",
+		"port": "\u003e  1 | function Component(props) {\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e  2 |   const x = [];\n     | ^^^^^^^^^^^^^^^\n\u003e  3 |   x.push(props.value);\n     | ^^^^^^^^^^^^^^^^^^^^^^\n\u003e  4 | \tif (props.cond) {\n     | ^^^^^^^^^^^^^^^^^^\n\u003e  5 |     return \u003cdiv\u003e{x}\u003c/div\u003e;\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e  6 |   }\n     | ^^^\n\u003e  7 |   const y = {\n     | ^^^^^^^^^^^^^\n\u003e  8 |     a: 1,\n     | ^^^^^^^^^\n\u003e  9 |     b: 2,\n     | ^^^^^^^^^\n\u003e 10 |     c: 3,\n     | ^^^^^^^^^\n\u003e 11 |     d: 4,\n     | ^^^ ten lines\n  12 |     e: 5,\n  13 |     f: 6,\n  14 |   };"
+	},
+	{
+		"source": "synthetic",
+		"start": {
+			"Line": 1,
+			"Column": 1
+		},
+		"end": {
+			"Line": 10,
+			"Column": 3
+		},
+		"message": "nine lines",
+		"upstream": "\u003e  1 | function Component(props) {\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e  2 |   const x = [];\n     | ^^^^^^^^^^^^^^^\n\u003e  3 |   x.push(props.value);\n     | ^^^^^^^^^^^^^^^\n\u003e  4 | \tif (props.cond) {\n     | ^^^^^^^^^^^^^^^\n\u003e  5 |     return \u003cdiv\u003e{x}\u003c/div\u003e;\n     | ^^^^^^^^^^^^^^^\n\u003e  6 |   }\n     | ^^^^^^^^^^^^^^^\n\u003e  7 |   const y = {\n     | ^^^^^^^^^^^^^^^\n\u003e  8 |     a: 1,\n     | ^^^^^^^^^^^^^^^\n\u003e  9 |     b: 2,\n     | ^^^^^^^^^^^^^^^\n\u003e 10 |     c: 3,\n     | ^^^ nine lines\n  11 |     d: 4,\n  12 |     e: 5,\n  13 |     f: 6,",
+		"port": "\u003e  1 | function Component(props) {\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e  2 |   const x = [];\n     | ^^^^^^^^^^^^^^^\n\u003e  3 |   x.push(props.value);\n     | ^^^^^^^^^^^^^^^^^^^^^^\n\u003e  4 | \tif (props.cond) {\n     | ^^^^^^^^^^^^^^^^^^\n\u003e  5 |     return \u003cdiv\u003e{x}\u003c/div\u003e;\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e  6 |   }\n     | ^^^\n\u003e  7 |   const y = {\n     | ^^^^^^^^^^^^^\n\u003e  8 |     a: 1,\n     | ^^^^^^^^^\n\u003e  9 |     b: 2,\n     | ^^^^^^^^^\n\u003e 10 |     c: 3,\n     | ^^^ nine lines\n  11 |     d: 4,\n  12 |     e: 5,\n  13 |     f: 6,"
+	},
+	{
+		"source": "synthetic-crlf",
+		"start": {
+			"Line": 7,
+			"Column": 9
+		},
+		"end": {
+			"Line": 16,
+			"Column": 2
+		},
+		"message": "crlf",
+		"upstream": "   5 |     return \u003cdiv\u003e{x}\u003c/div\u003e;\n   6 |   }\n\u003e  7 |   const y = {\n     |         ^^^^^\n\u003e  8 |     a: 1,\n     | ^^^^^^^^^\n\u003e  9 |     b: 2,\n     | ^^^^^^^^^\n\u003e 10 |     c: 3,\n     | ^^^^^^^^^\n\u003e 11 |     d: 4,\n     | ^^^^^^^^^\n\u003e 12 |     e: 5,\n     | ^^^^^^^^^\n\u003e 13 |     f: 6,\n     | ^^^^^^^^^\n\u003e 14 |   };\n     | ^^^^^^^^^\n\u003e 15 |   return y;\n     | ^^^^^^^^^\n\u003e 16 | }\n     | ^^ crlf\n  17 |",
+		"port": "   5 |     return \u003cdiv\u003e{x}\u003c/div\u003e;\n   6 |   }\n\u003e  7 |   const y = {\n     |         ^^^^^\n\u003e  8 |     a: 1,\n     | ^^^^^^^^^\n\u003e  9 |     b: 2,\n     | ^^^^^^^^^\n\u003e 10 |     c: 3,\n     | ^^^^^^^^^\n\u003e 11 |     d: 4,\n     | ^^^^^^^^^\n\u003e 12 |     e: 5,\n     | ^^^^^^^^^\n\u003e 13 |     f: 6,\n     | ^^^^^^^^^\n\u003e 14 |   };\n     | ^^^^\n\u003e 15 |   return y;\n     | ^^^^^^^^^^^\n\u003e 16 | }\n     | ^^ crlf\n  17 |"
+	},
+	{
+		"source": "synthetic",
+		"start": {
+			"Line": 5,
+			"Column": 1
+		},
+		"end": {
+			"Line": 15,
+			"Column": 2
+		},
+		"message": "(BuildHIR::lowerStatement) Handle TryStatement",
+		"upstream": "   3 |   x.push(props.value);\n   4 | \tif (props.cond) {\n\u003e  5 |     return \u003cdiv\u003e{x}\u003c/div\u003e;\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e  6 |   }\n     | ^^^\n\u003e  7 |   const y = {\n     | ^^^\n\u003e  8 |     a: 1,\n     | ^^^\n\u003e  9 |     b: 2,\n     | ^^^\n\u003e 10 |     c: 3,\n     | ^^^\n\u003e 11 |     d: 4,\n     | ^^^\n\u003e 12 |     e: 5,\n     | ^^^\n\u003e 13 |     f: 6,\n     | ^^^\n\u003e 14 |   };\n     | ^^^\n\u003e 15 |   return y;\n     | ^^ (BuildHIR::lowerStatement) Handle TryStatement\n  16 | }\n  17 |",
+		"port": "   3 |   x.push(props.value);\n   4 | \tif (props.cond) {\n\u003e  5 |     return \u003cdiv\u003e{x}\u003c/div\u003e;\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e  6 |   }\n     | ^^^\n\u003e  7 |   const y = {\n     | ^^^^^^^^^^^^^\n\u003e  8 |     a: 1,\n     | ^^^^^^^^^\n\u003e  9 |     b: 2,\n     | ^^^^^^^^^\n\u003e 10 |     c: 3,\n     | ^^^^^^^^^\n\u003e 11 |     d: 4,\n     | ^^^^^^^^^\n\u003e 12 |     e: 5,\n     | ^^^^^^^^^\n\u003e 13 |     f: 6,\n     | ^^^^^^^^^\n\u003e 14 |   };\n     | ^^^^\n\u003e 15 |   return y;\n     | ^^ (BuildHIR::lowerStatement) Handle TryStatement\n  16 | }\n  17 |"
+	},
+	{
+		"source": "synthetic",
+		"start": {
+			"Line": 1,
+			"Column": 1
+		},
+		"end": {
+			"Line": 16,
+			"Column": 1
+		},
+		"message": "(BuildHIR::lowerStatement) Handle TryStatement",
+		"upstream": "\u003e  1 | function Component(props) {\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e  2 |   const x = [];\n     | ^^^^^^^^^^^^^^^\n\u003e  3 |   x.push(props.value);\n     | ^^^^^^^^^^^^^^^\n\u003e  4 | \tif (props.cond) {\n     | ^^^^^^^^^^^^^^^\n\u003e  5 |     return \u003cdiv\u003e{x}\u003c/div\u003e;\n     | ^^^^^^^^^^^^^^^\n\u003e  6 |   }\n     | ^^^^^^^^^^^^^^^\n\u003e  7 |   const y = {\n     | ^^^^^^^^^^^^^^^\n\u003e  8 |     a: 1,\n     | ^^^^^^^^^^^^^^^\n\u003e  9 |     b: 2,\n     | ^^^^^^^^^^^^^^^\n\u003e 10 |     c: 3,\n     | ^^^^^^^^^^^^^^^\n\u003e 11 |     d: 4,\n     | ^^^^^^^^^^^^^^^\n\u003e 12 |     e: 5,\n     | ^^^^^^^^^^^^^^^\n\u003e 13 |     f: 6,\n     | ^^^^^^^^^^^^^^^\n\u003e 14 |   };\n     | ^^^^^^^^^^^^^^^\n\u003e 15 |   return y;\n     | ^^^^^^^^^^^^^^^\n\u003e 16 | }\n     | ^ (BuildHIR::lowerStatement) Handle TryStatement\n  17 |",
+		"port": "\u003e  1 | function Component(props) {\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e  2 |   const x = [];\n     | ^^^^^^^^^^^^^^^\n\u003e  3 |   x.push(props.value);\n     | ^^^^^^^^^^^^^^^^^^^^^^\n\u003e  4 | \tif (props.cond) {\n     | ^^^^^^^^^^^^^^^^^^\n\u003e  5 |     return \u003cdiv\u003e{x}\u003c/div\u003e;\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u003e  6 |   }\n     | ^^^\n\u003e  7 |   const y = {\n     | ^^^^^^^^^^^^^\n\u003e  8 |     a: 1,\n     | ^^^^^^^^^\n\u003e  9 |     b: 2,\n     | ^^^^^^^^^\n\u003e 10 |     c: 3,\n     | ^^^^^^^^^\n\u003e 11 |     d: 4,\n     | ^^^^^^^^^\n\u003e 12 |     e: 5,\n     | ^^^^^^^^^\n\u003e 13 |     f: 6,\n     | ^^^^^^^^^\n\u003e 14 |   };\n     | ^^^^\n\u003e 15 |   return y;\n     | ^^^^^^^^^^^\n\u003e 16 | }\n     | ^ (BuildHIR::lowerStatement) Handle TryStatement\n  17 |"
+	}
+]

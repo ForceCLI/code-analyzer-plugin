@@ -1,0 +1,1087 @@
+{
+ "plugin": "eslint-plugin-react-hooks@7.1.1",
+ "compilerCommit": "1ddff43c41147b880c22eb363e07aade5a71c5d9",
+ "root": "/project",
+ "rules": [
+  "react-hooks/capitalized-calls",
+  "react-hooks/component-hook-factories",
+  "react-hooks/config",
+  "react-hooks/error-boundaries",
+  "react-hooks/exhaustive-effect-dependencies",
+  "react-hooks/fbt",
+  "react-hooks/gating",
+  "react-hooks/globals",
+  "react-hooks/hooks",
+  "react-hooks/immutability",
+  "react-hooks/incompatible-library",
+  "react-hooks/invariant",
+  "react-hooks/memo-dependencies",
+  "react-hooks/memoized-effect-dependencies",
+  "react-hooks/no-deriving-state-in-effects",
+  "react-hooks/preserve-manual-memoization",
+  "react-hooks/purity",
+  "react-hooks/refs",
+  "react-hooks/rule-suppression",
+  "react-hooks/set-state-in-effect",
+  "react-hooks/set-state-in-render",
+  "react-hooks/static-components",
+  "react-hooks/syntax",
+  "react-hooks/todo",
+  "react-hooks/unsupported-syntax",
+  "react-hooks/use-memo",
+  "react-hooks/void-use-memo"
+ ],
+ "cases": [
+  {
+   "test": "ReactCompilerRuleFlow-test.ts",
+   "rule": "immutability",
+   "name": "[Heuristic/Flow] Skips files with only lowercase utility functions",
+   "valid": true,
+   "testParser": "hermes-eslint",
+   "filename": "/project/utils.js",
+   "parser": "babel",
+   "code": "\nfunction helper(obj) {\n  obj.key = 'value';\n  return obj;\n}\n",
+   "runs": [
+    {
+     "options": [],
+     "messages": []
+    }
+   ]
+  },
+  {
+   "test": "ReactCompilerRuleFlow-test.ts",
+   "rule": "immutability",
+   "name": "[Heuristic/Flow] Skips lowercase arrow functions even with mutations",
+   "valid": true,
+   "testParser": "hermes-eslint",
+   "filename": "/project/helpers.js",
+   "parser": "babel",
+   "code": "\nconst processData = (input) => {\n  input.modified = true;\n  return input;\n};\n",
+   "runs": [
+    {
+     "options": [],
+     "messages": []
+    }
+   ]
+  },
+  {
+   "test": "ReactCompilerRuleFlow-test.ts",
+   "rule": "immutability",
+   "name": "[Heuristic/Flow] Compiles Flow component declaration - detects prop mutation",
+   "valid": false,
+   "testParser": "hermes-eslint",
+   "filename": "/project/component.js",
+   "parser": "babel",
+   "code": "\ncomponent MyComponent(a: {key: string}) {\n  a.key = 'value';\n  return <div />;\n}\n",
+   "runs": [
+    {
+     "options": [],
+     "messages": [
+      {
+       "ruleId": null,
+       "fatal": true,
+       "message": "Parsing error: Missing semicolon. (2:9)",
+       "line": 2,
+       "column": 9,
+       "endLine": null,
+       "endColumn": null,
+       "fix": null,
+       "suggestions": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "test": "ReactCompilerRuleFlow-test.ts",
+   "rule": "immutability",
+   "name": "[Heuristic/Flow] Compiles exported Flow component declaration - detects prop mutation",
+   "valid": false,
+   "testParser": "hermes-eslint",
+   "filename": "/project/component.js",
+   "parser": "babel",
+   "code": "\nexport component MyComponent(a: {key: string}) {\n  a.key = 'value';\n  return <div />;\n}\n",
+   "runs": [
+    {
+     "options": [],
+     "messages": [
+      {
+       "ruleId": null,
+       "fatal": true,
+       "message": "Parsing error: Unexpected token, expected \"{\" (2:7)",
+       "line": 2,
+       "column": 7,
+       "endLine": null,
+       "endColumn": null,
+       "fix": null,
+       "suggestions": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "test": "ReactCompilerRuleFlow-test.ts",
+   "rule": "immutability",
+   "name": "[Heuristic/Flow] Compiles default exported Flow component declaration - detects prop mutation",
+   "valid": false,
+   "testParser": "hermes-eslint",
+   "filename": "/project/component.js",
+   "parser": "babel",
+   "code": "\nexport default component MyComponent(a: {key: string}) {\n  a.key = 'value';\n  return <div />;\n}\n",
+   "runs": [
+    {
+     "options": [],
+     "messages": [
+      {
+       "ruleId": null,
+       "fatal": true,
+       "message": "Parsing error: Missing semicolon. (2:24)",
+       "line": 2,
+       "column": 24,
+       "endLine": null,
+       "endColumn": null,
+       "fix": null,
+       "suggestions": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "test": "ReactCompilerRuleFlow-test.ts",
+   "rule": "immutability",
+   "name": "[Heuristic/Flow] Compiles Flow hook declaration - detects argument mutation",
+   "valid": false,
+   "testParser": "hermes-eslint",
+   "filename": "/project/hooks.js",
+   "parser": "babel",
+   "code": "\nhook useMyHook(a: {key: string}) {\n  a.key = 'value';\n  return a;\n}\n",
+   "runs": [
+    {
+     "options": [],
+     "messages": [
+      {
+       "ruleId": null,
+       "fatal": true,
+       "message": "Parsing error: Missing semicolon. (2:4)",
+       "line": 2,
+       "column": 4,
+       "endLine": null,
+       "endColumn": null,
+       "fix": null,
+       "suggestions": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "test": "ReactCompilerRuleFlow-test.ts",
+   "rule": "immutability",
+   "name": "[Heuristic/Flow] Compiles exported Flow hook declaration - detects argument mutation",
+   "valid": false,
+   "testParser": "hermes-eslint",
+   "filename": "/project/hooks.js",
+   "parser": "babel",
+   "code": "\nexport hook useMyHook(a: {key: string}) {\n  a.key = 'value';\n  return a;\n}\n",
+   "runs": [
+    {
+     "options": [],
+     "messages": [
+      {
+       "ruleId": null,
+       "fatal": true,
+       "message": "Parsing error: Unexpected token, expected \"{\" (2:7)",
+       "line": 2,
+       "column": 7,
+       "endLine": null,
+       "endColumn": null,
+       "fix": null,
+       "suggestions": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "test": "ReactCompilerRuleTypescript-test.ts",
+   "rule": "immutability",
+   "name": "Basic example",
+   "valid": true,
+   "testParser": "@typescript-eslint/parser",
+   "filename": "/project/test.tsx",
+   "parser": "typescript",
+   "code": "\nfunction Button(props) {\n  return null;\n}\n",
+   "runs": [
+    {
+     "options": [],
+     "messages": []
+    }
+   ]
+  },
+  {
+   "test": "ReactCompilerRuleTypescript-test.ts",
+   "rule": "immutability",
+   "name": "Repro for hooks as normal values",
+   "valid": true,
+   "testParser": "@typescript-eslint/parser",
+   "filename": "/project/test.tsx",
+   "parser": "typescript",
+   "code": "\nfunction Button(props) {\n  const scrollview = React.useRef<ScrollView>(null);\n  return <Button thing={scrollview} />;\n}\n",
+   "runs": [
+    {
+     "options": [],
+     "messages": []
+    }
+   ]
+  },
+  {
+   "test": "ReactCompilerRuleTypescript-test.ts",
+   "rule": "immutability",
+   "name": "[Heuristic] Skips files with only lowercase utility functions",
+   "valid": true,
+   "testParser": "@typescript-eslint/parser",
+   "filename": "/project/utils.ts",
+   "parser": "typescript",
+   "code": "\nfunction helper(obj) {\n  obj.key = 'value';\n  return obj;\n}\n",
+   "runs": [
+    {
+     "options": [],
+     "messages": []
+    }
+   ]
+  },
+  {
+   "test": "ReactCompilerRuleTypescript-test.ts",
+   "rule": "immutability",
+   "name": "[Heuristic] Skips lowercase arrow functions even with mutations",
+   "valid": true,
+   "testParser": "@typescript-eslint/parser",
+   "filename": "/project/helpers.ts",
+   "parser": "typescript",
+   "code": "\nconst processData = (input) => {\n  input.modified = true;\n  return input;\n};\n",
+   "runs": [
+    {
+     "options": [],
+     "messages": []
+    }
+   ]
+  },
+  {
+   "test": "ReactCompilerRuleTypescript-test.ts",
+   "rule": "immutability",
+   "name": "Mutating useState value",
+   "valid": false,
+   "testParser": "@typescript-eslint/parser",
+   "filename": "/project/test.tsx",
+   "parser": "typescript",
+   "code": "\n        import { useState } from 'react';\n        function Component(props) {\n          // typescript syntax that hermes-parser doesn't understand yet\n          const x: `foo${1}` = 'foo1';\n          const [state, setState] = useState({a: 0});\n          state.a = 1;\n          return <div>{props.foo}</div>;\n        }\n      ",
+   "runs": [
+    {
+     "options": [],
+     "messages": [
+      {
+       "ruleId": "react-hooks/immutability",
+       "fatal": false,
+       "message": "Error: This value cannot be modified\n\nModifying a value returned from 'useState()', which should not be modified directly. Use the setter function to update instead.\n\n/project/test.tsx:7:11\n   5 |           const x: `foo${1}` = 'foo1';\n   6 |           const [state, setState] = useState({a: 0});\n>  7 |           state.a = 1;\n     |           ^^^^^ value cannot be modified\n   8 |           return <div>{props.foo}</div>;\n   9 |         }\n  10 |       ",
+       "line": 7,
+       "column": 11,
+       "endLine": 7,
+       "endColumn": 16,
+       "fix": null,
+       "suggestions": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "test": "ReactCompilerRuleTypescript-test.ts",
+   "rule": "immutability",
+   "name": "[Heuristic] Compiles PascalCase function declaration - detects prop mutation",
+   "valid": false,
+   "testParser": "@typescript-eslint/parser",
+   "filename": "/project/component.tsx",
+   "parser": "typescript",
+   "code": "\nfunction MyComponent({a}) {\n  a.key = 'value';\n  return <div />;\n}\n",
+   "runs": [
+    {
+     "options": [],
+     "messages": [
+      {
+       "ruleId": "react-hooks/immutability",
+       "fatal": false,
+       "message": "Error: This value cannot be modified\n\nModifying component props or hook arguments is not allowed. Consider using a local variable instead.\n\n/project/component.tsx:3:3\n  1 |\n  2 | function MyComponent({a}) {\n> 3 |   a.key = 'value';\n    |   ^ value cannot be modified\n  4 |   return <div />;\n  5 | }\n  6 |",
+       "line": 3,
+       "column": 3,
+       "endLine": 3,
+       "endColumn": 4,
+       "fix": null,
+       "suggestions": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "test": "ReactCompilerRuleTypescript-test.ts",
+   "rule": "immutability",
+   "name": "[Heuristic] Compiles PascalCase arrow function - detects prop mutation",
+   "valid": false,
+   "testParser": "@typescript-eslint/parser",
+   "filename": "/project/component.tsx",
+   "parser": "typescript",
+   "code": "\nconst MyComponent = ({a}) => {\n  a.key = 'value';\n  return <div />;\n};\n",
+   "runs": [
+    {
+     "options": [],
+     "messages": [
+      {
+       "ruleId": "react-hooks/immutability",
+       "fatal": false,
+       "message": "Error: This value cannot be modified\n\nModifying component props or hook arguments is not allowed. Consider using a local variable instead.\n\n/project/component.tsx:3:3\n  1 |\n  2 | const MyComponent = ({a}) => {\n> 3 |   a.key = 'value';\n    |   ^ value cannot be modified\n  4 |   return <div />;\n  5 | };\n  6 |",
+       "line": 3,
+       "column": 3,
+       "endLine": 3,
+       "endColumn": 4,
+       "fix": null,
+       "suggestions": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "test": "ReactCompilerRuleTypescript-test.ts",
+   "rule": "immutability",
+   "name": "[Heuristic] Compiles PascalCase function expression - detects prop mutation",
+   "valid": false,
+   "testParser": "@typescript-eslint/parser",
+   "filename": "/project/component.tsx",
+   "parser": "typescript",
+   "code": "\nconst MyComponent = function({a}) {\n  a.key = 'value';\n  return <div />;\n};\n",
+   "runs": [
+    {
+     "options": [],
+     "messages": [
+      {
+       "ruleId": "react-hooks/immutability",
+       "fatal": false,
+       "message": "Error: This value cannot be modified\n\nModifying component props or hook arguments is not allowed. Consider using a local variable instead.\n\n/project/component.tsx:3:3\n  1 |\n  2 | const MyComponent = function({a}) {\n> 3 |   a.key = 'value';\n    |   ^ value cannot be modified\n  4 |   return <div />;\n  5 | };\n  6 |",
+       "line": 3,
+       "column": 3,
+       "endLine": 3,
+       "endColumn": 4,
+       "fix": null,
+       "suggestions": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "test": "ReactCompilerRuleTypescript-test.ts",
+   "rule": "immutability",
+   "name": "[Heuristic] Compiles exported function declaration - detects prop mutation",
+   "valid": false,
+   "testParser": "@typescript-eslint/parser",
+   "filename": "/project/component.tsx",
+   "parser": "typescript",
+   "code": "\nexport function MyComponent({a}) {\n  a.key = 'value';\n  return <div />;\n}\n",
+   "runs": [
+    {
+     "options": [],
+     "messages": [
+      {
+       "ruleId": "react-hooks/immutability",
+       "fatal": false,
+       "message": "Error: This value cannot be modified\n\nModifying component props or hook arguments is not allowed. Consider using a local variable instead.\n\n/project/component.tsx:3:3\n  1 |\n  2 | export function MyComponent({a}) {\n> 3 |   a.key = 'value';\n    |   ^ value cannot be modified\n  4 |   return <div />;\n  5 | }\n  6 |",
+       "line": 3,
+       "column": 3,
+       "endLine": 3,
+       "endColumn": 4,
+       "fix": null,
+       "suggestions": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "test": "ReactCompilerRuleTypescript-test.ts",
+   "rule": "immutability",
+   "name": "[Heuristic] Compiles exported arrow function - detects prop mutation",
+   "valid": false,
+   "testParser": "@typescript-eslint/parser",
+   "filename": "/project/component.tsx",
+   "parser": "typescript",
+   "code": "\nexport const MyComponent = ({a}) => {\n  a.key = 'value';\n  return <div />;\n};\n",
+   "runs": [
+    {
+     "options": [],
+     "messages": [
+      {
+       "ruleId": "react-hooks/immutability",
+       "fatal": false,
+       "message": "Error: This value cannot be modified\n\nModifying component props or hook arguments is not allowed. Consider using a local variable instead.\n\n/project/component.tsx:3:3\n  1 |\n  2 | export const MyComponent = ({a}) => {\n> 3 |   a.key = 'value';\n    |   ^ value cannot be modified\n  4 |   return <div />;\n  5 | };\n  6 |",
+       "line": 3,
+       "column": 3,
+       "endLine": 3,
+       "endColumn": 4,
+       "fix": null,
+       "suggestions": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "test": "ReactCompilerRuleTypescript-test.ts",
+   "rule": "immutability",
+   "name": "[Heuristic] Compiles default exported function - detects prop mutation",
+   "valid": false,
+   "testParser": "@typescript-eslint/parser",
+   "filename": "/project/component.tsx",
+   "parser": "typescript",
+   "code": "\nexport default function MyComponent({a}) {\n  a.key = 'value';\n  return <div />;\n}\n",
+   "runs": [
+    {
+     "options": [],
+     "messages": [
+      {
+       "ruleId": "react-hooks/immutability",
+       "fatal": false,
+       "message": "Error: This value cannot be modified\n\nModifying component props or hook arguments is not allowed. Consider using a local variable instead.\n\n/project/component.tsx:3:3\n  1 |\n  2 | export default function MyComponent({a}) {\n> 3 |   a.key = 'value';\n    |   ^ value cannot be modified\n  4 |   return <div />;\n  5 | }\n  6 |",
+       "line": 3,
+       "column": 3,
+       "endLine": 3,
+       "endColumn": 4,
+       "fix": null,
+       "suggestions": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "test": "ImpureFunctionCallsRule-test.ts",
+   "rule": "purity",
+   "name": "Known impure function calls are caught",
+   "valid": false,
+   "testParser": "hermes-eslint",
+   "filename": "/project/test.js",
+   "parser": "babel",
+   "code": "\nfunction Component() {\n  const date = Date.now();\n  const now = performance.now();\n  const rand = Math.random();\n  return <Foo date={date} now={now} rand={rand} />;\n}\n",
+   "runs": [
+    {
+     "options": [],
+     "messages": [
+      {
+       "ruleId": "react-hooks/purity",
+       "fatal": false,
+       "message": "Error: Cannot call impure function during render\n\n`Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).\n\n  1 |\n  2 | function Component() {\n> 3 |   const date = Date.now();\n    |                ^^^^^^^^^^ Cannot call impure function\n  4 |   const now = performance.now();\n  5 |   const rand = Math.random();\n  6 |   return <Foo date={date} now={now} rand={rand} />;",
+       "line": 3,
+       "column": 16,
+       "endLine": 3,
+       "endColumn": 26,
+       "fix": null,
+       "suggestions": []
+      },
+      {
+       "ruleId": "react-hooks/purity",
+       "fatal": false,
+       "message": "Error: Cannot call impure function during render\n\n`performance.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).\n\n  2 | function Component() {\n  3 |   const date = Date.now();\n> 4 |   const now = performance.now();\n    |               ^^^^^^^^^^^^^^^^^ Cannot call impure function\n  5 |   const rand = Math.random();\n  6 |   return <Foo date={date} now={now} rand={rand} />;\n  7 | }",
+       "line": 4,
+       "column": 15,
+       "endLine": 4,
+       "endColumn": 32,
+       "fix": null,
+       "suggestions": []
+      },
+      {
+       "ruleId": "react-hooks/purity",
+       "fatal": false,
+       "message": "Error: Cannot call impure function during render\n\n`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).\n\n  3 |   const date = Date.now();\n  4 |   const now = performance.now();\n> 5 |   const rand = Math.random();\n    |                ^^^^^^^^^^^^^ Cannot call impure function\n  6 |   return <Foo date={date} now={now} rand={rand} />;\n  7 | }\n  8 |",
+       "line": 5,
+       "column": 16,
+       "endLine": 5,
+       "endColumn": 29,
+       "fix": null,
+       "suggestions": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "test": "InvalidHooksRule-test.ts",
+   "rule": "hooks",
+   "name": "Basic example",
+   "valid": true,
+   "testParser": "hermes-eslint",
+   "filename": "/project/test.js",
+   "parser": "babel",
+   "code": "\nfunction Component() {\n  useHook();\n  return <div>Hello world</div>;\n}\n",
+   "runs": [
+    {
+     "options": [],
+     "messages": []
+    }
+   ]
+  },
+  {
+   "test": "InvalidHooksRule-test.ts",
+   "rule": "hooks",
+   "name": "Violation with Flow suppression",
+   "valid": true,
+   "testParser": "hermes-eslint",
+   "filename": "/project/test.js",
+   "parser": "babel",
+   "code": "\n      // Valid since error already suppressed with flow.\n      function useHook() {\n        if (cond) {\n          // $FlowFixMe[react-rule-hook]\n          useConditionalHook();\n        }\n      }\n    ",
+   "runs": [
+    {
+     "options": [],
+     "messages": []
+    }
+   ]
+  },
+  {
+   "test": "InvalidHooksRule-test.ts",
+   "rule": "hooks",
+   "name": "[Invariant] Defined after use",
+   "valid": true,
+   "testParser": "hermes-eslint",
+   "filename": "/project/test.js",
+   "parser": "babel",
+   "code": "\nfunction Component(props) {\n  let y = function () {\n    m(x);\n  };\n\n  let x = { a };\n  m(x);\n  return y;\n}\n",
+   "runs": [
+    {
+     "options": [],
+     "messages": []
+    }
+   ]
+  },
+  {
+   "test": "InvalidHooksRule-test.ts",
+   "rule": "hooks",
+   "name": "Classes don't throw",
+   "valid": true,
+   "testParser": "hermes-eslint",
+   "filename": "/project/test.js",
+   "parser": "babel",
+   "code": "\nclass Foo {\n  #bar() {}\n}\n",
+   "runs": [
+    {
+     "options": [],
+     "messages": []
+    }
+   ]
+  },
+  {
+   "test": "InvalidHooksRule-test.ts",
+   "rule": "hooks",
+   "name": "Simple violation",
+   "valid": false,
+   "testParser": "hermes-eslint",
+   "filename": "/project/test.js",
+   "parser": "babel",
+   "code": "\nfunction useConditional() {\n  if (cond) {\n    useConditionalHook();\n  }\n}\n",
+   "runs": [
+    {
+     "options": [],
+     "messages": [
+      {
+       "ruleId": "react-hooks/hooks",
+       "fatal": false,
+       "message": "Error: Hooks must always be called in a consistent order, and may not be called conditionally. See the Rules of Hooks (https://react.dev/warnings/invalid-hook-call-warning)\n\n  2 | function useConditional() {\n  3 |   if (cond) {\n> 4 |     useConditionalHook();\n    |     ^^^^^^^^^^^^^^^^^^ Hooks must always be called in a consistent order, and may not be called conditionally. See the Rules of Hooks (https://react.dev/warnings/invalid-hook-call-warning)\n  5 |   }\n  6 | }\n  7 |\n\n",
+       "line": 4,
+       "column": 5,
+       "endLine": 4,
+       "endColumn": 23,
+       "fix": null,
+       "suggestions": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "test": "InvalidHooksRule-test.ts",
+   "rule": "hooks",
+   "name": "Multiple diagnostics within the same function are surfaced",
+   "valid": false,
+   "testParser": "hermes-eslint",
+   "filename": "/project/test.js",
+   "parser": "babel",
+   "code": "\nfunction useConditional() {\n  cond ?? useConditionalHook();\n  props.cond && useConditionalHook();\n  return <div>Hello world</div>;\n}",
+   "runs": [
+    {
+     "options": [],
+     "messages": [
+      {
+       "ruleId": "react-hooks/hooks",
+       "fatal": false,
+       "message": "Error: Hooks must always be called in a consistent order, and may not be called conditionally. See the Rules of Hooks (https://react.dev/warnings/invalid-hook-call-warning)\n\n  1 |\n  2 | function useConditional() {\n> 3 |   cond ?? useConditionalHook();\n    |           ^^^^^^^^^^^^^^^^^^ Hooks must always be called in a consistent order, and may not be called conditionally. See the Rules of Hooks (https://react.dev/warnings/invalid-hook-call-warning)\n  4 |   props.cond && useConditionalHook();\n  5 |   return <div>Hello world</div>;\n  6 | }\n\n",
+       "line": 3,
+       "column": 11,
+       "endLine": 3,
+       "endColumn": 29,
+       "fix": null,
+       "suggestions": []
+      },
+      {
+       "ruleId": "react-hooks/hooks",
+       "fatal": false,
+       "message": "Error: Hooks must always be called in a consistent order, and may not be called conditionally. See the Rules of Hooks (https://react.dev/warnings/invalid-hook-call-warning)\n\n  2 | function useConditional() {\n  3 |   cond ?? useConditionalHook();\n> 4 |   props.cond && useConditionalHook();\n    |                 ^^^^^^^^^^^^^^^^^^ Hooks must always be called in a consistent order, and may not be called conditionally. See the Rules of Hooks (https://react.dev/warnings/invalid-hook-call-warning)\n  5 |   return <div>Hello world</div>;\n  6 | }\n\n",
+       "line": 4,
+       "column": 17,
+       "endLine": 4,
+       "endColumn": 35,
+       "fix": null,
+       "suggestions": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "test": "NoAmbiguousJsxRule-test.ts",
+   "rule": "error-boundaries",
+   "name": "JSX in try blocks are warned against",
+   "valid": false,
+   "testParser": "hermes-eslint",
+   "filename": "/project/test.js",
+   "parser": "babel",
+   "code": "\nfunction Component(props) {\n  let el;\n  try {\n    el = <Child />;\n  } catch {\n    return null;\n  }\n  return el;\n}\n",
+   "runs": [
+    {
+     "options": [],
+     "messages": [
+      {
+       "ruleId": "react-hooks/error-boundaries",
+       "fatal": false,
+       "message": "Error: Avoid constructing JSX within try/catch\n\nReact does not immediately render components when JSX is rendered, so any errors from this component will not be caught by the try/catch. To catch errors in rendering a given component, wrap that component in an error boundary. (https://react.dev/reference/react/Component#catching-rendering-errors-with-an-error-boundary).\n\n  3 |   let el;\n  4 |   try {\n> 5 |     el = <Child />;\n    |          ^^^^^^^^^ Avoid constructing JSX within try/catch\n  6 |   } catch {\n  7 |     return null;\n  8 |   }",
+       "line": 5,
+       "column": 10,
+       "endLine": 5,
+       "endColumn": 19,
+       "fix": null,
+       "suggestions": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "test": "NoCapitalizedCallsRule-test.ts",
+   "rule": "capitalized-calls",
+   "name": "Simple violation",
+   "valid": false,
+   "testParser": "hermes-eslint",
+   "filename": "/project/test.js",
+   "parser": "babel",
+   "code": "\nimport Child from './Child';\nfunction Component() {\n  return <>\n    {Child()}\n  </>;\n}\n",
+   "runs": [
+    {
+     "options": [],
+     "messages": [
+      {
+       "ruleId": "react-hooks/capitalized-calls",
+       "fatal": false,
+       "message": "Error: Capitalized functions are reserved for components, which must be invoked with JSX. If this is a component, render it with JSX. Otherwise, ensure that it has no hook calls and rename it to begin with a lowercase letter. Alternatively, if you know for a fact that this function is not a component, you can allowlist it via the compiler config\n\nChild may be a component.\n\n  3 | function Component() {\n  4 |   return <>\n> 5 |     {Child()}\n    |      ^^^^^^^ Capitalized functions are reserved for components, which must be invoked with JSX. If this is a component, render it with JSX. Otherwise, ensure that it has no hook calls and rename it to begin with a lowercase letter. Alternatively, if you know for a fact that this function is not a component, you can allowlist it via the compiler config\n  6 |   </>;\n  7 | }\n  8 |\n\n",
+       "line": 5,
+       "column": 6,
+       "endLine": 5,
+       "endColumn": 13,
+       "fix": null,
+       "suggestions": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "test": "NoCapitalizedCallsRule-test.ts",
+   "rule": "capitalized-calls",
+   "name": "Method call violation",
+   "valid": false,
+   "testParser": "hermes-eslint",
+   "filename": "/project/test.js",
+   "parser": "babel",
+   "code": "\nimport myModule from './MyModule';\nfunction Component() {\n  return <>\n    {myModule.Child()}\n  </>;\n}\n",
+   "runs": [
+    {
+     "options": [],
+     "messages": [
+      {
+       "ruleId": "react-hooks/capitalized-calls",
+       "fatal": false,
+       "message": "Error: Capitalized functions are reserved for components, which must be invoked with JSX. If this is a component, render it with JSX. Otherwise, ensure that it has no hook calls and rename it to begin with a lowercase letter. Alternatively, if you know for a fact that this function is not a component, you can allowlist it via the compiler config\n\nChild may be a component.\n\n  3 | function Component() {\n  4 |   return <>\n> 5 |     {myModule.Child()}\n    |      ^^^^^^^^^^^^^^^^ Capitalized functions are reserved for components, which must be invoked with JSX. If this is a component, render it with JSX. Otherwise, ensure that it has no hook calls and rename it to begin with a lowercase letter. Alternatively, if you know for a fact that this function is not a component, you can allowlist it via the compiler config\n  6 |   </>;\n  7 | }\n  8 |\n\n",
+       "line": 5,
+       "column": 6,
+       "endLine": 5,
+       "endColumn": 22,
+       "fix": null,
+       "suggestions": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "test": "NoCapitalizedCallsRule-test.ts",
+   "rule": "capitalized-calls",
+   "name": "Multiple diagnostics within the same function are surfaced",
+   "valid": false,
+   "testParser": "hermes-eslint",
+   "filename": "/project/test.js",
+   "parser": "babel",
+   "code": "\nimport Child1 from './Child1';\nimport MyModule from './MyModule';\nfunction Component() {\n  return <>\n    {Child1()}\n    {MyModule.Child2()}\n  </>;\n}",
+   "runs": [
+    {
+     "options": [],
+     "messages": [
+      {
+       "ruleId": "react-hooks/capitalized-calls",
+       "fatal": false,
+       "message": "Error: Capitalized functions are reserved for components, which must be invoked with JSX. If this is a component, render it with JSX. Otherwise, ensure that it has no hook calls and rename it to begin with a lowercase letter. Alternatively, if you know for a fact that this function is not a component, you can allowlist it via the compiler config\n\nChild1 may be a component.\n\n  4 | function Component() {\n  5 |   return <>\n> 6 |     {Child1()}\n    |      ^^^^^^^^ Capitalized functions are reserved for components, which must be invoked with JSX. If this is a component, render it with JSX. Otherwise, ensure that it has no hook calls and rename it to begin with a lowercase letter. Alternatively, if you know for a fact that this function is not a component, you can allowlist it via the compiler config\n  7 |     {MyModule.Child2()}\n  8 |   </>;\n  9 | }\n\n",
+       "line": 6,
+       "column": 6,
+       "endLine": 6,
+       "endColumn": 14,
+       "fix": null,
+       "suggestions": []
+      },
+      {
+       "ruleId": "react-hooks/capitalized-calls",
+       "fatal": false,
+       "message": "Error: Capitalized functions are reserved for components, which must be invoked with JSX. If this is a component, render it with JSX. Otherwise, ensure that it has no hook calls and rename it to begin with a lowercase letter. Alternatively, if you know for a fact that this function is not a component, you can allowlist it via the compiler config\n\nChild2 may be a component.\n\n  5 |   return <>\n  6 |     {Child1()}\n> 7 |     {MyModule.Child2()}\n    |      ^^^^^^^^^^^^^^^^^ Capitalized functions are reserved for components, which must be invoked with JSX. If this is a component, render it with JSX. Otherwise, ensure that it has no hook calls and rename it to begin with a lowercase letter. Alternatively, if you know for a fact that this function is not a component, you can allowlist it via the compiler config\n  8 |   </>;\n  9 | }\n\n",
+       "line": 7,
+       "column": 6,
+       "endLine": 7,
+       "endColumn": 23,
+       "fix": null,
+       "suggestions": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "test": "NoRefAccessInRender-tests.ts",
+   "rule": "refs",
+   "name": "validate against simple ref access in render",
+   "valid": false,
+   "testParser": "hermes-eslint",
+   "filename": "/project/test.js",
+   "parser": "babel",
+   "code": "\nfunction Component(props) {\n  const ref = useRef(null);\n  const value = ref.current;\n  return value;\n}\n",
+   "runs": [
+    {
+     "options": [],
+     "messages": [
+      {
+       "ruleId": "react-hooks/refs",
+       "fatal": false,
+       "message": "Error: Cannot access refs during render\n\nReact refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).\n\n  2 | function Component(props) {\n  3 |   const ref = useRef(null);\n> 4 |   const value = ref.current;\n    |                 ^^^^^^^^^^^ Cannot access ref value during render\n  5 |   return value;\n  6 | }\n  7 |",
+       "line": 4,
+       "column": 17,
+       "endLine": 4,
+       "endColumn": 28,
+       "fix": null,
+       "suggestions": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "test": "PluginTest-test.ts",
+   "rule": "plugin-recommended",
+   "name": "Basic example with component syntax",
+   "valid": true,
+   "testParser": "hermes-eslint",
+   "filename": "/project/test.js",
+   "parser": "babel",
+   "code": "\nexport default component HelloWorld(\n  text: string = 'Hello!',\n  onClick: () => void,\n) {\n  return <div onClick={onClick}>{text}</div>;\n}\n",
+   "runs": [
+    {
+     "options": [],
+     "messages": [
+      {
+       "ruleId": null,
+       "fatal": true,
+       "message": "Parsing error: Missing semicolon. (2:24)",
+       "line": 2,
+       "column": 24,
+       "endLine": null,
+       "endColumn": null,
+       "fix": null,
+       "suggestions": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "test": "PluginTest-test.ts",
+   "rule": "plugin-recommended",
+   "name": "[Invariant] Defined after use",
+   "valid": true,
+   "testParser": "hermes-eslint",
+   "filename": "/project/test.js",
+   "parser": "babel",
+   "code": "\nfunction Component(props) {\n  let y = function () {\n    m(x);\n  };\n\n  let x = { a };\n  m(x);\n  return y;\n}\n",
+   "runs": [
+    {
+     "options": [],
+     "messages": []
+    }
+   ]
+  },
+  {
+   "test": "PluginTest-test.ts",
+   "rule": "plugin-recommended",
+   "name": "Classes don't throw",
+   "valid": true,
+   "testParser": "hermes-eslint",
+   "filename": "/project/test.js",
+   "parser": "babel",
+   "code": "\nclass Foo {\n  #bar() {}\n}\n",
+   "runs": [
+    {
+     "options": [],
+     "messages": []
+    }
+   ]
+  },
+  {
+   "test": "PluginTest-test.ts",
+   "rule": "plugin-recommended",
+   "name": "Multiple diagnostic kinds from the same function are surfaced",
+   "valid": false,
+   "testParser": "hermes-eslint",
+   "filename": "/project/test.js",
+   "parser": "babel",
+   "code": "\nimport Child from './Child';\nfunction Component() {\n  const result = cond ?? useConditionalHook();\n  return <>\n    {Child(result)}\n  </>;\n}\n",
+   "runs": [
+    {
+     "options": [],
+     "messages": [
+      {
+       "ruleId": "react-hooks/hooks",
+       "fatal": false,
+       "message": "Error: Hooks must always be called in a consistent order, and may not be called conditionally. See the Rules of Hooks (https://react.dev/warnings/invalid-hook-call-warning)\n\n  2 | import Child from './Child';\n  3 | function Component() {\n> 4 |   const result = cond ?? useConditionalHook();\n    |                          ^^^^^^^^^^^^^^^^^^ Hooks must always be called in a consistent order, and may not be called conditionally. See the Rules of Hooks (https://react.dev/warnings/invalid-hook-call-warning)\n  5 |   return <>\n  6 |     {Child(result)}\n  7 |   </>;\n\n",
+       "line": 4,
+       "column": 26,
+       "endLine": 4,
+       "endColumn": 44,
+       "fix": null,
+       "suggestions": []
+      },
+      {
+       "ruleId": "react-hooks/capitalized-calls",
+       "fatal": false,
+       "message": "Error: Capitalized functions are reserved for components, which must be invoked with JSX. If this is a component, render it with JSX. Otherwise, ensure that it has no hook calls and rename it to begin with a lowercase letter. Alternatively, if you know for a fact that this function is not a component, you can allowlist it via the compiler config\n\nChild may be a component.\n\n  4 |   const result = cond ?? useConditionalHook();\n  5 |   return <>\n> 6 |     {Child(result)}\n    |      ^^^^^^^^^^^^^ Capitalized functions are reserved for components, which must be invoked with JSX. If this is a component, render it with JSX. Otherwise, ensure that it has no hook calls and rename it to begin with a lowercase letter. Alternatively, if you know for a fact that this function is not a component, you can allowlist it via the compiler config\n  7 |   </>;\n  8 | }\n  9 |\n\n",
+       "line": 6,
+       "column": 6,
+       "endLine": 6,
+       "endColumn": 19,
+       "fix": null,
+       "suggestions": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "test": "PluginTest-test.ts",
+   "rule": "plugin-recommended",
+   "name": "Multiple diagnostics within the same file are surfaced",
+   "valid": false,
+   "testParser": "hermes-eslint",
+   "filename": "/project/test.js",
+   "parser": "babel",
+   "code": "\nfunction useConditional1() {\n  'use memo';\n  return cond ?? useConditionalHook();\n}\nfunction useConditional2(props) {\n  'use memo';\n  return props.cond && useConditionalHook();\n}",
+   "runs": [
+    {
+     "options": [],
+     "messages": [
+      {
+       "ruleId": "react-hooks/hooks",
+       "fatal": false,
+       "message": "Error: Hooks must always be called in a consistent order, and may not be called conditionally. See the Rules of Hooks (https://react.dev/warnings/invalid-hook-call-warning)\n\n  2 | function useConditional1() {\n  3 |   'use memo';\n> 4 |   return cond ?? useConditionalHook();\n    |                  ^^^^^^^^^^^^^^^^^^ Hooks must always be called in a consistent order, and may not be called conditionally. See the Rules of Hooks (https://react.dev/warnings/invalid-hook-call-warning)\n  5 | }\n  6 | function useConditional2(props) {\n  7 |   'use memo';\n\n",
+       "line": 4,
+       "column": 18,
+       "endLine": 4,
+       "endColumn": 36,
+       "fix": null,
+       "suggestions": []
+      },
+      {
+       "ruleId": "react-hooks/hooks",
+       "fatal": false,
+       "message": "Error: Hooks must always be called in a consistent order, and may not be called conditionally. See the Rules of Hooks (https://react.dev/warnings/invalid-hook-call-warning)\n\n  6 | function useConditional2(props) {\n  7 |   'use memo';\n> 8 |   return props.cond && useConditionalHook();\n    |                        ^^^^^^^^^^^^^^^^^^ Hooks must always be called in a consistent order, and may not be called conditionally. See the Rules of Hooks (https://react.dev/warnings/invalid-hook-call-warning)\n  9 | }\n\n",
+       "line": 8,
+       "column": 24,
+       "endLine": 8,
+       "endColumn": 42,
+       "fix": null,
+       "suggestions": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "test": "PluginTest-test.ts",
+   "rule": "plugin-recommended",
+   "name": "'use no forget' does not disable eslint rule",
+   "valid": false,
+   "testParser": "hermes-eslint",
+   "filename": "/project/test.js",
+   "parser": "babel",
+   "code": "\nlet count = 0;\nfunction Component() {\n  'use no forget';\n  return cond ?? useConditionalHook();\n\n}\n",
+   "runs": [
+    {
+     "options": [],
+     "messages": [
+      {
+       "ruleId": "react-hooks/hooks",
+       "fatal": false,
+       "message": "Error: Hooks must always be called in a consistent order, and may not be called conditionally. See the Rules of Hooks (https://react.dev/warnings/invalid-hook-call-warning)\n\n  3 | function Component() {\n  4 |   'use no forget';\n> 5 |   return cond ?? useConditionalHook();\n    |                  ^^^^^^^^^^^^^^^^^^ Hooks must always be called in a consistent order, and may not be called conditionally. See the Rules of Hooks (https://react.dev/warnings/invalid-hook-call-warning)\n  6 |\n  7 | }\n  8 |\n\n",
+       "line": 5,
+       "column": 18,
+       "endLine": 5,
+       "endColumn": 36,
+       "fix": null,
+       "suggestions": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "test": "PluginTest-test.ts",
+   "rule": "plugin-recommended",
+   "name": "Multiple non-fatal useMemo diagnostics are surfaced",
+   "valid": false,
+   "testParser": "hermes-eslint",
+   "filename": "/project/test.js",
+   "parser": "babel",
+   "code": "\nimport {useMemo, useState} from 'react';\n\nfunction Component({item, cond}) {\n  const [prevItem, setPrevItem] = useState(item);\n  const [state, setState] = useState(0);\n  \n  useMemo(() => {\n    if (cond) {\n      setPrevItem(item);\n      setState(0);\n    }\n  }, [cond, item, init]);\n      \n  return <Child x={state} />;\n  }",
+   "runs": [
+    {
+     "options": [],
+     "messages": [
+      {
+       "ruleId": "react-hooks/void-use-memo",
+       "fatal": false,
+       "message": "Error: useMemo() callbacks must return a value\n\nThis useMemo() callback doesn't return a value. useMemo() is for computing and caching values, not for arbitrary side effects.\n\n   6 |   const [state, setState] = useState(0);\n   7 |   \n>  8 |   useMemo(() => {\n     |           ^^^^^^^\n>  9 |     if (cond) {\n     | ^^^^^^^^^^^^^^^\n> 10 |       setPrevItem(item);\n     | ^^^^^^^^^^^^^^^\n> 11 |       setState(0);\n     | ^^^^^^^^^^^^^^^\n> 12 |     }\n     | ^^^^^^^^^^^^^^^\n> 13 |   }, [cond, item, init]);\n     | ^^^^ useMemo() callbacks must return a value\n  14 |       \n  15 |   return <Child x={state} />;\n  16 |   }",
+       "line": 8,
+       "column": 11,
+       "endLine": 13,
+       "endColumn": 4,
+       "fix": null,
+       "suggestions": []
+      },
+      {
+       "ruleId": "react-hooks/set-state-in-render",
+       "fatal": false,
+       "message": "Error: Calling setState from useMemo may trigger an infinite loop\n\nEach time the memo callback is evaluated it will change state. This can cause a memoization dependency to change, running the memo function again and causing an infinite loop. Instead of setting state in useMemo(), prefer deriving the value during render. (https://react.dev/reference/react/useState).\n\n   8 |   useMemo(() => {\n   9 |     if (cond) {\n> 10 |       setPrevItem(item);\n     |       ^^^^^^^^^^^ Found setState() within useMemo()\n  11 |       setState(0);\n  12 |     }\n  13 |   }, [cond, item, init]);",
+       "line": 10,
+       "column": 7,
+       "endLine": 10,
+       "endColumn": 18,
+       "fix": null,
+       "suggestions": []
+      },
+      {
+       "ruleId": "react-hooks/set-state-in-render",
+       "fatal": false,
+       "message": "Error: Calling setState from useMemo may trigger an infinite loop\n\nEach time the memo callback is evaluated it will change state. This can cause a memoization dependency to change, running the memo function again and causing an infinite loop. Instead of setting state in useMemo(), prefer deriving the value during render. (https://react.dev/reference/react/useState).\n\n   9 |     if (cond) {\n  10 |       setPrevItem(item);\n> 11 |       setState(0);\n     |       ^^^^^^^^ Found setState() within useMemo()\n  12 |     }\n  13 |   }, [cond, item, init]);\n  14 |       ",
+       "line": 11,
+       "column": 7,
+       "endLine": 11,
+       "endColumn": 15,
+       "fix": null,
+       "suggestions": []
+      },
+      {
+       "ruleId": "react-hooks/memo-dependencies",
+       "fatal": false,
+       "message": "Error: Found extra memoization dependencies\n\nExtra dependencies can cause a value to update more often than it should, resulting in performance problems such as excessive renders or effects firing too often.\n\n  11 |       setState(0);\n  12 |     }\n> 13 |   }, [cond, item, init]);\n     |                   ^^^^ Unnecessary dependency `init`. Values declared outside of a component/hook should not be listed as dependencies as the component will not re-render if they change\n  14 |       \n  15 |   return <Child x={state} />;\n  16 |   }",
+       "line": 13,
+       "column": 19,
+       "endLine": 13,
+       "endColumn": 23,
+       "fix": null,
+       "suggestions": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "test": "ReactCompilerRuleTypescript-test.ts",
+   "rule": "react-compiler",
+   "name": "Basic example",
+   "valid": true,
+   "testParser": "@typescript-eslint/parser",
+   "filename": "/project/test.tsx",
+   "parser": "typescript",
+   "code": "\nfunction Button(props) {\n  return null;\n}\n",
+   "runs": [
+    {
+     "options": [],
+     "messages": []
+    }
+   ]
+  },
+  {
+   "test": "ReactCompilerRuleTypescript-test.ts",
+   "rule": "react-compiler",
+   "name": "Repro for hooks as normal values",
+   "valid": true,
+   "testParser": "@typescript-eslint/parser",
+   "filename": "/project/test.tsx",
+   "parser": "typescript",
+   "code": "\nfunction Button(props) {\n  const scrollview = React.useRef<ScrollView>(null);\n  return <Button thing={scrollview} />;\n}\n",
+   "runs": [
+    {
+     "options": [],
+     "messages": []
+    }
+   ]
+  },
+  {
+   "test": "ReactCompilerRuleTypescript-test.ts",
+   "rule": "react-compiler",
+   "name": "Mutating useState value",
+   "valid": false,
+   "testParser": "@typescript-eslint/parser",
+   "filename": "/project/test.tsx",
+   "parser": "typescript",
+   "code": "\n        import { useState } from 'react';\n        function Component(props) {\n          // typescript syntax that hermes-parser doesn't understand yet\n          const x: `foo${1}` = 'foo1';\n          const [state, setState] = useState({a: 0});\n          state.a = 1;\n          return <div>{props.foo}</div>;\n        }\n      ",
+   "runs": [
+    {
+     "options": [],
+     "messages": [
+      {
+       "ruleId": "react-hooks/immutability",
+       "fatal": false,
+       "message": "Error: This value cannot be modified\n\nModifying a value returned from 'useState()', which should not be modified directly. Use the setter function to update instead.\n\n/project/test.tsx:7:11\n   5 |           const x: `foo${1}` = 'foo1';\n   6 |           const [state, setState] = useState({a: 0});\n>  7 |           state.a = 1;\n     |           ^^^^^ value cannot be modified\n   8 |           return <div>{props.foo}</div>;\n   9 |         }\n  10 |       ",
+       "line": 7,
+       "column": 11,
+       "endLine": 7,
+       "endColumn": 16,
+       "fix": null,
+       "suggestions": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

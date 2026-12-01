@@ -1,0 +1,597 @@
+[
+	{
+		"bug": "getFunctionName",
+		"name": "a function assigned to a hook name is compiled as a hook",
+		"difference": "Program.ts getFunctionName compares parent.get('operator'), a NodePath, with '=' and negates parent.get('computed'), a NodePath, so upstream never names a function by an assignment, an object property or a default value, and compilationMode \"infer\" does not compile such a function as a component or hook; the port reads the node's operator and computed fields, as the code intends, and compiles it",
+		"filename": "/project/assignment.js",
+		"code": "function Component() {\n  return <div />;\n}\nlet useFoo;\nuseFoo = function (cond) {\n  if (cond) {\n    useState();\n  }\n};\n",
+		"options": [],
+		"upstream": [],
+		"messages": [
+			{
+				"ruleId": "react-hooks/hooks",
+				"fatal": false,
+				"message": "Error: Hooks must always be called in a consistent order, and may not be called conditionally. See the Rules of Hooks (https://react.dev/warnings/invalid-hook-call-warning)\n\n   5 | useFoo = function (cond) {\n   6 |   if (cond) {\n>  7 |     useState();\n     |     ^^^^^^^^ Hooks must always be called in a consistent order, and may not be called conditionally. See the Rules of Hooks (https://react.dev/warnings/invalid-hook-call-warning)\n   8 |   }\n   9 | };\n  10 |\n\n",
+				"line": 7,
+				"column": 5,
+				"endLine": 7,
+				"endColumn": 13,
+				"fix": null,
+				"suggestions": []
+			}
+		]
+	},
+	{
+		"bug": "getFunctionName",
+		"name": "a function assigned to a member of a component name is compiled as a hook",
+		"difference": "Program.ts getFunctionName compares parent.get('operator'), a NodePath, with '=' and negates parent.get('computed'), a NodePath, so upstream never names a function by an assignment, an object property or a default value, and compilationMode \"infer\" does not compile such a function as a component or hook; the port reads the node's operator and computed fields, as the code intends, and compiles it",
+		"filename": "/project/member-assignment.js",
+		"code": "function Component() {\n  return <div />;\n}\nComponent.useFoo = (cond) => {\n  if (cond) {\n    useState();\n  }\n};\n",
+		"options": [],
+		"upstream": [],
+		"messages": [
+			{
+				"ruleId": "react-hooks/hooks",
+				"fatal": false,
+				"message": "Error: Hooks must always be called in a consistent order, and may not be called conditionally. See the Rules of Hooks (https://react.dev/warnings/invalid-hook-call-warning)\n\n  4 | Component.useFoo = (cond) => {\n  5 |   if (cond) {\n> 6 |     useState();\n    |     ^^^^^^^^ Hooks must always be called in a consistent order, and may not be called conditionally. See the Rules of Hooks (https://react.dev/warnings/invalid-hook-call-warning)\n  7 |   }\n  8 | };\n  9 |\n\n",
+				"line": 6,
+				"column": 5,
+				"endLine": 6,
+				"endColumn": 13,
+				"fix": null,
+				"suggestions": []
+			}
+		]
+	},
+	{
+		"bug": "getFunctionName",
+		"name": "an object property names a function",
+		"difference": "Program.ts getFunctionName compares parent.get('operator'), a NodePath, with '=' and negates parent.get('computed'), a NodePath, so upstream never names a function by an assignment, an object property or a default value, and compilationMode \"infer\" does not compile such a function as a component or hook; the port reads the node's operator and computed fields, as the code intends, and compiles it",
+		"filename": "/project/property.js",
+		"code": "function Component() {\n  return <div />;\n}\nconst hooks = {\n  useFoo: function (cond) {\n    if (cond) {\n      useState();\n    }\n  },\n};\n",
+		"options": [],
+		"upstream": [],
+		"messages": [
+			{
+				"ruleId": "react-hooks/hooks",
+				"fatal": false,
+				"message": "Error: Hooks must always be called in a consistent order, and may not be called conditionally. See the Rules of Hooks (https://react.dev/warnings/invalid-hook-call-warning)\n\n   5 |   useFoo: function (cond) {\n   6 |     if (cond) {\n>  7 |       useState();\n     |       ^^^^^^^^ Hooks must always be called in a consistent order, and may not be called conditionally. See the Rules of Hooks (https://react.dev/warnings/invalid-hook-call-warning)\n   8 |     }\n   9 |   },\n  10 | };\n\n",
+				"line": 7,
+				"column": 7,
+				"endLine": 7,
+				"endColumn": 15,
+				"fix": null,
+				"suggestions": []
+			}
+		]
+	},
+	{
+		"bug": "getFunctionName",
+		"name": "a default value names a function",
+		"difference": "Program.ts getFunctionName compares parent.get('operator'), a NodePath, with '=' and negates parent.get('computed'), a NodePath, so upstream never names a function by an assignment, an object property or a default value, and compilationMode \"infer\" does not compile such a function as a component or hook; the port reads the node's operator and computed fields, as the code intends, and compiles it",
+		"filename": "/project/default-value.tsx",
+		"code": "function Component() {\n  return <div />;\n}\nfunction f({useFoo = (cond: boolean) => {\n  if (cond) {\n    useState();\n  }\n}}) {}\n",
+		"options": [],
+		"upstream": [],
+		"messages": [
+			{
+				"ruleId": "react-hooks/hooks",
+				"fatal": false,
+				"message": "Error: Hooks must always be called in a consistent order, and may not be called conditionally. See the Rules of Hooks (https://react.dev/warnings/invalid-hook-call-warning)\n\n/project/default-value.tsx:6:5\n  4 | function f({useFoo = (cond: boolean) => {\n  5 |   if (cond) {\n> 6 |     useState();\n    |     ^^^^^^^^ Hooks must always be called in a consistent order, and may not be called conditionally. See the Rules of Hooks (https://react.dev/warnings/invalid-hook-call-warning)\n  7 |   }\n  8 | }}) {}\n  9 |\n\n",
+				"line": 6,
+				"column": 5,
+				"endLine": 6,
+				"endColumn": 13,
+				"fix": null,
+				"suggestions": []
+			}
+		]
+	},
+	{
+		"bug": "validateIdentifierName",
+		"name": "a variable named yield stops the compilation of its function",
+		"difference": "HIR.ts validateIdentifierName builds an \"Expected a valid identifier name\" error for a name that t.isValidIdentifier rejects (yield, await) but does not return it, so upstream lowers the function; the port returns the error, as the code intends, and makeIdentifierName throws it, so the function is not compiled and reports only that error, whose location is the generated source, which no rule reports",
+		"filename": "/project/yield.ts",
+		"code": "function useFoo(cond: boolean) {\n  var yield = 1;\n  if (cond) {\n    useState();\n  }\n  return yield;\n}\n",
+		"options": [],
+		"upstream": [
+			{
+				"ruleId": "react-hooks/todo",
+				"fatal": false,
+				"message": "Todo: (BuildHIR::lowerStatement) Handle var kinds in VariableDeclaration\n\n/project/yield.ts:2:3\n  1 | function useFoo(cond: boolean) {\n> 2 |   var yield = 1;\n    |   ^^^^^^^^^^^^^^ (BuildHIR::lowerStatement) Handle var kinds in VariableDeclaration\n  3 |   if (cond) {\n  4 |     useState();\n  5 |   }\n\n",
+				"line": 2,
+				"column": 3,
+				"endLine": 2,
+				"endColumn": 17,
+				"fix": null,
+				"suggestions": []
+			},
+			{
+				"ruleId": "react-hooks/hooks",
+				"fatal": false,
+				"message": "Error: Hooks must always be called in a consistent order, and may not be called conditionally. See the Rules of Hooks (https://react.dev/warnings/invalid-hook-call-warning)\n\n/project/yield.ts:4:5\n  2 |   var yield = 1;\n  3 |   if (cond) {\n> 4 |     useState();\n    |     ^^^^^^^^ Hooks must always be called in a consistent order, and may not be called conditionally. See the Rules of Hooks (https://react.dev/warnings/invalid-hook-call-warning)\n  5 |   }\n  6 |   return yield;\n  7 | }\n\n",
+				"line": 4,
+				"column": 5,
+				"endLine": 4,
+				"endColumn": 13,
+				"fix": null,
+				"suggestions": []
+			}
+		],
+		"messages": []
+	},
+	{
+		"bug": "validateIdentifierName",
+		"name": "a variable named await stops the compilation of its function",
+		"difference": "HIR.ts validateIdentifierName builds an \"Expected a valid identifier name\" error for a name that t.isValidIdentifier rejects (yield, await) but does not return it, so upstream lowers the function; the port returns the error, as the code intends, and makeIdentifierName throws it, so the function is not compiled and reports only that error, whose location is the generated source, which no rule reports",
+		"filename": "/project/await.ts",
+		"code": "function useFoo(cond: boolean) {\n  var await = 1;\n  if (cond) {\n    useState();\n  }\n  return await;\n}\n",
+		"options": [],
+		"upstream": [
+			{
+				"ruleId": "react-hooks/todo",
+				"fatal": false,
+				"message": "Todo: (BuildHIR::lowerStatement) Handle var kinds in VariableDeclaration\n\n/project/await.ts:2:3\n  1 | function useFoo(cond: boolean) {\n> 2 |   var await = 1;\n    |   ^^^^^^^^^^^^^^ (BuildHIR::lowerStatement) Handle var kinds in VariableDeclaration\n  3 |   if (cond) {\n  4 |     useState();\n  5 |   }\n\n",
+				"line": 2,
+				"column": 3,
+				"endLine": 2,
+				"endColumn": 17,
+				"fix": null,
+				"suggestions": []
+			},
+			{
+				"ruleId": "react-hooks/hooks",
+				"fatal": false,
+				"message": "Error: Hooks must always be called in a consistent order, and may not be called conditionally. See the Rules of Hooks (https://react.dev/warnings/invalid-hook-call-warning)\n\n/project/await.ts:4:5\n  2 |   var await = 1;\n  3 |   if (cond) {\n> 4 |     useState();\n    |     ^^^^^^^^ Hooks must always be called in a consistent order, and may not be called conditionally. See the Rules of Hooks (https://react.dev/warnings/invalid-hook-call-warning)\n  5 |   }\n  6 |   return await;\n  7 | }\n\n",
+				"line": 4,
+				"column": 5,
+				"endLine": 4,
+				"endColumn": 13,
+				"fix": null,
+				"suggestions": []
+			}
+		],
+		"messages": []
+	},
+	{
+		"bug": "refAccessChangeReset",
+		"name": "a ref that reaches a loop variable on the fourth iteration, with a function expression in the loop",
+		"difference": "ValidateNoRefAccessInRender.ts validates a function expression or object method with the environment of the enclosing function, and the nested validation calls env.resetChanged() at the start of each of its iterations, which clears the changes that the enclosing function's current iteration made before it. That iteration can then end as if nothing had changed, and the enclosing function stops iterating before its types are complete: here a ref reaches the variable read at the top of the loop only on the fourth iteration, and an unrelated function expression in the loop body stops the iterations after the second, so upstream reports nothing. The port keeps the enclosing iteration's flag and sets it when the nested validation changed the environment, as a fixpoint iteration intends, and reports the read of the ref value",
+		"filename": "/project/ref-loop-function.js",
+		"code": "function Component(props) {\n  const ref = useRef(null);\n  let a = null;\n  let b = null;\n  let c = null;\n  let d = null;\n  for (let i = 0; i < props.n; i++) {\n    consume(a);\n    a = [b][0];\n    b = [c][0];\n    c = [d][0];\n    d = [ref][0];\n    const f = () => {};\n    consume(f);\n  }\n  return <div />;\n}\n",
+		"options": [],
+		"upstream": [],
+		"messages": [
+			{
+				"ruleId": "react-hooks/refs",
+				"fatal": false,
+				"message": "Error: Cannot access refs during render\n\nReact refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).\n\n   9 |     a = [b][0];\n  10 |     b = [c][0];\n> 11 |     c = [d][0];\n     |          ^ Cannot access ref value during render\n  12 |     d = [ref][0];\n  13 |     const f = () => {};\n  14 |     consume(f);",
+				"line": 11,
+				"column": 10,
+				"endLine": 11,
+				"endColumn": 11,
+				"fix": null,
+				"suggestions": []
+			}
+		]
+	},
+	{
+		"bug": "edgeOrder",
+		"name": "a mutation in a loop reaches a function through the phi of a variable read after the mutation",
+		"difference": "InferMutationAliasingRanges.ts AliasingState.mutate stops at the first forward edge of a node whose index is not before the mutation (break), as if the edges were sorted by index; but the edge from a phi operand that comes from a later block (a loop's back edge) to the phi is added at the end of that block with the phi's earlier index, so a mutation does not reach the phi when the operand has a later edge, such as a read after the mutation. Upstream then misses what the phi flows into: here the function that reassigns a global, which the mutation of the array reaches through the phi, and whose error is reported only when the function is reached. The port skips only the edges at or after the mutation, as the loops over the node's other edges do, and reports the error",
+		"filename": "/project/loop-phi.js",
+		"code": "let cache = null;\nfunction Component(props) {\n  const callbacks = [];\n  let x = [];\n  for (const item of props.items) {\n    const w = x;\n    const g = () => {\n      cache = w;\n      return w;\n    };\n    callbacks.push(g);\n    const y = [];\n    x = y;\n    y.push(item);\n    const z = [x];\n    callbacks.push(z);\n  }\n  return <div>{callbacks.length}</div>;\n}\n",
+		"options": [],
+		"upstream": [],
+		"messages": [
+			{
+				"ruleId": "react-hooks/globals",
+				"fatal": false,
+				"message": "Error: Cannot reassign variables declared outside of the component/hook\n\nVariable `cache` is declared outside of the component/hook. Reassigning this value during render is a form of side effect, which can cause unpredictable behavior depending on when the component happens to re-render. If this variable is used in rendering, use useState instead. Otherwise, consider updating it in an effect. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#side-effects-must-run-outside-of-render).\n\n   6 |     const w = x;\n   7 |     const g = () => {\n>  8 |       cache = w;\n     |       ^^^^^ `cache` cannot be reassigned\n   9 |       return w;\n  10 |     };\n  11 |     callbacks.push(g);",
+				"line": 8,
+				"column": 7,
+				"endLine": 8,
+				"endColumn": 12,
+				"fix": null,
+				"suggestions": []
+			}
+		]
+	},
+	{
+		"bug": "outlineJsxRewriteIndex",
+		"name": "outlined JSX in a later block of a callback replaces the instruction whose id is that of the JSX",
+		"difference": "OutlineJsx.ts outlineJsxImpl stores the replacement instructions of a group of JSX elements under the id of the group's last element and rebuilds the block by looking up index + 1 for each instruction, as if instruction ids were the indexes plus one, which holds only in a function's first block. In a later block the replacement is lost while the outlined component stays registered, or, as here, an unrelated instruction whose index + 1 equals the key is replaced: the load of i.b disappears, codegen throws \"No value found for temporary\", and that invariant replaces the hooks error of the function. The port looks the replacement up by the instruction's id, as the code intends, and reports the hooks error. The rules run with the option environment.enableJsxOutlining",
+		"filename": "/project/outline-jsx-later-block.js",
+		"code": "function Component({arr, cond}) {\n  if (cond) {\n    useFoo();\n  }\n  return arr.map(i => {\n    if (i.x) {\n      foo();\n    }\n    const el = <Bar><Baz x={i.y} /></Bar>;\n    const a = i.a;\n    const b = i.b;\n    const c = i.c;\n    const d = i.d;\n    const e = i.e;\n    const f = i.f;\n    return [el, a, b, c, d, e, f];\n  });\n}\n",
+		"options": [
+			{
+				"environment": {
+					"enableJsxOutlining": true
+				}
+			}
+		],
+		"upstream": [
+			{
+				"ruleId": "react-hooks/invariant",
+				"fatal": false,
+				"message": "Invariant: [Codegen] No value found for temporary\n\nValue for 'capture $90' was not set in the codegen context.\n\n   9 |     const el = <Bar><Baz x={i.y} /></Bar>;\n  10 |     const a = i.a;\n> 11 |     const b = i.b;\n     |               ^^^ [Codegen] No value found for temporary\n  12 |     const c = i.c;\n  13 |     const d = i.d;\n  14 |     const e = i.e;",
+				"line": 11,
+				"column": 15,
+				"endLine": 11,
+				"endColumn": 18,
+				"fix": null,
+				"suggestions": []
+			}
+		],
+		"messages": [
+			{
+				"ruleId": "react-hooks/hooks",
+				"fatal": false,
+				"message": "Error: Hooks must always be called in a consistent order, and may not be called conditionally. See the Rules of Hooks (https://react.dev/warnings/invalid-hook-call-warning)\n\n  1 | function Component({arr, cond}) {\n  2 |   if (cond) {\n> 3 |     useFoo();\n    |     ^^^^^^ Hooks must always be called in a consistent order, and may not be called conditionally. See the Rules of Hooks (https://react.dev/warnings/invalid-hook-call-warning)\n  4 |   }\n  5 |   return arr.map(i => {\n  6 |     if (i.x) {\n\n",
+				"line": 3,
+				"column": 5,
+				"endLine": 3,
+				"endColumn": 11,
+				"fix": null,
+				"suggestions": []
+			}
+		]
+	},
+	{
+		"bug": "objectMethodComputed",
+		"name": "an object method with a computed member key in a component with a conditional hook call",
+		"difference": "CodegenReactiveFunction.ts builds an object method with t.objectMethod('method', key, params, body, false), so computed is false also for a method with a computed key. For a computed key that is not an identifier or a literal, such as [props.key](), the builder's check of the key throws a TypeError; the compiler logs it as a PipelineError, which no rule reports, and the diagnostics of the function are lost, here the hooks error of a conditional hook call. The port passes whether the key is computed, as the object property beside it does, and reports the hooks error",
+		"filename": "/project/object-method-computed-key.js",
+		"code": "function Component(props) {\n  if (props.cond) {\n    useFoo();\n  }\n  const handlers = {\n    [props.key]() {\n      return props.value;\n    },\n  };\n  return <div handlers={handlers} />;\n}\n",
+		"options": [],
+		"upstream": [],
+		"messages": [
+			{
+				"ruleId": "react-hooks/hooks",
+				"fatal": false,
+				"message": "Error: Hooks must always be called in a consistent order, and may not be called conditionally. See the Rules of Hooks (https://react.dev/warnings/invalid-hook-call-warning)\n\n  1 | function Component(props) {\n  2 |   if (props.cond) {\n> 3 |     useFoo();\n    |     ^^^^^^ Hooks must always be called in a consistent order, and may not be called conditionally. See the Rules of Hooks (https://react.dev/warnings/invalid-hook-call-warning)\n  4 |   }\n  5 |   const handlers = {\n  6 |     [props.key]() {\n\n",
+				"line": 3,
+				"column": 5,
+				"endLine": 3,
+				"endColumn": 11,
+				"fix": null,
+				"suggestions": []
+			}
+		]
+	},
+	{
+		"bug": "validateSourceLocationsGenerated",
+		"name": "validateSourceLocations on a generated identifier whose location is GeneratedSource",
+		"difference": "ValidateSourceLocations.ts, which runs after codegen with the option environment.validateSourceLocations, reads node.loc.start.line of every generated node whose loc is truthy. Codegen gives an identifier the location of its place, which can be the compiler's GeneratedSource symbol, here for the reassignment of the destructured props; the symbol is truthy and has no start, so the validation throws a TypeError, a PipelineError that no rule reports, and the diagnostics of the function are lost, here the validation's own todo errors. The port skips a GeneratedSource location as it skips a node without a location, and reports them",
+		"filename": "/project/validate-source-locations-generated.js",
+		"code": "function Component({other, ...props}, ref) {\n  [props, ref] = useIdentity([props, ref]);\n  return <Stringify props={props} />;\n}\n",
+		"options": [
+			{
+				"environment": {
+					"validateSourceLocations": true
+				}
+			}
+		],
+		"upstream": [],
+		"messages": [
+			{
+				"ruleId": "react-hooks/todo",
+				"fatal": false,
+				"message": "Todo: Important source location missing in generated code\n\nSource location for Identifier is missing in the generated output. This can cause coverage instrumentation to fail to track this code properly, resulting in inaccurate coverage reports..\n\n> 1 | function Component({other, ...props}, ref) {\n    |          ^^^^^^^^^\n  2 |   [props, ref] = useIdentity([props, ref]);\n  3 |   return <Stringify props={props} />;\n  4 | }",
+				"line": 1,
+				"column": 10,
+				"endLine": 1,
+				"endColumn": 19,
+				"fix": null,
+				"suggestions": []
+			},
+			{
+				"ruleId": "react-hooks/todo",
+				"fatal": false,
+				"message": "Todo: Important source location missing in generated code\n\nSource location for ExpressionStatement is missing in the generated output. This can cause coverage instrumentation to fail to track this code properly, resulting in inaccurate coverage reports..\n\n  1 | function Component({other, ...props}, ref) {\n> 2 |   [props, ref] = useIdentity([props, ref]);\n    |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  3 |   return <Stringify props={props} />;\n  4 | }\n  5 |",
+				"line": 2,
+				"column": 3,
+				"endLine": 2,
+				"endColumn": 44,
+				"fix": null,
+				"suggestions": []
+			},
+			{
+				"ruleId": "react-hooks/todo",
+				"fatal": false,
+				"message": "Todo: Important source location missing in generated code\n\nSource location for Identifier is missing in the generated output. This can cause coverage instrumentation to fail to track this code properly, resulting in inaccurate coverage reports..\n\n  1 | function Component({other, ...props}, ref) {\n> 2 |   [props, ref] = useIdentity([props, ref]);\n    |    ^^^^^\n  3 |   return <Stringify props={props} />;\n  4 | }\n  5 |",
+				"line": 2,
+				"column": 4,
+				"endLine": 2,
+				"endColumn": 9,
+				"fix": null,
+				"suggestions": []
+			},
+			{
+				"ruleId": "react-hooks/todo",
+				"fatal": false,
+				"message": "Todo: Important source location missing in generated code\n\nSource location for Identifier is missing in the generated output. This can cause coverage instrumentation to fail to track this code properly, resulting in inaccurate coverage reports..\n\n  1 | function Component({other, ...props}, ref) {\n> 2 |   [props, ref] = useIdentity([props, ref]);\n    |           ^^^\n  3 |   return <Stringify props={props} />;\n  4 | }\n  5 |",
+				"line": 2,
+				"column": 11,
+				"endLine": 2,
+				"endColumn": 14,
+				"fix": null,
+				"suggestions": []
+			}
+		]
+	},
+	{
+		"bug": "LRUCache",
+		"name": "LRUCache.get moves the found entry to the head and keeps the order of the others",
+		"difference": "RunReactCompiler.ts LRUCache.get copies values[head + i] to values[head + i + 1] for increasing i, so the slots between the head and the found entry become copies of the old head, and it counts the copies from the found entry's index rather than its distance from the head; the port moves the found entry to the head and the entries before it one slot back, as the code intends. The cache only saves compiler runs, so no message changes",
+		"size": 4,
+		"upstreamCache": [
+			{
+				"op": "push",
+				"key": "a",
+				"result": null,
+				"head": 3,
+				"slots": [
+					null,
+					null,
+					null,
+					"a"
+				]
+			},
+			{
+				"op": "push",
+				"key": "b",
+				"result": null,
+				"head": 2,
+				"slots": [
+					null,
+					null,
+					"b",
+					"a"
+				]
+			},
+			{
+				"op": "push",
+				"key": "c",
+				"result": null,
+				"head": 1,
+				"slots": [
+					null,
+					"c",
+					"b",
+					"a"
+				]
+			},
+			{
+				"op": "push",
+				"key": "d",
+				"result": null,
+				"head": 0,
+				"slots": [
+					"d",
+					"c",
+					"b",
+					"a"
+				]
+			},
+			{
+				"op": "get",
+				"key": "b",
+				"result": "B",
+				"head": 0,
+				"slots": [
+					"b",
+					"d",
+					"d",
+					"a"
+				]
+			},
+			{
+				"op": "get",
+				"key": "d",
+				"result": "D",
+				"head": 0,
+				"slots": [
+					"d",
+					"b",
+					"d",
+					"a"
+				]
+			},
+			{
+				"op": "push",
+				"key": "e",
+				"result": null,
+				"head": 3,
+				"slots": [
+					"d",
+					"b",
+					"d",
+					"e"
+				]
+			},
+			{
+				"op": "get",
+				"key": "c",
+				"result": null,
+				"head": 3,
+				"slots": [
+					"d",
+					"b",
+					"d",
+					"e"
+				]
+			},
+			{
+				"op": "get",
+				"key": "x",
+				"result": null,
+				"head": 3,
+				"slots": [
+					"d",
+					"b",
+					"d",
+					"e"
+				]
+			},
+			{
+				"op": "push",
+				"key": "f",
+				"result": null,
+				"head": 2,
+				"slots": [
+					"d",
+					"b",
+					"f",
+					"e"
+				]
+			},
+			{
+				"op": "get",
+				"key": "e",
+				"result": "E",
+				"head": 2,
+				"slots": [
+					"f",
+					"f",
+					"e",
+					"f"
+				]
+			}
+		],
+		"portCache": [
+			{
+				"op": "push",
+				"key": "a",
+				"result": null,
+				"head": 3,
+				"slots": [
+					null,
+					null,
+					null,
+					"a"
+				]
+			},
+			{
+				"op": "push",
+				"key": "b",
+				"result": null,
+				"head": 2,
+				"slots": [
+					null,
+					null,
+					"b",
+					"a"
+				]
+			},
+			{
+				"op": "push",
+				"key": "c",
+				"result": null,
+				"head": 1,
+				"slots": [
+					null,
+					"c",
+					"b",
+					"a"
+				]
+			},
+			{
+				"op": "push",
+				"key": "d",
+				"result": null,
+				"head": 0,
+				"slots": [
+					"d",
+					"c",
+					"b",
+					"a"
+				]
+			},
+			{
+				"op": "get",
+				"key": "b",
+				"result": "B",
+				"head": 0,
+				"slots": [
+					"b",
+					"d",
+					"c",
+					"a"
+				]
+			},
+			{
+				"op": "get",
+				"key": "d",
+				"result": "D",
+				"head": 0,
+				"slots": [
+					"d",
+					"b",
+					"c",
+					"a"
+				]
+			},
+			{
+				"op": "push",
+				"key": "e",
+				"result": null,
+				"head": 3,
+				"slots": [
+					"d",
+					"b",
+					"c",
+					"e"
+				]
+			},
+			{
+				"op": "get",
+				"key": "c",
+				"result": "C",
+				"head": 3,
+				"slots": [
+					"e",
+					"d",
+					"b",
+					"c"
+				]
+			},
+			{
+				"op": "get",
+				"key": "x",
+				"result": null,
+				"head": 3,
+				"slots": [
+					"e",
+					"d",
+					"b",
+					"c"
+				]
+			},
+			{
+				"op": "push",
+				"key": "f",
+				"result": null,
+				"head": 2,
+				"slots": [
+					"e",
+					"d",
+					"f",
+					"c"
+				]
+			},
+			{
+				"op": "get",
+				"key": "e",
+				"result": "E",
+				"head": 2,
+				"slots": [
+					"c",
+					"d",
+					"e",
+					"f"
+				]
+			}
+		]
+	}
+]

@@ -6,11 +6,19 @@ import (
 	"testing"
 
 	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/linter"
+	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/linter/jsvalue"
+	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/rules/reactcompiler"
 )
 
 // The engine error names the JavaScript error type a rule threw, as the
 // exception ESLint rethrows does.
 func TestRuleErrorMessage_names_the_javascript_error_type(t *testing.T) {
+	var options jsvalue.Object
+	options.Set("target", "20")
+	_, compilerErr := reactcompiler.ParsePluginOptions(reactcompiler.MergeRuleOptions(options))
+	if compilerErr == nil {
+		t.Fatal("an invalid target gives no error")
+	}
 	cases := []struct {
 		name string
 		err  error
@@ -30,6 +38,14 @@ func TestRuleErrorMessage_names_the_javascript_error_type(t *testing.T) {
 			name: "SyntaxError",
 			err:  &linter.RuleError{Message: "Invalid regular expression: /(/u: missing )", Cause: linter.SyntaxError("Invalid regular expression: /(/u: missing )")},
 			want: "  | SyntaxError: Invalid regular expression: /(/u: missing )",
+		},
+		{
+			// The rules throw the React Compiler's error for invalid
+			// options from their create function; ESLint's additions to
+			// its message do not change it.
+			name: "ReactCompilerError",
+			err:  &linter.RuleError{Message: compilerErr.Error(), Cause: compilerErr},
+			want: `  | ReactCompilerError: Error: Not a valid target. Validation error: Invalid input: expected "17" or Invalid input: expected "18" or Invalid input: expected "19" or Invalid input: expected object, received string.`,
 		},
 		{
 			name: "other rule error",

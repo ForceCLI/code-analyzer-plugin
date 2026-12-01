@@ -43,10 +43,23 @@ var userConfigCaseErrors = map[string]string{
 		`  | ConfigError: Config "my rules": Key "rules": Key "eqeqeq": Expected severity of "off", 0, "warn", 1, "error", or 2.`,
 }
 
+// userConfigDifference is a violation that the port reports differently
+// from sf because it does not reproduce an upstream bug
+// (testdata/userFlatConfigs/port_differences.json).
+type userConfigDifference struct {
+	Case  string `json:"case"`
+	SF    string `json:"sf"`
+	Port  string `json:"port"`
+	Cause string `json:"cause"`
+}
+
 // TestUserFlatConfigs_match_code_analyzer compares the rules and
 // violations of the workspaces of testdata/userFlatConfigs with those of
 // sf code-analyzer 5.16.0 (testdata/userFlatConfigs/sf_results.json),
-// leaving out the violations of rules that are not ported.
+// leaving out the violations of rules that are not ported. In the recorded
+// violations, {ws} stands for the workspace folder, which the React
+// Compiler rules' messages for TypeScript files contain; a violation of
+// port_differences.json is expected in the port's form.
 func TestUserFlatConfigs_match_code_analyzer(t *testing.T) {
 	data, err := os.ReadFile(testDataPath(t, "userFlatConfigs", "sf_results.json"))
 	if err != nil {
@@ -60,6 +73,16 @@ func TestUserFlatConfigs_match_code_analyzer(t *testing.T) {
 	}
 	if len(results.Cases) == 0 {
 		t.Fatal("no cases")
+	}
+	data, err = os.ReadFile(testDataPath(t, "userFlatConfigs", "port_differences.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var documented struct {
+		Differences []userConfigDifference `json:"differences"`
+	}
+	if err := json.Unmarshal(data, &documented); err != nil {
+		t.Fatal(err)
 	}
 	for _, c := range results.Cases {
 		t.Run(c.Name, func(t *testing.T) {
@@ -114,10 +137,28 @@ func TestUserFlatConfigs_match_code_analyzer(t *testing.T) {
 			}
 			slices.Sort(got)
 			var want []string
+			applied := 0
 			for _, v := range c.Violations {
-				if isPorted(strings.SplitN(v, " ", 2)[0]) {
-					want = append(want, v)
+				if !isPorted(strings.SplitN(v, " ", 2)[0]) {
+					continue
 				}
+				for _, d := range documented.Differences {
+					if d.Case == c.Name && d.SF == v {
+						t.Logf("documented difference: %s", d.Cause)
+						v = d.Port
+						applied++
+					}
+				}
+				want = append(want, strings.ReplaceAll(v, "{ws}", ws))
+			}
+			slices.Sort(want)
+			for _, d := range documented.Differences {
+				if d.Case == c.Name {
+					applied--
+				}
+			}
+			if applied != 0 {
+				t.Errorf("a documented difference of %s matches no recorded violation", c.Name)
 			}
 			if !slices.Equal(got, want) {
 				t.Errorf("violations differ\nonly port: %v\nonly sf: %v", missing(want, got), missing(got, want))

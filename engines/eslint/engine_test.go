@@ -393,11 +393,11 @@ func TestDescribeRules_tags_fixable_rules_Fixable(t *testing.T) {
 	}
 }
 
-func TestRunRules_warns_about_selected_rules_that_are_not_ported_and_emits_progress(t *testing.T) {
+func TestRunRules_runs_selected_react_compiler_rules_without_warnings_and_emits_progress(t *testing.T) {
 	engine := createEngineFromPlugin(t, defaultConfigForTesting(t))
 	events := collectEvents(engine)
-	// Two React Compiler rules of eslint-plugin-react-hooks, which are in
-	// the catalog without Go implementations (notYetPorted).
+	// Two React Compiler rules of eslint-plugin-react-hooks; the workspace
+	// has nothing they report.
 	results, err := engine.RunRules(context.Background(), []string{"react-hooks/purity", "react-hooks/refs"}, runOptions(t, newWorkspace(workspaceWithNoCustomConfig(t))))
 	if err != nil {
 		t.Fatal(err)
@@ -405,7 +405,7 @@ func TestRunRules_warns_about_selected_rules_that_are_not_ported_and_emits_progr
 	if results.Violations == nil || len(results.Violations) != 0 {
 		t.Errorf("violations %v", results.Violations)
 	}
-	if !events.hasLog(engineapi.LogLevelWarn, getMessage("RulesNotPorted", 2, 2)) {
+	if warnings := events.logEvents(engineapi.LogLevelWarn); len(warnings) != 0 {
 		t.Errorf("warnings: %s", events.logMessages(engineapi.LogLevelWarn))
 	}
 	var progress []float64
@@ -470,9 +470,8 @@ func TestRunRules_reports_a_directive_comment_that_names_a_rule_of_a_plugin_the_
 func TestRunRules_accepts_directive_comments_that_name_rules_that_are_not_ported(t *testing.T) {
 	// eslint-plugin-react-hooks, which the React configuration loads for
 	// .jsx files, has these React Compiler rules, so the directives give no
-	// "Definition for rule ... was not found." problem. The port has their
-	// definitions without Go implementations (notYetPorted); when not
-	// selected, they neither run nor report, as upstream's rule filter does.
+	// "Definition for rule ... was not found." problem. When not selected,
+	// they neither run nor report, as upstream's rule filter does.
 	folder := testDataPath(t, "workspaceWithDirectivesForUnportedRules")
 	engine := createEngineFromPlugin(t, defaultConfigForTesting(t))
 	events := collectEvents(engine)

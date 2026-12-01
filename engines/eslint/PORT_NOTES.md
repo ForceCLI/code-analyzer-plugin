@@ -212,8 +212,8 @@ configuration, so a rule it lacks does not exist and gives ESLint's "Could
 not find" error, and the removed core rules of `conf/replacements.json`
 (`core_rules.go`) give ESLint's "was removed and replaced by" error. The
 rules the user's file turns on are described as upstream describes them
-(not the deprecated ones), and run when selected if they are ported; the
-rules not yet ported (`notYetPorted`) are reported with `RulesNotPorted`. The user's options
+(not the deprecated ones), and run when selected; every rule of the
+catalog is ported (`notYetPorted` is empty). The user's options
 are validated for every rule that is on, as the base configuration's are
 for the rules that run; settings are merged into the base settings, the
 user's globals are added to the base globals, and the linter options
@@ -275,7 +275,12 @@ violations of the typescript-eslint rules that need type information:
   unknown rule that is on, a plugin missing for some files, invalid
   options, an invalid severity) give the same error up to the stack
   trace. The case with `process.env` is rejected by the port, where
-  upstream applies the file.
+  upstream applies the file. A 16th case, `react_compiler`, turns on the
+  26 React Compiler rules (see React Compiler Rules); its violations are
+  equal except one, which `port_differences.json` gives in the port's form
+  with its cause (the marker lines of decision 8). In the recorded
+  messages, `{ws}` stands for the workspace folder, which the compiler's
+  messages for TypeScript files contain.
 - The other flat configuration files of the corpus fail upstream as in
   the port, with the same message: lwc-recipes, dreamhouse-lwc and
   ebikes-lwc (`Cannot find module 'eslint/config'`, no `node_modules`),
@@ -781,8 +786,8 @@ pragma: "React"}`. Packages (`rules/REACT_CHECKLIST.md`):
   `rules/reactlayout` (15 jsx-* layout rules), `rules/reactmisc` (35 other
   rules): the 99 eslint-plugin-react rules.
 - `rules/reacthooks`: eslint-plugin-react-hooks 7.1.1's rules-of-hooks
-  and exhaustive-deps (the React Compiler rules of the package are not in
-  the base configuration).
+  and exhaustive-deps (the package's 26 React Compiler rules are not in
+  the base configuration; see React Compiler Rules).
 - `rules/jsxa11y`: the 31 eslint-plugin-jsx-a11y 6.10.2 rules, with the
   data of aria-query 5.3.2 and axobject-query 4.1.0
   (`aria_data_gen.go`, written by `generate/extract-aria-data.js` in the
@@ -828,6 +833,214 @@ port compiles emoji-regex's ES2015 (`u`) pattern, and the script checks that
 it agrees with the pattern without `u` on every code point. The deprecation
 notices that upstream's deprecated react rules print once per process are
 not reproduced.
+
+### React Compiler Rules
+
+eslint-plugin-react-hooks 7.1.1 has 26 rules that report the diagnostics of
+the React Compiler, one rule per error category of the compiler
+(`capitalized-calls`, `config`, `error-boundaries`,
+`exhaustive-effect-dependencies`, `fbt`, `gating`, `globals`, `hooks`,
+`immutability`, `incompatible-library`, `invariant`, `memo-dependencies`,
+`memoized-effect-dependencies`, `no-deriving-state-in-effects`,
+`preserve-manual-memoization`, `purity`, `refs`, `rule-suppression`,
+`set-state-in-effect`, `set-state-in-render`, `static-components`,
+`syntax`, `todo`, `unsupported-syntax`, `use-memo`, `void-use-memo`), and
+the deprecated `component-hook-factories`, which reports nothing
+(`rules/reacthooks`). No base configuration turns them on; a user
+configuration file can, with options that are the compiler's plugin
+options. The plan of the port, with the findings of each phase and the
+counts of its tests, is `rules/reactcompiler/CHECKLIST.md`.
+The ported packages are under the MIT license: the React Compiler and
+eslint-plugin-react-hooks (facebook/react), @babel/types, @babel/traverse,
+@babel/parser and @babel/code-frame, hermes-parser, zod and
+zod-validation-error.
+
+Ported:
+
+- `rules/reactcompiler` (about 34,400 lines of Go, 114 files): the
+  compiler of facebook/react at commit `1ddff43c` (the commit of the
+  installed package; the compiler part of the plugin's bundle matches that
+  source), `compiler/packages/babel-plugin-react-compiler/src/`, one Go file
+  per upstream file: the entry point (Program.ts, Suppression.ts,
+  Imports.ts, Options.ts with its zod schemas), the environment, globals
+  and object shapes, lowering to the HIR, every pass that the pipeline runs
+  in the `lint`, `client` and `ssr` output modes (including the passes
+  that only an option turns on: OutlineJSX, NameAnonymousFunctions,
+  ValidateNoDerivedComputationsInEffects_exp, ValidateSourceLocations,
+  OptimizeForSSR), the reactive function passes, codegen with the
+  validation of Babel's builders, the printers that error descriptions
+  use, and the code frames of CompilerError.ts. The rule glue is the
+  plugin's `shared/RunReactCompiler.ts` and `shared/ReactCompiler.ts`
+  (`run_react_compiler.go`, `react_compiler_rules.go`). zod 4.4.3 and
+  zod-validation-error 4's message format are replaced by hand-written
+  schemas (`zod.go`).
+- `rules/reactcompiler/babel` (about 10,050 lines written by hand and
+  8,730 generated): the parts of Babel 7.29 that the compiler uses:
+  @babel/types (visitor keys, aliases, predicates, `isReferenced`,
+  `getBindingIdentifiers`, `isValidIdentifier`, `isNodesEquivalent` and
+  the builders with their validation, from both the plugin's bundled copy
+  and the installed 7.29.7, which differ), @babel/traverse (NodePath,
+  Scope, Binding, the Renamer, `generateUid`, the scope crawl with its
+  duplicate-declaration error) and @babel/code-frame. The compiler parses
+  the file again instead of using ESLint's tree: hermes-parser 0.25.1 with
+  `babel: true` for `.js`, `.jsx` and other extensions, @babel/parser 7.29
+  with `typescript` and `jsx` for `.ts` and `.tsx`. The package converts
+  skyfire's tree to the tree each of them gives (types, fields, `extra`,
+  locations) and rejects the syntax that they reject and ESLint's parsers
+  accept (for hermes-parser: decorators, class static blocks, `using`,
+  import attributes with `with`, top-level `await`, string names of import
+  and export specifiers, and identifier characters missing from its
+  tables; for @babel/parser: TypeScript's angle-bracket casts with `jsx`,
+  redeclarations that its scope handler rejects and its other early
+  errors), so that such a file gets no compiler diagnostics, as upstream.
+- The rules: options are merged over the plugin's lint options
+  (`outputMode: 'lint'`, `panicThreshold: 'none'` and the environment
+  flags) and parsed with `parsePluginOptions`; invalid options make every
+  rule's create function throw the compiler's `ReactCompilerError`, whose
+  message setter ignores assignments, so ESLint's "Error while loading
+  rule" and "Occurred while linting" additions do not appear and the
+  engine error reads `ReactCompilerError: Error: Not a valid target...`
+  as in sf (`linter.FixedMessageError`). A file is compiled only when a
+  top-level statement may declare a component or hook
+  (`mayContainReactCode`), once for each set of rule options; the rules
+  with the same options share the run through the plugin's cache, which is
+  keyed by file name, text and options. A Flow suppression comment
+  (`$FlowFixMe[react-rule-hook]`, `$FlowFixMe[react-rule-unsafe-ref]`) on
+  the line before a diagnostic suppresses it. Messages, locations (Babel's
+  0-based columns plus one) and suggestions are the plugin's; the messages
+  of `.ts` and `.tsx` files contain the file's absolute path, as
+  @babel/parser sets `loc.filename`. The metadata (type `problem`,
+  fixable `code`, suggestions, schema `[{type: 'object',
+  additionalProperties: true}]`, the URLs) comes from `catalog.json`.
+- Every plugin option that a rule option can set: `compilationMode`
+  (`infer`, `annotation`, `syntax`, `all`), `panicThreshold`, `gating`,
+  `dynamicGating` and its directives, `sources`, `customOptOutDirectives`,
+  `eslintSuppressionRules`, `flowSuppressions`, `ignoreUseNoForget`,
+  `target`, `logger` (a value without a `logEvent` function makes the
+  first event a TypeError, so the file gets no diagnostics, as upstream),
+  `noEmit`, `outputMode` and the `environment` options. In the `client`
+  and `ssr` modes the compiled functions' outlined functions are put into
+  the program and those that JSX outlining makes components are compiled
+  too, as upstream does. BabelPlugin.ts's development branch is ported:
+  when `NODE_ENV` is `development`, `enableResetCacheOnSourceFileChanges`
+  is on unless an option turns it off.
+
+How it is tested (`go test ./engines/eslint/rules/reactcompiler/...`):
+
+- Final diagnostics recorded from the installed plugin with ESLint 9.39.5
+  and code analyzer's parsers (`generate/extract-react-compiler-cases.js`
+  in `rules/generate`): `testdata/fixtures.json` (the compiler's 1,719
+  fixtures, 234 of them a second time with their first-line pragma as rule
+  options), `testdata/plugin-tests.json` (40 cases of the plugin's tests)
+  and `testdata/port-cases.json` (214 cases written for the port in
+  `testdata/cases/*.js`, among them 62 of the entry point and its options
+  in `program.js`). `TestRules_report_the_recorded_messages_of_every_case_with_and_without_options`
+  lints every run that ESLint parses with all 26 rules: 2,141 runs, 854
+  messages equal (38 of them after the marker lines of decision 8 are
+  removed; see Upstream Rule Bugs the Port Does Not Reproduce) and 5
+  errors of invalid options equal.
+- The compiler's state after every pass, recorded from a build of the
+  compiler at the same commit (`rules/generate/build-react-compiler.sh`,
+  `record-compiler-ir.js`; the dumps, about 9 MB compressed, stay out of
+  the repository). With `REACT_COMPILER_IR_DUMPS` naming the folder,
+  `TestPipeline_matches_the_recorded_dumps_and_errors_of_the_ported_passes`
+  compares 2,136 runs: 1,495 functions, 66,272 pass dumps (HIR, reactive
+  function and the generated function as JSON), 880 errors and 958
+  CompileSuccess events equal. The recordings remove the upstream bugs
+  below from the build (`--without-upstream-bugs`), and the test requires
+  that.
+- `testdata/differences.json` (`generate/record-differences.js`): 12
+  cases of the upstream bugs below, with upstream's messages and the
+  port's; for three of them a switch in the port puts the bug back and the
+  port then gives upstream's messages byte for byte.
+- The Babel layer is checked against recordings of hermes-parser,
+  @babel/parser, @babel/traverse, @babel/types and @babel/code-frame
+  (`babel/generate`, `babel/testdata`): 1,462 corpus files give
+  hermes-parser's tree and 306 @babel/parser's, and 1,776 give Babel's
+  scopes and bindings; with environment variables, 37,042 external files
+  (test262, `node_modules`) match hermes-parser and 4,256 @babel/parser.
+- In the engine, `testdata/userFlatConfigs/reactCompiler` turns on all 26
+  rules (four of them with options that make them report) for `.js`,
+  `.jsx`, `.ts` and `.tsx` files; sf code-analyzer 5.16.0 gives 219
+  violations, 34 of them of 23 compiler rules (`fbt` and
+  `memoized-effect-dependencies` are never raised, and no input raises
+  `syntax`), and the port gives the same except the marker lines of one
+  message (`port_differences.json`). The same configuration on
+  design-system-react (commit `2241916`, 1,887 files) gives 141 compiler
+  violations in sf and in the port, 3 of them with decision 8's marker
+  lines; on reactodia-workspace (commit `960941d`, 173 files) 163, 3 of
+  them with those marker lines. That measurement replaced its solution-style
+  `tsconfig.json` with `tsconfig.lib.json`, because the project lookup did
+  not follow project references then; it does now (see The Project
+  Lookup).
+
+Performance: the compiler runs in parallel in the engine's goroutines,
+outside the cache's lock; the cache has 10 entries plus two per goroutine,
+so that a file's run stays cached while the other goroutines compile
+theirs between two of its rules. With 10 entries, 28 goroutines and the
+compilation inside the lock, the 26 rules took 9.0 s on design-system-react,
+and 5.5 s with a cache large enough for every file, so files were compiled
+more than once for each set of options. On a 28-core machine,
+`run -r eslint:Custom` with the 26 rules takes 1.5 s and 230 MB on
+design-system-react (sf: 19.9 s, 1.5 GB) and 1.6 s and 400 MB on
+reactodia-workspace (sf: 17.3 s, 2.0 GB); `run -r eslint` with all rules
+takes 2.8 s and 370 MB with the 26 rules and 2.6 s and 365 MB without them
+on design-system-react, 4.6 s and 420 MB with and 2.1 s and 405 MB without
+on reactodia-workspace (five sets of options, so up to five compilations
+of each file).
+
+Decisions of the plan that change results (`rules/reactcompiler/CHECKLIST.md`
+lists all eight):
+
+- The port does not reproduce upstream crashes (decision 7): where an
+  upstream bug makes the compiler throw a JavaScript error, which the
+  plugin catches, and so drops a function's diagnostics, the port reports
+  them; each such case is a row below.
+- @babel/code-frame's marker lines (decision 8): see the first row of
+  Upstream Rule Bugs the Port Does Not Reproduce.
+- The compiler's process-wide counters (type ids, the numbers of generated
+  shape ids that printers show as `<generated_N>`) depend on the files
+  compiled before, in upstream on ESLint's order of the files and in the
+  port on the goroutines' order; no recorded message contains them.
+- `PipelineError` events (a JavaScript error in a pass) carry Go's text,
+  not a JavaScript stack; no rule reports them.
+
+Not ported:
+
+- `applyCompiledFunctions` (Program.ts), `insertGatedFunctionDeclaration`
+  (Gating.ts) and `addImportsToProgram` (Imports.ts), which replace the
+  compiled functions in the program in the `client` and `ssr` modes: they
+  run after the last function is compiled and log no event, so their
+  changes to the program reach no rule, and an exception they throw
+  leaves the events already logged.
+- Putting an outlined function after a function declaration that is the
+  body of an `if` statement or a loop (only possible in a sloppy-mode
+  script, with outputMode `client` or `ssr`): Babel puts both into a new
+  block; the port stops the compilation of the rest of the file there.
+- Reanimated: with `enableReanimatedCheck` (the default), BabelPlugin.ts
+  turns on `enableCustomTypeDefinitionForReanimated` when
+  `require.resolve('react-native-reanimated')` succeeds from the plugin's
+  folder (code analyzer's `node_modules` folder and its parent folders, and
+  Node's global folders). Code analyzer's folder has no such package, so
+  the port never turns it on; a rule option can.
+- Options that only JavaScript can give (a `sources` function, a
+  `moduleTypeProvider` or `flowTypeProvider` function, a `logger` with a
+  `logEvent` function): a rule option in a configuration file is JSON-like.
+  The zod validation of a module type configuration is left out, since
+  only such a function gives one.
+- Debug output: the `debugLogIRs` printing of pretty-format, timings
+  (`ENABLE_REACT_COMPILER_TIMINGS`), and the passes that no output mode
+  runs (Flood, ValidateNoImpureFunctionsInRender, ScopeDependencyUtils.ts).
+- hermes-parser reads Flow syntax that @babel/eslint-parser rejects, so
+  such a file has no ESLint tree and no rule runs; and two Flow-shaped
+  expressions are different trees in the two parsers: `f<T>(x)` is a call
+  with type arguments for hermes-parser and two comparisons for Babel, and
+  `a < b > (c)` likewise. The port converts ESLint's tree, so it compiles
+  the comparisons where upstream compiles the call. No recorded case has
+  such an expression.
+- @babel/parser's re-parse of a `.ts` file whose top-level `await` is
+  ambiguous in a file without imports or exports (it parses the file again
+  as a script, where `await (x)` is a call) is not reproduced.
 
 ### SLDS Configuration Rules
 
@@ -1132,24 +1345,20 @@ not give.
       rules report the same violations on sfdx-core, source-deploy-retrieve
       and sfdx-git-delta as with `esnext`, and `jsxFragmentFactory` makes a
       fragment a reference to its first name
-- [ ] The 251 rules of the catalog that the base configurations do not
+- [x] The 251 rules of the catalog that the base configurations do not
       name and that were not ported (`notYetPorted` in
-      `not_yet_ported_test.go`). 225 are now ported: the 86 deprecated
-      core rules, 52 jest, 41 import, and 46 of the other plugins (see the
-      sections above). The 26 React Compiler rules of
-      eslint-plugin-react-hooks remain (react-hooks/component-hook-factories,
-      which does nothing, is ported); their port is planned in
-      `rules/reactcompiler/CHECKLIST.md`. The 251 were: 102 deprecated rules (86 core, 9
-      typescript-eslint, 2 react, 2 jsx-a11y, 1 import, 1 react-hooks, 1
-      SLDS), which upstream never describes, so their violations reach
-      only the debug log; and 149 others (52 jest, 40 import, 26
-      react-hooks, 13 lwc, 9 @eslint/css, 4 jsx-a11y, 3 lightning, 2 SLDS),
-      which upstream describes and runs when a user's configuration file
-      turns them on. A user's configuration file that turns them on is
-      applied, and they are described as sf describes them (checked for
-      jest/prefer-to-be, import/no-cycle, @lwc/lwc/no-async-await,
-      @salesforce/lightning/no-moment and react-hooks/purity) and reported
-      with `RulesNotPorted`
+      `not_yet_ported_test.go`, now empty) are ported: the 86 deprecated
+      core rules, 52 jest, 41 import, 46 of the other plugins (see the
+      sections above), and the 26 React Compiler rules of
+      eslint-plugin-react-hooks with react-hooks/component-hook-factories,
+      which does nothing (see React Compiler Rules). The 251 were: 102
+      deprecated rules (86 core, 9 typescript-eslint, 2 react, 2 jsx-a11y,
+      1 import, 1 react-hooks, 1 SLDS), which upstream never describes, so
+      their violations reach only the debug log; and 149 others (52 jest,
+      40 import, 26 react-hooks, 13 lwc, 9 @eslint/css, 4 jsx-a11y, 3
+      lightning, 2 SLDS), which upstream describes and runs when a user's
+      configuration file turns them on. Every rule of the catalog now runs
+      when selected, so no rule is reported with `RulesNotPorted`
 
 ## The Rule Catalog
 
@@ -1176,8 +1385,9 @@ It holds:
   `@eslint/css` among them), which a user's configuration file or a
   directive comment can turn on. 540 are in upstream's rule mappings and
   are the rules upstream describes by default; the others are deprecated,
-  turned off by every configuration, or not named by any. The rules
-  without a Go implementation are those of `notYetPorted`
+  turned off by every configuration, or not named by any. Every rule has
+  a Go implementation; a rule without one would have to be listed in
+  `notYetPorted`, which is empty
   (`TestCatalog_rules_all_have_a_go_implementation_except_those_not_yet_ported`). Each rule has
   its rule mapping (severity, tags, mapping file), `meta.type`,
   `meta.docs.description` and `url`, `deprecated`, `fixable`,
@@ -1511,6 +1721,10 @@ with the installed packages and recording each call and its result
   50 of the cases are documented differences (`testdata/differences.json`
   of `rules/react` 8, `rules/reactlayout` 8, `rules/reactmisc` 7,
   `rules/reacthooks` 7, `rules/jsxa11y` 20).
+- The 26 React Compiler rules (`rules/reactcompiler`): recorded final
+  diagnostics of the compiler's fixtures, the plugin's tests and cases
+  written for the port, the compiler's state after each pass, and the
+  documented differences; see React Compiler Rules.
 - `react-a11y.test.ts`: both cases (`react_a11y_test.go`).
 
 Pending until more rules are ported:
@@ -1566,6 +1780,10 @@ whose type checking follows TypeScript 6.0), through the package
   `Program.Checker(file)`, the file's checker with a function that
   releases it: the compiler assigns files to its checkers in turn, and a
   checker is used by one goroutine at a time;
+- `ReadConfig` (a configuration's compiler options) and `ParseConfig`, a
+  configuration parsed as `NewProgram` parses it, without parsing source
+  files: `CompilerOptions`, `FileNames`, `HasReferences` and
+  `ProjectReferences` (The Project Lookup);
 - `TokenStart` (a node's start after its trivia, TypeScript's
   `getStart`), `NodeText` (`getText`), `IsTupleType`,
   `IsTypeUsableAsPropertyName`, `PropertyNameFromType`,
@@ -1633,6 +1851,139 @@ stores them without line ending conversion. A configuration that sets
 with the ES5 lib that references another lib (`/// <reference
 lib="es2015"/>`) gets TypeScript 7's file of that lib, which references
 the replaced `lib.es5.d.ts`.
+
+#### The Project Lookup
+
+With `projectService: true`, @typescript-eslint/parser 8.68.0
+(`useProgramFromProjectService`) opens each TypeScript file in TypeScript
+5.9.3's `ProjectService` (`openClientFile`, with
+`parserOptions.tsconfigRootDir` as the project root path) and lints it with
+the program of the file's default project (`getDefaultProjectForFile`).
+Upstream's base configuration does not set `tsconfigRootDir`, and no
+`eslint.config.*` file is on the call stack when it reads
+typescript-eslint's configurations, so typescript-eslint takes the current
+directory. When the service finds no configured project, the parser
+throws `<file> was not found by the project service. Consider either
+including it in the tsconfig.json or including it in
+allowDefaultProject.` (code analyzer does not set `allowDefaultProject`),
+which ESLint reports as the file's parsing error. The parser does this for
+every TypeScript file, whether or not a rule requires type information.
+
+`ProjectService.tryFindDefaultConfiguredProjectForOpenScriptInfo` (with
+`tryFindDefaultConfiguredProjectForOpenScriptInfoOrClosedFileInfo`, kind
+`Create`) finds the default project:
+
+1. `getConfigFileNameForFile` (`forEachConfigFileLocation`) looks for
+   `tsconfig.json` and then `jsconfig.json` in the file's folder and in
+   each parent folder. It stops after a folder named `node_modules` and,
+   when the file's folder is inside the project root path, after the
+   project root path; a file outside it searches up to the file system
+   root.
+2. A composite configuration or a solution (`isSolutionConfig`: an empty
+   file list and a `references` property) contains the file when its file
+   list has it (`isMatchedByConfig`; the service does not load the
+   program). For another configuration the service loads the project,
+   which contains the files of its program
+   (`containsScriptInfo`): those of the file list and the files they import
+   or reference.
+3. Otherwise the service walks the configuration's `references` breadth
+   first (`forEachResolvedProjectReferenceProjectLoad`): each referenced
+   configuration in order, then the references of each of those. A
+   referenced project is the default when its file list has the file. A
+   configuration with `disableReferencedProjectLoad` makes the walk below
+   it consider only projects that are already loaded (`FindOptimized`).
+4. Otherwise, unless the configuration sets `disableSolutionSearching`,
+   the service takes the next configuration file above it
+   (`forEachAncestorProjectLoad`), searched as in 1 from the
+   configuration's own folder, where beside a `tsconfig.json` only
+   `jsconfig.json` is looked for, and repeats 2 to 4.
+
+A project that contains the file only as the source of one of its project
+references (`isSourceOfProjectReferenceRedirect`: the file list of a
+configuration that it references, directly or through other references,
+has the file) is the default only when the search finds no other project.
+
+`typeinfo.ProjectLookup.DefaultProject` ports this search. `runFiles` calls
+it for each TypeScript file before linting, with the current directory as
+the project root path. Its result, a configuration file or none, decides
+the parsing error, the program (`Projects.Program`), the libs of the
+scope analysis (`ScopeOptionsOfConfig`), and the compiler options that
+consistent-type-imports reads (the parser service `typeinfo.ConfigKey`).
+The lookup reads a configuration with `tsapi.ParseConfig`, which parses it
+as `NewProgram` does (TypeScript's `ParsedCommandLine`) without parsing a
+source file: its compiler options, its file list (`FileNames`, which
+follows `extends` and the compiler's `files`, `include` and `exclude`
+rules), whether it has a `references` property (`HasReferences`, which
+`isSolutionConfig` needs; `references` is not inherited through
+`extends`), and its project references in order (`ProjectReferences`, each
+with the configuration file it names). A configuration is read once per
+run. The lookup builds a configuration's program, with the settings of
+`Projects.Program`, only where the search needs it, and keeps the paths of
+its files, not the program: in step 2, for a configuration that is neither
+composite nor a solution and whose file list does not have the file; and
+when a project that contains the file has project references, to ask the
+program whether the file is the source of one of them
+(`Program.IsSourceOfProjectReferenceRedirect`, TypeScript 7's
+`IsSourceFromProjectReference`). The three were added to the fork's
+`tsapi` for this lookup. Over all TypeScript files of a workspace, the
+lookup takes 3 to 4 ms on reactodia-workspace's 172 files and 2 ms on
+sfdx-core's 90 `src` files; when it read file lists with a program that
+parsed each listed file, it took 69 to 110 ms and 13 to 22 ms.
+
+Parity: on a workspace of 11 cases (a solution whose two references both
+list the file, a composite reference that the referencing project also
+lists, an ancestor configuration, a file that a project's file list
+imports, a `jsconfig.json` beside a `tsconfig.json`, a composite project
+with an imported file, `disableReferencedProjectLoad` with and without the
+file in the referencing project's list, references of references,
+`disableSolutionSearching`, and the project root path, run from outside
+the workspace and from inside it), each configuration with a lib that
+decides whether no-floating-promises reports `Promise.resolve(1);`, sf
+and the port give the same 11 violations and the same 4 parsing errors,
+and from inside the workspace the same violation and parsing error. On
+reactodia-workspace (commit `960941d`, run from its root with its
+solution-style `tsconfig.json`), sf and the port parse its 172 TypeScript
+files with the program of `tsconfig.lib.json`; before the lookup, the port
+reported all 172 as not found. With no-floating-promises, await-thenable,
+no-unnecessary-type-assertion, no-misused-promises,
+restrict-template-expressions, no-undef and no-unused-vars, sf gives 22
+violations and the port 27; with `-r eslint`, sf gives 26,854 and the port
+26,858. No parsing error in either. The differences are the type
+checker's:
+
+- 5 no-unnecessary-type-assertion `contextuallyUnnecessary` in the port
+  only, on `this.source as EventSource<any>` returned from a getter typed
+  `EventSource<DataDiagramModelEvents>`, where `this.source` is an
+  `EventSource<DiagramModelEvents>`. With reactodia's `EventSource` class
+  and `interface B extends A` adding a property, TypeScript 7 (the fork's
+  `tsgo`) accepts `const b: EventSource<B> = a` for `a: EventSource<A>`,
+  and TypeScript 5.9.3's `tsc` rejects it (TS2322), so `isTypeAssignableTo`
+  differs.
+- 12 messages (no-unsafe-argument, switch-exhaustiveness-check) that print
+  a union with its constituents in TypeScript 7's order (Measured
+  Differences).
+- 1 no-deprecated of `navigator.platform` in sf only: TypeScript 5.9.3's
+  `lib.dom.d.ts` marks it `@deprecated` and TypeScript 7's does not; the
+  configuration sets `target`, so the program has TypeScript 7's lib
+  files.
+
+The port's results on sfdx-core, source-deploy-retrieve and
+sfdx-git-delta (`src`, `-r eslint`, run from outside the checkouts) are the
+same before and after the lookup: 11,906, 10,191 and 7,055 violations.
+
+What remains different:
+
+- Below a configuration with `disableReferencedProjectLoad`, the project
+  service also finds a referenced project that it loaded for an earlier
+  file of the run; which projects are loaded depends on the order in which
+  ESLint lints the files. The port considers no referenced project there.
+- A user's ESLint configuration that sets `parserOptions.tsconfigRootDir`
+  does not change the project root path of the port's lookup.
+- The port builds a program for the lookup (step 2 for a file outside a
+  configuration's file list, or a project with references that contains
+  the file) and builds it again for linting when that project's files are
+  linted with a rule that requires type information. The project service
+  loads such a project once.
 
 ### The Node Maps
 
@@ -1781,10 +2132,6 @@ that come from TypeScript 7's API:
 - A property declared by a call (`Object.defineProperty`) exists only in
   JavaScript files, which the typed rules do not lint; the port does not
   check for one.
-- `ReadConfig` (a configuration's compiler options) and `ParseConfig`, a
-  configuration parsed as `NewProgram` parses it, without parsing source
-  files: `CompilerOptions`, `FileNames`, `HasReferences` and
-  `ProjectReferences` (The Project Lookup);
 - A tuple type's `combinedFlags`, which no-unsafe-argument reads, is not
   exported; the port combines the `ElementFlags` of the tuple's elements,
   as TypeScript computes it.
@@ -1852,139 +2199,6 @@ The 18 rules of batch C add these helpers and differences:
   and the checker's `getAllJSDocTags` stop at the first location that has
   a comment, so the port does not use them. A `TypeError` that TypeScript
   5.9 throws in `findBaseOfDeclaration` for a member declaration without a
-#### The Project Lookup
-
-With `projectService: true`, @typescript-eslint/parser 8.68.0
-(`useProgramFromProjectService`) opens each TypeScript file in TypeScript
-5.9.3's `ProjectService` (`openClientFile`, with
-`parserOptions.tsconfigRootDir` as the project root path) and lints it with
-the program of the file's default project (`getDefaultProjectForFile`).
-Upstream's base configuration does not set `tsconfigRootDir`, and no
-`eslint.config.*` file is on the call stack when it reads
-typescript-eslint's configurations, so typescript-eslint takes the current
-directory. When the service finds no configured project, the parser
-throws `<file> was not found by the project service. Consider either
-including it in the tsconfig.json or including it in
-allowDefaultProject.` (code analyzer does not set `allowDefaultProject`),
-which ESLint reports as the file's parsing error. The parser does this for
-every TypeScript file, whether or not a rule requires type information.
-
-`ProjectService.tryFindDefaultConfiguredProjectForOpenScriptInfo` (with
-`tryFindDefaultConfiguredProjectForOpenScriptInfoOrClosedFileInfo`, kind
-`Create`) finds the default project:
-
-1. `getConfigFileNameForFile` (`forEachConfigFileLocation`) looks for
-   `tsconfig.json` and then `jsconfig.json` in the file's folder and in
-   each parent folder. It stops after a folder named `node_modules` and,
-   when the file's folder is inside the project root path, after the
-   project root path; a file outside it searches up to the file system
-   root.
-2. A composite configuration or a solution (`isSolutionConfig`: an empty
-   file list and a `references` property) contains the file when its file
-   list has it (`isMatchedByConfig`; the service does not load the
-   program). For another configuration the service loads the project,
-   which contains the files of its program
-   (`containsScriptInfo`): those of the file list and the files they import
-   or reference.
-3. Otherwise the service walks the configuration's `references` breadth
-   first (`forEachResolvedProjectReferenceProjectLoad`): each referenced
-   configuration in order, then the references of each of those. A
-   referenced project is the default when its file list has the file. A
-   configuration with `disableReferencedProjectLoad` makes the walk below
-   it consider only projects that are already loaded (`FindOptimized`).
-4. Otherwise, unless the configuration sets `disableSolutionSearching`,
-   the service takes the next configuration file above it
-   (`forEachAncestorProjectLoad`), searched as in 1 from the
-   configuration's own folder, where beside a `tsconfig.json` only
-   `jsconfig.json` is looked for, and repeats 2 to 4.
-
-A project that contains the file only as the source of one of its project
-references (`isSourceOfProjectReferenceRedirect`: the file list of a
-configuration that it references, directly or through other references,
-has the file) is the default only when the search finds no other project.
-
-`typeinfo.ProjectLookup.DefaultProject` ports this search. `runFiles` calls
-it for each TypeScript file before linting, with the current directory as
-the project root path. Its result, a configuration file or none, decides
-the parsing error, the program (`Projects.Program`), the libs of the
-scope analysis (`ScopeOptionsOfConfig`), and the compiler options that
-consistent-type-imports reads (the parser service `typeinfo.ConfigKey`).
-The lookup reads a configuration with `tsapi.ParseConfig`, which parses it
-as `NewProgram` does (TypeScript's `ParsedCommandLine`) without parsing a
-source file: its compiler options, its file list (`FileNames`, which
-follows `extends` and the compiler's `files`, `include` and `exclude`
-rules), whether it has a `references` property (`HasReferences`, which
-`isSolutionConfig` needs; `references` is not inherited through
-`extends`), and its project references in order (`ProjectReferences`, each
-with the configuration file it names). A configuration is read once per
-run. The lookup builds a configuration's program, with the settings of
-`Projects.Program`, only where the search needs it, and keeps the paths of
-its files, not the program: in step 2, for a configuration that is neither
-composite nor a solution and whose file list does not have the file; and
-when a project that contains the file has project references, to ask the
-program whether the file is the source of one of them
-(`Program.IsSourceOfProjectReferenceRedirect`, TypeScript 7's
-`IsSourceFromProjectReference`). The three were added to the fork's
-`tsapi` for this lookup. Over all TypeScript files of a workspace, the
-lookup takes 3 to 4 ms on reactodia-workspace's 172 files and 2 ms on
-sfdx-core's 90 `src` files; when it read file lists with a program that
-parsed each listed file, it took 69 to 110 ms and 13 to 22 ms.
-
-Parity: on a workspace of 11 cases (a solution whose two references both
-list the file, a composite reference that the referencing project also
-lists, an ancestor configuration, a file that a project's file list
-imports, a `jsconfig.json` beside a `tsconfig.json`, a composite project
-with an imported file, `disableReferencedProjectLoad` with and without the
-file in the referencing project's list, references of references,
-`disableSolutionSearching`, and the project root path, run from outside
-the workspace and from inside it), each configuration with a lib that
-decides whether no-floating-promises reports `Promise.resolve(1);`, sf
-and the port give the same 11 violations and the same 4 parsing errors,
-and from inside the workspace the same violation and parsing error. On
-reactodia-workspace (commit `960941d`, run from its root with its
-solution-style `tsconfig.json`), sf and the port parse its 172 TypeScript
-files with the program of `tsconfig.lib.json`; before the lookup, the port
-reported all 172 as not found. With no-floating-promises, await-thenable,
-no-unnecessary-type-assertion, no-misused-promises,
-restrict-template-expressions, no-undef and no-unused-vars, sf gives 22
-violations and the port 27; with `-r eslint`, sf gives 26,854 and the port
-26,858. No parsing error in either. The differences are the type
-checker's:
-
-- 5 no-unnecessary-type-assertion `contextuallyUnnecessary` in the port
-  only, on `this.source as EventSource<any>` returned from a getter typed
-  `EventSource<DataDiagramModelEvents>`, where `this.source` is an
-  `EventSource<DiagramModelEvents>`. With reactodia's `EventSource` class
-  and `interface B extends A` adding a property, TypeScript 7 (the fork's
-  `tsgo`) accepts `const b: EventSource<B> = a` for `a: EventSource<A>`,
-  and TypeScript 5.9.3's `tsc` rejects it (TS2322), so `isTypeAssignableTo`
-  differs.
-- 12 messages (no-unsafe-argument, switch-exhaustiveness-check) that print
-  a union with its constituents in TypeScript 7's order (Measured
-  Differences).
-- 1 no-deprecated of `navigator.platform` in sf only: TypeScript 5.9.3's
-  `lib.dom.d.ts` marks it `@deprecated` and TypeScript 7's does not; the
-  configuration sets `target`, so the program has TypeScript 7's lib
-  files.
-
-The port's results on sfdx-core, source-deploy-retrieve and
-sfdx-git-delta (`src`, `-r eslint`, run from outside the checkouts) are the
-same before and after the lookup: 11,906, 10,191 and 7,055 violations.
-
-What remains different:
-
-- Below a configuration with `disableReferencedProjectLoad`, the project
-  service also finds a referenced project that it loaded for an earlier
-  file of the run; which projects are loaded depends on the order in which
-  ESLint lints the files. The port considers no referenced project there.
-- A user's ESLint configuration that sets `parserOptions.tsconfigRootDir`
-  does not change the project root path of the port's lookup.
-- The port builds a program for the lookup (step 2 for a file outside a
-  configuration's file list, or a project with references that contains
-  the file) and builds it again for linting when that project's files are
-  linted with a rule that requires type information. The project service
-  loads such a project once.
-
   symbol, which the rule catches (typescript-eslint issue 60024), gives no
   tags, as upstream.
 - consistent-type-exports takes the module of `export * from` from the
@@ -2922,6 +3136,25 @@ of the rule's package). Source locations are in the installed packages.
 | `import/no-internal-modules` | a comment pattern (`#...`) | `makeRe` gives false and the rule calls `false.test` | the pattern matches nothing |
 | `import/dynamic-import-chunkname` | an import function called without arguments | the rule reads the comments of an undefined node | checks it as an import without comments |
 
+The React Compiler rules catch every exception of the compiler without
+stopping the engine: a JavaScript error in a pass drops the diagnostics of
+the function being compiled, and an error of the compiler's parser those of
+the file. Where upstream throws because of a bug, the port reports the
+diagnostics (decision 7 of `rules/reactcompiler/CHECKLIST.md`). Each row
+has a case in `rules/reactcompiler/testdata/differences.json` that records
+upstream's messages and the port's, or, for the parser rows, a file in
+`rules/reactcompiler/babel/testdata/cases/hermes/` that the port must
+accept. Source locations are in the installed
+`eslint-plugin-react-hooks/cjs/eslint-plugin-react-hooks.development.js`
+and hermes-parser 0.25.1.
+
+| Rule | Trigger | Upstream cause | Port behavior |
+|---|---|---|---|
+| the 26 React Compiler rules | a component or hook with an object method whose computed key is neither an identifier nor a literal (`{[props.key]() {}}`) | `:36929` builds the method with `objectMethod('method', key, params, body, false)`; with `computed` false the builder's check of the key throws a TypeError, which drops the function's diagnostics (an identifier key `[x]() {}` becomes `x() {}`) | passes whether the key is computed; reports the function's diagnostics |
+| the React Compiler rules with the option `environment.validateSourceLocations` | an identifier to which codegen gives the location `GeneratedSource`, such as a reassigned destructured prop (the compiler's fixture `repro-reassign-props.js`) | `:45909` tests `node.loc`, here the truthy `GeneratedSource` symbol, and `locationKey` (`:45869`) reads its `start.line`, a TypeError that drops the function's diagnostics | skips such a location as a missing one; reports the validation's `todo` messages |
+| the React Compiler rules, on files other than `.ts` and `.tsx` | a BigInt literal with two numeric separators (`1_000_000n`) | hermes-parser `dist/HermesASTAdapter.js:183` removes only the first `_` (`replace(/_/, '')`), so `BigInt()` throws and the file gets no diagnostics | converts the literal and compiles the file |
+| the React Compiler rules, on files other than `.ts` and `.tsx` | a static method whose computed key is the string `"prototype"` (`static ["prototype"]() {}`), or a field whose computed key is the string `"constructor"` | hermes-parser's WebAssembly parser rejects them ("prototype method must not be static", "invalid class property name"), where the language forbids only the identifier names; the file gets no diagnostics | accepts them and compiles the file |
+
 ## Upstream Rule Bugs the Port Does Not Reproduce
 
 Where an upstream rule reports a wrong location, fix, message or result
@@ -2976,6 +3209,40 @@ and eslint-plugin-jest 29.16.0.
 | `import/no-empty-named-blocks` | an empty import block that is not the file's first import | the "Remove empty import block" suggestion uses the first `import` and `from` tokens of the file, so the range's end is before its start | uses the declaration's own tokens |
 | `import/no-extraneous-dependencies` | several `packageDir` folders with bundledDependencies; a package named like an `Object.prototype` property (`constructor`) | the arrays are merged with `Object.assign`, by index; the inherited property counts as declared | keeps every folder's names; checks own keys |
 
+Where the React Compiler gives a wrong message, location or result because
+of a bug, the port gives the message, location or result that the code is
+written to give. Each row other than the
+first has a case in `rules/reactcompiler/testdata/differences.json`,
+written by `rules/reactcompiler/generate/record-differences.js` from the
+installed bundle and from the bundle with the bug removed (`UPSTREAM_BUGS`
+in `rules/generate/react-compiler-recording.js`); the first is checked by
+every test of recorded messages, which compares those messages without
+their marker lines, and by `testdata/code-frame-differences.json`. Source
+locations are in the installed
+`eslint-plugin-react-hooks/cjs/eslint-plugin-react-hooks.development.js`.
+
+| Rule | Trigger | Upstream cause | Port behavior |
+|---|---|---|---|
+| the 26 React Compiler rules | a message whose location spans three or more lines (38 of the recorded messages; 3 on design-system-react, 3 on reactodia-workspace, 1 in `testdata/userFlatConfigs/reactCompiler`) | the bundled @babel/code-frame's `getMarkerLines` (`:17296`) gives each middle line of the location the length of `source[lineNumber - i]`, which is the location's second line for every middle line, so the `^` marker lines of the code frame have that line's length | marks each line with its own length; the rest of the message is upstream's (decision 8 of `rules/reactcompiler/CHECKLIST.md`) |
+| the React Compiler rules (compilationMode `infer`) | a function named by an assignment (`useFoo = function () {...}`), a member assignment, an object property or a default value | `getFunctionName` (`:51197`, `:51202`, `:51207`) compares `parent.get('operator')`, a NodePath, with `'='` and negates `parent.get('computed')`, a NodePath, so such a function never gets a name and is not compiled as a component or hook | reads the node's `operator` and `computed`; compiles the function and reports its diagnostics (4 cases, each with a `hooks` message) |
+| the React Compiler rules | a variable named `yield` or `await` in a `.ts` script | `validateIdentifierName` (`:18538`) builds an "Expected a valid identifier name" error for a name that `isValidIdentifier` rejects and does not return it, so the function is compiled with that name (a `todo` and a `hooks` message) | returns the error, as the reserved-word branch before it does; the function is not compiled, and the error's generated location is not reported |
+| `globals` and the other rules whose errors depend on mutable ranges | a mutation in a loop that reaches the phi of a loop variable which is read after the mutation | `AliasingState.mutate` (`:42224`) stops at the first forward edge whose index is not before the mutation, as if the edges were sorted; the edge from a phi operand of a back edge is added later with the phi's earlier index | skips only the edges at or after the mutation, as the loops over the node's other edges do; reports the `globals` error with or without the later read |
+| `refs` | a loop in which a ref reaches a variable read at the top of the loop on the fourth iteration, with a function expression in the loop | ValidateNoRefAccessInRender validates a function expression with the enclosing function's environment, and each of the nested iterations calls `env.resetChanged()` (`:44907`), which clears the changes of the enclosing iteration, so the enclosing loop stops before its types are complete | keeps the enclosing iteration's flag and sets it when the nested validation changed the environment; reports the `refs` error |
+| the React Compiler rules with the option `environment.enableJsxOutlining` | JSX outlined from a block after the first of a callback | OutlineJsx.ts looks up the replacement of instruction `i` under `i + 1` (`:47847`), which is the instruction's id only in the function's first block; in a later block the replacement is lost or another instruction is replaced, and codegen's invariant "[Codegen] No value found for temporary" replaces the function's diagnostics | looks up by the instruction's id; reports the function's diagnostics |
+| none (the cache of compiler runs) | a cache hit on an entry other than the newest | `LRUCache.get` (`:51900`) copies `values[head + i]` to `values[head + i + 1]` for increasing `i`, which fills those slots with copies of the old head, and counts from the entry's index rather than its distance from the head | moves the entry to the head and the entries before it one slot back; no message changes |
+| the React Compiler rules, on files other than `.ts` and `.tsx` | a comment between `async` and the unparenthesized parameter of an arrow function (`async /* c */ x => x`) | hermes-parser 0.25.1 leaves the comment out of `File.comments`, where the compiler looks for suppression comments | keeps the comment (case `rules/reactcompiler/babel/testdata/cases/hermes/difference-async-arrow-comment.js`) |
+
+Three more bugs are corrected without a case, because an instrumented run
+over all recordings found no case that reaches them: Types.ts
+`phiTypeEquals` (`:18403`) has no `return true` after it compares the
+operands, so two PhiTypes are never equal (the port compares them);
+BuildReactiveFunction.ts `Context.unschedule` (`:35660`) tests
+`last.ownsBlock !== null`, which is true for every loop, so a loop would
+unschedule a fallthrough that an enclosing construct scheduled (the port
+does only when the loop scheduled it); PruneHoistedContexts.ts drops the
+result of `state.activeScopes.pop()` (`:38415`) on an immutable stack, so a
+closed scope's declarations stay active (the port keeps the popped stack).
+
 ## Differences From Upstream
 
 - User flat configuration files are evaluated without running them; a
@@ -2986,8 +3253,10 @@ and eslint-plugin-jest 29.16.0.
   dump of the ESLint options.
 - Only ported rules run (see Running Rules).
 - The rules do not reproduce the upstream errors and bugs above.
-- The 26 React Compiler rules of eslint-plugin-react-hooks are not ported
-  yet (see `rules/reactcompiler/CHECKLIST.md`).
+- The 26 React Compiler rules of eslint-plugin-react-hooks give upstream's
+  messages except for the upstream bugs above, among them the marker lines
+  of @babel/code-frame for a location of three or more lines. React
+  Compiler Rules lists the parts of the compiler that the port leaves out.
 - Parsing error messages are skyfire's, which follow esbuild's wording,
   not those of espree, Babel or typescript-estree: `Unterminated string
   literal` where Babel gives `Unterminated string constant. (2:4)`. Code

@@ -237,6 +237,34 @@ func TestVerify_returns_the_error_of_a_rule_as_eslint_throws_it(t *testing.T) {
 	}
 }
 
+// fixedMessageError is an error whose message assignments do not change, as
+// the React Compiler's CompilerError.
+type fixedMessageError struct{ message string }
+
+func (e fixedMessageError) Error() string             { return e.message }
+func (e fixedMessageError) MessageIgnoresAssignment() {}
+
+func TestVerify_keeps_the_message_of_an_error_whose_message_setter_ignores_assignments(t *testing.T) {
+	config := testConfig("throws")
+	config.RuleDefinition = func(id string) *Rule {
+		return &Rule{Create: func(ctx *RuleContext) Listeners { panic(fixedMessageError{"Error: Not a valid target."}) }}
+	}
+	l := &Linter{}
+	_, err := l.Verify("foo;", config, VerifyOptions{Filename: "test.js"})
+	if want := "Error: Not a valid target."; err == nil || err.Error() != want {
+		t.Errorf("error %v, want %q", err, want)
+	}
+	config.RuleDefinition = func(id string) *Rule {
+		return &Rule{Create: func(ctx *RuleContext) Listeners {
+			return Listeners{"Identifier": func(ast.Node) { panic(fixedMessageError{"Invariant: unexpected"}) }}
+		}}
+	}
+	_, err = l.Verify("\nfoo;", config, VerifyOptions{Filename: "test.js"})
+	if want := "Invariant: unexpected"; err == nil || err.Error() != want {
+		t.Errorf("error %v, want %q", err, want)
+	}
+}
+
 func TestVerify_reports_unused_disable_directives_when_configured(t *testing.T) {
 	config := testConfig("no-debugger")
 	config.ReportUnusedDisableDirectives = "warn"

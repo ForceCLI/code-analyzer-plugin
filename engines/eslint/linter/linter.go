@@ -583,9 +583,23 @@ func (l ruleListener) call(args ...any) {
 	callListener(l.f, args)
 }
 
+// FixedMessageError is implemented by an error whose message ESLint cannot
+// change: one whose JavaScript class has a message setter that ignores
+// assignments, as the React Compiler's CompilerError has. ESLint adds
+// "Error while loading rule", "Occurred while linting" and "Rule:" to the
+// message of an error thrown by a rule by assigning err.message, so such
+// an error keeps its own message.
+type FixedMessageError interface {
+	error
+	MessageIgnoresAssignment()
+}
+
 func createRuleListeners(rule *Rule, ctx *RuleContext) (listeners Listeners) {
 	defer func() {
 		if r := recover(); r != nil {
+			if _, ok := r.(FixedMessageError); ok {
+				panic(r)
+			}
 			// ESLint does not name the rule of an error in create() in the
 			// "Rule:" line.
 			panic(fmt.Errorf("Error while loading rule '%s': %s", ctx.ID, panicMessage(r)))
@@ -617,6 +631,9 @@ func toRuleError(r any, filename string, sc *SourceCode) *RuleError {
 	if rp, ok := r.(ruleErrorPanic); ok {
 		ruleID, stack = rp.ruleID, rp.stack
 		r = rp.err
+	}
+	if _, ok := r.(FixedMessageError); ok {
+		return &RuleError{Message: panicMessage(r), RuleID: ruleID, Cause: r, Stack: stack}
 	}
 	message := panicMessage(r) + "\nOccurred while linting " + filename
 	if currentNode != nil {

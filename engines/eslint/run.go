@@ -923,6 +923,8 @@ func ruleErrorMessage(err error) string {
 			name = "RangeError"
 		case linter.SyntaxError:
 			name = "SyntaxError"
+		case interface{ ErrorName() string }:
+			name = re.Cause.(interface{ ErrorName() string }).ErrorName()
 		}
 	}
 	return getMessage("ESLintThrewException", "ESLint.lintFiles", engineapi.Indent(fmt.Sprintf("%s: %s", name, text), "  | "))
