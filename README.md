@@ -65,6 +65,7 @@ The language is never detected from the file extension, because `--language` def
 ## Differences From Upstream
 
 - Violations are reported in a fixed order. Upstream's order depends on which engine and which asynchronous file operation finishes first.
+- When bulk suppressions are configured, the engines' violations use up the suppression quotas in the fixed order of the engines, so an engine whose turn has not come waits before it reports that it finished. Upstream uses them up in the order the engines finish. Without bulk suppressions, each engine reports that it finished as soon as it does, as upstream does.
 - Error violations for an engine that failed carry the error message without a JavaScript stack trace.
 - Messages for malformed JSON or YAML configuration files come from Go's parsers after the same prefix as upstream.
 - Telemetry is not sent.

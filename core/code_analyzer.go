@@ -362,9 +362,12 @@ func (c *CodeAnalyzer) Run(ctx context.Context, selection *RuleSelection, option
 
 	engineNames := selection.EngineNames()
 	runs := make([]engineRun, len(engineNames))
-	// Each engine's results are post-processed only after those of the
-	// engines before it, so that the shared bulk suppression quotas are
-	// consumed in the same order on every run.
+	// When bulk suppressions are configured, each engine's bulk
+	// suppressions are applied only after those of the engines before it,
+	// so that the shared quotas are consumed in the same order on every
+	// run. Upstream consumes them in the order the engines finish. Without
+	// bulk suppressions, each engine's results are post-processed and
+	// reported as soon as it finishes, as upstream does.
 	turns := make([]chan struct{}, len(engineNames)+1)
 	for i := range turns {
 		turns[i] = make(chan struct{})
@@ -466,7 +469,6 @@ func (c *CodeAnalyzer) runEngineAndValidateResults(ctx context.Context, engineNa
 	c.setErrorCallback(engineName, errorCallback)
 	apiResults, runErr := callRunRules(ctx, engine, ruleNames, runOptions)
 	c.setErrorCallback(engineName, nil)
-	<-turn
 	if runErr != nil {
 		errorCallback()
 		version, _ := engine.EngineVersion(ctx)
@@ -485,6 +487,9 @@ func (c *CodeAnalyzer) runEngineAndValidateResults(ctx context.Context, engineNa
 		return nil, err
 	}
 	engineRunResults = c.applyInlineSuppressionsToEngineResults(engineRunResults)
+	if c.config.SuppressionsEnabled() && len(c.config.BulkSuppressions()) > 0 {
+		<-turn
+	}
 	engineRunResults = c.applyBulkSuppressionsToEngineResults(engineRunResults)
 
 	c.emitEvent(EngineRunProgressEvent{Timestamp: c.clock.Now(), EngineName: engineName, PercentComplete: 100})
