@@ -59,8 +59,12 @@ e2ac4f9).
       contexts the calls run in (`ctx_schema`)
 - [x] Fields written in other methods: a callee's field values reach the
       caller after the call
-- [ ] SObject fields set on records in other methods (`setsField`), and
-      fields of queried records read through variables
+- [x] SObject fields set on records in other methods (`setsField`), and
+      fields of queried records read through variables: aer tracks the
+      field names of records (set, or selected by their query) across calls
+      and writes them as `setsField`; `fieldBind` and `ParameterFieldBind`
+      give binds of values read from fields of query records and of open
+      parameters (samples `recordfields`, `nullcheck`, `properties`)
 - [x] Field-access records, generic SObject; DML on for-each loop variables
       is checked (SFGE bug, see section 8)
 
@@ -129,8 +133,18 @@ e2ac4f9).
       (NPSP `ADV_Adapter`), `sfge-bug-foreach-runs-once`;
       `sfge-bug-untyped-argument` extended (catch variable in NPSP
       `STG_InstallScript`, property argument in DLRS `RollupService`)
-- [ ] 89 NPSP and 1 DLRS engine-only violations still excluded by SFGE at a
-      condition on values the engine does not decide
+- [x] 89 NPSP and 1 DLRS engine-only violations still excluded by SFGE at a
+      condition on values the engine does not decide: 25 now match (aer
+      decides String tests on known Strings, contains/containsKey on empty
+      collections, describe names, record types of fields of objects outside
+      the workspace, loop-head values, and keeps more contexts); the rest
+      traced to SFGE bugs, new ones `sfge-bug-method-result-in-object-field`,
+      `sfge-bug-deserialized-collection-empty`, `sfge-bug-catch-after-try`,
+      `sfge-bug-enum-contains`, and new forms of `sfge-bug-untyped-argument`
+      (samples `stringtests`, `unknownrecordtypes`, `describenames`,
+      `loopvalues`, `objectfields`, `deserialize`, `trycatch`,
+      `exceptionargs`); call-stack lookups now need the lookup to run under
+      one of the calls (rules.mg `schema_runs_under`)
 - [x] Describe checks matched by object, field and path: 8 of the 9 NPSP
       SFGE-only violations now common; the ninth is
       `sfge-bug-dml-unresolved-records`
@@ -150,9 +164,12 @@ e2ac4f9).
 - [x] Static initializations in the cause chains (the 8 differences without
       a call chain); `String.isBlank` of null decided (removes the one NPSP
       ApexNullPointerException difference)
-- [ ] 4 NPSP engine-only violations from describe checks aer does not
-      resolve (`UTIL_Describe.getObjectDescribe(SObjectType)` caches by
-      `SObjectType`), 1 from "preceded by" by source position
+- [x] 4 NPSP engine-only violations from describe checks aer does not
+      resolve: aer tracks describe values in maps keyed by `SObjectType`;
+      the 4 came from the 64-context limit on `UTIL_Describe` (now 256, with
+      undecided field values left out of callee contexts) and now match
+- [ ] "Preceded by" and call stacks across branches: 3 NPSP engine-only
+      violations (see section 3)
 
 ## 7. Parity runs
 

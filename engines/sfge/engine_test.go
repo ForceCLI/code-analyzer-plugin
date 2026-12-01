@@ -90,7 +90,7 @@ func TestRunRules_recorded_upstream_workspaces_match_goldfiles(t *testing.T) {
 // the sample workspaces under testdata/samples and compares the violations
 // with testdata/expected/<sample>.json, which SFGE_RECORD=1 rewrites.
 // samples are the sample workspaces under testdata/samples.
-var samples = []string{"argtypes", "dbquery", "dml", "fls", "loops", "nullcheck", "overloads", "regressions", "sharing", "types", "upstream_npe", "upstream_nullcheck", "values", "properties", "receivers", "statics", "vfpages", "fieldvalues", "collections", "methodvalues", "testedboolean", "argvalues", "ternarycondition", "soqlwhere", "thisvalue", "mapgetrecords", "whileloops", "listcontains", "indexargs", "propertychains", "querystrings", "customsettings", "interfaces", "describechecks"}
+var samples = []string{"argtypes", "dbquery", "dml", "fls", "loops", "nullcheck", "overloads", "regressions", "sharing", "types", "upstream_npe", "upstream_nullcheck", "values", "properties", "receivers", "statics", "vfpages", "fieldvalues", "collections", "methodvalues", "testedboolean", "argvalues", "ternarycondition", "soqlwhere", "thisvalue", "mapgetrecords", "whileloops", "listcontains", "indexargs", "propertychains", "querystrings", "customsettings", "interfaces", "describechecks", "stringtests", "unknownrecordtypes", "describenames", "recordfields", "loopvalues", "objectfields", "deserialize", "trycatch", "exceptionargs"}
 
 func TestRunRules_recorded_samples_match_expected_violations(t *testing.T) {
 	for _, sample := range samples {

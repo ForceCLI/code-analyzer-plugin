@@ -13,7 +13,8 @@
 # entities of bind variables with boundIn, bindsVariable and nullChecked; and
 # the value analysis: contexts (rootContext, constructedContext, contextOf,
 # and ContextCall entities with callFrom, callOf and callTo), unreachableIn,
-# endsInThrow, nullDereference, operator, nullBind and knownBind.
+# endsInThrow, nullDereference, operator, nullBind, knownBind, fieldBind and
+# the ParameterFieldBind entities with bindContext, bindOf and parameterName.
 #
 # The engine appends sf_target_file(File) for each targeted file.
 #
@@ -286,9 +287,12 @@ out_schema_preceded(E, Sink, Y) :- live_event(E, X, L1, _, Y), live_event(E, X, 
 out_schema_preceded(E, Sink, Y) :- live_event(E, X, L, C1, Y), live_event(E, X, L, C2, Sink), C1 < C2, Y != Sink.
 
 # A method that reaches the sink is called from two places on paths from the
-# entry point.
+# entry point.  As in SFGE, which counts a repeated call only when the sink
+# ran while the method was on the call stack, the sink must be able to run
+# in a context of one of the calls (ctx_schema), though not of every one.
 schema_call_site(E, Sink, C, S) :- ctx_reach(E, X), ctx_call(X, S, X2), !thrown(E, X, S), contextOf(X2, C), reaches_schema(C, Sink).
-out_schema_call_stack(E, Sink, C, S) :- schema_call_site(E, Sink, C, S), schema_call_site(E, Sink, C, S2), S != S2.
+schema_runs_under(E, Sink, C) :- ctx_reach(E, X), ctx_call(X, S, X2), !thrown(E, X, S), contextOf(X2, C), ctx_schema(X2, Sink).
+out_schema_call_stack(E, Sink, C, S) :- schema_call_site(E, Sink, C, S), schema_call_site(E, Sink, C, S2), S != S2, schema_runs_under(E, Sink, C).
 
 # SFGE counts each time a call runs on a path, so a call in a method that
 # runs twice on paths from the entry point, because two calls invoke it or
@@ -297,7 +301,7 @@ schema_reaching(M) :- reaches_schema(M, _).
 called_from(E, M, S) :- schema_reaching(M), contextOf(X2, M), ctx_call(X, S, X2), ctx_reach(E, X).
 runs_twice(E, M) :- called_from(E, M, S1), called_from(E, M, S2), S1 != S2.
 runs_twice(E, M) :- runs_twice(E, N), site_callee(_, N, M), schema_reaching(M).
-out_schema_call_repeat(E, Sink, C, S) :- schema_call_site(E, Sink, C, S), occursIn(S, N), runs_twice(E, N).
+out_schema_call_repeat(E, Sink, C, S) :- schema_call_site(E, Sink, C, S), occursIn(S, N), runs_twice(E, N), schema_runs_under(E, Sink, C).
 
 # ApexFlsViolation.  As in SFGE, a describe check (isAccessible,
 # isCreateable, ...) sanitizes an operation when a condition on the path
@@ -417,6 +421,13 @@ out_null_check(E, B, V) :- live_op(E, Q), query_bind(Q, B), null_field_bind(B), 
 # runs: a field of a record created with that field set to null, or a value
 # in the then branch of a check that it is null.
 out_null_check(E, B, V) :- live_in(E, X, Q), query_bind(Q, B), nullBind(X, B), bindsVariable(B, V), !nullChecked(B, V).
+# A bind whose value the value analysis finds was read from a field of a
+# record a query returned (n after Account x = [SELECT ...]; String n =
+# x.Name;), or from a field of a parameter whose value is open (n after
+# String n = acc.Name;): SFGE does not know the value either.
+out_null_check(E, B, V) :- live_in(E, X, Q), query_bind(Q, B), fieldBind(X, B), bindsVariable(B, V), !nullChecked(B, V).
+out_null_check(E, B, V) :- live_in(E, X, Q), query_bind(Q, B), bindOf(P, B), bindContext(P, X), parameterName(P, N), contextOf(X, M),
+    open_value(E, M, N), bindsVariable(B, V), !nullChecked(B, V).
 
 # ApexNullPointerException: a call on a local variable or parameter, an
 # arithmetic operand, or an Integer.valueOf-style argument whose value is
