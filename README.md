@@ -151,7 +151,7 @@ go work edit -replace github.com/microsoft/typescript-go=../TypeScript/tsc
 
 The SFGE tests that run a real aer use `SFGE_AER_COMMAND` or `aer` on the path, and are skipped when that aer lacks the facts the rules read.
 
-Releases are published by the GitHub Actions workflow in `.github/workflows/publish.yml` when a `v*` tag is pushed. It builds the executable for Linux, macOS and Windows on amd64 and arm64 and publishes them with `force --sf plugins publish` to `ghcr.io/forcecli/sf-plugins/code-analyzer`.
+Releases are published by the GitHub Actions workflow in `.github/workflows/publish.yml` when a `v*` tag is pushed. It downloads the aer release that `AER_VERSION` names from [octoberswimmer/aer-dist](https://github.com/octoberswimmer/aer-dist), checks it against the SHA-256 checksum in `AER_SHA256`, and puts it on the path, because the tests that run the plugin with the default configuration need aer for the sfge engine. It runs the tests, then builds the executable for Linux, macOS and Windows on amd64 and arm64 and publishes them with `force --sf plugins publish` to `ghcr.io/forcecli/sf-plugins/code-analyzer`.
 
 ## License
 

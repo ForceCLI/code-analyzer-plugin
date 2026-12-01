@@ -14,6 +14,10 @@ permissions:
 env:
   PLUGIN: code-analyzer
   REFERENCE: ghcr.io/forcecli/sf-plugins/code-analyzer
+  # The aer release the sfge engine's tests run, and the SHA-256 checksum of
+  # its linux amd64 archive. Update both together.
+  AER_VERSION: v1.7.11
+  AER_SHA256: 32fe6b1e7a33820d7b01986fa3724515b4fc681af14af2d315731be2d0ee0efc
 
 jobs:
   publish:
@@ -23,6 +27,21 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
+      # The sfge engine runs aer deduce, and the tests that run the plugin
+      # with the default configuration fail when aer is not on the path.
+      - name: Install aer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          archive="aer_linux_amd64_${AER_VERSION}.zip"
+          dir="$RUNNER_TEMP/aer"
+          mkdir -p "$dir"
+          gh release download "$AER_VERSION" --repo octoberswimmer/aer-dist \
+            --pattern "$archive" --dir "$dir"
+          echo "$AER_SHA256  $dir/$archive" | sha256sum --check -
+          unzip -q "$dir/$archive" aer -d "$dir/bin"
+          echo "$dir/bin" >> "$GITHUB_PATH"
+          "$dir/bin/aer" --version
       - name: Test
         run: go test ./...
       - name: Build
