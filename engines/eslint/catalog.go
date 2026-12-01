@@ -17,14 +17,15 @@ import (
 //go:embed catalog.json
 var catalogJSON []byte
 
-// RuleInfo is what the catalog records about a rule that the base
-// configurations of the engine name.
+// RuleInfo is what the catalog records about a rule of ESLint or of a
+// plugin of the base configurations.
 type RuleInfo struct {
 	Name string `json:"name"`
 	// RuleSet is the upstream rule-mappings file that maps the rule:
 	// eslint-base, lwc, react, react-jsx-a11y, slds-css, slds-html or
-	// typescript-eslint.  Empty for rules the base configurations name but
-	// upstream never describes, such as deprecated rules.
+	// typescript-eslint.  Empty for rules that upstream describes only when
+	// a user's configuration file turns them on, and for deprecated rules,
+	// which it never describes.
 	RuleSet string `json:"ruleSet"`
 	// Languages are the languages of the files the rule analyzes:
 	// javascript (which covers JSX and TypeScript), or css, html or both.

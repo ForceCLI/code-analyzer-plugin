@@ -130,8 +130,6 @@ func TestValidate_schema_constructs(t *testing.T) {
 func TestCompile_rejects_keywords_it_does_not_implement(t *testing.T) {
 	for _, schema := range []string{
 		`{"type": "string", "format": "email"}`,
-		`{"dependencies": {"a": ["b"]}}`,
-		`{"type": "array", "contains": {"type": "string"}}`,
 		`{"anyOf": [{"multipleOf": 2}]}`,
 		`{"minimum": {"$data": "1/a"}}`,
 	} {

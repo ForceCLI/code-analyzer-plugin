@@ -206,16 +206,14 @@ or `undefined` are rejected too.
 `config_array.go` ports the lookup above (`configArray.configFor`, which
 `calculateRulesForFile` and the files to scan use) over ESLint's default
 elements, the base elements and the user's objects. Patterns are matched
-with `rules/minimatch` with `dot: true`. The rule check knows the rules of
-the catalog and the 86 deprecated core rules that the catalog does not
-describe (`core_rules.go`, with `conf/replacements.json`); a rule that is
-on and belongs to a base plugin but is not in the catalog is rejected,
-since the port neither knows whether upstream's plugin has it nor has its
-metadata, and so are options for a deprecated core rule outside the
-catalog, whose schema the port does not have. Every rule of the catalog
-has a Go implementation, so the rules the user's file turns on are
-described, as upstream describes them (not the deprecated ones), and run
-when selected. The user's options
+with `rules/minimatch` with `dot: true`. The rule check looks rules up in
+the catalog, which has every rule of ESLint and of the plugins of the base
+configuration, so a rule it lacks does not exist and gives ESLint's "Could
+not find" error, and the removed core rules of `conf/replacements.json`
+(`core_rules.go`) give ESLint's "was removed and replaced by" error. The
+rules the user's file turns on are described as upstream describes them
+(not the deprecated ones), and run when selected if they are ported; the
+rules not yet ported (`notYetPorted`) are reported with `RulesNotPorted`. The user's options
 are validated for every rule that is on, as the base configuration's are
 for the rules that run; settings are merged into the base settings, the
 user's globals are added to the base globals, and the linter options
@@ -824,17 +822,18 @@ options of `lib/shared/ajv.js` (`useDefaults`, `verbose`, `missingRefs:
   `engines/regex/jsregex`, string lengths count code points (ajv's
   `ucs2length`) and data is printed with `JSON.stringify`'s key order and
   escapes (`ajv.Stringify`).
-- The keywords are those of the catalog's 557 schemas: `type` (and type
+- The keywords are those of the catalog's 808 schemas: `type` (and type
   lists), `enum`, `const`, `properties`, `additionalProperties`,
   `patternProperties`, `required`, `propertyNames`, `items` (schema and
   list), `additionalItems`, `minItems`, `maxItems`, `uniqueItems`,
   `minLength`, `maxLength`, `pattern`, `minimum`, `maximum`,
   `exclusiveMinimum`, `exclusiveMaximum`, `minProperties`,
-  `maxProperties`, `anyOf`, `oneOf`, `allOf`, `not`, `if`/`then`/`else`,
-  `$ref` to JSON pointers in the root (`#/definitions/`, `#/$defs/`,
-  `#/items/0/$defs/`) and boolean schemas. `Compile` rejects `format`,
-  `dependencies`, `contains`, `multipleOf` and `$data`, which ajv
-  implements and no schema uses.
+  `maxProperties`, `dependencies` (lists of properties and schemas; the
+  schema of `import/order`), `contains` (the schema of `jest/no-hooks`),
+  `anyOf`, `oneOf`, `allOf`, `not`, `if`/`then`/`else`, `$ref` to JSON
+  pointers in the root (`#/definitions/`, `#/$defs/`, `#/items/0/$defs/`)
+  and boolean schemas. `Compile` rejects `format`, `multipleOf` and
+  `$data`, which ajv implements and no schema uses.
 
 No JSON Schema library is used: ESLint's messages are ajv 6's messages,
 error order and `data` values, which a library for another validator does
@@ -844,8 +843,8 @@ not give.
 
 - [x] The 17 rules of the catalog that upstream does not describe
       (deprecated, or turned off by every configuration; a user
-      configuration file can turn them on) are ported, so all 557 rules of
-      the catalog are: the 7 deprecated core rules in `rules/js`, the 4
+      configuration file can turn them on) are ported, so all 557 rules the
+      catalog had then are: the 7 deprecated core rules in `rules/js`, the 4
       LWC plugin rules in `rules/lwc` and `rules/lwcplatform`,
       `import/no-unresolved` and `jest/no-deprecated-functions` in
       `rules/importplugin` and `rules/jest`, and the 2 jsx-a11y and 2
@@ -864,10 +863,14 @@ not give.
       `function f(a = 0) { 'use strict' }`, which espree accepts with
       ecmaVersion 6; with ecmaVersion 3, skyfire sets
       `ExpressionStatement.directive`, which espree leaves out
-- [ ] `ruletest` turns off reports of unused disable directives, which
-      ESLint's `Linter` gives by default, and has no rules of other
-      plugins, so 10 recorded cases of `capitalized-comments` and
-      `no-inline-comments` are skipped
+- [x] `ruletest` turned off reports of unused disable directives, which
+      ESLint's `Linter` gives by default, so 10 recorded cases of
+      `capitalized-comments` and `no-inline-comments` were skipped. It now
+      reports them for the core rules, whose cases
+      `generate/extract-rule-cases.js` records with ESLint's default
+      (`warn`), and not for the rules of plugins, whose extractors turn
+      them off; a directive comment in a case can name every core rule of
+      the catalog, ported or not. All 10 cases pass
 - [x] Rule option schemas are validated as ESLint validates them with
       ajv, for the base configuration and for /* eslint */ comments, whose
       invalid options are reported at the comment with ESLint's message
@@ -882,9 +885,13 @@ not give.
       ...`" line after the first warning of the process. The lines equal
       sf's except for the process ID; sf prints them while it lints, so
       they appear at another place among the progress lines
-- [ ] A directive comment that names a rule of a loaded plugin that is not
-      in the catalog gives a "Definition for rule ... was not found"
-      debug message that upstream does not give. A directive comment that
+- [x] A directive comment that names a rule of a loaded plugin that is not
+      in the catalog gave a "Definition for rule ... was not found"
+      debug message that upstream does not give. The catalog now has every
+      rule of ESLint 9.39.5 and of the plugins of the base configuration
+      (808 rules; `generate/extract-catalog.js`), and a rule without a Go
+      implementation is defined and does not run, so such a directive
+      gives no message, as in ESLint. A directive comment that
       names a rule of the catalog whose plugin no configuration element of
       the file has (`import/no-unresolved` in a `.jsx` file, which the LWC
       elements do not apply to) gives that message as upstream does: the
@@ -909,6 +916,19 @@ not give.
       rules report the same violations on sfdx-core, source-deploy-retrieve
       and sfdx-git-delta as with `esnext`, and `jsxFragmentFactory` makes a
       fragment a reference to its first name
+- [ ] The 251 rules of the catalog that the base configurations do not
+      name and that are not ported (`notYetPorted` in
+      `not_yet_ported_test.go`): 102 deprecated rules (86 core, 9
+      typescript-eslint, 2 react, 2 jsx-a11y, 1 import, 1 react-hooks, 1
+      SLDS), which upstream never describes, so their violations reach
+      only the debug log; and 149 others (52 jest, 40 import, 26
+      react-hooks, 13 lwc, 9 @eslint/css, 4 jsx-a11y, 3 lightning, 2 SLDS),
+      which upstream describes and runs when a user's configuration file
+      turns them on. A user's configuration file that turns them on is
+      applied, and they are described as sf describes them (checked for
+      jest/prefer-to-be, import/no-cycle, @lwc/lwc/no-async-await,
+      @salesforce/lightning/no-moment and react-hooks/purity) and reported
+      with `RulesNotPorted`
 
 ## The Rule Catalog
 
@@ -929,10 +949,15 @@ It holds:
   `@lwc/eslint-plugin-lwc-platform` `recommended`, typescript-eslint `all`,
   the SLDS CSS and HTML configurations, eslint-plugin-react `all` and
   `jsx-runtime`, the two react-hooks rules and jsx-a11y `strict`;
-- `rules`: the 557 rules those configurations name. 540 of them are in
-  upstream's rule mappings and are the rules upstream describes; the other
-  17 are deprecated or turned off by every configuration. All 557 are
-  ported (`TestCatalog_rules_all_have_a_go_implementation`). Each rule has
+- `rules`: the 557 rules those configurations name, and the 251 other
+  rules of ESLint and of the plugins they load (the plugins of the LWC,
+  typescript-eslint, SLDS, React, React hooks and jsx-a11y elements,
+  `@eslint/css` among them), which a user's configuration file or a
+  directive comment can turn on. 540 are in upstream's rule mappings and
+  are the rules upstream describes by default; the others are deprecated,
+  turned off by every configuration, or not named by any. The rules
+  without a Go implementation are those of `notYetPorted`
+  (`TestCatalog_rules_all_have_a_go_implementation_except_those_not_yet_ported`). Each rule has
   its rule mapping (severity, tags, mapping file), `meta.type`,
   `meta.docs.description` and `url`, `deprecated`, `fixable`,
   `hasSuggestions`, `docs.requiresTypeChecking`, `messages`, `schema`,
@@ -1109,17 +1134,17 @@ Rule option validation (see Rule Option Validation), with the results of
 the installed ajv and ESLint recorded by
 `linter/generate/record-rule-option-validation.js`:
 
-- `linter/ajv`: 4915 option lists for the schemas of the 557 rules of the
-  catalog (3264 rejected), generated from each schema (its types, enums,
+- `linter/ajv`: 7256 option lists for the schemas of the 808 rules of the
+  catalog (4741 rejected), generated from each schema (its types, enums,
   properties, items and limits, one-change variants of the accepted
   lists, and lists written by hand for 23 rules with large schemas),
   compared with ajv's errors (keyword, message, params, data) and the
-  lists after validation with ajv's defaults; 143 cases of the schema
+  lists after validation with ajv's defaults; 153 cases of the schema
   constructs (`testdata/construct_cases.json`), one test per construct.
-- `testdata/inline_rule_option_cases.json`: 2017 /* eslint */ comments
+- `testdata/inline_rule_option_cases.json`: 2935 /* eslint */ comments
   linted by the installed ESLint with the catalog's schemas and default
   options, compared with the port's messages, locations and the options
-  the rule receives (1261 comments are rejected).
+  the rule receives (1784 comments are rejected).
 - ESLint's linter tests of invalid inline configurations and invalid
   schemas (`linter/rule_options_test.go`), the validity of the base
   configuration's options, and a run of the engine with an invalid inline

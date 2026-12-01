@@ -4,6 +4,7 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
+	"strings"
 	"testing"
 )
 
@@ -196,19 +197,28 @@ func TestConfigArray_does_not_validate_what_does_not_apply(t *testing.T) {
 	}
 }
 
-func TestConfigArray_reports_what_the_port_cannot_check(t *testing.T) {
+func TestConfigArray_checks_rules_outside_the_base_configurations_like_ESLint(t *testing.T) {
 	for _, c := range []struct {
 		name, source, want string
 	}{
-		{"a plugin rule the catalog does not describe", "module.exports = [{ rules: { 'jest/prefer-to-be': 'error' } }];", "the rule 'jest/prefer-to-be', which the port has no description of"},
-		{"options of a deprecated core rule", "module.exports = [{ rules: { semi: ['error', 'never'] } }];", "options for the deprecated rule 'semi'"},
+		{"a plugin rule the base configurations do not name", "module.exports = [{ rules: { 'jest/prefer-to-be': 'error' } }];", ""},
+		{"valid options of a deprecated core rule", "module.exports = [{ rules: { semi: ['error', 'never'] } }];", ""},
+		{"invalid options of a deprecated core rule", "module.exports = [{ rules: { semi: ['error', 'sometimes'] } }];",
+			"Error: Key \"rules\": Key \"semi\":\n\tValue \"sometimes\" should be equal to one of the allowed values."},
+		{"a rule a bundled plugin does not have", "module.exports = [{ rules: { 'jest/no-such-rule': 'error' } }];",
+			`TypeError: Key "rules": Key "jest/no-such-rule": Could not find "no-such-rule" in plugin "jest".`},
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			user, dir := userConfigFrom(t, "eslint.config.cjs", c.source)
-			a := newConfigArray(dir, createBaseConfigArray(DefaultConfig()), user)
+			engine := NewEngine(DefaultConfig())
+			a := engine.newConfigArray(dir, createBaseConfigArray(DefaultConfig()), user)
 			_, _, err := a.configFor(filepath.Join(dir, "a.js"))
-			if _, ok := err.(*unsupportedConfigError); !ok || err.Error() != c.want {
-				t.Errorf("err = %v (%T), want %s", err, err, c.want)
+			got := ""
+			if err != nil {
+				got = err.Error()
+			}
+			if !strings.HasPrefix(got, c.want) || (c.want == "") != (got == "") {
+				t.Errorf("err = %q (%T), want %q", got, err, c.want)
 			}
 		})
 	}

@@ -93,6 +93,17 @@ func Load(t *testing.T, path string) File {
 	return f
 }
 
+// unusedDisableDirectives is the reportUnusedDisableDirectives setting the
+// cases of a rule were recorded with: ESLint's default, "warn", for the
+// core rules (generate/extract-rule-cases.js), and "off" for the rules of
+// plugins, whose extractors set it.
+func unusedDisableDirectives(ruleName string) string {
+	if strings.Contains(ruleName, "/") {
+		return "off"
+	}
+	return "warn"
+}
+
 // Verify runs a case through the linter with the rule and returns its
 // messages in the form of the recorded ones.
 func Verify(t *testing.T, ruleName string, c Case) ([]Message, error) {
@@ -122,15 +133,16 @@ func Verify(t *testing.T, ruleName string, c Case) ([]Message, error) {
 			Parser:        estree.Options{JSX: c.JSX, SourceType: sourceType, GlobalReturn: c.GlobalReturn && sourceType != "module", Flavor: estree.FlavorESTree},
 			ParserOptions: map[string]any{"ecmaFeatures": map[string]any{"jsx": c.JSX, "globalReturn": c.GlobalReturn, "impliedStrict": c.ImpliedStrict}},
 		},
-		ReportUnusedDisableDirectives: "off",
+		ReportUnusedDisableDirectives: unusedDisableDirectives(ruleName),
 		RuleDefinition: func(id string) *linter.Rule {
 			if id == ruleName {
 				return rule
 			}
 			// ESLint's Linter has every core rule, which directive
-			// comments in a case can turn on.
+			// comments in a case can turn on; a rule the port has not
+			// ported is defined and does not run.
 			if !strings.Contains(id, "/") {
-				if core, ok := eslint.LinterRule(id); ok && core.Create != nil {
+				if core, ok := eslint.LinterRule(id); ok {
 					return core
 				}
 			}

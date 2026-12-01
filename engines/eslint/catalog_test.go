@@ -53,7 +53,7 @@ func TestCatalog_counts_rules_by_rule_set(t *testing.T) {
 		// Rules the base configurations name that upstream never
 		// describes: deprecated rules and rules every configuration turns
 		// off.
-		"": 17,
+		"": 268,
 	}
 	for ruleSet, n := range want {
 		if counts[ruleSet] != n {
@@ -62,15 +62,21 @@ func TestCatalog_counts_rules_by_rule_set(t *testing.T) {
 	}
 }
 
-func TestCatalog_rules_all_have_a_go_implementation(t *testing.T) {
-	var unported []string
+func TestCatalog_rules_all_have_a_go_implementation_except_those_not_yet_ported(t *testing.T) {
+	var unported, ported []string
 	for _, info := range Catalog() {
-		if !isPorted(info.Name) {
+		switch {
+		case !isPorted(info.Name) && !notYetPorted[info.Name]:
 			unported = append(unported, info.Name)
+		case isPorted(info.Name) && notYetPorted[info.Name]:
+			ported = append(ported, info.Name)
 		}
 	}
 	if len(unported) > 0 {
 		t.Errorf("rules without a Go implementation: %v", unported)
+	}
+	if len(ported) > 0 {
+		t.Errorf("ported rules still listed in notYetPorted: %v", ported)
 	}
 }
 

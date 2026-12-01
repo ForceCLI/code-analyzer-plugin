@@ -1685,6 +1685,562 @@
 		"result": "{\"a\":1,\"b\":2}"
 	},
 	{
+		"name": "contains",
+		"schema": {
+			"type": "array",
+			"contains": {
+				"type": "string",
+				"minLength": 2
+			}
+		},
+		"data": [
+			1,
+			"ab"
+		],
+		"valid": true,
+		"errors": [],
+		"result": "[1,\"ab\"]"
+	},
+	{
+		"name": "contains",
+		"schema": {
+			"type": "array",
+			"contains": {
+				"type": "string",
+				"minLength": 2
+			}
+		},
+		"data": [
+			1,
+			"a"
+		],
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "contains",
+				"message": "should contain a valid item",
+				"params": {},
+				"data": "[1,\"a\"]"
+			}
+		],
+		"result": "[1,\"a\"]"
+	},
+	{
+		"name": "contains",
+		"schema": {
+			"type": "array",
+			"contains": {
+				"type": "string",
+				"minLength": 2
+			}
+		},
+		"data": [],
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "contains",
+				"message": "should contain a valid item",
+				"params": {},
+				"data": "[]"
+			}
+		],
+		"result": "[]"
+	},
+	{
+		"name": "contains with an empty schema",
+		"schema": {
+			"type": "array",
+			"contains": {}
+		},
+		"data": [
+			1
+		],
+		"valid": true,
+		"errors": [],
+		"result": "[1]"
+	},
+	{
+		"name": "contains with an empty schema",
+		"schema": {
+			"type": "array",
+			"contains": {}
+		},
+		"data": [],
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "contains",
+				"message": "should contain a valid item",
+				"params": {},
+				"data": "[]"
+			}
+		],
+		"result": "[]"
+	},
+	{
+		"name": "contains in a composite rule",
+		"schema": {
+			"anyOf": [
+				{
+					"type": "array",
+					"contains": {
+						"type": "string"
+					}
+				},
+				{
+					"type": "number"
+				}
+			]
+		},
+		"data": [
+			1,
+			2
+		],
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "type",
+				"message": "should be string",
+				"params": {
+					"type": "string"
+				},
+				"data": "1"
+			},
+			{
+				"keyword": "type",
+				"message": "should be string",
+				"params": {
+					"type": "string"
+				},
+				"data": "2"
+			},
+			{
+				"keyword": "contains",
+				"message": "should contain a valid item",
+				"params": {},
+				"data": "[1,2]"
+			},
+			{
+				"keyword": "type",
+				"message": "should be number",
+				"params": {
+					"type": "number"
+				},
+				"data": "[1,2]"
+			},
+			{
+				"keyword": "anyOf",
+				"message": "should match some schema in anyOf",
+				"params": {},
+				"data": "[1,2]"
+			}
+		],
+		"result": "[1,2]"
+	},
+	{
+		"name": "contains in a composite rule",
+		"schema": {
+			"anyOf": [
+				{
+					"type": "array",
+					"contains": {
+						"type": "string"
+					}
+				},
+				{
+					"type": "number"
+				}
+			]
+		},
+		"data": [
+			"a"
+		],
+		"valid": true,
+		"errors": [],
+		"result": "[\"a\"]"
+	},
+	{
+		"name": "dependencies on properties",
+		"schema": {
+			"type": "object",
+			"dependencies": {
+				"a": [
+					"b"
+				],
+				"c": [
+					"d",
+					"e-f"
+				],
+				"g": []
+			}
+		},
+		"data": {
+			"a": 1,
+			"b": 2
+		},
+		"valid": true,
+		"errors": [],
+		"result": "{\"a\":1,\"b\":2}"
+	},
+	{
+		"name": "dependencies on properties",
+		"schema": {
+			"type": "object",
+			"dependencies": {
+				"a": [
+					"b"
+				],
+				"c": [
+					"d",
+					"e-f"
+				],
+				"g": []
+			}
+		},
+		"data": {
+			"a": 1
+		},
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "dependencies",
+				"message": "should have property b when property a is present",
+				"params": {
+					"property": "a",
+					"missingProperty": ".b",
+					"depsCount": 1,
+					"deps": "b"
+				},
+				"data": "{\"a\":1}"
+			}
+		],
+		"result": "{\"a\":1}"
+	},
+	{
+		"name": "dependencies on properties",
+		"schema": {
+			"type": "object",
+			"dependencies": {
+				"a": [
+					"b"
+				],
+				"c": [
+					"d",
+					"e-f"
+				],
+				"g": []
+			}
+		},
+		"data": {
+			"c": 1,
+			"d": 2
+		},
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "dependencies",
+				"message": "should have properties d, e-f when property c is present",
+				"params": {
+					"property": "c",
+					"missingProperty": "['e-f']",
+					"depsCount": 2,
+					"deps": "d, e-f"
+				},
+				"data": "{\"c\":1,\"d\":2}"
+			}
+		],
+		"result": "{\"c\":1,\"d\":2}"
+	},
+	{
+		"name": "dependencies on properties",
+		"schema": {
+			"type": "object",
+			"dependencies": {
+				"a": [
+					"b"
+				],
+				"c": [
+					"d",
+					"e-f"
+				],
+				"g": []
+			}
+		},
+		"data": {
+			"g": 1
+		},
+		"valid": true,
+		"errors": [],
+		"result": "{\"g\":1}"
+	},
+	{
+		"name": "dependencies on properties",
+		"schema": {
+			"type": "object",
+			"dependencies": {
+				"a": [
+					"b"
+				],
+				"c": [
+					"d",
+					"e-f"
+				],
+				"g": []
+			}
+		},
+		"data": {},
+		"valid": true,
+		"errors": [],
+		"result": "{}"
+	},
+	{
+		"name": "dependencies on a schema",
+		"schema": {
+			"type": "object",
+			"dependencies": {
+				"a": {
+					"required": [
+						"b"
+					]
+				},
+				"c": {
+					"properties": {
+						"d": {
+							"type": "string"
+						}
+					}
+				}
+			}
+		},
+		"data": {
+			"a": 1,
+			"b": 1
+		},
+		"valid": true,
+		"errors": [],
+		"result": "{\"a\":1,\"b\":1}"
+	},
+	{
+		"name": "dependencies on a schema",
+		"schema": {
+			"type": "object",
+			"dependencies": {
+				"a": {
+					"required": [
+						"b"
+					]
+				},
+				"c": {
+					"properties": {
+						"d": {
+							"type": "string"
+						}
+					}
+				}
+			}
+		},
+		"data": {
+			"a": 1
+		},
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "required",
+				"message": "should have required property '.b'",
+				"params": {
+					"missingProperty": ".b"
+				},
+				"data": "{\"a\":1}"
+			}
+		],
+		"result": "{\"a\":1}"
+	},
+	{
+		"name": "dependencies on a schema",
+		"schema": {
+			"type": "object",
+			"dependencies": {
+				"a": {
+					"required": [
+						"b"
+					]
+				},
+				"c": {
+					"properties": {
+						"d": {
+							"type": "string"
+						}
+					}
+				}
+			}
+		},
+		"data": {
+			"c": 1,
+			"d": 2
+		},
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "type",
+				"message": "should be string",
+				"params": {
+					"type": "string"
+				},
+				"data": "2"
+			}
+		],
+		"result": "{\"c\":1,\"d\":2}"
+	},
+	{
+		"name": "dependencies on a schema",
+		"schema": {
+			"type": "object",
+			"dependencies": {
+				"a": {
+					"required": [
+						"b"
+					]
+				},
+				"c": {
+					"properties": {
+						"d": {
+							"type": "string"
+						}
+					}
+				}
+			}
+		},
+		"data": {
+			"c": 1,
+			"d": "x"
+		},
+		"valid": true,
+		"errors": [],
+		"result": "{\"c\":1,\"d\":\"x\"}"
+	},
+	{
+		"name": "dependencies of both kinds",
+		"schema": {
+			"type": "object",
+			"dependencies": {
+				"s": {
+					"properties": {
+						"x": {
+							"type": "number"
+						}
+					}
+				},
+				"a": [
+					"b"
+				]
+			}
+		},
+		"data": {
+			"s": 1,
+			"x": "y",
+			"a": 1
+		},
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "dependencies",
+				"message": "should have property b when property a is present",
+				"params": {
+					"property": "a",
+					"missingProperty": ".b",
+					"depsCount": 1,
+					"deps": "b"
+				},
+				"data": "{\"s\":1,\"x\":\"y\",\"a\":1}"
+			}
+		],
+		"result": "{\"s\":1,\"x\":\"y\",\"a\":1}"
+	},
+	{
+		"name": "dependencies of both kinds",
+		"schema": {
+			"type": "object",
+			"dependencies": {
+				"s": {
+					"properties": {
+						"x": {
+							"type": "number"
+						}
+					}
+				},
+				"a": [
+					"b"
+				]
+			}
+		},
+		"data": {
+			"s": 1,
+			"x": "y"
+		},
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "type",
+				"message": "should be number",
+				"params": {
+					"type": "number"
+				},
+				"data": "\"y\""
+			}
+		],
+		"result": "{\"s\":1,\"x\":\"y\"}"
+	},
+	{
+		"name": "dependencies in a composite rule",
+		"schema": {
+			"anyOf": [
+				{
+					"type": "object",
+					"dependencies": {
+						"a": [
+							"b"
+						]
+					}
+				},
+				{
+					"type": "string"
+				}
+			]
+		},
+		"data": {
+			"a": 1
+		},
+		"valid": false,
+		"errors": [
+			{
+				"keyword": "dependencies",
+				"message": "should have property b when property a is present",
+				"params": {
+					"property": "a",
+					"missingProperty": ".b",
+					"depsCount": 1,
+					"deps": "b"
+				},
+				"data": "{\"a\":1}"
+			},
+			{
+				"keyword": "type",
+				"message": "should be string",
+				"params": {
+					"type": "string"
+				},
+				"data": "{\"a\":1}"
+			},
+			{
+				"keyword": "anyOf",
+				"message": "should match some schema in anyOf",
+				"params": {},
+				"data": "{\"a\":1}"
+			}
+		],
+		"result": "{\"a\":1}"
+	},
+	{
 		"name": "anyOf",
 		"schema": {
 			"anyOf": [

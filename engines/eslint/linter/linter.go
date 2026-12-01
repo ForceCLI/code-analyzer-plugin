@@ -500,6 +500,11 @@ func (l *Linter) runRules(sc *SourceCode, configuredRules []ConfiguredRule, rule
 			report.addError(lintingProblem{ruleID: ruleID})
 			continue
 		}
+		if rule.Create == nil {
+			// A rule of the catalog that the port has not ported is
+			// defined, so directives can name it, and does not run.
+			continue
+		}
 		ctx := &RuleContext{
 			ID:                ruleID,
 			Options:           configured.Options,

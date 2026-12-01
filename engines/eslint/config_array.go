@@ -436,31 +436,16 @@ func parseRuleID(id string) (string, string) {
 	return namespace, id[len(namespace)+1:]
 }
 
-// ruleExists reports whether the plugin of a namespace that the port knows
-// has a rule, and whether the port knows the answer: it knows the core
-// rules of ESLint 9.39.5 and the rules of the catalog.
-func ruleExists(namespace, name string) (exists bool, known bool) {
+// ruleExists reports whether the plugin of a namespace has a rule. The
+// catalog has every rule of ESLint 9.39.5 and of the plugins of the base
+// configuration.
+func ruleExists(namespace, name string) bool {
 	id := name
 	if namespace != "@" {
 		id = namespace + "/" + name
 	}
-	if _, ok := LookupRule(id); ok {
-		return true, true
-	}
-	if namespace == "@" {
-		return deprecatedCoreRulesNotInCatalog[name], true
-	}
-	if _, bundled := bundledNamespaces[namespace]; bundled {
-		return false, false
-	}
-	return false, true
-}
-
-// bundledNamespaces are the namespaces of the plugins of the base
-// configuration.
-var bundledNamespaces = map[string]bool{
-	"@lwc/lwc": true, "@lwc/lwc-platform": true, "@salesforce/lightning": true, "@salesforce-ux/slds": true,
-	"@typescript-eslint": true, "import": true, "jest": true, "jsx-a11y": true, "react": true, "react-hooks": true, "css": true,
+	_, ok := LookupRule(id)
+	return ok
 }
 
 // checkRuleExists ports the rule lookup of validateRulesConfig and the
@@ -471,27 +456,18 @@ func checkRuleExists(id string, entry ruleEntry, plugins map[string]bool) error 
 	if !plugins[namespace] {
 		return &configError{"TypeError", fmt.Sprintf(`%s: Could not find plugin "%s" in configuration.`, header, namespace)}
 	}
-	exists, known := ruleExists(namespace, name)
-	if !known {
-		return &unsupportedConfigError{fmt.Sprintf("the rule '%s', which the port has no description of", id)}
-	}
-	if !exists {
+	if !ruleExists(namespace, name) {
 		if replacement, ok := removedCoreRuleReplacements[name]; namespace == "@" && ok {
 			return &configError{"TypeError", fmt.Sprintf(`%s: Rule "%s" was removed and replaced by "%s".`, header, name, strings.Join(replacement, ","))}
 		}
 		message := fmt.Sprintf(`%s: Could not find "%s" in plugin "%s".`, header, name, namespace)
 		for _, other := range pluginOrder(plugins) {
-			if found, _ := ruleExists(other, name); found {
+			if ruleExists(other, name) {
 				message += fmt.Sprintf(` Did you mean "%s/%s"?`, other, name)
 				break
 			}
 		}
 		return &configError{"TypeError", message}
-	}
-	if _, ok := LookupRule(id); !ok && len(entry.Options) > 0 {
-		// A deprecated core rule that the catalog lacks: the port does
-		// not have its options schema.
-		return &unsupportedConfigError{fmt.Sprintf("options for the deprecated rule '%s'", id)}
 	}
 	return nil
 }

@@ -15,7 +15,9 @@
 //   - configs: the rule entries of the configurations that the engine's
 //     base-config.ts composes (eslint:all, the LWC recommended configs,
 //     typescript-eslint all, SLDS, React, React hooks, jsx-a11y strict);
-//   - rules: for every rule those configurations name, its metadata
+//   - rules: for every rule those configurations name, and every other
+//     rule of ESLint and of the plugins they load, which a user's flat
+//     configuration file or a directive comment can turn on, its metadata
 //     (description, url, type, fixable, suggestions, messages, schema,
 //     default options), the severity and tags of the engine's rule
 //     mappings, and what the rule needs from the parser and the analysis
@@ -164,6 +166,18 @@ for (const value of Object.values(configs)) {
 		for (const name of Object.keys(config.rules)) {
 			configuredRuleNames.add(name);
 		}
+	}
+}
+
+// catalogRuleNames are the configured rules and every other rule of ESLint
+// and of the plugins the configurations load.
+const catalogRuleNames = new Set(configuredRuleNames);
+for (const name of builtinRules.keys()) {
+	catalogRuleNames.add(name);
+}
+for (const [prefix, plugin] of Object.entries(plugins)) {
+	for (const name of Object.keys(plugin.rules || {})) {
+		catalogRuleNames.add(prefix + '/' + name);
 	}
 }
 
@@ -576,7 +590,7 @@ async function runCorpus() {
 // ---------------------------------------------------------------------
 
 // languagesOf returns the languages of the files a rule is configured for:
-// css and html for the SLDS rules, javascript (which covers JSX and
+// css and html for the SLDS and CSS rules, javascript (which covers JSX and
 // TypeScript) for the others.
 function languagesOf(ruleName) {
 	const languages = [];
@@ -586,7 +600,25 @@ function languagesOf(ruleName) {
 	if (configs.sldsHtml.some(c => ruleName in c.rules)) {
 		languages.push('html');
 	}
-	return languages.length > 0 ? languages : ['javascript'];
+	if (languages.length > 0) {
+		return languages;
+	}
+	// Rules no configuration of the engine names: the @eslint/css rules
+	// check CSS; an SLDS rule checks the files of the element of the
+	// plugin's own flat/recommended configuration that names it, and the
+	// slds1 rules, which none names, check CSS declarations.
+	if (ruleName.startsWith('css/')) {
+		return ['css'];
+	}
+	if (ruleName.startsWith('@salesforce-ux/slds/')) {
+		for (const element of slds.configs['flat/recommended']) {
+			if (ruleName in (element.rules || {})) {
+				languages.push(element.language === 'css/css' ? 'css' : 'html');
+			}
+		}
+		return languages.length > 0 ? languages : ['css'];
+	}
+	return ['javascript'];
 }
 
 function jsonSafe(value) {
@@ -596,7 +628,7 @@ function jsonSafe(value) {
 async function main() {
 	// Load every rule module before searching require.cache.
 	const definitions = {};
-	for (const name of [...configuredRuleNames].sort()) {
+	for (const name of [...catalogRuleNames].sort()) {
 		definitions[name] = ruleDefinition(name);
 	}
 	const staticResults = {};

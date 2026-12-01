@@ -313,6 +313,10 @@ func (v *Validator) runRule(keyword string, obj jsvalue.Object, data any, compos
 		return v.items(obj, data, composite, f)
 	case "uniqueItems":
 		return v.uniqueItems(obj, data, composite, f)
+	case "contains":
+		return v.contains(obj, data, composite, f)
+	case "dependencies":
+		return v.dependencies(obj, data, composite, f)
 	case "required":
 		return v.required(obj, data, composite, f)
 	case "propertyNames":
@@ -599,6 +603,94 @@ func (v *Validator) required(obj jsvalue.Object, data any, composite bool, f *fr
 			missing := getProperty(name)
 			f.fail(composite, v.newError("required", "should have required property '"+missing+"'",
 				jsvalue.Object{{Key: "missingProperty", Value: missing}}, data, schema, obj))
+			return false
+		}
+	}
+	return true
+}
+
+// contains is contains.jst: some item validates against the schema, or,
+// for a schema without rules, the array is not empty. The items' errors
+// are dropped when one validates.
+func (v *Validator) contains(obj jsvalue.Object, data any, composite bool, f *frame) bool {
+	schema, _ := obj.Get("contains")
+	items := data.(*array).items
+	nonEmpty := hasRules(schema)
+	errs := len(f.errors)
+	valid := len(items) > 0
+	if nonEmpty {
+		valid = false
+		for _, item := range items {
+			if v.validate(schema, item, true, f) {
+				valid = true
+				break
+			}
+		}
+	}
+	if !valid {
+		f.fail(composite, v.newError("contains", "should contain a valid item", jsvalue.Object{}, data, schema, obj))
+		return false
+	}
+	if nonEmpty {
+		f.reset(errs)
+	}
+	return true
+}
+
+// dependencies is dependencies.jst without allErrors: for each property
+// whose dependencies are a list of properties, in the schema's key order,
+// a present property whose first missing dependency fails the keyword;
+// then each dependency schema with rules is validated when its property
+// is present, and the first that fails ends the keyword.
+func (v *Validator) dependencies(obj jsvalue.Object, data any, composite bool, f *frame) bool {
+	schema, _ := obj.Get("dependencies")
+	deps, _ := schema.(jsvalue.Object)
+	o := objectOf(data)
+	keys := make([]string, 0, len(deps))
+	for _, e := range deps {
+		if e.Key != "__proto__" {
+			keys = append(keys, e.Key)
+		}
+	}
+	keys = jsvalue.OwnKeys(keys)
+	var schemaDeps []string
+	for _, property := range keys {
+		value, _ := deps.Get(property)
+		list, isList := value.([]any)
+		if !isList {
+			schemaDeps = append(schemaDeps, property)
+			continue
+		}
+		if len(list) == 0 || o.get(property) == jsvalue.Undefined {
+			continue
+		}
+		names := make([]string, len(list))
+		for i, item := range list {
+			names[i] = jsvalue.ToString(item)
+		}
+		for _, name := range names {
+			if o.get(name) != jsvalue.Undefined {
+				continue
+			}
+			message := "should have property " + names[0]
+			if len(names) > 1 {
+				message = "should have properties " + strings.Join(names, ", ")
+			}
+			f.fail(composite, v.newError("dependencies", message+" when property "+property+" is present", jsvalue.Object{
+				{Key: "property", Value: property},
+				{Key: "missingProperty", Value: getProperty(name)},
+				{Key: "depsCount", Value: float64(len(names))},
+				{Key: "deps", Value: strings.Join(names, ", ")},
+			}, data, schema, obj))
+			return false
+		}
+	}
+	for _, property := range schemaDeps {
+		sub, _ := deps.Get(property)
+		if !hasRules(sub) || o.get(property) == jsvalue.Undefined {
+			continue
+		}
+		if !v.validate(sub, data, composite, f) || f.returned {
 			return false
 		}
 	}

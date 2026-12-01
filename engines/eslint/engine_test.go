@@ -396,10 +396,9 @@ func TestDescribeRules_tags_fixable_rules_Fixable(t *testing.T) {
 func TestRunRules_warns_about_selected_rules_that_are_not_ported_and_emits_progress(t *testing.T) {
 	engine := createEngineFromPlugin(t, defaultConfigForTesting(t))
 	events := collectEvents(engine)
-	// Every rule of the catalog is ported. These two rules of plugins of
-	// the base configuration are not in the catalog, so the port has no
-	// Go implementation of them.
-	results, err := engine.RunRules(context.Background(), []string{"import/no-cycle", "jest/no-hooks"}, runOptions(t, newWorkspace(workspaceWithNoCustomConfig(t))))
+	// Two React Compiler rules of eslint-plugin-react-hooks, which are in
+	// the catalog without Go implementations (notYetPorted).
+	results, err := engine.RunRules(context.Background(), []string{"react-hooks/purity", "react-hooks/refs"}, runOptions(t, newWorkspace(workspaceWithNoCustomConfig(t))))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -466,6 +465,26 @@ func TestRunRules_reports_a_directive_comment_that_names_a_rule_of_a_plugin_the_
 		t.Errorf("violations %s", violationsJSON(results.Violations))
 	}
 	expectContainsViolations(t, results.Violations, want)
+}
+
+func TestRunRules_accepts_directive_comments_that_name_rules_that_are_not_ported(t *testing.T) {
+	// eslint-plugin-react-hooks, which the React configuration loads for
+	// .jsx files, has these React Compiler rules, so the directives give no
+	// "Definition for rule ... was not found." problem. The port has their
+	// definitions without Go implementations (notYetPorted); when not
+	// selected, they neither run nor report, as upstream's rule filter does.
+	folder := testDataPath(t, "workspaceWithDirectivesForUnportedRules")
+	engine := createEngineFromPlugin(t, defaultConfigForTesting(t))
+	events := collectEvents(engine)
+	results := runEngine(t, engine, []string{"no-unused-vars"}, runOptions(t, newWorkspace(folder)))
+	if len(results.Violations) != 0 {
+		t.Errorf("violations %s", violationsJSON(results.Violations))
+	}
+	for _, level := range []engineapi.LogLevel{engineapi.LogLevelError, engineapi.LogLevelWarn, engineapi.LogLevelDebug} {
+		if messages := events.logMessages(level); strings.Contains(messages, "Definition for rule") {
+			t.Errorf("log messages: %s", messages)
+		}
+	}
 }
 
 func TestRunRules_with_no_files_to_scan_does_not_warn(t *testing.T) {

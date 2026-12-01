@@ -143,7 +143,7 @@ var ruleKeywords = map[string]bool{
 	"$ref": true, "const": true, "enum": true, "not": true, "anyOf": true, "oneOf": true, "allOf": true, "if": true,
 }
 
-var unsupportedKeywords = []string{"format", "dependencies", "contains", "multipleOf"}
+var unsupportedKeywords = []string{"format", "multipleOf"}
 
 // Compile compiles a schema parsed by ParseJSON (or built of the same
 // types).
@@ -260,7 +260,19 @@ func (v *Validator) check(s any, visitedRefs map[string]bool) error {
 			}
 		}
 	}
-	for _, k := range []string{"additionalProperties", "additionalItems", "not", "if", "then", "else", "propertyNames"} {
+	if deps, ok := obj.Get("dependencies"); ok {
+		if o, isObject := deps.(jsvalue.Object); isObject {
+			for _, e := range o {
+				if _, isList := e.Value.([]any); isList || e.Key == "__proto__" {
+					continue
+				}
+				if err := v.check(e.Value, visitedRefs); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	for _, k := range []string{"additionalProperties", "additionalItems", "not", "if", "then", "else", "propertyNames", "contains"} {
 		if x, ok := obj.Get(k); ok {
 			if _, isObject := x.(jsvalue.Object); isObject {
 				if err := v.check(x, visitedRefs); err != nil {
