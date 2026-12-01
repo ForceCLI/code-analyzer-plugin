@@ -15,7 +15,6 @@ import (
 	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/typeinfo"
 	"github.com/microsoft/typescript-go/pkg/tsapi"
 	"github.com/octoberswimmer/skyfire/estree"
-	"github.com/octoberswimmer/skyfire/estree/ast"
 )
 
 // TSFile is a file written by generate/extract-tseslint-rule-cases.js.
@@ -79,33 +78,6 @@ func TSLanguageOptions(c TSCase) linter.LanguageOptions {
 		options.Globals = append(options.Globals, scope.Global{Name: g.Name, Value: g.Value})
 	}
 	return options
-}
-
-// analyzeTSScope runs @typescript-eslint/scope-manager with the case's
-// parser options, including `lib`, which linter.AnalyzeScope does not read.
-func analyzeTSScope(program *ast.Program, options *linter.LanguageOptions) (*scope.ScopeManager, error) {
-	libs, ok := options.ParserOptions["lib"].([]any)
-	if !ok {
-		return linter.AnalyzeScope(program, options)
-	}
-	ecmaFeatures, _ := options.ParserOptions["ecmaFeatures"].(map[string]any)
-	globalReturn, _ := ecmaFeatures["globalReturn"].(bool)
-	impliedStrict, _ := ecmaFeatures["impliedStrict"].(bool)
-	tsOptions := scope.TSOptions{GlobalReturn: globalReturn, ImpliedStrict: impliedStrict, SourceType: options.Parser.SourceType}
-	if pragma, ok := options.ParserOptions["jsxPragma"]; ok {
-		name, _ := pragma.(string)
-		tsOptions.JSXPragma = &name
-	}
-	if fragment, ok := options.ParserOptions["jsxFragmentName"].(string); ok {
-		tsOptions.JSXFragmentName = fragment
-	}
-	tsOptions.Lib = []string{}
-	for _, l := range libs {
-		if s, ok := l.(string); ok {
-			tsOptions.Lib = append(tsOptions.Lib, strings.ToLower(s))
-		}
-	}
-	return scope.AnalyzeTS(program, tsOptions)
 }
 
 // CreateFunc creates the listeners of a rule for a file.
@@ -196,7 +168,7 @@ func VerifyTypedTS(t *testing.T, ruleName string, create CreateFunc, c TSCase, f
 	if filename == "" {
 		filename = "file.ts"
 	}
-	l := &linter.Linter{AnalyzeScope: analyzeTSScope}
+	l := &linter.Linter{}
 	verifyOptions := linter.VerifyOptions{Filename: filename}
 	if fixtures != "" {
 		text := strings.TrimPrefix(c.Code, "\uFEFF")

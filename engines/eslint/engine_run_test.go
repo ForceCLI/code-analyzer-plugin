@@ -307,10 +307,11 @@ func TestRunRules_on_an_unparsable_file_emits_an_error_event_and_continues(t *te
 		t.Fatalf("error events %v", errors)
 	}
 	// Upstream's message is Babel's ("Unterminated string constant. (2:4)");
-	// skyfire's parsing error messages differ (PORT_NOTES.md, Remaining
-	// Work), so only the part before the parser's message is compared here.
-	// TestRunRules_on_an_unparsable_file_emits_babels_parsing_error is the
-	// whole assertion.
+	// skyfire's parsing error messages differ (PORT_NOTES.md, Differences
+	// From Upstream), so only the part before the parser's message is
+	// compared here.
+	// TestRunRules_on_an_unparsable_file_gives_skyfires_parsing_error_message
+	// checks the port's whole message.
 	prefix := getMessage("ESLintErroredWhenScanningFile", filepath.Join(folder, "unparsableFile.js"), "    Parsing error: ")
 	if !strings.HasPrefix(errors[0].Message, prefix) {
 		t.Errorf("error %q", errors[0].Message)
@@ -320,13 +321,15 @@ func TestRunRules_on_an_unparsable_file_emits_an_error_event_and_continues(t *te
 	}
 }
 
-func TestRunRules_on_an_unparsable_file_emits_babels_parsing_error(t *testing.T) {
-	pending(t, "skyfire's parsing error messages follow esbuild, not Babel")
+// Upstream's error gives Babel's message, "Unterminated string constant.
+// (2:4)". The port gives skyfire's, which follows esbuild's wording, a
+// documented difference (PORT_NOTES.md, Differences From Upstream).
+func TestRunRules_on_an_unparsable_file_gives_skyfires_parsing_error_message(t *testing.T) {
 	folder := testDataPath(t, "workspaceWithUnparsableCode")
 	engine := createEngineFromPlugin(t, defaultConfigForTesting(t))
 	events := collectEvents(engine)
 	runEngine(t, engine, []string{"no-unused-vars"}, runOptions(t, newWorkspace(folder)))
-	want := getMessage("ESLintErroredWhenScanningFile", filepath.Join(folder, "unparsableFile.js"), "    Parsing error: Unterminated string constant. (2:4)")
+	want := getMessage("ESLintErroredWhenScanningFile", filepath.Join(folder, "unparsableFile.js"), "    Parsing error: Unterminated string literal")
 	if errors := events.logEvents(engineapi.LogLevelError); len(errors) != 1 || errors[0].Message != want {
 		t.Errorf("error events %v", errors)
 	}

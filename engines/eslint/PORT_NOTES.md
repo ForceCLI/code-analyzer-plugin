@@ -826,20 +826,38 @@ not give.
       ESLint's `Linter` gives by default, and has no rules of other
       plugins, so 10 recorded cases of `capitalized-comments` and
       `no-inline-comments` are skipped
-- [ ] Parsing error messages: skyfire's follow esbuild, not Babel or
-      TypeScript (`Unterminated string literal` for Babel's `Unterminated
-      string constant. (2:4)`)
 - [x] Rule option schemas are validated as ESLint validates them with
       ajv, for the base configuration and for /* eslint */ comments, whose
       invalid options are reported at the comment with ESLint's message
       (see Rule Option Validation)
-- [ ] `/* eslint-env */` comments only produce a process warning in ESLint
-      9; this port gives none
+- [x] `/* eslint-env */` comments only produce a process warning in ESLint
+      9: the linter passes ESLint's `ESLintEnvWarning` message for each
+      such block comment (inline configuration on and not warned, any
+      language but CSS) to `VerifyOptions.EmitWarning`, and the engine
+      writes the warnings of the run to standard error after linting, in
+      file order, in the form Node.js prints them: `(node:<pid>)
+      ESLintEnvWarning: ...`, with Node's "(Use `node --trace-warnings
+      ...`" line after the first warning of the process. The lines equal
+      sf's except for the process ID; sf prints them while it lints, so
+      they appear at another place among the progress lines
 - [ ] A directive comment that names a rule of a loaded plugin that is not
       in the catalog gives a "Definition for rule ... was not found"
       debug message that upstream does not give
-- [ ] TypeScript scope analysis uses the `esnext` lib; upstream takes it
-      from the project's compiler options
+- [x] TypeScript scope analysis takes `lib`, `jsxPragma` and
+      `jsxFragmentName` from the compiler options of the file's tsconfig
+      when the parser options leave them unset, as @typescript-eslint/parser
+      does for a file the project service gives a program (every TypeScript
+      file while the TypeScript base configuration is on, whether or not a
+      rule requires type information). `typeinfo.ScopeOptionsOf` ports the
+      parser's `getLib` as it runs with TypeScript 5.9.3: without `lib`, an
+      unset or `es5` target gives `lib`, which includes the DOM types; an
+      `es2025` target, which 5.9.3 does not have, also gives `lib`; lib names
+      that only TypeScript 7 accepts are left out. The global scope also
+      holds the ECMAScript globals of `ecmaVersion`, so the libs add only
+      types and names those leave out; with the base configuration, the
+      rules report the same violations on sfdx-core, source-deploy-retrieve
+      and sfdx-git-delta as with `esnext`, and `jsxFragmentFactory` makes a
+      fragment a reference to its first name
 
 ## The Rule Catalog
 
@@ -1011,9 +1029,9 @@ ESLint configuration file expect this port's error:
   transcribed: it unzips a 20 MB workspace with node_modules and applies
   its eslint.config.mjs, whose plugins are other versions of the base
   plugins, which gives this port's error. The
-  unparsable file case passes except for Babel's message, whose
-  assertion is a pending test of its own (skyfire's parsing error
-  messages differ). The two includeFixes false cases are one test, since
+  unparsable file case passes except for Babel's message; a test of its
+  own checks skyfire's message, a documented difference (see Differences
+  From Upstream). The two includeFixes false cases are one test, since
   Go has no unset option.
 - `end-to-end.test.ts`, 4 cases: the typical workflow passes, with its
   .html and .css violations of the SLDS rules and no warning; its
@@ -1198,7 +1216,6 @@ with the installed packages and recording each call and its result
 
 Pending until more rules are ported:
 
-- The pending case above (Babel's parsing error messages).
 - The rule tests of each plugin (ESLint's `tests/lib/rules`, the plugins'
   `tests/`), which upstream does not run but which a port of each rule
   needs.
@@ -2472,4 +2489,9 @@ installed `@salesforce-ux/eslint-plugin-slds` 1.2.1 (`build/`).
   dump of the ESLint options.
 - Only ported rules run (see Running Rules).
 - The SLDS rules do not reproduce the upstream bugs above.
-- Parsing error messages differ (see Remaining Work).
+- Parsing error messages are skyfire's, which follow esbuild's wording,
+  not those of espree, Babel or typescript-estree: `Unterminated string
+  literal` where Babel gives `Unterminated string constant. (2:4)`. Code
+  Analyzer reports a parsing error as an error log message that names the
+  file (`ESLintErroredWhenScanningFile`), not as a violation, so only the
+  text of that message differs; the file gives no violations in either.

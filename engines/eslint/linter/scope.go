@@ -27,6 +27,14 @@ func AnalyzeScope(program *ast.Program, options *LanguageOptions) (*scope.ScopeM
 		if fragment, ok := options.ParserOptions["jsxFragmentName"].(string); ok {
 			tsOptions.JSXFragmentName = fragment
 		}
+		if libs, ok := options.ParserOptions["lib"].([]any); ok {
+			tsOptions.Lib = []string{}
+			for _, l := range libs {
+				if s, ok := l.(string); ok {
+					tsOptions.Lib = append(tsOptions.Lib, s)
+				}
+			}
+		}
 		return scope.AnalyzeTS(program, tsOptions)
 	case options.Parser.Flavor == estree.FlavorBabel:
 		return scope.Analyze(program, scope.BabelOptions(program.SourceType, globalReturn))
@@ -36,6 +44,38 @@ func AnalyzeScope(program *ast.Program, options *LanguageOptions) (*scope.ScopeM
 		sourceType = "script"
 	}
 	return scope.Analyze(program, scope.ESLintOptions(options.EcmaVersion, sourceType, globalReturn, impliedStrict))
+}
+
+// scopeLanguageOptions returns the language options the scope analysis of
+// a file reads: for a TypeScript file with a program, the parser options
+// with lib, jsxPragma and jsxFragmentName taken from the program's compiler
+// options where they leave them unset, as parseForESLint of
+// @typescript-eslint/parser sets them for its scope analysis only. A null
+// lib counts as unset; a null jsxPragma or jsxFragmentName is kept.
+func scopeLanguageOptions(options *LanguageOptions, program *ProgramScope) *LanguageOptions {
+	if program == nil || !options.Parser.TypeScript {
+		return options
+	}
+	parserOptions := make(map[string]any, len(options.ParserOptions)+3)
+	for k, v := range options.ParserOptions {
+		parserOptions[k] = v
+	}
+	if parserOptions["lib"] == nil {
+		lib := make([]any, len(program.Lib))
+		for i, l := range program.Lib {
+			lib[i] = l
+		}
+		parserOptions["lib"] = lib
+	}
+	if _, ok := parserOptions["jsxPragma"]; !ok && program.JSXPragma != "" {
+		parserOptions["jsxPragma"] = program.JSXPragma
+	}
+	if _, ok := parserOptions["jsxFragmentName"]; !ok && program.JSXFragmentName != "" {
+		parserOptions["jsxFragmentName"] = program.JSXFragmentName
+	}
+	copied := *options
+	copied.ParserOptions = parserOptions
+	return &copied
 }
 
 // ScopeManager returns the scope analysis of the file, or nil when the

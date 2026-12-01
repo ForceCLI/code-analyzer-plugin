@@ -71,3 +71,27 @@ func TestRunRules_gives_the_project_service_error_for_a_file_that_the_program_do
 		t.Errorf("no project service error for b.ts: %s", errors)
 	}
 }
+
+func TestRunRules_takes_the_jsx_fragment_name_of_the_scope_analysis_from_the_project(t *testing.T) {
+	// No rule requires type information, but the project service gives
+	// the file a program, whose jsxFragmentFactory makes <></> a reference
+	// to Frag, as @typescript-eslint/parser does. The factory h is reported
+	// by upstream as well.
+	dir := writeTypedWorkspace(t, map[string]string{
+		"tsconfig.json": `{"compilerOptions": {"jsx": "react", "jsxFactory": "h.createElement", "jsxFragmentFactory": "Frag.x"}}`,
+		"a.tsx":         "import { h, Frag } from './lib';\nexport const a = <><div /></>;\n",
+		"lib.ts":        "export const h = { createElement: () => null };\nexport const Frag = { x: 1 };\n",
+	})
+	engine := createEngineFromPlugin(t, defaultConfigForTesting(t))
+	results, err := engine.RunRules(context.Background(), []string{"@typescript-eslint/no-unused-vars"}, runOptions(t, newWorkspace(dir)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got []string
+	for _, v := range results.Violations {
+		got = append(got, v.Message)
+	}
+	if want := []string{"'h' is defined but never used."}; !slices.Equal(got, want) {
+		t.Errorf("violations %q\nwant %q", got, want)
+	}
+}

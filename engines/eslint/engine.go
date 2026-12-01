@@ -146,6 +146,7 @@ func (e *Engine) RunRules(ctx context.Context, ruleNames []string, options engin
 		e.EmitLogEvent(engineapi.LogLevelDebug, getMessage("RulesNotPortedList", strings.Join(unported, ", ")))
 	}
 	results := e.runFiles(eslintCtx, ruleNames)
+	emitProcessWarnings(results)
 	for _, result := range results {
 		if result.err != nil {
 			if re, ok := result.err.(*linter.RuleError); ok {

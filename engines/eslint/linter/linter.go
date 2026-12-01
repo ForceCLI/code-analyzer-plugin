@@ -17,6 +17,7 @@ import (
 	"github.com/octoberswimmer/skyfire/eshtml"
 	"runtime/debug"
 	"sort"
+	"strconv"
 	"strings"
 
 	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/scope"
@@ -62,6 +63,35 @@ type VerifyOptions struct {
 	DisableFixes bool
 	// OnSourceCode is called after a successful parse, before rules run.
 	OnSourceCode func(*SourceCode)
+	// ProgramScope holds the scope analysis options that the compiler
+	// options of a TypeScript file's program give, or nil when the file
+	// has no program.
+	ProgramScope *ProgramScope
+	// EmitWarning receives the process warnings that ESLint's warning
+	// service emits with process.emitWarning, with their type (such as
+	// "ESLintEnvWarning"); nil drops them.
+	EmitWarning func(message, warningType string)
+}
+
+// eslintEnvWarning is the message of WarningService#emitESLintEnvWarning.
+func eslintEnvWarning(filename string, line int) string {
+	return "/* eslint-env */ comments are no longer recognized when linting with flat config and will be reported as errors as of v10.0.0. " +
+		"Replace them with /* global */ comments or define globals in your config file. " +
+		"See https://eslint.org/docs/latest/use/configure/migration-guide#eslint-env-configuration-comments for details. " +
+		"Found in " + filename + " at line " + strconv.Itoa(line) + "."
+}
+
+// ProgramScope holds the options of the TypeScript scope analysis that
+// @typescript-eslint/parser takes from the compiler options of a file's
+// program when the parser options do not set them.
+type ProgramScope struct {
+	// Lib lists the libs whose globals the global scope holds.
+	Lib []string
+	// JSXPragma is the first name of jsxFactory, or "" when it is not set.
+	JSXPragma string
+	// JSXFragmentName is the first name of jsxFragmentFactory, or "" when
+	// it is not set.
+	JSXFragmentName string
 }
 
 // Linter runs rules on files.
@@ -177,7 +207,7 @@ func (l *Linter) Verify(text string, config *Config, options VerifyOptions) (res
 		if analyze == nil {
 			analyze = AnalyzeScope
 		}
-		manager, err := analyze(program, &config.LanguageOptions)
+		manager, err := analyze(program, scopeLanguageOptions(&config.LanguageOptions, options.ProgramScope))
 		if err != nil {
 			return nil, err
 		}
@@ -212,6 +242,13 @@ func (l *Linter) Verify(text string, config *Config, options VerifyOptions) (res
 				})
 			}
 		} else {
+			if sc.Language != LanguageCSS && options.EmitWarning != nil {
+				for _, comment := range sc.GetInlineConfigNodes() {
+					if directive, _ := ParseDirective(comment.Value); directive.Label == "eslint-env" {
+						options.EmitWarning(eslintEnvWarning(filename, comment.Loc.Start.Line), "ESLintEnvWarning")
+					}
+				}
+			}
 			configs, problems := sc.ApplyInlineConfig()
 			for _, p := range problems {
 				loc := p.Loc

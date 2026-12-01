@@ -5,6 +5,7 @@ import (
 	_ "embed"
 	"encoding/json"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -368,6 +369,33 @@ type lintResult struct {
 	source   string
 	messages []linter.Message
 	err      error
+	// warnings are the process warnings ESLint emitted for the file.
+	warnings []processWarning
+}
+
+type processWarning struct {
+	message, warningType string
+}
+
+// processWarnings is where emitProcessWarnings writes; tests replace it.
+var processWarnings io.Writer = os.Stderr
+
+// traceWarningsHint makes the hint that Node.js prints after a process's
+// first warning appear once per process.
+var traceWarningsHint sync.Once
+
+// emitProcessWarnings writes the warnings that ESLint emits with
+// process.emitWarning, such as ESLintEnvWarning, in the order of the
+// files, in the form Node.js prints them to standard error.
+func emitProcessWarnings(results []lintResult) {
+	for _, result := range results {
+		for _, w := range result.warnings {
+			fmt.Fprintf(processWarnings, "(node:%d) %s: %s\n", os.Getpid(), w.warningType, w.message)
+			traceWarningsHint.Do(func() {
+				fmt.Fprintln(processWarnings, "(Use `node --trace-warnings ...` to show where the warning was created)")
+			})
+		}
+	}
 }
 
 // runFiles lints the files to scan with the selected rules that are
@@ -660,16 +688,29 @@ func (e *Engine) lintFile(l *linter.Linter, configs *configArray, file string, t
 			}
 			fileScanned()
 		}
-		return e.verify(l, config, result, ruleFilter, onSourceCode)
+		// The project service gives every file it finds a program, whose
+		// compiler options choose the libs of the scope analysis.
+		if tsconfig == "" {
+			tsconfig = typeinfo.ConfigFileOf(file)
+		}
+		var programScope *linter.ProgramScope
+		if options, ok := typeinfo.ScopeOptionsOfConfig(tsconfig); ok {
+			programScope = &linter.ProgramScope{Lib: options.Lib, JSXPragma: options.JSXPragma, JSXFragmentName: options.JSXFragmentName}
+		}
+		return e.verify(l, config, result, ruleFilter, onSourceCode, programScope)
 	}
-	return e.verify(l, config, result, ruleFilter, func(*linter.SourceCode) { fileScanned() })
+	return e.verify(l, config, result, ruleFilter, func(*linter.SourceCode) { fileScanned() }, nil)
 }
 
-func (e *Engine) verify(l *linter.Linter, config *linter.Config, result lintResult, ruleFilter func(string, int) bool, onSourceCode func(*linter.SourceCode)) lintResult {
+func (e *Engine) verify(l *linter.Linter, config *linter.Config, result lintResult, ruleFilter func(string, int) bool, onSourceCode func(*linter.SourceCode), programScope *linter.ProgramScope) lintResult {
 	verified, err := l.Verify(result.source, config, linter.VerifyOptions{
 		Filename:     result.file,
 		RuleFilter:   ruleFilter,
 		OnSourceCode: onSourceCode,
+		ProgramScope: programScope,
+		EmitWarning: func(message, warningType string) {
+			result.warnings = append(result.warnings, processWarning{message: message, warningType: warningType})
+		},
 	})
 	if err != nil {
 		result.err = err
