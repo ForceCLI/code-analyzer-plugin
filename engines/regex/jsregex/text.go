@@ -1,13 +1,15 @@
 package jsregex
 
 import (
+	"sync"
 	"unicode/utf16"
 	"unicode/utf8"
 )
 
 // Text is a string as JavaScript holds it: a sequence of UTF-16 code
 // units.  Indices into a Text, including those of matches, count code
-// units, as JavaScript string indices do.
+// units, as JavaScript string indices do.  Several goroutines may match
+// regular expressions against one Text at the same time.
 type Text struct {
 	units []uint16
 
@@ -20,6 +22,9 @@ type Text struct {
 	// unitRunes holds the code units as runes for regular expressions
 	// without the u or v flag.
 	unitRunes []rune
+
+	codePointsOnce sync.Once
+	unitRunesOnce  sync.Once
 }
 
 // NewText wraps UTF-16 code units.
@@ -59,19 +64,20 @@ func (t *Text) runesFor(unicodeMode bool) []rune {
 		t.buildCodePoints()
 		return t.codePoints
 	}
-	if t.unitRunes == nil {
+	t.unitRunesOnce.Do(func() {
 		t.unitRunes = make([]rune, len(t.units))
 		for i, u := range t.units {
 			t.unitRunes[i] = rune(u)
 		}
-	}
+	})
 	return t.unitRunes
 }
 
 func (t *Text) buildCodePoints() {
-	if t.codePoints != nil {
-		return
-	}
+	t.codePointsOnce.Do(t.buildCodePointsOnce)
+}
+
+func (t *Text) buildCodePointsOnce() {
 	t.codePoints = make([]rune, 0, len(t.units))
 	t.unitIndex = make([]int, 0, len(t.units)+1)
 	for i := 0; i < len(t.units); i++ {

@@ -1,6 +1,7 @@
 package retirejs
 
 import (
+	"context"
 	"crypto/sha1"
 	_ "embed"
 	"encoding/hex"
@@ -333,23 +334,56 @@ func trimMinSuffix(version string) string {
 	return version
 }
 
+// parallelScanMinLength is the length of text, in code units, from which
+// scan matches the patterns on several goroutines. The executor already
+// scans files on several goroutines, so only a large file, which would
+// otherwise keep one goroutine busy after the others finish, gains from
+// it.
+const parallelScanMinLength = 1 << 20
+
 func (r *Repository) scan(data *jsregex.Text, kind string, match matcher) ([]Component, error) {
-	var detected []Component
+	type job struct {
+		component *repoComponent
+		extractor string
+	}
+	var jobs []job
 	for _, c := range r.components {
 		for _, extractor := range extractorsOf(c, kind) {
-			versions, err := match(r, extractor, data)
+			jobs = append(jobs, job{c, extractor})
+		}
+	}
+	versions := make([][]string, len(jobs))
+	if data.Len() >= parallelScanMinLength {
+		errs := make([]error, len(jobs))
+		forEachConcurrently(context.Background(), len(jobs), func(i int) error {
+			versions[i], errs[i] = match(r, jobs[i].extractor, data)
+			return nil
+		})
+		// The error of the first pattern that fails, as a sequential scan
+		// stops at it.
+		for _, err := range errs {
 			if err != nil {
 				return nil, err
 			}
-			for _, v := range versions {
-				detected = append(detected, Component{
-					Version:   trimMinSuffix(v),
-					Component: c.name,
-					NPMName:   c.npmName,
-					BasePURL:  c.basePURL,
-					Detection: kind,
-				})
+		}
+	} else {
+		for i, j := range jobs {
+			var err error
+			if versions[i], err = match(r, j.extractor, data); err != nil {
+				return nil, err
 			}
+		}
+	}
+	var detected []Component
+	for i, j := range jobs {
+		for _, v := range versions[i] {
+			detected = append(detected, Component{
+				Version:   trimMinSuffix(v),
+				Component: j.component.name,
+				NPMName:   j.component.npmName,
+				BasePURL:  j.component.basePURL,
+				Detection: kind,
+			})
 		}
 	}
 	return uniqueComponents(detected), nil
