@@ -568,15 +568,22 @@ func everyTypeHas(types []*tsapi.Type, flags tsapi.TypeFlags) bool {
 	return true
 }
 
-const anyUnknownFlags = tsapi.TypeFlagsAny | tsapi.TypeFlagsUnknown
+// maybeUndefinedFlags are the flags of a type that may be undefined: any,
+// unknown, a generic type, undefined and void.
+const maybeUndefinedFlags = tsapi.TypeFlagsAny | tsapi.TypeFlagsUnknown | tsapi.TypeFlagsInstantiableNonPrimitive | tsapi.TypeFlagsUndefined | tsapi.TypeFlagsVoid
+
+// constrainedTypesOf is the constituents of the constrained type at node.
+func (p *optionalChainChecker) constrainedTypesOf(node ast.Node) []*tsapi.Type {
+	return tu.UnionConstituents(tu.GetConstrainedTypeAtLocation(p.services, node))
+}
 
 func (p *optionalChainChecker) isValidAndLastChainOperand(value ast.Node, comparisonType nullishComparisonType) bool {
-	types := p.typesOf(value)
+	types := p.constrainedTypesOf(value)
 	switch comparisonType {
 	case comparisonEqual:
-		return !someTypeHas(types, anyUnknownFlags|tsapi.TypeFlagsNull|tsapi.TypeFlagsUndefined)
+		return !someTypeHas(types, maybeUndefinedFlags|tsapi.TypeFlagsNull)
 	case comparisonStrictEqual:
-		return !someTypeHas(types, anyUnknownFlags|tsapi.TypeFlagsUndefined)
+		return !someTypeHas(types, maybeUndefinedFlags)
 	case comparisonNotStrictEqual:
 		return everyTypeHas(types, tsapi.TypeFlagsUndefined)
 	case comparisonNotEqual:
@@ -586,12 +593,12 @@ func (p *optionalChainChecker) isValidAndLastChainOperand(value ast.Node, compar
 }
 
 func (p *optionalChainChecker) isValidOrLastChainOperand(value ast.Node, comparisonType nullishComparisonType) bool {
-	types := p.typesOf(value)
+	types := p.constrainedTypesOf(value)
 	switch comparisonType {
 	case comparisonNotEqual:
-		return !someTypeHas(types, anyUnknownFlags|tsapi.TypeFlagsNull|tsapi.TypeFlagsUndefined)
+		return !someTypeHas(types, maybeUndefinedFlags|tsapi.TypeFlagsNull)
 	case comparisonNotStrictEqual:
-		return !someTypeHas(types, anyUnknownFlags|tsapi.TypeFlagsUndefined)
+		return !someTypeHas(types, maybeUndefinedFlags)
 	case comparisonEqual:
 		return everyTypeHas(types, tsapi.TypeFlagsUndefined|tsapi.TypeFlagsNull)
 	case comparisonStrictEqual:
@@ -992,7 +999,17 @@ func (p *optionalChainChecker) analyzeChain(node *ast.LogicalExpression, operato
 			// undefined).
 			switch p.compare.compare(lastOperand.comparedName, validatedOperands[len(validatedOperands)-1].comparedName) {
 			case nodeSubset:
-				subChain = append(subChain, []*chainOperand{currentOperand})
+				// In an || chain with a === undefined guard, a lone === null
+				// operand cannot join the chain: foo === undefined ||
+				// foo.bar === null is not foo?.bar === null, since
+				// undefined === null is false. A pair of === null and ===
+				// undefined becomes == null and can.
+				if operator == "||" && currentOperand.comparisonType == nullishStrictEqualNull && len(validatedOperands) == 1 &&
+					slices.ContainsFunc(slices.Concat(subChain...), func(o *chainOperand) bool { return o.comparisonType == nullishStrictEqualUndefined }) {
+					maybeReportThenReset(validatedOperands)
+				} else {
+					subChain = append(subChain, []*chainOperand{currentOperand})
+				}
 			case nodeInvalid:
 				maybeReportThenReset(validatedOperands)
 			default:

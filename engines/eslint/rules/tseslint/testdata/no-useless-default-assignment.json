@@ -567,7 +567,7 @@
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
-   "filename": "file.ts",
+   "filename": "noUncheckedIndexedAccess/file.ts",
    "parserOptions": {
     "ecmaFeatures": {
      "jsx": true
@@ -575,7 +575,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.noUncheckedIndexedAccess.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -585,7 +585,7 @@
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
-   "filename": "file.ts",
+   "filename": "noUncheckedIndexedAccess/file.ts",
    "parserOptions": {
     "ecmaFeatures": {
      "jsx": true
@@ -593,7 +593,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.noUncheckedIndexedAccess.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -603,7 +603,7 @@
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
-   "filename": "file.ts",
+   "filename": "noUncheckedIndexedAccess/file.ts",
    "parserOptions": {
     "ecmaFeatures": {
      "jsx": true
@@ -611,7 +611,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.noUncheckedIndexedAccess.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -744,6 +744,96 @@
   {
    "valid": true,
    "code": "\ndeclare const tuple: [string];\nconst [a, b = 'default'] = tuple;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const commands: [string, ...string[]];\nconst [cmd, arg = 'run'] = commands;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const commands: readonly [string, ...string[]];\nconst [cmd, arg = 'run'] = commands;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction run([cmd, arg = 'run']: [string, ...string[]]) {}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const mixed: [boolean, ...number[], string];\nconst [a, b, c = 0] = mixed;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const items: [...string[], string | undefined];\nconst [first = 'fallback'] = items;\n    ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1121,6 +1211,47 @@
   },
   {
    "valid": false,
+   "code": "\ndeclare const mixed: [boolean, ...number[], string];\nconst [a, b = 0] = mixed;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-useless-default-assignment",
+     "fatal": false,
+     "message": "Default value is useless because the property is not optional.",
+     "line": 3,
+     "column": 15,
+     "endLine": 3,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the default value.",
+       "fix": {
+        "range": [
+         65,
+         69
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
    "code": "\nfunction Bar({ foo = '' }: { foo: string }) {\n  return foo;\n}\n      ",
    "options": [],
    "parser": "typescript",
@@ -1144,14 +1275,19 @@
      "column": 22,
      "endLine": 2,
      "endColumn": 24,
-     "fix": {
-      "range": [
-       19,
-       24
-      ],
-      "text": ""
-     },
-     "suggestions": []
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the default value.",
+       "fix": {
+        "range": [
+         19,
+         24
+        ],
+        "text": ""
+       }
+      }
+     ]
     }
    ]
   },
@@ -1180,14 +1316,19 @@
      "column": 25,
      "endLine": 3,
      "endColumn": 27,
-     "fix": {
-      "range": [
-       32,
-       37
-      ],
-      "text": ""
-     },
-     "suggestions": []
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the default value.",
+       "fix": {
+        "range": [
+         32,
+         37
+        ],
+        "text": ""
+       }
+      }
+     ]
     }
    ]
   },
@@ -1216,14 +1357,19 @@
      "column": 37,
      "endLine": 2,
      "endColumn": 46,
-     "fix": {
-      "range": [
-       34,
-       46
-      ],
-      "text": ""
-     },
-     "suggestions": []
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the default value.",
+       "fix": {
+        "range": [
+         34,
+         46
+        ],
+        "text": ""
+       }
+      }
+     ]
     }
    ]
   },
@@ -1252,14 +1398,19 @@
      "column": 20,
      "endLine": 2,
      "endColumn": 22,
-     "fix": {
-      "range": [
-       17,
-       22
-      ],
-      "text": ""
-     },
-     "suggestions": []
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the default value.",
+       "fix": {
+        "range": [
+         17,
+         22
+        ],
+        "text": ""
+       }
+      }
+     ]
     }
    ]
   },
@@ -1288,14 +1439,19 @@
      "column": 29,
      "endLine": 4,
      "endColumn": 31,
-     "fix": {
-      "range": [
-       109,
-       114
-      ],
-      "text": ""
-     },
-     "suggestions": []
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the default value.",
+       "fix": {
+        "range": [
+         109,
+         114
+        ],
+        "text": ""
+       }
+      }
+     ]
     }
    ]
   },
@@ -1324,14 +1480,19 @@
      "column": 28,
      "endLine": 2,
      "endColumn": 30,
-     "fix": {
-      "range": [
-       25,
-       30
-      ],
-      "text": ""
-     },
-     "suggestions": []
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the default value.",
+       "fix": {
+        "range": [
+         25,
+         30
+        ],
+        "text": ""
+       }
+      }
+     ]
     }
    ]
   },
@@ -1360,14 +1521,19 @@
      "column": 20,
      "endLine": 5,
      "endColumn": 22,
-     "fix": {
-      "range": [
-       73,
-       78
-      ],
-      "text": ""
-     },
-     "suggestions": []
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the default value.",
+       "fix": {
+        "range": [
+         73,
+         78
+        ],
+        "text": ""
+       }
+      }
+     ]
     }
    ]
   },
@@ -1396,14 +1562,19 @@
      "column": 21,
      "endLine": 5,
      "endColumn": 23,
-     "fix": {
-      "range": [
-       81,
-       86
-      ],
-      "text": ""
-     },
-     "suggestions": []
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the default value.",
+       "fix": {
+        "range": [
+         81,
+         86
+        ],
+        "text": ""
+       }
+      }
+     ]
     }
    ]
   },
@@ -1432,14 +1603,19 @@
      "column": 13,
      "endLine": 7,
      "endColumn": 18,
-     "fix": {
-      "range": [
-       80,
-       88
-      ],
-      "text": ""
-     },
-     "suggestions": []
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the default value.",
+       "fix": {
+        "range": [
+         80,
+         88
+        ],
+        "text": ""
+       }
+      }
+     ]
     }
    ]
   },
@@ -1468,14 +1644,19 @@
      "column": 18,
      "endLine": 2,
      "endColumn": 27,
-     "fix": {
-      "range": [
-       15,
-       27
-      ],
-      "text": ""
-     },
-     "suggestions": []
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the default value.",
+       "fix": {
+        "range": [
+         15,
+         27
+        ],
+        "text": ""
+       }
+      }
+     ]
     }
    ]
   },
@@ -1504,14 +1685,19 @@
      "column": 13,
      "endLine": 2,
      "endColumn": 22,
-     "fix": {
-      "range": [
-       10,
-       22
-      ],
-      "text": ""
-     },
-     "suggestions": []
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the default value.",
+       "fix": {
+        "range": [
+         10,
+         22
+        ],
+        "text": ""
+       }
+      }
+     ]
     }
    ]
   },
@@ -1540,14 +1726,19 @@
      "column": 12,
      "endLine": 2,
      "endColumn": 21,
-     "fix": {
-      "range": [
-       9,
-       21
-      ],
-      "text": ""
-     },
-     "suggestions": []
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the default value.",
+       "fix": {
+        "range": [
+         9,
+         21
+        ],
+        "text": ""
+       }
+      }
+     ]
     }
    ]
   },
@@ -1576,14 +1767,19 @@
      "column": 20,
      "endLine": 2,
      "endColumn": 29,
-     "fix": {
-      "range": [
-       17,
-       29
-      ],
-      "text": ""
-     },
-     "suggestions": []
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the default value.",
+       "fix": {
+        "range": [
+         17,
+         29
+        ],
+        "text": ""
+       }
+      }
+     ]
     }
    ]
   },
@@ -1607,19 +1803,24 @@
     {
      "ruleId": "@typescript-eslint/no-useless-default-assignment",
      "fatal": false,
-     "message": "Using `= undefined` to make a parameter optional adds unnecessary runtime logic. Use the `?` optional syntax instead.",
+     "message": "Using `= undefined` to make a parameter optional adds unnecessary runtime logic.",
      "line": 2,
      "column": 58,
      "endLine": 2,
      "endColumn": 67,
-     "fix": {
-      "range": [
-       35,
-       67
-      ],
-      "text": "?: number | undefined"
-     },
-     "suggestions": []
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Use the `?` optional syntax instead.",
+       "fix": {
+        "range": [
+         35,
+         67
+        ],
+        "text": "?: number | undefined"
+       }
+      }
+     ]
     }
    ]
   },
@@ -1643,19 +1844,24 @@
     {
      "ruleId": "@typescript-eslint/no-useless-default-assignment",
      "fatal": false,
-     "message": "Using `= undefined` to make a parameter optional adds unnecessary runtime logic. Use the `?` optional syntax instead.",
+     "message": "Using `= undefined` to make a parameter optional adds unnecessary runtime logic.",
      "line": 4,
      "column": 96,
      "endLine": 4,
      "endColumn": 105,
-     "fix": {
-      "range": [
-       66,
-       153
-      ],
-      "text": "? /* comment 2 */ : /* comment 3 */ SomeType"
-     },
-     "suggestions": []
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Use the `?` optional syntax instead.",
+       "fix": {
+        "range": [
+         66,
+         153
+        ],
+        "text": "? /* comment 2 */ : /* comment 3 */ SomeType"
+       }
+      }
+     ]
     }
    ]
   },
@@ -1695,14 +1901,19 @@
      "column": 22,
      "endLine": 2,
      "endColumn": 24,
-     "fix": {
-      "range": [
-       19,
-       24
-      ],
-      "text": ""
-     },
-     "suggestions": []
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the default value.",
+       "fix": {
+        "range": [
+         19,
+         24
+        ],
+        "text": ""
+       }
+      }
+     ]
     }
    ]
   },
@@ -1742,14 +1953,19 @@
      "column": 18,
      "endLine": 2,
      "endColumn": 27,
-     "fix": {
-      "range": [
-       15,
-       27
-      ],
-      "text": ""
-     },
-     "suggestions": []
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the default value.",
+       "fix": {
+        "range": [
+         15,
+         27
+        ],
+        "text": ""
+       }
+      }
+     ]
     }
    ]
   },
@@ -1782,14 +1998,19 @@
      "column": 22,
      "endLine": 2,
      "endColumn": 24,
-     "fix": {
-      "range": [
-       19,
-       24
-      ],
-      "text": ""
-     },
-     "suggestions": []
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the default value.",
+       "fix": {
+        "range": [
+         19,
+         24
+        ],
+        "text": ""
+       }
+      }
+     ]
     }
    ]
   },
@@ -1818,14 +2039,19 @@
      "column": 13,
      "endLine": 2,
      "endColumn": 18,
-     "fix": {
-      "range": [
-       10,
-       18
-      ],
-      "text": ""
-     },
-     "suggestions": []
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the default value.",
+       "fix": {
+        "range": [
+         10,
+         18
+        ],
+        "text": ""
+       }
+      }
+     ]
     }
    ]
   },
@@ -1854,14 +2080,19 @@
      "column": 13,
      "endLine": 2,
      "endColumn": 18,
-     "fix": {
-      "range": [
-       10,
-       18
-      ],
-      "text": ""
-     },
-     "suggestions": []
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the default value.",
+       "fix": {
+        "range": [
+         10,
+         18
+        ],
+        "text": ""
+       }
+      }
+     ]
     }
    ]
   },
@@ -1890,14 +2121,19 @@
      "column": 13,
      "endLine": 2,
      "endColumn": 18,
-     "fix": {
-      "range": [
-       10,
-       18
-      ],
-      "text": ""
-     },
-     "suggestions": []
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the default value.",
+       "fix": {
+        "range": [
+         10,
+         18
+        ],
+        "text": ""
+       }
+      }
+     ]
     }
    ]
   },
@@ -1926,14 +2162,19 @@
      "column": 13,
      "endLine": 2,
      "endColumn": 18,
-     "fix": {
-      "range": [
-       10,
-       18
-      ],
-      "text": ""
-     },
-     "suggestions": []
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the default value.",
+       "fix": {
+        "range": [
+         10,
+         18
+        ],
+        "text": ""
+       }
+      }
+     ]
     }
    ]
   },
@@ -1962,14 +2203,19 @@
      "column": 13,
      "endLine": 2,
      "endColumn": 16,
-     "fix": {
-      "range": [
-       10,
-       16
-      ],
-      "text": ""
-     },
-     "suggestions": []
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove the default value.",
+       "fix": {
+        "range": [
+         10,
+         16
+        ],
+        "text": ""
+       }
+      }
+     ]
     }
    ]
   }

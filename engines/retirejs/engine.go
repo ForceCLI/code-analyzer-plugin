@@ -17,7 +17,7 @@ import (
 )
 
 // Version is the version of the upstream package this engine ports.
-const Version = "0.39.0"
+const Version = "0.40.0"
 
 // EngineName is the name of the retire-js engine.
 const EngineName = "retire-js"

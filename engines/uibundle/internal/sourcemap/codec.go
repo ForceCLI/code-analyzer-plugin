@@ -1,5 +1,5 @@
 // Package sourcemap decodes source maps and looks up mappings as
-// @jridgewell/sourcemap-codec 1.5.5 and @jridgewell/trace-mapping 0.3.31
+// @jridgewell/sourcemap-codec 1.6.0 and @jridgewell/trace-mapping 0.3.31
 // do.  Columns are in UTF-16 code units, as in the source map format.
 package sourcemap
 

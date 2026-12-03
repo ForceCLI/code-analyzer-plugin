@@ -14,7 +14,7 @@ import (
 const EngineName = "flow"
 
 // EngineVersion is the version of the upstream package this engine ports.
-const EngineVersion = "0.41.0"
+const EngineVersion = "0.42.0"
 
 // Plugin creates the flow engine.
 type Plugin struct {

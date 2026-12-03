@@ -11,7 +11,7 @@ import (
 )
 
 // catalog.json is written by generate/extract-catalog.js from the packages
-// of code analyzer 5.16.0.
+// of code analyzer 5.17.0.
 //
 //go:generate node generate/extract-catalog.js
 //go:embed catalog.json

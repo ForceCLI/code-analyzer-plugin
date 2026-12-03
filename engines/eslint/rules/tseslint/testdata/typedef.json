@@ -2204,7 +2204,7 @@
   },
   {
    "valid": false,
-   "code": "\nconst a = 1,\n  b: number = 2,\n  c = 3;\n      ",
+   "code": "\nconst a = 1,\n  b: number = 2,\n  c: number = 3;\n      ",
    "options": [
     {
      "variableDeclaration": true
@@ -2232,7 +2232,29 @@
      "endColumn": 12,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst a: number = 1,\n  b: number = 2,\n  c = 3;\n      ",
+   "options": [
+    {
+     "variableDeclaration": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/typedef",
      "fatal": false,
@@ -2314,7 +2336,7 @@
   },
   {
    "valid": false,
-   "code": "\nlet a = 1,\n  b: number,\n  c = 2;\n      ",
+   "code": "\nlet a = 1,\n  b: number,\n  c: number = 2;\n      ",
    "options": [
     {
      "variableDeclaration": true
@@ -2342,7 +2364,29 @@
      "endColumn": 10,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nlet a: number = 1,\n  b: number,\n  c = 2;\n      ",
+   "options": [
+    {
+     "variableDeclaration": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/typedef",
      "fatal": false,
@@ -2460,7 +2504,7 @@
   },
   {
    "valid": false,
-   "code": "\nclass Foo {\n  a = (): void => {};\n  b = function (): void {};\n}\n      ",
+   "code": "\nclass Foo {\n  a = (): void => {};\n}\n      ",
    "options": [
     {
      "memberVariableDeclaration": true,
@@ -2490,14 +2534,38 @@
      "endColumn": 22,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  b = function (): void {};\n}\n      ",
+   "options": [
+    {
+     "memberVariableDeclaration": true,
+     "variableDeclaration": true,
+     "variableDeclarationIgnoreFunction": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/typedef",
      "fatal": false,
      "message": "Expected b to have a type annotation.",
-     "line": 4,
+     "line": 3,
      "column": 3,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 28,
      "fix": null,
      "suggestions": []

@@ -20,10 +20,10 @@ func init() {
 }
 
 // systemTypes and schemaTypes are the names of the top-level classes of
-// the packages com.nawforce.runforce.System and com.nawforce.runforce.Schema,
-// which PMD lists from its class path (ClassPath.getTopLevelClasses) and
-// compares in lower case. code-analyzer 5.16.0 has them in
-// standard-types-65.0.0.jar.
+// the packages io.github.apexdevtools.standardtypes.System and
+// io.github.apexdevtools.standardtypes.Schema, which PMD lists from its
+// class path (ClassPath.getTopLevelClasses) and compares in lower case.
+// code-analyzer 5.17.0 has them in standard-types-68.0.0.jar.
 var systemTypes = lowerSet(
 	"AccessLevel", "AccessType", "Address", "Answers", "ApexPages", "AppExchangeTrialTemplate",
 	"ApplicationReadWriteMode", "Approval", "Assert", "AssertException", "AsyncException", "AsyncInfo",
@@ -34,9 +34,9 @@ var systemTypes = lowerSet(
 	"DmlException", "Domain", "DomainCreator", "DomainParser", "DomainType", "Double",
 	"DuplicateMessageException", "EmailException", "EmailMessages", "EmailTemplateRenderException", "EncodingUtil", "EventBus",
 	"Exception", "ExternalObjectException", "FatalCursorException", "FeatureManagement", "FinalException", "Finalizer",
-	"FinalizerContext", "FlexQueue", "FlowException", "Formula", "FormulaRecalcFieldError", "FormulaRecalcResult",
+	"FinalizerContext", "FlexQueue", "FlowException", "Formula", "FormulaEvaluationException", "FormulaRecalcFieldError", "FormulaRecalcResult", "FormulaValidationException",
 	"HandledException", "Http", "HttpCalloutMock", "HttpRequest", "HttpResponse", "Id",
-	"Ideas", "IllegalArgumentException", "InstallContext", "InstallHandler", "Integer", "InvalidHeaderException",
+	"Ideas", "IllegalArgumentException", "InstallContext", "InstallHandler", "Integer", "IntegrationTest", "InvalidHeaderException",
 	"InvalidParameterValueException", "InvalidReadOnlyUserDmlException", "Iterable", "Iterator", "JSON", "JSONException",
 	"JSONGenerator", "JSONParser", "JSONToken", "Label", "LicenseException", "LimitException",
 	"Limits", "List", "ListException", "Location", "LoggingLevel", "Long",

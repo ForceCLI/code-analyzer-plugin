@@ -1,12 +1,12 @@
 # CPD Engine Port Notes
 
-Port of the `cpd` engine of code-analyzer-pmd-engine 0.46.0
-(code-analyzer-core `e2ac4f9`, `packages/code-analyzer-pmd-engine`):
+Port of the `cpd` engine of code-analyzer-pmd-engine 0.48.0
+(code-analyzer-core `d8ede21`, `packages/code-analyzer-pmd-engine`):
 the TypeScript adapter (`src/cpd-engine.ts`, `src/cpd-wrapper.ts`, the
 CPD parts of `src/config.ts`, `src/messages.ts`, `src/utils.ts`), the Java
 wrapper (`pmd-cpd-wrappers/src/main/java/com/salesforce/sfca/cpdwrapper`,
 `ProgressReporter`, `CodeLocation`, `ProcessingError`) and the parts of PMD
-7.26.0 that the wrapper runs (`pmd_releases/7.26.0`): `CpdAnalysis`,
+7.29.0 that the wrapper runs (`pmd_releases/7.29.0`): `CpdAnalysis`,
 `Tokens`, `TokenEntry`, `MatchAlgorithm`, `MatchCollector`, `Match`, `Mark`,
 `BaseTokenFilter`, `FileCollector`'s order and duplicate filter, and the
 CPD lexers of Apex, ECMAScript, TypeScript, HTML, XML and Visualforce. No
@@ -32,7 +32,7 @@ Java runs.
       absolute path; `skip_duplicate_files`; a file that fails leaves no
       tokens or image ids
 - [x] Apex lexer (`lexer_apex.go`): apexfmt's ANTLR lexer, corrected to
-      apex-parser 5.0.0's tokens
+      apex-parser 5.3.0's tokens
 - [x] HTML lexer (`lexer_html.go`): the pmd engine's HTML tree
 - [x] XML lexer (`lexer_xml.go`): a port of the rules and modes of
       `XMLLexer.g4` and of the ANTLR runtime's matching and error message
@@ -69,7 +69,7 @@ Java runs.
 
 Upstream's plugin creates both the pmd and the cpd engine; here each has
 its own plugin, registered in `main.go` after the pmd plugin, which gives
-the engine order of code-analyzer 5.16.0.
+the engine order of code-analyzer 5.16.0 and 5.17.0.
 
 ## The run
 
@@ -133,17 +133,17 @@ same in-process:
 
 ### Apex
 
-`AntlrApexCpdLexer` reads apex-parser 5.0.0's `ApexLexer` through a
+`AntlrApexCpdLexer` reads apex-parser 5.3.0's `ApexLexer` through a
 case-insensitive input stream, keeps the tokens of the default channel, and
 lower-cases their images (`Locale.ROOT`). The port runs apexfmt's lexer
 (`github.com/octoberswimmer/apexfmt/parser`, generated from a grammar
 derived from apex-parser's) and corrects the four places where its tokens
-differ (compared rule by rule with `antlr/BaseApexLexer.g4` at v5.0.0):
+differ (compared rule by rule with `antlr/BaseApexLexer.g4` at v5.3.0):
 
 | apexfmt | apex-parser | Port |
 |---|---|---|
 | `%` and `%=` are tokens | no rule matches `%` | error `token recognition error at: '%'` at the `%` |
-| `'''` and a line break start a text block | `''` is a string, the third quote starts another | `''`, then lexing restarts after it |
+| `'''` and a line break start a text block, which accepts a backslash before any character | `MultilineStringLiteral` accepts only the escape sequences of string literals; with another escape, `''` is a string and the third quote starts another | the text block, or with another escape `''` and lexing restarts after it |
 | `\s` is an escape in strings | not an escape | error with the text of the string up to the `s` |
 | NUL is white space | no rule matches NUL | error at the NUL |
 
@@ -155,28 +155,52 @@ counts code points). Comments are on a hidden channel; `// CPD-OFF` and
 `// CPD-ON` work as in `BaseTokenFilter`. `javaLowerCase` lower-cases as
 Java does for the dotted capital I and the final sigma.
 
-On the 1,672 Apex files of the ten projects the tokens (images and
-coordinates) equal PMD's for every file, and the 8 files that PMD fails on
-fail with the same message.
+With PMD 7.29.0's jars, on the 1,693 Apex files of the ten projects the
+tokens (images and coordinates) equal PMD's for every file, and the 8 files
+that PMD fails on fail with the same message (with quirks, for bugs 1 and
+8). apex-parser 5.3.0 added keyword tokens (`OPTIONS`, `DATASPACE`,
+`HONOR_EMPTY_STRINGS`, `FORMULA`, `HIGHLIGHT`, `SPELL_CORRECTION`), whose
+images are the same as when they were identifiers, and
+`MultilineStringLiteral`, which apexfmt's `TextBlockLiteral` reads.
 
 ### HTML
 
 `HtmlCpdLexer` records, for each node of PMD's HTML tree in document order,
 its XPath name (`#document`, `#text`, `#comment`, the tag name, ...) or, for
-a text node, its whole text, at the node's report location. It applies no
-CPD-OFF handling. The port uses the tree of the pmd engine
-(`engines/pmd/html`, a port of jsoup 1.22.2's XML parser and PMD's
-`LineNumbers`) without the upstream bugs that package does not reproduce
-(script and style content read as markup, void elements holding the nodes
-that follow them, wrong regions; bugs 30 to 34 and 37 of
-engines/pmd/PORT_NOTES.md). With quirks the tree is PMD's, and the tokens
-of the 4,297 HTML files of the ten projects that PMD reads equal PMD's.
+a text node, its whole text. An element's token has the region of its start
+tag (`ASTHtmlElement.getOpeningTagRegion`, the start source range that
+jsoup tracks since PMD 7.29.0 sets `trackPosition`); the other nodes' tokens
+have the node's report location. After an element's children it records
+`/<name>` at the region of the end tag that closed the element
+(`getClosingTagRegion`), when jsoup's end source range is not implicit
+(PMD 7.29.0, pmd/pmd#5313 and #7050). jsoup's range is that of the token
+that popped the element from the stack, and implicit when the element was
+closed at the end of the text or by a token other than an end tag whose
+lower case name is the element's; void and self-closing elements and
+elements closed by the end tag of an enclosing element get none, apart from
+those whose name differs from the end tag's only in case
+(`<a><A>x</a>` gives `/A` and `/a`, both at `</a>`). It applies no CPD-OFF
+handling.
+
+The port uses the tree of the pmd engine (`engines/pmd/html`, a port of
+jsoup 1.23.2's XML parser and PMD 7.29.0's `LineNumbers`), which records the
+same start and end ranges, without the upstream bugs that package does not
+reproduce (script and style content read as markup, void elements holding
+the nodes that follow them, wrong regions; bugs 30 to 34 and 37 of
+engines/pmd/PORT_NOTES.md). With quirks the tree is PMD's, and with PMD
+7.29.0's jars the tokens of 5,203 HTML files under `~/git` (the corpus of
+the pmd engine's tree comparison, 473,150 tokens) equal PMD's for every
+file. The cases of PMD 7.29.0's `HtmlCpdLexerTest`
+(`recordsClosingTagsAtTheirSourceRanges`, `doesNotInventClosingTags`,
+`recordsClosingTagsAfterCharacterReferences`) are in
+`lexer_rules_test.go`; its `UnescapedTagInScript` table runs with quirks
+(bug 3).
 
 ### XML
 
 `XmlCpdLexer` is an `AntlrCpdLexer` over PMD's ANTLR grammar `XMLLexer.g4`
-(pmd-xml 7.26.0, derived from the XML lexer of the ANTLR 4 reference; its
-BSD license is in `licenses/LICENSE-xmllexer`).
+(pmd-xml 7.26.0, unchanged in 7.29.0, derived from the XML lexer of the
+ANTLR 4 reference; its BSD license is in `licenses/LICENSE-xmllexer`).
 All of its tokens are on the default channel, so `BaseTokenFilter` finds no
 comments and CPD-OFF does nothing. The port (`lexer_xml.go`) implements the
 grammar's rules by hand, without an ANTLR runtime:
@@ -368,23 +392,28 @@ failures of bug 4, to compare results with sf; the engine never sets them.
    moves its location one column to the left (or to the line before). The
    port gives the location of the source. (`TestApexLexer_locates_tokens_after_characters_outside_the_BMP_in_UTF16_units`,
    `TestRunRules_matches_code_analyzer_on_the_cpd_workspace`)
-2. An empty HTML file, and other HTML files for which PMD's `LineNumbers`
-   computes a region that `FileLocation` rejects, end the whole CPD run.
-   `HtmlCpdLexer` catches the `IndexOutOfBoundsException` of
-   `getReportLocation` and throws a `RuntimeException`, which
-   `CpdAnalysis.tokenizeFiles` does not catch (it catches `IOException` and
-   `FileAnalysisException`); the wrapper exits and the engine reports
-   `UnexpectedEngineError` without any violation of any language
-   (Nonprofit-Success-Pack: one file; lwc: 45 files, most of them empty).
+2. An HTML file for which PMD's `LineNumbers` computes a region that
+   `FileLocation` rejects ends the whole CPD run. `HtmlCpdLexer` catches
+   the `IndexOutOfBoundsException` of `getReportLocation` and throws a
+   `RuntimeException`, which `CpdAnalysis.tokenizeFiles` does not catch (it
+   catches `IOException` and `FileAnalysisException`); the wrapper exits
+   and the engine reports `UnexpectedEngineError` without any violation of
+   any language. With PMD 7.26.0 (code-analyzer 5.16.0) an empty file did
+   this (Nonprofit-Success-Pack: one file; lwc: 45 files, most of them
+   empty). PMD 7.29.0 gives an empty file an empty region, and no file of
+   the ten projects fails; text after a comment ended by `--!>` still
+   does, because `LineNumbers` looks for `-->` and continues at the end of
+   the text (bug 34 of engines/pmd/PORT_NOTES.md).
    (`TestHtmlLexer_reads_an_empty_file`,
-   `TestCpdEngine_runRules_with_an_empty_html_file_reports_the_other_languages`)
+   `TestHtmlLexer_reads_text_after_a_comment_ended_by_bang`,
+   `TestCpdEngine_runRules_with_an_html_file_that_pmd_cannot_locate_reports_the_other_languages`)
 3. The HTML tree's bugs change the tokens: the content of `script` and
    `style` elements is read as markup (more tokens), and the regions of
    void elements, of nodes after character references, `>` in attribute
    values, bogus comments and end tags written over two lines are wrong
    (other locations) (engines/pmd/PORT_NOTES.md, bugs 30 to 34 and 37).
-   (`TestHtmlLexer_reads_script_content_as_text`; PMD's lexer test
-   `MetaTag.html` runs with quirks)
+   (`TestHtmlLexer_reads_script_content_as_text`; PMD's lexer tests
+   `MetaTag.html` and `UnescapedTagInScript.html` run with quirks)
 4. PMD's ECMAScript 5 lexer fails on current JavaScript, which leaves the
    file out of the run with a processing error: `#` of private names and of
    `#!` lines (89 + 2 files of the projects), characters outside its
@@ -457,21 +486,22 @@ failures of bug 4, to compare results with sf; the engine never sets them.
 - `plugin_test.go`, `engine_test.go`: `test/plugin.test.ts` (the cpd
   tests) and `test/cpd-engine.test.ts`, with upstream's
   `test-data/sampleCpdWorkspace` and `test-data/cpdGoldfiles` in
-  `testdata` (code-analyzer-core `e2ac4f9`, BSD-3-Clause). The run tests
+  `testdata` (code-analyzer-core `d8ede21`, BSD-3-Clause). The run tests
   also check the order of the violations, which upstream does not.
 - `lexer_test.go`: PMD's CPD lexer tests (`src/test/resources/.../cpd/testdata`
   of pmd-apex, pmd-html, pmd-javascript, pmd-visualforce and pmd-xml at
-  7.26.0, BSD-style, in `testdata/lexers`), compared with
+  7.29.0, BSD-style, in `testdata/lexers`), compared with
   `CpdTextComparisonTest`'s format.
   All pass except three that skyfire does not parse (`templateStrings.js`
   and `SampleTypeScript.ts` are TypeScript read by the ECMAScript lexer,
   `APISample_Watch.ts` holds several files of a compiler test), and
-  `MetaTag.html` passes with quirks (bug 3).
+  `MetaTag.html` and `UnescapedTagInScript.html` pass with quirks
+  (bug 3).
 - `lexer_rules_test.go`: the rules of each lexer above and the upstream
   bugs.
 - `workspace_test.go`: `testdata/cpdWorkspace` (self-written) compared with
   sf's results (`testdata/sf_run_cpdWorkspace.json`, captured with
-  code-analyzer 5.16.0, with the processing errors of its log): equal
+  code-analyzer 5.17.0, with the processing errors of its log): equal
   apart from bugs 1, 3, 4, 6 and 9, and with quirks apart from bug 6. Its
   `vf` folder has Visualforce pages and components that share markup
   and scripts, unicode escapes, a lexical error and an invalid escape.
@@ -482,38 +512,39 @@ failures of bug 4, to compare results with sf; the engine never sets them.
 
 ## Parity
 
-`sf code-analyzer run -w . -r cpd` (sf 2.138.6, code-analyzer 5.16.0, Java
-11) and the port under `force --sf` on ten projects, comparing the JSON
-results (rules, messages, every location, in order). The Visualforce
-lexer was not ported when this table was made; its violations are
-compared below. "quirks" is a
-build with the `cpdquirks` tag. For Nonprofit-Success-Pack and lwc, where
-sf's run fails (bug 2), and for salesforcedx-vscode and aura, where sf's
-ECMAScript lexer fails on files for reasons other than `#` (bugs 4 to 6),
-the runs were repeated with a configuration that ignores those files
-(`ignores.files`: 1, 45, 10 and 1 files).
+`sf code-analyzer run -w . -r cpd` with code-analyzer 5.17.0 (the plugin
+run with Node outside the sf CLI, Java 11) and the port on nine projects,
+comparing the JSON results (rules, messages, every location, in order).
+"quirks" is a build with the `cpdquirks` tag.
 
 | Project | sf | Port | Same as sf | Port with quirks | Cause of the differences |
 |---|---|---|---|---|---|
 | sf-plugin-use-example | 6 | 6 | all | all | |
-| declarative-lookup-rollup-summaries | 444 | 444 | all | all | |
-| lwc-recipes | 33 | 33 | all | all | |
-| dreamhouse-lwc | 8 | 8 | all | all | |
+| declarative-lookup-rollup-summaries | 459 | 459 | all | all | |
+| lwc-recipes | 33 | 34 | all | all | bug 9 (1 Visualforce match in script content) |
+| dreamhouse-lwc | 18 | 18 | all | all | |
 | ebikes-lwc | 16 | 16 | all | all | |
 | NebulaLogger | 879 | 880 | 508 | all | bug 1 (emoji in Apex tests: 371 matches move by columns), bug 4 (8 files with `#`) |
-| aura | 876 | 876 | 861 | all | bug 3 (HTML regions and script content) |
-| Nonprofit-Success-Pack | 1 (`UnexpectedEngineError`) | 1,202 | — | — | bug 2 |
-| Nonprofit-Success-Pack, 1 file ignored | 1,202 | 1,202 | 1,198 | 1,201 | bug 3; bug 5 (moment.min.js: 18,576 tokens, sf 17,991) |
-| lwc | 1 (`UnexpectedEngineError`) | 225 | — | — | bug 2 |
-| lwc, 45 files ignored | 225 | 225 | all | all | |
+| aura | 905 | 905 | 891 | all | bug 3 (14 HTML matches: regions and script content) |
+| Nonprofit-Success-Pack | 1,212 | 1,229 | 1,208 | 1,211 | bug 9 (17 Visualforce matches), bug 1 (2 Apex matches), bug 3 (1 HTML match); bug 5 (moment.min.js: 18,576 tokens, sf 17,991) |
+| lwc | 228 | 228 | all | all | |
+
+With code-analyzer 5.16.0 (sf 2.138.6, before the Visualforce lexer was
+ported) the runs of Nonprofit-Success-Pack and lwc failed with
+`UnexpectedEngineError` (bug 2: 1 and 45 empty HTML files), and
+salesforcedx-vscode, which was not run again with 5.17.0, gave:
+
+| Project | sf | Port | Same as sf | Port with quirks | Cause of the differences |
+|---|---|---|---|---|---|
 | salesforcedx-vscode | 2,471 | 13,569 | — | 3,118 | bugs 4 to 6: sf leaves out 92 JavaScript files |
 | salesforcedx-vscode, 10 files ignored | 2,471 | 12,387 | — | 2,468 | with quirks: 3 matches of LWC templates that skyfire does not parse, 1 match of 107 tokens (sf 108, bug 6) |
 
-The processing errors that both report have the same messages (Apex `%`
-templates, XML `<%= %>` templates, and with quirks the `#` failures).
+In the 5.16.0 runs the processing errors that both reported had the same
+messages (Apex `%` templates, XML `<%= %>` templates, and with quirks the
+`#` failures).
 
 `run -w . -r cpd:Visualforce` (the rule DetectCopyPasteForVisualforce) on
-twelve projects with Visualforce files:
+twelve projects with Visualforce files, with code-analyzer 5.16.0:
 
 | Project | sf | Port | Same as sf | Port with quirks | sf's processing errors (bug 9) |
 |---|---|---|---|---|---|
@@ -536,7 +567,7 @@ sf's; without them, the differences are the matches of script content
 content as the parser does. sf took 6 s to 8 s, the port 1.1 s to 1.2 s.
 
 `run -w . -r cpd:DetectCopyPasteForXml` on the ten projects, after the XML
-lexer was replaced by the port of `XMLLexer.g4`:
+lexer was replaced by the port of `XMLLexer.g4`, with code-analyzer 5.16.0:
 
 | Project | sf | Port | Same as sf, with and without quirks | Processing errors (sf, port) |
 |---|---|---|---|---|
@@ -572,7 +603,10 @@ files; `config` differs in the description of `java_command`.
 
 ### Run times
 
-Wall time of `run -r cpd` on the same machine (28 processors):
+Wall time of `run -r cpd` with code-analyzer 5.16.0 on the same machine
+(28 processors). With 5.17.0, Nonprofit-Success-Pack (no file ignored)
+took 15.6 s with sf and 3.8 s with the port, lwc (no file ignored) 21.1 s
+and 1.1 s.
 
 | Project | sf | Port |
 |---|---|---|

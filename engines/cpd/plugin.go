@@ -1,6 +1,6 @@
 // Package cpd is a port of the cpd engine of code-analyzer-pmd-engine
-// 0.46.0, which finds duplicate blocks of code with the copy-paste
-// detector (CPD) of PMD 7.26.0.  Upstream runs CPD in Java; this package
+// 0.48.0, which finds duplicate blocks of code with the copy-paste
+// detector (CPD) of PMD 7.29.0.  Upstream runs CPD in Java; this package
 // ports CPD's match algorithm and builds CPD's token streams in Go (see
 // PORT_NOTES.md).
 package cpd
@@ -17,7 +17,7 @@ const EngineName = "cpd"
 
 // EngineVersion is the version of code-analyzer-pmd-engine this package
 // ports.
-const EngineVersion = "0.46.0"
+const EngineVersion = "0.48.0"
 
 // Plugin creates the cpd engine.  Upstream's PmdCpdEnginesPlugin creates
 // both the pmd and the cpd engine; in this port each engine has its own

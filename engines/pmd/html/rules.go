@@ -1,6 +1,6 @@
 package html
 
-// The Java rules of PMD 7.26.0's HTML category bestpractices
+// The Java rules of PMD 7.29.0's HTML category bestpractices
 // (pmd-html/src/main/java/net/sourceforge/pmd/lang/html/rule/
 // bestpractices/UnnecessaryTypeAttributeRule.java and
 // UseAltAttributeForImagesRule.java, BSD-style license). Each returns the

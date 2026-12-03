@@ -91,7 +91,7 @@ func (e *Engine) RunRules(ctx context.Context, ruleNames []string, options engin
 	e.EmitLogEvent(engineapi.LogLevelDebug, getMessage("WritingFlowLogToFile", logFile))
 	e.EmitRunRulesProgressEvent(preInvocationRunPercent, "")
 
-	results, err := e.runFlowScanner(ctx, workspace, targeted, logFile, options.WorkingFolder, ruleNames)
+	results, err := e.runFlowScanner(ctx, workspace, targeted, logFile, ruleNames)
 	if err != nil {
 		return engineapi.EngineRunResults{}, err
 	}
@@ -102,7 +102,7 @@ func (e *Engine) RunRules(ctx context.Context, ruleNames []string, options engin
 // runFlowScanner scans the targeted flows with the rules as queries and
 // converts the report into violations, as the TypeScript wrapper's
 // runFlowScannerRules and toEngineRunResults do.
-func (e *Engine) runFlowScanner(ctx context.Context, workspace, targeted []string, logFile, workingFolder string, ruleNames []string) (engineapi.EngineRunResults, error) {
+func (e *Engine) runFlowScanner(ctx context.Context, workspace, targeted []string, logFile string, ruleNames []string) (engineapi.EngineRunResults, error) {
 	queries := append([]string{}, ruleNames...)
 	job, err := scanner.Scan(ctx, scanner.Options{
 		WorkspaceFiles: workspace,
@@ -115,7 +115,7 @@ func (e *Engine) runFlowScanner(ctx context.Context, workspace, targeted []strin
 		},
 	})
 	if err != nil {
-		return engineapi.EngineRunResults{}, scanError(err, workingFolder)
+		return engineapi.EngineRunResults{}, scanError(err, logFile)
 	}
 	if err := validateResults(job); err != nil {
 		return engineapi.EngineRunResults{}, err
@@ -125,11 +125,10 @@ func (e *Engine) runFlowScanner(ctx context.Context, workspace, targeted []strin
 
 // scanError turns the outcomes in which upstream's Python process leaves no
 // usable results file into the errors the TypeScript wrapper throws.
-func scanError(err error, workingFolder string) error {
-	resultsFile := filepath.Join(workingFolder, "flowScannerResultsFile.json")
+func scanError(err error, logFile string) error {
 	switch {
 	case errors.Is(err, scanner.ErrNoResultsFile):
-		return errors.New("ENOENT: no such file or directory, open '" + resultsFile + "'")
+		return errors.New(getMessage("ResultsFileNotProduced", logFile))
 	case errors.Is(err, scanner.ErrEmptyResultsFile):
 		return errors.New(getMessage("ResultsFileNotValidJson", ""))
 	}

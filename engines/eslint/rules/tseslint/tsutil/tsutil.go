@@ -1,5 +1,5 @@
 // Package tsutil ports the helpers of @typescript-eslint/eslint-plugin
-// 8.68.0 (dist/util) and @typescript-eslint/utils 8.68.0 (ast-utils) that
+// 8.74.0 (dist/util) and @typescript-eslint/utils 8.74.0 (ast-utils) that
 // several of the plugin's rules use.
 package tsutil
 
@@ -210,6 +210,36 @@ func IsStartOfArrowFunctionBody(node ast.Node, sc *linter.SourceCode) bool {
 	}
 }
 
+// IsStartOfArrowFunctionBodyNeedingParentheses is the plugin's
+// isStartOfArrowFunctionBodyNeedingParentheses: whether node starts an
+// arrow function's expression body with firstToken an opening brace,
+// which would then start a block.
+func IsStartOfArrowFunctionBodyNeedingParentheses(node ast.Node, firstToken *linter.Token, sc *linter.SourceCode) bool {
+	return astutils.IsOpeningBraceToken(firstToken) && IsStartOfArrowFunctionBody(node, sc)
+}
+
+// IsStartOfExpressionStatementNeedingParentheses is the plugin's
+// isStartOfExpressionStatementNeedingParentheses: whether node starts an
+// expression statement with firstToken `{`, `class` or `function`, which
+// would then start a block or a declaration.
+func IsStartOfExpressionStatementNeedingParentheses(node ast.Node, firstToken *linter.Token) bool {
+	switch firstToken.Value {
+	case "{", "class", "function":
+		return astutils.IsStartOfExpressionStatement(node)
+	}
+	return false
+}
+
+// GetAwaitTokenRemovalRange is the plugin's getAwaitTokenRemovalRange: the
+// await keyword and what follows it up to the next token or comment.
+func GetAwaitTokenRemovalRange(sc *linter.SourceCode, awaitToken *linter.Token) ast.Range {
+	removal := ast.Range{awaitToken.Range[0], awaitToken.Range[1]}
+	if next := sc.GetTokenAfter(awaitToken, linter.IncludeComments()); next != nil {
+		removal[1] = next.Range[0]
+	}
+	return removal
+}
+
 // IsParenlessArrowFunction reports whether an arrow function has one
 // parameter without parentheses.
 func IsParenlessArrowFunction(node *ast.ArrowFunctionExpression, sc *linter.SourceCode) bool {
@@ -316,9 +346,16 @@ func IsAssignee(node ast.Node) bool {
 // calleeName in the scope of node resolves to no declared variable
 // (isReferenceToGlobalFunction).
 func IsReferenceToGlobalFunction(calleeName string, node ast.Node, sc *linter.SourceCode) bool {
-	for _, ref := range sc.GetScope(node).References {
-		if identifierName(ref.Identifier) == calleeName {
-			return ref.Resolved == nil || len(ref.Resolved.Defs) == 0
+	// The reference is not always in the scope of the node: a `switch`
+	// discriminant belongs to the switch scope but is referenced from the
+	// scope that contains the `switch`.
+	nodeRange := node.GetRange()
+	for s := sc.GetScope(node); s != nil; s = s.Upper {
+		for _, ref := range s.References {
+			identifierRange := ref.Identifier.GetRange()
+			if identifierName(ref.Identifier) == calleeName && identifierRange[0] >= nodeRange[0] && identifierRange[1] <= nodeRange[1] {
+				return ref.Resolved == nil || len(ref.Resolved.Defs) == 0
+			}
 		}
 	}
 	return true

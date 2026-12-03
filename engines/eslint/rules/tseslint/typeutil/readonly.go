@@ -82,16 +82,14 @@ func (r *readonlyChecker) object(t *tsapi.Type) readonlyness {
 	if len(properties) > 0 {
 		for _, property := range properties {
 			if r.options.TreatMethodsAsReadonly {
-				if d := property.ValueDeclaration; d != nil && d.Symbol() != nil && d.Symbol().Flags&tsapi.SymbolFlagsMethod != 0 {
+				if d := property.ValueDeclaration; d != nil && isMethodDeclaration(d) {
 					continue
 				}
-				if n := len(property.Declarations); n > 0 {
-					if d := property.Declarations[n-1]; d.Symbol() != nil && d.Symbol().Flags&tsapi.SymbolFlagsMethod != 0 {
-						continue
-					}
+				if n := len(property.Declarations); n > 0 && isMethodDeclaration(property.Declarations[n-1]) {
+					continue
 				}
 			}
-			if IsPropertyReadonlyInType(t, property.Name, r.c) {
+			if IsPropertySymbolReadonlyInType(t, property, r.c) {
 				continue
 			}
 			if d := property.ValueDeclaration; d != nil {
@@ -128,12 +126,12 @@ func (r *readonlyChecker) recurse(t *tsapi.Type) readonlyness {
 			if spec.isString() {
 				names = []string{spec.Name}
 			}
-			if slices.Contains(names, alias.Name) {
+			if slices.Contains(names, alias.Name) && (spec.isString() || specifierSourceMatches(r.program, r.c, spec, alias)) {
 				return readonlynessReadonly
 			}
 		}
 	}
-	if TypeMatchesSomeSpecifier(r.program, t, r.options.Allow) {
+	if TypeMatchesSomeSpecifier(r.program, r.c, t, r.options.Allow) {
 		return readonlynessReadonly
 	}
 	all := func(types []*tsapi.Type) readonlyness {
@@ -219,4 +217,87 @@ func isTypeBrandedLiteral(c *tsapi.Checker, t *tsapi.Type) bool {
 		}
 	}
 	return hadObjectLike && hadPrimitiveLike
+}
+
+// IsPropertySymbolReadonlyInType is type-utils's isPropertyReadonlyInType:
+// the property is readonly through its check flags (the properties of a
+// mapped type with a readonly modifier, or of an object literal in a const
+// assertion), or by ts-api-utils's isPropertyReadonlyInType.
+func IsPropertySymbolReadonlyInType(t *tsapi.Type, property *tsapi.Symbol, c *tsapi.Checker) bool {
+	return property.CheckFlags&tsapi.CheckFlagsReadonly != 0 || IsPropertyReadonlyInType(t, property.Name, c)
+}
+
+// isMethodDeclaration reports whether a declaration is one that
+// TypeScript's binder gives the Method flag: a method of a class, object
+// literal or interface, or a JavaScript assignment of a function to a
+// property of an object (obj.m = function () {}, obj.m = obj.m || () => {}),
+// other than one of this or of CommonJS exports.
+func isMethodDeclaration(declaration *tsapi.Node) bool {
+	if declaration.Kind == tsapi.KindMethodDeclaration || declaration.Kind == tsapi.KindMethodSignature {
+		return true
+	}
+	assignment := declaration
+	if assignment.Kind != tsapi.KindBinaryExpression {
+		assignment = declaration.Parent
+	}
+	if assignment == nil || assignment.Kind != tsapi.KindBinaryExpression {
+		return false
+	}
+	binary := assignment.AsBinaryExpression()
+	if binary.OperatorToken.Kind != tsapi.KindEqualsToken {
+		return false
+	}
+	left, right := binary.Left, binary.Right
+	var object *tsapi.Node
+	switch left.Kind {
+	case tsapi.KindPropertyAccessExpression:
+		object = left.AsPropertyAccessExpression().Expression
+	case tsapi.KindElementAccessExpression:
+		object = left.AsElementAccessExpression().Expression
+	default:
+		return false
+	}
+	if object.Kind == tsapi.KindThisKeyword || isCommonJSExports(object) {
+		return false
+	}
+	if isFunctionInitializer(right) {
+		return true
+	}
+	if right.Kind != tsapi.KindBinaryExpression {
+		return false
+	}
+	alternative := right.AsBinaryExpression()
+	operator := alternative.OperatorToken.Kind
+	return (operator == tsapi.KindBarBarToken || operator == tsapi.KindQuestionQuestionToken) &&
+		isSameEntityName(left, alternative.Left) && isFunctionInitializer(alternative.Right)
+}
+
+// isCommonJSExports reports whether an expression is exports or
+// module.exports.
+func isCommonJSExports(node *tsapi.Node) bool {
+	if node.Kind == tsapi.KindIdentifier {
+		return node.Text() == "exports"
+	}
+	if node.Kind != tsapi.KindPropertyAccessExpression {
+		return false
+	}
+	access := node.AsPropertyAccessExpression()
+	return access.Expression.Kind == tsapi.KindIdentifier && access.Expression.Text() == "module" && access.Name().Text() == "exports"
+}
+
+// isSameEntityName reports whether two expressions are the same
+// identifier or the same chain of property accesses (a.b.c).
+func isSameEntityName(a, b *tsapi.Node) bool {
+	if a.Kind == tsapi.KindIdentifier {
+		return b.Kind == tsapi.KindIdentifier && a.Text() == b.Text()
+	}
+	if a.Kind != tsapi.KindPropertyAccessExpression || b.Kind != tsapi.KindPropertyAccessExpression {
+		return false
+	}
+	accessA, accessB := a.AsPropertyAccessExpression(), b.AsPropertyAccessExpression()
+	return accessA.Name().Text() == accessB.Name().Text() && isSameEntityName(accessA.Expression, accessB.Expression)
+}
+
+func isFunctionInitializer(node *tsapi.Node) bool {
+	return node.Kind == tsapi.KindFunctionExpression || node.Kind == tsapi.KindArrowFunction
 }

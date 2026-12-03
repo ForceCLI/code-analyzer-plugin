@@ -23,7 +23,7 @@ func noUnsafeReturn(ctx *linter.RuleContext) linter.Listeners {
 			return
 		}
 		tsNode := services.ESTreeNodeToTSNode(returnNode)
-		anyType := tu.DiscriminateAnyType(checker.GetTypeAtLocation(tsNode), checker, tsNode)
+		anyType := tu.DiscriminateAnyType(checker.GetTypeAtLocation(tsNode), checker, services.Program, tsNode)
 		returnNodeType := services.GetTypeAtLocation(returnNode)
 		constrainedReturnNodeType := tu.GetConstrainedTypeAtLocation(services, returnNode)
 		functionTSNode := services.ESTreeNodeToTSNode(functionNode)

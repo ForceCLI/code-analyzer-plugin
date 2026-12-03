@@ -80,11 +80,11 @@ const (
 
 // DiscriminateAnyType is type-utils's discriminateAnyType: whether a type
 // is any, an array of any, a thenable of any, or none of these.
-func DiscriminateAnyType(t *tsapi.Type, c *tsapi.Checker, node *tsapi.Node) AnyType {
-	return discriminateAnyType(t, c, node, map[*tsapi.Type]bool{})
+func DiscriminateAnyType(t *tsapi.Type, c *tsapi.Checker, program *tsapi.Program, node *tsapi.Node) AnyType {
+	return discriminateAnyType(t, c, program, node, map[*tsapi.Type]bool{})
 }
 
-func discriminateAnyType(t *tsapi.Type, c *tsapi.Checker, node *tsapi.Node, visited map[*tsapi.Type]bool) AnyType {
+func discriminateAnyType(t *tsapi.Type, c *tsapi.Checker, program *tsapi.Program, node *tsapi.Node, visited map[*tsapi.Type]bool) AnyType {
 	if visited[t] {
 		return AnyTypeSafe
 	}
@@ -96,10 +96,14 @@ func discriminateAnyType(t *tsapi.Type, c *tsapi.Checker, node *tsapi.Node, visi
 		return AnyTypeAnyArray
 	}
 	for _, part := range TypeConstituents(t) {
+		// A generic Awaited<T> is already awaited.
+		if alias := AliasSymbol(part); alias != nil && alias.Name == "Awaited" && IsSymbolFromDefaultLibrary(program, alias) {
+			continue
+		}
 		if !IsThenableType(c, node, part) {
 			continue
 		}
-		if awaited := c.GetAwaitedType(part); awaited != nil && discriminateAnyType(awaited, c, node, visited) == AnyTypeAny {
+		if awaited := c.GetAwaitedType(part); awaited != nil && discriminateAnyType(awaited, c, program, node, visited) == AnyTypeAny {
 			return AnyTypePromiseAny
 		}
 	}

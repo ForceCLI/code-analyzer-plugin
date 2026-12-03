@@ -1,0 +1,9 @@
+[
+ {
+  "file": "prefer-readonly-parameter-types.json",
+  "code": "\nfunction Factory() {\n  this.method = function () {};\n}\n/** @param {Factory} arg */\nfunction foo(arg) {}\n          ",
+  "difference": "TypeScript 7 does not treat a JavaScript function that assigns properties of this as a constructor (a class), so the JSDoc type {Factory} of a parameter does not resolve and is the error type, which is any, and any is readonly. TypeScript 5.9 gives the instance type of Factory, whose property method (this.method = function () {}) is mutable and not a method, so upstream reports the parameter",
+  "typescript": true,
+  "messages": []
+ }
+]

@@ -160,7 +160,7 @@
   },
   {
    "valid": false,
-   "code": "\ndeclare module foo {\n  declare module bar {}\n}\n      ",
+   "code": "\ndeclare module foo {\n  declare namespace bar {}\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -190,7 +190,25 @@
       "text": "namespace"
      },
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare namespace foo {\n  declare module bar {}\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/prefer-namespace-keyword",
      "fatal": false,
@@ -201,8 +219,8 @@
      "endColumn": 24,
      "fix": {
       "range": [
-       32,
-       38
+       35,
+       41
       ],
       "text": "namespace"
      },

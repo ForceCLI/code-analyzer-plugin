@@ -20,7 +20,7 @@ import (
 
 // runWorkspaceRules are the rules sf_run_runWorkspace.json was captured
 // with: sf code-analyzer run -w . -r pmd:<rule> ... in
-// testdata/runWorkspace.
+// testdata/runWorkspace (code-analyzer 5.16.0; 5.17.0 reports the same).
 var runWorkspaceRules = []string{"EmptyCatchBlock", "EmptyIfStmt", "AvoidDebugStatements", "ForLoopsMustUseBraces",
 	"IfStmtsMustUseBraces", "WhileLoopsMustUseBraces", "IfElseStmtsMustUseBraces", "AvoidDirectAccessTriggerMap"}
 
@@ -200,7 +200,8 @@ func TestRunRules_with_only_rules_that_are_not_ported_warns_and_reports_nothing(
 // apex/rules ports.
 var portedApexJavaRules = slices.Concat([]string{"AvoidGlobalModifier", "AvoidLogicInTrigger", "ApexCRUDViolation"},
 	[]string{"ApexAssertionsShouldIncludeMessage", "ApexUnitTestClassShouldHaveAsserts",
-		"ApexUnitTestClassShouldHaveRunAs", "ApexUnitTestShouldNotUseSeeAllDataTrue", "QueueableWithoutFinalizer",
+		"ApexUnitTestClassShouldHaveRunAs", "ApexUnitTestClassShouldHaveRunRelevantTestsAnnotation",
+		"ApexUnitTestShouldNotUseSeeAllDataTrue", "QueueableWithoutFinalizer",
 		"UnusedLocalVariable", "AnnotationsNamingConventions", "ClassNamingConventions",
 		"FieldDeclarationsShouldBeAtStart", "FieldNamingConventions", "FormalParameterNamingConventions",
 		"LocalVariableNamingConventions", "MethodNamingConventions", "PropertyNamingConventions"},
@@ -349,7 +350,7 @@ func TestDescribeRulesFor_matches_the_rule_count_of_each_language(t *testing.T) 
 	for _, info := range infos {
 		counts[info.LanguageID]++
 	}
-	want := map[string]int{"apex": 84, "ecmascript": 19, "html": 5, "visualforce": 11, "xml": 15}
+	want := map[string]int{"apex": 85, "ecmascript": 19, "html": 5, "visualforce": 11, "xml": 15}
 	for lang, n := range want {
 		if counts[lang] != n {
 			t.Errorf("%s: %d rules, want %d", lang, counts[lang], n)

@@ -710,7 +710,8 @@ func (e *Engine) lintFile(l *linter.Linter, configs *configArray, file string, t
 		}
 		var programScope *linter.ProgramScope
 		if options, ok := typeinfo.ScopeOptionsOfConfig(tsconfig); ok {
-			programScope = &linter.ProgramScope{Lib: options.Lib, JSXPragma: options.JSXPragma, JSXFragmentName: options.JSXFragmentName}
+			programScope = &linter.ProgramScope{Lib: options.Lib, JSXPragma: options.JSXPragma, JSXFragmentName: options.JSXFragmentName,
+				AutomaticJSXRuntime: options.AutomaticJSXRuntime}
 		}
 		return e.verify(l, config, result, ruleFilter, onSourceCode, programScope)
 	}

@@ -84,10 +84,30 @@ func (r *tsReferencer) populateGlobalsFromLib(globalScope *Scope) {
 	if err != nil {
 		panic(&analysisError{err.Error()})
 	}
+	// A name that one lib declares as a type and another as a value is
+	// both (typescript-eslint 8.74.0); the variables keep the order of each
+	// name's first declaration.
+	type libVariable struct {
+		name            string
+		isType, isValue bool
+	}
+	var variables []*libVariable
+	byName := map[string]*libVariable{}
 	for _, lib := range libs {
 		for _, v := range lib.variables {
-			globalScope.defineImplicitLibVariable(v.name, v.kind != tsValue, v.kind != tsType)
+			isType, isValue := v.kind != tsValue, v.kind != tsType
+			if existing := byName[v.name]; existing != nil {
+				existing.isType = existing.isType || isType
+				existing.isValue = existing.isValue || isValue
+				continue
+			}
+			variable := &libVariable{name: v.name, isType: isType, isValue: isValue}
+			byName[v.name] = variable
+			variables = append(variables, variable)
 		}
+	}
+	for _, v := range variables {
+		globalScope.defineImplicitLibVariable(v.name, v.isType, v.isValue)
 	}
 	globalScope.defineImplicitLibVariable("const", true, false)
 }

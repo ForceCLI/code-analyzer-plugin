@@ -24,7 +24,8 @@ var xmlRules = []string{"AvoidApiSessionId", "AvoidAuraWithLockerDisabled", "Avo
 // TestRunRules_matches_code_analyzer_on_the_xml_workspace compares a run of
 // the 15 XML rules with what sf reported for testdata/xmlWorkspace
 // (testdata/sf_run_xmlWorkspace.json, captured with code-analyzer 5.16.0
-// by sf code-analyzer run -w testdata/xmlWorkspace -r pmd:XML): every
+// by sf code-analyzer run -w testdata/xmlWorkspace -r pmd:XML; 5.17.0
+// reports the same): every
 // rule's violations, the processing errors of 22 malformed files, and
 // the order.  The port differs where upstream has a bug (PORT_NOTES.md,
 // "Upstream bugs not reproduced"):

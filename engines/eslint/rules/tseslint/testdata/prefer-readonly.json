@@ -1345,7 +1345,7 @@
   },
   {
    "valid": true,
-   "code": "\nclass TestStaticPrivateAccessor {\n  private static accessor staticAcc = 1;\n}\n    ",
+   "code": "\nclass TestStaticPrivateAccessor {\n  private static accessor staticAcc = 1;\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1363,7 +1363,7 @@
   },
   {
    "valid": true,
-   "code": "\nclass TestStaticPrivateFieldAccessor {\n  static accessor #staticAcc = 1;\n}\n    ",
+   "code": "\nclass TestStaticPrivateFieldAccessor {\n  static accessor #staticAcc = 1;\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1381,7 +1381,7 @@
   },
   {
    "valid": true,
-   "code": "\nclass TestPrivateAccessor {\n  private accessor acc = 3;\n}\n    ",
+   "code": "\nclass TestPrivateAccessor {\n  private accessor acc = 3;\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1399,7 +1399,7 @@
   },
   {
    "valid": true,
-   "code": "\nclass TestPrivateFieldAccessor {\n  accessor #acc = 3;\n}\n    ",
+   "code": "\nclass TestPrivateFieldAccessor {\n  accessor #acc = 3;\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1435,7 +1435,7 @@
   },
   {
    "valid": false,
-   "code": "\nclass Test2 {\n  // should report\n  private [Symbol.iterator] = 7;\n}\n\nclass Test4 {\n  // should report\n  private [1] = 7;\n}\n      ",
+   "code": "\nclass Test2 {\n  // should report\n  private [Symbol.iterator] = 7;\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1466,19 +1466,38 @@
       "text": "readonly "
      },
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Test4 {\n  // should report\n  private [1] = 7;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/prefer-readonly",
      "fatal": false,
      "message": "Member '1' is never reassigned; mark it as `readonly`.",
-     "line": 9,
+     "line": 4,
      "column": 3,
-     "endLine": 9,
+     "endLine": 4,
      "endColumn": 14,
      "fix": {
       "range": [
-       113,
-       113
+       44,
+       44
       ],
       "text": "readonly "
      },
@@ -1632,7 +1651,7 @@
   },
   {
    "valid": false,
-   "code": "\nclass TestIncorrectlyModifiableInline {\n  private incorrectlyModifiableInline = 7;\n\n  public createConfusingChildClass() {\n    return class {\n      private incorrectlyModifiableInline = 7;\n    };\n  }\n}\n      ",
+   "code": "\nclass TestIncorrectlyModifiableInline {\n  private incorrectlyModifiableInline = 7;\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1663,19 +1682,38 @@
       "text": "readonly "
      },
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass TestIncorrectlyModifiableInline {\n  public createConfusingChildClass() {\n    return class {\n      private incorrectlyModifiableInline = 7;\n    };\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/prefer-readonly",
      "fatal": false,
      "message": "Member 'incorrectlyModifiableInline' is never reassigned; mark it as `readonly`.",
-     "line": 7,
+     "line": 5,
      "column": 7,
-     "endLine": 7,
+     "endLine": 5,
      "endColumn": 42,
      "fix": {
       "range": [
-       157,
-       157
+       113,
+       113
       ],
       "text": "readonly "
      },
@@ -1685,7 +1723,7 @@
   },
   {
    "valid": false,
-   "code": "\nclass TestIncorrectlyModifiableInline {\n  #incorrectlyModifiableInline = 7;\n\n  public createConfusingChildClass() {\n    return class {\n      #incorrectlyModifiableInline = 7;\n    };\n  }\n}\n      ",
+   "code": "\nclass TestIncorrectlyModifiableInline {\n  #incorrectlyModifiableInline = 7;\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1716,19 +1754,38 @@
       "text": "readonly "
      },
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass TestIncorrectlyModifiableInline {\n  public createConfusingChildClass() {\n    return class {\n      #incorrectlyModifiableInline = 7;\n    };\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/prefer-readonly",
      "fatal": false,
      "message": "Member '#incorrectlyModifiableInline' is never reassigned; mark it as `readonly`.",
-     "line": 7,
+     "line": 5,
      "column": 7,
-     "endLine": 7,
+     "endLine": 5,
      "endColumn": 35,
      "fix": {
       "range": [
-       142,
-       142
+       105,
+       105
       ],
       "text": "readonly "
      },

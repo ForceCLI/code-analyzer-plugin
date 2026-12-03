@@ -1,0 +1,601 @@
+{
+ "rule": "@typescript-eslint/no-generated-empty-object-type",
+ "skipped": 0,
+ "skippedReasons": {},
+ "cases": [
+  {
+   "valid": true,
+   "code": "\ntype Data = { name: string; num: number };\ntype Expected = Omit<Data, 'name'>;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype Data = { name: string; num: number };\ndeclare function doSomething<T extends Omit<Data, 'name'>>(param: T): void;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype Names = Array<string>;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype Empty = {};\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype Explicit = {} | { value: number };\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ninterface Empty {}\ntype Alias = Empty;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Empty {}\ntype Alias = Empty;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype Dictionary = Record<string, never>;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype Callable = () => void;\ntype Aliased = Exclude<Callable, undefined>;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype Data = { name: string; num: number };\ntype NullableData = null | Data;\ntype Intersected = Omit<NullableData, 'name'> & { other: string };\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype Data = { name: string; value: number };\ntype Data2 = { name: string };\ntype DistributiveOmit<T, K extends PropertyKey> = T extends unknown\n  ? Omit<T, K>\n  : never;\ntype Expected = DistributiveOmit<Data | Data2, 'name'> & {\n  other: string;\n};\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare function getEnumNames<T extends string>(\n  myEnum: Record<T, unknown>,\n): T[];\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype MakeRequired<Base, Key extends keyof Base> = Omit<Base, Key> &\n  Required<Record<Key, NonNullable<Base[Key]>>>;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype Emptied<T> = Omit<T, keyof T>;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype Keys<T> = T extends infer U ? keyof U : never;\ntype Mapped<T extends object> = { [Key in Keys<T>]: Key };\ntype Referenced<T extends object> = Mapped<T>;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype Keys<T> = T extends infer U ? keyof U : never;\ntype Mapped<T extends object> = { [Key in Keys<T>]: Key };\ntype Indexed<T extends object> = Mapped<T>[Keys<T>];\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype Keys<T> = T extends infer U ? keyof U : never;\ntype Remapped<T extends object> = {\n  [Key in Keys<T> as `get${string & Key}`]: () => void;\n};\ntype Referenced<T extends object> = Remapped<T>;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype Keys<T> = T extends infer U ? keyof U : never;\ntype ReadonlyMapped<T extends object> = { readonly [Key in Keys<T>]: number };\ntype Referenced<T extends object> = ReadonlyMapped<T>;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\ntype Data = { name: string; num: number };\ntype NullableData = null | Data;\ntype Unexpected = Omit<NullableData, 'name'>;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-generated-empty-object-type",
+     "fatal": false,
+     "message": "This type resolves to `{}`, the empty object type. This was likely not intentional.",
+     "line": 4,
+     "column": 19,
+     "endLine": 4,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype Data = { name: string; num: number };\ntype NullableData = null | Data;\nfunction doSomething<T extends Omit<NullableData, 'name'>>(param: T) {}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-generated-empty-object-type",
+     "fatal": false,
+     "message": "This type resolves to `{}`, the empty object type. This was likely not intentional.",
+     "line": 4,
+     "column": 32,
+     "endLine": 4,
+     "endColumn": 58,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype Data = { name: string; num: number };\ntype Unexpected = Pick<Data, never>;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-generated-empty-object-type",
+     "fatal": false,
+     "message": "This type resolves to `{}`, the empty object type. This was likely not intentional.",
+     "line": 3,
+     "column": 19,
+     "endLine": 3,
+     "endColumn": 36,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype Unexpected = NonNullable<unknown>;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-generated-empty-object-type",
+     "fatal": false,
+     "message": "This type resolves to `{}`, the empty object type. This was likely not intentional.",
+     "line": 2,
+     "column": 19,
+     "endLine": 2,
+     "endColumn": 39,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype Data = { name: string; num: number };\ntype NullableData = null | Data;\ndeclare const unexpected: Omit<NullableData, 'name'>;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-generated-empty-object-type",
+     "fatal": false,
+     "message": "This type resolves to `{}`, the empty object type. This was likely not intentional.",
+     "line": 4,
+     "column": 27,
+     "endLine": 4,
+     "endColumn": 53,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype Data = { name: string; num: number };\ntype NullableData = null | Data;\ntype Unexpected = Omit<NullableData, 'name'>;\ntype Referencing = Unexpected;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-generated-empty-object-type",
+     "fatal": false,
+     "message": "This type resolves to `{}`, the empty object type. This was likely not intentional.",
+     "line": 4,
+     "column": 19,
+     "endLine": 4,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype Data = { name: string; num: number };\ntype NullableData = null | Data;\ntype Unexpected = Array<Omit<NullableData, 'name'>>;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-generated-empty-object-type",
+     "fatal": false,
+     "message": "This type resolves to `{}`, the empty object type. This was likely not intentional.",
+     "line": 4,
+     "column": 25,
+     "endLine": 4,
+     "endColumn": 51,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype Data = { name: string; value: number };\ntype Data2 = { name: string };\ntype DistributiveOmit<T, K extends PropertyKey> = T extends unknown\n  ? Omit<T, K>\n  : never;\ntype Unexpected = DistributiveOmit<Data | Data2, 'name'>;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-generated-empty-object-type",
+     "fatal": false,
+     "message": "This type resolves to `{}`, the empty object type. This was likely not intentional.",
+     "line": 7,
+     "column": 19,
+     "endLine": 7,
+     "endColumn": 57,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype Data = { a: string };\ntype Unexpected = Omit<Data, 'a'> & Omit<Data, 'a'>;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-generated-empty-object-type",
+     "fatal": false,
+     "message": "This type resolves to `{}`, the empty object type. This was likely not intentional.",
+     "line": 3,
+     "column": 19,
+     "endLine": 3,
+     "endColumn": 52,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  }
+ ]
+}

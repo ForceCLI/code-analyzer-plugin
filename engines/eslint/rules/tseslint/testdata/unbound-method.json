@@ -59,6 +59,42 @@
   },
   {
    "valid": true,
+   "code": "\nconst collator = new Intl.Collator('en');\n['a', 'b'].sort(collator.compare);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst { compare } = new Intl.Collator('en');\ncompare('a', 'b');\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
    "code": "\nconst foo = Number;\n['1', '2', '3'].map(foo.parseInt);\n    ",
    "options": [],
    "parser": "typescript",
@@ -474,6 +510,24 @@
   {
    "valid": true,
    "code": "\nconst o = {\n  f: function (this: void) {},\n};\nconst f = o.f;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo {\n  f = function (this: void) {};\n}\nconst f = new Foo().f;\n    ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -2657,7 +2711,7 @@
   },
   {
    "valid": false,
-   "code": "\nclass ContainsMethods {\n  bound?: () => void;\n  unbound?(): void;\n\n  static boundStatic?: () => void;\n  static unboundStatic?(): void;\n}\n\nlet instance = new ContainsMethods();\n\nconst arith = {\n  double(this: void, x: number): number {\n    return x * 2;\n  },\n};\n\nfunction foo(arg: ContainsMethods | null) {\n  const unbound = arg?.unbound;\n  arg.unbound += 1;\n  arg?.unbound as any;\n}\n      ",
+   "code": "\nclass ContainsMethods {\n  bound?: () => void;\n  unbound?(): void;\n\n  static boundStatic?: () => void;\n  static unboundStatic?(): void;\n}\n\nlet instance = new ContainsMethods();\n\nconst arith = {\n  double(this: void, x: number): number {\n    return x * 2;\n  },\n};\n\nfunction foo(arg: ContainsMethods | null) {\n  const unbound = arg?.unbound;\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -2682,25 +2736,63 @@
      "endColumn": 31,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass ContainsMethods {\n  bound?: () => void;\n  unbound?(): void;\n\n  static boundStatic?: () => void;\n  static unboundStatic?(): void;\n}\n\nlet instance = new ContainsMethods();\n\nconst arith = {\n  double(this: void, x: number): number {\n    return x * 2;\n  },\n};\n\nfunction foo(arg: ContainsMethods | null) {\n  arg.unbound += 1;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/unbound-method",
      "fatal": false,
      "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. \nIf a function does not access `this`, it can be annotated with `this: void`.",
-     "line": 20,
+     "line": 19,
      "column": 3,
-     "endLine": 20,
+     "endLine": 19,
      "endColumn": 14,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass ContainsMethods {\n  bound?: () => void;\n  unbound?(): void;\n\n  static boundStatic?: () => void;\n  static unboundStatic?(): void;\n}\n\nlet instance = new ContainsMethods();\n\nconst arith = {\n  double(this: void, x: number): number {\n    return x * 2;\n  },\n};\n\nfunction foo(arg: ContainsMethods | null) {\n  arg?.unbound as any;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/unbound-method",
      "fatal": false,
      "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. \nIf a function does not access `this`, it can be annotated with `this: void`.",
-     "line": 21,
+     "line": 19,
      "column": 3,
-     "endLine": 21,
+     "endLine": 19,
      "endColumn": 15,
      "fix": null,
      "suggestions": []
@@ -3181,7 +3273,7 @@
     {
      "ruleId": "@typescript-eslint/unbound-method",
      "fatal": false,
-     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. ",
+     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. \nIf a function does not access `this`, it can be annotated with `this: void`.",
      "line": 6,
      "column": 21,
      "endLine": 6,
@@ -3451,6 +3543,36 @@
     {
      "ruleId": "@typescript-eslint/unbound-method",
      "fatal": false,
+     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. \nIf a function does not access `this`, it can be annotated with `this: void`.",
+     "line": 5,
+     "column": 17,
+     "endLine": 5,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  unbound = function (this: Foo) {};\n}\nconst unbound = new Foo().unbound;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/unbound-method",
+     "fatal": false,
      "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. ",
      "line": 5,
      "column": 17,
@@ -3511,7 +3633,7 @@
     {
      "ruleId": "@typescript-eslint/unbound-method",
      "fatal": false,
-     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. ",
+     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. \nIf a function does not access `this`, it can be annotated with `this: void`.",
      "line": 5,
      "column": 9,
      "endLine": 5,
@@ -3571,7 +3693,7 @@
     {
      "ruleId": "@typescript-eslint/unbound-method",
      "fatal": false,
-     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. ",
+     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. \nIf a function does not access `this`, it can be annotated with `this: void`.",
      "line": 6,
      "column": 4,
      "endLine": 6,
@@ -3601,7 +3723,7 @@
     {
      "ruleId": "@typescript-eslint/unbound-method",
      "fatal": false,
-     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. ",
+     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. \nIf a function does not access `this`, it can be annotated with `this: void`.",
      "line": 5,
      "column": 16,
      "endLine": 5,
@@ -3631,7 +3753,7 @@
     {
      "ruleId": "@typescript-eslint/unbound-method",
      "fatal": false,
-     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. ",
+     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. \nIf a function does not access `this`, it can be annotated with `this: void`.",
      "line": 6,
      "column": 16,
      "endLine": 6,
@@ -3661,7 +3783,7 @@
     {
      "ruleId": "@typescript-eslint/unbound-method",
      "fatal": false,
-     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. ",
+     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. \nIf a function does not access `this`, it can be annotated with `this: void`.",
      "line": 6,
      "column": 16,
      "endLine": 6,
@@ -3721,7 +3843,7 @@
     {
      "ruleId": "@typescript-eslint/unbound-method",
      "fatal": false,
-     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. ",
+     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. \nIf a function does not access `this`, it can be annotated with `this: void`.",
      "line": 5,
      "column": 16,
      "endLine": 5,
@@ -3751,7 +3873,7 @@
     {
      "ruleId": "@typescript-eslint/unbound-method",
      "fatal": false,
-     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. ",
+     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. \nIf a function does not access `this`, it can be annotated with `this: void`.",
      "line": 6,
      "column": 8,
      "endLine": 6,
@@ -3781,7 +3903,7 @@
     {
      "ruleId": "@typescript-eslint/unbound-method",
      "fatal": false,
-     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. ",
+     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. \nIf a function does not access `this`, it can be annotated with `this: void`.",
      "line": 6,
      "column": 8,
      "endLine": 6,
@@ -3811,7 +3933,7 @@
     {
      "ruleId": "@typescript-eslint/unbound-method",
      "fatal": false,
-     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. ",
+     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. \nIf a function does not access `this`, it can be annotated with `this: void`.",
      "line": 5,
      "column": 14,
      "endLine": 5,
@@ -3841,7 +3963,7 @@
     {
      "ruleId": "@typescript-eslint/unbound-method",
      "fatal": false,
-     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. ",
+     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. \nIf a function does not access `this`, it can be annotated with `this: void`.",
      "line": 5,
      "column": 9,
      "endLine": 5,
@@ -3871,7 +3993,7 @@
     {
      "ruleId": "@typescript-eslint/unbound-method",
      "fatal": false,
-     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. ",
+     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. \nIf a function does not access `this`, it can be annotated with `this: void`.",
      "line": 8,
      "column": 16,
      "endLine": 8,
@@ -3901,7 +4023,7 @@
     {
      "ruleId": "@typescript-eslint/unbound-method",
      "fatal": false,
-     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. ",
+     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. \nIf a function does not access `this`, it can be annotated with `this: void`.",
      "line": 5,
      "column": 16,
      "endLine": 5,
@@ -3931,7 +4053,7 @@
     {
      "ruleId": "@typescript-eslint/unbound-method",
      "fatal": false,
-     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. ",
+     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. \nIf a function does not access `this`, it can be annotated with `this: void`.",
      "line": 8,
      "column": 16,
      "endLine": 8,
@@ -3961,7 +4083,7 @@
     {
      "ruleId": "@typescript-eslint/unbound-method",
      "fatal": false,
-     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. ",
+     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. \nIf a function does not access `this`, it can be annotated with `this: void`.",
      "line": 5,
      "column": 16,
      "endLine": 5,
@@ -3991,7 +4113,7 @@
     {
      "ruleId": "@typescript-eslint/unbound-method",
      "fatal": false,
-     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. ",
+     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. \nIf a function does not access `this`, it can be annotated with `this: void`.",
      "line": 8,
      "column": 16,
      "endLine": 8,
@@ -4021,7 +4143,7 @@
     {
      "ruleId": "@typescript-eslint/unbound-method",
      "fatal": false,
-     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. ",
+     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. \nIf a function does not access `this`, it can be annotated with `this: void`.",
      "line": 8,
      "column": 16,
      "endLine": 8,
@@ -4051,7 +4173,7 @@
     {
      "ruleId": "@typescript-eslint/unbound-method",
      "fatal": false,
-     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. ",
+     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. \nIf a function does not access `this`, it can be annotated with `this: void`.",
      "line": 10,
      "column": 16,
      "endLine": 10,
@@ -4626,6 +4748,96 @@
      "column": 1,
      "endLine": 6,
      "endColumn": 7,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst collator = new Intl.Collator('en');\nconst f = collator.resolvedOptions;\nf();\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/unbound-method",
+     "fatal": false,
+     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. \nIf a function does not access `this`, it can be annotated with `this: void`.",
+     "line": 3,
+     "column": 11,
+     "endLine": 3,
+     "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  compare(a: string, b: string): number {\n    return a.length - b.length;\n  }\n}\ndeclare const foo: Foo;\nconst f = foo.compare;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/unbound-method",
+     "fatal": false,
+     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. \nIf a function does not access `this`, it can be annotated with `this: void`.",
+     "line": 8,
+     "column": 11,
+     "endLine": 8,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Collator {\n  compare(a: string, b: string): number {\n    return a.length - b.length;\n  }\n}\ndeclare const collator: Collator;\nconst f = collator.compare;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/unbound-method",
+     "fatal": false,
+     "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. \nIf a function does not access `this`, it can be annotated with `this: void`.",
+     "line": 8,
+     "column": 11,
+     "endLine": 8,
+     "endColumn": 27,
      "fix": null,
      "suggestions": []
     }

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Writes the generated tables of the scope package from the node_modules
-// folder of @salesforce/plugin-code-analyzer 5.16.0:
+// folder of @salesforce/plugin-code-analyzer 5.17.0:
 //   - visitor_keys_gen.go: the child visitor keys that esrecurse uses in
 //     eslint-scope 8.4.0 under ESLint 9.39.5 (estraverse 5.3.0 keys with
 //     eslint-visitor-keys 4.2.1 keys over them) and in eslint-scope 5.1.1
@@ -109,7 +109,7 @@ for (const v of versions) {
 }
 out += '}\n\n';
 out += globalsList('EngineBaseConfigGlobals',
-	'EngineBaseConfigGlobals is languageOptions.globals of the first configuration of the upstream eslint engine 0.47.0 (base-config.ts): the Aura globals, then globals ' +
+	'EngineBaseConfigGlobals is languageOptions.globals of the first configuration of the upstream eslint engine 0.48.0 (base-config.ts): the Aura globals, then globals ' +
 	require(resolveFrom('globals/package.json', engineDist)).version + ' node, browser and es2017.',
 	{
 		$A: 'readonly', $Browser: 'readonly', $ContentAsset: 'readonly', $Label: 'readonly', $Locale: 'readonly', $Resource: 'readonly',
@@ -130,7 +130,10 @@ fs.writeFileSync(path.join(outDir, 'globals_gen.go'), out);
 
 // @typescript-eslint/scope-manager: the visitor keys of
 // @typescript-eslint/visitor-keys and the lib definitions.
-const tsScopeDir = path.dirname(resolveFrom('@typescript-eslint/scope-manager/package.json', nodeModules));
+// The scope manager that @typescript-eslint/parser loads, which may be
+// another version than the one at the top of node_modules.
+const tsParserDir = path.dirname(resolveFrom('@typescript-eslint/parser/package.json', nodeModules));
+const tsScopeDir = path.dirname(resolveFrom('@typescript-eslint/scope-manager/package.json', tsParserDir));
 const tsScopeVersion = require(path.join(tsScopeDir, 'package.json')).version;
 const tsKeysDir = path.dirname(resolveFrom('@typescript-eslint/visitor-keys/package.json', tsScopeDir));
 const tsVisitorKeys = require(resolveFrom('@typescript-eslint/visitor-keys', tsScopeDir)).visitorKeys;

@@ -12,10 +12,10 @@ const EngineName = "pmd"
 
 // EngineVersion is the version of code-analyzer-pmd-engine this package
 // ports.
-const EngineVersion = "0.46.0"
+const EngineVersion = "0.48.0"
 
 // PMDVersion is the version of PMD whose rules the engine describes.
-const PMDVersion = "7.26.0"
+const PMDVersion = "7.29.0"
 
 // Plugin creates the pmd engine.  Upstream's PmdCpdEnginesPlugin also
 // creates the cpd engine, which this port's engines/cpd package creates.

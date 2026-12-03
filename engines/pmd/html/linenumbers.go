@@ -24,6 +24,8 @@ type lineNumbers struct {
 	quirks bool
 }
 
+// indexOf is PMD's Chars.indexOf, which, unlike String.indexOf, finds
+// nothing when from is negative.
 func (l *lineNumbers) indexOf(s string, from int) int {
 	needle := utf16Of(s)
 	limit := len(l.text) - len(needle)
@@ -78,17 +80,21 @@ func (l *lineNumbers) determine(n *Node, index int) int {
 	case n.Type == ElementNode && n.closeEnd >= 0:
 		next = n.closeEnd
 	}
-	n.endOffset = max(next-1, n.startOffset)
+	n.endOffset = next
 	return next
 }
 
-// determineQuirks is determineLocation as PMD computes it.
+// determineQuirks is determineLocation as PMD 7.29.0 computes it.
 func (l *lineNumbers) determineQuirks(n *Node, index int) int {
 	next := index
 	nodeLength, textLength := 0, 0
 	switch n.Type {
 	case CommentNode:
-		next = l.indexOf("<!--", next)
+		// indexOfComment: jsoup makes comments of markup such as <!x>
+		// and </ x>, which have no "<!--".
+		if i := l.indexOf("<!--", next); i >= 0 {
+			next = i
+		}
 	case ElementNode:
 		next = l.indexOf("<"+n.Name, next)
 		nodeLength = l.indexOf(">", next) - next + 1
@@ -111,7 +117,16 @@ func (l *lineNumbers) determineQuirks(n *Node, index int) int {
 	case n.Type == ElementNode && hasClose:
 		next += 2 + u16len(n.Name) + 1
 	case n.Type == CommentNode:
-		next += 4 + 3 + u16len(n.Text)
+		// endOfComment
+		marker := ">"
+		if l.startsWith("<!--", next) {
+			marker = "-->"
+		}
+		if i := l.indexOf(marker, next); i >= 0 {
+			next = i + u16len(marker)
+		} else {
+			next = len(l.text)
+		}
 	case n.Type == TextNode:
 		next += textLength
 	case n.Type == CDataNode:
@@ -121,7 +136,7 @@ func (l *lineNumbers) determineQuirks(n *Node, index int) int {
 	case n.Type == DocumentTypeNode:
 		next = l.indexOf(">", next) + 1
 	}
-	n.endOffset = next - 1
+	n.endOffset = next
 	return next
 }
 
@@ -172,6 +187,16 @@ func (p *positioner) lineColumnAtOffset(offset int, inclusive bool) (int, int) {
 		return lineIdx, p.lastColumnOfLine(lineIdx)
 	}
 	return line, 1 + offset - p.lineOffsets[lineIdx]
+}
+
+// region is the Region of the offsets start and end, as
+// TextDocument.toLocation gives it for a TextRegion of both offsets.
+func (p *positioner) region(start, end int) *Region {
+	bl, bc, el, ec, ok := p.location(start, end)
+	if !ok {
+		return nil
+	}
+	return &Region{BeginLine: bl, BeginColumn: bc, EndLine: el, EndColumn: ec}
 }
 
 // location gives the coordinates of the region from start to end, as

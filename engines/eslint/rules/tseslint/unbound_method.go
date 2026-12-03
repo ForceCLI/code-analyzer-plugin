@@ -53,6 +53,11 @@ func init() {
 	}
 }
 
+// nativelyBoundInstanceMethods are methods of built-in class instances
+// that the ECMAScript specification binds to their instance but that the
+// lib files declare as plain methods (Intl.Collator.prototype.compare).
+var nativelyBoundInstanceMethods = map[string]bool{"Collator.compare": true}
+
 var unboundMethodSupportedGlobalTypes = []string{
 	"NumberConstructor", "ObjectConstructor", "StringConstructor", "SymbolConstructor", "ArrayConstructor", "Array",
 	"ProxyConstructor", "Console", "DateConstructor", "Atomics", "Math", "JSON",
@@ -119,6 +124,13 @@ func unboundMethod(ctx *linter.RuleContext) linter.Listeners {
 			objectSymbol := services.GetSymbolAtLocation(object)
 			notImported := objectSymbol != nil && objectSymbol.ValueDeclaration != nil && currentSourceFile != nil && currentSourceFile.AsNode() != sourceFileOfNode(objectSymbol.ValueDeclaration)
 			if notImported && nativelyBoundMembers[objectID.Name+"."+propertyID.Name] {
+				return true
+			}
+		}
+		// A method of a built-in class instance that the specification binds
+		// to the instance (collator.compare).
+		if propertyID, ok := property.(*ast.Identifier); ok {
+			if symbol := services.GetTypeAtLocation(object).Symbol(); symbol != nil && tu.IsSymbolFromDefaultLibrary(services.Program, symbol) && nativelyBoundInstanceMethods[symbol.Name+"."+propertyID.Name] {
 				return true
 			}
 		}
@@ -217,15 +229,12 @@ func unboundCheckIfMethod(symbol *tsapi.Symbol, ignoreStatic bool) (dangerous bo
 		return false, -1
 	}
 	switch valueDeclaration.Kind {
-	case tsapi.KindPropertyDeclaration:
+	case tsapi.KindPropertyAssignment, tsapi.KindPropertyDeclaration:
 		initializer := valueDeclaration.Initializer()
-		return initializer != nil && initializer.Kind == tsapi.KindFunctionExpression, -1
-	case tsapi.KindPropertyAssignment:
-		assignee := valueDeclaration.Initializer()
-		if assignee.Kind != tsapi.KindFunctionExpression {
+		if initializer == nil || initializer.Kind != tsapi.KindFunctionExpression {
 			return false, -1
 		}
-		return unboundCheckMethod(assignee, ignoreStatic)
+		return unboundCheckMethod(initializer, ignoreStatic)
 	case tsapi.KindMethodDeclaration, tsapi.KindMethodSignature:
 		return unboundCheckMethod(valueDeclaration, ignoreStatic)
 	}

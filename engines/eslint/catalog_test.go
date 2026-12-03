@@ -49,7 +49,7 @@ func TestCatalog_counts_rules_by_rule_set(t *testing.T) {
 		"react-jsx-a11y":    31,
 		"slds-css":          12,
 		"slds-html":         2,
-		"typescript-eslint": 125,
+		"typescript-eslint": 128,
 		// Rules the base configurations name that upstream never
 		// describes: deprecated rules and rules every configuration turns
 		// off.

@@ -9,7 +9,7 @@ import (
 )
 
 // ScopeOptions are the options of typescript-eslint's scope analysis that
-// @typescript-eslint/parser 8.68.0 takes from the compiler options of a
+// @typescript-eslint/parser 8.74.0 takes from the compiler options of a
 // file's program when the parser options do not set them.
 type ScopeOptions struct {
 	// Lib lists the libs whose globals the global scope holds.
@@ -20,6 +20,10 @@ type ScopeOptions struct {
 	// JSXFragmentName is the first name of jsxFragmentFactory, or "" when
 	// it is not set.
 	JSXFragmentName string
+	// AutomaticJSXRuntime is true when jsx is react-jsx or react-jsxdev and
+	// jsxFactory is not set. JSX then imports its own factory, so the
+	// parser sets jsxPragma to null and JSX references no variable.
+	AutomaticJSXRuntime bool
 }
 
 // configScopeOptions caches the scope options of each tsconfig.json.
@@ -67,11 +71,22 @@ func ScopeOptionsOfConfig(config string) (ScopeOptions, bool) {
 // ScopeOptionsOf ports the parts of parseForESLint of
 // @typescript-eslint/parser that read the program's compiler options.
 func ScopeOptionsOf(options *tsapi.CompilerOptions) ScopeOptions {
+	pragma := firstName(options.JsxFactory)
 	return ScopeOptions{
-		Lib:             scopeLib(options),
-		JSXPragma:       firstName(options.JsxFactory),
-		JSXFragmentName: firstName(options.JsxFragmentFactory),
+		Lib:                 scopeLib(options),
+		JSXPragma:           pragma,
+		JSXFragmentName:     firstName(options.JsxFragmentFactory),
+		AutomaticJSXRuntime: options.JsxFactory == "" && isAutomaticJSXRuntime(options),
 	}
+}
+
+// isAutomaticJSXRuntime reports whether jsx is react-jsx or react-jsxdev.
+func isAutomaticJSXRuntime(options *tsapi.CompilerOptions) bool {
+	if options.Jsx == 0 {
+		return false
+	}
+	jsx := options.Jsx.String()
+	return jsx == "react-jsx" || jsx == "react-jsxdev"
 }
 
 func firstName(factory string) string {
@@ -104,7 +119,7 @@ var typeScript7LibFiles = map[string]string{
 	"lib.es2025.promise.d.ts":     "lib.esnext.promise.d.ts",
 }
 
-// scopeLib ports getLib of @typescript-eslint/parser 8.68.0 as it runs
+// scopeLib ports getLib of @typescript-eslint/parser 8.74.0 as it runs
 // with TypeScript 5.9.3: the libs that lib names or, without lib, the
 // default lib of the target, where an unset target is ES5. TypeScript
 // 5.9.3 has no ES2025 target and leaves an es2025 target unset.

@@ -57,6 +57,9 @@ const (
 	RunModeSystemModeWithoutSharing RunMode = 0
 	RunModeSystemModeWithSharing    RunMode = 1
 	RunModeDefaultMode              RunMode = 2
+	// RunModeUserMode is runInMode UserMode (API v68): the flow runs in
+	// the user's context, as in DefaultMode.
+	RunModeUserMode RunMode = 3
 )
 
 // Name returns the Python enum member name.
@@ -66,6 +69,8 @@ func (r RunMode) Name() string {
 		return "SystemModeWithoutSharing"
 	case RunModeSystemModeWithSharing:
 		return "SystemModeWithSharing"
+	case RunModeUserMode:
+		return "UserMode"
 	}
 	return "DefaultMode"
 }
@@ -79,6 +84,8 @@ func runModeNamed(name string) (RunMode, bool) {
 		return RunModeSystemModeWithSharing, true
 	case "DefaultMode":
 		return RunModeDefaultMode, true
+	case "UserMode":
+		return RunModeUserMode, true
 	}
 	return 0, false
 }

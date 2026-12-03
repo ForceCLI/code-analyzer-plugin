@@ -210,17 +210,15 @@ func TestCpdEngine_runRules_with_defaults_returns_the_duplicate_blocks(t *testin
 	// Upstream checks that the three violations are present; the port
 	// also checks their order, which is upstream's: the languages in the
 	// order of the wrapper's HashMap, then the matches in CPD's order.
-	// The HTML match ends at line 43 instead of 44, at the end of the line
-	// before the end of the last token (https://github.com/pmd/pmd/issues/5313).
 	cls1 := sampleFile("ApexClass1_ItselfContainsDuplicateBlocksOfMoreThan100Tokens.cls")
 	cls2 := sampleFile("ApexClass2_ContainsMoreThan100SameTokensAsApexClass1.cls")
 	expectViolations(t, violations, []engineapi.Violation{
 		{
 			RuleName: "DetectCopyPasteForHtml",
-			Message:  "Duplicate code detected for language 'html'. Found 2 code locations containing the same block of code consisting of 123 tokens across 43 lines.",
+			Message:  "Duplicate code detected for language 'html'. Found 2 code locations containing the same block of code consisting of 164 tokens across 44 lines.",
 			CodeLocations: []engineapi.CodeLocation{
-				location(sampleFile("someReplicatedFileWithOver100Tokens.html"), 1, 1, 43, 8),
-				location(sampleFile("subFolder", "someReplicatedFileWithOver100Tokens.html"), 1, 1, 43, 8),
+				location(sampleFile("someReplicatedFileWithOver100Tokens.html"), 1, 1, 44, 8),
+				location(sampleFile("subFolder", "someReplicatedFileWithOver100Tokens.html"), 1, 1, 44, 8),
 			},
 		},
 		{
@@ -299,9 +297,11 @@ func TestCpdEngine_getEngineVersion_returns_a_semantic_version(t *testing.T) {
 	}
 }
 
-func TestCpdEngine_runRules_with_an_empty_html_file_reports_the_other_languages(t *testing.T) {
+func TestCpdEngine_runRules_with_an_html_file_that_pmd_cannot_locate_reports_the_other_languages(t *testing.T) {
 	// Upstream's run fails for every language when the workspace has an
-	// empty HTML file (PORT_NOTES.md, "Upstream bugs not reproduced").
+	// HTML file for which PMD's LineNumbers computes a region outside the
+	// text, as for text after a comment ended by "--!>" (PORT_NOTES.md,
+	// "Upstream bugs not reproduced", bug 2).
 	dir := t.TempDir()
 	for name, from := range map[string]string{
 		"a.cls": sampleFile("ApexClass1_ItselfContainsDuplicateBlocksOfMoreThan100Tokens.cls"),
@@ -315,7 +315,7 @@ func TestCpdEngine_runRules_with_an_empty_html_file_reports_the_other_languages(
 			t.Fatal(err)
 		}
 	}
-	if err := os.WriteFile(filepath.Join(dir, "empty.html"), nil, 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(dir, "bang.html"), []byte("<p>a</p><!-- x --!>text"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	violations := mustRunRules(t, NewEngine(DefaultConfig()), []string{"DetectCopyPasteForApex", "DetectCopyPasteForHtml"}, newWorkspace(dir))

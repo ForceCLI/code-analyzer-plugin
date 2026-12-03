@@ -20,7 +20,7 @@ import (
 const EngineName = "apexguru"
 
 // EngineVersion is the version of the upstream package this engine ports.
-const EngineVersion = "0.43.0"
+const EngineVersion = "0.44.0"
 
 // DefaultSFAPBaseURL is the base URL of the ApexGuru scan API.
 const DefaultSFAPBaseURL = "https://api.salesforce.com/platform/scale/v1-beta.1"

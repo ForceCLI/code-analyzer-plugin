@@ -92,6 +92,9 @@ type ProgramScope struct {
 	// JSXFragmentName is the first name of jsxFragmentFactory, or "" when
 	// it is not set.
 	JSXFragmentName string
+	// AutomaticJSXRuntime is true when jsx is react-jsx or react-jsxdev and
+	// jsxFactory is not set; jsxPragma is then null.
+	AutomaticJSXRuntime bool
 }
 
 // Linter runs rules on files.

@@ -1,4 +1,4 @@
-// Package apex builds the syntax tree that PMD 7.26.0 builds for Apex
+// Package apex builds the syntax tree that PMD 7.29.0 builds for Apex
 // source: the same node kinds, XPath attributes and coordinates. It parses
 // with apexfmt's ANTLR parser, translates the parse tree to a port of Google's
 // Summit AST (package summit), and builds PMD's nodes from it as PMD's

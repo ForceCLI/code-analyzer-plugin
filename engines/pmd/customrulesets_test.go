@@ -92,8 +92,8 @@ var customRulesetsWorkspaceDifferences = []struct{ Sf, Port, Reason string }{
 	{"NoAlert force-app/main/default/aura/legacy/legacyHelper.js:4:9-4:14 Avoid calling null",
 		"NoAlert force-app/main/default/aura/legacy/legacyHelper.js:4:9-4:14 Avoid calling alert",
 		"bug 18: the message argument of a Name node is its identifier"},
-	{"UseAltAttributeForImages force-app/main/default/lwc/widget/widget.html:3:5-4:37 The image is missing an alternate text.",
-		"UseAltAttributeForImages force-app/main/default/lwc/widget/widget.html:3:5-3:21 The image is missing an alternate text.",
+	{"UseAltAttributeForImages force-app/main/default/lwc/widget/widget.html:3:5-4:38 The image is missing an alternate text.",
+		"UseAltAttributeForImages force-app/main/default/lwc/widget/widget.html:3:5-3:22 The image is missing an alternate text.",
 		"bug 31: a void element does not hold the nodes that follow it"},
 	{"", "NoAlert force-app/main/default/lwc/widget/widget.js:5:9-5:14 Avoid calling alert",
 		"bug 17: Rhino does not parse the class of an LWC component"},
@@ -147,7 +147,7 @@ func TestRules_match_code_analyzer_on_the_custom_rulesets_workspace(t *testing.T
 // TestRunRules_matches_code_analyzer_on_the_custom_rulesets_workspace
 // compares a run of the workspace's custom rules with sf's
 // (testdata/sf_run_customRulesetsWorkspace.json, captured with
-// code-analyzer 5.16.0 by sf code-analyzer run -w force-app with the
+// code-analyzer 5.17.0 by sf code-analyzer run -w force-app with the
 // selectors of customRulesetsWorkspaceRules, with the processing errors
 // and warnings of its log). The port differs from sf only as
 // customRulesetsWorkspaceDifferences lists, and warns about the rules it
@@ -464,11 +464,59 @@ func TestDescribeRules_loads_a_custom_ruleset_from_a_url(t *testing.T) {
 // A relative path that is not found under the config root is not read
 // from the current folder: upstream runs Java in the folder of its
 // installation.
-func TestDescribeRules_does_not_read_relative_ruleset_paths_from_the_current_folder(t *testing.T) {
+// PMD 7.29.0 resolves a reference by a relative path against the folder
+// of the referencing ruleset (testdata/customRulesetErrors/relative-reference
+// has the captured rules), whatever the current folder is.
+func TestDescribeRules_resolves_a_relative_reference_against_the_folder_of_the_referencing_ruleset(t *testing.T) {
 	dir := testDataPath("customRulesetErrors", "relative-reference")
-	t.Chdir(dir)
-	_, err := engineFromWorkspaceConfig(t, dir).DescribeRules(context.Background(), describeOptions(t, newWorkspace(dir)))
-	if err == nil || !strings.Contains(err.Error(), "Cannot resolve rule/ruleset reference 'other.xml/Other'") {
+	t.Chdir(t.TempDir())
+	descriptions, err := engineFromWorkspaceConfig(t, dir).DescribeRules(context.Background(), describeOptions(t, newWorkspace(dir)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	ruleNamed(t, descriptions, "Other")
+}
+
+// Transcribed from pmd-engine.test.ts of code-analyzer-pmd-engine 0.48.0
+// ("When a custom ruleset references a rule using a path relative to the
+// folder Code Analyzer is run from, then the rule is resolved"), with the
+// wrapper ruleset in another folder than the referenced one, so that the
+// reference is found by staging and not as a sibling.
+func TestDescribeRules_resolves_a_reference_relative_to_the_current_folder(t *testing.T) {
+	repo := t.TempDir()
+	for _, sub := range []string{"scanner", "config"} {
+		if err := os.Mkdir(filepath.Join(repo, sub), 0o755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	data, err := os.ReadFile(testDataPath("custom rules", "somecat3.xml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(repo, "scanner", "full.xml"), data, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	wrapper := filepath.Join(repo, "config", "wrapper.xml")
+	if err := os.WriteFile(wrapper, []byte("<?xml version=\"1.0\"?>\n"+
+		"<ruleset name=\"Wrapper\" xmlns=\"http://pmd.sourceforge.net/ruleset/2.0.0\">\n"+
+		"  <description>Wrapper</description>\n"+
+		"  <rule ref=\"scanner/full.xml/fakerule7\"/>\n"+
+		"</ruleset>\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	config := DefaultConfig()
+	config.CustomRulesets = []string{wrapper}
+	t.Chdir(repo)
+	descriptions, err := NewEngine(config).DescribeRules(context.Background(), describeOptions(t, nil))
+	if err != nil {
+		t.Fatal(err)
+	}
+	ruleNamed(t, descriptions, "fakerule7")
+
+	// From another folder the reference is not found.
+	t.Chdir(t.TempDir())
+	_, err = NewEngine(config).DescribeRules(context.Background(), describeOptions(t, nil))
+	if err == nil || !strings.Contains(err.Error(), "Cannot resolve rule/ruleset reference 'scanner/full.xml/fakerule7'") {
 		t.Errorf("err = %v", err)
 	}
 }
@@ -584,21 +632,25 @@ func xpathRule(name, language, message, expression, extra string) string {
 }
 
 // PMD applies a rule only when the default version of its language, which
-// code-analyzer gives PMD for every file (Apex 60), is within the rule's
-// minimumLanguageVersion and maximumLanguageVersion.
+// code-analyzer gives PMD for every file (Apex 67 in PMD 7.29.0), is within
+// the rule's minimumLanguageVersion and maximumLanguageVersion. Checked with
+// code-analyzer 5.17.0: of rules with these versions, Min61 and Min67 report
+// violations and Max60 does not.
 func TestRunRules_applies_rules_by_their_language_versions(t *testing.T) {
 	ruleset := writeRuleset(t,
-		strings.Replace(xpathRule("Max59", "apex", "m", "//MethodCallExpression", ""), `language="apex"`, `language="apex" maximumLanguageVersion="59"`, 1)+
+		strings.Replace(xpathRule("Max60", "apex", "m", "//MethodCallExpression", ""), `language="apex"`, `language="apex" maximumLanguageVersion="60"`, 1)+
 			strings.Replace(xpathRule("Min52", "apex", "m", "//MethodCallExpression", ""), `language="apex"`, `language="apex" minimumLanguageVersion="52"`, 1)+
-			strings.Replace(xpathRule("Range", "apex", "m", "//MethodCallExpression", ""), `language="apex"`, `language="apex" minimumLanguageVersion="55" maximumLanguageVersion="60"`, 1))
+			strings.Replace(xpathRule("Min61", "apex", "m", "//MethodCallExpression", ""), `language="apex"`, `language="apex" minimumLanguageVersion="61"`, 1)+
+			strings.Replace(xpathRule("Min67", "apex", "m", "//MethodCallExpression", ""), `language="apex"`, `language="apex" minimumLanguageVersion="67"`, 1)+
+			strings.Replace(xpathRule("Range", "apex", "m", "//MethodCallExpression", ""), `language="apex"`, `language="apex" minimumLanguageVersion="55" maximumLanguageVersion="66"`, 1))
 	config := DefaultConfig()
 	config.CustomRulesets = []string{ruleset}
-	got := run(t, NewEngine(config), []string{"Max59", "Min52", "Range"}, newWorkspace(testDataPath("samplePmdWorkspace", "sampleViolations", "AvoidDebugStatements.cls")))
+	got := run(t, NewEngine(config), []string{"Max60", "Min52", "Min61", "Min67", "Range"}, newWorkspace(testDataPath("samplePmdWorkspace", "sampleViolations", "AvoidDebugStatements.cls")))
 	var names []string
 	for _, v := range got {
 		names = append(names, v.RuleName)
 	}
-	if slices.Sort(names); !slices.Equal(names, []string{"Min52", "Range"}) {
+	if slices.Sort(names); !slices.Equal(names, []string{"Min52", "Min61", "Min67"}) {
 		t.Errorf("rules = %v", names)
 	}
 }

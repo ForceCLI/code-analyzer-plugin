@@ -256,7 +256,7 @@ func compareUTF16(a, b string) int {
 	return len(ua) - len(ub)
 }
 
-// Names. PMD 7.26.0's XmlTreeRenderer rejects a node or attribute name
+// Names. PMD 7.29.0's XmlTreeRenderer rejects a node or attribute name
 // that is not an XML name or that starts with "xml" in any case
 // (checkValidName), which makes every HTML and XML dump fail upstream
 // (PORT_NOTES.md, "AST dump", bugs 2 and 3). The port writes names that

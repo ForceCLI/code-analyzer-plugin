@@ -5,10 +5,12 @@ import (
 
 	"github.com/antlr4-go/antlr/v4"
 	"github.com/octoberswimmer/apexfmt/parser"
+
+	"github.com/ForceCLI/code-analyzer-plugin/engines/pmd/apex/summit"
 )
 
 // apexLexer is ApexCpdLexer: the tokens of the default channel of
-// apex-parser 5.0.0's ApexLexer, read through a case-insensitive input
+// apex-parser 5.3.0's ApexLexer, read through a case-insensitive input
 // stream, with lower case images, after BaseTokenFilter.
 //
 // apexfmt's lexer (github.com/octoberswimmer/apexfmt/parser) is generated
@@ -17,8 +19,10 @@ import (
 //
 //   - apexfmt has '%' and '%=' tokens; ApexLexer has no rule for '%' and
 //     fails with "token recognition error at: '%'".
-//   - apexfmt reads ”' followed by a line break as the start of a text
-//     block; ApexLexer reads ” and then a string literal.
+//   - apexfmt's text block accepts a backslash before any character;
+//     ApexLexer's multiline string accepts only its escape sequences, and
+//     for a multiline string with another escape it reads an empty string
+//     literal and then a string literal.
 //   - apexfmt accepts the escape \s in string literals; ApexLexer fails.
 //   - apexfmt reads the NUL character as white space; ApexLexer fails.
 //
@@ -104,8 +108,10 @@ func (apexLexer) tokenize(doc *document, f *tokenFactory) error {
 			case parser.ApexLexerMOD, parser.ApexLexerMOD_ASSIGN:
 				err = lexErr(start, start)
 			case parser.ApexLexerTextBlockLiteral:
-				record("''", start, start+1)
-				restart = start + 2
+				if summit.InvalidMultilineEscape(text) >= 0 {
+					record("''", start, start+1)
+					restart = start + 2
+				}
 			case parser.ApexLexerStringLiteral:
 				if i := invalidApexEscape(text); i >= 0 {
 					err = lexErr(start, start+i)

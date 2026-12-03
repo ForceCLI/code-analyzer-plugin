@@ -851,7 +851,7 @@
   },
   {
    "valid": false,
-   "code": "\nfunction temp(text: string): void {\n  text.match(new RegExp(`${'hello'}`));\n  text.match(new RegExp(`${'hello'.toString()}`));\n}\n      ",
+   "code": "\nfunction temp(text: string): void {\n  text.match(new RegExp(`${'hello'}`));\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -882,19 +882,38 @@
       "text": "new RegExp(`${'hello'}`).exec(text)"
      },
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction temp(text: string): void {\n  text.match(new RegExp(`${'hello'.toString()}`));\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/prefer-regexp-exec",
      "fatal": false,
      "message": "Use the `RegExp#exec()` method instead.",
-     "line": 4,
+     "line": 3,
      "column": 8,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 13,
      "fix": {
       "range": [
-       79,
-       126
+       39,
+       86
       ],
       "text": "new RegExp(`${'hello'.toString()}`).exec(text)"
      },

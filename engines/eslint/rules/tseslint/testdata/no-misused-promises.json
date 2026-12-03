@@ -1325,7 +1325,7 @@
   },
   {
    "valid": true,
-   "code": "\nclass Foo {\n  public doThing = (): void => {};\n}\n\nclass Bar extends Foo {\n  public static accessor doThing = async (): Promise<void> => {};\n}\n    ",
+   "code": "\nclass Foo {\n  public doThing = (): void => {};\n}\n\nclass Bar extends Foo {\n  public static accessor doThing = async (): Promise<void> => {};\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1343,7 +1343,7 @@
   },
   {
    "valid": true,
-   "code": "\nclass Foo {\n  public accessor doThing = (): void => {};\n}\n\nclass Bar extends Foo {\n  public static accessor doThing = (): void => {};\n}\n    ",
+   "code": "\nclass Foo {\n  public accessor doThing = (): void => {};\n}\n\nclass Bar extends Foo {\n  public static accessor doThing = (): void => {};\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -2513,7 +2513,7 @@
   },
   {
    "valid": true,
-   "code": "\nusing a = {\n  [Symbol.dispose]() {},\n};\n    ",
+   "code": "\nusing a = {\n  [Symbol.dispose]() {},\n};\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -2531,7 +2531,7 @@
   },
   {
    "valid": true,
-   "code": "\nasync function test() {\n  await using b = {\n    async [Symbol.asyncDispose]() {},\n  };\n}\n    ",
+   "code": "\nasync function test() {\n  await using b = {\n    async [Symbol.asyncDispose]() {},\n  };\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -2549,7 +2549,373 @@
   },
   {
    "valid": true,
-   "code": "\nusing c = {\n  async [Symbol.asyncDispose]() {},\n};\n    ",
+   "code": "\nusing c = {\n  async [Symbol.asyncDispose]() {},\n};\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const f: () => number | Promise<void>;\nif (f()) {\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const f: () => boolean | Promise<boolean>;\nif (f()) {\n}\n      ",
+   "options": [
+    {
+     "checksConditionals": {
+      "flagUnions": "none"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const f: () => boolean | Promise<void>;\nif (f()) {\n}\n      ",
+   "options": [
+    {
+     "checksConditionals": {
+      "flagUnions": "none"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const f: () => boolean | Promise<void>;\nif (f()) {\n}\n      ",
+   "options": [
+    {
+     "checksConditionals": {
+      "flagUnions": "strict"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype MyUnion = number | string | undefined;\ntype PromiseUnion = string | number;\ndeclare const f: () => MyUnion | Promise<PromiseUnion>;\nif (f()) {\n}\n      ",
+   "options": [
+    {
+     "checksConditionals": {
+      "flagUnions": "strict"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const f: () => number | string | Promise<number> | Promise<boolean>;\nif (f()) {\n}\n      ",
+   "options": [
+    {
+     "checksConditionals": {
+      "flagUnions": "strict"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const f: () => string[] | Promise<number[]>;\nif (f()) {\n}\n      ",
+   "options": [
+    {
+     "checksConditionals": {
+      "flagUnions": "strict"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const f: () => [number, string] | Promise<[string, number]>;\nif (f()) {\n}\n      ",
+   "options": [
+    {
+     "checksConditionals": {
+      "flagUnions": "strict"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const f: () => (() => void) | Promise<() => number>;\nif (f()) {\n}\n      ",
+   "options": [
+    {
+     "checksConditionals": {
+      "flagUnions": "strict"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ninterface MyInterface {\n  name: string;\n}\n\ninterface PromiseInterface {\n  age: string;\n}\n\ndeclare const f: () => MyInterface | Promise<PromiseInterface>;\nif (f()) {\n}\n      ",
+   "options": [
+    {
+     "checksConditionals": {
+      "flagUnions": "strict"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype Recursive = Promise<Recursive>;\ndeclare const f: () => boolean | Recursive;\nif (f()) {\n}\n      ",
+   "options": [
+    {
+     "checksConditionals": {
+      "flagUnions": "strict"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const f: boolean | string;\nif (f()) {\n}\n      ",
+   "options": [
+    {
+     "checksConditionals": {
+      "flagUnions": "all"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst fn: () => Promise<boolean> | boolean = () => Promise.resolve(true);\nif (await fn()) {\n}\n      ",
+   "options": [
+    {
+     "checksConditionals": {
+      "flagUnions": "all"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype MyUnion = number | string;\ntype PromiseUnion = string | number | undefined;\ndeclare const f: () => MyUnion | Promise<PromiseUnion>;\nif (f()) {\n}\n      ",
+   "options": [
+    {
+     "checksConditionals": {
+      "flagUnions": "strict"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nreturn console.log('foo');\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nreturn Promise.resolve();\n    ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -2597,7 +2963,7 @@
   },
   {
    "valid": false,
-   "code": "\nif (Promise.resolve()) {\n} else if (Promise.resolve()) {\n} else {\n}\n      ",
+   "code": "\nif (Promise.resolve()) {\n} else if (foo) {\n} else {\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -2622,14 +2988,33 @@
      "endColumn": 22,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const foo: boolean;\n\nif (foo) {\n} else if (Promise.resolve()) {\n} else {\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-misused-promises",
      "fatal": false,
      "message": "Expected non-Promise value in a boolean conditional.",
-     "line": 3,
+     "line": 5,
      "column": 12,
-     "endLine": 3,
+     "endLine": 5,
      "endColumn": 29,
      "fix": null,
      "suggestions": []
@@ -3214,7 +3599,7 @@
   },
   {
    "valid": false,
-   "code": "\nconst f: () => void = async () => {\n  return 0;\n};\nconst g = async () => 1,\n  h: () => void = async () => {};\n      ",
+   "code": "\nconst f: () => void = async () => {\n  return 0;\n};\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -3239,14 +3624,33 @@
      "endColumn": 2,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst g = async () => 1,\n  h: () => void = async () => {};\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-misused-promises",
      "fatal": false,
      "message": "Promise-returning function provided to variable where a void return was expected.",
-     "line": 6,
+     "line": 3,
      "column": 19,
-     "endLine": 6,
+     "endLine": 3,
      "endColumn": 33,
      "fix": null,
      "suggestions": []
@@ -3411,7 +3815,67 @@
   },
   {
    "valid": false,
-   "code": "\ntype O = { f: () => void; g: () => void; h: () => void };\nfunction f(): O {\n  const h = async () => 0;\n  return {\n    async f() {\n      return 123;\n    },\n    g: async () => 0,\n    h,\n  };\n}\n      ",
+   "code": "\ntype O = { f: () => void };\nfunction f(): O {\n  return {\n    async f() {\n      return 123;\n    },\n  };\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-promises",
+     "fatal": false,
+     "message": "Promise-returning function provided to property where a void return was expected.",
+     "line": 5,
+     "column": 5,
+     "endLine": 5,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype O = { g: () => void };\nfunction f(): O {\n  return {\n    g: async () => 0,\n  };\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-promises",
+     "fatal": false,
+     "message": "Promise-returning function provided to property where a void return was expected.",
+     "line": 5,
+     "column": 5,
+     "endLine": 5,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype O = { h: () => void };\nfunction f(): O {\n  const h = async () => 0;\n  return {\n    h,\n  };\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -3433,28 +3897,6 @@
      "line": 6,
      "column": 5,
      "endLine": 6,
-     "endColumn": 12,
-     "fix": null,
-     "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/no-misused-promises",
-     "fatal": false,
-     "message": "Promise-returning function provided to property where a void return was expected.",
-     "line": 9,
-     "column": 5,
-     "endLine": 9,
-     "endColumn": 14,
-     "fix": null,
-     "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/no-misused-promises",
-     "fatal": false,
-     "message": "Promise-returning function provided to property where a void return was expected.",
-     "line": 10,
-     "column": 5,
-     "endLine": 10,
      "endColumn": 6,
      "fix": null,
      "suggestions": []
@@ -3775,7 +4217,7 @@
   },
   {
    "valid": false,
-   "code": "\ndeclare const condition: boolean;\n\nconsole.log({ ...(condition && Promise.resolve({ key: 42 })) });\nconsole.log({ ...(condition || Promise.resolve({ key: 42 })) });\nconsole.log({ ...(condition ? {} : Promise.resolve({ key: 42 })) });\nconsole.log({ ...(condition ? Promise.resolve({ key: 42 }) : {}) });\n      ",
+   "code": "\ndeclare const condition: boolean;\n\nconsole.log({ ...(condition && Promise.resolve({ key: 42 })) });\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -3800,36 +4242,63 @@
      "endColumn": 60,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const condition: boolean;\n\nconsole.log({ ...(condition || Promise.resolve({ key: 42 })) });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-misused-promises",
      "fatal": false,
      "message": "Expected a non-Promise value to be spread in an object.",
-     "line": 5,
+     "line": 4,
      "column": 19,
-     "endLine": 5,
+     "endLine": 4,
      "endColumn": 60,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const condition: boolean;\n\nconsole.log({ ...(condition ? {} : Promise.resolve({ key: 42 })) });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-misused-promises",
      "fatal": false,
      "message": "Expected a non-Promise value to be spread in an object.",
-     "line": 6,
+     "line": 4,
      "column": 19,
-     "endLine": 6,
-     "endColumn": 64,
-     "fix": null,
-     "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/no-misused-promises",
-     "fatal": false,
-     "message": "Expected a non-Promise value to be spread in an object.",
-     "line": 7,
-     "column": 19,
-     "endLine": 7,
+     "endLine": 4,
      "endColumn": 64,
      "fix": null,
      "suggestions": []
@@ -3838,7 +4307,37 @@
   },
   {
    "valid": false,
-   "code": "\nfunction restPromises(first: Boolean, ...callbacks: Array<() => void>): void {}\n\nrestPromises(\n  true,\n  () => Promise.resolve(true),\n  () => Promise.resolve(null),\n  () => true,\n  () => Promise.resolve('Hello'),\n);\n      ",
+   "code": "\ndeclare const condition: boolean;\n\nconsole.log({ ...(condition ? Promise.resolve({ key: 42 }) : {}) });\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-promises",
+     "fatal": false,
+     "message": "Expected a non-Promise value to be spread in an object.",
+     "line": 4,
+     "column": 19,
+     "endLine": 4,
+     "endColumn": 64,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction restPromises(first: Boolean, ...callbacks: Array<() => void>): void {}\n\nrestPromises(\n  true,\n  () => Promise.resolve(true),\n  () => true,\n);\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -3863,25 +4362,63 @@
      "endColumn": 30,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction restPromises(first: Boolean, ...callbacks: Array<() => void>): void {}\n\nrestPromises(\n  true,\n  () => Promise.resolve(null),\n  () => true,\n);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-misused-promises",
      "fatal": false,
      "message": "Promise returned in function argument where a void return was expected.",
-     "line": 7,
+     "line": 6,
      "column": 3,
-     "endLine": 7,
+     "endLine": 6,
      "endColumn": 30,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction restPromises(first: Boolean, ...callbacks: Array<() => void>): void {}\n\nrestPromises(\n  true,\n  () => Promise.resolve('Hello'),\n  () => true,\n);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-misused-promises",
      "fatal": false,
      "message": "Promise returned in function argument where a void return was expected.",
-     "line": 9,
+     "line": 6,
      "column": 3,
-     "endLine": 9,
+     "endLine": 6,
      "endColumn": 33,
      "fix": null,
      "suggestions": []
@@ -3980,7 +4517,7 @@
   },
   {
    "valid": false,
-   "code": "\nfunction restTupleFour(\n  first: number,\n  ...callbacks: [() => void, boolean, () => void, () => void]\n): void;\n\nrestTupleFour(\n  1,\n  () => Promise.resolve(true),\n  false,\n  () => {},\n  () => Promise.resolve(1),\n);\n      ",
+   "code": "\nfunction restTupleFour(\n  first: number,\n  ...callbacks: [() => void, boolean, () => void, () => void]\n): void;\n\nrestTupleFour(\n  1,\n  () => Promise.resolve(true),\n  false,\n  () => {},\n);\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -4005,14 +4542,33 @@
      "endColumn": 30,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction restTupleFour(\n  first: number,\n  ...callbacks: [() => void, boolean, () => void, () => void]\n): void;\n\nrestTupleFour(\n  1,\n  () => Promise.resolve(1),\n  false,\n  () => {},\n);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-misused-promises",
      "fatal": false,
      "message": "Promise returned in function argument where a void return was expected.",
-     "line": 12,
+     "line": 9,
      "column": 3,
-     "endLine": 12,
+     "endLine": 9,
      "endColumn": 27,
      "fix": null,
      "suggestions": []
@@ -4954,7 +5510,37 @@
   },
   {
    "valid": false,
-   "code": "\ninterface MyCall {\n  (): void;\n  (arg: string): void;\n}\n\ninterface MyIndex {\n  [key: string]: () => void;\n  [key: number]: () => void;\n}\n\ninterface MyConstruct {\n  new (): void;\n  new (arg: string): void;\n}\n\ninterface MyMethods {\n  doSyncThing(): void;\n  doOtherSyncThing(): void;\n  syncMethodProperty: () => void;\n}\ninterface MyInterface extends MyCall, MyIndex, MyConstruct, MyMethods {\n  (): void;\n  (arg: string): Promise<void>;\n  new (): void;\n  new (arg: string): void;\n  [key: string]: () => Promise<void>;\n  [key: number]: () => void;\n  doSyncThing(): Promise<void>;\n  doAsyncThing(): Promise<void>;\n  syncMethodProperty: () => Promise<void>;\n}\n      ",
+   "code": "\ninterface MyCall {\n  (): void;\n  (arg: string): void;\n}\n\ninterface MyIndex {\n  [key: string]: () => void;\n  [key: number]: () => void;\n}\n\ninterface MyConstruct {\n  new (): void;\n  new (arg: string): void;\n}\n\ninterface MyMethods {\n  doSyncThing(): void;\n  doOtherSyncThing(): void;\n}\ninterface MyInterface extends MyCall, MyIndex, MyConstruct, MyMethods {\n  (): void;\n  (arg: string): Promise<void>;\n  new (): void;\n  new (arg: string): void;\n  [key: string]: () => Promise<void>;\n  [key: number]: () => void;\n  doSyncThing(): Promise<void>;\n  doAsyncThing(): Promise<void>;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-promises",
+     "fatal": false,
+     "message": "Promise-returning method provided where a void return was expected by extended/implemented type 'MyMethods'.",
+     "line": 28,
+     "column": 3,
+     "endLine": 28,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface MyCall {\n  (): void;\n  (arg: string): void;\n}\n\ninterface MyIndex {\n  [key: string]: () => void;\n  [key: number]: () => void;\n}\n\ninterface MyConstruct {\n  new (): void;\n  new (arg: string): void;\n}\n\ninterface MyMethods {\n  doOtherSyncThing(): void;\n  syncMethodProperty: () => void;\n}\ninterface MyInterface extends MyCall, MyIndex, MyConstruct, MyMethods {\n  (): void;\n  (arg: string): Promise<void>;\n  new (): void;\n  new (arg: string): void;\n  [key: string]: () => Promise<void>;\n  [key: number]: () => void;\n  doAsyncThing(): Promise<void>;\n  syncMethodProperty: () => Promise<void>;\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -4976,17 +5562,6 @@
      "line": 29,
      "column": 3,
      "endLine": 29,
-     "endColumn": 32,
-     "fix": null,
-     "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/no-misused-promises",
-     "fatal": false,
-     "message": "Promise-returning method provided where a void return was expected by extended/implemented type 'MyMethods'.",
-     "line": 31,
-     "column": 3,
-     "endLine": 31,
      "endColumn": 43,
      "fix": null,
      "suggestions": []
@@ -5209,7 +5784,7 @@
   },
   {
    "valid": false,
-   "code": "\ndeclare function tupleFn<T extends (...args: unknown[]) => unknown>(\n  ...fns: [T, string, T]\n): void;\ntupleFn<() => void>(\n  async () => {},\n  'foo',\n  async () => {},\n);\n      ",
+   "code": "\ndeclare function tupleFn<T extends (...args: unknown[]) => unknown>(\n  ...fns: [T, string, T]\n): void;\ntupleFn<() => void>(\n  async () => {},\n  'foo',\n  () => {},\n);\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -5234,7 +5809,26 @@
      "endColumn": 17,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare function tupleFn<T extends (...args: unknown[]) => unknown>(\n  ...fns: [T, string, T]\n): void;\ntupleFn<() => void>(\n  () => {},\n  'foo',\n  async () => {},\n);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-misused-promises",
      "fatal": false,
@@ -5250,7 +5844,7 @@
   },
   {
    "valid": false,
-   "code": "\ndeclare function arrayFn<T extends (...args: unknown[]) => unknown>(\n  ...fns: (T | string)[]\n): void;\narrayFn<() => void>(\n  async () => {},\n  'foo',\n  async () => {},\n);\n      ",
+   "code": "\ndeclare function arrayFn<T extends (...args: unknown[]) => unknown>(\n  ...fns: (T | string)[]\n): void;\narrayFn<() => void>(\n  async () => {},\n  'foo',\n  () => {},\n);\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -5275,7 +5869,26 @@
      "endColumn": 17,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare function arrayFn<T extends (...args: unknown[]) => unknown>(\n  ...fns: (T | string)[]\n): void;\narrayFn<() => void>(\n  () => {},\n  'foo',\n  async () => {},\n);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-misused-promises",
      "fatal": false,
@@ -5584,6 +6197,402 @@
      "column": 11,
      "endLine": 5,
      "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const f: () => number | Promise<number>;\nif (f()) {\n}\n      ",
+   "options": [
+    {
+     "checksConditionals": {
+      "flagUnions": "strict"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-promises",
+     "fatal": false,
+     "message": "Expected non-Promise value in a boolean conditional.",
+     "line": 3,
+     "column": 5,
+     "endLine": 3,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const f: () => number | string | Promise<number> | Promise<string>;\nif (f()) {\n}\n      ",
+   "options": [
+    {
+     "checksConditionals": {
+      "flagUnions": "strict"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-promises",
+     "fatal": false,
+     "message": "Expected non-Promise value in a boolean conditional.",
+     "line": 3,
+     "column": 5,
+     "endLine": 3,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype MyUnion = number | string | undefined;\ndeclare const f: () => MyUnion | Promise<MyUnion>;\nif (f()) {\n}\n      ",
+   "options": [
+    {
+     "checksConditionals": {
+      "flagUnions": "strict"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-promises",
+     "fatal": false,
+     "message": "Expected non-Promise value in a boolean conditional.",
+     "line": 4,
+     "column": 5,
+     "endLine": 4,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const f: () => string[] | Promise<string[]>;\nif (f()) {\n}\n      ",
+   "options": [
+    {
+     "checksConditionals": {
+      "flagUnions": "strict"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-promises",
+     "fatal": false,
+     "message": "Expected non-Promise value in a boolean conditional.",
+     "line": 3,
+     "column": 5,
+     "endLine": 3,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const f: () => [number, string] | Promise<[number, string]>;\nif (f()) {\n}\n      ",
+   "options": [
+    {
+     "checksConditionals": {
+      "flagUnions": "strict"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-promises",
+     "fatal": false,
+     "message": "Expected non-Promise value in a boolean conditional.",
+     "line": 3,
+     "column": 5,
+     "endLine": 3,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const f: () => (() => void) | Promise<() => void>;\nif (f()) {\n}\n      ",
+   "options": [
+    {
+     "checksConditionals": {
+      "flagUnions": "strict"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-promises",
+     "fatal": false,
+     "message": "Expected non-Promise value in a boolean conditional.",
+     "line": 3,
+     "column": 5,
+     "endLine": 3,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface MyInterface {\n  name: string;\n}\ndeclare const f: () => MyInterface | Promise<MyInterface>;\nif (f()) {\n}\n      ",
+   "options": [
+    {
+     "checksConditionals": {
+      "flagUnions": "strict"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-promises",
+     "fatal": false,
+     "message": "Expected non-Promise value in a boolean conditional.",
+     "line": 6,
+     "column": 5,
+     "endLine": 6,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype MyType<T> = { value: T };\ndeclare const f: () => MyType<number> | Promise<MyType<number>>;\nif (f()) {\n}\n      ",
+   "options": [
+    {
+     "checksConditionals": {
+      "flagUnions": "strict"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-promises",
+     "fatal": false,
+     "message": "Expected non-Promise value in a boolean conditional.",
+     "line": 4,
+     "column": 5,
+     "endLine": 4,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype T = number | string | undefined;\ndeclare const f: () => T | Promise<T>;\nif (f()) {\n}\n      ",
+   "options": [
+    {
+     "checksConditionals": {
+      "flagUnions": "strict"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-promises",
+     "fatal": false,
+     "message": "Expected non-Promise value in a boolean conditional.",
+     "line": 4,
+     "column": 5,
+     "endLine": 4,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype MyType<T> = { value: T };\ntype PromiseType<T> = { value: T };\ndeclare const f: () => MyType<number> | Promise<PromiseType<number>>;\nif (f()) {\n}\n      ",
+   "options": [
+    {
+     "checksConditionals": {
+      "flagUnions": "strict"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-promises",
+     "fatal": false,
+     "message": "Expected non-Promise value in a boolean conditional.",
+     "line": 5,
+     "column": 5,
+     "endLine": 5,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const f: () => boolean | Promise<void>;\nif (f()) {\n}\n      ",
+   "options": [
+    {
+     "checksConditionals": {
+      "flagUnions": "all"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-misused-promises",
+     "fatal": false,
+     "message": "Expected non-Promise value in a boolean conditional.",
+     "line": 3,
+     "column": 5,
+     "endLine": 3,
+     "endColumn": 8,
      "fix": null,
      "suggestions": []
     }

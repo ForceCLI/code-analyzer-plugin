@@ -13,7 +13,7 @@ import (
 )
 
 // testdata/node_results.json holds the described rules and the violations
-// that the upstream engine, with retire 5.4.3, produced under Node.js for
+// that the upstream engine 0.40.0, with retire 5.7.0, produced under Node.js for
 // each scenario, or its error.  Upstream walks its temporary folder
 // asynchronously, so the order of violations between files in the same
 // folder and between zip archives varies from run to run; those scenarios
@@ -108,10 +108,18 @@ func TestResultsAgreeWithNode(t *testing.T) {
 			if !reflect.DeepEqual(got, expected) {
 				for i := range max(len(got), len(expected)) {
 					if i >= len(got) || i >= len(expected) || !reflect.DeepEqual(got[i], expected[i]) {
-						t.Fatalf("violation %d differs (got %d, expected %d)", i, len(got), len(expected))
+						t.Fatalf("violation %d differs (got %d, expected %d)\ngot      %#v\nexpected %#v", i, len(got), len(expected), at(got, i), at(expected, i))
 					}
 				}
 			}
 		})
 	}
+}
+
+// at returns the i-th violation, or nil when there is none.
+func at(violations []engineapi.Violation, i int) any {
+	if i < len(violations) {
+		return violations[i]
+	}
+	return nil
 }

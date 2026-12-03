@@ -18,7 +18,7 @@ import (
 )
 
 // Version is the version of the upstream package this engine ports.
-const Version = "0.40.0"
+const Version = "0.41.0"
 
 var textBasedFileExtensions = map[string]bool{
 	".cjs": true, ".cls": true, ".cmp": true, ".css": true, ".csv": true, ".htm": true, ".html": true,

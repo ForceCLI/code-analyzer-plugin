@@ -1,7 +1,7 @@
 package html
 
 // The Data, TagOpen, EndTagOpen, MarkupDeclarationOpen and
-// MarkupProcessingOpen states of jsoup 1.22.2's tokenizer
+// MarkupProcessingOpen states of jsoup 1.23.2's tokenizer
 // (org/jsoup/parser/TokeniserState.java) with its XML syntax; see the
 // license notice in scan.go.
 

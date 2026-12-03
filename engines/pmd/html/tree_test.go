@@ -15,13 +15,15 @@ import (
 
 // TestParse_builds_the_trees_of_pmd compares the trees of testdata/trees,
 // built with Options.Quirks, with PMD's (<name>.pmd.txt, written by
-// internal/refdump/HtmlRefDump.java with code-analyzer 5.16.0's PMD
+// internal/refdump/HtmlRefDump.java with code-analyzer 5.17.0's PMD
 // jars): every node, its coordinates (LOCERR where PMD cannot compute
 // them) and its XPath attributes. The files are self-written sources for
 // the tokenizer's states (attributes, character references, comments,
 // bogus comments, declarations, document types, CDATA sections, end
 // tags, the end of the text inside a construct, null characters, a byte
-// order mark with CRLF line endings) and PMD's tree test files
+// order mark with CRLF line endings), for jsoup's limit of 512 open
+// elements and end tags of elements opened more than 256 elements
+// before (depth.html), and PMD's tree test files
 // (pmd_*.html, from pmd-html/src/test/resources/net/sourceforge/pmd/lang/
 // html/ast/testdata).
 func TestParse_builds_the_trees_of_pmd(t *testing.T) {
@@ -257,32 +259,34 @@ func TestParse_gives_nodes_the_regions_of_their_source(t *testing.T) {
 		"</div>\n"
 	got := elementLocations(Parse(code))
 	want := []string{
-		"div 1:1-11:6",
-		"img 2:1-2:17",
-		"p 3:1-3:16",
-		"span 4:1-4:26",
-		"i 5:1-6:1",
-		"b 7:12-7:19",
-		"script 8:1-8:39",
-		"img 9:1-9:23",
-		"u 10:1-10:12",
+		"div 1:1-11:7",
+		"img 2:1-2:18",
+		"p 3:1-3:17",
+		"span 4:1-4:27",
+		"i 5:1-6:2",
+		"b 7:12-7:20",
+		"script 8:1-8:40",
+		"img 9:1-9:24",
+		"u 10:1-10:13",
 	}
 	if strings.Join(got, "\n") != strings.Join(want, "\n") {
 		t.Errorf("regions:\n%s\nwant\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
 	}
 	quirks := elementLocations(ParseWithOptions(code, Options{Quirks: true}))
-	// PMD's regions, checked with internal/refdump/HtmlRefDump.java.
+	// PMD 7.29.0's regions, checked with internal/refdump/HtmlRefDump.java.
+	// LineNumbers looks for the "-->" of the comment before <b>, finds
+	// none and continues at the end of the text, so b has no region.
 	wantQuirks := []string{
-		"div 1:1-10:5",
-		"img 2:1-10:5",
-		"p 3:1-3:8",
-		"span 4:1-4:20",
-		"i 5:1-5:4",
-		"b 7:12-7:19",
-		"script 8:1-8:39",
-		"img 8:18-8:30",
-		"img 9:1-9:23",
-		"u 10:1-10:4",
+		"div 1:1-10:6",
+		"img 2:1-10:6",
+		"p 3:1-3:9",
+		"span 4:1-4:21",
+		"i 5:1-5:5",
+		"b 0:0-0:0",
+		"script 8:1-8:40",
+		"img 8:18-8:31",
+		"img 9:1-9:24",
+		"u 10:1-10:5",
 	}
 	if strings.Join(quirks, "\n") != strings.Join(wantQuirks, "\n") {
 		t.Errorf("quirks regions:\n%s\nwant\n%s", strings.Join(quirks, "\n"), strings.Join(wantQuirks, "\n"))

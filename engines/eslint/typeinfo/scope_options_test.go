@@ -84,3 +84,27 @@ func TestScopeOptionsOfConfig_reads_the_configuration_and_its_base(t *testing.T)
 		t.Error("options for a missing configuration")
 	}
 }
+
+func TestScopeOptionsOfConfig_marks_the_automatic_jsx_runtime_without_a_jsx_factory(t *testing.T) {
+	for _, tc := range []struct {
+		compilerOptions string
+		want            bool
+	}{
+		{`{"jsx": "react-jsx"}`, true},
+		{`{"jsx": "react-jsxdev"}`, true},
+		{`{"jsx": "react-jsx", "jsxFactory": "h"}`, false},
+		{`{"jsx": "react"}`, false},
+		{`{"jsx": "preserve"}`, false},
+		{`{}`, false},
+	} {
+		dir := t.TempDir()
+		config := filepath.Join(dir, "tsconfig.json")
+		if err := os.WriteFile(config, []byte(`{"compilerOptions": `+tc.compilerOptions+`}`), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		got, ok := ScopeOptionsOfConfig(config)
+		if !ok || got.AutomaticJSXRuntime != tc.want {
+			t.Errorf("%s: automatic JSX runtime %v (%v), want %v", tc.compilerOptions, got.AutomaticJSXRuntime, ok, tc.want)
+		}
+	}
+}

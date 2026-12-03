@@ -797,28 +797,30 @@ func pathFromCallChain(in *Interner, chain []subflowParent) *Path {
 }
 
 // isValidSalesforceID reports whether s looks like a 15 or 18 character
-// record Id: the pattern
-// ^(?=.*[0-9][0-9])[a-zA-Z0-9]+[a-zA-Z0-9]{15}(?:[0-5][A-Z0-5]{3})?$ and,
-// for 18 characters, a matching checksum suffix.
+// record Id: the pattern ^[a-zA-Z0-9]{5}0[a-zA-Z0-9]{9}(?:[A-Z0-5]{3})?$
+// (where $ also matches before a final newline, as in Python) and, when s
+// has 18 characters, a matching checksum suffix.
 func isValidSalesforceID(s string) bool {
 	body := strings.TrimSuffix(s, "\n")
-	if len(body) < 16 {
+	if len(body) != 15 && len(body) != 18 {
 		return false
 	}
-	twoDigits := false
-	for i := 0; i < len(body); i++ {
+	for i := 0; i < 15; i++ {
 		c := body[i]
 		if !((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9')) {
 			return false
 		}
-		if i > 0 && c >= '0' && c <= '9' && body[i-1] >= '0' && body[i-1] <= '9' {
-			twoDigits = true
-		}
 	}
-	if !twoDigits {
+	if body[5] != '0' {
 		return false
 	}
-	if len([]rune(s)) == 18 {
+	for i := 15; i < len(body); i++ {
+		c := body[i]
+		if !((c >= 'A' && c <= 'Z') || (c >= '0' && c <= '5')) {
+			return false
+		}
+	}
+	if len(s) == 18 {
 		return s == to18(s[:15])
 	}
 	return true

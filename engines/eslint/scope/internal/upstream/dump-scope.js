@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // Dumps the scope analysis that ESLint 9.39.5 gives its rules, for files
-// linted with the base configuration of the upstream eslint engine 0.47.0
-// (code analyzer 5.16.0). TestUpstreamParity compares the dumps with the
+// linted with the base configuration of the upstream eslint engine 0.48.0
+// (code analyzer 5.17.0). TestUpstreamParity compares the dumps with the
 // scope package.
 //
 // Usage:
 //   node dump-scope.js [--nm <node_modules folder>] [--mode default|espree|ts] [--as <extension>] files... > dump.jsonl
 // The node_modules folder may also be given in ESLINT_ENGINE_NODE_MODULES;
-// it is the node_modules folder of @salesforce/plugin-code-analyzer 5.16.0.
+// it is the node_modules folder of @salesforce/plugin-code-analyzer 5.17.0.
 //
 // Modes:
 //   default: the engine's default configuration. Every JavaScript file is

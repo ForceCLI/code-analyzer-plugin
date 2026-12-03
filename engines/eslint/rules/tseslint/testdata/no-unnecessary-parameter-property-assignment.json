@@ -361,6 +361,74 @@
    "messages": []
   },
   {
+   "valid": true,
+   "code": "\nclass User {\n  constructor(public name: string) {\n    name = name.trim();\n    this.name = name;\n  }\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass User {\n  constructor(public name: string) {\n    name += '!';\n    this.name = name;\n  }\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass User {\n  constructor(\n    public name: string,\n    flag: boolean,\n  ) {\n    if (flag) {\n      name = name.trim();\n    }\n    this.name = name;\n  }\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass User {\n  constructor(\n    public name: string,\n    public age: number,\n  ) {\n    name = name.trim();\n    this.name = name;\n  }\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
    "valid": false,
    "code": "\nclass Foo {\n  constructor(public foo: string) {\n    this.foo = foo;\n  }\n}\n      ",
    "options": [],
@@ -681,7 +749,7 @@
   },
   {
    "valid": false,
-   "code": "\nclass Foo {\n  constructor(private foo: string) {\n    class Bar {\n      constructor(private foo: string) {\n        this.foo = foo;\n      }\n    }\n    this.foo = foo;\n  }\n}\n      ",
+   "code": "\nclass Foo {\n  constructor(private foo: string) {\n    class Bar {\n      constructor(private foo: string) {\n        this.foo = foo;\n      }\n    }\n  }\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -705,14 +773,32 @@
      "endColumn": 23,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  constructor(private foo: string) {\n    class Bar {\n      constructor(private foo: string) {}\n    }\n    this.foo = foo;\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unnecessary-parameter-property-assignment",
      "fatal": false,
      "message": "This assignment is unnecessary since it is already assigned by a parameter property.",
-     "line": 9,
+     "line": 7,
      "column": 5,
-     "endLine": 9,
+     "endLine": 7,
      "endColumn": 19,
      "fix": null,
      "suggestions": []
@@ -779,7 +865,7 @@
   },
   {
    "valid": false,
-   "code": "\nclass Foo {\n  constructor(private foo: string) {\n    this.foo = foo;\n  }\n  init = class Bar {\n    constructor(private foo: string) {\n      this.foo = foo;\n    }\n  };\n}\n      ",
+   "code": "\nclass Foo {\n  constructor(private foo: string) {\n    this.foo = foo;\n  }\n  init = class Bar {\n    constructor(private foo: string) {}\n  };\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -803,14 +889,32 @@
      "endColumn": 19,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  constructor(private foo: string) {}\n  init = class Bar {\n    constructor(private foo: string) {\n      this.foo = foo;\n    }\n  };\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unnecessary-parameter-property-assignment",
      "fatal": false,
      "message": "This assignment is unnecessary since it is already assigned by a parameter property.",
-     "line": 8,
+     "line": 6,
      "column": 7,
-     "endLine": 8,
+     "endLine": 6,
      "endColumn": 21,
      "fix": null,
      "suggestions": []
@@ -869,6 +973,93 @@
      "line": 5,
      "column": 7,
      "endLine": 5,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass User {\n  constructor(public name: string) {\n    this.name = name;\n    name = name.trim();\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-parameter-property-assignment",
+     "fatal": false,
+     "message": "This assignment is unnecessary since it is already assigned by a parameter property.",
+     "line": 4,
+     "column": 5,
+     "endLine": 4,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass User {\n  constructor(\n    public name: string,\n    public age: number,\n  ) {\n    name = name.trim();\n    this.name = name;\n    this.age = age;\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-parameter-property-assignment",
+     "fatal": false,
+     "message": "This assignment is unnecessary since it is already assigned by a parameter property.",
+     "line": 9,
+     "column": 5,
+     "endLine": 9,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass User {\n  constructor(public name: string) {\n    let local = name;\n    local = local.trim();\n    this.name = name;\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-parameter-property-assignment",
+     "fatal": false,
+     "message": "This assignment is unnecessary since it is already assigned by a parameter property.",
+     "line": 6,
+     "column": 5,
+     "endLine": 6,
      "endColumn": 21,
      "fix": null,
      "suggestions": []

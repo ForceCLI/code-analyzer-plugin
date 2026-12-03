@@ -1,9 +1,7 @@
 {
  "rule": "@typescript-eslint/no-floating-promises",
- "skipped": 1,
- "skippedReasons": {
-  "marked skip": 1
- },
+ "skipped": 0,
+ "skippedReasons": {},
  "cases": [
   {
    "valid": true,
@@ -1466,6 +1464,34 @@
   },
   {
    "valid": true,
+   "code": "\nimport { it } from 'node:test';\n\nit('...', () => {});\n      ",
+   "options": [
+    {
+     "allowForKnownSafeCalls": [
+      {
+       "from": "package",
+       "name": "it",
+       "package": "node:test"
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
    "code": "\ninterface SafePromise<T> extends Promise<T> {\n  brand: 'safe';\n}\n\ndeclare const createSafePromise: () => SafePromise<string>;\ncreateSafePromise();\n      ",
    "options": [
     {
@@ -1632,7 +1658,7 @@
   },
   {
    "valid": false,
-   "code": "\nasync function test() {\n  Promise.resolve('value');\n  Promise.resolve('value').then(() => {});\n  Promise.resolve('value').catch();\n  Promise.resolve('value').finally();\n}\n      ",
+   "code": "\nasync function test() {\n  Promise.resolve('value');\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1678,108 +1704,12 @@
        }
       }
      ]
-    },
-    {
-     "ruleId": "@typescript-eslint/no-floating-promises",
-     "fatal": false,
-     "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
-     "line": 4,
-     "column": 3,
-     "endLine": 4,
-     "endColumn": 43,
-     "fix": null,
-     "suggestions": [
-      {
-       "desc": "Add void operator to ignore.",
-       "fix": {
-        "range": [
-         55,
-         55
-        ],
-        "text": "void "
-       }
-      },
-      {
-       "desc": "Add await operator.",
-       "fix": {
-        "range": [
-         55,
-         55
-        ],
-        "text": "await "
-       }
-      }
-     ]
-    },
-    {
-     "ruleId": "@typescript-eslint/no-floating-promises",
-     "fatal": false,
-     "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
-     "line": 5,
-     "column": 3,
-     "endLine": 5,
-     "endColumn": 36,
-     "fix": null,
-     "suggestions": [
-      {
-       "desc": "Add void operator to ignore.",
-       "fix": {
-        "range": [
-         98,
-         98
-        ],
-        "text": "void "
-       }
-      },
-      {
-       "desc": "Add await operator.",
-       "fix": {
-        "range": [
-         98,
-         98
-        ],
-        "text": "await "
-       }
-      }
-     ]
-    },
-    {
-     "ruleId": "@typescript-eslint/no-floating-promises",
-     "fatal": false,
-     "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
-     "line": 6,
-     "column": 3,
-     "endLine": 6,
-     "endColumn": 38,
-     "fix": null,
-     "suggestions": [
-      {
-       "desc": "Add void operator to ignore.",
-       "fix": {
-        "range": [
-         134,
-         134
-        ],
-        "text": "void "
-       }
-      },
-      {
-       "desc": "Add await operator.",
-       "fix": {
-        "range": [
-         134,
-         134
-        ],
-        "text": "await "
-       }
-      }
-     ]
     }
    ]
   },
   {
    "valid": false,
-   "code": "\nconst doSomething = async (\n  obj1: { a?: { b?: { c?: () => Promise<void> } } },\n  obj2: { a?: { b?: { c: () => Promise<void> } } },\n  obj3: { a?: { b: { c?: () => Promise<void> } } },\n  obj4: { a: { b: { c?: () => Promise<void> } } },\n  obj5: { a?: () => { b?: { c?: () => Promise<void> } } },\n  obj6?: { a: { b: { c?: () => Promise<void> } } },\n  callback?: () => Promise<void>,\n): Promise<void> => {\n  obj1.a?.b?.c?.();\n  obj2.a?.b?.c();\n  obj3.a?.b.c?.();\n  obj4.a.b.c?.();\n  obj5.a?.().b?.c?.();\n  obj6?.a.b.c?.();\n\n  callback?.();\n};\n\ndoSomething();\n      ",
+   "code": "\nasync function test() {\n  Promise.resolve('value').then(() => {});\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1798,18 +1728,18 @@
      "ruleId": "@typescript-eslint/no-floating-promises",
      "fatal": false,
      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
-     "line": 11,
+     "line": 3,
      "column": 3,
-     "endLine": 11,
-     "endColumn": 20,
+     "endLine": 3,
+     "endColumn": 43,
      "fix": null,
      "suggestions": [
       {
        "desc": "Add void operator to ignore.",
        "fix": {
         "range": [
-         406,
-         406
+         27,
+         27
         ],
         "text": "void "
        }
@@ -1818,30 +1748,49 @@
        "desc": "Add await operator.",
        "fix": {
         "range": [
-         406,
-         406
+         27,
+         27
         ],
         "text": "await "
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function test() {\n  Promise.resolve('value').catch();\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-floating-promises",
      "fatal": false,
      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
-     "line": 12,
+     "line": 3,
      "column": 3,
-     "endLine": 12,
-     "endColumn": 18,
+     "endLine": 3,
+     "endColumn": 36,
      "fix": null,
      "suggestions": [
       {
        "desc": "Add void operator to ignore.",
        "fix": {
         "range": [
-         426,
-         426
+         27,
+         27
         ],
         "text": "void "
        }
@@ -1850,21 +1799,91 @@
        "desc": "Add await operator.",
        "fix": {
         "range": [
-         426,
-         426
+         27,
+         27
         ],
         "text": "await "
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function test() {\n  Promise.resolve('value').finally();\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-floating-promises",
      "fatal": false,
      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
-     "line": 13,
+     "line": 3,
      "column": 3,
-     "endLine": 13,
+     "endLine": 3,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add void operator to ignore.",
+       "fix": {
+        "range": [
+         27,
+         27
+        ],
+        "text": "void "
+       }
+      },
+      {
+       "desc": "Add await operator.",
+       "fix": {
+        "range": [
+         27,
+         27
+        ],
+        "text": "await "
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst doSomething = async (obj: {\n  a?: { b?: { c?: () => Promise<void> } };\n}): Promise<void> => {\n  obj.a?.b?.c?.();\n};\n\nvoid doSomething();\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-floating-promises",
+     "fatal": false,
+     "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+     "line": 5,
+     "column": 3,
+     "endLine": 5,
      "endColumn": 19,
      "fix": null,
      "suggestions": [
@@ -1872,8 +1891,8 @@
        "desc": "Add void operator to ignore.",
        "fix": {
         "range": [
-         444,
-         444
+         103,
+         103
         ],
         "text": "void "
        }
@@ -1882,21 +1901,91 @@
        "desc": "Add await operator.",
        "fix": {
         "range": [
-         444,
-         444
+         103,
+         103
         ],
         "text": "await "
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst doSomething = async (obj: {\n  a?: { b?: { c: () => Promise<void> } };\n}): Promise<void> => {\n  obj.a?.b?.c();\n};\n\nvoid doSomething();\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-floating-promises",
      "fatal": false,
      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
-     "line": 14,
+     "line": 5,
      "column": 3,
-     "endLine": 14,
+     "endLine": 5,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add void operator to ignore.",
+       "fix": {
+        "range": [
+         102,
+         102
+        ],
+        "text": "void "
+       }
+      },
+      {
+       "desc": "Add await operator.",
+       "fix": {
+        "range": [
+         102,
+         102
+        ],
+        "text": "await "
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst doSomething = async (obj: {\n  a?: { b: { c?: () => Promise<void> } };\n}): Promise<void> => {\n  obj.a?.b.c?.();\n};\n\nvoid doSomething();\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-floating-promises",
+     "fatal": false,
+     "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+     "line": 5,
+     "column": 3,
+     "endLine": 5,
      "endColumn": 18,
      "fix": null,
      "suggestions": [
@@ -1904,8 +1993,8 @@
        "desc": "Add void operator to ignore.",
        "fix": {
         "range": [
-         463,
-         463
+         102,
+         102
         ],
         "text": "void "
        }
@@ -1914,30 +2003,49 @@
        "desc": "Add await operator.",
        "fix": {
         "range": [
-         463,
-         463
+         102,
+         102
         ],
         "text": "await "
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst doSomething = async (obj: {\n  a: { b: { c?: () => Promise<void> } };\n}): Promise<void> => {\n  obj.a.b.c?.();\n};\n\nvoid doSomething();\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-floating-promises",
      "fatal": false,
      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
-     "line": 15,
+     "line": 5,
      "column": 3,
-     "endLine": 15,
-     "endColumn": 23,
+     "endLine": 5,
+     "endColumn": 17,
      "fix": null,
      "suggestions": [
       {
        "desc": "Add void operator to ignore.",
        "fix": {
         "range": [
-         481,
-         481
+         101,
+         101
         ],
         "text": "void "
        }
@@ -1946,30 +2054,49 @@
        "desc": "Add await operator.",
        "fix": {
         "range": [
-         481,
-         481
+         101,
+         101
         ],
         "text": "await "
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst doSomething = async (obj: {\n  a?: () => { b?: { c?: () => Promise<void> } };\n}): Promise<void> => {\n  obj.a?.().b?.c?.();\n};\n\nvoid doSomething();\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-floating-promises",
      "fatal": false,
      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
-     "line": 16,
+     "line": 5,
      "column": 3,
-     "endLine": 16,
-     "endColumn": 19,
+     "endLine": 5,
+     "endColumn": 22,
      "fix": null,
      "suggestions": [
       {
        "desc": "Add void operator to ignore.",
        "fix": {
         "range": [
-         504,
-         504
+         109,
+         109
         ],
         "text": "void "
        }
@@ -1978,21 +2105,91 @@
        "desc": "Add await operator.",
        "fix": {
         "range": [
-         504,
-         504
+         109,
+         109
         ],
         "text": "await "
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst doSomething = async (obj?: {\n  a: { b: { c?: () => Promise<void> } };\n}): Promise<void> => {\n  obj?.a.b.c?.();\n};\n\nvoid doSomething();\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-floating-promises",
      "fatal": false,
      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
-     "line": 18,
+     "line": 5,
      "column": 3,
-     "endLine": 18,
+     "endLine": 5,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add void operator to ignore.",
+       "fix": {
+        "range": [
+         102,
+         102
+        ],
+        "text": "void "
+       }
+      },
+      {
+       "desc": "Add await operator.",
+       "fix": {
+        "range": [
+         102,
+         102
+        ],
+        "text": "await "
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst doSomething = async (callback?: () => Promise<void>): Promise<void> => {\n  callback?.();\n};\n\nvoid doSomething();\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-floating-promises",
+     "fatal": false,
+     "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
      "endColumn": 16,
      "fix": null,
      "suggestions": [
@@ -2000,8 +2197,8 @@
        "desc": "Add void operator to ignore.",
        "fix": {
         "range": [
-         524,
-         524
+         82,
+         82
         ],
         "text": "void "
        }
@@ -2010,14 +2207,33 @@
        "desc": "Add await operator.",
        "fix": {
         "range": [
-         524,
-         524
+         82,
+         82
         ],
         "text": "await "
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst doSomething = async (\n  obj1: { a?: { b?: { c?: () => Promise<void> } } },\n  obj2: { a?: { b?: { c: () => Promise<void> } } },\n  obj3: { a?: { b: { c?: () => Promise<void> } } },\n  obj4: { a: { b: { c?: () => Promise<void> } } },\n  obj5: { a?: () => { b?: { c?: () => Promise<void> } } },\n  obj6?: { a: { b: { c?: () => Promise<void> } } },\n  callback?: () => Promise<void>,\n): Promise<void> => {\n  await obj1.a?.b?.c?.();\n  await obj2.a?.b?.c();\n  await obj3.a?.b.c?.();\n  await obj4.a.b.c?.();\n  await obj5.a?.().b?.c?.();\n  await obj6?.a.b.c?.();\n\n  await callback?.();\n};\n\ndoSomething();\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-floating-promises",
      "fatal": false,
@@ -2032,8 +2248,8 @@
        "desc": "Add void operator to ignore.",
        "fix": {
         "range": [
-         542,
-         542
+         584,
+         584
         ],
         "text": "void "
        }
@@ -2042,8 +2258,8 @@
        "desc": "Add await operator.",
        "fix": {
         "range": [
-         542,
-         542
+         584,
+         584
         ],
         "text": "await "
        }
@@ -2262,7 +2478,7 @@
   },
   {
    "valid": false,
-   "code": "\nasync function test() {\n  Promise.reject(new Error('message'));\n  Promise.reject(new Error('message')).then(() => {});\n  Promise.reject(new Error('message')).catch();\n  Promise.reject(new Error('message')).finally();\n}\n      ",
+   "code": "\nasync function test() {\n  Promise.reject(new Error('message'));\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -2308,14 +2524,33 @@
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function test() {\n  Promise.reject(new Error('message')).then(() => {});\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-floating-promises",
      "fatal": false,
      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
-     "line": 4,
+     "line": 3,
      "column": 3,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 55,
      "fix": null,
      "suggestions": [
@@ -2323,8 +2558,8 @@
        "desc": "Add void operator to ignore.",
        "fix": {
         "range": [
-         67,
-         67
+         27,
+         27
         ],
         "text": "void "
        }
@@ -2333,72 +2568,8 @@
        "desc": "Add await operator.",
        "fix": {
         "range": [
-         67,
-         67
-        ],
-        "text": "await "
-       }
-      }
-     ]
-    },
-    {
-     "ruleId": "@typescript-eslint/no-floating-promises",
-     "fatal": false,
-     "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
-     "line": 5,
-     "column": 3,
-     "endLine": 5,
-     "endColumn": 48,
-     "fix": null,
-     "suggestions": [
-      {
-       "desc": "Add void operator to ignore.",
-       "fix": {
-        "range": [
-         122,
-         122
-        ],
-        "text": "void "
-       }
-      },
-      {
-       "desc": "Add await operator.",
-       "fix": {
-        "range": [
-         122,
-         122
-        ],
-        "text": "await "
-       }
-      }
-     ]
-    },
-    {
-     "ruleId": "@typescript-eslint/no-floating-promises",
-     "fatal": false,
-     "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
-     "line": 6,
-     "column": 3,
-     "endLine": 6,
-     "endColumn": 50,
-     "fix": null,
-     "suggestions": [
-      {
-       "desc": "Add void operator to ignore.",
-       "fix": {
-        "range": [
-         170,
-         170
-        ],
-        "text": "void "
-       }
-      },
-      {
-       "desc": "Add await operator.",
-       "fix": {
-        "range": [
-         170,
-         170
+         27,
+         27
         ],
         "text": "await "
        }
@@ -2409,7 +2580,109 @@
   },
   {
    "valid": false,
-   "code": "\nasync function test() {\n  (async () => true)();\n  (async () => true)().then(() => {});\n  (async () => true)().catch();\n}\n      ",
+   "code": "\nasync function test() {\n  Promise.reject(new Error('message')).catch();\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-floating-promises",
+     "fatal": false,
+     "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 48,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add void operator to ignore.",
+       "fix": {
+        "range": [
+         27,
+         27
+        ],
+        "text": "void "
+       }
+      },
+      {
+       "desc": "Add await operator.",
+       "fix": {
+        "range": [
+         27,
+         27
+        ],
+        "text": "await "
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function test() {\n  Promise.reject(new Error('message')).finally();\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-floating-promises",
+     "fatal": false,
+     "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 50,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add void operator to ignore.",
+       "fix": {
+        "range": [
+         27,
+         27
+        ],
+        "text": "void "
+       }
+      },
+      {
+       "desc": "Add await operator.",
+       "fix": {
+        "range": [
+         27,
+         27
+        ],
+        "text": "await "
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function test() {\n  (async () => true)();\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -2455,14 +2728,33 @@
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function test() {\n  (async () => true)().then(() => {});\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-floating-promises",
      "fatal": false,
      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
-     "line": 4,
+     "line": 3,
      "column": 3,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 39,
      "fix": null,
      "suggestions": [
@@ -2470,8 +2762,8 @@
        "desc": "Add void operator to ignore.",
        "fix": {
         "range": [
-         51,
-         51
+         27,
+         27
         ],
         "text": "void "
        }
@@ -2480,40 +2772,8 @@
        "desc": "Add await operator.",
        "fix": {
         "range": [
-         51,
-         51
-        ],
-        "text": "await "
-       }
-      }
-     ]
-    },
-    {
-     "ruleId": "@typescript-eslint/no-floating-promises",
-     "fatal": false,
-     "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
-     "line": 5,
-     "column": 3,
-     "endLine": 5,
-     "endColumn": 32,
-     "fix": null,
-     "suggestions": [
-      {
-       "desc": "Add void operator to ignore.",
-       "fix": {
-        "range": [
-         90,
-         90
-        ],
-        "text": "void "
-       }
-      },
-      {
-       "desc": "Add await operator.",
-       "fix": {
-        "range": [
-         90,
-         90
+         27,
+         27
         ],
         "text": "await "
        }
@@ -2524,7 +2784,58 @@
   },
   {
    "valid": false,
-   "code": "\nasync function test() {\n  async function returnsPromise() {}\n\n  returnsPromise();\n  returnsPromise().then(() => {});\n  returnsPromise().catch();\n  returnsPromise().finally();\n}\n      ",
+   "code": "\nasync function test() {\n  (async () => true)().catch();\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-floating-promises",
+     "fatal": false,
+     "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 32,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add void operator to ignore.",
+       "fix": {
+        "range": [
+         27,
+         27
+        ],
+        "text": "void "
+       }
+      },
+      {
+       "desc": "Add await operator.",
+       "fix": {
+        "range": [
+         27,
+         27
+        ],
+        "text": "await "
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function test() {\n  async function returnsPromise() {}\n\n  returnsPromise();\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -2570,14 +2881,33 @@
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function test() {\n  async function returnsPromise() {}\n\n  returnsPromise().then(() => {});\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-floating-promises",
      "fatal": false,
      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
-     "line": 6,
+     "line": 5,
      "column": 3,
-     "endLine": 6,
+     "endLine": 5,
      "endColumn": 35,
      "fix": null,
      "suggestions": [
@@ -2585,8 +2915,8 @@
        "desc": "Add void operator to ignore.",
        "fix": {
         "range": [
-         85,
-         85
+         65,
+         65
         ],
         "text": "void "
        }
@@ -2595,72 +2925,8 @@
        "desc": "Add await operator.",
        "fix": {
         "range": [
-         85,
-         85
-        ],
-        "text": "await "
-       }
-      }
-     ]
-    },
-    {
-     "ruleId": "@typescript-eslint/no-floating-promises",
-     "fatal": false,
-     "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
-     "line": 7,
-     "column": 3,
-     "endLine": 7,
-     "endColumn": 28,
-     "fix": null,
-     "suggestions": [
-      {
-       "desc": "Add void operator to ignore.",
-       "fix": {
-        "range": [
-         120,
-         120
-        ],
-        "text": "void "
-       }
-      },
-      {
-       "desc": "Add await operator.",
-       "fix": {
-        "range": [
-         120,
-         120
-        ],
-        "text": "await "
-       }
-      }
-     ]
-    },
-    {
-     "ruleId": "@typescript-eslint/no-floating-promises",
-     "fatal": false,
-     "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
-     "line": 8,
-     "column": 3,
-     "endLine": 8,
-     "endColumn": 30,
-     "fix": null,
-     "suggestions": [
-      {
-       "desc": "Add void operator to ignore.",
-       "fix": {
-        "range": [
-         148,
-         148
-        ],
-        "text": "void "
-       }
-      },
-      {
-       "desc": "Add await operator.",
-       "fix": {
-        "range": [
-         148,
-         148
+         65,
+         65
         ],
         "text": "await "
        }
@@ -2671,7 +2937,109 @@
   },
   {
    "valid": false,
-   "code": "\nasync function test() {\n  Math.random() > 0.5 ? Promise.resolve() : null;\n  Math.random() > 0.5 ? null : Promise.resolve();\n}\n      ",
+   "code": "\nasync function test() {\n  async function returnsPromise() {}\n\n  returnsPromise().catch();\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-floating-promises",
+     "fatal": false,
+     "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+     "line": 5,
+     "column": 3,
+     "endLine": 5,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add void operator to ignore.",
+       "fix": {
+        "range": [
+         65,
+         65
+        ],
+        "text": "void "
+       }
+      },
+      {
+       "desc": "Add await operator.",
+       "fix": {
+        "range": [
+         65,
+         65
+        ],
+        "text": "await "
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function test() {\n  async function returnsPromise() {}\n\n  returnsPromise().finally();\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-floating-promises",
+     "fatal": false,
+     "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+     "line": 5,
+     "column": 3,
+     "endLine": 5,
+     "endColumn": 30,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add void operator to ignore.",
+       "fix": {
+        "range": [
+         65,
+         65
+        ],
+        "text": "void "
+       }
+      },
+      {
+       "desc": "Add await operator.",
+       "fix": {
+        "range": [
+         65,
+         65
+        ],
+        "text": "await "
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function test() {\n  Math.random() > 0.5 ? Promise.resolve() : null;\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -2717,14 +3085,33 @@
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function test() {\n  Math.random() > 0.5 ? null : Promise.resolve();\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-floating-promises",
      "fatal": false,
      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
-     "line": 4,
+     "line": 3,
      "column": 3,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 50,
      "fix": null,
      "suggestions": [
@@ -2732,8 +3119,8 @@
        "desc": "Add void operator to ignore.",
        "fix": {
         "range": [
-         77,
-         123
+         27,
+         73
         ],
         "text": "void (Math.random() > 0.5 ? null : Promise.resolve())"
        }
@@ -2742,8 +3129,8 @@
        "desc": "Add await operator.",
        "fix": {
         "range": [
-         77,
-         123
+         27,
+         73
         ],
         "text": "await (Math.random() > 0.5 ? null : Promise.resolve())"
        }
@@ -2754,7 +3141,7 @@
   },
   {
    "valid": false,
-   "code": "\nasync function test() {\n  (Promise.resolve(), 123);\n  (123, Promise.resolve());\n  (123, Promise.resolve(), 123);\n}\n      ",
+   "code": "\nasync function test() {\n  (Promise.resolve(), 123);\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -2800,14 +3187,33 @@
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function test() {\n  (123, Promise.resolve());\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-floating-promises",
      "fatal": false,
      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
-     "line": 4,
+     "line": 3,
      "column": 3,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 28,
      "fix": null,
      "suggestions": [
@@ -2815,8 +3221,8 @@
        "desc": "Add void operator to ignore.",
        "fix": {
         "range": [
-         55,
-         55
+         27,
+         27
         ],
         "text": "void "
        }
@@ -2825,21 +3231,40 @@
        "desc": "Add await operator.",
        "fix": {
         "range": [
-         55,
-         55
+         27,
+         27
         ],
         "text": "await "
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function test() {\n  (123, Promise.resolve(), 123);\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-floating-promises",
      "fatal": false,
      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
-     "line": 5,
+     "line": 3,
      "column": 3,
-     "endLine": 5,
+     "endLine": 3,
      "endColumn": 33,
      "fix": null,
      "suggestions": [
@@ -2847,8 +3272,8 @@
        "desc": "Add void operator to ignore.",
        "fix": {
         "range": [
-         83,
-         83
+         27,
+         27
         ],
         "text": "void "
        }
@@ -2857,8 +3282,8 @@
        "desc": "Add await operator.",
        "fix": {
         "range": [
-         83,
-         83
+         27,
+         27
         ],
         "text": "await "
        }
@@ -3241,7 +3666,7 @@
   },
   {
    "valid": false,
-   "code": "\ndeclare const promiseValue: Promise<number>;\n\nasync function test() {\n  promiseValue;\n  promiseValue.then(() => {});\n  promiseValue.catch();\n  promiseValue.finally();\n}\n      ",
+   "code": "\ndeclare const promiseValue: Promise<number>;\n\nasync function test() {\n  promiseValue;\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -3287,14 +3712,33 @@
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const promiseValue: Promise<number>;\n\nasync function test() {\n  promiseValue.then(() => {});\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-floating-promises",
      "fatal": false,
      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
-     "line": 6,
+     "line": 5,
      "column": 3,
-     "endLine": 6,
+     "endLine": 5,
      "endColumn": 31,
      "fix": null,
      "suggestions": [
@@ -3302,8 +3746,8 @@
        "desc": "Add void operator to ignore.",
        "fix": {
         "range": [
-         89,
-         89
+         73,
+         73
         ],
         "text": "void "
        }
@@ -3312,21 +3756,40 @@
        "desc": "Add await operator.",
        "fix": {
         "range": [
-         89,
-         89
+         73,
+         73
         ],
         "text": "await "
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const promiseValue: Promise<number>;\n\nasync function test() {\n  promiseValue.catch();\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-floating-promises",
      "fatal": false,
      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
-     "line": 7,
+     "line": 5,
      "column": 3,
-     "endLine": 7,
+     "endLine": 5,
      "endColumn": 24,
      "fix": null,
      "suggestions": [
@@ -3334,8 +3797,8 @@
        "desc": "Add void operator to ignore.",
        "fix": {
         "range": [
-         120,
-         120
+         73,
+         73
         ],
         "text": "void "
        }
@@ -3344,21 +3807,40 @@
        "desc": "Add await operator.",
        "fix": {
         "range": [
-         120,
-         120
+         73,
+         73
         ],
         "text": "await "
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const promiseValue: Promise<number>;\n\nasync function test() {\n  promiseValue.finally();\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-floating-promises",
      "fatal": false,
      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
-     "line": 8,
+     "line": 5,
      "column": 3,
-     "endLine": 8,
+     "endLine": 5,
      "endColumn": 26,
      "fix": null,
      "suggestions": [
@@ -3366,8 +3848,8 @@
        "desc": "Add void operator to ignore.",
        "fix": {
         "range": [
-         144,
-         144
+         73,
+         73
         ],
         "text": "void "
        }
@@ -3376,8 +3858,8 @@
        "desc": "Add await operator.",
        "fix": {
         "range": [
-         144,
-         144
+         73,
+         73
         ],
         "text": "await "
        }
@@ -3439,7 +3921,7 @@
   },
   {
    "valid": false,
-   "code": "\ndeclare const promiseIntersection: Promise<number> & number;\n\nasync function test() {\n  promiseIntersection;\n  promiseIntersection.then(() => {});\n  promiseIntersection.catch();\n}\n      ",
+   "code": "\ndeclare const promiseIntersection: Promise<number> & number;\n\nasync function test() {\n  promiseIntersection;\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -3485,14 +3967,33 @@
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const promiseIntersection: Promise<number> & number;\n\nasync function test() {\n  promiseIntersection.then(() => {});\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-floating-promises",
      "fatal": false,
      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
-     "line": 6,
+     "line": 5,
      "column": 3,
-     "endLine": 6,
+     "endLine": 5,
      "endColumn": 38,
      "fix": null,
      "suggestions": [
@@ -3500,8 +4001,8 @@
        "desc": "Add void operator to ignore.",
        "fix": {
         "range": [
-         112,
-         112
+         89,
+         89
         ],
         "text": "void "
        }
@@ -3510,40 +4011,8 @@
        "desc": "Add await operator.",
        "fix": {
         "range": [
-         112,
-         112
-        ],
-        "text": "await "
-       }
-      }
-     ]
-    },
-    {
-     "ruleId": "@typescript-eslint/no-floating-promises",
-     "fatal": false,
-     "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
-     "line": 7,
-     "column": 3,
-     "endLine": 7,
-     "endColumn": 31,
-     "fix": null,
-     "suggestions": [
-      {
-       "desc": "Add void operator to ignore.",
-       "fix": {
-        "range": [
-         150,
-         150
-        ],
-        "text": "void "
-       }
-      },
-      {
-       "desc": "Add await operator.",
-       "fix": {
-        "range": [
-         150,
-         150
+         89,
+         89
         ],
         "text": "await "
        }
@@ -3554,7 +4023,58 @@
   },
   {
    "valid": false,
-   "code": "\nasync function test() {\n  class CanThen extends Promise<number> {}\n  const canThen: CanThen = Foo.resolve(2);\n\n  canThen;\n  canThen.then(() => {});\n  canThen.catch();\n  canThen.finally();\n}\n      ",
+   "code": "\ndeclare const promiseIntersection: Promise<number> & number;\n\nasync function test() {\n  promiseIntersection.catch();\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-floating-promises",
+     "fatal": false,
+     "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+     "line": 5,
+     "column": 3,
+     "endLine": 5,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add void operator to ignore.",
+       "fix": {
+        "range": [
+         89,
+         89
+        ],
+        "text": "void "
+       }
+      },
+      {
+       "desc": "Add await operator.",
+       "fix": {
+        "range": [
+         89,
+         89
+        ],
+        "text": "await "
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function test() {\n  class CanThen extends Promise<number> {}\n  const canThen: CanThen = Foo.resolve(2);\n\n  canThen;\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -3600,14 +4120,33 @@
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function test() {\n  class CanThen extends Promise<number> {}\n  const canThen: CanThen = Foo.resolve(2);\n\n  canThen.then(() => {});\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-floating-promises",
      "fatal": false,
      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
-     "line": 7,
+     "line": 6,
      "column": 3,
-     "endLine": 7,
+     "endLine": 6,
      "endColumn": 26,
      "fix": null,
      "suggestions": [
@@ -3615,8 +4154,8 @@
        "desc": "Add void operator to ignore.",
        "fix": {
         "range": [
-         125,
-         125
+         114,
+         114
         ],
         "text": "void "
        }
@@ -3625,72 +4164,8 @@
        "desc": "Add await operator.",
        "fix": {
         "range": [
-         125,
-         125
-        ],
-        "text": "await "
-       }
-      }
-     ]
-    },
-    {
-     "ruleId": "@typescript-eslint/no-floating-promises",
-     "fatal": false,
-     "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
-     "line": 8,
-     "column": 3,
-     "endLine": 8,
-     "endColumn": 19,
-     "fix": null,
-     "suggestions": [
-      {
-       "desc": "Add void operator to ignore.",
-       "fix": {
-        "range": [
-         151,
-         151
-        ],
-        "text": "void "
-       }
-      },
-      {
-       "desc": "Add await operator.",
-       "fix": {
-        "range": [
-         151,
-         151
-        ],
-        "text": "await "
-       }
-      }
-     ]
-    },
-    {
-     "ruleId": "@typescript-eslint/no-floating-promises",
-     "fatal": false,
-     "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
-     "line": 9,
-     "column": 3,
-     "endLine": 9,
-     "endColumn": 21,
-     "fix": null,
-     "suggestions": [
-      {
-       "desc": "Add void operator to ignore.",
-       "fix": {
-        "range": [
-         170,
-         170
-        ],
-        "text": "void "
-       }
-      },
-      {
-       "desc": "Add await operator.",
-       "fix": {
-        "range": [
-         170,
-         170
+         114,
+         114
         ],
         "text": "await "
        }
@@ -3701,7 +4176,109 @@
   },
   {
    "valid": false,
-   "code": "\nasync function test() {\n  class CatchableThenable {\n    then(callback: () => void, callback: () => void): CatchableThenable {\n      return new CatchableThenable();\n    }\n  }\n  const thenable = new CatchableThenable();\n\n  thenable;\n  thenable.then(() => {});\n}\n      ",
+   "code": "\nasync function test() {\n  class CanThen extends Promise<number> {}\n  const canThen: CanThen = Foo.resolve(2);\n\n  canThen.catch();\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-floating-promises",
+     "fatal": false,
+     "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+     "line": 6,
+     "column": 3,
+     "endLine": 6,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add void operator to ignore.",
+       "fix": {
+        "range": [
+         114,
+         114
+        ],
+        "text": "void "
+       }
+      },
+      {
+       "desc": "Add await operator.",
+       "fix": {
+        "range": [
+         114,
+         114
+        ],
+        "text": "await "
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function test() {\n  class CanThen extends Promise<number> {}\n  const canThen: CanThen = Foo.resolve(2);\n\n  canThen.finally();\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-floating-promises",
+     "fatal": false,
+     "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+     "line": 6,
+     "column": 3,
+     "endLine": 6,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add void operator to ignore.",
+       "fix": {
+        "range": [
+         114,
+         114
+        ],
+        "text": "void "
+       }
+      },
+      {
+       "desc": "Add await operator.",
+       "fix": {
+        "range": [
+         114,
+         114
+        ],
+        "text": "await "
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function test() {\n  class CatchableThenable {\n    then(callback: () => void, callback: () => void): CatchableThenable {\n      return new CatchableThenable();\n    }\n  }\n  const thenable = new CatchableThenable();\n\n  thenable;\n}\n      ",
    "options": [
     {
      "checkThenables": true
@@ -3751,14 +4328,37 @@
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function test() {\n  class CatchableThenable {\n    then(callback: () => void, callback: () => void): CatchableThenable {\n      return new CatchableThenable();\n    }\n  }\n  const thenable = new CatchableThenable();\n\n  thenable.then(() => {});\n}\n      ",
+   "options": [
+    {
+     "checkThenables": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-floating-promises",
      "fatal": false,
      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
-     "line": 11,
+     "line": 10,
      "column": 3,
-     "endLine": 11,
+     "endLine": 10,
      "endColumn": 27,
      "fix": null,
      "suggestions": [
@@ -3766,8 +4366,8 @@
        "desc": "Add void operator to ignore.",
        "fix": {
         "range": [
-         234,
-         234
+         222,
+         222
         ],
         "text": "void "
        }
@@ -3776,8 +4376,8 @@
        "desc": "Add await operator.",
        "fix": {
         "range": [
-         234,
-         234
+         222,
+         222
         ],
         "text": "await "
        }
@@ -3788,7 +4388,7 @@
   },
   {
    "valid": false,
-   "code": "\n// https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/types/promise-polyfill/index.d.ts\n// Type definitions for promise-polyfill 6.0\n// Project: https://github.com/taylorhakes/promise-polyfill\n// Definitions by: Steve Jenkins <https://github.com/skysteve>\n//                 Daniel Cassidy <https://github.com/djcsdy>\n// Definitions: https://github.com/DefinitelyTyped/DefinitelyTyped\n\ninterface PromisePolyfillConstructor extends PromiseConstructor {\n  _immediateFn?: (handler: (() => void) | string) => void;\n}\n\ndeclare const PromisePolyfill: PromisePolyfillConstructor;\n\nasync function test() {\n  const promise = new PromisePolyfill(() => {});\n\n  promise;\n  promise.then(() => {});\n  promise.catch();\n}\n      ",
+   "code": "\n// https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/types/promise-polyfill/index.d.ts\n// Type definitions for promise-polyfill 6.0\n// Project: https://github.com/taylorhakes/promise-polyfill\n// Definitions by: Steve Jenkins <https://github.com/skysteve>\n//                 Daniel Cassidy <https://github.com/djcsdy>\n// Definitions: https://github.com/DefinitelyTyped/DefinitelyTyped\n\ninterface PromisePolyfillConstructor extends PromiseConstructor {\n  _immediateFn?: (handler: (() => void) | string) => void;\n}\n\ndeclare const PromisePolyfill: PromisePolyfillConstructor;\n\nasync function test() {\n  const promise = new PromisePolyfill(() => {});\n\n  promise;\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -3834,14 +4434,33 @@
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n// https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/types/promise-polyfill/index.d.ts\n// Type definitions for promise-polyfill 6.0\n// Project: https://github.com/taylorhakes/promise-polyfill\n// Definitions by: Steve Jenkins <https://github.com/skysteve>\n//                 Daniel Cassidy <https://github.com/djcsdy>\n// Definitions: https://github.com/DefinitelyTyped/DefinitelyTyped\n\ninterface PromisePolyfillConstructor extends PromiseConstructor {\n  _immediateFn?: (handler: (() => void) | string) => void;\n}\n\ndeclare const PromisePolyfill: PromisePolyfillConstructor;\n\nasync function test() {\n  const promise = new PromisePolyfill(() => {});\n\n  promise.then(() => {});\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-floating-promises",
      "fatal": false,
      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
-     "line": 19,
+     "line": 18,
      "column": 3,
-     "endLine": 19,
+     "endLine": 18,
      "endColumn": 26,
      "fix": null,
      "suggestions": [
@@ -3849,8 +4468,8 @@
        "desc": "Add void operator to ignore.",
        "fix": {
         "range": [
-         674,
-         674
+         663,
+         663
         ],
         "text": "void "
        }
@@ -3859,21 +4478,40 @@
        "desc": "Add await operator.",
        "fix": {
         "range": [
-         674,
-         674
+         663,
+         663
         ],
         "text": "await "
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n// https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/types/promise-polyfill/index.d.ts\n// Type definitions for promise-polyfill 6.0\n// Project: https://github.com/taylorhakes/promise-polyfill\n// Definitions by: Steve Jenkins <https://github.com/skysteve>\n//                 Daniel Cassidy <https://github.com/djcsdy>\n// Definitions: https://github.com/DefinitelyTyped/DefinitelyTyped\n\ninterface PromisePolyfillConstructor extends PromiseConstructor {\n  _immediateFn?: (handler: (() => void) | string) => void;\n}\n\ndeclare const PromisePolyfill: PromisePolyfillConstructor;\n\nasync function test() {\n  const promise = new PromisePolyfill(() => {});\n\n  promise.catch();\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-floating-promises",
      "fatal": false,
      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
-     "line": 20,
+     "line": 18,
      "column": 3,
-     "endLine": 20,
+     "endLine": 18,
      "endColumn": 19,
      "fix": null,
      "suggestions": [
@@ -3881,8 +4519,8 @@
        "desc": "Add void operator to ignore.",
        "fix": {
         "range": [
-         700,
-         700
+         663,
+         663
         ],
         "text": "void "
        }
@@ -3891,8 +4529,8 @@
        "desc": "Add await operator.",
        "fix": {
         "range": [
-         700,
-         700
+         663,
+         663
         ],
         "text": "await "
        }
@@ -4264,7 +4902,7 @@
   },
   {
    "valid": false,
-   "code": "\ndeclare const promiseIntersection: Promise<number> & number;\n(async function () {\n  promiseIntersection;\n  promiseIntersection.then(() => {});\n  promiseIntersection.catch();\n  promiseIntersection.finally();\n})();\n      ",
+   "code": "\ndeclare const promiseIntersection: Promise<number> & number;\n(async function () {\n  promiseIntersection;\n})();\n      ",
    "options": [
     {
      "ignoreIIFE": true
@@ -4314,14 +4952,37 @@
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const promiseIntersection: Promise<number> & number;\n(async function () {\n  promiseIntersection.then(() => {});\n})();\n      ",
+   "options": [
+    {
+     "ignoreIIFE": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-floating-promises",
      "fatal": false,
      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
-     "line": 5,
+     "line": 4,
      "column": 3,
-     "endLine": 5,
+     "endLine": 4,
      "endColumn": 38,
      "fix": null,
      "suggestions": [
@@ -4329,8 +4990,8 @@
        "desc": "Add void operator to ignore.",
        "fix": {
         "range": [
-         108,
-         108
+         85,
+         85
         ],
         "text": "void "
        }
@@ -4339,21 +5000,44 @@
        "desc": "Add await operator.",
        "fix": {
         "range": [
-         108,
-         108
+         85,
+         85
         ],
         "text": "await "
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const promiseIntersection: Promise<number> & number;\n(async function () {\n  promiseIntersection.catch();\n})();\n      ",
+   "options": [
+    {
+     "ignoreIIFE": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-floating-promises",
      "fatal": false,
      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
-     "line": 6,
+     "line": 4,
      "column": 3,
-     "endLine": 6,
+     "endLine": 4,
      "endColumn": 31,
      "fix": null,
      "suggestions": [
@@ -4361,8 +5045,8 @@
        "desc": "Add void operator to ignore.",
        "fix": {
         "range": [
-         146,
-         146
+         85,
+         85
         ],
         "text": "void "
        }
@@ -4371,21 +5055,44 @@
        "desc": "Add await operator.",
        "fix": {
         "range": [
-         146,
-         146
+         85,
+         85
         ],
         "text": "await "
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const promiseIntersection: Promise<number> & number;\n(async function () {\n  promiseIntersection.finally();\n})();\n      ",
+   "options": [
+    {
+     "ignoreIIFE": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-floating-promises",
      "fatal": false,
      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
-     "line": 7,
+     "line": 4,
      "column": 3,
-     "endLine": 7,
+     "endLine": 4,
      "endColumn": 33,
      "fix": null,
      "suggestions": [
@@ -4393,8 +5100,8 @@
        "desc": "Add void operator to ignore.",
        "fix": {
         "range": [
-         177,
-         177
+         85,
+         85
         ],
         "text": "void "
        }
@@ -4403,8 +5110,8 @@
        "desc": "Add await operator.",
        "fix": {
         "range": [
-         177,
-         177
+         85,
+         85
         ],
         "text": "await "
        }
@@ -4850,7 +5557,160 @@
   },
   {
    "valid": false,
-   "code": "\ndeclare const maybeCallable: string | (() => void);\ndeclare const definitelyCallable: () => void;\nPromise.resolve().then(() => {}, undefined);\nPromise.resolve().then(() => {}, null);\nPromise.resolve().then(() => {}, 3);\nPromise.resolve().then(() => {}, maybeCallable);\nPromise.resolve().then(() => {}, definitelyCallable);\n\nPromise.resolve().catch(undefined);\nPromise.resolve().catch(null);\nPromise.resolve().catch(3);\nPromise.resolve().catch(maybeCallable);\nPromise.resolve().catch(definitelyCallable);\n      ",
+   "code": "\nPromise.resolve().then(() => {}, undefined);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-floating-promises",
+     "fatal": false,
+     "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. A rejection handler that is not a function will be ignored.",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add void operator to ignore.",
+       "fix": {
+        "range": [
+         1,
+         1
+        ],
+        "text": "void "
+       }
+      },
+      {
+       "desc": "Add await operator.",
+       "fix": {
+        "range": [
+         1,
+         1
+        ],
+        "text": "await "
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nPromise.resolve().then(() => {}, null);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-floating-promises",
+     "fatal": false,
+     "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. A rejection handler that is not a function will be ignored.",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add void operator to ignore.",
+       "fix": {
+        "range": [
+         1,
+         1
+        ],
+        "text": "void "
+       }
+      },
+      {
+       "desc": "Add await operator.",
+       "fix": {
+        "range": [
+         1,
+         1
+        ],
+        "text": "await "
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nPromise.resolve().then(() => {}, 3);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-floating-promises",
+     "fatal": false,
+     "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. A rejection handler that is not a function will be ignored.",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add void operator to ignore.",
+       "fix": {
+        "range": [
+         1,
+         1
+        ],
+        "text": "void "
+       }
+      },
+      {
+       "desc": "Add await operator.",
+       "fix": {
+        "range": [
+         1,
+         1
+        ],
+        "text": "await "
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const maybeCallable: string | (() => void);\ndeclare const definitelyCallable: () => void;\nPromise.resolve().then(() => {}, maybeCallable);\nPromise.resolve().then(() => {}, definitelyCallable);\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -4872,102 +5732,6 @@
      "line": 4,
      "column": 1,
      "endLine": 4,
-     "endColumn": 45,
-     "fix": null,
-     "suggestions": [
-      {
-       "desc": "Add void operator to ignore.",
-       "fix": {
-        "range": [
-         99,
-         99
-        ],
-        "text": "void "
-       }
-      },
-      {
-       "desc": "Add await operator.",
-       "fix": {
-        "range": [
-         99,
-         99
-        ],
-        "text": "await "
-       }
-      }
-     ]
-    },
-    {
-     "ruleId": "@typescript-eslint/no-floating-promises",
-     "fatal": false,
-     "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. A rejection handler that is not a function will be ignored.",
-     "line": 5,
-     "column": 1,
-     "endLine": 5,
-     "endColumn": 40,
-     "fix": null,
-     "suggestions": [
-      {
-       "desc": "Add void operator to ignore.",
-       "fix": {
-        "range": [
-         144,
-         144
-        ],
-        "text": "void "
-       }
-      },
-      {
-       "desc": "Add await operator.",
-       "fix": {
-        "range": [
-         144,
-         144
-        ],
-        "text": "await "
-       }
-      }
-     ]
-    },
-    {
-     "ruleId": "@typescript-eslint/no-floating-promises",
-     "fatal": false,
-     "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. A rejection handler that is not a function will be ignored.",
-     "line": 6,
-     "column": 1,
-     "endLine": 6,
-     "endColumn": 37,
-     "fix": null,
-     "suggestions": [
-      {
-       "desc": "Add void operator to ignore.",
-       "fix": {
-        "range": [
-         184,
-         184
-        ],
-        "text": "void "
-       }
-      },
-      {
-       "desc": "Add await operator.",
-       "fix": {
-        "range": [
-         184,
-         184
-        ],
-        "text": "await "
-       }
-      }
-     ]
-    },
-    {
-     "ruleId": "@typescript-eslint/no-floating-promises",
-     "fatal": false,
-     "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. A rejection handler that is not a function will be ignored.",
-     "line": 7,
-     "column": 1,
-     "endLine": 7,
      "endColumn": 49,
      "fix": null,
      "suggestions": [
@@ -4975,8 +5739,8 @@
        "desc": "Add void operator to ignore.",
        "fix": {
         "range": [
-         221,
-         221
+         99,
+         99
         ],
         "text": "void "
        }
@@ -4985,21 +5749,40 @@
        "desc": "Add await operator.",
        "fix": {
         "range": [
-         221,
-         221
+         99,
+         99
         ],
         "text": "await "
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nPromise.resolve().catch(undefined);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-floating-promises",
      "fatal": false,
      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. A rejection handler that is not a function will be ignored.",
-     "line": 10,
+     "line": 2,
      "column": 1,
-     "endLine": 10,
+     "endLine": 2,
      "endColumn": 36,
      "fix": null,
      "suggestions": [
@@ -5007,8 +5790,8 @@
        "desc": "Add void operator to ignore.",
        "fix": {
         "range": [
-         325,
-         325
+         1,
+         1
         ],
         "text": "void "
        }
@@ -5017,21 +5800,40 @@
        "desc": "Add await operator.",
        "fix": {
         "range": [
-         325,
-         325
+         1,
+         1
         ],
         "text": "await "
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nPromise.resolve().catch(null);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-floating-promises",
      "fatal": false,
      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. A rejection handler that is not a function will be ignored.",
-     "line": 11,
+     "line": 2,
      "column": 1,
-     "endLine": 11,
+     "endLine": 2,
      "endColumn": 31,
      "fix": null,
      "suggestions": [
@@ -5039,8 +5841,8 @@
        "desc": "Add void operator to ignore.",
        "fix": {
         "range": [
-         361,
-         361
+         1,
+         1
         ],
         "text": "void "
        }
@@ -5049,21 +5851,40 @@
        "desc": "Add await operator.",
        "fix": {
         "range": [
-         361,
-         361
+         1,
+         1
         ],
         "text": "await "
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nPromise.resolve().catch(3);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-floating-promises",
      "fatal": false,
      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. A rejection handler that is not a function will be ignored.",
-     "line": 12,
+     "line": 2,
      "column": 1,
-     "endLine": 12,
+     "endLine": 2,
      "endColumn": 28,
      "fix": null,
      "suggestions": [
@@ -5071,8 +5892,8 @@
        "desc": "Add void operator to ignore.",
        "fix": {
         "range": [
-         392,
-         392
+         1,
+         1
         ],
         "text": "void "
        }
@@ -5081,21 +5902,40 @@
        "desc": "Add await operator.",
        "fix": {
         "range": [
-         392,
-         392
+         1,
+         1
         ],
         "text": "await "
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const maybeCallable: string | (() => void);\ndeclare const definitelyCallable: () => void;\nPromise.resolve().catch(maybeCallable);\nPromise.resolve().catch(definitelyCallable);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-floating-promises",
      "fatal": false,
      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. A rejection handler that is not a function will be ignored.",
-     "line": 13,
+     "line": 4,
      "column": 1,
-     "endLine": 13,
+     "endLine": 4,
      "endColumn": 40,
      "fix": null,
      "suggestions": [
@@ -5103,8 +5943,8 @@
        "desc": "Add void operator to ignore.",
        "fix": {
         "range": [
-         420,
-         420
+         99,
+         99
         ],
         "text": "void "
        }
@@ -5113,8 +5953,8 @@
        "desc": "Add await operator.",
        "fix": {
         "range": [
-         420,
-         420
+         99,
+         99
         ],
         "text": "await "
        }
@@ -5266,7 +6106,142 @@
   },
   {
    "valid": false,
-   "code": "\ndeclare const maybeCallable: string | (() => void);\ndeclare const definitelyCallable: () => void;\nPromise.resolve().then(() => {}, undefined);\nPromise.resolve().then(() => {}, null);\nPromise.resolve().then(() => {}, 3);\nPromise.resolve().then(() => {}, maybeCallable);\nPromise.resolve().then(() => {}, definitelyCallable);\n\nPromise.resolve().catch(undefined);\nPromise.resolve().catch(null);\nPromise.resolve().catch(3);\nPromise.resolve().catch(maybeCallable);\nPromise.resolve().catch(definitelyCallable);\n      ",
+   "code": "\nPromise.resolve().then(() => {}, undefined);\n      ",
+   "options": [
+    {
+     "ignoreVoid": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-floating-promises",
+     "fatal": false,
+     "message": "Promises must be awaited, end with a call to .catch, or end with a call to .then with a rejection handler. A rejection handler that is not a function will be ignored.",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add await operator.",
+       "fix": {
+        "range": [
+         1,
+         1
+        ],
+        "text": "await "
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nPromise.resolve().then(() => {}, null);\n      ",
+   "options": [
+    {
+     "ignoreVoid": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-floating-promises",
+     "fatal": false,
+     "message": "Promises must be awaited, end with a call to .catch, or end with a call to .then with a rejection handler. A rejection handler that is not a function will be ignored.",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add await operator.",
+       "fix": {
+        "range": [
+         1,
+         1
+        ],
+        "text": "await "
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nPromise.resolve().then(() => {}, 3);\n      ",
+   "options": [
+    {
+     "ignoreVoid": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-floating-promises",
+     "fatal": false,
+     "message": "Promises must be awaited, end with a call to .catch, or end with a call to .then with a rejection handler. A rejection handler that is not a function will be ignored.",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Add await operator.",
+       "fix": {
+        "range": [
+         1,
+         1
+        ],
+        "text": "await "
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const maybeCallable: string | (() => void);\ndeclare const definitelyCallable: () => void;\nPromise.resolve().then(() => {}, maybeCallable);\nPromise.resolve().then(() => {}, definitelyCallable);\n      ",
    "options": [
     {
      "ignoreVoid": false
@@ -5292,7 +6267,7 @@
      "line": 4,
      "column": 1,
      "endLine": 4,
-     "endColumn": 45,
+     "endColumn": 49,
      "fix": null,
      "suggestions": [
       {
@@ -5306,80 +6281,37 @@
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nPromise.resolve().catch(undefined);\n      ",
+   "options": [
+    {
+     "ignoreVoid": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-floating-promises",
      "fatal": false,
      "message": "Promises must be awaited, end with a call to .catch, or end with a call to .then with a rejection handler. A rejection handler that is not a function will be ignored.",
-     "line": 5,
+     "line": 2,
      "column": 1,
-     "endLine": 5,
-     "endColumn": 40,
-     "fix": null,
-     "suggestions": [
-      {
-       "desc": "Add await operator.",
-       "fix": {
-        "range": [
-         144,
-         144
-        ],
-        "text": "await "
-       }
-      }
-     ]
-    },
-    {
-     "ruleId": "@typescript-eslint/no-floating-promises",
-     "fatal": false,
-     "message": "Promises must be awaited, end with a call to .catch, or end with a call to .then with a rejection handler. A rejection handler that is not a function will be ignored.",
-     "line": 6,
-     "column": 1,
-     "endLine": 6,
-     "endColumn": 37,
-     "fix": null,
-     "suggestions": [
-      {
-       "desc": "Add await operator.",
-       "fix": {
-        "range": [
-         184,
-         184
-        ],
-        "text": "await "
-       }
-      }
-     ]
-    },
-    {
-     "ruleId": "@typescript-eslint/no-floating-promises",
-     "fatal": false,
-     "message": "Promises must be awaited, end with a call to .catch, or end with a call to .then with a rejection handler. A rejection handler that is not a function will be ignored.",
-     "line": 7,
-     "column": 1,
-     "endLine": 7,
-     "endColumn": 49,
-     "fix": null,
-     "suggestions": [
-      {
-       "desc": "Add await operator.",
-       "fix": {
-        "range": [
-         221,
-         221
-        ],
-        "text": "await "
-       }
-      }
-     ]
-    },
-    {
-     "ruleId": "@typescript-eslint/no-floating-promises",
-     "fatal": false,
-     "message": "Promises must be awaited, end with a call to .catch, or end with a call to .then with a rejection handler. A rejection handler that is not a function will be ignored.",
-     "line": 10,
-     "column": 1,
-     "endLine": 10,
+     "endLine": 2,
      "endColumn": 36,
      "fix": null,
      "suggestions": [
@@ -5387,21 +6319,44 @@
        "desc": "Add await operator.",
        "fix": {
         "range": [
-         325,
-         325
+         1,
+         1
         ],
         "text": "await "
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nPromise.resolve().catch(null);\n      ",
+   "options": [
+    {
+     "ignoreVoid": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-floating-promises",
      "fatal": false,
      "message": "Promises must be awaited, end with a call to .catch, or end with a call to .then with a rejection handler. A rejection handler that is not a function will be ignored.",
-     "line": 11,
+     "line": 2,
      "column": 1,
-     "endLine": 11,
+     "endLine": 2,
      "endColumn": 31,
      "fix": null,
      "suggestions": [
@@ -5409,21 +6364,44 @@
        "desc": "Add await operator.",
        "fix": {
         "range": [
-         361,
-         361
+         1,
+         1
         ],
         "text": "await "
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nPromise.resolve().catch(3);\n      ",
+   "options": [
+    {
+     "ignoreVoid": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-floating-promises",
      "fatal": false,
      "message": "Promises must be awaited, end with a call to .catch, or end with a call to .then with a rejection handler. A rejection handler that is not a function will be ignored.",
-     "line": 12,
+     "line": 2,
      "column": 1,
-     "endLine": 12,
+     "endLine": 2,
      "endColumn": 28,
      "fix": null,
      "suggestions": [
@@ -5431,21 +6409,44 @@
        "desc": "Add await operator.",
        "fix": {
         "range": [
-         392,
-         392
+         1,
+         1
         ],
         "text": "await "
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const maybeCallable: string | (() => void);\ndeclare const definitelyCallable: () => void;\nPromise.resolve().catch(maybeCallable);\nPromise.resolve().catch(definitelyCallable);\n      ",
+   "options": [
+    {
+     "ignoreVoid": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-floating-promises",
      "fatal": false,
      "message": "Promises must be awaited, end with a call to .catch, or end with a call to .then with a rejection handler. A rejection handler that is not a function will be ignored.",
-     "line": 13,
+     "line": 4,
      "column": 1,
-     "endLine": 13,
+     "endLine": 4,
      "endColumn": 40,
      "fix": null,
      "suggestions": [
@@ -5453,8 +6454,8 @@
        "desc": "Add await operator.",
        "fix": {
         "range": [
-         420,
-         420
+         99,
+         99
         ],
         "text": "await "
        }

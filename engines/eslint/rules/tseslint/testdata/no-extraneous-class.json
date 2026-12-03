@@ -212,7 +212,7 @@
   },
   {
    "valid": true,
-   "code": "\nclass Foo {\n  accessor prop: string;\n}\n    ",
+   "code": "\nclass Foo {\n  accessor prop: string;\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -229,7 +229,7 @@
   },
   {
    "valid": true,
-   "code": "\nclass Foo {\n  accessor prop = 'bar';\n  static bar() {\n    return false;\n  }\n}\n    ",
+   "code": "\nclass Foo {\n  accessor prop = 'bar';\n  static bar() {\n    return false;\n  }\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -263,7 +263,7 @@
   },
   {
    "valid": true,
-   "code": "\nabstract class Foo {\n  accessor prop: string;\n}\n    ",
+   "code": "\nabstract class Foo {\n  accessor prop: string;\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -280,7 +280,7 @@
   },
   {
    "valid": true,
-   "code": "\nabstract class Foo {\n  abstract accessor prop: string;\n}\n    ",
+   "code": "\nabstract class Foo {\n  abstract accessor prop: string;\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -326,7 +326,7 @@
   },
   {
    "valid": false,
-   "code": "\nclass Foo {\n  public prop = 1;\n  constructor() {\n    class Bar {\n      static PROP = 2;\n    }\n  }\n}\nexport class Bar {\n  public static helper(): void {}\n  private static privateHelper(): boolean {\n    return true;\n  }\n}\n      ",
+   "code": "\nclass Foo {\n  public prop = 1;\n  constructor() {\n    class Bar {\n      static PROP = 2;\n    }\n  }\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -350,14 +350,32 @@
      "endColumn": 14,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nexport class Bar {\n  public static helper(): void {}\n  private static privateHelper(): boolean {\n    return true;\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-extraneous-class",
      "fatal": false,
      "message": "Unexpected class with only static properties.",
-     "line": 10,
+     "line": 2,
      "column": 14,
-     "endLine": 10,
+     "endLine": 2,
      "endColumn": 17,
      "fix": null,
      "suggestions": []
@@ -395,7 +413,7 @@
   },
   {
    "valid": false,
-   "code": "\nexport class AClass {\n  public static helper(): void {}\n  private static privateHelper(): boolean {\n    return true;\n  }\n  constructor() {\n    class nestedClass {}\n  }\n}\n      ",
+   "code": "\nexport class AClass {\n  public static helper(): void {}\n  private static privateHelper(): boolean {\n    return true;\n  }\n  constructor() {\n    class nestedClass {\n      public prop = 1;\n    }\n  }\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -419,7 +437,25 @@
      "endColumn": 20,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nexport class AClass {\n  public helper(): void {}\n  private privateHelper(): boolean {\n    return true;\n  }\n  constructor() {\n    class nestedClass {}\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-extraneous-class",
      "fatal": false,

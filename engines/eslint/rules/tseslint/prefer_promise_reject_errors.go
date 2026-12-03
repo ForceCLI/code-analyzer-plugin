@@ -32,7 +32,7 @@ func preferPromiseRejectErrors(ctx *linter.RuleContext) linter.Listeners {
 	checkRejectCall := func(callExpression *ast.CallExpression) {
 		if len(callExpression.Arguments) > 0 {
 			t := services.GetTypeAtLocation(callExpression.Arguments[0])
-			if tu.TypeMatchesSomeSpecifier(program, t, allow) {
+			if tu.TypeMatchesSomeSpecifier(program, services.Checker(), t, allow) {
 				return
 			}
 			if options.AllowThrowingAny && tu.IsTypeAnyType(t) {

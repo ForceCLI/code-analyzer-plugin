@@ -1,6 +1,6 @@
 package html
 
-// The tree is built as jsoup 1.22.2's XmlTreeBuilder builds it
+// The tree is built as jsoup 1.23.2's XmlTreeBuilder builds it
 // (org/jsoup/parser/XmlTreeBuilder.java: insertElementFor,
 // popStackToClose, insertCommentFor, insertCharacterFor, insertDoctypeFor,
 // insertXmlDeclarationFor) and wrapped as PMD's HtmlTreeBuilder wraps
@@ -18,13 +18,14 @@ var voidElements = map[string]bool{
 
 func isVoidElement(name string) bool { return voidElements[strings.ToLower(name)] }
 
-// maxQueueDepth is XmlTreeBuilder.maxQueueDepth: an end tag closes an
-// element only among the 256 most recently opened ones.
-const maxQueueDepth = 256
+// maxDepth is TreeBuilder.defaultMaxDepth, the most open elements jsoup
+// keeps (enforceStackDepthLimit): before an element is inserted, the most
+// recently opened elements are closed until fewer than maxDepth are open.
+const maxDepth = 512
 
 // build builds the tree of the tokens.
 func build(toks []token, opts Options) *Node {
-	doc := &Node{Type: DocumentNode, Name: "#document", closeEnd: -1}
+	doc := &Node{Type: DocumentNode, Name: "#document", closeEnd: -1, tagCloseStart: -1, tagCloseEnd: -1}
 	var stack []*Node
 	current := func() *Node {
 		if len(stack) == 0 {
@@ -38,6 +39,7 @@ func build(toks []token, opts Options) *Node {
 		if n.closeEnd == 0 {
 			n.closeEnd = -1
 		}
+		n.tagCloseStart, n.tagCloseEnd = -1, -1
 		p.Children = append(p.Children, n)
 	}
 	// pendingVoid is a void element whose start tag was the last token; an
@@ -48,12 +50,16 @@ func build(toks []token, opts Options) *Node {
 			pendingVoid = nil
 			if t.kind == tkEnd && t.tag.name == pv.Name {
 				pv.closeEnd = t.end
+				pv.tagCloseStart, pv.tagCloseEnd = t.start, t.end
 				continue
 			}
 		}
 		switch t.kind {
 		case tkStart:
 			el := &Node{Type: ElementNode, Name: javaTrim(t.tag.name), Attrs: dedupe(t.tag.attrs), SelfClosing: t.tag.selfClosing, srcStart: t.start, srcEnd: t.end}
+			if len(stack) >= maxDepth {
+				stack = stack[:maxDepth-1]
+			}
 			appendChild(el)
 			if t.tag.selfClosing {
 				continue
@@ -67,19 +73,27 @@ func build(toks []token, opts Options) *Node {
 			if t.closesRaw && len(stack) > 0 {
 				// The end tag of a script or style element closes it in
 				// any case.
-				stack[len(stack)-1].closeEnd = t.end
+				el := stack[len(stack)-1]
+				el.closeEnd = t.end
+				if strings.ToLower(el.Name) == strings.ToLower(t.tag.name) {
+					el.tagCloseStart, el.tagCloseEnd = t.start, t.end
+				}
 				stack = stack[:len(stack)-1]
 				continue
 			}
 			// popStackToClose
-			bottom := len(stack) - 1
-			upper := 0
-			if bottom >= maxQueueDepth {
-				upper = bottom - maxQueueDepth
-			}
-			for i := bottom; i >= upper && i >= 0; i-- {
+			for i := len(stack) - 1; i >= 0; i-- {
 				if stack[i].Name == t.tag.name {
 					stack[i].closeEnd = t.end
+					// TreeBuilder.trackNodePosition: each popped element
+					// whose normal (lower case) name is the end tag's
+					// gets the end tag's range.
+					normal := strings.ToLower(t.tag.name)
+					for _, el := range stack[i:] {
+						if strings.ToLower(el.Name) == normal {
+							el.tagCloseStart, el.tagCloseEnd = t.start, t.end
+						}
+					}
 					stack = stack[:i]
 					break
 				}

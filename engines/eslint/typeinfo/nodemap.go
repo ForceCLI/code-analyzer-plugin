@@ -588,10 +588,12 @@ func superClassNode(superClass ast.Node, starts map[int][]tsSpan) *tsapi.Node {
 }
 
 // isModuleName reports whether n is the identifier that names a
-// namespace, which typescript-estree does not map back.
+// namespace or module, which typescript-estree creates without mapping it
+// back. The global of declare global is converted as other nodes are and
+// maps back.
 func isModuleName(n ast.Node) bool {
 	m, ok := n.GetParent().(*ast.TSModuleDeclaration)
-	return ok && m.ID == n && n.Type() == "Identifier"
+	return ok && m.ID == n && n.Type() == "Identifier" && m.Kind != "global"
 }
 
 // isModuleNamePart reports whether n is a part of the qualified name of a

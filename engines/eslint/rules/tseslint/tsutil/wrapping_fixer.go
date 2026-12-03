@@ -60,7 +60,7 @@ func GetWrappingFixer(sc *linter.SourceCode, params WrappingFixer) func(*linter.
 // its precedence wherever it is moved.
 func IsStrongPrecedenceNode(node ast.Node) bool {
 	switch node.(type) {
-	case *ast.Literal, *ast.Identifier, *ast.TSTypeReference, *ast.TSTypeOperator, *ast.ArrayExpression, *ast.ObjectExpression,
+	case *ast.Literal, *ast.Identifier, *ast.TSTypeReference, *ast.ArrayExpression, *ast.ObjectExpression,
 		*ast.MemberExpression, *ast.CallExpression, *ast.NewExpression, *ast.TaggedTemplateExpression, *ast.TSInstantiationExpression:
 		return true
 	}

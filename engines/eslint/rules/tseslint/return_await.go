@@ -106,14 +106,9 @@ func returnAwait(ctx *linter.RuleContext) linter.Listeners {
 		if awaitToken == nil {
 			return nil
 		}
-		end := awaitToken.Range[1]
-		// Remove the white space after `await` too.
-		if next := sc.GetTokenAfter(awaitToken, linter.IncludeComments()); next != nil {
-			end = next.Range[0]
-		}
-		removal := f.RemoveRange(ast.Range{awaitToken.Range[0], end})
+		removal := f.RemoveRange(tsutil.GetAwaitTokenRemovalRange(sc, awaitToken))
 		firstOperandToken := sc.GetTokenAfter(awaitToken)
-		if astutils.IsOpeningBraceToken(firstOperandToken) && tsutil.IsStartOfArrowFunctionBody(node, sc) {
+		if tsutil.IsStartOfArrowFunctionBodyNeedingParentheses(node, firstOperandToken, sc) {
 			return linter.Fixes(removal, f.InsertTextBefore(await.Argument, "("), f.InsertTextAfter(await.Argument, ")"))
 		}
 		return linter.Fixes(removal)

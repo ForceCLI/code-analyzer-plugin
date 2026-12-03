@@ -1,4 +1,4 @@
-// Package rules holds the Java rules of PMD 7.26.0's Apex rulesets and of
+// Package rules holds the Java rules of PMD 7.29.0's Apex rulesets and of
 // the AppExchange Apex ruleset of sfca-pmd-rules 1.0.0, ported to Go. Each
 // rule runs on the tree of package apex as the Java class runs on PMD's
 // tree, and reports violations through a Context as the class reports them

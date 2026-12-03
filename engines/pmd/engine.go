@@ -17,9 +17,9 @@ import (
 	"github.com/ForceCLI/code-analyzer-plugin/engines/pmd/vf"
 )
 
-// Engine is the pmd engine.  It describes the rules of PMD 7.26.0, of the
+// Engine is the pmd engine.  It describes the rules of PMD 7.29.0, of the
 // AppExchange rulesets and of the custom rulesets for the languages of the
-// workspace, as code-analyzer-pmd-engine 0.46.0 does, and runs the rules
+// workspace, as code-analyzer-pmd-engine 0.48.0 does, and runs the rules
 // that are ported to Go: the rules of Apex, XML, JavaScript, HTML and
 // Visualforce, and the XPath rules of custom rulesets.
 type Engine struct {
@@ -105,6 +105,9 @@ func (e *Engine) ruleInfoList(liaison *workspaceLiaison, emitProgress func(float
 		}
 		res := newResources(e.config.JavaClasspathEntries)
 		defer res.close()
+		if cwd, err := os.Getwd(); err == nil {
+			res.staged = stageReferencedRulesets(e.config.CustomRulesets, cwd)
+		}
 		loader := newRulesetLoader(res, func(message string) {
 			e.EmitLogEvent(engineapi.LogLevelWarn, message)
 		})
@@ -279,21 +282,32 @@ func (e *Engine) RunRules(ctx context.Context, ruleNames []string, options engin
 	emitProgress(10)
 	var runLanguages []string
 	fileCounts := map[string]int{}
+	// PMD 7.29.0's FileCollector leaves out a file that is a symbolic
+	// link. The wrapper weighs each language by the files it gives PMD,
+	// and PMD's listener counts the files PMD collects.
+	collected := map[string][]string{}
+	collectedCounts := map[string]int{}
 	for _, lang := range languages {
 		if len(rulesByLanguage[lang]) > 0 {
 			runLanguages = append(runLanguages, lang)
 			fileCounts[lang] = len(languageFiles[lang])
+			for _, f := range languageFiles[lang] {
+				if !engineapi.IsSymbolicLink(f) {
+					collected[lang] = append(collected[lang], f)
+				}
+			}
+			collectedCounts[lang] = len(collected[lang])
 		}
 	}
 	progress := newProgressReporter(runLanguages, fileCounts, func(percent float64) {
 		emitProgress(10 + 80*(percent/100))
 	})
+	progress.totals = collectedCounts
 	var pmdViolations []pmdViolation
 	var processingErrors []processingError
 	for _, lang := range runLanguages {
-		files := languageFiles[lang]
-		e.EmitLogEvent(engineapi.LogLevelFine, "Running PMD rules for language '"+toPmdLanguageID(lang)+"' with "+strconv.Itoa(len(files))+" file(s) to scan.")
-		violations, errs := runLanguage(ctx, files, rulesByLanguage[lang], runnerFor(lang), func(fileCount int) {
+		e.EmitLogEvent(engineapi.LogLevelFine, "Running PMD rules for language '"+toPmdLanguageID(lang)+"' with "+strconv.Itoa(len(languageFiles[lang]))+" file(s) to scan.")
+		violations, errs := runLanguage(ctx, collected[lang], rulesByLanguage[lang], runnerFor(lang), func(fileCount int) {
 			progress.fileStarted(lang, fileCount)
 		})
 		sortPMDViolations(violations)

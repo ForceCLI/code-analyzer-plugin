@@ -3620,7 +3620,7 @@
   },
   {
    "valid": false,
-   "code": "\nfunction test<T extends Partial<any>>() {}\nconst test = <T extends Partial<any>>() => {};\n      ",
+   "code": "\nfunction test<T extends Partial<any>>() {}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -3665,14 +3665,32 @@
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst test = <T extends Partial<any>>() => {};\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-explicit-any",
      "fatal": false,
      "message": "Unexpected any. Specify a different type.",
-     "line": 3,
+     "line": 2,
      "column": 33,
-     "endLine": 3,
+     "endLine": 2,
      "endColumn": 36,
      "fix": null,
      "suggestions": [
@@ -3680,8 +3698,8 @@
        "desc": "Use `unknown` instead, this will force you to explicitly, and safely assert the type is correct.",
        "fix": {
         "range": [
-         76,
-         79
+         33,
+         36
         ],
         "text": "unknown"
        }
@@ -3690,8 +3708,8 @@
        "desc": "Use `never` instead, this is useful when instantiating generic type parameters that you don't need to know the type of.",
        "fix": {
         "range": [
-         76,
-         79
+         33,
+         36
         ],
         "text": "never"
        }
@@ -3809,6 +3827,7 @@
    "code": "function foo5(...args: any) {}",
    "options": [
     {
+     "fixToUnknown": true,
      "ignoreRestArgs": true
     }
    ],
@@ -3832,7 +3851,13 @@
      "column": 24,
      "endLine": 1,
      "endColumn": 27,
-     "fix": null,
+     "fix": {
+      "range": [
+       23,
+       26
+      ],
+      "text": "unknown[]"
+     },
      "suggestions": [
       {
        "desc": "Use `unknown` instead, this will force you to explicitly, and safely assert the type is correct.",
@@ -3841,7 +3866,7 @@
          23,
          26
         ],
-        "text": "unknown"
+        "text": "unknown[]"
        }
       },
       {
@@ -3895,7 +3920,7 @@
          32,
          35
         ],
-        "text": "unknown"
+        "text": "unknown[]"
        }
       },
       {
@@ -3949,7 +3974,7 @@
          23,
          26
         ],
-        "text": "unknown"
+        "text": "unknown[]"
        }
       },
       {
@@ -4003,7 +4028,7 @@
          30,
          33
         ],
-        "text": "unknown"
+        "text": "unknown[]"
        }
       },
       {
@@ -4057,7 +4082,7 @@
          29,
          32
         ],
-        "text": "unknown"
+        "text": "unknown[]"
        }
       },
       {
@@ -4107,7 +4132,7 @@
          28,
          31
         ],
-        "text": "unknown"
+        "text": "unknown[]"
        }
       },
       {
@@ -4161,7 +4186,7 @@
          23,
          26
         ],
-        "text": "unknown"
+        "text": "unknown[]"
        }
       },
       {
@@ -4215,7 +4240,7 @@
          28,
          31
         ],
-        "text": "unknown"
+        "text": "unknown[]"
        }
       },
       {
@@ -4269,7 +4294,7 @@
          37,
          40
         ],
-        "text": "unknown"
+        "text": "unknown[]"
        }
       },
       {
@@ -4323,7 +4348,7 @@
          34,
          37
         ],
-        "text": "unknown"
+        "text": "unknown[]"
        }
       },
       {
@@ -4377,7 +4402,7 @@
          33,
          36
         ],
-        "text": "unknown"
+        "text": "unknown[]"
        }
       },
       {

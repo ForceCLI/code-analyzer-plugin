@@ -43,6 +43,38 @@ func isPossiblyNullish(t *tsapi.Type) bool {
 	})
 }
 
+// isPossiblyNonNullish reports whether a constituent of the type is
+// neither nullish nor void; any and unknown count as non-nullish.
+func isPossiblyNonNullish(t *tsapi.Type) bool {
+	return slices.ContainsFunc(tu.UnionConstituents(t), func(part *tsapi.Type) bool {
+		return !isNullishType(part) && !tu.IsTypeFlagSet(part, tsapi.TypeFlagsVoid)
+	})
+}
+
+// isOnlyUsedForTruthiness reports whether the value of an expression is
+// only tested for truthiness: the test of a condition or loop, the left
+// operand of && (or a logical expression whose value is), or the operand
+// of !.
+func isOnlyUsedForTruthiness(node ast.Node) bool {
+	switch parent := node.GetParent().(type) {
+	case *ast.ConditionalExpression:
+		return parent.Test == node
+	case *ast.DoWhileStatement:
+		return parent.Test == node
+	case *ast.ForStatement:
+		return parent.Test == node
+	case *ast.IfStatement:
+		return parent.Test == node
+	case *ast.WhileStatement:
+		return parent.Test == node
+	case *ast.LogicalExpression:
+		return parent.Operator == "&&" && parent.Left == node || isOnlyUsedForTruthiness(parent)
+	case *ast.UnaryExpression:
+		return parent.Operator == "!"
+	}
+	return false
+}
+
 // toStaticValue returns the value of a boolean, undefined, null, string,
 // number or bigint literal type: a bool, jsvalue.Undefined, nil, a
 // string, a float64 or a *big.Int.
@@ -294,7 +326,7 @@ func noUnnecessaryCondition(ctx *linter.RuleContext) linter.Listeners {
 	// unknown or a naked type variable.
 	isConditionalAlwaysNecessary := func(t *tsapi.Type) bool {
 		return slices.ContainsFunc(tu.UnionConstituents(t), func(part *tsapi.Type) bool {
-			return tu.IsTypeAnyType(part) || tu.IsTypeUnknownType(part) || tu.IsTypeFlagSet(part, tsapi.TypeFlagsTypeVariable)
+			return tu.IsTypeAnyType(part) || tu.IsTypeUnknownType(part) || tu.IsTypeFlagSet(part, tsapi.TypeFlagsTypeVariable|tsapi.TypeFlagsConditional)
 		})
 	}
 	var isNullablePropertyType func(objType, propertyType *tsapi.Type) bool
@@ -345,11 +377,14 @@ func noUnnecessaryCondition(ctx *linter.RuleContext) linter.Listeners {
 		if !isNoUncheckedIndexedAccess && isArrayIndexExpression(expression) {
 			return
 		}
-		// The left side of a logical expression is checked by its listener;
-		// nullish coalescing is checked as a whole, since `nullBool ?? true`
-		// often has a constant right side on purpose.
+		// The left side of a logical expression is checked by its listener,
+		// and the right side only when the expression's value is used for
+		// its truthiness; nullish coalescing is checked as a whole, since
+		// `nullBool ?? true` often has a constant right side on purpose.
 		if l, ok := expression.(*ast.LogicalExpression); ok && l.Operator != "??" {
-			checkNode(l.Right, false, nil)
+			if isOnlyUsedForTruthiness(l) {
+				checkNode(l.Right, false, nil)
+			}
 			return
 		}
 		t := constrainedType(expression)
@@ -401,11 +436,44 @@ func noUnnecessaryCondition(ctx *linter.RuleContext) linter.Listeners {
 		}
 		return false
 	}
+	// getComputedMemberPropertyTypes is the types of the properties that a
+	// computed member access with literal keys reads, or false when a key
+	// is not a string or number literal or names no property.
+	getComputedMemberPropertyTypes := func(node *ast.MemberExpression) ([]*tsapi.Type, bool) {
+		if !node.Computed {
+			return nil, false
+		}
+		objectType := constrainedType(node.Object)
+		var propertyTypes []*tsapi.Type
+		for _, keyType := range tu.UnionConstituents(constrainedType(node.Property)) {
+			if keyType.Flags()&(tsapi.TypeFlagsStringLiteral|tsapi.TypeFlagsNumberLiteral) == 0 {
+				return nil, false
+			}
+			selected := tu.GetTypeOfPropertyOfName(checker(), objectType, jsvalue.ToString(tu.LiteralValue(keyType)))
+			if selected == nil {
+				return nil, false
+			}
+			propertyTypes = append(propertyTypes, selected)
+		}
+		return propertyTypes, true
+	}
+	// hasPossiblyNonNullishComputedMemberProperty reports whether a
+	// computed member access reads a property that may be other than
+	// nullish (obj[key] with key 'a' | 'b' where one of them is not
+	// nullish), which the type of the access as a whole does not show.
+	hasPossiblyNonNullishComputedMemberProperty := func(node ast.Node) bool {
+		member, ok := node.(*ast.MemberExpression)
+		if !ok {
+			return false
+		}
+		propertyTypes, ok := getComputedMemberPropertyTypes(member)
+		return ok && slices.ContainsFunc(propertyTypes, isPossiblyNonNullish)
+	}
 	checkNodeForNullish := func(node ast.Node) {
 		t := constrainedType(node)
 		// any, unknown and naked type parameters make the condition
 		// necessary.
-		if tu.IsTypeFlagSet(t, tsapi.TypeFlagsAny|tsapi.TypeFlagsUnknown|tsapi.TypeFlagsTypeParameter|tsapi.TypeFlagsTypeVariable) {
+		if tu.IsTypeFlagSet(t, tsapi.TypeFlagsAny|tsapi.TypeFlagsUnknown|tsapi.TypeFlagsTypeParameter|tsapi.TypeFlagsTypeVariable|tsapi.TypeFlagsConditional) {
 			return
 		}
 		messageID := ""
@@ -423,7 +491,7 @@ func noUnnecessaryCondition(ctx *linter.RuleContext) linter.Listeners {
 			if isNoUncheckedIndexedAccess || (!isArrayIndexExpression(node) && !chainIndexesArray) {
 				messageID = "neverNullish"
 			}
-		case isAlwaysNullish(t):
+		case isAlwaysNullish(t) && !hasPossiblyNonNullishComputedMemberProperty(node):
 			messageID = "alwaysNullish"
 		}
 		if messageID != "" {
@@ -461,7 +529,7 @@ func noUnnecessaryCondition(ctx *linter.RuleContext) linter.Listeners {
 		const undefinedFlag, nullFlag, voidFlag = tsapi.TypeFlagsUndefined, tsapi.TypeFlagsNull, tsapi.TypeFlagsVoid
 		isComparable := func(t *tsapi.Type, flag tsapi.TypeFlags) bool {
 			// any, unknown and naked type parameters are comparable.
-			flag |= tsapi.TypeFlagsAny | tsapi.TypeFlagsUnknown | tsapi.TypeFlagsTypeParameter | tsapi.TypeFlagsTypeVariable
+			flag |= tsapi.TypeFlagsAny | tsapi.TypeFlagsUnknown | tsapi.TypeFlagsTypeParameter | tsapi.TypeFlagsTypeVariable | tsapi.TypeFlagsConditional
 			// A loose comparison with a nullish value is allowed.
 			if operator == "==" || operator == "!=" {
 				flag |= nullFlag | undefinedFlag | voidFlag

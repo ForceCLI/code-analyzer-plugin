@@ -50,7 +50,7 @@ func goldenLocationOf(workspace string, l engineapi.CodeLocation) goldenLocation
 // the violations, fixes and suggestions of the ported rules on
 // testdata/workspaceWithPortedRuleViolations with those of
 // "sf code-analyzer run --include-fixes --include-suggestions" of code
-// analyzer 5.16.0 (testdata/upstream_run_ported_rules.json). The fixtures
+// analyzer 5.17.0 (testdata/upstream_run_ported_rules.json). The fixtures
 // cover a byte order mark, CRLF line ends, characters outside the BMP, a
 // TypeScript file in a tsconfig.json project, LWC decorators and directive
 // comments.

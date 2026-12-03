@@ -1,4 +1,4 @@
-// Package core is a port of @salesforce/code-analyzer-core 0.53.0: the
+// Package core is a port of @salesforce/code-analyzer-core 0.54.0: the
 // configuration, rule selection, run orchestration, suppressions and output
 // formats of Salesforce Code Analyzer.
 //

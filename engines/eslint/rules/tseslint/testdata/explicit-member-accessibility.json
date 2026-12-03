@@ -1002,7 +1002,7 @@
   },
   {
    "valid": false,
-   "code": "\nclass Test {\n  x?: number;\n  getX?() {\n    return this.x;\n  }\n}\n      ",
+   "code": "\nclass Test {\n  x?: number;\n  public getX?() {\n    return this.x;\n  }\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1057,7 +1057,25 @@
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Test {\n  public x?: number;\n  getX?() {\n    return this.x;\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/explicit-member-accessibility",
      "fatal": false,
@@ -1072,8 +1090,8 @@
        "desc": "Add 'public' accessibility modifier",
        "fix": {
         "range": [
-         30,
-         30
+         37,
+         37
         ],
         "text": "public "
        }
@@ -1082,8 +1100,8 @@
        "desc": "Add 'private' accessibility modifier",
        "fix": {
         "range": [
-         30,
-         30
+         37,
+         37
         ],
         "text": "private "
        }
@@ -1092,8 +1110,8 @@
        "desc": "Add 'protected' accessibility modifier",
        "fix": {
         "range": [
-         30,
-         30
+         37,
+         37
         ],
         "text": "protected "
        }
@@ -1182,7 +1200,7 @@
   },
   {
    "valid": false,
-   "code": "\nclass Test {\n  public x: number;\n  public getX() {\n    return this.x;\n  }\n}\n      ",
+   "code": "\nclass Test {\n  public x: number;\n}\n      ",
    "options": [
     {
      "accessibility": "no-public"
@@ -1216,19 +1234,41 @@
       "text": ""
      },
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Test {\n  public getX() {\n    return this.x;\n  }\n}\n      ",
+   "options": [
+    {
+     "accessibility": "no-public"
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/explicit-member-accessibility",
      "fatal": false,
      "message": "Public accessibility modifier on method definition getX.",
-     "line": 4,
+     "line": 3,
      "column": 3,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 9,
      "fix": {
       "range": [
-       36,
-       43
+       16,
+       23
       ],
       "text": ""
      },
@@ -1238,7 +1278,7 @@
   },
   {
    "valid": false,
-   "code": "\nclass Test {\n  private x: number;\n  constructor(x: number) {\n    this.x = x;\n  }\n  get internalValue() {\n    return this.x;\n  }\n  set internalValue(value: number) {\n    this.x = value;\n  }\n}\n      ",
+   "code": "\nclass Test {\n  private x: number;\n  constructor(x: number) {\n    this.x = x;\n  }\n  get internalValue() {\n    return this.x;\n  }\n  public set internalValue(value: number) {\n    this.x = value;\n  }\n}\n      ",
    "options": [
     {
      "overrides": {
@@ -1299,7 +1339,31 @@
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Test {\n  private x: number;\n  constructor(x: number) {\n    this.x = x;\n  }\n  public get internalValue() {\n    return this.x;\n  }\n  set internalValue(value: number) {\n    this.x = value;\n  }\n}\n      ",
+   "options": [
+    {
+     "overrides": {
+      "constructors": "no-public"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/explicit-member-accessibility",
      "fatal": false,
@@ -1314,8 +1378,8 @@
        "desc": "Add 'public' accessibility modifier",
        "fix": {
         "range": [
-         131,
-         131
+         138,
+         138
         ],
         "text": "public "
        }
@@ -1324,8 +1388,8 @@
        "desc": "Add 'private' accessibility modifier",
        "fix": {
         "range": [
-         131,
-         131
+         138,
+         138
         ],
         "text": "private "
        }
@@ -1334,8 +1398,8 @@
        "desc": "Add 'protected' accessibility modifier",
        "fix": {
         "range": [
-         131,
-         131
+         138,
+         138
         ],
         "text": "protected "
        }
@@ -1346,7 +1410,7 @@
   },
   {
    "valid": false,
-   "code": "\nclass Test {\n  private x: number;\n  constructor(x: number) {\n    this.x = x;\n  }\n  get internalValue() {\n    return this.x;\n  }\n  set internalValue(value: number) {\n    this.x = value;\n  }\n}\n      ",
+   "code": "\nclass Test {\n  private x: number;\n  constructor(x: number) {\n    this.x = x;\n  }\n  public get internalValue() {\n    return this.x;\n  }\n  public set internalValue(value: number) {\n    this.x = value;\n  }\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1401,7 +1465,25 @@
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Test {\n  private x: number;\n  public constructor(x: number) {\n    this.x = x;\n  }\n  get internalValue() {\n    return this.x;\n  }\n  public set internalValue(value: number) {\n    this.x = value;\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/explicit-member-accessibility",
      "fatal": false,
@@ -1416,8 +1498,8 @@
        "desc": "Add 'public' accessibility modifier",
        "fix": {
         "range": [
-         84,
-         84
+         91,
+         91
         ],
         "text": "public "
        }
@@ -1426,8 +1508,8 @@
        "desc": "Add 'private' accessibility modifier",
        "fix": {
         "range": [
-         84,
-         84
+         91,
+         91
         ],
         "text": "private "
        }
@@ -1436,14 +1518,32 @@
        "desc": "Add 'protected' accessibility modifier",
        "fix": {
         "range": [
-         84,
-         84
+         91,
+         91
         ],
         "text": "protected "
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Test {\n  private x: number;\n  public constructor(x: number) {\n    this.x = x;\n  }\n  public get internalValue() {\n    return this.x;\n  }\n  set internalValue(value: number) {\n    this.x = value;\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/explicit-member-accessibility",
      "fatal": false,
@@ -1458,8 +1558,8 @@
        "desc": "Add 'public' accessibility modifier",
        "fix": {
         "range": [
-         131,
-         131
+         145,
+         145
         ],
         "text": "public "
        }
@@ -1468,8 +1568,8 @@
        "desc": "Add 'private' accessibility modifier",
        "fix": {
         "range": [
-         131,
-         131
+         145,
+         145
         ],
         "text": "private "
        }
@@ -1478,8 +1578,8 @@
        "desc": "Add 'protected' accessibility modifier",
        "fix": {
         "range": [
-         131,
-         131
+         145,
+         145
         ],
         "text": "protected "
        }
@@ -2152,7 +2252,7 @@
   },
   {
    "valid": false,
-   "code": "\nclass Test {\n  public 'foo' = 1;\n  public 'foo foo' = 2;\n  public 'bar'() {}\n  public 'bar bar'() {}\n}\n      ",
+   "code": "\nclass Test {\n  public 'foo' = 1;\n}\n      ",
    "options": [
     {
      "accessibility": "no-public"
@@ -2186,53 +2286,119 @@
       "text": ""
      },
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Test {\n  public 'foo foo' = 2;\n}\n      ",
+   "options": [
+    {
+     "accessibility": "no-public"
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/explicit-member-accessibility",
      "fatal": false,
      "message": "Public accessibility modifier on class property \"foo foo\".",
-     "line": 4,
+     "line": 3,
      "column": 3,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 9,
      "fix": {
       "range": [
-       36,
-       43
+       16,
+       23
       ],
       "text": ""
      },
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Test {\n  public 'bar'() {}\n}\n      ",
+   "options": [
+    {
+     "accessibility": "no-public"
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/explicit-member-accessibility",
      "fatal": false,
      "message": "Public accessibility modifier on method definition bar.",
-     "line": 5,
+     "line": 3,
      "column": 3,
-     "endLine": 5,
+     "endLine": 3,
      "endColumn": 9,
      "fix": {
       "range": [
-       60,
-       67
+       16,
+       23
       ],
       "text": ""
      },
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Test {\n  public 'bar bar'() {}\n}\n      ",
+   "options": [
+    {
+     "accessibility": "no-public"
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/explicit-member-accessibility",
      "fatal": false,
      "message": "Public accessibility modifier on method definition \"bar bar\".",
-     "line": 6,
+     "line": 3,
      "column": 3,
-     "endLine": 6,
+     "endLine": 3,
      "endColumn": 9,
      "fix": {
       "range": [
-       80,
-       87
+       16,
+       23
       ],
       "text": ""
      },
@@ -2582,7 +2748,7 @@
   },
   {
    "valid": false,
-   "code": "\nclass DecoratedClass {\n  constructor(@foo @bar() readonly arg: string) {}\n  @foo @bar() x: string;\n  @foo @bar() getX() {\n    return this.x;\n  }\n  @foo\n  @bar()\n  get y() {\n    return this.x;\n  }\n  @foo @bar() set z(@foo @bar() value: x) {\n    this.x = x;\n  }\n}\n      ",
+   "code": "\nclass DecoratedClass {\n  constructor(@foo @bar() public readonly arg: string) {}\n  @foo @bar() public x: string;\n  @foo @bar() public getX() {\n    return this.x;\n  }\n  @foo\n  @bar()\n  public get y() {\n    return this.x;\n  }\n  @foo @bar() public set z(@foo @bar() value: x) {\n    this.x = x;\n  }\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -2637,23 +2803,41 @@
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass DecoratedClass {\n  public constructor(@foo @bar() readonly arg: string) {}\n  @foo @bar() public x: string;\n  @foo @bar() public getX() {\n    return this.x;\n  }\n  @foo\n  @bar()\n  public get y() {\n    return this.x;\n  }\n  @foo @bar() public set z(@foo @bar() value: x) {\n    this.x = x;\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/explicit-member-accessibility",
      "fatal": false,
      "message": "Missing accessibility modifier on parameter property arg.",
      "line": 3,
-     "column": 27,
+     "column": 34,
      "endLine": 3,
-     "endColumn": 39,
+     "endColumn": 46,
      "fix": null,
      "suggestions": [
       {
        "desc": "Add 'public' accessibility modifier",
        "fix": {
         "range": [
-         50,
-         50
+         57,
+         57
         ],
         "text": "public "
        }
@@ -2662,8 +2846,8 @@
        "desc": "Add 'private' accessibility modifier",
        "fix": {
         "range": [
-         50,
-         50
+         57,
+         57
         ],
         "text": "private "
        }
@@ -2672,14 +2856,32 @@
        "desc": "Add 'protected' accessibility modifier",
        "fix": {
         "range": [
-         50,
-         50
+         57,
+         57
         ],
         "text": "protected "
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass DecoratedClass {\n  public constructor(@foo @bar() public readonly arg: string) {}\n  @foo @bar() x: string;\n  @foo @bar() public getX() {\n    return this.x;\n  }\n  @foo\n  @bar()\n  public get y() {\n    return this.x;\n  }\n  @foo @bar() public set z(@foo @bar() value: x) {\n    this.x = x;\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/explicit-member-accessibility",
      "fatal": false,
@@ -2694,8 +2896,8 @@
        "desc": "Add 'public' accessibility modifier",
        "fix": {
         "range": [
-         89,
-         89
+         103,
+         103
         ],
         "text": "public "
        }
@@ -2704,8 +2906,8 @@
        "desc": "Add 'private' accessibility modifier",
        "fix": {
         "range": [
-         89,
-         89
+         103,
+         103
         ],
         "text": "private "
        }
@@ -2714,14 +2916,32 @@
        "desc": "Add 'protected' accessibility modifier",
        "fix": {
         "range": [
-         89,
-         89
+         103,
+         103
         ],
         "text": "protected "
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass DecoratedClass {\n  public constructor(@foo @bar() public readonly arg: string) {}\n  @foo @bar() public x: string;\n  @foo @bar() getX() {\n    return this.x;\n  }\n  @foo\n  @bar()\n  public get y() {\n    return this.x;\n  }\n  @foo @bar() public set z(@foo @bar() value: x) {\n    this.x = x;\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/explicit-member-accessibility",
      "fatal": false,
@@ -2736,8 +2956,8 @@
        "desc": "Add 'public' accessibility modifier",
        "fix": {
         "range": [
-         114,
-         114
+         135,
+         135
         ],
         "text": "public "
        }
@@ -2746,8 +2966,8 @@
        "desc": "Add 'private' accessibility modifier",
        "fix": {
         "range": [
-         114,
-         114
+         135,
+         135
         ],
         "text": "private "
        }
@@ -2756,14 +2976,32 @@
        "desc": "Add 'protected' accessibility modifier",
        "fix": {
         "range": [
-         114,
-         114
+         135,
+         135
         ],
         "text": "protected "
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass DecoratedClass {\n  public constructor(@foo @bar() public readonly arg: string) {}\n  @foo @bar() public x: string;\n  @foo @bar() public getX() {\n    return this.x;\n  }\n  @foo\n  @bar()\n  get y() {\n    return this.x;\n  }\n  @foo @bar() public set z(@foo @bar() value: x) {\n    this.x = x;\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/explicit-member-accessibility",
      "fatal": false,
@@ -2778,8 +3016,8 @@
        "desc": "Add 'public' accessibility modifier",
        "fix": {
         "range": [
-         164,
-         164
+         192,
+         192
         ],
         "text": "public "
        }
@@ -2788,8 +3026,8 @@
        "desc": "Add 'private' accessibility modifier",
        "fix": {
         "range": [
-         164,
-         164
+         192,
+         192
         ],
         "text": "private "
        }
@@ -2798,14 +3036,32 @@
        "desc": "Add 'protected' accessibility modifier",
        "fix": {
         "range": [
-         164,
-         164
+         192,
+         192
         ],
         "text": "protected "
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass DecoratedClass {\n  public constructor(@foo @bar() public readonly arg: string) {}\n  @foo @bar() public x: string;\n  @foo @bar() public getX() {\n    return this.x;\n  }\n  @foo\n  @bar()\n  public get y() {\n    return this.x;\n  }\n  @foo @bar() set z(@foo @bar() value: x) {\n    this.x = x;\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/explicit-member-accessibility",
      "fatal": false,
@@ -2820,8 +3076,8 @@
        "desc": "Add 'public' accessibility modifier",
        "fix": {
         "range": [
-         211,
-         211
+         246,
+         246
         ],
         "text": "public "
        }
@@ -2830,8 +3086,8 @@
        "desc": "Add 'private' accessibility modifier",
        "fix": {
         "range": [
-         211,
-         211
+         246,
+         246
         ],
         "text": "private "
        }
@@ -2840,8 +3096,8 @@
        "desc": "Add 'protected' accessibility modifier",
        "fix": {
         "range": [
-         211,
-         211
+         246,
+         246
         ],
         "text": "protected "
        }

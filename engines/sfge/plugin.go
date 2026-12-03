@@ -16,7 +16,7 @@ import (
 const EngineName = "sfge"
 
 // EngineVersion is the version the engine reports.
-const EngineVersion = "0.25.0"
+const EngineVersion = "0.26.0"
 
 const (
 	defaultAerCommand      = "aer"

@@ -158,8 +158,7 @@ func unifiedSignatures(ctx *linter.RuleContext) linter.Listeners {
 		if identifierName(an) != identifierName(bn) {
 			return false
 		}
-		ac, bc := nodeProp(a, "constraint"), nodeProp(b, "constraint")
-		return ac == bc || (ac != nil && bc != nil && ac.Type() == bc.Type())
+		return typesAreEqual(nodeProp(a, "constraint"), nodeProp(b, "constraint"))
 	}
 	signatureUsesTypeParameter := func(sig ast.Node, isTypeParameter func(string) bool) bool {
 		var typeContainsTypeParameter func(t ast.Node) bool

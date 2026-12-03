@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Extracts the rule catalog of the eslint engine from the node_modules
-// folder of an installation of code analyzer 5.16.0
+// folder of an installation of code analyzer 5.17.0
 // (@salesforce/plugin-code-analyzer/node_modules), which holds
-// @salesforce/code-analyzer-eslint-engine 0.47.0 and the ESLint packages it
+// @salesforce/code-analyzer-eslint-engine 0.48.0 and the ESLint packages it
 // depends on.
 //
 // Usage:
@@ -47,12 +47,32 @@ if (!process.argv[2] && !process.env.ESLINT_ENGINE_NODE_MODULES) {
 }
 const outputFile = path.resolve(process.argv[3] || path.join(__dirname, '..', 'catalog.json'));
 
+// Packages are resolved from the engine's folder, as the engine resolves
+// them: a version in the engine's own node_modules (globals in 5.17.0) comes
+// before the one at the top of nodeModules.
+const engineDir = path.join(nodeModules, '@salesforce', 'code-analyzer-eslint-engine');
+
 function req(name) {
-	return require(require.resolve(name, {paths: [nodeModules]}));
+	return require(require.resolve(name, {paths: [engineDir]}));
 }
 
+// The engine takes eslint-plugin-jest from @salesforce/eslint-config-lwc's
+// configurations, so its version is that of the copy eslint-config-lwc
+// resolves: in 5.17.0 the 29.16.0 at the top of nodeModules, not the
+// engine's own 29.17.2.
+const loadedFrom = {
+	'eslint-plugin-jest': path.join(nodeModules, '@salesforce', 'eslint-config-lwc'),
+};
+
 function packageVersion(name) {
-	return JSON.parse(fs.readFileSync(path.join(nodeModules, name, 'package.json'), 'utf8')).version;
+	const from = loadedFrom[name] || engineDir;
+	for (const dir of [path.join(from, 'node_modules'), nodeModules]) {
+		const file = path.join(dir, name, 'package.json');
+		if (fs.existsSync(file)) {
+			return JSON.parse(fs.readFileSync(file, 'utf8')).version;
+		}
+	}
+	throw new Error('package not found: ' + name);
 }
 
 const eslintModule = req('eslint');

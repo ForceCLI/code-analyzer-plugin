@@ -1855,7 +1855,7 @@
   },
   {
    "valid": false,
-   "code": "\nexport class Test {\n  constructor() {}\n  get prop() {\n    return 1;\n  }\n  set prop(value) {}\n  method() {\n    return;\n  }\n  arrow = arg => 'arrow';\n  private method() {\n    return;\n  }\n  abstract abs(arg);\n}\n      ",
+   "code": "\nexport class Test {\n  constructor() {}\n  get prop() {\n    return 1;\n  }\n  private method() {\n    return;\n  }\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1879,69 +1879,177 @@
      "endColumn": 11,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nexport class Test {\n  constructor() {}\n  set prop(value) {}\n  private method() {\n    return;\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/explicit-module-boundary-types",
      "fatal": false,
      "message": "Argument 'value' should be typed.",
-     "line": 7,
+     "line": 4,
      "column": 12,
-     "endLine": 7,
+     "endLine": 4,
      "endColumn": 17,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nexport class Test {\n  constructor() {}\n  method() {\n    return;\n  }\n  private method() {\n    return;\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/explicit-module-boundary-types",
      "fatal": false,
      "message": "Missing return type on function.",
-     "line": 8,
+     "line": 4,
      "column": 3,
-     "endLine": 8,
+     "endLine": 4,
      "endColumn": 9,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nexport class Test {\n  constructor() {}\n  arrow = () => 'arrow';\n  private method() {\n    return;\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/explicit-module-boundary-types",
      "fatal": false,
      "message": "Missing return type on function.",
-     "line": 11,
+     "line": 4,
      "column": 3,
-     "endLine": 11,
+     "endLine": 4,
      "endColumn": 11,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nexport class Test {\n  constructor() {}\n  arrow = (arg): string => 'arrow';\n  private method() {\n    return;\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/explicit-module-boundary-types",
      "fatal": false,
      "message": "Argument 'arg' should be typed.",
-     "line": 11,
-     "column": 11,
-     "endLine": 11,
-     "endColumn": 14,
+     "line": 4,
+     "column": 12,
+     "endLine": 4,
+     "endColumn": 15,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nexport class Test {\n  constructor() {}\n  private method() {\n    return;\n  }\n  abstract abs();\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/explicit-module-boundary-types",
      "fatal": false,
      "message": "Missing return type on function.",
-     "line": 15,
+     "line": 7,
      "column": 15,
-     "endLine": 15,
-     "endColumn": 21,
+     "endLine": 7,
+     "endColumn": 18,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nexport class Test {\n  constructor() {}\n  private method() {\n    return;\n  }\n  abstract abs(arg): void;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/explicit-module-boundary-types",
      "fatal": false,
      "message": "Argument 'arg' should be typed.",
-     "line": 15,
+     "line": 7,
      "column": 16,
-     "endLine": 15,
+     "endLine": 7,
      "endColumn": 19,
      "fix": null,
      "suggestions": []
@@ -1950,7 +2058,7 @@
   },
   {
    "valid": false,
-   "code": "\nexport class Foo {\n  public a = () => {};\n  public b = function () {};\n  public c = function test() {};\n\n  static d = () => {};\n  static e = function () {};\n}\n      ",
+   "code": "\nexport class Foo {\n  public a = () => {};\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1974,47 +2082,119 @@
      "endColumn": 14,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nexport class Foo {\n  public b = function () {};\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/explicit-module-boundary-types",
      "fatal": false,
      "message": "Missing return type on function.",
-     "line": 4,
+     "line": 3,
      "column": 3,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 23,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nexport class Foo {\n  public c = function test() {};\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/explicit-module-boundary-types",
      "fatal": false,
      "message": "Missing return type on function.",
-     "line": 5,
+     "line": 3,
      "column": 3,
-     "endLine": 5,
+     "endLine": 3,
      "endColumn": 27,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nexport class Foo {\n  static d = () => {};\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/explicit-module-boundary-types",
      "fatal": false,
      "message": "Missing return type on function.",
-     "line": 7,
+     "line": 3,
      "column": 3,
-     "endLine": 7,
+     "endLine": 3,
      "endColumn": 14,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nexport class Foo {\n  static e = function () {};\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/explicit-module-boundary-types",
      "fatal": false,
      "message": "Missing return type on function.",
-     "line": 8,
+     "line": 3,
      "column": 3,
-     "endLine": 8,
+     "endLine": 3,
      "endColumn": 23,
      "fix": null,
      "suggestions": []
@@ -2415,7 +2595,7 @@
   },
   {
    "valid": false,
-   "code": "\nexport const func1 = (value: number) => ({ type: 'X', value }) as any;\nexport const func2 = (value: number) => ({ type: 'X', value }) as Action;\n      ",
+   "code": "\nexport const func1 = (value: number) => ({ type: 'X', value }) as any;\n      ",
    "options": [
     {
      "allowDirectConstAssertionInArrowFunctions": true
@@ -2443,14 +2623,36 @@
      "endColumn": 40,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nexport const func2 = (value: number) => ({ type: 'X', value }) as Action;\n      ",
+   "options": [
+    {
+     "allowDirectConstAssertionInArrowFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/explicit-module-boundary-types",
      "fatal": false,
      "message": "Missing return type on function.",
-     "line": 3,
+     "line": 2,
      "column": 38,
-     "endLine": 3,
+     "endLine": 2,
      "endColumn": 40,
      "fix": null,
      "suggestions": []
@@ -2525,7 +2727,7 @@
   },
   {
    "valid": false,
-   "code": "\nexport class Test {\n  constructor() {}\n  get prop() {\n    return 1;\n  }\n  set prop() {}\n  method() {\n    return;\n  }\n  arrow = (): string => 'arrow';\n  foo = () => 'bar';\n}\n      ",
+   "code": "\nexport class Test {\n  constructor() {}\n  get prop() {\n    return 1;\n  }\n  set prop() {}\n  method() {\n    return;\n  }\n  arrow = (): string => 'arrow';\n}\n      ",
    "options": [
     {
      "allowedNames": [
@@ -2555,14 +2757,38 @@
      "endColumn": 9,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nexport class Test {\n  constructor() {}\n  get prop() {\n    return 1;\n  }\n  set prop() {}\n  arrow = (): string => 'arrow';\n  foo = () => 'bar';\n}\n      ",
+   "options": [
+    {
+     "allowedNames": [
+      "prop"
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/explicit-module-boundary-types",
      "fatal": false,
      "message": "Missing return type on function.",
-     "line": 12,
+     "line": 9,
      "column": 3,
-     "endLine": 12,
+     "endLine": 9,
      "endColumn": 9,
      "fix": null,
      "suggestions": []
@@ -2693,7 +2919,7 @@
   },
   {
    "valid": false,
-   "code": "\nexport function foo(outer) {\n  return function (inner) {};\n}\n      ",
+   "code": "\nexport function foo(outer) {\n  return function (inner: string): void {};\n}\n      ",
    "options": [
     {
      "allowHigherOrderFunctions": true
@@ -2721,7 +2947,29 @@
      "endColumn": 26,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nexport function foo(outer: string) {\n  return function (inner: string) {};\n}\n      ",
+   "options": [
+    {
+     "allowHigherOrderFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/explicit-module-boundary-types",
      "fatal": false,
@@ -2732,7 +2980,29 @@
      "endColumn": 19,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nexport function foo(outer: string) {\n  return function (inner): void {};\n}\n      ",
+   "options": [
+    {
+     "allowHigherOrderFunctions": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/explicit-module-boundary-types",
      "fatal": false,
@@ -3527,50 +3797,6 @@
   },
   {
    "valid": false,
-   "code": "\nexport function foo(outer) {\n  return function (inner): void {};\n}\n      ",
-   "options": [
-    {
-     "allowHigherOrderFunctions": true
-    }
-   ],
-   "parser": "typescript",
-   "sourceType": "module",
-   "filename": "file.ts",
-   "parserOptions": {
-    "ecmaFeatures": {
-     "jsx": true
-    },
-    "jsxPragma": null,
-    "ecmaVersion": "latest",
-    "sourceType": "module"
-   },
-   "messages": [
-    {
-     "ruleId": "@typescript-eslint/explicit-module-boundary-types",
-     "fatal": false,
-     "message": "Argument 'outer' should be typed.",
-     "line": 2,
-     "column": 21,
-     "endLine": 2,
-     "endColumn": 26,
-     "fix": null,
-     "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/explicit-module-boundary-types",
-     "fatal": false,
-     "message": "Argument 'inner' should be typed.",
-     "line": 3,
-     "column": 20,
-     "endLine": 3,
-     "endColumn": 25,
-     "fix": null,
-     "suggestions": []
-    }
-   ]
-  },
-  {
-   "valid": false,
    "code": "\nexport function foo(outer: boolean) {\n  if (outer) {\n    return 'string';\n  }\n  return function (inner): void {};\n}\n      ",
    "options": [
     {
@@ -3885,7 +4111,7 @@
   },
   {
    "valid": false,
-   "code": "\nexport function func1() {\n  return 0;\n}\nexport const foo = {\n  func2() {\n    return 0;\n  },\n};\n      ",
+   "code": "\nexport function func1() {\n  return 0;\n}\n      ",
    "options": [
     {
      "allowedNames": []
@@ -3913,14 +4139,36 @@
      "endColumn": 22,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nexport const foo = {\n  func2() {\n    return 0;\n  },\n};\n      ",
+   "options": [
+    {
+     "allowedNames": []
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/explicit-module-boundary-types",
      "fatal": false,
      "message": "Missing return type on function.",
-     "line": 6,
+     "line": 3,
      "column": 3,
-     "endLine": 6,
+     "endLine": 3,
      "endColumn": 8,
      "fix": null,
      "suggestions": []

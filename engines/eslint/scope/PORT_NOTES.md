@@ -1,7 +1,7 @@
 # Scope Analysis Port Notes
 
 Package `scope` ports the scope analysis that ESLint 9.39.5 gives rules in
-the upstream code analyzer (eslint engine 0.47.0, code analyzer 5.16.0).
+the upstream code analyzer (eslint engine 0.48.0, code analyzer 5.17.0).
 The input is a tree from skyfire's `estree` package.
 
 ## Which Analysis Upstream Runs
@@ -13,7 +13,7 @@ configuration (`base-config.ts`) selects:
 |---|---|---|---|
 | `.js`, and `.jsx`, `.mjs`, `.cjs` while the LWC base configuration is on (the default) | `@babel/eslint-parser` 7.29.7 | eslint-scope 5.1.1 (through `@nicolo-ribaudo/eslint-scope-5-internals`) with the `Referencer` subclass in `analyze-scope.cjs` | `Analyze(program, BabelOptions(sourceType, false))` |
 | `.jsx`, `.mjs`, `.cjs` when the LWC base configuration is off; other parsers that return no scope manager | espree 10.4.0 | eslint-scope 8.4.0 (ESLint's `analyzeScope`) | `Analyze(program, ESLintOptions(2026, sourceType, globalReturn, impliedStrict))` |
-| `.ts`, `.tsx` | `@typescript-eslint/parser` 8.68.0 | `@typescript-eslint/scope-manager` 8.68.0 | `AnalyzeTS(program, TSOptions{...})` |
+| `.ts`, `.tsx` | `@typescript-eslint/parser` 8.74.0 | `@typescript-eslint/scope-manager` 8.74.0 | `AnalyzeTS(program, TSOptions{...})` |
 
 Differences of the Babel analysis from eslint-scope 8.4.0, all ported:
 
@@ -101,7 +101,7 @@ would.
   that the tests change after parsing, 1 tree built by hand, and 1
   analysis that a test expects to throw for a changed tree).
 - `TestTSScopeManagerFixtures`: the 293 fixtures of
-  `@typescript-eslint/scope-manager` 8.68.0 (`packages/scope-manager/tests/fixtures`),
+  `@typescript-eslint/scope-manager` 8.74.0 (`packages/scope-manager/tests/fixtures`),
   plus the `global-resolution` fixtures with four `lib` lists, analyzed by
   `@typescript-eslint/parser` (`internal/upstream/capture-ts-fixtures.js`);
   333 cases.
@@ -130,11 +130,11 @@ the commands are in the comments of the scripts and tests.
 | eslint-visitor-keys | 4.2.1 | Apache-2.0 | `visitor_keys_gen.go` |
 | @babel/eslint-parser `analyze-scope.cjs`, `configuration.cjs` | 7.29.7 | MIT | Babel branches of `referencer.go`, `pattern_visitor.go`, `BabelOptions` |
 | ESLint `source-code.js`, `languages/js/index.js`, `conf/globals.js` | 9.39.5 | MIT | `eslint.go`, `ESLintOptions`, `globals_gen.go` |
-| globals | 17.11.0 and 15.14.0 | MIT | `globals_gen.go` |
+| globals | 17.14.0 and 15.14.0 | MIT | `globals_gen.go` |
 | @salesforce/eslint-config-lwc (with eslint-plugin-jest's globals) | 4.1.2 | MIT | `globals_gen.go` |
-| code-analyzer-eslint-engine `base-config.ts` | 0.47.0 | BSD-3-Clause | `EngineBaseConfigGlobals` |
-| @typescript-eslint/scope-manager | 8.68.0 | MIT | `ts.go`, `ts_referencer.go`, `ts_tables_gen.go` |
-| @typescript-eslint/visitor-keys | 8.68.0 | MIT | `ts_tables_gen.go` |
+| code-analyzer-eslint-engine `base-config.ts` | 0.48.0 | BSD-3-Clause | `EngineBaseConfigGlobals` |
+| @typescript-eslint/scope-manager | 8.74.0 | MIT | `ts.go`, `ts_referencer.go`, `ts_tables_gen.go` |
+| @typescript-eslint/visitor-keys | 8.74.0 | MIT | `ts_tables_gen.go` |
 
 The test data holds source text from eslint-scope's tests (BSD-2-Clause)
 and typescript-eslint's scope-manager fixtures (MIT).

@@ -34,14 +34,14 @@ func (b *treeBuilder) buildTree(cu *summit.CompilationUnit) (root *Node, err err
 			panic(r)
 		}
 	}()
-	baseClass := b.build(cu, nil)
-	if baseClass == nil || !baseClass.isBaseApexClass() {
+	baseNode := b.build(cu, nil)
+	if baseNode == nil {
 		b.fail("Unable to build tree")
 	}
 	root = &Node{Kind: "ApexFile", wrap: wrapRoot, single: cu}
 	root.region = textRegion{0, b.doc.length}
 	root.hasRegion = true
-	root.addChild(baseClass)
+	root.addChild(baseNode)
 
 	b.generateAdditional(root)
 	b.postProcessTree(root)
@@ -78,7 +78,16 @@ func (b *treeBuilder) build(node summit.Node, parent *Node) *Node {
 	case nil:
 		return nil
 	case *summit.CompilationUnit:
-		return b.build(n.TypeDeclaration, parent)
+		// ApexTreeBuilder.buildCompilationUnit
+		if n.TypeDeclaration != nil {
+			return b.build(n.TypeDeclaration, parent)
+		}
+		if n.AnonymousUnit != nil {
+			return b.build(n.AnonymousUnit, parent)
+		}
+		return nil
+	case *summit.AnonymousUnit:
+		return b.withChildren(newSingle("AnonymousBlock", n), n)
 	case summit.TypeDeclaration:
 		return b.buildTypeDeclaration(n)
 	case *summit.EnumValue:
@@ -758,8 +767,10 @@ func (b *treeBuilder) generateFieldsForGroup(n *Node) {
 		parent = n.Parent
 	case n.Parent.Kind == "Method" && n.Parent.method.internalName == triggerInvoke:
 		parent = n.Parent.Parent
+	case n.Parent.Kind == "AnonymousBlock":
+		parent = n.Parent
 	default:
-		b.fail("Unexpected apex tree - field declaration %s cannot appear hear", n.Kind)
+		b.fail("Unexpected apex tree - field declaration %s cannot appear here", n.Kind)
 	}
 	group := n.single.(*summit.FieldDeclarationGroup)
 	for _, decl := range group.Declarations {

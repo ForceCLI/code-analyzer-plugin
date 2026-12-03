@@ -11,7 +11,7 @@ import (
 
 // CoreVersion is the version of code-analyzer-core this package is a port
 // of.  It is reported in the results as the version of "code-analyzer".
-const CoreVersion = "0.53.0"
+const CoreVersion = "0.54.0"
 
 // CodeLocation is a range of code in a file.  Lines and columns start at 1.
 // The location of a violation that code analyzer reports for a failed engine

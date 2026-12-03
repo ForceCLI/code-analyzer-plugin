@@ -28,8 +28,28 @@ func requireArraySortCompare(ctx *linter.RuleContext) linter.Listeners {
 		if !checker.IsArrayType(t) && !tsapi.IsTupleType(t) {
 			return false
 		}
-		for _, arg := range checker.GetTypeArguments(t) {
+		// An array of a type parameter constrained to string is a string
+		// array too.
+		args := checker.GetTypeArguments(t)
+		if n := len(t.Target().AsInterfaceType().TypeParameters()); len(args) > n {
+			args = args[:n]
+		}
+		for _, arg := range args {
+			if constraint := checker.GetBaseConstraintOfType(arg); constraint != nil {
+				arg = constraint
+			}
 			if tu.GetTypeName(checker, arg) != "string" {
+				return false
+			}
+		}
+		return true
+	}
+	// isAlwaysArray reports whether every constituent of a union is an
+	// array or tuple type.
+	isAlwaysArray := func(t *tsapi.Type) bool {
+		checker := services.Checker()
+		for _, part := range tu.UnionConstituents(t) {
+			if !checker.IsArrayType(part) && !tsapi.IsTupleType(part) {
 				return false
 			}
 		}
@@ -45,7 +65,7 @@ func requireArraySortCompare(ctx *linter.RuleContext) linter.Listeners {
 			if options.IgnoreStringArrays && isStringArrayNode(callee.Object) {
 				return
 			}
-			if tu.IsTypeArrayTypeOrUnionOfArrayTypes(calleeObjType, services.Checker()) {
+			if isAlwaysArray(calleeObjType) {
 				ctx.Report(linter.ReportDescriptor{Node: callee.GetParent(), MessageID: "requireCompare"})
 			}
 		},

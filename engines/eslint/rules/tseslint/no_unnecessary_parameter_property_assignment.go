@@ -110,10 +110,6 @@ func noUnnecessaryParameterPropertyAssignment(ctx *linter.RuleContext) linter.Li
 		},
 		"MethodDefinition[kind='constructor'] > FunctionExpression AssignmentExpression": func(n ast.Node) {
 			node := n.(*ast.AssignmentExpression)
-			leftName := getPropertyName(node.Left)
-			if leftName == "" {
-				return
-			}
 			functionNode := findParentFunction(node)
 			if functionNode != nil && isArrowIIFE(functionNode) {
 				functionNode = findParentFunction(functionNode.GetParent())
@@ -122,6 +118,19 @@ func noUnnecessaryParameterPropertyAssignment(ctx *linter.RuleContext) linter.Li
 				return
 			}
 			top := stack[len(stack)-1]
+			// A write to the parameter before this.x = x means that the
+			// assignment may copy another value than the parameter property
+			// was initialized with.
+			if left, ok := node.Left.(*ast.Identifier); ok {
+				if isReferenceFromParameter(left) {
+					top.assignedBeforeUnnecessary[left.Name] = true
+				}
+				return
+			}
+			leftName := getPropertyName(node.Left)
+			if leftName == "" {
+				return
+			}
 			switch node.Operator {
 			case "??=", "&&=", "=", "||=":
 			default:

@@ -1,7 +1,7 @@
 // Package engineapi is the interface between code analyzer and its engines:
 // rule descriptions, violations, events, engine configuration and the
 // workspace of files to analyze.  It is a port of
-// @salesforce/code-analyzer-engine-api 0.42.0.
+// @salesforce/code-analyzer-engine-api 0.43.0.
 package engineapi
 
 import (

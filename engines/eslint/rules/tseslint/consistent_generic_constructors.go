@@ -75,6 +75,10 @@ func consistentGenericConstructors(ctx *linter.RuleContext) linter.Listeners {
 							if tsutil.IsComputed(node) {
 								target = sc.GetTokenAfter(key)
 							}
+							// An optional property's annotation goes after the `?`.
+							if optional, _ := boolPropOK(node, "optional"); optional {
+								target = sc.GetTokenAfter(target)
+							}
 						}
 						return linter.Fixes(f.Remove(typeArguments), f.InsertTextAfter(target, ": "+typeAnnotation))
 					},
@@ -103,7 +107,13 @@ func consistentGenericConstructors(ctx *linter.RuleContext) linter.Listeners {
 				Fix: func(f *linter.RuleFixer) []linter.Fix {
 					fixes := []linter.Fix{f.Remove(annotation)}
 					for _, c := range extraComments {
-						fixes = append(fixes, f.InsertTextAfter(callee, sc.GetText(c)))
+						// A line comment needs a line break to keep the type
+						// arguments inserted after it out of the comment.
+						text := sc.GetText(c)
+						if c.Type == "Line" {
+							text += "\n"
+						}
+						fixes = append(fixes, f.InsertTextAfter(callee, text))
 					}
 					fixes = append(fixes, f.InsertTextAfter(callee, sc.GetText(lhsRef.TypeArguments)))
 					if !hasParens {

@@ -57,11 +57,13 @@ var vfWorkspaceErrorsNotReported = []string{
 // TestRunRules_matches_code_analyzer_on_the_visualforce_workspace compares
 // a run of the 11 Visualforce rules with what sf reported for
 // testdata/vfWorkspace (testdata/sf_run_vfWorkspace.json, captured with
-// code-analyzer 5.16.0 by sf code-analyzer run -w . -r pmd:Visualforce in
+// code-analyzer 5.17.0 by sf code-analyzer run -w . -r pmd:Visualforce in
 // that folder, and the processing errors of its log with the folder
 // written {WORKSPACE}): data types from Apex controllers and extensions
 // and from object metadata of both formats, the errors of malformed
-// metadata, an Apex class that does not parse, parse and lexical errors,
+// metadata and of metadata with a document type (resolution/c9 and c10,
+// which 5.16.0 read), an Apex class that does not parse, parse and
+// lexical errors,
 // and each rule with its edge cases. The port differs from sf only as
 // vfWorkspaceDifferences lists, the violations of both come in the same
 // order, and the processing errors are sf's except those of the bugs and

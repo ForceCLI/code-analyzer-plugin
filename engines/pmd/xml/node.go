@@ -1,4 +1,4 @@
-// Package xml builds the tree PMD 7.26.0 builds for XML files
+// Package xml builds the tree PMD 7.29.0 builds for XML files
 // (pmd-xml, net.sourceforge.pmd.lang.xml.ast.internal): one node for each
 // node of the DOM that Xerces builds, the XPath attributes PMD gives them,
 // and the coordinates PMD's DOMLineNumbers computes.  The document is

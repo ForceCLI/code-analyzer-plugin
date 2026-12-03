@@ -5,7 +5,7 @@ import (
 	"sort"
 )
 
-// This file ports the duplicate detection of PMD 7.26.0's CPD
+// This file ports the duplicate detection of PMD 7.29.0's CPD
 // (pmd-core/src/main/java/net/sourceforge/pmd/cpd): Tokens, TokenEntry,
 // MatchAlgorithm, MatchCollector, Match and Mark.  The names of the Java
 // classes and methods are kept.

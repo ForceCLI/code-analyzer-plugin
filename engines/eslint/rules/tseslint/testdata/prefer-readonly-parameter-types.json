@@ -5,6 +5,42 @@
  "cases": [
   {
    "valid": true,
+   "code": "\ndeclare const source: { a: number };\nconst value = { ...source } as const;\nfunction foo(arg: typeof value) {}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype Renamed<T> = { [K in keyof T as `x${string & K}`]: T[K] };\nfunction foo(arg: Renamed<{ readonly a: number }>) {}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
    "code": "function foo() {}",
    "options": [],
    "parser": "typescript",
@@ -899,6 +935,170 @@
   },
   {
    "valid": true,
+   "code": "\nvar Factory = {};\nFactory.method = function () {};\n/** @param {typeof Factory} arg */\nfunction foo(arg) {}\n      ",
+   "options": [
+    {
+     "treatMethodsAsReadonly": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "javascript/file.js",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nvar Factory = {};\nFactory.method = () => {};\n/** @param {typeof Factory} arg */\nfunction foo(arg) {}\n      ",
+   "options": [
+    {
+     "treatMethodsAsReadonly": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "javascript/file.js",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nvar Factory = {};\nFactory.method = Factory.method || function () {};\n/** @param {typeof Factory} arg */\nfunction foo(arg) {}\n      ",
+   "options": [
+    {
+     "treatMethodsAsReadonly": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "javascript/file.js",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nvar Factory = {};\nFactory.method = Factory.method ?? function () {};\n/** @param {typeof Factory} arg */\nfunction foo(arg) {}\n      ",
+   "options": [
+    {
+     "treatMethodsAsReadonly": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "javascript/file.js",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction Factory() {}\nFactory.prototype.method = function () {};\n/** @param {Factory} arg */\nfunction foo(arg) {}\n      ",
+   "options": [
+    {
+     "treatMethodsAsReadonly": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "javascript/file.js",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction foo<T>(\n  arg: T extends string ? readonly string[] : readonly number[],\n) {}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "function foo(arg: Partial<Readonly<{ prop: string }>>) {}",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare function constant<const T>(value: T): T;\nconst value = constant({ prop: 1 });\nfunction foo(arg: typeof value) {}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
    "code": "\nfunction foo(arg: ReadonlySet<string>) {}\nfunction bar(arg: ReadonlyMap<string, string>) {}\n      ",
    "options": [
     {
@@ -1745,6 +1945,65 @@
    "messages": []
   },
   {
+   "valid": true,
+   "name": "union type alias allowed from the package that declares it",
+   "code": "\ndeclare module 'foo-lib' {\n  export type Foo = RegExp | string[];\n}\n\nfunction foo(arg: import('foo-lib').Foo) {}\n      ",
+   "options": [
+    {
+     "allow": [
+      {
+       "from": "package",
+       "name": "Foo",
+       "package": "foo-lib"
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "function foo<T>(arg: T extends string ? string[] : number[]) {}",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-readonly-parameter-types",
+     "fatal": false,
+     "message": "Parameter should be a read only type.",
+     "line": 1,
+     "column": 17,
+     "endLine": 1,
+     "endColumn": 60,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
    "valid": false,
    "code": "function foo(arg: string[]) {}",
    "options": [],
@@ -2046,6 +2305,108 @@
   },
   {
    "valid": false,
+   "code": "\nvar other;\nvar Factory = {};\nFactory.method = other || function () {};\n/** @param {typeof Factory} arg */\nfunction foo(arg) {}\n      ",
+   "options": [
+    {
+     "treatMethodsAsReadonly": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "javascript/file.js",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-readonly-parameter-types",
+     "fatal": false,
+     "message": "Parameter should be a read only type.",
+     "line": 6,
+     "column": 14,
+     "endLine": 6,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nexports.method = function () {};\n/** @param {typeof exports} arg */\nfunction foo(arg) {}\n      ",
+   "options": [
+    {
+     "treatMethodsAsReadonly": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "javascript/file.js",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-readonly-parameter-types",
+     "fatal": false,
+     "message": "Parameter should be a read only type.",
+     "line": 4,
+     "column": 14,
+     "endLine": 4,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nmodule.exports.method = function () {};\n/** @param {typeof module.exports} arg */\nfunction foo(arg) {}\n      ",
+   "options": [
+    {
+     "treatMethodsAsReadonly": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "javascript/file.js",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-readonly-parameter-types",
+     "fatal": false,
+     "message": "Parameter should be a read only type.",
+     "line": 4,
+     "column": 14,
+     "endLine": 4,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
    "code": "\nfunction foo(arg: { [key: string]: string }) {}\n      ",
    "options": [],
    "parser": "typescript",
@@ -2226,7 +2587,7 @@
   },
   {
    "valid": false,
-   "code": "\nclass Foo {\n  constructor(\n    private arg1: string[],\n    public arg2: string[],\n    protected arg3: string[],\n    readonly arg4: string[],\n  ) {}\n}\n      ",
+   "code": "\nclass Foo {\n  constructor(private arg1: string[]) {}\n}\n      ",
    "options": [
     {
      "checkParameterProperties": true
@@ -2249,43 +2610,112 @@
      "ruleId": "@typescript-eslint/prefer-readonly-parameter-types",
      "fatal": false,
      "message": "Parameter should be a read only type.",
-     "line": 4,
-     "column": 13,
-     "endLine": 4,
-     "endColumn": 27,
+     "line": 3,
+     "column": 23,
+     "endLine": 3,
+     "endColumn": 37,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  constructor(public arg2: string[]) {}\n}\n      ",
+   "options": [
+    {
+     "checkParameterProperties": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/prefer-readonly-parameter-types",
      "fatal": false,
      "message": "Parameter should be a read only type.",
-     "line": 5,
-     "column": 12,
-     "endLine": 5,
-     "endColumn": 26,
+     "line": 3,
+     "column": 22,
+     "endLine": 3,
+     "endColumn": 36,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  constructor(protected arg3: string[]) {}\n}\n      ",
+   "options": [
+    {
+     "checkParameterProperties": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/prefer-readonly-parameter-types",
      "fatal": false,
      "message": "Parameter should be a read only type.",
-     "line": 6,
-     "column": 15,
-     "endLine": 6,
-     "endColumn": 29,
+     "line": 3,
+     "column": 25,
+     "endLine": 3,
+     "endColumn": 39,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  constructor(readonly arg4: string[]) {}\n}\n      ",
+   "options": [
+    {
+     "checkParameterProperties": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/prefer-readonly-parameter-types",
      "fatal": false,
      "message": "Parameter should be a read only type.",
-     "line": 7,
-     "column": 14,
-     "endLine": 7,
-     "endColumn": 28,
+     "line": 3,
+     "column": 24,
+     "endLine": 3,
+     "endColumn": 38,
      "fix": null,
      "suggestions": []
     }
@@ -3005,7 +3435,7 @@
       {
        "from": "file",
        "name": "RegExp",
-       "path": "../../../../../../../tmp/claude-1001/-home-cwarden-git-force/f25363c6-30e7-4094-9362-3bf144c7c4b2/scratchpad/eslint-ts/typescript-eslint/packages/eslint-plugin"
+       "path": "../../../../typescript-eslint/packages/eslint-plugin"
       }
      ]
     }
@@ -3078,6 +3508,128 @@
   },
   {
    "valid": false,
+   "name": "type alias allowed from lib but declared locally",
+   "code": "\ntype Foo = {\n  readonly prop: RegExp;\n};\n\nfunction foo(arg: Foo) {}\n      ",
+   "options": [
+    {
+     "allow": [
+      {
+       "from": "lib",
+       "name": "Foo"
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-readonly-parameter-types",
+     "fatal": false,
+     "message": "Parameter should be a read only type.",
+     "line": 6,
+     "column": 14,
+     "endLine": 6,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "type alias allowed from a package but declared locally",
+   "code": "\ntype Foo = {\n  readonly prop: RegExp;\n};\n\nfunction foo(arg: Foo) {}\n      ",
+   "options": [
+    {
+     "allow": [
+      {
+       "from": "package",
+       "name": "Foo",
+       "package": "foo-lib"
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-readonly-parameter-types",
+     "fatal": false,
+     "message": "Parameter should be a read only type.",
+     "line": 6,
+     "column": 14,
+     "endLine": 6,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "name": "union type alias allowed from a package but declared locally",
+   "code": "\ntype Foo = RegExp | string[];\n\nfunction foo(arg: Foo) {}\n      ",
+   "options": [
+    {
+     "allow": [
+      {
+       "from": "package",
+       "name": "Foo",
+       "package": "foo-lib"
+      }
+     ]
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-readonly-parameter-types",
+     "fatal": false,
+     "message": "Parameter should be a read only type.",
+     "line": 4,
+     "column": 14,
+     "endLine": 4,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
    "name": "type inference with mutable type",
    "code": "\ndeclare function foo<T>(callback: (arg: T) => void): void;\nfoo<string[]>(arg => {});\n      ",
    "options": [],
@@ -3102,6 +3654,40 @@
      "column": 15,
      "endLine": 3,
      "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction Factory() {\n  this.method = function () {};\n}\n/** @param {Factory} arg */\nfunction foo(arg) {}\n          ",
+   "options": [
+    {
+     "treatMethodsAsReadonly": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "javascript/file.js",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-readonly-parameter-types",
+     "fatal": false,
+     "message": "Parameter should be a read only type.",
+     "line": 6,
+     "column": 14,
+     "endLine": 6,
+     "endColumn": 17,
      "fix": null,
      "suggestions": []
     }

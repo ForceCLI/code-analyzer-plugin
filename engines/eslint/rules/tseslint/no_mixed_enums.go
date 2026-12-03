@@ -1,6 +1,8 @@
 package tseslint
 
 import (
+	"fmt"
+
 	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/linter"
 	tu "github.com/ForceCLI/code-analyzer-plugin/engines/eslint/rules/tseslint/typeutil"
 	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/scope"
@@ -37,19 +39,71 @@ func noMixedEnums(ctx *linter.RuleContext) linter.Listeners {
 	services := tu.GetParserServices(ctx)
 	sc := ctx.SourceCode
 
+	// moduleName is a namespace's name as written (A.B.C), or a quoted
+	// module name, for finding the declarations of a merged namespace.
+	moduleName := func(id ast.Node) string {
+		if literal, ok := id.(*ast.Literal); ok {
+			return fmt.Sprintf("%q", literal.Value)
+		}
+		qualifiers := ""
+		current := id
+		for {
+			qualified, ok := current.(*ast.TSQualifiedName)
+			if !ok {
+				break
+			}
+			qualifiers = "." + qualified.Right.(*ast.Identifier).Name + qualifiers
+			current = qualified.Left
+		}
+		return sc.GetText(current) + qualifiers
+	}
+	// getEnclosingScopes is the scope that declares an enum or namespace or,
+	// for one exported from a namespace, the scopes of every declaration of
+	// that namespace:
+	// namespace N { export enum E { A } }
+	// namespace N { export enum E { B = 'b' } }
+	var getEnclosingScopes func(node ast.Node) []*scope.Scope
+	getMergedScopes := func(s *scope.Scope) []*scope.Scope {
+		block, ok := s.Block.(*ast.TSModuleDeclaration)
+		if !ok {
+			return []*scope.Scope{s}
+		}
+		name := moduleName(block.ID)
+		var merged []*scope.Scope
+		for _, enclosing := range getEnclosingScopes(block) {
+			for _, child := range enclosing.ChildScopes {
+				if childBlock, ok := child.Block.(*ast.TSModuleDeclaration); ok && moduleName(childBlock.ID) == name {
+					merged = append(merged, child)
+				}
+			}
+		}
+		return merged
+	}
+	getEnclosingScopes = func(node ast.Node) []*scope.Scope {
+		enclosing := sc.GetScope(node).Upper
+		if enclosing == nil {
+			panic(linter.TypeError("Expected node to have a parent."))
+		}
+		if _, ok := node.GetParent().(*ast.ExportNamedDeclaration); ok {
+			return getMergedScopes(enclosing)
+		}
+		return []*scope.Scope{enclosing}
+	}
+
 	collectNodeDefinitions := func(node *ast.TSEnumDeclaration) (imports []ast.Node, previousSibling *ast.TSEnumDeclaration) {
 		name := node.ID.(*ast.Identifier).Name
-		s := sc.GetScope(node)
-		if s.Upper != nil {
-			if v := s.Upper.Set[name]; v != nil {
+	sibling:
+		for _, enclosing := range getEnclosingScopes(node) {
+			if v := enclosing.Set[name]; v != nil {
 				for _, def := range v.Defs {
 					if decl, ok := def.Node.(*ast.TSEnumDeclaration); ok && decl.Range[0] < node.Range[0] && len(enumMembers(decl)) > 0 {
 						previousSibling = decl
-						break
+						break sibling
 					}
 				}
 			}
 		}
+		s := sc.GetScope(node)
 		for ; s != nil; s = s.Upper {
 			if v := s.Set[name]; v != nil {
 				for _, def := range v.Defs {
@@ -110,15 +164,6 @@ func noMixedEnums(ctx *linter.RuleContext) linter.Listeners {
 		}
 		if previousSibling != nil {
 			return memberType(enumMembers(previousSibling)[0])
-		}
-		if export, ok := node.Parent.(*ast.ExportNamedDeclaration); ok && export.Parent.Type() == "TSModuleBlock" {
-			checker := services.Checker()
-			declarations := checker.GetSymbolAtLocation(services.ESTreeNodeToTSNode(node.ID)).Declarations
-			initializer := tsEnumMembers(declarations[0])[0].AsEnumMember().Initializer
-			if initializer != nil && tu.HasTypeFlags(checker.GetTypeAtLocation(initializer), tsapi.TypeFlagsStringLike) {
-				return enumAllowedString
-			}
-			return enumAllowedNumber
 		}
 		return memberType(enumMembers(node)[0])
 	}

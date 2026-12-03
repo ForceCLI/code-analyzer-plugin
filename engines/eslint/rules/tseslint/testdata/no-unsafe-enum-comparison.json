@@ -1324,7 +1324,7 @@
   },
   {
    "valid": false,
-   "code": "\nenum Str {\n  A = 'a',\n}\nenum Num {\n  B = 1,\n}\nenum Mixed {\n  A = 'a',\n  B = 1,\n}\n\ndeclare const str: Str;\ndeclare const num: Num;\ndeclare const mixed: Mixed;\n\n// following are all errors because the value might be an enum value\nstr === 'a';\nnum === 1;\nmixed === 'a';\nmixed === 1;\n      ",
+   "code": "\nenum Str {\n  A = 'a',\n}\n\ndeclare const str: Str;\n\nstr === 'a';\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1343,9 +1343,9 @@
      "ruleId": "@typescript-eslint/no-unsafe-enum-comparison",
      "fatal": false,
      "message": "The two values in this comparison do not have a shared enum type.",
-     "line": 18,
+     "line": 8,
      "column": 1,
-     "endLine": 18,
+     "endLine": 8,
      "endColumn": 12,
      "fix": null,
      "suggestions": [
@@ -1353,21 +1353,40 @@
        "desc": "Replace with an enum value comparison.",
        "fix": {
         "range": [
-         237,
-         240
+         59,
+         62
         ],
         "text": "Str.A"
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nenum Num {\n  B = 1,\n}\n\ndeclare const num: Num;\n\nnum === 1;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unsafe-enum-comparison",
      "fatal": false,
      "message": "The two values in this comparison do not have a shared enum type.",
-     "line": 19,
+     "line": 8,
      "column": 1,
-     "endLine": 19,
+     "endLine": 8,
      "endColumn": 10,
      "fix": null,
      "suggestions": [
@@ -1375,21 +1394,40 @@
        "desc": "Replace with an enum value comparison.",
        "fix": {
         "range": [
-         250,
-         251
+         57,
+         58
         ],
         "text": "Num.B"
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nenum Mixed {\n  A = 'a',\n  B = 1,\n}\n\ndeclare const mixed: Mixed;\n\nmixed === 'a';\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unsafe-enum-comparison",
      "fatal": false,
      "message": "The two values in this comparison do not have a shared enum type.",
-     "line": 20,
+     "line": 9,
      "column": 1,
-     "endLine": 20,
+     "endLine": 9,
      "endColumn": 14,
      "fix": null,
      "suggestions": [
@@ -1397,21 +1435,40 @@
        "desc": "Replace with an enum value comparison.",
        "fix": {
         "range": [
-         263,
-         266
+         76,
+         79
         ],
         "text": "Mixed.A"
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nenum Mixed {\n  A = 'a',\n  B = 1,\n}\n\ndeclare const mixed: Mixed;\n\nmixed === 1;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unsafe-enum-comparison",
      "fatal": false,
      "message": "The two values in this comparison do not have a shared enum type.",
-     "line": 21,
+     "line": 9,
      "column": 1,
-     "endLine": 21,
+     "endLine": 9,
      "endColumn": 12,
      "fix": null,
      "suggestions": [
@@ -1419,8 +1476,8 @@
        "desc": "Replace with an enum value comparison.",
        "fix": {
         "range": [
-         278,
-         279
+         76,
+         77
         ],
         "text": "Mixed.B"
        }
@@ -2182,7 +2239,7 @@
   },
   {
    "valid": false,
-   "code": "\nenum NUMBER_ENUM {\n  First = 0,\n  Second = 1,\n}\n\ntype NumberUnion = 0 | 1;\n\ndeclare const numberUnion: NumberUnion;\n\nswitch (numberUnion) {\n  case NUMBER_ENUM.First:\n  case NUMBER_ENUM.Second:\n    break;\n}\n      ",
+   "code": "\nenum NUMBER_ENUM {\n  First = 0,\n  Second = 1,\n}\n\ntype NumberUnion = 0 | 1;\n\ndeclare const numberUnion: NumberUnion;\n\nswitch (numberUnion) {\n  case NUMBER_ENUM.First:\n  case 1:\n    break;\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -2207,7 +2264,26 @@
      "endColumn": 26,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nenum NUMBER_ENUM {\n  First = 0,\n  Second = 1,\n}\n\ntype NumberUnion = 0 | 1;\n\ndeclare const numberUnion: NumberUnion;\n\nswitch (numberUnion) {\n  case 0:\n  case NUMBER_ENUM.Second:\n    break;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unsafe-enum-comparison",
      "fatal": false,
@@ -2223,7 +2299,7 @@
   },
   {
    "valid": false,
-   "code": "\nenum STRING_ENUM {\n  First = 'one',\n  Second = 'two',\n}\n\ntype StringUnion = 'one' | 'two';\n\ndeclare const stringUnion: StringUnion;\n\nswitch (stringUnion) {\n  case STRING_ENUM.First:\n  case STRING_ENUM.Second:\n    break;\n}\n      ",
+   "code": "\nenum STRING_ENUM {\n  First = 'one',\n  Second = 'two',\n}\n\ntype StringUnion = 'one' | 'two';\n\ndeclare const stringUnion: StringUnion;\n\nswitch (stringUnion) {\n  case STRING_ENUM.First:\n  case 'two':\n    break;\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -2248,7 +2324,26 @@
      "endColumn": 26,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nenum STRING_ENUM {\n  First = 'one',\n  Second = 'two',\n}\n\ntype StringUnion = 'one' | 'two';\n\ndeclare const stringUnion: StringUnion;\n\nswitch (stringUnion) {\n  case 'one':\n  case STRING_ENUM.Second:\n    break;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unsafe-enum-comparison",
      "fatal": false,

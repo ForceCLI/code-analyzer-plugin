@@ -1426,6 +1426,182 @@
    "messages": []
   },
   {
+   "valid": true,
+   "code": "\ndeclare const maybePromises: (number | Promise<number>)[];\nPromise.all(maybePromises);\n      ",
+   "options": [
+    {
+     "allowMixedPromiseArrays": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const maybePromises: [number, Promise<number>];\nPromise.all(maybePromises);\n      ",
+   "options": [
+    {
+     "allowMixedPromiseArrays": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const maybePromises: number[] | Promise<number>[];\nPromise.all(maybePromises);\n      ",
+   "options": [
+    {
+     "allowMixedPromiseArrays": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nPromise.all([1, 2, Promise.resolve(3)]);\n      ",
+   "options": [
+    {
+     "allowMixedPromiseArrays": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const maybePromise: number | Promise<number>;\nPromise.all([1, maybePromise]);\n      ",
+   "options": [
+    {
+     "allowMixedPromiseArrays": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nPromise.all([]);\n      ",
+   "options": [
+    {
+     "allowMixedPromiseArrays": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nPromise.all('abc');\n      ",
+   "options": [
+    {
+     "allowMixedPromiseArrays": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction test<T extends Iterable<number | Promise<number>>>(maybePromises: T) {\n  Promise.all(maybePromises);\n}\n      ",
+   "options": [
+    {
+     "allowMixedPromiseArrays": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
    "valid": false,
    "code": "await 0;",
    "options": [],
@@ -1457,7 +1633,7 @@
        "fix": {
         "range": [
          0,
-         5
+         6
         ],
         "text": ""
        }
@@ -1498,7 +1674,7 @@
        "fix": {
         "range": [
          0,
-         5
+         6
         ],
         "text": ""
        }
@@ -1539,7 +1715,7 @@
        "fix": {
         "range": [
          12,
-         17
+         18
         ],
         "text": ""
        }
@@ -1591,6 +1767,416 @@
   },
   {
    "valid": false,
+   "code": "const test = async () => await { a: 1 };",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/await-thenable",
+     "fatal": false,
+     "message": "Unexpected `await` of a non-Promise (non-\"Thenable\") value.",
+     "line": 1,
+     "column": 26,
+     "endLine": 1,
+     "endColumn": 40,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove unnecessary `await`.",
+       "fix": {
+        "range": [
+         25,
+         39
+        ],
+        "text": "({ a: 1 })"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const test = async () => await { a: 1 }.a;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/await-thenable",
+     "fatal": false,
+     "message": "Unexpected `await` of a non-Promise (non-\"Thenable\") value.",
+     "line": 1,
+     "column": 26,
+     "endLine": 1,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove unnecessary `await`.",
+       "fix": {
+        "range": [
+         25,
+         41
+        ],
+        "text": "({ a: 1 }.a)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const test = async () => await ({ a: 1 });",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/await-thenable",
+     "fatal": false,
+     "message": "Unexpected `await` of a non-Promise (non-\"Thenable\") value.",
+     "line": 1,
+     "column": 26,
+     "endLine": 1,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove unnecessary `await`.",
+       "fix": {
+        "range": [
+         25,
+         31
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const test = async () => (await { a: 1 });",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/await-thenable",
+     "fatal": false,
+     "message": "Unexpected `await` of a non-Promise (non-\"Thenable\") value.",
+     "line": 1,
+     "column": 27,
+     "endLine": 1,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove unnecessary `await`.",
+       "fix": {
+        "range": [
+         26,
+         32
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const cond: boolean;\nconst test = async () => (cond ? await { a: 1 } : 2);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/await-thenable",
+     "fatal": false,
+     "message": "Unexpected `await` of a non-Promise (non-\"Thenable\") value.",
+     "line": 3,
+     "column": 34,
+     "endLine": 3,
+     "endColumn": 48,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove unnecessary `await`.",
+       "fix": {
+        "range": [
+         63,
+         69
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const test = async () => await /* comment */ 1;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/await-thenable",
+     "fatal": false,
+     "message": "Unexpected `await` of a non-Promise (non-\"Thenable\") value.",
+     "line": 1,
+     "column": 26,
+     "endLine": 1,
+     "endColumn": 47,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove unnecessary `await`.",
+       "fix": {
+        "range": [
+         25,
+         31
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "const test = async () => await /* comment */ { a: 1 };",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/await-thenable",
+     "fatal": false,
+     "message": "Unexpected `await` of a non-Promise (non-\"Thenable\") value.",
+     "line": 1,
+     "column": 26,
+     "endLine": 1,
+     "endColumn": 54,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove unnecessary `await`.",
+       "fix": {
+        "range": [
+         25,
+         53
+        ],
+        "text": "/* comment */ ({ a: 1 })"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function test() {\n  await { a: 1 };\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/await-thenable",
+     "fatal": false,
+     "message": "Unexpected `await` of a non-Promise (non-\"Thenable\") value.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove unnecessary `await`.",
+       "fix": {
+        "range": [
+         27,
+         41
+        ],
+        "text": "({ a: 1 })"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function test() {\n  await function () {};\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/await-thenable",
+     "fatal": false,
+     "message": "Unexpected `await` of a non-Promise (non-\"Thenable\") value.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove unnecessary `await`.",
+       "fix": {
+        "range": [
+         27,
+         47
+        ],
+        "text": "(function () {})"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function test() {\n  await class {};\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/await-thenable",
+     "fatal": false,
+     "message": "Unexpected `await` of a non-Promise (non-\"Thenable\") value.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove unnecessary `await`.",
+       "fix": {
+        "range": [
+         27,
+         41
+        ],
+        "text": "(class {})"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
    "code": "\nclass NonPromise extends Array {}\nawait new NonPromise();\n      ",
    "options": [],
    "parser": "typescript",
@@ -1621,7 +2207,7 @@
        "fix": {
         "range": [
          35,
-         40
+         41
         ],
         "text": ""
        }
@@ -1662,7 +2248,7 @@
        "fix": {
         "range": [
          118,
-         123
+         124
         ],
         "text": ""
        }
@@ -1703,7 +2289,7 @@
        "fix": {
         "range": [
          51,
-         56
+         57
         ],
         "text": ""
        }
@@ -1744,7 +2330,7 @@
        "fix": {
         "range": [
          48,
-         53
+         54
         ],
         "text": ""
        }
@@ -1785,7 +2371,7 @@
        "fix": {
         "range": [
          66,
-         71
+         72
         ],
         "text": ""
        }
@@ -1826,7 +2412,7 @@
        "fix": {
         "range": [
          67,
-         72
+         73
         ],
         "text": ""
        }
@@ -1867,7 +2453,7 @@
        "fix": {
         "range": [
          125,
-         130
+         131
         ],
         "text": ""
        }
@@ -1908,7 +2494,7 @@
        "fix": {
         "range": [
          64,
-         69
+         70
         ],
         "text": ""
        }
@@ -1949,7 +2535,7 @@
        "fix": {
         "range": [
          26,
-         31
+         32
         ],
         "text": ""
        }
@@ -2072,7 +2658,7 @@
        "fix": {
         "range": [
          63,
-         68
+         69
         ],
         "text": ""
        }
@@ -2113,7 +2699,7 @@
        "fix": {
         "range": [
          71,
-         76
+         77
         ],
         "text": ""
        }
@@ -2154,7 +2740,7 @@
        "fix": {
         "range": [
          81,
-         86
+         87
         ],
         "text": ""
        }
@@ -2919,6 +3505,119 @@
      "column": 14,
      "endLine": 2,
      "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const numbers: number[];\nPromise.all(numbers);\n      ",
+   "options": [
+    {
+     "allowMixedPromiseArrays": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/await-thenable",
+     "fatal": false,
+     "message": "Unexpected iterable of non-Promise (non-\"Thenable\") values passed to promise aggregator.",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const numbers: [number, string];\nPromise.all(numbers);\n      ",
+   "options": [
+    {
+     "allowMixedPromiseArrays": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/await-thenable",
+     "fatal": false,
+     "message": "Unexpected iterable of non-Promise (non-\"Thenable\") values passed to promise aggregator.",
+     "line": 3,
+     "column": 13,
+     "endLine": 3,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nPromise.all([1, 2]);\n      ",
+   "options": [
+    {
+     "allowMixedPromiseArrays": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/await-thenable",
+     "fatal": false,
+     "message": "Unexpected iterable of non-Promise (non-\"Thenable\") values passed to promise aggregator.",
+     "line": 2,
+     "column": 14,
+     "endLine": 2,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    },
+    {
+     "ruleId": "@typescript-eslint/await-thenable",
+     "fatal": false,
+     "message": "Unexpected iterable of non-Promise (non-\"Thenable\") values passed to promise aggregator.",
+     "line": 2,
+     "column": 17,
+     "endLine": 2,
+     "endColumn": 18,
      "fix": null,
      "suggestions": []
     }

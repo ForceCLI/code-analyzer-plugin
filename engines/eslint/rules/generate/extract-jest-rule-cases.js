@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Extracts the RuleTester cases of eslint-plugin-jest's rule tests
 // (src/rules/__tests__ at tag v29.16.0, TypeScript sources transpiled with
-// the installed typescript package) and records what the installed
-// eslint-plugin-jest 29.16.0 reports for each case in ESLint 9.39.5 with
+// the installed typescript package) and records what the eslint-plugin-jest
+// 29.16.0 that code analyzer loads reports for each case in ESLint 9.39.5 with
 // the parser options of code analyzer's LWC configuration
 // (@babel/eslint-parser), as the expected values of the Go rules' tests.
 //
@@ -47,7 +47,12 @@ const resolveInstalled = (request) => require.resolve(request, {paths: [nodeModu
 const eslintDir = path.dirname(resolveInstalled('eslint/package.json'));
 const {Linter} = require(path.join(eslintDir, 'lib/api.js'));
 const babelParser = require(resolveInstalled('@babel/eslint-parser'));
-const plugin = require(resolveInstalled('eslint-plugin-jest'));
+// The eslint engine takes the jest plugin from @salesforce/eslint-config-lwc's
+// configurations, so the plugin is the copy that package resolves. In 5.17.0
+// that is node_modules/eslint-plugin-jest (29.16.0), not the engine's own
+// node_modules/eslint-plugin-jest (29.17.2), which nothing loads.
+const jestPluginDir = path.dirname(require.resolve('eslint-plugin-jest/package.json', {paths: [path.dirname(resolveInstalled('@salesforce/eslint-config-lwc/package.json'))]}));
+const plugin = require(jestPluginDir);
 const ts = require(resolveInstalled('typescript'));
 const dedent = require(path.resolve(dedentDir, 'dist/dedent.js'));
 const espreePath = require.resolve('espree', {paths: [eslintDir]});
@@ -71,7 +76,7 @@ const parserOptions = {
 // the run are linted with the installed plugin's detectJestVersion
 // replaced by that implementation. Each such case records the result as
 // detectedJestVersion (or detectJestVersionError).
-const detectModule = require(path.join(path.dirname(resolveInstalled('eslint-plugin-jest/package.json')), 'lib/rules/utils/detectJestVersion.js'));
+const detectModule = require(path.join(jestPluginDir, 'lib/rules/utils/detectJestVersion.js'));
 const realDetectJestVersion = detectModule.detectJestVersion;
 const detectMock = {
 	implementation: undefined,
@@ -160,7 +165,7 @@ Module._load = function (request, parent, isMain) {
 		};
 	}
 	if (request === '../utils' && parent && parent.filename.startsWith(testsDir)) {
-		return require(path.join(path.dirname(resolveInstalled('eslint-plugin-jest/package.json')), 'lib/rules/utils'));
+		return require(path.join(jestPluginDir, 'lib/rules/utils'));
 	}
 	if (request.startsWith('../') && parent && parent.filename.startsWith(testsDir)) {
 		return {default: {}};

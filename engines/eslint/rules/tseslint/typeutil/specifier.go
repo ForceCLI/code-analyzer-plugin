@@ -1,12 +1,15 @@
 package typeutil
 
 import (
+	"encoding/json"
+	"os"
+	"path"
 	"path/filepath"
 	"regexp"
 	"slices"
 	"strings"
+	"sync"
 
-	"github.com/ForceCLI/code-analyzer-plugin/engines/regex/jsregex"
 	"github.com/microsoft/typescript-go/pkg/tsapi"
 	"github.com/octoberswimmer/skyfire/estree/ast"
 )
@@ -75,33 +78,31 @@ func specifierNameMatches(t *tsapi.Type, names []string) bool {
 	return false
 }
 
-func declarationsOf(t *tsapi.Type) []*tsapi.Node {
-	symbol := t.Symbol()
-	if symbol == nil {
-		symbol = AliasSymbol(t)
+// symbolOf is the symbol a specifier's source is checked with: the type's
+// symbol, or its alias symbol.
+func symbolOf(t *tsapi.Type) *tsapi.Symbol {
+	if symbol := t.Symbol(); symbol != nil {
+		return symbol
 	}
-	if symbol == nil {
-		return nil
-	}
-	return symbol.Declarations
+	return AliasSymbol(t)
 }
 
 // TypeMatchesSpecifier is type-utils's typeMatchesSpecifier.
-func TypeMatchesSpecifier(program *tsapi.Program, t *tsapi.Type, spec Specifier) bool {
+func TypeMatchesSpecifier(program *tsapi.Program, c *tsapi.Checker, t *tsapi.Type, spec Specifier) bool {
 	if t.Flags()&tsapi.TypeFlagsUnion != 0 {
 		for _, part := range t.Types() {
-			if !TypeMatchesSpecifier(program, part, spec) {
+			if !TypeMatchesSpecifier(program, c, part, spec) {
 				return false
 			}
 		}
 		return true
 	}
-	if wholeTypeMatches(program, t, spec) {
+	if wholeTypeMatches(program, c, t, spec) {
 		return true
 	}
 	if t.Flags()&tsapi.TypeFlagsIntersection != 0 {
 		for _, part := range IntersectionConstituents(t) {
-			if TypeMatchesSpecifier(program, part, spec) {
+			if TypeMatchesSpecifier(program, c, part, spec) {
 				return true
 			}
 		}
@@ -109,7 +110,7 @@ func TypeMatchesSpecifier(program *tsapi.Program, t *tsapi.Type, spec Specifier)
 	return false
 }
 
-func wholeTypeMatches(program *tsapi.Program, t *tsapi.Type, spec Specifier) bool {
+func wholeTypeMatches(program *tsapi.Program, c *tsapi.Checker, t *tsapi.Type, spec Specifier) bool {
 	if IsIntrinsicErrorType(t) {
 		return false
 	}
@@ -119,7 +120,17 @@ func wholeTypeMatches(program *tsapi.Program, t *tsapi.Type, spec Specifier) boo
 	if !specifierNameMatches(t, spec.Names) {
 		return false
 	}
-	declarations := declarationsOf(t)
+	return specifierSourceMatches(program, c, spec, symbolOf(t))
+}
+
+// specifierSourceMatches is type-utils's specifierSourceMatches: whether a
+// symbol is declared where an object specifier's from (file, lib or
+// package) says.
+func specifierSourceMatches(program *tsapi.Program, c *tsapi.Checker, spec Specifier, symbol *tsapi.Symbol) bool {
+	var declarations []*tsapi.Node
+	if symbol != nil {
+		declarations = symbol.Declarations
+	}
 	switch spec.From {
 	case "file":
 		return typeDeclaredInFile(spec.Path, declarations, program)
@@ -134,15 +145,15 @@ func wholeTypeMatches(program *tsapi.Program, t *tsapi.Type, spec Specifier) boo
 		}
 		return false
 	case "package":
-		return typeDeclaredInPackageDeclarationFile(spec.Package, declarations, program)
+		return typeDeclaredInPackageDeclarationFile(program, c, spec.Package, symbol, declarations)
 	}
 	return false
 }
 
 // TypeMatchesSomeSpecifier is type-utils's typeMatchesSomeSpecifier.
-func TypeMatchesSomeSpecifier(program *tsapi.Program, t *tsapi.Type, specs []Specifier) bool {
+func TypeMatchesSomeSpecifier(program *tsapi.Program, c *tsapi.Checker, t *tsapi.Type, specs []Specifier) bool {
 	for _, spec := range specs {
-		if TypeMatchesSpecifier(program, t, spec) {
+		if TypeMatchesSpecifier(program, c, t, spec) {
 			return true
 		}
 	}
@@ -166,7 +177,7 @@ func staticName(node ast.Node) (string, bool) {
 }
 
 // ValueMatchesSomeSpecifier is type-utils's valueMatchesSomeSpecifier.
-func ValueMatchesSomeSpecifier(program *tsapi.Program, node ast.Node, specs []Specifier, t *tsapi.Type) bool {
+func ValueMatchesSomeSpecifier(program *tsapi.Program, c *tsapi.Checker, node ast.Node, specs []Specifier, t *tsapi.Type) bool {
 	name, ok := staticName(node)
 	if !ok || name == "" {
 		return false
@@ -182,7 +193,12 @@ func ValueMatchesSomeSpecifier(program *tsapi.Program, node ast.Node, specs []Sp
 			continue
 		}
 		if spec.From == "package" {
-			if typeDeclaredInPackageDeclarationFile(spec.Package, declarationsOf(t), program) {
+			symbol := symbolOf(t)
+			var declarations []*tsapi.Node
+			if symbol != nil {
+				declarations = symbol.Declarations
+			}
+			if typeDeclaredInPackageDeclarationFile(program, c, spec.Package, symbol, declarations) {
 				return true
 			}
 			continue
@@ -218,8 +234,8 @@ func findParentModuleDeclaration(node *tsapi.Node) *tsapi.Node {
 	for ; node != nil; node = node.Parent {
 		switch node.Kind {
 		case tsapi.KindModuleDeclaration:
-			// "namespace x {...}" is not a module.
-			if node.AsModuleDeclaration().Keyword == tsapi.KindNamespaceKeyword {
+			// "namespace x {...}" and "global {...}" are not modules.
+			if keyword := node.AsModuleDeclaration().Keyword; keyword == tsapi.KindNamespaceKeyword || keyword == tsapi.KindGlobalKeyword {
 				continue
 			}
 			if node.Name().Kind == tsapi.KindStringLiteral {
@@ -236,44 +252,129 @@ func findParentModuleDeclaration(node *tsapi.Node) *tsapi.Node {
 var scopedPackage = regexp.MustCompile(`^@([^/]+)/`)
 
 // typeDeclaredInPackageDeclarationFile is type-utils's
-// typeDeclaredInPackageDeclarationFile. TypeScript 5 records the package
-// name of each file that module resolution finds in a package
-// (program.sourceFileToPackageName); TypeScript 7 does not, so the port
-// takes the package folder that follows the last node_modules folder of
-// the file's path.
-func typeDeclaredInPackageDeclarationFile(packageName string, declarations []*tsapi.Node, program *tsapi.Program) bool {
+// typeDeclaredInPackageDeclarationFile: the symbol is declared in a
+// `declare module "<package>"`, in a declaration file of the package (or
+// of its @types package), or exported from a `declare module "<package>"`.
+func typeDeclaredInPackageDeclarationFile(program *tsapi.Program, c *tsapi.Checker, packageName string, symbol *tsapi.Symbol, declarations []*tsapi.Node) bool {
 	for _, d := range declarations {
 		if m := findParentModuleDeclaration(d); m != nil && m.Name().Text() == packageName {
 			return true
 		}
 	}
-	typesPackageName := scopedPackage.ReplaceAllString(packageName, "${1}__")
-	// An invalid pattern throws, as new RegExp does upstream.
-	matcher := jsregex.MustNew(packageName+"|"+typesPackageName, "")
-	for _, d := range declarations {
-		file := tsapi.SourceFileOfNode(d)
-		name := packageNameOfPath(file.FileName())
-		if name == "" {
-			continue
+	return typeDeclaredInDeclarationFile(program, packageName, declarations) || typeExportedFromDeclareModule(c, packageName, symbol)
+}
+
+func typeExportedFromDeclareModule(c *tsapi.Checker, packageName string, symbol *tsapi.Symbol) bool {
+	if symbol == nil {
+		return false
+	}
+	moduleSymbol := c.ResolveName(`"`+packageName+`"`, nil, tsapi.SymbolFlagsValueModule, false)
+	if moduleSymbol == nil {
+		return false
+	}
+	for _, exported := range c.GetExportsOfModule(moduleSymbol) {
+		if exported.Flags&tsapi.SymbolFlagsAlias != 0 {
+			exported = c.GetAliasedSymbol(exported)
 		}
-		if ok, _ := matcher.Test(jsregex.TextFromString(name)); ok && program.IsSourceFileFromExternalLibrary(file) {
+		if exported == symbol {
 			return true
 		}
 	}
 	return false
 }
 
-func packageNameOfPath(path string) string {
-	i := strings.LastIndex(path, "/node_modules/")
-	if i < 0 {
+// pathIsInPackage reports whether a path within packages is the package
+// or a file in it, comparing whole path components: semver covers semver
+// and semver/classes/semver.d.ts but not semver-compare.
+func pathIsInPackage(packagePath, packageName string) bool {
+	return packagePath == packageName || strings.HasPrefix(packagePath, packageName+"/")
+}
+
+// typeDeclaredInDeclarationFile compares the package id name of each
+// declaration file from an external library (the package name followed by
+// the file's path in the package) with the package and its @types package.
+// TypeScript 5 records the package id names of the files that module
+// resolution finds in a package with a version
+// (program.sourceFileToPackageName); TypeScript 7 does not, so the port
+// takes the path that follows the file's last node_modules folder, as
+// TypeScript 5 records it, and otherwise the name of the nearest
+// package.json with a name, as upstream does for files TypeScript 5 does
+// not record.
+func typeDeclaredInDeclarationFile(program *tsapi.Program, packageName string, declarations []*tsapi.Node) bool {
+	typesPackageName := scopedPackage.ReplaceAllString(packageName, "${1}__")
+	for _, d := range declarations {
+		file := tsapi.SourceFileOfNode(d)
+		if !program.IsSourceFileFromExternalLibrary(file) {
+			continue
+		}
+		packageIDName, ok := packageIDNameOfPath(file.FileName())
+		if !ok {
+			continue
+		}
+		if pathIsInPackage(packageIDName, packageName) || pathIsInPackage(strings.TrimPrefix(packageIDName, "@types/"), typesPackageName) {
+			return true
+		}
+	}
+	return false
+}
+
+func packageIDNameOfPath(fileName string) (string, bool) {
+	if i := strings.LastIndex(fileName, "/node_modules/"); i >= 0 {
+		return fileName[i+len("/node_modules/"):], true
+	}
+	return resolvePackageIDName(fileName)
+}
+
+// resolvePackageIDName is the name of the nearest package.json with a name
+// field above the file, followed by the file's path from that folder.
+func resolvePackageIDName(fileName string) (string, bool) {
+	root, ok := findPackageRoot(path.Dir(fileName))
+	if !ok {
+		return "", false
+	}
+	return root.name + fileName[len(root.directory):], true
+}
+
+type packageRoot struct {
+	directory, name string
+}
+
+var packageRoots sync.Map // directory -> *packageRoot (nil when there is none)
+
+func findPackageRoot(directory string) (packageRoot, bool) {
+	if cached, ok := packageRoots.Load(directory); ok {
+		root := cached.(*packageRoot)
+		if root == nil {
+			return packageRoot{}, false
+		}
+		return *root, true
+	}
+	var root *packageRoot
+	if name := packageJSONName(directory); name != "" {
+		root = &packageRoot{directory: directory, name: name}
+	} else if parent := path.Dir(directory); parent != directory {
+		if found, ok := findPackageRoot(parent); ok {
+			root = &found
+		}
+	}
+	packageRoots.Store(directory, root)
+	if root == nil {
+		return packageRoot{}, false
+	}
+	return *root, true
+}
+
+func packageJSONName(directory string) string {
+	data, err := os.ReadFile(filepath.FromSlash(path.Join(directory, "package.json")))
+	if err != nil {
 		return ""
 	}
-	parts := strings.Split(path[i+len("/node_modules/"):], "/")
-	if len(parts) >= 2 && strings.HasPrefix(parts[0], "@") {
-		return parts[0] + "/" + parts[1]
+	var config struct {
+		Name any `json:"name"`
 	}
-	if len(parts) >= 2 {
-		return parts[0]
+	if json.Unmarshal(data, &config) != nil {
+		return ""
 	}
-	return ""
+	name, _ := config.Name.(string)
+	return name
 }

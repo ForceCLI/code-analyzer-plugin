@@ -51,7 +51,8 @@ func AnalyzeScope(program *ast.Program, options *LanguageOptions) (*scope.ScopeM
 // with lib, jsxPragma and jsxFragmentName taken from the program's compiler
 // options where they leave them unset, as parseForESLint of
 // @typescript-eslint/parser sets them for its scope analysis only. A null
-// lib counts as unset; a null jsxPragma or jsxFragmentName is kept.
+// lib counts as unset; a null jsxPragma or jsxFragmentName is kept. Without
+// jsxFactory, jsx set to react-jsx or react-jsxdev makes jsxPragma null.
 func scopeLanguageOptions(options *LanguageOptions, program *ProgramScope) *LanguageOptions {
 	if program == nil || !options.Parser.TypeScript {
 		return options
@@ -67,8 +68,12 @@ func scopeLanguageOptions(options *LanguageOptions, program *ProgramScope) *Lang
 		}
 		parserOptions["lib"] = lib
 	}
-	if _, ok := parserOptions["jsxPragma"]; !ok && program.JSXPragma != "" {
-		parserOptions["jsxPragma"] = program.JSXPragma
+	if _, ok := parserOptions["jsxPragma"]; !ok {
+		if program.JSXPragma != "" {
+			parserOptions["jsxPragma"] = program.JSXPragma
+		} else if program.AutomaticJSXRuntime {
+			parserOptions["jsxPragma"] = nil
+		}
 	}
 	if _, ok := parserOptions["jsxFragmentName"]; !ok && program.JSXFragmentName != "" {
 		parserOptions["jsxFragmentName"] = program.JSXFragmentName

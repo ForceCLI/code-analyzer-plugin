@@ -44,9 +44,9 @@ func quotedMessageRules(t *testing.T) map[string]bool {
 }
 
 // TestRunRules_matches_code_analyzer_on_the_apex_java_rules_workspace
-// compares a run of all 84 Apex rules on testdata/apexJavaRulesWorkspace
+// compares a run of all 85 Apex rules on testdata/apexJavaRulesWorkspace
 // with what sf reported (testdata/sf_run_apexJavaRulesWorkspace.json,
-// captured with code-analyzer 5.16.0 by sf code-analyzer run -w
+// captured with code-analyzer 5.17.0 by sf code-analyzer run -w
 // apexJavaRulesWorkspace -r pmd:Apex). The workspace has files that
 // trigger each Java rule of Apex and its edge cases, in one folder per
 // category. The port differs from sf where upstream has a bug

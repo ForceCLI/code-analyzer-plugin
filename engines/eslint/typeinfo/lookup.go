@@ -10,12 +10,13 @@ import (
 )
 
 // ProjectLookup finds the project of a TypeScript file as typescript-eslint
-// 8.68.0's project service does: it opens the file in TypeScript 5.9.3's
+// 8.74.0's project service does: it opens the file in TypeScript 5.9.3's
 // ProjectService (openClientFile with tsconfigRootDir as the project root
 // path) and lints it with the program of the file's default configured
 // project (ProjectService.tryFindDefaultConfiguredProjectForOpenScriptInfo).
 // A file without one is not parsed; code analyzer does not set
-// allowDefaultProject.
+// allowDefaultProject. typescript-estree 8.74.0's retry by the path of a
+// symlinked folder that a loaded project knows the file by is not ported.
 //
 // The search, for a file opened while no project is loaded:
 //

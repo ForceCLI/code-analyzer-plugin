@@ -4,6 +4,9 @@ import (
 	"slices"
 	"strings"
 
+	"golang.org/x/text/collate"
+	"golang.org/x/text/language"
+
 	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/linter"
 	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/linter/jsvalue"
 	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/rules/astutils"
@@ -118,6 +121,11 @@ func switchExhaustivenessCheck(ctx *linter.RuleContext) linter.Listeners {
 		if metadata.defaultCase == nil {
 			metadata.defaultCase = getCommentDefaultCase(node)
 		}
+		// Upstream sorts with localeCompare, which collate approximates.
+		collator := collate.New(language.English)
+		slices.SortStableFunc(metadata.missingLiteralBranchTypes, func(a, b *tsapi.Type) int {
+			return collator.CompareString(typeToString(a), typeToString(b))
+		})
 		return metadata
 	}
 	// fixSwitch adds cases for the missing branch types; a nil type

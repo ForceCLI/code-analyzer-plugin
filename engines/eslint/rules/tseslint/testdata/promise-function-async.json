@@ -809,7 +809,7 @@
   },
   {
    "valid": false,
-   "code": "\nclass Test {\n  public nonAsyncPromiseMethodA(p: Promise<void>) {\n    return p;\n  }\n\n  public static nonAsyncPromiseMethodB() {\n    return new Promise<void>();\n  }\n}\n      ",
+   "code": "\nclass Test {\n  public nonAsyncPromiseMethodA(p: Promise<void>) {\n    return p;\n  }\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -840,19 +840,38 @@
       "text": "async "
      },
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Test {\n  public static nonAsyncPromiseMethodB() {\n    return new Promise<void>();\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/promise-function-async",
      "fatal": false,
      "message": "Functions that return promises must be async.",
-     "line": 7,
+     "line": 3,
      "column": 3,
-     "endLine": 7,
+     "endLine": 3,
      "endColumn": 39,
      "fix": {
       "range": [
-       101,
-       101
+       30,
+       30
       ],
       "text": "async "
      },
@@ -862,7 +881,7 @@
   },
   {
    "valid": false,
-   "code": "\nconst nonAsyncPromiseFunctionExpression = function (p: Promise<void>) {\n  return p;\n};\n\nfunction nonAsyncPromiseFunctionDeclaration(p: Promise<void>) {\n  return p;\n}\n\nconst nonAsyncPromiseArrowFunction = (p: Promise<void>) => p;\n\nclass Test {\n  public nonAsyncPromiseMethod(p: Promise<void>) {\n    return p;\n  }\n}\n      ",
+   "code": "\nconst nonAsyncPromiseFunctionExpression = function (p: Promise<void>) {\n  return p;\n};\n\nconst nonAsyncPromiseArrowFunction = (p: Promise<void>) => p;\n      ",
    "options": [
     {
      "checkArrowFunctions": false
@@ -897,36 +916,42 @@
       "text": "async "
      },
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction nonAsyncPromiseFunctionDeclaration(p: Promise<void>) {\n  return p;\n}\n\nconst nonAsyncPromiseArrowFunction = (p: Promise<void>) => p;\n      ",
+   "options": [
+    {
+     "checkArrowFunctions": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/promise-function-async",
      "fatal": false,
      "message": "Functions that return promises must be async.",
-     "line": 6,
+     "line": 2,
      "column": 1,
-     "endLine": 6,
+     "endLine": 2,
      "endColumn": 44,
      "fix": {
       "range": [
-       89,
-       89
-      ],
-      "text": "async "
-     },
-     "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/promise-function-async",
-     "fatal": false,
-     "message": "Functions that return promises must be async.",
-     "line": 13,
-     "column": 3,
-     "endLine": 13,
-     "endColumn": 31,
-     "fix": {
-      "range": [
-       253,
-       253
+       1,
+       1
       ],
       "text": "async "
      },
@@ -936,7 +961,47 @@
   },
   {
    "valid": false,
-   "code": "\nconst nonAsyncPromiseFunctionExpression = function (p: Promise<void>) {\n  return p;\n};\n\nfunction nonAsyncPromiseFunctionDeclaration(p: Promise<void>) {\n  return p;\n}\n\nconst nonAsyncPromiseArrowFunction = (p: Promise<void>) => p;\n\nclass Test {\n  public nonAsyncPromiseMethod(p: Promise<void>) {\n    return p;\n  }\n}\n      ",
+   "code": "\nconst nonAsyncPromiseArrowFunction = (p: Promise<void>) => p;\n\nclass Test {\n  public nonAsyncPromiseMethod(p: Promise<void>) {\n    return p;\n  }\n}\n      ",
+   "options": [
+    {
+     "checkArrowFunctions": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/promise-function-async",
+     "fatal": false,
+     "message": "Functions that return promises must be async.",
+     "line": 5,
+     "column": 3,
+     "endLine": 5,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       86,
+       86
+      ],
+      "text": "async "
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst nonAsyncPromiseFunctionExpression = function (p: Promise<void>) {\n  return p;\n};\n\nfunction nonAsyncPromiseFunctionDeclaration(p: Promise<void>) {\n  return p;\n}\n      ",
    "options": [
     {
      "checkFunctionDeclarations": false
@@ -971,36 +1036,42 @@
       "text": "async "
      },
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction nonAsyncPromiseFunctionDeclaration(p: Promise<void>) {\n  return p;\n}\n\nconst nonAsyncPromiseArrowFunction = (p: Promise<void>) => p;\n      ",
+   "options": [
+    {
+     "checkFunctionDeclarations": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/promise-function-async",
      "fatal": false,
      "message": "Functions that return promises must be async.",
-     "line": 10,
+     "line": 6,
      "column": 57,
-     "endLine": 10,
+     "endLine": 6,
      "endColumn": 59,
      "fix": {
       "range": [
-       205,
-       205
-      ],
-      "text": "async "
-     },
-     "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/promise-function-async",
-     "fatal": false,
-     "message": "Functions that return promises must be async.",
-     "line": 13,
-     "column": 3,
-     "endLine": 13,
-     "endColumn": 31,
-     "fix": {
-      "range": [
-       253,
-       253
+       117,
+       117
       ],
       "text": "async "
      },
@@ -1010,7 +1081,47 @@
   },
   {
    "valid": false,
-   "code": "\nconst nonAsyncPromiseFunctionExpression = function (p: Promise<void>) {\n  return p;\n};\n\nfunction nonAsyncPromiseFunctionDeclaration(p: Promise<void>) {\n  return p;\n}\n\nconst nonAsyncPromiseArrowFunction = (p: Promise<void>) => p;\n\nclass Test {\n  public nonAsyncPromiseMethod(p: Promise<void>) {\n    return p;\n  }\n}\n      ",
+   "code": "\nfunction nonAsyncPromiseFunctionDeclaration(p: Promise<void>) {\n  return p;\n}\n\nclass Test {\n  public nonAsyncPromiseMethod(p: Promise<void>) {\n    return p;\n  }\n}\n      ",
+   "options": [
+    {
+     "checkFunctionDeclarations": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/promise-function-async",
+     "fatal": false,
+     "message": "Functions that return promises must be async.",
+     "line": 7,
+     "column": 3,
+     "endLine": 7,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       102,
+       102
+      ],
+      "text": "async "
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst nonAsyncPromiseFunctionExpression = function (p: Promise<void>) {\n  return p;\n};\n\nfunction nonAsyncPromiseFunctionDeclaration(p: Promise<void>) {\n  return p;\n}\n      ",
    "options": [
     {
      "checkFunctionExpressions": false
@@ -1045,36 +1156,42 @@
       "text": "async "
      },
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst nonAsyncPromiseFunctionExpression = function (p: Promise<void>) {\n  return p;\n};\n\nconst nonAsyncPromiseArrowFunction = (p: Promise<void>) => p;\n      ",
+   "options": [
+    {
+     "checkFunctionExpressions": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/promise-function-async",
      "fatal": false,
      "message": "Functions that return promises must be async.",
-     "line": 10,
+     "line": 6,
      "column": 57,
-     "endLine": 10,
+     "endLine": 6,
      "endColumn": 59,
      "fix": {
       "range": [
-       205,
-       205
-      ],
-      "text": "async "
-     },
-     "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/promise-function-async",
-     "fatal": false,
-     "message": "Functions that return promises must be async.",
-     "line": 13,
-     "column": 3,
-     "endLine": 13,
-     "endColumn": 31,
-     "fix": {
-      "range": [
-       253,
-       253
+       126,
+       126
       ],
       "text": "async "
      },
@@ -1084,7 +1201,47 @@
   },
   {
    "valid": false,
-   "code": "\nconst nonAsyncPromiseFunctionExpression = function (p: Promise<void>) {\n  return p;\n};\n\nfunction nonAsyncPromiseFunctionDeclaration(p: Promise<void>) {\n  return p;\n}\n\nconst nonAsyncPromiseArrowFunction = (p: Promise<void>) => p;\n\nclass Test {\n  public nonAsyncPromiseMethod(p: Promise<void>) {\n    return p;\n  }\n}\n      ",
+   "code": "\nconst nonAsyncPromiseFunctionExpression = function (p: Promise<void>) {\n  return p;\n};\n\nclass Test {\n  public nonAsyncPromiseMethod(p: Promise<void>) {\n    return p;\n  }\n}\n      ",
+   "options": [
+    {
+     "checkFunctionExpressions": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/promise-function-async",
+     "fatal": false,
+     "message": "Functions that return promises must be async.",
+     "line": 7,
+     "column": 3,
+     "endLine": 7,
+     "endColumn": 31,
+     "fix": {
+      "range": [
+       111,
+       111
+      ],
+      "text": "async "
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst nonAsyncPromiseFunctionExpression = function (p: Promise<void>) {\n  return p;\n};\n\nclass Test {\n  public nonAsyncPromiseMethod(p: Promise<void>) {\n    return p;\n  }\n}\n      ",
    "options": [
     {
      "checkMethodDeclarations": false
@@ -1119,36 +1276,82 @@
       "text": "async "
      },
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction nonAsyncPromiseFunctionDeclaration(p: Promise<void>) {\n  return p;\n}\n\nclass Test {\n  public nonAsyncPromiseMethod(p: Promise<void>) {\n    return p;\n  }\n}\n      ",
+   "options": [
+    {
+     "checkMethodDeclarations": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/promise-function-async",
      "fatal": false,
      "message": "Functions that return promises must be async.",
-     "line": 6,
+     "line": 2,
      "column": 1,
-     "endLine": 6,
+     "endLine": 2,
      "endColumn": 44,
      "fix": {
       "range": [
-       89,
-       89
+       1,
+       1
       ],
       "text": "async "
      },
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst nonAsyncPromiseArrowFunction = (p: Promise<void>) => p;\n\nclass Test {\n  public nonAsyncPromiseMethod(p: Promise<void>) {\n    return p;\n  }\n}\n      ",
+   "options": [
+    {
+     "checkMethodDeclarations": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/promise-function-async",
      "fatal": false,
      "message": "Functions that return promises must be async.",
-     "line": 10,
+     "line": 2,
      "column": 57,
-     "endLine": 10,
+     "endLine": 2,
      "endColumn": 59,
      "fix": {
       "range": [
-       205,
-       205
+       38,
+       38
       ],
       "text": "async "
      },
@@ -1278,7 +1481,7 @@
   },
   {
    "valid": false,
-   "code": "\nclass Test {\n  @decorator(async () => {})\n  static protected[(1)]() {\n    return Promise.resolve(1);\n  }\n  public'bar'() {\n    return Promise.resolve(2);\n  }\n  private['baz']() {\n    return Promise.resolve(3);\n  }\n}\n      ",
+   "code": "\nclass Test {\n  @decorator(async () => {})\n  static protected[(1)]() {\n    return Promise.resolve(1);\n  }\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1309,36 +1512,38 @@
       "text": " async "
      },
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Test {\n  public'bar'() {\n    return Promise.resolve(2);\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/promise-function-async",
      "fatal": false,
      "message": "Functions that return promises must be async.",
-     "line": 7,
+     "line": 3,
      "column": 3,
-     "endLine": 7,
+     "endLine": 3,
      "endColumn": 14,
      "fix": {
       "range": [
-       114,
-       114
-      ],
-      "text": " async "
-     },
-     "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/promise-function-async",
-     "fatal": false,
-     "message": "Functions that return promises must be async.",
-     "line": 10,
-     "column": 3,
-     "endLine": 10,
-     "endColumn": 17,
-     "fix": {
-      "range": [
-       168,
-       168
+       22,
+       22
       ],
       "text": " async "
      },
@@ -1348,7 +1553,43 @@
   },
   {
    "valid": false,
-   "code": "\nclass Foo {\n  catch() {\n    return Promise.resolve(1);\n  }\n\n  public default() {\n    return Promise.resolve(2);\n  }\n\n  @decorator\n  private case<T>() {\n    return Promise.resolve(3);\n  }\n}\n      ",
+   "code": "\nclass Test {\n  private['baz']() {\n    return Promise.resolve(3);\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/promise-function-async",
+     "fatal": false,
+     "message": "Functions that return promises must be async.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 17,
+     "fix": {
+      "range": [
+       23,
+       23
+      ],
+      "text": " async "
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  catch() {\n    return Promise.resolve(1);\n  }\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1379,36 +1620,74 @@
       "text": "async "
      },
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  public default() {\n    return Promise.resolve(2);\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/promise-function-async",
      "fatal": false,
      "message": "Functions that return promises must be async.",
-     "line": 7,
+     "line": 3,
      "column": 3,
-     "endLine": 7,
+     "endLine": 3,
      "endColumn": 17,
      "fix": {
       "range": [
-       70,
-       70
+       22,
+       22
       ],
       "text": "async "
      },
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  @decorator\n  private case<T>() {\n    return Promise.resolve(3);\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/promise-function-async",
      "fatal": false,
      "message": "Functions that return promises must be async.",
-     "line": 12,
+     "line": 4,
      "column": 3,
-     "endLine": 12,
+     "endLine": 4,
      "endColumn": 18,
      "fix": {
       "range": [
-       141,
-       141
+       36,
+       36
       ],
       "text": "async "
      },

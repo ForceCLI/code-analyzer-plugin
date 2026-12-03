@@ -544,6 +544,144 @@
    "messages": []
   },
   {
+   "valid": true,
+   "code": "\nnamespace Test {\n  enum Bar {\n    A = 1,\n  }\n}\nnamespace Test {\n  enum Bar {\n    B = 'B',\n  }\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nnamespace Test {\n  export enum Bar {}\n}\nnamespace Test {\n  export enum Bar {\n    B = 'B',\n  }\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nnamespace Test.Inner {\n  export enum Bar {\n    A = 1,\n  }\n}\nnamespace Test.Other {\n  export enum Bar {\n    B = 'B',\n  }\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare module 'first' {\n  export enum Bar {\n    A = 1,\n  }\n}\ndeclare module 'second' {\n  export enum Bar {\n    B = 'B',\n  }\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nnamespace Test {\n  export enum Bar {\n    A = 1,\n  }\n}\nfunction foo() {\n  enum Bar {\n    B = 'B',\n  }\n  return Bar;\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nnamespace Test {\n  export enum Bar {\n    A = 1,\n  }\n}\nnamespace Test {\n  export const baz = 2;\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\nexport enum Fruit {\n  Apple = 0,\n}\nexport enum Fruit {\n  Banana = 'banana',\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-mixed-enums",
+     "fatal": false,
+     "message": "Mixing number and string enums can be confusing.",
+     "line": 6,
+     "column": 12,
+     "endLine": 6,
+     "endColumn": 20,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
    "valid": false,
    "code": "\nenum Fruit {\n  Apple,\n  Banana = 'banana',\n}\n      ",
    "options": [],
@@ -1179,6 +1317,186 @@
      "column": 11,
      "endLine": 12,
      "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nnamespace Test.Inner {\n  export enum Bar {\n    A = 1,\n  }\n}\nnamespace Test.Inner {\n  export enum Bar {\n    B = 'B',\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-mixed-enums",
+     "fatal": false,
+     "message": "Mixing number and string enums can be confusing.",
+     "line": 9,
+     "column": 9,
+     "endLine": 9,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nmodule Test {\n  export enum Bar {\n    A = 1,\n  }\n}\nnamespace Test {\n  export enum Bar {\n    B = 'B',\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-mixed-enums",
+     "fatal": false,
+     "message": "Mixing number and string enums can be confusing.",
+     "line": 9,
+     "column": 9,
+     "endLine": 9,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nnamespace Test {\n  export enum Bar {\n    A = 1,\n  }\n}\nnamespace Other {\n  export enum Bar {\n    B = 2,\n  }\n}\nnamespace Test {\n  export enum Bar {\n    C = 'C',\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-mixed-enums",
+     "fatal": false,
+     "message": "Mixing number and string enums can be confusing.",
+     "line": 14,
+     "column": 9,
+     "endLine": 14,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare module 'other-module' {\n  export enum Bar {\n    A = 1,\n  }\n}\ndeclare module 'other-module' {\n  export enum Bar {\n    B = 'B',\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-mixed-enums",
+     "fatal": false,
+     "message": "Mixing number and string enums can be confusing.",
+     "line": 9,
+     "column": 9,
+     "endLine": 9,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nexport {};\ndeclare global {\n  export enum Bar {\n    A = 1,\n  }\n}\ndeclare global {\n  export enum Bar {\n    B = 'B',\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-mixed-enums",
+     "fatal": false,
+     "message": "Mixing number and string enums can be confusing.",
+     "line": 10,
+     "column": 9,
+     "endLine": 10,
+     "endColumn": 12,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nenum Bar {\n  A = 1,\n}\nnamespace Bar {\n  export const baz = 'baz';\n}\nenum Bar {\n  B = 'B',\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-mixed-enums",
+     "fatal": false,
+     "message": "Mixing number and string enums can be confusing.",
+     "line": 9,
+     "column": 7,
+     "endLine": 9,
+     "endColumn": 10,
      "fix": null,
      "suggestions": []
     }

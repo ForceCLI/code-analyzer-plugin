@@ -41,19 +41,60 @@ func isPromiseAggregatorMethod(ctx *linter.RuleContext, services *typeinfo.Servi
 	return tu.IsPromiseConstructorLike(services.Program, services.Checker(), tu.GetConstrainedTypeAtLocation(services, callee.Object))
 }
 
+type awaitThenableOptions struct {
+	AllowMixedPromiseArrays bool `json:"allowMixedPromiseArrays"`
+}
+
 // awaitThenable ports await-thenable.
 func awaitThenable(ctx *linter.RuleContext) linter.Listeners {
+	var options awaitThenableOptions
+	if err := ctx.DecodeOption(0, &options); err != nil {
+		panic(linter.TypeError(err.Error()))
+	}
 	services := tu.GetParserServices(ctx)
 	sc := ctx.SourceCode
 	checker := services.Checker()
+	awaitKeyword := func(node ast.Node, what string) *linter.Token {
+		token := sc.GetFirstToken(node, linter.Filter(isAwaitKeyword))
+		if token == nil {
+			panic(linter.TypeError("Expected to find a await for the " + what + "."))
+		}
+		return token
+	}
 	removeToken := func(node ast.Node, what string) func(*linter.RuleFixer) []linter.Fix {
 		return func(f *linter.RuleFixer) []linter.Fix {
-			token := sc.GetFirstToken(node, linter.Filter(isAwaitKeyword))
-			if token == nil {
-				panic(linter.TypeError("Expected to find a await for the " + what + "."))
-			}
-			return linter.Fixes(f.Remove(token))
+			return linter.Fixes(f.RemoveRange(tsutil.GetAwaitTokenRemovalRange(sc, awaitKeyword(node, what))))
 		}
+	}
+	// removeAwait removes the await of an await expression, and wraps its
+	// operand in parentheses where the operand would otherwise start a
+	// block or declaration (async () => await {}).
+	removeAwait := func(node *ast.AwaitExpression) func(*linter.RuleFixer) []linter.Fix {
+		return func(f *linter.RuleFixer) []linter.Fix {
+			token := awaitKeyword(node, "await expression")
+			fixes := linter.Fixes(f.RemoveRange(tsutil.GetAwaitTokenRemovalRange(sc, token)))
+			firstOperandToken := sc.GetTokenAfter(token)
+			if firstOperandToken == nil {
+				panic(linter.TypeError("Expected to find a operand for the await expression."))
+			}
+			if tsutil.IsStartOfArrowFunctionBodyNeedingParentheses(node, firstOperandToken, sc) || tsutil.IsStartOfExpressionStatementNeedingParentheses(node, firstOperandToken) {
+				fixes = append(fixes, f.InsertTextBefore(node.Argument, "("), f.InsertTextAfter(node.Argument, ")"))
+			}
+			return fixes
+		}
+	}
+	// hasMaybeAwaitableValue reports whether an iterable of a union may
+	// hold a value that may be a promise.
+	hasMaybeAwaitableValue := func(node ast.Node) bool {
+		tsNode := services.ESTreeNodeToTSNode(node)
+		for _, part := range tu.UnionConstituents(tu.GetConstrainedTypeAtLocation(services, node)) {
+			for _, valueType := range valueTypesOfArrayLike(part, checker) {
+				if !isAlwaysNonAwaitableType(valueType, tsNode, checker) {
+					return true
+				}
+			}
+		}
+		return false
 	}
 	return linter.Listeners{
 		"AwaitExpression": func(n ast.Node) {
@@ -64,7 +105,7 @@ func awaitThenable(ctx *linter.RuleContext) linter.Listeners {
 				ctx.Report(linter.ReportDescriptor{
 					Node:      node,
 					MessageID: "await",
-					Suggest:   []linter.SuggestionDescriptor{{MessageID: "removeAwait", Fix: removeToken(node, "await expression")}},
+					Suggest:   []linter.SuggestionDescriptor{{MessageID: "removeAwait", Fix: removeAwait(node)}},
 				})
 			}
 		},
@@ -74,6 +115,9 @@ func awaitThenable(ctx *linter.RuleContext) linter.Listeners {
 				return
 			}
 			argument := node.Arguments[0]
+			if options.AllowMixedPromiseArrays && hasMaybeAwaitableValue(argument) {
+				return
+			}
 			if array, ok := argument.(*ast.ArrayExpression); ok {
 				for _, element := range array.Elements {
 					if element == nil {

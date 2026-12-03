@@ -24,7 +24,8 @@ type parityCase struct {
 }
 
 // parityExpectation is either the violations or the error class upstream
-// produces: ENOENT, ResultsFileNotValidJson or CouldNotParseExecutionResults.
+// produces: ResultsFileNotProduced, ResultsFileNotValidJson or
+// CouldNotParseExecutionResults.
 type parityExpectation struct {
 	Error      string
 	Violations []normalizedViolation
@@ -55,8 +56,8 @@ func readExpectation(t *testing.T, path string) parityExpectation {
 func errorClass(err error) string {
 	msg := err.Error()
 	switch {
-	case strings.HasPrefix(msg, "ENOENT"):
-		return "ENOENT"
+	case strings.HasPrefix(msg, "Unexpected error: The Flow Scanner did not produce a results file"):
+		return "ResultsFileNotProduced"
 	case strings.HasPrefix(msg, "Unexpected error: Results file contents are not a valid JSON"):
 		return "ResultsFileNotValidJson"
 	case strings.HasPrefix(msg, "Unexpected error: Could not parse results from"):
@@ -92,7 +93,7 @@ func runParityCases(t *testing.T, casesFile string) {
 			}
 			e := NewEngine(fixedClock())
 			res, err := e.runFlowScanner(context.Background(), abs(c.Workspace), abs(c.Targets),
-				filepath.Join(t.TempDir(), "flow.log"), t.TempDir(), rules)
+				filepath.Join(t.TempDir(), "flow.log"), rules)
 			variants := []string{filepath.Join(dir, c.Name+".json")}
 			alts, _ := filepath.Glob(filepath.Join(dir, c.Name+".alt*.json"))
 			variants = append(variants, alts...)

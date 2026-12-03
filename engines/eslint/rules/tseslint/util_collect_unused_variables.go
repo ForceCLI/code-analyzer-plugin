@@ -250,11 +250,11 @@ func isMergeableExported(variable *scope.Variable) bool {
 		switch def.Node.Type() {
 		case "ClassDeclaration", "FunctionDeclaration", "TSInterfaceDeclaration", "TSModuleDeclaration", "TSTypeAliasDeclaration":
 			if parentType(def.Node) == "ExportNamedDeclaration" {
-				return true
+				return !isMergedTypeDeclaration(variable, def.Node)
 			}
 		}
 		if parentType(def.Node) == "ExportDefaultDeclaration" {
-			return true
+			return !isMergedTypeDeclaration(variable, def.Node)
 		}
 	}
 	return false
@@ -268,8 +268,40 @@ func isExported(variable *scope.Variable) bool {
 		} else if def.Type == scope.DefParameter {
 			continue
 		}
-		if strings.HasPrefix(parentType(node), "Export") {
+		if !isMergedTypeDeclaration(variable, node) && strings.HasPrefix(parentType(node), "Export") {
 			return true
+		}
+	}
+	return false
+}
+
+// isMergedTypeValueVariable reports whether a variable has both a type
+// declaration and a value declaration (type T = ...; const T = ...).
+func isMergedTypeValueVariable(variable *scope.Variable) bool {
+	return variable.IsTypeVariable() && variable.IsValueVariable()
+}
+
+// isMergedTypeDeclaration reports whether an exported type alias or
+// interface shares its name with a value, so that exporting the type does
+// not export the value.
+func isMergedTypeDeclaration(variable *scope.Variable, node ast.Node) bool {
+	switch node.Type() {
+	case "TSTypeAliasDeclaration", "TSInterfaceDeclaration":
+		return isMergedTypeValueVariable(variable)
+	}
+	return false
+}
+
+// isTypeOnlyReference reports whether a reference uses the variable only
+// as a type: in a type query or type predicate, or a type reference to a
+// variable that also has a value declaration.
+func isTypeOnlyReference(variable *scope.Variable, ref *scope.Reference) bool {
+	if referenceContainsTypeQuery(ref.Identifier) || referenceContainsTypePredicate(ref.Identifier) {
+		return true
+	}
+	for _, def := range variable.Defs {
+		if def.Type == scope.DefVariable {
+			return !ref.IsValueReference
 		}
 	}
 	return false
@@ -461,7 +493,7 @@ func isUsedVariable(variable *scope.Variable) bool {
 		rhsNode = getRhsNode(ref, rhsNode)
 		if ref.IsRead() &&
 			!forItself &&
-			!(!isImportedAsType && (referenceContainsTypeQuery(ref.Identifier) || referenceContainsTypePredicate(ref.Identifier))) &&
+			!(!isImportedAsType && isTypeOnlyReference(variable, ref)) &&
 			!(len(functionNodes) > 0 && isSelfReference(ref, functionNodes)) &&
 			!(len(typeDeclNodes) > 0 && insideOneOf(ref, typeDeclNodes)) &&
 			!(len(moduleDeclNodes) > 0 && isSelfReference(ref, moduleDeclNodes)) &&

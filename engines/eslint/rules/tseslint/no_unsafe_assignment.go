@@ -228,12 +228,8 @@ func noUnsafeAssignment(ctx *linter.RuleContext) linter.Listeners {
 		},
 		// The properties of object patterns are checked with their
 		// assignments.
-		":not(ObjectPattern) > Property": func(n ast.Node) {
+		"ObjectExpression > Property": func(n ast.Node) {
 			node := n.(*ast.Property)
-			switch node.Value.Type() {
-			case "AssignmentPattern", "TSEmptyBodyFunctionExpression":
-				return
-			}
 			checkAssignment(node.Key, node.Value, node, comparisonContextual)
 		},
 		"ArrayExpression > SpreadElement": func(n ast.Node) {

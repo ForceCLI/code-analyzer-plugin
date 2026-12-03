@@ -22,7 +22,7 @@ import (
 const EngineName = "eslint"
 
 // EngineVersion is the version of the upstream engine this package ports.
-const EngineVersion = "0.47.0"
+const EngineVersion = "0.48.0"
 
 // TagFixable is the tag of rules whose violations ESLint can fix.
 const TagFixable = "Fixable"

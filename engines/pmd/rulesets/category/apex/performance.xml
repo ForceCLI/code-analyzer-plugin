@@ -14,7 +14,7 @@ Rules that flag suboptimal code.
           since="6.36.0"
           message="Avoid debug statements since they impact on performance"
           class="net.sourceforge.pmd.lang.rule.xpath.XPathRule"
-          externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_performance.html#avoiddebugstatements">
+          externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_apex_performance.html#avoiddebugstatements">
         <description>
 Debug statements contribute to longer transactions and consume Apex CPU time even when debug logs are not being captured.
 
@@ -58,7 +58,7 @@ public class Foo {
           since="7.4.0"
           message="Avoid {0} queries without a where or limit statement"
           class="net.sourceforge.pmd.lang.apex.rule.performance.AvoidNonRestrictiveQueriesRule"
-          externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_performance.html#avoidnonrestrictivequeries">
+          externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_apex_performance.html#avoidnonrestrictivequeries">
         <description>
             When working with very large amounts of data, unfiltered SOQL or SOSL queries can quickly cause
             [governor limit](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_gov_limits.htm)
@@ -84,7 +84,7 @@ public class Something {
           since="6.40.0"
           message="DescribeSObjectResult could be being loaded eagerly with all child relationships."
           class="net.sourceforge.pmd.lang.rule.xpath.XPathRule"
-          externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_performance.html#eagerlyloadeddescribesobjectresult">
+          externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_apex_performance.html#eagerlyloadeddescribesobjectresult">
         <description>
 This rule finds `DescribeSObjectResult`s which could have been loaded eagerly via `SObjectType.getDescribe()`.
 
@@ -123,13 +123,13 @@ Properties:
         or lower-case(@MethodName) = "describesobjects"
     ]
     [not(VariableExpression/ReferenceExpression
-            [lower-case(@Image) = ("sobjectdescribeoptions", "fielddescribeoptions")]
+            [lower-case(@Name) = ("sobjectdescribeoptions", "schema.sobjectdescribeoptions", "fielddescribeoptions", "schema.fielddescribeoptions")]
          )
     ]
 |
 //ReferenceExpression
     [$noDefault = true()]
-    [lower-case(@Image) = "sobjectdescribeoptions"]
+    [lower-case(@Name) = ("sobjectdescribeoptions", "schema.sobjectdescribeoptions")]
     [parent::VariableExpression[lower-case(@Image) = "default"]]
 ]]>
                 </value>
@@ -153,7 +153,7 @@ public class Foo {
           since="7.0.0"
           message="Avoid operations in loops that may impact performances"
           class="net.sourceforge.pmd.lang.apex.rule.performance.OperationWithHighCostInLoopRule"
-          externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_performance.html#operationwithhighcostinloop">
+          externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_apex_performance.html#operationwithhighcostinloop">
         <description>
 This rule finds method calls inside loops that are known to be likely a performance issue. These methods should be
 called only once before the loop.
@@ -221,7 +221,7 @@ public class DescribeSObjectsExample {
           since="6.29.0"
           message="Avoid operations in loops that may hit governor limits"
           class="net.sourceforge.pmd.lang.apex.rule.performance.OperationWithLimitsInLoopRule"
-          externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_performance.html#operationwithlimitsinloop">
+          externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_apex_performance.html#operationwithlimitsinloop">
         <description>
             Database class methods, DML operations, SOQL queries, SOSL queries, Approval class methods, Email sending, async scheduling or queueing within loops can cause governor limit exceptions. Instead, try to batch up the data into a list and invoke the operation once on that list of data outside the loop.
         </description>

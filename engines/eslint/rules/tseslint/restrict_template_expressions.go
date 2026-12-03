@@ -76,7 +76,9 @@ func restrictTemplateExpressions(ctx *linter.RuleContext) linter.Listeners {
 		if tu.IsTypeFlagSet(t, tsapi.TypeFlagsStringLike) {
 			return true
 		}
-		if tu.MatchesTypeOrBaseType(checker, func(sub *tsapi.Type) bool { return tu.TypeMatchesSomeSpecifier(program, sub, allow) }, t) {
+		if tu.MatchesTypeOrBaseType(checker, func(sub *tsapi.Type) bool {
+			return tu.TypeMatchesSomeSpecifier(program, services.Checker(), sub, allow)
+		}, t) {
 			return true
 		}
 		for _, test := range enabledOptionTesters {

@@ -598,6 +598,7 @@ func (n *Node) kindAttributes(s *attrSet) {
 		s.boolean("Long", lt == "LONG")
 		s.boolean("Decimal", lt == "DECIMAL")
 		s.boolean("Null", lt == "NULL")
+		s.boolean("MultilineString", l.Kind == summit.LiteralString && l.Multiline)
 		s.str("Name", n.literalName())
 	case "Method":
 		s.str("CanonicalName", n.canonicalName())
@@ -649,6 +650,7 @@ func (n *Node) kindAttributes(s *attrSet) {
 	case "Property":
 		s.str("Type", caseNormalizedTypeIfPrimitive(n.single.(*summit.PropertyDeclaration).Type.AsCodeString()))
 	case "ReferenceExpression":
+		s.str("Name", strings.Join(n.ReferenceNames(), "."))
 		s.enum("ReferenceType", n.referenceType)
 		s.boolean("SafeNav", n.safe)
 		sobject := false

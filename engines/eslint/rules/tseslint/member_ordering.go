@@ -327,13 +327,19 @@ func memberOrdering(ctx *linter.RuleContext) linter.Listeners {
 	}
 	checkAlphaSort := func(members []ast.Node, order string) bool {
 		previousName := ""
+		previousIndex := 0
 		sorted := true
-		for _, member := range members {
+		for index, member := range members {
 			name, ok := memberOrderName(member, sc)
 			if !ok || name == "" {
 				continue
 			}
 			if naturalOutOfOrder(name, previousName, order) {
+				// A field whose initializer reads an earlier field cannot
+				// move before it.
+				if isBlockedByEarlierMemberReferences(member, members[previousIndex:index], sc) {
+					continue
+				}
 				ctx.Report(linter.ReportDescriptor{
 					Node:      member,
 					MessageID: "incorrectOrder",
@@ -342,6 +348,7 @@ func memberOrdering(ctx *linter.RuleContext) linter.Listeners {
 				sorted = false
 			}
 			previousName = name
+			previousIndex = index
 		}
 		return sorted
 	}
@@ -448,4 +455,78 @@ func memberOrdering(ctx *linter.RuleContext) linter.Listeners {
 			validateMembersOrder(node.(*ast.TSTypeLiteral).Members, configFor("typeLiterals"), false)
 		},
 	}
+}
+
+// memberInitializer is the initializer of a field or accessor property.
+func memberInitializer(node ast.Node) ast.Node {
+	switch n := node.(type) {
+	case *ast.AccessorProperty:
+		return n.Value
+	case *ast.PropertyDefinition:
+		return n.Value
+	}
+	return nil
+}
+
+// isEvaluatedLater reports whether a node of an initializer is inside a
+// function or class of the initializer, which does not run when the
+// initializer does.
+func isEvaluatedLater(node, initializer ast.Node) bool {
+	for current := node; current != initializer.GetParent(); current = current.GetParent() {
+		if current == nil {
+			panic(linter.TypeError("Expected node to have a parent."))
+		}
+		switch current.(type) {
+		case *ast.ArrowFunctionExpression, *ast.ClassBody, *ast.FunctionExpression:
+			return true
+		}
+	}
+	return false
+}
+
+// collectImmediateThisPropertyNames is the names of the properties of this
+// that an initializer reads when it runs.
+func collectImmediateThisPropertyNames(initializer ast.Node) map[string]bool {
+	names := map[string]bool{}
+	tsutil.ForEachChildESTree(initializer, func(node ast.Node) bool {
+		member, ok := node.(*ast.MemberExpression)
+		if !ok {
+			return false
+		}
+		if _, isThis := member.Object.(*ast.ThisExpression); !isThis || isEvaluatedLater(node, initializer) {
+			return false
+		}
+		if member.Computed {
+			if name, ok := tsutil.GetStaticStringValue(member.Property); ok {
+				names[name] = true
+			}
+			return false
+		}
+		switch property := member.Property.(type) {
+		case *ast.Identifier:
+			names[property.Name] = true
+		case *ast.PrivateIdentifier:
+			names[property.Name] = true
+		}
+		return false
+	})
+	return names
+}
+
+// isBlockedByEarlierMemberReferences reports whether a member's initializer
+// reads one of the members between the previous named member and it that
+// has an initializer.
+func isBlockedByEarlierMemberReferences(member ast.Node, between []ast.Node, sc *linter.SourceCode) bool {
+	initializer := memberInitializer(member)
+	if initializer == nil {
+		return false
+	}
+	referencedNames := collectImmediateThisPropertyNames(initializer)
+	for _, other := range between {
+		otherName, ok := memberOrderName(other, sc)
+		if ok && memberInitializer(other) != nil && referencedNames[otherName] {
+			return true
+		}
+	}
+	return false
 }

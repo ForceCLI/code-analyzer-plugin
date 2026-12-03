@@ -1,13 +1,15 @@
 package pmd
 
 // Tests transcribed from test/pmd-engine.test.ts and
-// test/pmd-rule-mappings.test.ts of code-analyzer-pmd-engine 0.46.0, with
+// test/pmd-rule-mappings.test.ts of code-analyzer-pmd-engine 0.48.0, with
 // upstream's custom rulesets and jar files (testdata/custom rules). Tests
 // of rules that are not ported and of the Java command logs are adapted
 // or left out; each test says how.
 
 import (
 	"context"
+	"os"
+	"path/filepath"
 	"regexp"
 	"slices"
 	"strings"
@@ -362,19 +364,20 @@ func TestRunRules_with_relevant_files_containing_violations_returns_the_violatio
 	expectContainsViolation(t, got, sampleViolation("VfUnescapeEl", "Avoid unescaped user controlled content in EL",
 		"VfUnescapeEl.page", 5, 19, 5, 38))
 
-	// PMD cannot parse the empty Apex files.
+	// PMD cannot parse dummy.cls, which is not Apex. The empty
+	// dummy.trigger is anonymous Apex, which PMD 7.29.0 parses. The lists
+	// of expected tokens come from apexfmt's grammar and are not compared.
 	errorLogs := events.logEvents(engineapi.LogLevelError)
-	if len(errorLogs) != 2 {
+	if len(errorLogs) != 1 {
 		t.Fatalf("error logs: %v", errorLogs)
 	}
-	for i, file := range []string{"dummy.cls", "dummy.trigger"} {
-		path := testDataPath("samplePmdWorkspace", file)
-		want := "PMD issued a processing error for file '" + path + "':\n" +
-			"    ParseException: Parse exception: com.google.summit.SummitAST$ParseException: Failed to parse " + path + ":\n" +
-			"    Syntax error at 1:0: mismatched input '<EOF>' expecting"
-		if !strings.HasPrefix(errorLogs[i].Message, want) {
-			t.Errorf("error log %d = %q\nwant prefix %q", i, errorLogs[i].Message, want)
-		}
+	path := testDataPath("samplePmdWorkspace", "dummy.cls")
+	wantError := "PMD issued a processing error for file '" + path + "':\n" +
+		"    ParseException: Parse exception: com.google.summit.SummitAST$ParseException: Failed to parse " + path + ":\n" +
+		"    Syntax error at 1:5: missing ';' at 'is'\n" +
+		"    Syntax error at 1:43: mismatched input '{' expecting {"
+	if !strings.HasPrefix(errorLogs[0].Message, wantError) {
+		t.Errorf("error log = %q\nwant prefix %q", errorLogs[0].Message, wantError)
 	}
 	if warnings := events.logEvents(engineapi.LogLevelWarn); len(warnings) != 0 {
 		t.Errorf("warnings = %v", warnings)
@@ -483,5 +486,39 @@ func TestRunRules_with_the_appexchange_rules_on_a_self_referencing_class_finishe
 	}
 	if got := run(t, engine, appExchange, newWorkspace(testDataPath("samplePmdWorkspaceFor_W-18808343"))); len(got) != 0 {
 		t.Errorf("got %s", formatViolations(got))
+	}
+}
+
+// PMD 7.29.0's FileCollector leaves out a file that is a symbolic link,
+// and keeps a file in a folder that is one, as sf 5.17.0 does.
+func TestRunRules_leaves_out_files_that_are_symbolic_links(t *testing.T) {
+	dir := t.TempDir()
+	real := filepath.Join(dir, "real")
+	ws := filepath.Join(dir, "ws")
+	for _, d := range []string{real, ws} {
+		if err := os.Mkdir(d, 0o755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	source := []byte("public class B {\n  void m() { try { } catch (Exception e) { } }\n}\n")
+	for _, f := range []string{filepath.Join(real, "B.cls"), filepath.Join(ws, "C.cls")} {
+		if err := os.WriteFile(f, source, 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := os.Symlink(filepath.Join(real, "B.cls"), filepath.Join(ws, "A.cls")); err != nil {
+		t.Skip(err)
+	}
+	if err := os.Symlink(real, filepath.Join(ws, "linkdir")); err != nil {
+		t.Skip(err)
+	}
+	got := run(t, NewEngine(DefaultConfig()), []string{"EmptyCatchBlock"}, newWorkspace(ws))
+	var files []string
+	for _, v := range got {
+		files = append(files, strings.TrimPrefix(v.CodeLocations[0].File, ws+string(os.PathSeparator)))
+	}
+	slices.Sort(files)
+	if !slices.Equal(files, []string{"C.cls", filepath.Join("linkdir", "B.cls")}) {
+		t.Errorf("violations in %v", files)
 	}
 }

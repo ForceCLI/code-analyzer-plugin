@@ -524,13 +524,15 @@ var systemFields = []struct {
 }
 
 // readXML parses a metadata file as ObjectFieldTypes' DocumentBuilder
-// does (namespace unaware); a document that is not well-formed is a
-// ContextedRuntimeException with the SAXParseException and the context.
+// does (namespace unaware, and since PMD 7.29.0 with XmlUtil's hardening,
+// which rejects a document type declaration); a document that is not
+// well-formed is a ContextedRuntimeException with the SAXParseException
+// and the context.
 func (r *typeResolver) readXML(path string, context [][2]string) *pmdxml.Node {
 	text, err := r.read(path)
 	if err == nil {
 		var doc *pmdxml.Node
-		if doc, err = pmdxml.ParseWithOptions(text, pmdxml.ParseOptions{NamespaceUnaware: true}); err == nil {
+		if doc, err = pmdxml.ParseWithOptions(text, pmdxml.ParseOptions{NamespaceUnaware: true, DisallowDoctype: true}); err == nil {
 			return doc
 		}
 		var parseErr *pmdxml.ParseError

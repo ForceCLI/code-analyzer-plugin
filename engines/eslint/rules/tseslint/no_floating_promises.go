@@ -80,7 +80,7 @@ func noFloatingPromises(ctx *linter.RuleContext) linter.Listeners {
 			t = checker.GetTypeAtLocation(node)
 		}
 		// Anything allowlisted has the highest priority.
-		if tu.TypeMatchesSomeSpecifier(services.Program, t, safePromises) {
+		if tu.TypeMatchesSomeSpecifier(services.Program, services.Checker(), t, safePromises) {
 			return false
 		}
 		parts := tu.UnionConstituents(checker.GetApparentType(t))
@@ -211,10 +211,10 @@ func noFloatingPromises(ctx *linter.RuleContext) linter.Listeners {
 			return false
 		}
 		t := services.GetTypeAtLocation(call.Callee)
-		if tu.ValueMatchesSomeSpecifier(services.Program, call.Callee, safeCalls, t) {
+		if tu.ValueMatchesSomeSpecifier(services.Program, services.Checker(), call.Callee, safeCalls, t) {
 			return true
 		}
-		return tu.TypeMatchesSomeSpecifier(services.Program, t, safeCalls)
+		return tu.TypeMatchesSomeSpecifier(services.Program, services.Checker(), t, safeCalls)
 	}
 
 	wrap := func(f *linter.RuleFixer, node, expression ast.Node, keyword string) []linter.Fix {

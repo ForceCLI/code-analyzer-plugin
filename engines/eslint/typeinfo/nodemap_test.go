@@ -28,8 +28,6 @@ type recordedNodeMaps struct {
 // The "tree" entries are differences of skyfire's tree from
 // typescript-estree's, not of the pairing.
 var pairingDifferences = map[string]string{
-	"tree ArrayPattern -> ArrayPattern":      "skyfire's range of the pattern of a rest element with a type annotation (...[a]: [unknown]) ends at the end of the annotation, typescript-estree's at the end of the pattern; the pattern is paired with its binding pattern",
-	"tree ObjectPattern -> ObjectPattern":    "skyfire's range of the pattern of a rest element with a type annotation (...{ a }: [unknown]) ends at the end of the annotation, typescript-estree's at the end of the pattern; the pattern is paired with its binding pattern",
 	"tree ObjectPattern -> ObjectExpression": "an object literal on the left of a compound assignment ({} *= {}), which TypeScript rejects, is an ObjectExpression in skyfire's tree and an ObjectPattern in typescript-estree's",
 	"Identifier ImportKeyword -> <nil>":      "typescript-estree pairs the import of import.meta with the keyword token that getFirstToken creates; TypeScript 7's meta property holds the keyword as a kind and the Go API creates no token nodes; no rule asks for the type of the keyword",
 	"Identifier NewKeyword -> <nil>":         "typescript-estree pairs the new of new.target with the keyword token that getFirstToken creates; TypeScript 7's meta property holds the keyword as a kind and the Go API creates no token nodes; no rule asks for the type of the keyword",
@@ -148,12 +146,16 @@ func TestNodeMap_pairs_nodes_as_typescript_estree_does(t *testing.T) {
 						mismatches[class]++
 						if _, ok := examples[class]; !ok {
 							r := n.GetRange()
-							pr := n.GetParent().GetRange()
+							parent := n.GetParent()
+							if parent == nil {
+								parent = n
+							}
+							pr := parent.GetRange()
 							context := c.Code[offsets.toByte(pr[0]):offsets.toByte(pr[1])]
 							if len(context) > 120 {
 								context = context[:120]
 							}
-							examples[class] = fmt.Sprintf("%s %q in %s %q want %v got %v", c.Filename, c.Code[offsets.toByte(r[0]):offsets.toByte(r[1])], n.GetParent().Type(), context, want, got)
+							examples[class] = fmt.Sprintf("%s %q in %s %q want %v got %v", c.Filename, c.Code[offsets.toByte(r[0]):offsets.toByte(r[1])], parent.Type(), context, want, got)
 						}
 					}
 				}

@@ -67,7 +67,11 @@ func noDeprecated(ctx *linter.RuleContext) linter.Listeners {
 			return nil
 		}
 		targetSymbol := checker.GetAliasedSymbol(symbol)
-		for isAlias(symbol) {
+		// A circular alias (export { x } from './self') never reaches a
+		// symbol that is not an alias.
+		visited := map[*tsapi.Symbol]bool{}
+		for isAlias(symbol) && !visited[symbol] {
+			visited[symbol] = true
 			if reason := symbolDeprecation(symbol); reason != nil {
 				return reason
 			}
@@ -92,6 +96,18 @@ func noDeprecated(ctx *linter.RuleContext) linter.Listeners {
 			}
 		}
 		return nil
+	}
+
+	// getPropertyDeprecation is the deprecation of the property of the
+	// first constituent of a union type whose property is deprecated, and
+	// that constituent.
+	getPropertyDeprecation := func(t *tsapi.Type, propertyName string) (*string, *tsapi.Type) {
+		for _, constituent := range tu.UnionConstituents(t) {
+			if reason := symbolDeprecation(checker.GetPropertyOfType(constituent, propertyName)); reason != nil {
+				return reason, constituent
+			}
+		}
+		return nil, nil
 	}
 
 	getCallLikeDeprecation := func(node ast.Node) *string {
@@ -134,7 +150,8 @@ func noDeprecated(ctx *linter.RuleContext) linter.Listeners {
 			if contextualType == nil {
 				panic(errors.New("Non-null Assertion Failed: Expected JSX opening element name to have contextualType"))
 			}
-			return symbolDeprecation(checker.GetPropertyOfType(contextualType, deprecatedNodeName(node)))
+			reason, _ := getPropertyDeprecation(contextualType, deprecatedNodeName(node))
+			return reason
 		}
 		if _, ok := parent.(*ast.Property); ok && !isSuper {
 			property := checker.GetPropertyOfType(services.GetTypeAtLocation(parent.GetParent()), deprecatedNodeName(node))
@@ -147,7 +164,7 @@ func noDeprecated(ctx *linter.RuleContext) linter.Listeners {
 				func() *string { return searchForDeprecationInAliasesChain(propertySymbol, true) },
 				func() *string { return symbolDeprecation(property) },
 				func() *string { return symbolDeprecation(propertySymbol) },
-				func() *string { return symbolDeprecation(valueSymbol) },
+				func() *string { return searchForDeprecationInAliasesChain(valueSymbol, true) },
 			)
 		}
 		return searchForDeprecationInAliasesChain(services.GetSymbolAtLocation(node), true)
@@ -168,7 +185,7 @@ func noDeprecated(ctx *linter.RuleContext) linter.Listeners {
 			return
 		}
 		t := services.GetTypeAtLocation(node)
-		if tu.TypeMatchesSomeSpecifier(services.Program, t, allow) || tu.ValueMatchesSomeSpecifier(services.Program, node, allow, t) {
+		if tu.TypeMatchesSomeSpecifier(services.Program, services.Checker(), t, allow) || tu.ValueMatchesSomeSpecifier(services.Program, services.Checker(), node, allow, t) {
 			return
 		}
 		name := deprecatedNodeName(node)
@@ -200,14 +217,58 @@ func noDeprecated(ctx *linter.RuleContext) linter.Listeners {
 			// String() of TypeScript 5.9's PseudoBigInt object.
 			propertyName = "[object Object]"
 		}
-		reason := symbolDeprecation(checker.GetPropertyOfType(objectType, propertyName))
+		reason, constituent := getPropertyDeprecation(objectType, propertyName)
 		if reason == nil {
 			return
 		}
-		if tu.TypeMatchesSomeSpecifier(services.Program, objectType, allow) {
+		if tu.TypeMatchesSomeSpecifier(services.Program, services.Checker(), constituent, allow) {
 			return
 		}
 		report(node.Property, propertyName, *reason)
+	}
+	// getObjectLiteralPropertyName is the name a key of an object literal
+	// refers to, or false when it is not known statically ({ [s]: 1 }).
+	getObjectLiteralPropertyName := func(node *ast.Property) (string, bool) {
+		if !node.Computed {
+			switch key := node.Key.(type) {
+			case *ast.Identifier:
+				return key.Name, true
+			case *ast.Literal:
+				if key.Bigint != "" {
+					return key.Bigint, true
+				}
+				return jsvalue.ToString(key.Value), true
+			}
+			return "", false
+		}
+		keyType := services.GetTypeAtLocation(node.Key)
+		if keyType.Flags()&(tsapi.TypeFlagsStringLiteral|tsapi.TypeFlagsNumberLiteral) == 0 {
+			return "", false
+		}
+		return jsvalue.ToString(tu.LiteralValue(keyType)), true
+	}
+	// A key of an object literal refers to a property of the literal's
+	// contextual type rather than declaring a property of its own:
+	// const options: Options = { oldName: 1 };
+	checkObjectLiteralProperty := func(n ast.Node) {
+		node := n.(*ast.Property)
+		object, ok := node.GetParent().(*ast.ObjectExpression)
+		if !ok {
+			return
+		}
+		propertyName, ok := getObjectLiteralPropertyName(node)
+		if !ok {
+			return
+		}
+		contextualType := services.GetContextualType(object)
+		if contextualType == nil {
+			return
+		}
+		reason, constituent := getPropertyDeprecation(contextualType, propertyName)
+		if reason == nil || tu.TypeMatchesSomeSpecifier(services.Program, services.Checker(), constituent, allow) {
+			return
+		}
+		report(node.Key, propertyName, *reason)
 	}
 	return linter.Listeners{
 		"Identifier": func(n ast.Node) {
@@ -236,6 +297,7 @@ func noDeprecated(ctx *linter.RuleContext) linter.Listeners {
 		},
 		"MemberExpression":  checkMemberExpression,
 		"PrivateIdentifier": checkIdentifier,
+		"Property":          checkObjectLiteralProperty,
 		"Super":             checkIdentifier,
 	}
 }

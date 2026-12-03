@@ -13,7 +13,7 @@ import (
 )
 
 // TestRules_match_typescript_eslint_rule_tests runs the cases of
-// typescript-eslint 8.68.0's rule tests (packages/eslint-plugin/tests/rules,
+// typescript-eslint 8.74.0's rule tests (packages/eslint-plugin/tests/rules,
 // recorded in testdata by generate/extract-tseslint-rule-cases.js) with the
 // messages the installed plugin reports for them with code analyzer's
 // TypeScript parser options, and the cases of testdata/cases/extra-cases.js

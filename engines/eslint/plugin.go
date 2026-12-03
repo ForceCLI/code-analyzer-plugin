@@ -1,4 +1,4 @@
-// Package eslint ports the eslint engine 0.47.0 of code analyzer: its
+// Package eslint ports the eslint engine 0.48.0 of code analyzer: its
 // configuration, the base configurations that decide which rules apply to
 // which files, and the catalog of the rules those configurations name.
 // The rules do not run yet; see PORT_NOTES.md.

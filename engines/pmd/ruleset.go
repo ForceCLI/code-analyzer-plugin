@@ -9,7 +9,7 @@ import (
 )
 
 // rulesetFiles holds the ruleset files of the jars that the wrapper of
-// code-analyzer-pmd-engine 0.46.0 puts on the Java classpath: PMD 7.26.0's
+// code-analyzer-pmd-engine 0.48.0 puts on the Java classpath: PMD 7.29.0's
 // category rulesets and other rulesets, and the rulesets of sfca-pmd-rules
 // 1.0.0, copied from the jar files by generate/vendor-rulesets.sh. They are
 // the classpath resources that rulesets can name.

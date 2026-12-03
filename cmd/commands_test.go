@@ -914,7 +914,7 @@ func TestManifest(t *testing.T) {
 	if err := m.Validate(); err != nil {
 		t.Fatal(err)
 	}
-	if m.Name != "code-analyzer" || m.Version != "5.16.0" || m.Protocol != sfplugin.ProtocolVersion {
+	if m.Name != "code-analyzer" || m.Version != "5.17.0" || m.Protocol != sfplugin.ProtocolVersion {
 		t.Errorf("Name %q Version %q Protocol %d", m.Name, m.Version, m.Protocol)
 	}
 	wantTopics := []sfplugin.Topic{{ID: "code-analyzer", Summary: "Analyze your code to ensure it adheres to best practices."}}

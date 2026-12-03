@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Extracts the RuleTester cases of typescript-eslint's rule tests
-// (packages/eslint-plugin/tests/rules at tag v8.68.0, TypeScript sources
+// (packages/eslint-plugin/tests/rules at tag v8.74.0, TypeScript sources
 // transpiled with the installed typescript package) and records what the
-// installed @typescript-eslint/eslint-plugin 8.68.0 reports for each case
+// installed @typescript-eslint/eslint-plugin 8.74.0 reports for each case
 // in ESLint 9.39.5 with @typescript-eslint/parser and the parser options
 // of code analyzer's TypeScript configuration, as the expected values of
 // the Go rules' tests.
@@ -16,7 +16,9 @@
 // without projectService, overridden by those of the RuleTester and the
 // case, as @typescript-eslint/rule-tester merges them. The file name is
 // the case's or rule-tester's default (file.ts, or react.tsx when the
-// test's parser options enable JSX). Cases that set `project` keep it, and
+// test's parser options enable JSX). Cases that set `project` or
+// projectService are linted with that project (projectService: the
+// tsconfig.json nearest the file, in the copy of the fixtures folder), and
 // their tsconfig's emitDecoratorMetadata and experimentalDecorators are
 // recorded as parser options. Left out, and counted as skipped: cases with
 // another parser, cases marked skip, and runs of rules other than the
@@ -36,9 +38,10 @@
 // tests/fixtures, which the Go tests use too), with projectService or the
 // test's project, and recorded with the file name relative to that folder
 // and the parser options projectService or project. The tests of
-// no-unsafe-member-access and no-unsafe-return use RuleTester with a
-// `project` in place of createRuleTesterWithTypes; their cases are
-// recorded the same way, with that project. One no-floating-promises
+// consistent-type-exports, no-unsafe-member-access and no-unsafe-return
+// use RuleTester with projectService (a `project` before typescript-eslint
+// 8.74.0) in place of createRuleTesterWithTypes; their cases are recorded
+// the same way. One no-floating-promises
 // option names the fixture file by its path from the working directory, so
 // the recording is made from engines/eslint/rules with the output folder
 // tseslint/testdata.
@@ -101,11 +104,17 @@ describe.for = (items) => (name, fn) => items.forEach(item => fn(item));
 describe.each = (items) => (name, fn) => items.forEach(item => (Array.isArray(item) ? fn(...item) : fn(item)));
 describe.skip = () => {};
 describe.only = describe;
+// describe.skipIf skips the tests of the TypeScript 7 backend
+// (TYPESCRIPT_ESLINT_EXPERIMENTAL_BACKEND=tsgo), which is not set here.
+describe.skipIf = (condition) => (condition ? describe.skip : describe);
+describe.runIf = (condition) => (condition ? describe : describe.skip);
 const noop = () => {};
 noop.each = () => noop;
 noop.for = () => noop;
 noop.skip = noop;
 noop.only = noop;
+noop.skipIf = () => noop;
+noop.runIf = () => noop;
 globalThis.describe = describe;
 globalThis.it = noop;
 globalThis.test = noop;
@@ -135,7 +144,10 @@ Module._load = function (request, parent, isMain) {
 	}
 	if (fromTests && /(^|\/)RuleTester$/.test(request)) {
 		return {
-			createRuleTesterWithTypes: (parserOptions = {}) => new FakeRuleTester({languageOptions: {parserOptions}, withTypes: true}),
+			// Upstream's createRuleTesterWithTypes sets tsconfigRootDir to the
+			// fixtures folder, which a project is found in also for rules that
+			// do not require type information (consistent-type-imports).
+			createRuleTesterWithTypes: (parserOptions = {}) => new FakeRuleTester({languageOptions: {parserOptions: parserOptions.project ? {tsconfigRootDir: typedFixturesDir, ...parserOptions} : parserOptions}, withTypes: true}),
 			getFixturesRootDir: () => currentFixturesDir,
 		};
 	}
@@ -172,6 +184,20 @@ function deepMerge(a = {}, b = {}) {
 		out[k] = isObject(v) && isObject(out[k]) ? deepMerge(out[k], v) : v;
 	}
 	return out;
+}
+
+// nearestTsconfig is the tsconfig.json that a project service uses for a
+// file in a folder: the one in the folder or the nearest folder above it.
+function nearestTsconfig(folder) {
+	for (let dir = folder; ; dir = path.dirname(dir)) {
+		const file = path.join(dir, 'tsconfig.json');
+		if (fs.existsSync(file)) {
+			return file;
+		}
+		if (path.dirname(dir) === dir) {
+			throw new Error(`no tsconfig.json for ${folder}`);
+		}
+	}
 }
 
 // projectCompilerOptions reads the compiler options of the tsconfig that
@@ -322,16 +348,24 @@ for (const arg of ruleNames) {
 				}
 				const testParserOptions = deepMerge(run.config.languageOptions?.parserOptions, caseLanguageOptions.parserOptions);
 				let filename = item.filename ?? (testParserOptions.ecmaFeatures?.jsx ? 'react.tsx' : 'file.ts');
-				if (typedRule && (run.config.withTypes || testParserOptions.project)) {
+				if (typedRule && (run.config.withTypes || testParserOptions.project || testParserOptions.projectService)) {
 					const typed = typedCase(ruleName, run.config.languageOptions?.parserOptions, testParserOptions, filename);
 					cases.push(typed(item, valid, run, caseLanguageOptions));
 					continue;
 				}
 				const parserOptions = deepMerge(deepMerge(baseParserOptions, {ecmaVersion: 'latest', sourceType: 'module'}), testParserOptions);
 				const recordedParserOptions = {...parserOptions};
-				if (parserOptions.project) {
+				if (parserOptions.project || parserOptions.projectService) {
+					// The checkout's fixtures set stableTypeOrdering, which
+					// TypeScript 5.9 rejects; the copy does not.
+					if (parserOptions.tsconfigRootDir?.startsWith(fixturesDir)) {
+						parserOptions.tsconfigRootDir = typedFixturesDir + parserOptions.tsconfigRootDir.slice(fixturesDir.length);
+					}
 					filename = path.join(parserOptions.tsconfigRootDir || process.cwd(), filename);
-					const compilerOptions = projectCompilerOptions(parserOptions);
+					const compilerOptions = projectCompilerOptions({
+						...parserOptions,
+						project: parserOptions.project ?? nearestTsconfig(path.dirname(filename)),
+					});
 					recordedParserOptions.emitDecoratorMetadata = compilerOptions.emitDecoratorMetadata === true;
 					recordedParserOptions.experimentalDecorators = compilerOptions.experimentalDecorators === true;
 					delete recordedParserOptions.project;

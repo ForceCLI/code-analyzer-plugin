@@ -190,7 +190,7 @@ func expectSfListing(t *testing.T, file string, descriptions []engineapi.RuleDes
 // TestDescribeRules_matches_the_sf_rule_listing compares the rules with
 // testdata/sf_rules_eslint.json, the output of
 // "sf code-analyzer rules -r eslint -f sf_rules_eslint.json" of code
-// analyzer 5.16.0 run in an empty folder.
+// analyzer 5.17.0 run in an empty folder.
 func TestDescribeRules_matches_the_sf_rule_listing(t *testing.T) {
 	t.Chdir(t.TempDir())
 	expectSfListing(t, "sf_rules_eslint.json", describe(t, NewEngine(DefaultConfig()), nil))

@@ -149,9 +149,17 @@ func arrayType(ctx *linter.RuleContext) linter.Listeners {
 			}
 			typ := args.Params[0]
 			typeParens := arrayTypeNeedsParentheses(typ)
+			// A readonly array type as the element type of an array type or
+			// the object type of an indexed access type needs parentheses.
 			parentParens := false
-			if parent, ok := node.Parent.(*ast.TSArrayType); ok && readonlyPrefix != "" {
-				parentParens = !tsutil.IsParenthesized(parent.ElementType, sc)
+			if readonlyPrefix != "" {
+				switch parent := node.Parent.(type) {
+				case *ast.TSArrayType:
+					parentParens = true
+				case *ast.TSIndexedAccessType:
+					parentParens = parent.ObjectType == ast.Node(node)
+				}
+				parentParens = parentParens && !tsutil.IsParenthesized(node, sc)
 			}
 			start, end := "", ""
 			if parentParens {

@@ -1,4 +1,4 @@
-// Package js builds the tree PMD 7.26.0 builds for JavaScript files
+// Package js builds the tree PMD 7.29.0 builds for JavaScript files
 // (pmd-javascript, net.sourceforge.pmd.lang.ecmascript.ast): one node per
 // node of the tree of Mozilla Rhino 1.7.15.1, named by Rhino's short node
 // names (AstRoot, FunctionNode, Name, ...), with the XPath attributes of

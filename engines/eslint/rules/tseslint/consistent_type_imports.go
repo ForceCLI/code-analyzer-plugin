@@ -446,8 +446,17 @@ func consistentTypeImports(ctx *linter.RuleContext) linter.Listeners {
 						importNames = append(importNames, `"`+local.Name+`"`)
 					}
 				}
+				// The report covers the type specifiers when they are
+				// adjacent, and otherwise the declaration.
+				first := report.typeSpecifiers[0]
+				last := report.typeSpecifiers[len(report.typeSpecifiers)-1]
+				specifiers := report.node.Specifiers
+				loc := report.node.GetLoc()
+				if slices.Index(specifiers, last)-slices.Index(specifiers, first) == len(report.typeSpecifiers)-1 {
+					loc = ast.SourceLocation{Start: first.GetLoc().Start, End: last.GetLoc().End}
+				}
 				ctx.Report(linter.ReportDescriptor{
-					Node:      report.node,
+					Loc:       &linter.ReportLoc{Start: loc.Start, End: &loc.End},
 					MessageID: "someImportsAreOnlyTypes",
 					Data:      map[string]any{"typeImports": tsutil.FormatWordList(importNames)},
 					Fix: func(f *linter.RuleFixer) []linter.Fix {

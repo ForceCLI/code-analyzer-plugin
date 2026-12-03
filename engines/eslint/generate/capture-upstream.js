@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Runs describeRules of the upstream eslint engine 0.47.0 for many
+// Runs describeRules of the upstream eslint engine 0.48.0 for many
 // configurations and workspaces and writes the names of the rules it
 // describes to ../testdata/upstream_describe_cases.json, which
 // TestDescribeRules_matches_the_upstream_engine compares with this port.
@@ -7,7 +7,7 @@
 // Usage:
 //   node capture-upstream.js [node_modules folder] [output file]
 // The folder may also be given in ESLINT_ENGINE_NODE_MODULES; it is the
-// node_modules folder of @salesforce/plugin-code-analyzer 5.16.0.
+// node_modules folder of @salesforce/plugin-code-analyzer 5.17.0.
 //
 // To keep the file small, each case stores its rule names as a bit set
 // over the sorted list of every name any case describes: a hexadecimal

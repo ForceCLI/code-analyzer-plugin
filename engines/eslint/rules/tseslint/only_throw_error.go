@@ -79,7 +79,7 @@ func onlyThrowError(ctx *linter.RuleContext) linter.Listeners {
 			return
 		}
 		t := services.GetTypeAtLocation(node)
-		if tu.TypeMatchesSomeSpecifier(services.Program, t, allow) {
+		if tu.TypeMatchesSomeSpecifier(services.Program, services.Checker(), t, allow) {
 			return
 		}
 		if tu.HasTypeFlags(t, tsapi.TypeFlagsUndefined) {

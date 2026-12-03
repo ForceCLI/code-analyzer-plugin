@@ -122,7 +122,8 @@ var jsQuotedMessages = map[string]string{
 // a run of the 19 JavaScript rules with what sf reported for
 // testdata/jsWorkspace (testdata/sf_run_jsWorkspace.json, captured with
 // code-analyzer 5.16.0 by sf code-analyzer run -w . -r pmd:JavaScript in
-// that folder, and the processing errors of its log). The files in es5
+// that folder, and the processing errors of its log; 5.17.0 reports the
+// same). The files in es5
 // are parsed by Rhino without errors; the port differs from sf there only
 // as jsWorkspaceDifferences lists. The other files use syntax Rhino does
 // not parse.

@@ -1433,7 +1433,7 @@
   },
   {
    "valid": false,
-   "code": "\nasync function test() {\n  try {\n    return Promise.resolve(1);\n  } catch (e) {\n    return Promise.resolve(2);\n  } finally {\n    console.log('cleanup');\n  }\n}\n      ",
+   "code": "\nasync function test() {\n  try {\n    return Promise.resolve(1);\n  } catch (e) {\n    console.log('catch');\n  } finally {\n    console.log('cleanup');\n  }\n}\n      ",
    "options": [
     "error-handling-correctness-only"
    ],
@@ -1471,7 +1471,28 @@
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function test() {\n  try {\n    console.log('try');\n  } catch (e) {\n    return Promise.resolve(2);\n  } finally {\n    console.log('cleanup');\n  }\n}\n      ",
+   "options": [
+    "error-handling-correctness-only"
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/return-await",
      "fatal": false,
@@ -1486,8 +1507,8 @@
        "desc": "Add `await` before the expression. Use caution as this may impact control flow.",
        "fix": {
         "range": [
-         91,
-         91
+         84,
+         84
         ],
         "text": "await "
        }
@@ -1498,7 +1519,7 @@
   },
   {
    "valid": false,
-   "code": "\nasync function test() {\n  try {\n    return Promise.resolve(1);\n  } catch (e) {\n    return Promise.resolve(2);\n  } finally {\n    console.log('cleanup');\n  }\n}\n      ",
+   "code": "\nasync function test() {\n  try {\n    return Promise.resolve(1);\n  } catch (e) {\n    console.log('catch');\n  } finally {\n    console.log('cleanup');\n  }\n}\n      ",
    "options": [
     "always"
    ],
@@ -1536,7 +1557,28 @@
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function test() {\n  try {\n    console.log('try');\n  } catch (e) {\n    return Promise.resolve(2);\n  } finally {\n    console.log('cleanup');\n  }\n}\n      ",
+   "options": [
+    "always"
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/return-await",
      "fatal": false,
@@ -1551,8 +1593,8 @@
        "desc": "Add `await` before the expression. Use caution as this may impact control flow.",
        "fix": {
         "range": [
-         91,
-         91
+         84,
+         84
         ],
         "text": "await "
        }
@@ -1563,7 +1605,7 @@
   },
   {
    "valid": false,
-   "code": "\nasync function test() {\n  try {\n    return Promise.resolve(1);\n  } catch (e) {\n    return Promise.resolve(2);\n  } finally {\n    console.log('cleanup');\n  }\n}\n      ",
+   "code": "\nasync function test() {\n  try {\n    return Promise.resolve(1);\n  } catch (e) {\n    console.log('catch');\n  } finally {\n    console.log('cleanup');\n  }\n}\n      ",
    "options": [
     "in-try-catch"
    ],
@@ -1601,7 +1643,28 @@
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function test() {\n  try {\n    console.log('try');\n  } catch (e) {\n    return Promise.resolve(2);\n  } finally {\n    console.log('cleanup');\n  }\n}\n      ",
+   "options": [
+    "in-try-catch"
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/return-await",
      "fatal": false,
@@ -1616,8 +1679,8 @@
        "desc": "Add `await` before the expression. Use caution as this may impact control flow.",
        "fix": {
         "range": [
-         91,
-         91
+         84,
+         84
         ],
         "text": "await "
        }
@@ -1854,7 +1917,7 @@
   },
   {
    "valid": false,
-   "code": "\nasync function test() {\n  try {\n    return await Promise.resolve(1);\n  } catch (e) {\n    return await Promise.resolve(2);\n  } finally {\n    console.log('cleanup');\n  }\n}\n      ",
+   "code": "\nasync function test() {\n  try {\n    return await Promise.resolve(1);\n  } catch (e) {\n    console.log('catch');\n  } finally {\n    console.log('cleanup');\n  }\n}\n      ",
    "options": [
     "never"
    ],
@@ -1892,7 +1955,28 @@
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function test() {\n  try {\n    console.log('try');\n  } catch (e) {\n    return await Promise.resolve(2);\n  } finally {\n    console.log('cleanup');\n  }\n}\n      ",
+   "options": [
+    "never"
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/return-await",
      "fatal": false,
@@ -1907,8 +1991,8 @@
        "desc": "Remove `await` before the expression. Use caution as this may impact control flow.",
        "fix": {
         "range": [
-         97,
-         103
+         84,
+         90
         ],
         "text": ""
        }
@@ -2071,7 +2155,7 @@
   },
   {
    "valid": false,
-   "code": "\nasync function foo() {}\nasync function bar() {}\nasync function baz() {}\nasync function qux() {}\nasync function buzz() {\n  return (await foo()) ? bar() : baz();\n}\n      ",
+   "code": "\nasync function foo() {}\nasync function bar() {}\nasync function baz() {}\nasync function buzz() {\n  return (await foo()) ? bar() : await baz();\n}\n      ",
    "options": [
     "always"
    ],
@@ -2092,31 +2176,14 @@
      "ruleId": "@typescript-eslint/return-await",
      "fatal": false,
      "message": "Returning an awaited promise is required in this context.",
-     "line": 7,
+     "line": 6,
      "column": 26,
-     "endLine": 7,
+     "endLine": 6,
      "endColumn": 31,
      "fix": {
       "range": [
-       146,
-       146
-      ],
-      "text": "await "
-     },
-     "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/return-await",
-     "fatal": false,
-     "message": "Returning an awaited promise is required in this context.",
-     "line": 7,
-     "column": 34,
-     "endLine": 7,
-     "endColumn": 39,
-     "fix": {
-      "range": [
-       154,
-       154
+       122,
+       122
       ],
       "text": "await "
      },
@@ -2126,7 +2193,45 @@
   },
   {
    "valid": false,
-   "code": "\nasync function foo() {}\nasync function bar() {}\nasync function baz() {}\nasync function qux() {}\nasync function buzz() {\n  return (await foo())\n    ? (\n      bar ? bar() : baz()\n    ) : baz ? baz() : bar();\n}\n      ",
+   "code": "\nasync function foo() {}\nasync function bar() {}\nasync function baz() {}\nasync function buzz() {\n  return (await foo()) ? await bar() : baz();\n}\n      ",
+   "options": [
+    "always"
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/return-await",
+     "fatal": false,
+     "message": "Returning an awaited promise is required in this context.",
+     "line": 6,
+     "column": 40,
+     "endLine": 6,
+     "endColumn": 45,
+     "fix": {
+      "range": [
+       136,
+       136
+      ],
+      "text": "await "
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function foo() {}\nasync function bar() {}\nasync function baz() {}\nasync function qux() {}\nasync function buzz() {\n  return (await foo())\n    ? (\n      bar ? bar() : await baz()\n    ) : baz ? await baz() : await bar();\n}\n      ",
    "options": [
     "always"
    ],
@@ -2159,24 +2264,66 @@
       "text": "await "
      },
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function foo() {}\nasync function bar() {}\nasync function baz() {}\nasync function qux() {}\nasync function buzz() {\n  return (await foo())\n    ? (\n      bar ? await bar() : baz()\n    ) : baz ? await baz() : await bar();\n}\n      ",
+   "options": [
+    "always"
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/return-await",
      "fatal": false,
      "message": "Returning an awaited promise is required in this context.",
      "line": 9,
-     "column": 21,
+     "column": 27,
      "endLine": 9,
-     "endColumn": 26,
+     "endColumn": 32,
      "fix": {
       "range": [
-       172,
-       172
+       178,
+       178
       ],
       "text": "await "
      },
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function foo() {}\nasync function bar() {}\nasync function baz() {}\nasync function qux() {}\nasync function buzz() {\n  return (await foo())\n    ? (\n      bar ? await bar() : await baz()\n    ) : baz ? baz() : await bar();\n}\n      ",
+   "options": [
+    "always"
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/return-await",
      "fatal": false,
@@ -2187,25 +2334,8 @@
      "endColumn": 20,
      "fix": {
       "range": [
-       192,
-       192
-      ],
-      "text": "await "
-     },
-     "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/return-await",
-     "fatal": false,
-     "message": "Returning an awaited promise is required in this context.",
-     "line": 10,
-     "column": 23,
-     "endLine": 10,
-     "endColumn": 28,
-     "fix": {
-      "range": [
-       200,
-       200
+       204,
+       204
       ],
       "text": "await "
      },
@@ -2215,7 +2345,45 @@
   },
   {
    "valid": false,
-   "code": "\nasync function foo() {}\nasync function bar() {}\nasync function buzz() {\n  return (await foo()) ? await 1 : bar();\n}\n      ",
+   "code": "\nasync function foo() {}\nasync function bar() {}\nasync function baz() {}\nasync function qux() {}\nasync function buzz() {\n  return (await foo())\n    ? (\n      bar ? await bar() : await baz()\n    ) : baz ? await baz() : bar();\n}\n      ",
+   "options": [
+    "always"
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/return-await",
+     "fatal": false,
+     "message": "Returning an awaited promise is required in this context.",
+     "line": 10,
+     "column": 29,
+     "endLine": 10,
+     "endColumn": 34,
+     "fix": {
+      "range": [
+       218,
+       218
+      ],
+      "text": "await "
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function foo() {}\nasync function bar() {}\nasync function buzz() {\n  return (await foo()) ? await 1 : await bar();\n}\n      ",
    "options": [
     "always"
    ],
@@ -2248,19 +2416,40 @@
       "text": ""
      },
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function foo() {}\nasync function bar() {}\nasync function buzz() {\n  return (await foo()) ? 1 : bar();\n}\n      ",
+   "options": [
+    "always"
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/return-await",
      "fatal": false,
      "message": "Returning an awaited promise is required in this context.",
      "line": 5,
-     "column": 36,
+     "column": 30,
      "endLine": 5,
-     "endColumn": 41,
+     "endColumn": 35,
      "fix": {
       "range": [
-       108,
-       108
+       102,
+       102
       ],
       "text": "await "
      },
@@ -2270,7 +2459,7 @@
   },
   {
    "valid": false,
-   "code": "\nasync function foo() {}\nasync function bar() {}\nasync function baz() {}\nconst buzz = async () => ((await foo()) ? bar() : baz());\n      ",
+   "code": "\nasync function foo() {}\nasync function bar() {}\nasync function baz() {}\nconst buzz = async () => ((await foo()) ? bar() : await baz());\n      ",
    "options": [
     "always"
    ],
@@ -2303,19 +2492,40 @@
       "text": "await "
      },
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function foo() {}\nasync function bar() {}\nasync function baz() {}\nconst buzz = async () => ((await foo()) ? await bar() : baz());\n      ",
+   "options": [
+    "always"
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/return-await",
      "fatal": false,
      "message": "Returning an awaited promise is required in this context.",
      "line": 5,
-     "column": 51,
+     "column": 57,
      "endLine": 5,
-     "endColumn": 56,
+     "endColumn": 62,
      "fix": {
       "range": [
-       123,
-       123
+       129,
+       129
       ],
       "text": "await "
      },
@@ -2325,7 +2535,7 @@
   },
   {
    "valid": false,
-   "code": "\nasync function foo() {}\nasync function bar() {}\nconst buzz = async () => ((await foo()) ? await 1 : bar());\n      ",
+   "code": "\nasync function foo() {}\nasync function bar() {}\nconst buzz = async () => ((await foo()) ? await 1 : await bar());\n      ",
    "options": [
     "always"
    ],
@@ -2358,19 +2568,40 @@
       "text": ""
      },
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nasync function foo() {}\nasync function bar() {}\nconst buzz = async () => ((await foo()) ? 1 : bar());\n      ",
+   "options": [
+    "always"
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/return-await",
      "fatal": false,
      "message": "Returning an awaited promise is required in this context.",
      "line": 4,
-     "column": 53,
+     "column": 47,
      "endLine": 4,
-     "endColumn": 58,
+     "endColumn": 52,
      "fix": {
       "range": [
-       101,
-       101
+       95,
+       95
       ],
       "text": "await "
      },

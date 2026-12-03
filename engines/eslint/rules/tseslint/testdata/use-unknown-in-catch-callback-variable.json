@@ -1577,7 +1577,7 @@
   },
   {
    "valid": false,
-   "code": "\ndeclare const condition: boolean;\ndeclare const maybeNullishHandler: null | ((err: any) => void);\nPromise.resolve('foo').catch(\n  condition\n    ? ((err => {}, err => {}, maybeNullishHandler) ?? (err => {}))\n    : (condition && (err => {})) || (err => {}),\n);\n      ",
+   "code": "\ndeclare const condition: boolean;\ndeclare const maybeNullishHandler: null | ((err: any) => void);\nPromise.resolve('foo').catch(\n  condition\n    ? ((err => {}, err => {}, maybeNullishHandler) ?? (err => {}))\n    : (condition && ((err: unknown) => {})) || ((err: unknown) => {}),\n);\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1613,7 +1613,26 @@
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const condition: boolean;\ndeclare const maybeNullishHandler: null | ((err: any) => void);\nPromise.resolve('foo').catch(\n  condition\n    ? ((err => {}, err => {}, maybeNullishHandler) ?? ((err: unknown) => {}))\n    : (condition && (err => {})) || ((err: unknown) => {}),\n);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/use-unknown-in-catch-callback-variable",
      "fatal": false,
@@ -1628,30 +1647,49 @@
        "desc": "Add an explicit `: unknown` type annotation to the rejection callback variable.",
        "fix": {
         "range": [
-         229,
-         232
+         240,
+         243
         ],
         "text": "(err: unknown)"
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const condition: boolean;\ndeclare const maybeNullishHandler: null | ((err: any) => void);\nPromise.resolve('foo').catch(\n  condition\n    ? ((err => {}, err => {}, maybeNullishHandler) ?? ((err: unknown) => {}))\n    : (condition && ((err: unknown) => {})) || (err => {}),\n);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/use-unknown-in-catch-callback-variable",
      "fatal": false,
      "message": "Prefer the safe `: unknown` for a `catch` callback variable.",
      "line": 7,
-     "column": 38,
+     "column": 49,
      "endLine": 7,
-     "endColumn": 41,
+     "endColumn": 52,
      "fix": null,
      "suggestions": [
       {
        "desc": "Add an explicit `: unknown` type annotation to the rejection callback variable.",
        "fix": {
         "range": [
-         245,
-         248
+         267,
+         270
         ],
         "text": "(err: unknown)"
        }

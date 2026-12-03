@@ -793,7 +793,7 @@
   },
   {
    "valid": true,
-   "code": "\nclass A {\n  a = 5;\n  b = this.a;\n  accessor c = this.a;\n}\n    ",
+   "code": "\nclass A {\n  a = 5;\n  b = this.a;\n  accessor c = this.a;\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -839,7 +839,7 @@
   },
   {
    "valid": false,
-   "code": "\nconsole.log(this);\nz(x => console.log(x, this));\n      ",
+   "code": "\nconsole.log(this);\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -863,14 +863,32 @@
      "endColumn": 17,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nz(x => console.log(x, this));\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 3,
+     "line": 2,
      "column": 23,
-     "endLine": 3,
+     "endLine": 2,
      "endColumn": 27,
      "fix": null,
      "suggestions": []
@@ -879,7 +897,7 @@
   },
   {
    "valid": false,
-   "code": "\nconsole.log(this);\nz(x => console.log(x, this));\n      ",
+   "code": "\nconsole.log(this);\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -904,14 +922,33 @@
      "endColumn": 17,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nz(x => console.log(x, this));\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true,
+     "globalReturn": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 3,
+     "line": 2,
      "column": 23,
-     "endLine": 3,
+     "endLine": 2,
      "endColumn": 27,
      "fix": null,
      "suggestions": []
@@ -920,7 +957,7 @@
   },
   {
    "valid": false,
-   "code": "\n(function () {\n  console.log(this);\n  z(x => console.log(x, this));\n})();\n      ",
+   "code": "\n(function () {\n  console.log(this);\n})();\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -944,14 +981,32 @@
      "endColumn": 19,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n(function () {\n  z(x => console.log(x, this));\n})();\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 4,
+     "line": 3,
      "column": 25,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 29,
      "fix": null,
      "suggestions": []
@@ -960,7 +1015,7 @@
   },
   {
    "valid": false,
-   "code": "\nfunction foo() {\n  console.log(this);\n  z(x => console.log(x, this));\n}\n      ",
+   "code": "\nfunction foo() {\n  console.log(this);\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -984,14 +1039,32 @@
      "endColumn": 19,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo() {\n  z(x => console.log(x, this));\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 4,
+     "line": 3,
      "column": 25,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 29,
      "fix": null,
      "suggestions": []
@@ -1000,7 +1073,7 @@
   },
   {
    "valid": false,
-   "code": "\nfunction foo() {\n  console.log(this);\n  z(x => console.log(x, this));\n}\n      ",
+   "code": "\nfunction foo() {\n  console.log(this);\n}\n      ",
    "options": [
     {
      "capIsConstructor": false
@@ -1028,14 +1101,36 @@
      "endColumn": 19,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo() {\n  z(x => console.log(x, this));\n}\n      ",
+   "options": [
+    {
+     "capIsConstructor": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 4,
+     "line": 3,
      "column": 25,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 29,
      "fix": null,
      "suggestions": []
@@ -1044,7 +1139,7 @@
   },
   {
    "valid": false,
-   "code": "\nfunction Foo() {\n  console.log(this);\n  z(x => console.log(x, this));\n}\n      ",
+   "code": "\nfunction Foo() {\n  console.log(this);\n}\n      ",
    "options": [
     {
      "capIsConstructor": false
@@ -1072,14 +1167,36 @@
      "endColumn": 19,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction Foo() {\n  z(x => console.log(x, this));\n}\n      ",
+   "options": [
+    {
+     "capIsConstructor": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 4,
+     "line": 3,
      "column": 25,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 29,
      "fix": null,
      "suggestions": []
@@ -1088,7 +1205,7 @@
   },
   {
    "valid": false,
-   "code": "\nfunction foo() {\n  'use strict';\n  console.log(this);\n  z(x => console.log(x, this));\n}\n      ",
+   "code": "\nfunction foo() {\n  'use strict';\n  console.log(this);\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1112,14 +1229,32 @@
      "endColumn": 19,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo() {\n  'use strict';\n  z(x => console.log(x, this));\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 5,
+     "line": 4,
      "column": 25,
-     "endLine": 5,
+     "endLine": 4,
      "endColumn": 29,
      "fix": null,
      "suggestions": []
@@ -1128,7 +1263,7 @@
   },
   {
    "valid": false,
-   "code": "\nfunction Foo() {\n  'use strict';\n  console.log(this);\n  z(x => console.log(x, this));\n}\n      ",
+   "code": "\nfunction Foo() {\n  'use strict';\n  console.log(this);\n}\n      ",
    "options": [
     {
      "capIsConstructor": false
@@ -1156,14 +1291,36 @@
      "endColumn": 19,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction Foo() {\n  'use strict';\n  z(x => console.log(x, this));\n}\n      ",
+   "options": [
+    {
+     "capIsConstructor": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 5,
+     "line": 4,
      "column": 25,
-     "endLine": 5,
+     "endLine": 4,
      "endColumn": 29,
      "fix": null,
      "suggestions": []
@@ -1172,7 +1329,7 @@
   },
   {
    "valid": false,
-   "code": "\nreturn function () {\n  console.log(this);\n  z(x => console.log(x, this));\n};\n      ",
+   "code": "\nreturn function () {\n  console.log(this);\n};\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1197,14 +1354,33 @@
      "endColumn": 19,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nreturn function () {\n  z(x => console.log(x, this));\n};\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true,
+     "globalReturn": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 4,
+     "line": 3,
      "column": 25,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 29,
      "fix": null,
      "suggestions": []
@@ -1213,7 +1389,7 @@
   },
   {
    "valid": false,
-   "code": "\nvar foo = function () {\n  console.log(this);\n  z(x => console.log(x, this));\n}.bar(obj);\n      ",
+   "code": "\nvar foo = function () {\n  console.log(this);\n}.bar(obj);\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1237,14 +1413,32 @@
      "endColumn": 19,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nvar foo = function () {\n  z(x => console.log(x, this));\n}.bar(obj);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 4,
+     "line": 3,
      "column": 25,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 29,
      "fix": null,
      "suggestions": []
@@ -1253,7 +1447,7 @@
   },
   {
    "valid": false,
-   "code": "\nvar obj = {\n  foo: function () {\n    function foo() {\n      console.log(this);\n      z(x => console.log(x, this));\n    }\n    foo();\n  },\n};\n      ",
+   "code": "\nvar obj = {\n  foo: function () {\n    function foo() {\n      console.log(this);\n    }\n    foo();\n  },\n};\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1277,14 +1471,32 @@
      "endColumn": 23,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nvar obj = {\n  foo: function () {\n    function foo() {\n      z(x => console.log(x, this));\n    }\n    foo();\n  },\n};\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 6,
+     "line": 5,
      "column": 29,
-     "endLine": 6,
+     "endLine": 5,
      "endColumn": 33,
      "fix": null,
      "suggestions": []
@@ -1293,7 +1505,7 @@
   },
   {
    "valid": false,
-   "code": "\nvar obj = {\n  foo() {\n    function foo() {\n      console.log(this);\n      z(x => console.log(x, this));\n    }\n    foo();\n  },\n};\n      ",
+   "code": "\nvar obj = {\n  foo() {\n    function foo() {\n      console.log(this);\n    }\n    foo();\n  },\n};\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1317,14 +1529,32 @@
      "endColumn": 23,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nvar obj = {\n  foo() {\n    function foo() {\n      z(x => console.log(x, this));\n    }\n    foo();\n  },\n};\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 6,
+     "line": 5,
      "column": 29,
-     "endLine": 6,
+     "endLine": 5,
      "endColumn": 33,
      "fix": null,
      "suggestions": []
@@ -1333,7 +1563,7 @@
   },
   {
    "valid": false,
-   "code": "\nvar obj = {\n  foo: function () {\n    return function () {\n      console.log(this);\n      z(x => console.log(x, this));\n    };\n  },\n};\n      ",
+   "code": "\nvar obj = {\n  foo: function () {\n    return function () {\n      console.log(this);\n    };\n  },\n};\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1357,14 +1587,32 @@
      "endColumn": 23,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nvar obj = {\n  foo: function () {\n    return function () {\n      z(x => console.log(x, this));\n    };\n  },\n};\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 6,
+     "line": 5,
      "column": 29,
-     "endLine": 6,
+     "endLine": 5,
      "endColumn": 33,
      "fix": null,
      "suggestions": []
@@ -1373,7 +1621,7 @@
   },
   {
    "valid": false,
-   "code": "\nvar obj = {\n  foo: function () {\n    'use strict';\n    return function () {\n      console.log(this);\n      z(x => console.log(x, this));\n    };\n  },\n};\n      ",
+   "code": "\nvar obj = {\n  foo: function () {\n    'use strict';\n    return function () {\n      console.log(this);\n    };\n  },\n};\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1397,14 +1645,32 @@
      "endColumn": 23,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nvar obj = {\n  foo: function () {\n    'use strict';\n    return function () {\n      z(x => console.log(x, this));\n    };\n  },\n};\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 7,
+     "line": 6,
      "column": 29,
-     "endLine": 7,
+     "endLine": 6,
      "endColumn": 33,
      "fix": null,
      "suggestions": []
@@ -1413,7 +1679,7 @@
   },
   {
    "valid": false,
-   "code": "\nobj.foo = function () {\n  return function () {\n    console.log(this);\n    z(x => console.log(x, this));\n  };\n};\n      ",
+   "code": "\nobj.foo = function () {\n  return function () {\n    console.log(this);\n  };\n};\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1437,14 +1703,32 @@
      "endColumn": 21,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nobj.foo = function () {\n  return function () {\n    z(x => console.log(x, this));\n  };\n};\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 5,
+     "line": 4,
      "column": 27,
-     "endLine": 5,
+     "endLine": 4,
      "endColumn": 31,
      "fix": null,
      "suggestions": []
@@ -1453,7 +1737,7 @@
   },
   {
    "valid": false,
-   "code": "\nobj.foo = function () {\n  'use strict';\n  return function () {\n    console.log(this);\n    z(x => console.log(x, this));\n  };\n};\n      ",
+   "code": "\nobj.foo = function () {\n  'use strict';\n  return function () {\n    console.log(this);\n  };\n};\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1477,14 +1761,32 @@
      "endColumn": 21,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nobj.foo = function () {\n  'use strict';\n  return function () {\n    z(x => console.log(x, this));\n  };\n};\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 6,
+     "line": 5,
      "column": 27,
-     "endLine": 6,
+     "endLine": 5,
      "endColumn": 31,
      "fix": null,
      "suggestions": []
@@ -1493,7 +1795,7 @@
   },
   {
    "valid": false,
-   "code": "\nclass A {\n  foo() {\n    return function () {\n      console.log(this);\n      z(x => console.log(x, this));\n    };\n  }\n}\n      ",
+   "code": "\nclass A {\n  foo() {\n    return function () {\n      console.log(this);\n    };\n  }\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1517,14 +1819,32 @@
      "endColumn": 23,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass A {\n  foo() {\n    return function () {\n      z(x => console.log(x, this));\n    };\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 6,
+     "line": 5,
      "column": 29,
-     "endLine": 6,
+     "endLine": 5,
      "endColumn": 33,
      "fix": null,
      "suggestions": []
@@ -1533,7 +1853,7 @@
   },
   {
    "valid": false,
-   "code": "\nclass A {\n  b = new Array(1, 2, function () {\n    console.log(this);\n    z(x => console.log(x, this));\n  });\n}\n      ",
+   "code": "\nclass A {\n  b = new Array(1, 2, function () {\n    console.log(this);\n  });\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1557,14 +1877,32 @@
      "endColumn": 21,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass A {\n  b = new Array(1, 2, function () {\n    z(x => console.log(x, this));\n  });\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 5,
+     "line": 4,
      "column": 27,
-     "endLine": 5,
+     "endLine": 4,
      "endColumn": 31,
      "fix": null,
      "suggestions": []
@@ -1573,7 +1911,7 @@
   },
   {
    "valid": false,
-   "code": "\nclass A {\n  b = () => {\n    function c() {\n      console.log(this);\n      z(x => console.log(x, this));\n    }\n  };\n}\n      ",
+   "code": "\nclass A {\n  b = () => {\n    function c() {\n      console.log(this);\n    }\n  };\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1597,14 +1935,32 @@
      "endColumn": 23,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass A {\n  b = () => {\n    function c() {\n      z(x => console.log(x, this));\n    }\n  };\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 6,
+     "line": 5,
      "column": 29,
-     "endLine": 6,
+     "endLine": 5,
      "endColumn": 33,
      "fix": null,
      "suggestions": []
@@ -1613,7 +1969,7 @@
   },
   {
    "valid": false,
-   "code": "\nobj.foo = (function () {\n  return () => {\n    console.log(this);\n    z(x => console.log(x, this));\n  };\n})();\n      ",
+   "code": "\nobj.foo = (function () {\n  return () => {\n    console.log(this);\n  };\n})();\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1637,14 +1993,32 @@
      "endColumn": 21,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nobj.foo = (function () {\n  return () => {\n    z(x => console.log(x, this));\n  };\n})();\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 5,
+     "line": 4,
      "column": 27,
-     "endLine": 5,
+     "endLine": 4,
      "endColumn": 31,
      "fix": null,
      "suggestions": []
@@ -1653,7 +2027,7 @@
   },
   {
    "valid": false,
-   "code": "\nobj.foo = (() => () => {\n  console.log(this);\n  z(x => console.log(x, this));\n})();\n      ",
+   "code": "\nobj.foo = (() => () => {\n  console.log(this);\n})();\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1677,14 +2051,32 @@
      "endColumn": 19,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nobj.foo = (() => () => {\n  z(x => console.log(x, this));\n})();\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 4,
+     "line": 3,
      "column": 25,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 29,
      "fix": null,
      "suggestions": []
@@ -1693,7 +2085,7 @@
   },
   {
    "valid": false,
-   "code": "\nvar foo = function () {\n  console.log(this);\n  z(x => console.log(x, this));\n}.bind(null);\n      ",
+   "code": "\nvar foo = function () {\n  console.log(this);\n}.bind(null);\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1717,14 +2109,32 @@
      "endColumn": 19,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nvar foo = function () {\n  z(x => console.log(x, this));\n}.bind(null);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 4,
+     "line": 3,
      "column": 25,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 29,
      "fix": null,
      "suggestions": []
@@ -1733,7 +2143,7 @@
   },
   {
    "valid": false,
-   "code": "\n(function () {\n  console.log(this);\n  z(x => console.log(x, this));\n}).call(undefined);\n      ",
+   "code": "\n(function () {\n  console.log(this);\n}).call(undefined);\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1757,14 +2167,32 @@
      "endColumn": 19,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n(function () {\n  z(x => console.log(x, this));\n}).call(undefined);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 4,
+     "line": 3,
      "column": 25,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 29,
      "fix": null,
      "suggestions": []
@@ -1773,7 +2201,7 @@
   },
   {
    "valid": false,
-   "code": "\n(function () {\n  console.log(this);\n  z(x => console.log(x, this));\n}).apply(void 0);\n      ",
+   "code": "\n(function () {\n  console.log(this);\n}).apply(void 0);\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1797,14 +2225,32 @@
      "endColumn": 19,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n(function () {\n  z(x => console.log(x, this));\n}).apply(void 0);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 4,
+     "line": 3,
      "column": 25,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 29,
      "fix": null,
      "suggestions": []
@@ -1813,7 +2259,7 @@
   },
   {
    "valid": false,
-   "code": "\nArray.from([], function () {\n  console.log(this);\n  z(x => console.log(x, this));\n});\n      ",
+   "code": "\nArray.from([], function () {\n  console.log(this);\n});\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1837,14 +2283,32 @@
      "endColumn": 19,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nArray.from([], function () {\n  z(x => console.log(x, this));\n});\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 4,
+     "line": 3,
      "column": 25,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 29,
      "fix": null,
      "suggestions": []
@@ -1853,7 +2317,7 @@
   },
   {
    "valid": false,
-   "code": "\nfoo.every(function () {\n  console.log(this);\n  z(x => console.log(x, this));\n});\n      ",
+   "code": "\nfoo.every(function () {\n  console.log(this);\n});\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1877,14 +2341,32 @@
      "endColumn": 19,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfoo.every(function () {\n  z(x => console.log(x, this));\n});\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 4,
+     "line": 3,
      "column": 25,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 29,
      "fix": null,
      "suggestions": []
@@ -1893,7 +2375,7 @@
   },
   {
    "valid": false,
-   "code": "\nfoo.filter(function () {\n  console.log(this);\n  z(x => console.log(x, this));\n});\n      ",
+   "code": "\nfoo.filter(function () {\n  console.log(this);\n});\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1917,14 +2399,32 @@
      "endColumn": 19,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfoo.filter(function () {\n  z(x => console.log(x, this));\n});\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 4,
+     "line": 3,
      "column": 25,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 29,
      "fix": null,
      "suggestions": []
@@ -1933,7 +2433,7 @@
   },
   {
    "valid": false,
-   "code": "\nfoo.find(function () {\n  console.log(this);\n  z(x => console.log(x, this));\n});\n      ",
+   "code": "\nfoo.find(function () {\n  console.log(this);\n});\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1957,14 +2457,32 @@
      "endColumn": 19,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfoo.find(function () {\n  z(x => console.log(x, this));\n});\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 4,
+     "line": 3,
      "column": 25,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 29,
      "fix": null,
      "suggestions": []
@@ -1973,7 +2491,7 @@
   },
   {
    "valid": false,
-   "code": "\nfoo.findIndex(function () {\n  console.log(this);\n  z(x => console.log(x, this));\n});\n      ",
+   "code": "\nfoo.findIndex(function () {\n  console.log(this);\n});\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1997,14 +2515,32 @@
      "endColumn": 19,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfoo.findIndex(function () {\n  z(x => console.log(x, this));\n});\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 4,
+     "line": 3,
      "column": 25,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 29,
      "fix": null,
      "suggestions": []
@@ -2013,7 +2549,7 @@
   },
   {
    "valid": false,
-   "code": "\nfoo.forEach(function () {\n  console.log(this);\n  z(x => console.log(x, this));\n});\n      ",
+   "code": "\nfoo.forEach(function () {\n  console.log(this);\n});\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -2037,14 +2573,32 @@
      "endColumn": 19,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfoo.forEach(function () {\n  z(x => console.log(x, this));\n});\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 4,
+     "line": 3,
      "column": 25,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 29,
      "fix": null,
      "suggestions": []
@@ -2053,7 +2607,7 @@
   },
   {
    "valid": false,
-   "code": "\nfoo.map(function () {\n  console.log(this);\n  z(x => console.log(x, this));\n});\n      ",
+   "code": "\nfoo.map(function () {\n  console.log(this);\n});\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -2077,14 +2631,32 @@
      "endColumn": 19,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfoo.map(function () {\n  z(x => console.log(x, this));\n});\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 4,
+     "line": 3,
      "column": 25,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 29,
      "fix": null,
      "suggestions": []
@@ -2093,7 +2665,7 @@
   },
   {
    "valid": false,
-   "code": "\nfoo.some(function () {\n  console.log(this);\n  z(x => console.log(x, this));\n});\n      ",
+   "code": "\nfoo.some(function () {\n  console.log(this);\n});\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -2117,14 +2689,32 @@
      "endColumn": 19,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfoo.some(function () {\n  z(x => console.log(x, this));\n});\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 4,
+     "line": 3,
      "column": 25,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 29,
      "fix": null,
      "suggestions": []
@@ -2133,7 +2723,7 @@
   },
   {
    "valid": false,
-   "code": "\nfoo.forEach(function () {\n  console.log(this);\n  z(x => console.log(x, this));\n}, null);\n      ",
+   "code": "\nfoo.forEach(function () {\n  console.log(this);\n}, null);\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -2157,14 +2747,32 @@
      "endColumn": 19,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfoo.forEach(function () {\n  z(x => console.log(x, this));\n}, null);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 4,
+     "line": 3,
      "column": 25,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 29,
      "fix": null,
      "suggestions": []
@@ -2173,7 +2781,7 @@
   },
   {
    "valid": false,
-   "code": "\n/** @returns {void} */ function foo() {\n  console.log(this);\n  z(x => console.log(x, this));\n}\n      ",
+   "code": "\n/** @returns {void} */ function foo() {\n  console.log(this);\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -2197,14 +2805,32 @@
      "endColumn": 19,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n/** @returns {void} */ function foo() {\n  z(x => console.log(x, this));\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 4,
+     "line": 3,
      "column": 25,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 29,
      "fix": null,
      "suggestions": []
@@ -2213,7 +2839,7 @@
   },
   {
    "valid": false,
-   "code": "\n/** @this Obj */ foo(function () {\n  console.log(this);\n  z(x => console.log(x, this));\n});\n      ",
+   "code": "\n/** @this Obj */ foo(function () {\n  console.log(this);\n});\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -2237,14 +2863,32 @@
      "endColumn": 19,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n/** @this Obj */ foo(function () {\n  z(x => console.log(x, this));\n});\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 4,
+     "line": 3,
      "column": 25,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 29,
      "fix": null,
      "suggestions": []
@@ -2253,7 +2897,7 @@
   },
   {
    "valid": false,
-   "code": "\nvar Ctor = function () {\n  console.log(this);\n  z(x => console.log(x, this));\n};\n      ",
+   "code": "\nvar Ctor = function () {\n  console.log(this);\n};\n      ",
    "options": [
     {
      "capIsConstructor": false
@@ -2281,14 +2925,36 @@
      "endColumn": 19,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nvar Ctor = function () {\n  z(x => console.log(x, this));\n};\n      ",
+   "options": [
+    {
+     "capIsConstructor": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 4,
+     "line": 3,
      "column": 25,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 29,
      "fix": null,
      "suggestions": []
@@ -2297,7 +2963,7 @@
   },
   {
    "valid": false,
-   "code": "\nvar func = function () {\n  console.log(this);\n  z(x => console.log(x, this));\n};\n      ",
+   "code": "\nvar func = function () {\n  console.log(this);\n};\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -2321,14 +2987,32 @@
      "endColumn": 19,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nvar func = function () {\n  z(x => console.log(x, this));\n};\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 4,
+     "line": 3,
      "column": 25,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 29,
      "fix": null,
      "suggestions": []
@@ -2337,7 +3021,7 @@
   },
   {
    "valid": false,
-   "code": "\nvar func = function () {\n  console.log(this);\n  z(x => console.log(x, this));\n};\n      ",
+   "code": "\nvar func = function () {\n  console.log(this);\n};\n      ",
    "options": [
     {
      "capIsConstructor": false
@@ -2365,14 +3049,36 @@
      "endColumn": 19,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nvar func = function () {\n  z(x => console.log(x, this));\n};\n      ",
+   "options": [
+    {
+     "capIsConstructor": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 4,
+     "line": 3,
      "column": 25,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 29,
      "fix": null,
      "suggestions": []
@@ -2381,7 +3087,7 @@
   },
   {
    "valid": false,
-   "code": "\nCtor = function () {\n  console.log(this);\n  z(x => console.log(x, this));\n};\n      ",
+   "code": "\nCtor = function () {\n  console.log(this);\n};\n      ",
    "options": [
     {
      "capIsConstructor": false
@@ -2409,14 +3115,36 @@
      "endColumn": 19,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nCtor = function () {\n  z(x => console.log(x, this));\n};\n      ",
+   "options": [
+    {
+     "capIsConstructor": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 4,
+     "line": 3,
      "column": 25,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 29,
      "fix": null,
      "suggestions": []
@@ -2425,7 +3153,7 @@
   },
   {
    "valid": false,
-   "code": "\nfunc = function () {\n  console.log(this);\n  z(x => console.log(x, this));\n};\n      ",
+   "code": "\nfunc = function () {\n  console.log(this);\n};\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -2449,14 +3177,32 @@
      "endColumn": 19,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunc = function () {\n  z(x => console.log(x, this));\n};\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 4,
+     "line": 3,
      "column": 25,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 29,
      "fix": null,
      "suggestions": []
@@ -2465,7 +3211,7 @@
   },
   {
    "valid": false,
-   "code": "\nfunc = function () {\n  console.log(this);\n  z(x => console.log(x, this));\n};\n      ",
+   "code": "\nfunc = function () {\n  console.log(this);\n};\n      ",
    "options": [
     {
      "capIsConstructor": false
@@ -2493,14 +3239,36 @@
      "endColumn": 19,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunc = function () {\n  z(x => console.log(x, this));\n};\n      ",
+   "options": [
+    {
+     "capIsConstructor": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 4,
+     "line": 3,
      "column": 25,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 29,
      "fix": null,
      "suggestions": []
@@ -2509,7 +3277,7 @@
   },
   {
    "valid": false,
-   "code": "\nfunction foo(\n  func = function () {\n    console.log(this);\n    z(x => console.log(x, this));\n  },\n) {}\n      ",
+   "code": "\nfunction foo(\n  func = function () {\n    console.log(this);\n  },\n) {}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -2533,14 +3301,32 @@
      "endColumn": 21,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction foo(\n  func = function () {\n    z(x => console.log(x, this));\n  },\n) {}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 5,
+     "line": 4,
      "column": 27,
-     "endLine": 5,
+     "endLine": 4,
      "endColumn": 31,
      "fix": null,
      "suggestions": []
@@ -2549,7 +3335,7 @@
   },
   {
    "valid": false,
-   "code": "\n[\n  func = function () {\n    console.log(this);\n    z(x => console.log(x, this));\n  },\n] = a;\n      ",
+   "code": "\n[\n  func = function () {\n    console.log(this);\n  },\n] = a;\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -2573,14 +3359,32 @@
      "endColumn": 21,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n[\n  func = function () {\n    z(x => console.log(x, this));\n  },\n] = a;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-invalid-this",
      "fatal": false,
      "message": "Unexpected 'this'.",
-     "line": 5,
+     "line": 4,
      "column": 27,
-     "endLine": 5,
+     "endLine": 4,
      "endColumn": 31,
      "fix": null,
      "suggestions": []

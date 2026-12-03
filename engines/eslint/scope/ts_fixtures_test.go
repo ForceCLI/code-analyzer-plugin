@@ -12,7 +12,7 @@ import (
 )
 
 // TestTSScopeManagerFixtures analyzes the fixtures of
-// @typescript-eslint/scope-manager 8.68.0 with AnalyzeTS and compares
+// @typescript-eslint/scope-manager 8.74.0 with AnalyzeTS and compares
 // every scope, variable, definition and reference with the analysis of
 // @typescript-eslint/parser. Regenerate testdata/ts_scope_manager_fixtures.jsonl
 // with

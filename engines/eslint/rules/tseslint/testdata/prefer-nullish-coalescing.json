@@ -1107,6 +1107,248 @@
   },
   {
    "valid": true,
+   "code": "\nfunction test<T>(val: T | undefined) {\n  return val !== undefined ? val : 'foo';\n}\n      ",
+   "options": [
+    {
+     "ignoreTernaryTests": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction test<T>(val: T | null) {\n  return val !== null ? val : 'foo';\n}\n      ",
+   "options": [
+    {
+     "ignoreTernaryTests": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction test<T extends string | null>(val: T | undefined) {\n  return val !== undefined ? val : 'foo';\n}\n      ",
+   "options": [
+    {
+     "ignoreTernaryTests": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Property<T> {\n  value: T | undefined;\n  defaultValue!: T;\n\n  get(): T {\n    return this.value !== undefined ? this.value : this.defaultValue;\n  }\n}\n      ",
+   "options": [
+    {
+     "ignoreTernaryTests": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction test<T>(val: T | undefined, fallback: T) {\n  if (val === undefined) {\n    val = fallback;\n  }\n  return val;\n}\n      ",
+   "options": [
+    {
+     "ignoreIfStatements": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction test<T extends string | undefined>(val: T | null) {\n  return val !== null ? val : 'foo';\n}\n      ",
+   "options": [
+    {
+     "ignoreTernaryTests": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction test<T>(val: NoInfer<T> | undefined, fallback: T): T {\n  if (val === undefined) {\n    val = fallback;\n  }\n  return val;\n}\n      ",
+   "options": [
+    {
+     "ignoreIfStatements": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction test<T extends Record<string, null>, K extends keyof T>(\n  val: T[K] | undefined,\n) {\n  return val !== undefined ? val : 'fallback';\n}\n      ",
+   "options": [
+    {
+     "ignoreTernaryTests": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction test<T>(val: T) {\n  return val !== undefined ? val : 'fallback';\n}\n      ",
+   "options": [
+    {
+     "ignoreTernaryTests": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction test<T extends unknown>(val: T | undefined) {\n  return val !== undefined ? val : 'fallback';\n}\n      ",
+   "options": [
+    {
+     "ignoreTernaryTests": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction test<T, U extends T>(val: U | undefined) {\n  return val !== undefined ? val : 'fallback';\n}\n      ",
+   "options": [
+    {
+     "ignoreTernaryTests": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
    "code": "\ndeclare let x: any;\nx === null ? x : y;\n      ",
    "options": [
     {
@@ -21684,6 +21926,276 @@
          59
         ],
         "text": "c ?? (c ? 1 : 2)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction test<T extends string>(val: T | undefined) {\n  return val !== undefined ? val : 'foo';\n}\n      ",
+   "options": [
+    {
+     "ignoreTernaryTests": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-nullish-coalescing",
+     "fatal": false,
+     "message": "Prefer using nullish coalescing operator (`??`) instead of a ternary expression, as it is simpler to read.",
+     "line": 3,
+     "column": 10,
+     "endLine": 3,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Fix to nullish coalescing operator (`??`).",
+       "fix": {
+        "range": [
+         64,
+         95
+        ],
+        "text": "val ?? 'foo'"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction test<T extends {}>(val: T | undefined) {\n  return val !== undefined ? val : 'fallback';\n}\n      ",
+   "options": [
+    {
+     "ignoreTernaryTests": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-nullish-coalescing",
+     "fatal": false,
+     "message": "Prefer using nullish coalescing operator (`??`) instead of a ternary expression, as it is simpler to read.",
+     "line": 3,
+     "column": 10,
+     "endLine": 3,
+     "endColumn": 46,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Fix to nullish coalescing operator (`??`).",
+       "fix": {
+        "range": [
+         60,
+         96
+        ],
+        "text": "val ?? 'fallback'"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction test<T>(val: T | undefined) {\n  return val != undefined ? val : 'fallback';\n}\n      ",
+   "options": [
+    {
+     "ignoreTernaryTests": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-nullish-coalescing",
+     "fatal": false,
+     "message": "Prefer using nullish coalescing operator (`??`) instead of a ternary expression, as it is simpler to read.",
+     "line": 3,
+     "column": 10,
+     "endLine": 3,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Fix to nullish coalescing operator (`??`).",
+       "fix": {
+        "range": [
+         49,
+         84
+        ],
+        "text": "val ?? 'fallback'"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction test<T>(val: T | undefined) {\n  return val !== undefined && val !== null ? val : 'fallback';\n}\n      ",
+   "options": [
+    {
+     "ignoreTernaryTests": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-nullish-coalescing",
+     "fatal": false,
+     "message": "Prefer using nullish coalescing operator (`??`) instead of a ternary expression, as it is simpler to read.",
+     "line": 3,
+     "column": 10,
+     "endLine": 3,
+     "endColumn": 62,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Fix to nullish coalescing operator (`??`).",
+       "fix": {
+        "range": [
+         49,
+         101
+        ],
+        "text": "val ?? 'fallback'"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction test<T extends string, U extends T>(val: U | undefined) {\n  return val !== undefined ? val : 'fallback';\n}\n      ",
+   "options": [
+    {
+     "ignoreTernaryTests": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-nullish-coalescing",
+     "fatal": false,
+     "message": "Prefer using nullish coalescing operator (`??`) instead of a ternary expression, as it is simpler to read.",
+     "line": 3,
+     "column": 10,
+     "endLine": 3,
+     "endColumn": 46,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Fix to nullish coalescing operator (`??`).",
+       "fix": {
+        "range": [
+         77,
+         113
+        ],
+        "text": "val ?? 'fallback'"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction test<T extends string>(val: T | undefined, fallback: T) {\n  if (val === undefined) {\n    val = fallback;\n  }\n  return val;\n}\n      ",
+   "options": [
+    {
+     "ignoreIfStatements": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-nullish-coalescing",
+     "fatal": false,
+     "message": "Prefer using nullish coalescing operator (`??=`) instead of an assignment expression, as it is simpler to read.",
+     "line": 3,
+     "column": 3,
+     "endLine": 5,
+     "endColumn": 4,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Fix to nullish coalescing operator (`??=`).",
+       "fix": {
+        "range": [
+         70,
+         118
+        ],
+        "text": "val ??= fallback;"
        }
       }
      ]

@@ -43,6 +43,10 @@ type ParseOptions struct {
 	// settings does: prefixes are not bound to namespaces, so an unbound
 	// prefix is not an error.  PMD's parser is namespace aware.
 	NamespaceUnaware bool
+	// DisallowDoctype sets Xerces's disallow-doctype-decl feature, as
+	// PMD 7.29.0's XmlUtil.newDocumentBuilderFactory does: a document type
+	// declaration is an error.
+	DisallowDoctype bool
 }
 
 // Parse parses an XML document as PMD's XmlParserImpl does: with a
@@ -85,6 +89,7 @@ const (
 	msgMarkupInContent    = "The content of elements must consist of well-formed character data or markup."
 	msgCommentStart       = `Comment must start with "<!--".`
 	msgDoctypeSeen        = "Already seen doctype."
+	msgDoctypeDisallowed  = `DOCTYPE is disallowed when the feature "http://apache.org/xml/features/disallow-doctype-decl" set to true.`
 	msgReservedPITarget   = `The processing instruction target matching "[xX][mM][lL]" is not allowed.`
 	msgPITargetRequired   = "The processing instruction must begin with the name of the target."
 	msgSpaceRequiredInPI  = "White space is required between the processing instruction target and data."
@@ -477,6 +482,9 @@ func (p *parser) directive(body string, start int) error {
 	if !strings.HasPrefix(body, "DOCTYPE") {
 		return p.errAt(start+2, msgMarkupInProlog)
 	}
+	if p.opts.DisallowDoctype {
+		return p.errAt(start+len("<!DOCTYPE"), msgDoctypeDisallowed)
+	}
 	if p.dt != nil {
 		return p.errAt(start+len("<!DOCTYPE"), msgDoctypeSeen)
 	}
@@ -557,7 +565,7 @@ func (p *parser) tokenError(start, stop int, err error) error {
 	case strings.HasPrefix(raw, "<?"):
 		perr = p.scanPI(start)
 	case strings.HasPrefix(raw, "<!"):
-		if p.state() != inProlog || !strings.HasPrefix(raw, "<!DOCTYPE") {
+		if p.state() != inProlog || !strings.HasPrefix(raw, "<!DOCTYPE") || p.opts.DisallowDoctype {
 			return p.directive(raw[2:], start)
 		}
 		var syntax *encxml.SyntaxError

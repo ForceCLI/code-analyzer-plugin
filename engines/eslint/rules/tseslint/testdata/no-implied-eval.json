@@ -868,8 +868,104 @@
    "messages": []
   },
   {
+   "valid": true,
+   "code": "\ndeclare module 'my-timers-promises' {\n  export function setTimeout(ms: number): Promise<void>;\n}\n\nimport { setTimeout } from 'my-timers-promises';\n\nswitch (setTimeout(1000)) {\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction setTimeout(input: string) {}\n\nswitch (setTimeout('')) {\n  case undefined:\n    setTimeout('');\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
    "valid": false,
-   "code": "\nsetTimeout('x = 1', 0);\nsetInterval('x = 1', 0);\nsetImmediate('x = 1');\nexecScript('x = 1');\n      ",
+   "code": "\nswitch (setTimeout('x = 1', 0)) {\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-implied-eval",
+     "fatal": false,
+     "message": "Implied eval. Consider passing a function.",
+     "line": 2,
+     "column": 20,
+     "endLine": 2,
+     "endColumn": 27,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction setTimeout(input: string) {}\n\nsetTimeout('');\n\nfunction foo() {\n  window.setTimeout('x = 1', 0);\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-implied-eval",
+     "fatal": false,
+     "message": "Implied eval. Consider passing a function.",
+     "line": 7,
+     "column": 21,
+     "endLine": 7,
+     "endColumn": 28,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nsetTimeout('x = 1', 0);\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -894,36 +990,93 @@
      "endColumn": 19,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nsetInterval('x = 1', 0);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-implied-eval",
      "fatal": false,
      "message": "Implied eval. Consider passing a function.",
-     "line": 3,
+     "line": 2,
      "column": 13,
-     "endLine": 3,
+     "endLine": 2,
      "endColumn": 20,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nsetImmediate('x = 1');\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-implied-eval",
      "fatal": false,
      "message": "Implied eval. Consider passing a function.",
-     "line": 4,
+     "line": 2,
      "column": 14,
-     "endLine": 4,
+     "endLine": 2,
      "endColumn": 21,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nexecScript('x = 1');\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-implied-eval",
      "fatal": false,
      "message": "Implied eval. Consider passing a function.",
-     "line": 5,
+     "line": 2,
      "column": 12,
-     "endLine": 5,
+     "endLine": 2,
      "endColumn": 19,
      "fix": null,
      "suggestions": []
@@ -932,7 +1085,7 @@
   },
   {
    "valid": false,
-   "code": "\nsetTimeout(undefined, 0);\nsetInterval(undefined, 0);\nsetImmediate(undefined);\nexecScript(undefined);\n      ",
+   "code": "\nsetTimeout(undefined, 0);\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -957,36 +1110,93 @@
      "endColumn": 21,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nsetInterval(undefined, 0);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-implied-eval",
      "fatal": false,
      "message": "Implied eval. Consider passing a function.",
-     "line": 3,
+     "line": 2,
      "column": 13,
-     "endLine": 3,
+     "endLine": 2,
      "endColumn": 22,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nsetImmediate(undefined);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-implied-eval",
      "fatal": false,
      "message": "Implied eval. Consider passing a function.",
-     "line": 4,
+     "line": 2,
      "column": 14,
-     "endLine": 4,
+     "endLine": 2,
      "endColumn": 23,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nexecScript(undefined);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-implied-eval",
      "fatal": false,
      "message": "Implied eval. Consider passing a function.",
-     "line": 5,
+     "line": 2,
      "column": 12,
-     "endLine": 5,
+     "endLine": 2,
      "endColumn": 21,
      "fix": null,
      "suggestions": []
@@ -995,7 +1205,7 @@
   },
   {
    "valid": false,
-   "code": "\nsetTimeout(1 + '' + (() => {}), 0);\nsetInterval(1 + '' + (() => {}), 0);\nsetImmediate(1 + '' + (() => {}));\nexecScript(1 + '' + (() => {}));\n      ",
+   "code": "\nsetTimeout(1 + '' + (() => {}), 0);\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1020,36 +1230,93 @@
      "endColumn": 31,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nsetInterval(1 + '' + (() => {}), 0);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-implied-eval",
      "fatal": false,
      "message": "Implied eval. Consider passing a function.",
-     "line": 3,
+     "line": 2,
      "column": 13,
-     "endLine": 3,
+     "endLine": 2,
      "endColumn": 32,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nsetImmediate(1 + '' + (() => {}));\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-implied-eval",
      "fatal": false,
      "message": "Implied eval. Consider passing a function.",
-     "line": 4,
+     "line": 2,
      "column": 14,
-     "endLine": 4,
+     "endLine": 2,
      "endColumn": 33,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nexecScript(1 + '' + (() => {}));\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-implied-eval",
      "fatal": false,
      "message": "Implied eval. Consider passing a function.",
-     "line": 5,
+     "line": 2,
      "column": 12,
-     "endLine": 5,
+     "endLine": 2,
      "endColumn": 31,
      "fix": null,
      "suggestions": []
@@ -1058,7 +1325,7 @@
   },
   {
    "valid": false,
-   "code": "\nconst foo = 'x = 1';\n\nsetTimeout(foo, 0);\nsetInterval(foo, 0);\nsetImmediate(foo);\nexecScript(foo);\n      ",
+   "code": "\nconst foo = 'x = 1';\n\nsetTimeout(foo, 0);\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1083,36 +1350,93 @@
      "endColumn": 15,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst foo = 'x = 1';\n\nsetInterval(foo, 0);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-implied-eval",
      "fatal": false,
      "message": "Implied eval. Consider passing a function.",
-     "line": 5,
+     "line": 4,
      "column": 13,
-     "endLine": 5,
+     "endLine": 4,
      "endColumn": 16,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst foo = 'x = 1';\n\nsetImmediate(foo);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-implied-eval",
      "fatal": false,
      "message": "Implied eval. Consider passing a function.",
-     "line": 6,
+     "line": 4,
      "column": 14,
-     "endLine": 6,
+     "endLine": 4,
      "endColumn": 17,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst foo = 'x = 1';\n\nexecScript(foo);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-implied-eval",
      "fatal": false,
      "message": "Implied eval. Consider passing a function.",
-     "line": 7,
+     "line": 4,
      "column": 12,
-     "endLine": 7,
+     "endLine": 4,
      "endColumn": 15,
      "fix": null,
      "suggestions": []
@@ -1121,7 +1445,7 @@
   },
   {
    "valid": false,
-   "code": "\nconst foo = function () {\n  return 'x + 1';\n};\n\nsetTimeout(foo(), 0);\nsetInterval(foo(), 0);\nsetImmediate(foo());\nexecScript(foo());\n      ",
+   "code": "\nconst foo = function () {\n  return 'x + 1';\n};\n\nsetTimeout(foo(), 0);\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1146,36 +1470,93 @@
      "endColumn": 17,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst foo = function () {\n  return 'x + 1';\n};\n\nsetInterval(foo(), 0);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-implied-eval",
      "fatal": false,
      "message": "Implied eval. Consider passing a function.",
-     "line": 7,
+     "line": 6,
      "column": 13,
-     "endLine": 7,
+     "endLine": 6,
      "endColumn": 18,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst foo = function () {\n  return 'x + 1';\n};\n\nsetImmediate(foo());\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-implied-eval",
      "fatal": false,
      "message": "Implied eval. Consider passing a function.",
-     "line": 8,
+     "line": 6,
      "column": 14,
-     "endLine": 8,
+     "endLine": 6,
      "endColumn": 19,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst foo = function () {\n  return 'x + 1';\n};\n\nexecScript(foo());\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-implied-eval",
      "fatal": false,
      "message": "Implied eval. Consider passing a function.",
-     "line": 9,
+     "line": 6,
      "column": 12,
-     "endLine": 9,
+     "endLine": 6,
      "endColumn": 17,
      "fix": null,
      "suggestions": []
@@ -1184,7 +1565,7 @@
   },
   {
    "valid": false,
-   "code": "\nconst foo = function () {\n  return () => 'x + 1';\n};\n\nsetTimeout(foo()(), 0);\nsetInterval(foo()(), 0);\nsetImmediate(foo()());\nexecScript(foo()());\n      ",
+   "code": "\nconst foo = function () {\n  return () => 'x + 1';\n};\n\nsetTimeout(foo()(), 0);\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1209,36 +1590,93 @@
      "endColumn": 19,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst foo = function () {\n  return () => 'x + 1';\n};\n\nsetInterval(foo()(), 0);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-implied-eval",
      "fatal": false,
      "message": "Implied eval. Consider passing a function.",
-     "line": 7,
+     "line": 6,
      "column": 13,
-     "endLine": 7,
+     "endLine": 6,
      "endColumn": 20,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst foo = function () {\n  return () => 'x + 1';\n};\n\nsetImmediate(foo()());\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-implied-eval",
      "fatal": false,
      "message": "Implied eval. Consider passing a function.",
-     "line": 8,
+     "line": 6,
      "column": 14,
-     "endLine": 8,
+     "endLine": 6,
      "endColumn": 21,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst foo = function () {\n  return () => 'x + 1';\n};\n\nexecScript(foo()());\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-implied-eval",
      "fatal": false,
      "message": "Implied eval. Consider passing a function.",
-     "line": 9,
+     "line": 6,
      "column": 12,
-     "endLine": 9,
+     "endLine": 6,
      "endColumn": 19,
      "fix": null,
      "suggestions": []
@@ -1247,7 +1685,7 @@
   },
   {
    "valid": false,
-   "code": "\nconst fn = function () {};\n\nsetTimeout(fn + '', 0);\nsetInterval(fn + '', 0);\nsetImmediate(fn + '');\nexecScript(fn + '');\n      ",
+   "code": "\nconst fn = function () {};\n\nsetTimeout(fn + '', 0);\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1272,36 +1710,93 @@
      "endColumn": 19,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst fn = function () {};\n\nsetInterval(fn + '', 0);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-implied-eval",
      "fatal": false,
      "message": "Implied eval. Consider passing a function.",
-     "line": 5,
+     "line": 4,
      "column": 13,
-     "endLine": 5,
+     "endLine": 4,
      "endColumn": 20,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst fn = function () {};\n\nsetImmediate(fn + '');\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-implied-eval",
      "fatal": false,
      "message": "Implied eval. Consider passing a function.",
-     "line": 6,
+     "line": 4,
      "column": 14,
-     "endLine": 6,
+     "endLine": 4,
      "endColumn": 21,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst fn = function () {};\n\nexecScript(fn + '');\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-implied-eval",
      "fatal": false,
      "message": "Implied eval. Consider passing a function.",
-     "line": 7,
+     "line": 4,
      "column": 12,
-     "endLine": 7,
+     "endLine": 4,
      "endColumn": 19,
      "fix": null,
      "suggestions": []
@@ -1310,7 +1805,7 @@
   },
   {
    "valid": false,
-   "code": "\nconst foo: string = 'x + 1';\n\nsetTimeout(foo, 0);\nsetInterval(foo, 0);\nsetImmediate(foo);\nexecScript(foo);\n      ",
+   "code": "\nconst foo: string = 'x + 1';\n\nsetTimeout(foo, 0);\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1335,37 +1830,34 @@
      "endColumn": 15,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst foo: string = 'x + 1';\n\nsetInterval(foo, 0);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-implied-eval",
      "fatal": false,
      "message": "Implied eval. Consider passing a function.",
-     "line": 5,
+     "line": 4,
      "column": 13,
-     "endLine": 5,
+     "endLine": 4,
      "endColumn": 16,
-     "fix": null,
-     "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/no-implied-eval",
-     "fatal": false,
-     "message": "Implied eval. Consider passing a function.",
-     "line": 6,
-     "column": 14,
-     "endLine": 6,
-     "endColumn": 17,
-     "fix": null,
-     "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/no-implied-eval",
-     "fatal": false,
-     "message": "Implied eval. Consider passing a function.",
-     "line": 7,
-     "column": 12,
-     "endLine": 7,
-     "endColumn": 15,
      "fix": null,
      "suggestions": []
     }
@@ -1373,7 +1865,37 @@
   },
   {
    "valid": false,
-   "code": "\nconst foo = new String('x + 1');\n\nsetTimeout(foo, 0);\nsetInterval(foo, 0);\nsetImmediate(foo);\nexecScript(foo);\n      ",
+   "code": "\nconst foo: string = 'x + 1';\n\nsetImmediate(foo);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-implied-eval",
+     "fatal": false,
+     "message": "Implied eval. Consider passing a function.",
+     "line": 4,
+     "column": 14,
+     "endLine": 4,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst foo: string = 'x + 1';\n\nexecScript(foo);\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1398,36 +1920,33 @@
      "endColumn": 15,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst foo = new String('x + 1');\n\nsetTimeout(foo, 0);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-implied-eval",
      "fatal": false,
      "message": "Implied eval. Consider passing a function.",
-     "line": 5,
-     "column": 13,
-     "endLine": 5,
-     "endColumn": 16,
-     "fix": null,
-     "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/no-implied-eval",
-     "fatal": false,
-     "message": "Implied eval. Consider passing a function.",
-     "line": 6,
-     "column": 14,
-     "endLine": 6,
-     "endColumn": 17,
-     "fix": null,
-     "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/no-implied-eval",
-     "fatal": false,
-     "message": "Implied eval. Consider passing a function.",
-     "line": 7,
+     "line": 4,
      "column": 12,
-     "endLine": 7,
+     "endLine": 4,
      "endColumn": 15,
      "fix": null,
      "suggestions": []
@@ -1436,7 +1955,97 @@
   },
   {
    "valid": false,
-   "code": "\nconst foo = 'x + 1';\n\nsetTimeout(foo as any, 0);\nsetInterval(foo as any, 0);\nsetImmediate(foo as any);\nexecScript(foo as any);\n      ",
+   "code": "\nconst foo = new String('x + 1');\n\nsetInterval(foo, 0);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-implied-eval",
+     "fatal": false,
+     "message": "Implied eval. Consider passing a function.",
+     "line": 4,
+     "column": 13,
+     "endLine": 4,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst foo = new String('x + 1');\n\nsetImmediate(foo);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-implied-eval",
+     "fatal": false,
+     "message": "Implied eval. Consider passing a function.",
+     "line": 4,
+     "column": 14,
+     "endLine": 4,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst foo = new String('x + 1');\n\nexecScript(foo);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-implied-eval",
+     "fatal": false,
+     "message": "Implied eval. Consider passing a function.",
+     "line": 4,
+     "column": 12,
+     "endLine": 4,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst foo = 'x + 1';\n\nsetTimeout(foo as any, 0);\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1461,36 +2070,93 @@
      "endColumn": 22,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst foo = 'x + 1';\n\nsetInterval(foo as any, 0);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-implied-eval",
      "fatal": false,
      "message": "Implied eval. Consider passing a function.",
-     "line": 5,
+     "line": 4,
      "column": 13,
-     "endLine": 5,
+     "endLine": 4,
      "endColumn": 23,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst foo = 'x + 1';\n\nsetImmediate(foo as any);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-implied-eval",
      "fatal": false,
      "message": "Implied eval. Consider passing a function.",
-     "line": 6,
+     "line": 4,
      "column": 14,
-     "endLine": 6,
+     "endLine": 4,
      "endColumn": 24,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst foo = 'x + 1';\n\nexecScript(foo as any);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-implied-eval",
      "fatal": false,
      "message": "Implied eval. Consider passing a function.",
-     "line": 7,
+     "line": 4,
      "column": 12,
-     "endLine": 7,
+     "endLine": 4,
      "endColumn": 22,
      "fix": null,
      "suggestions": []
@@ -1499,7 +2165,7 @@
   },
   {
    "valid": false,
-   "code": "\nconst fn = (foo: string | any) => {\n  setTimeout(foo, 0);\n  setInterval(foo, 0);\n  setImmediate(foo);\n  execScript(foo);\n};\n      ",
+   "code": "\nconst fn = (foo: string | any) => {\n  setTimeout(foo, 0);\n};\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1524,36 +2190,93 @@
      "endColumn": 17,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst fn = (foo: string | any) => {\n  setInterval(foo, 0);\n};\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-implied-eval",
      "fatal": false,
      "message": "Implied eval. Consider passing a function.",
-     "line": 4,
+     "line": 3,
      "column": 15,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 18,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst fn = (foo: string | any) => {\n  setImmediate(foo);\n};\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-implied-eval",
      "fatal": false,
      "message": "Implied eval. Consider passing a function.",
-     "line": 5,
+     "line": 3,
      "column": 16,
-     "endLine": 5,
+     "endLine": 3,
      "endColumn": 19,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst fn = (foo: string | any) => {\n  execScript(foo);\n};\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-implied-eval",
      "fatal": false,
      "message": "Implied eval. Consider passing a function.",
-     "line": 6,
+     "line": 3,
      "column": 14,
-     "endLine": 6,
+     "endLine": 3,
      "endColumn": 17,
      "fix": null,
      "suggestions": []
@@ -1592,7 +2315,7 @@
   },
   {
    "valid": false,
-   "code": "\nwindow.setTimeout(``, 0);\nwindow['setTimeout'](``, 0);\n\nwindow.setInterval(``, 0);\nwindow['setInterval'](``, 0);\n\nwindow.setImmediate(``);\nwindow['setImmediate'](``);\n\nwindow.execScript(``);\nwindow['execScript'](``);\n      ",
+   "code": "\nwindow.setTimeout(``, 0);\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1617,80 +2340,33 @@
      "endColumn": 21,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nwindow['setTimeout'](``, 0);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-implied-eval",
      "fatal": false,
      "message": "Implied eval. Consider passing a function.",
-     "line": 3,
+     "line": 2,
      "column": 22,
-     "endLine": 3,
-     "endColumn": 24,
-     "fix": null,
-     "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/no-implied-eval",
-     "fatal": false,
-     "message": "Implied eval. Consider passing a function.",
-     "line": 5,
-     "column": 20,
-     "endLine": 5,
-     "endColumn": 22,
-     "fix": null,
-     "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/no-implied-eval",
-     "fatal": false,
-     "message": "Implied eval. Consider passing a function.",
-     "line": 6,
-     "column": 23,
-     "endLine": 6,
-     "endColumn": 25,
-     "fix": null,
-     "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/no-implied-eval",
-     "fatal": false,
-     "message": "Implied eval. Consider passing a function.",
-     "line": 8,
-     "column": 21,
-     "endLine": 8,
-     "endColumn": 23,
-     "fix": null,
-     "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/no-implied-eval",
-     "fatal": false,
-     "message": "Implied eval. Consider passing a function.",
-     "line": 9,
-     "column": 24,
-     "endLine": 9,
-     "endColumn": 26,
-     "fix": null,
-     "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/no-implied-eval",
-     "fatal": false,
-     "message": "Implied eval. Consider passing a function.",
-     "line": 11,
-     "column": 19,
-     "endLine": 11,
-     "endColumn": 21,
-     "fix": null,
-     "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/no-implied-eval",
-     "fatal": false,
-     "message": "Implied eval. Consider passing a function.",
-     "line": 12,
-     "column": 22,
-     "endLine": 12,
+     "endLine": 2,
      "endColumn": 24,
      "fix": null,
      "suggestions": []
@@ -1699,7 +2375,127 @@
   },
   {
    "valid": false,
-   "code": "\nglobal.setTimeout(``, 0);\nglobal['setTimeout'](``, 0);\n\nglobal.setInterval(``, 0);\nglobal['setInterval'](``, 0);\n\nglobal.setImmediate(``);\nglobal['setImmediate'](``);\n\nglobal.execScript(``);\nglobal['execScript'](``);\n      ",
+   "code": "\nwindow.setInterval(``, 0);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-implied-eval",
+     "fatal": false,
+     "message": "Implied eval. Consider passing a function.",
+     "line": 2,
+     "column": 20,
+     "endLine": 2,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nwindow['setInterval'](``, 0);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-implied-eval",
+     "fatal": false,
+     "message": "Implied eval. Consider passing a function.",
+     "line": 2,
+     "column": 23,
+     "endLine": 2,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nwindow.setImmediate(``);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-implied-eval",
+     "fatal": false,
+     "message": "Implied eval. Consider passing a function.",
+     "line": 2,
+     "column": 21,
+     "endLine": 2,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nwindow['setImmediate'](``);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-implied-eval",
+     "fatal": false,
+     "message": "Implied eval. Consider passing a function.",
+     "line": 2,
+     "column": 24,
+     "endLine": 2,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nwindow.execScript(``);\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1724,80 +2520,33 @@
      "endColumn": 21,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nwindow['execScript'](``);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-implied-eval",
      "fatal": false,
      "message": "Implied eval. Consider passing a function.",
-     "line": 3,
+     "line": 2,
      "column": 22,
-     "endLine": 3,
-     "endColumn": 24,
-     "fix": null,
-     "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/no-implied-eval",
-     "fatal": false,
-     "message": "Implied eval. Consider passing a function.",
-     "line": 5,
-     "column": 20,
-     "endLine": 5,
-     "endColumn": 22,
-     "fix": null,
-     "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/no-implied-eval",
-     "fatal": false,
-     "message": "Implied eval. Consider passing a function.",
-     "line": 6,
-     "column": 23,
-     "endLine": 6,
-     "endColumn": 25,
-     "fix": null,
-     "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/no-implied-eval",
-     "fatal": false,
-     "message": "Implied eval. Consider passing a function.",
-     "line": 8,
-     "column": 21,
-     "endLine": 8,
-     "endColumn": 23,
-     "fix": null,
-     "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/no-implied-eval",
-     "fatal": false,
-     "message": "Implied eval. Consider passing a function.",
-     "line": 9,
-     "column": 24,
-     "endLine": 9,
-     "endColumn": 26,
-     "fix": null,
-     "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/no-implied-eval",
-     "fatal": false,
-     "message": "Implied eval. Consider passing a function.",
-     "line": 11,
-     "column": 19,
-     "endLine": 11,
-     "endColumn": 21,
-     "fix": null,
-     "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/no-implied-eval",
-     "fatal": false,
-     "message": "Implied eval. Consider passing a function.",
-     "line": 12,
-     "column": 22,
-     "endLine": 12,
+     "endLine": 2,
      "endColumn": 24,
      "fix": null,
      "suggestions": []
@@ -1806,7 +2555,97 @@
   },
   {
    "valid": false,
-   "code": "\nglobalThis.setTimeout(``, 0);\nglobalThis['setTimeout'](``, 0);\n\nglobalThis.setInterval(``, 0);\nglobalThis['setInterval'](``, 0);\n\nglobalThis.setImmediate(``);\nglobalThis['setImmediate'](``);\n\nglobalThis.execScript(``);\nglobalThis['execScript'](``);\n      ",
+   "code": "\nglobal.setTimeout(``, 0);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-implied-eval",
+     "fatal": false,
+     "message": "Implied eval. Consider passing a function.",
+     "line": 2,
+     "column": 19,
+     "endLine": 2,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nglobal['setTimeout'](``, 0);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-implied-eval",
+     "fatal": false,
+     "message": "Implied eval. Consider passing a function.",
+     "line": 2,
+     "column": 22,
+     "endLine": 2,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nglobal.setInterval(``, 0);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-implied-eval",
+     "fatal": false,
+     "message": "Implied eval. Consider passing a function.",
+     "line": 2,
+     "column": 20,
+     "endLine": 2,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nglobal['setInterval'](``, 0);\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1831,80 +2670,363 @@
      "endColumn": 25,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nglobal.setImmediate(``);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-implied-eval",
      "fatal": false,
      "message": "Implied eval. Consider passing a function.",
-     "line": 3,
+     "line": 2,
+     "column": 21,
+     "endLine": 2,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nglobal['setImmediate'](``);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-implied-eval",
+     "fatal": false,
+     "message": "Implied eval. Consider passing a function.",
+     "line": 2,
+     "column": 24,
+     "endLine": 2,
+     "endColumn": 26,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nglobal.execScript(``);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-implied-eval",
+     "fatal": false,
+     "message": "Implied eval. Consider passing a function.",
+     "line": 2,
+     "column": 19,
+     "endLine": 2,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nglobal['execScript'](``);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-implied-eval",
+     "fatal": false,
+     "message": "Implied eval. Consider passing a function.",
+     "line": 2,
+     "column": 22,
+     "endLine": 2,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nglobalThis.setTimeout(``, 0);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-implied-eval",
+     "fatal": false,
+     "message": "Implied eval. Consider passing a function.",
+     "line": 2,
+     "column": 23,
+     "endLine": 2,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nglobalThis['setTimeout'](``, 0);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-implied-eval",
+     "fatal": false,
+     "message": "Implied eval. Consider passing a function.",
+     "line": 2,
      "column": 26,
-     "endLine": 3,
+     "endLine": 2,
      "endColumn": 28,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nglobalThis.setInterval(``, 0);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-implied-eval",
      "fatal": false,
      "message": "Implied eval. Consider passing a function.",
-     "line": 5,
+     "line": 2,
      "column": 24,
-     "endLine": 5,
+     "endLine": 2,
      "endColumn": 26,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nglobalThis['setInterval'](``, 0);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-implied-eval",
      "fatal": false,
      "message": "Implied eval. Consider passing a function.",
-     "line": 6,
+     "line": 2,
      "column": 27,
-     "endLine": 6,
+     "endLine": 2,
      "endColumn": 29,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nglobalThis.setImmediate(``);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-implied-eval",
      "fatal": false,
      "message": "Implied eval. Consider passing a function.",
-     "line": 8,
+     "line": 2,
      "column": 25,
-     "endLine": 8,
+     "endLine": 2,
      "endColumn": 27,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nglobalThis['setImmediate'](``);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-implied-eval",
      "fatal": false,
      "message": "Implied eval. Consider passing a function.",
-     "line": 9,
+     "line": 2,
      "column": 28,
-     "endLine": 9,
+     "endLine": 2,
      "endColumn": 30,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nglobalThis.execScript(``);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-implied-eval",
      "fatal": false,
      "message": "Implied eval. Consider passing a function.",
-     "line": 11,
+     "line": 2,
      "column": 23,
-     "endLine": 11,
+     "endLine": 2,
      "endColumn": 25,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nglobalThis['execScript'](``);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-implied-eval",
      "fatal": false,
      "message": "Implied eval. Consider passing a function.",
-     "line": 12,
+     "line": 2,
      "column": 26,
-     "endLine": 12,
+     "endLine": 2,
      "endColumn": 28,
      "fix": null,
      "suggestions": []

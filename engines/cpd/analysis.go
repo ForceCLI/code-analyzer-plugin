@@ -160,14 +160,18 @@ func tokenizeFiles(files []string, l lexer) iter.Seq2[int, fileResult] {
 const readBudget = 16 << 20
 
 // collectFiles is FileCollector: the files sorted by absolute path as
-// Java compares strings.  With skipDuplicateFiles, a file whose name and
-// size equal those of a file collected before it is left out, as
+// Java compares strings.  A file that is a symbolic link is left out
+// (PMD 7.29.0).  With skipDuplicateFiles, a file whose name and size
+// equal those of a file collected before it is left out, as
 // FileCollectionUtil's filter does in the order of the input paths.
 func collectFiles(files []string, skipDuplicateFiles bool) []string {
 	var collected []string
 	seen := map[string]bool{}
 	signatures := map[string]bool{}
 	for _, f := range files {
+		if engineapi.IsSymbolicLink(f) {
+			continue
+		}
 		if seen[f] {
 			continue
 		}

@@ -17,6 +17,11 @@ import (
 	"github.com/ForceCLI/code-analyzer-plugin/engineapi"
 )
 
+// The goldfiles are upstream's test/test-data/rules_*.goldfile.json of
+// code-analyzer-core d8ede21, except that rules_OnlyLwcBaseConfig.goldfile.json
+// names eslint-plugin-jest v29.16.0 in the jest rules' URLs, as code analyzer
+// 5.17.0 reports them; upstream's copy names v29.17.1, the version its
+// repository's lock file installs.
 type goldfiles struct {
 	lwc, js, ts, css, html, react, reactA11y, slds, defaults []engineapi.RuleDescription
 }
@@ -49,7 +54,7 @@ func TestEngine_getName_returns_eslint(t *testing.T) {
 
 func TestEngine_getEngineVersion_returns_the_upstream_version(t *testing.T) {
 	version, err := createEngineFromPlugin(t, defaultConfigForTesting(t)).EngineVersion(context.Background())
-	if err != nil || version != "0.47.0" {
+	if err != nil || version != "0.48.0" {
 		t.Errorf("version = %q, %v", version, err)
 	}
 }

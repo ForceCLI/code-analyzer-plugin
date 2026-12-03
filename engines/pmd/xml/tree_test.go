@@ -2,6 +2,7 @@ package xml
 
 import (
 	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
 	"sort"
@@ -350,6 +351,34 @@ func TestParse_without_namespaces_accepts_unbound_prefixes(t *testing.T) {
 	}
 	if _, err := ParseWithOptions(`<a b="1" b="2"/>`, ParseOptions{NamespaceUnaware: true}); err == nil {
 		t.Error("duplicate attributes accepted")
+	}
+}
+
+// DisallowDoctype reports a document type declaration as Xerces does with
+// disallow-doctype-decl (the expected errors were printed by the JDK's
+// Xerces with that feature set).
+func TestParse_with_disallow_doctype_rejects_document_type_declarations(t *testing.T) {
+	disallowed := `DOCTYPE is disallowed when the feature "http://apache.org/xml/features/disallow-doctype-decl" set to true.`
+	for _, c := range []struct{ source, want string }{
+		{"<?xml version=\"1.0\"?>\n<!DOCTYPE a>\n<a/>", "2:10 " + disallowed},
+		{`<!DOCTYPE a [<!ENTITY t "x">]><a>&t;</a>`, "1:10 " + disallowed},
+		{"<!DOCTYPE a [", "1:10 " + disallowed},
+		{"<!-- c --><!DOCTYPE", "1:20 " + disallowed},
+		{"<a/><!DOCTYPE a>", `1:7 Comment must start with "<!--".`},
+		{"<!DOCTYP a><a/>", "1:3 The markup in the document preceding the root element must be well-formed."},
+	} {
+		_, err := ParseWithOptions(c.source, ParseOptions{NamespaceUnaware: true, DisallowDoctype: true})
+		var perr *ParseError
+		if !errors.As(err, &perr) {
+			t.Errorf("%q: %v", c.source, err)
+			continue
+		}
+		if got := fmt.Sprintf("%d:%d %s", perr.Line, perr.Column, perr.Message); got != c.want {
+			t.Errorf("%q: %s, want %s", c.source, got, c.want)
+		}
+	}
+	if _, err := ParseWithOptions(`<!DOCTYPE a [<!ENTITY t "x">]><a>&t;</a>`, ParseOptions{NamespaceUnaware: true}); err != nil {
+		t.Errorf("without DisallowDoctype: %v", err)
 	}
 }
 

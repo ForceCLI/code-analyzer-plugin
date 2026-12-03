@@ -14,7 +14,7 @@ Rules which enforce generally accepted best practices.
           since="6.13.0"
           message="Apex test assert statement should make use of the message parameter."
           class="net.sourceforge.pmd.lang.apex.rule.bestpractices.ApexAssertionsShouldIncludeMessageRule"
-          externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_bestpractices.html#apexassertionsshouldincludemessage">
+          externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_apex_bestpractices.html#apexassertionsshouldincludemessage">
         <description>
 The second parameter of System.assert/third parameter of System.assertEquals/System.assertNotEquals is a message.
 Having a second/third parameter provides more information and makes it easier to debug the test failure and
@@ -42,7 +42,7 @@ public class Foo {
           since="5.5.1"
           message="Apex unit tests should System.assert() or assertEquals() or assertNotEquals()"
           class="net.sourceforge.pmd.lang.apex.rule.bestpractices.ApexUnitTestClassShouldHaveAssertsRule"
-          externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_bestpractices.html#apexunittestclassshouldhaveasserts">
+          externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_apex_bestpractices.html#apexunittestclassshouldhaveasserts">
         <description>
 Apex unit tests should include at least one assertion.  This makes the tests more robust, and using assert
 with messages provide the developer a clearer idea of what the test does.  Custom assert method invocation
@@ -69,7 +69,7 @@ public class Foo {
           since="6.51.0"
           message="Apex unit test classes should have at least one System.runAs() call"
           class="net.sourceforge.pmd.lang.apex.rule.bestpractices.ApexUnitTestClassShouldHaveRunAsRule"
-          externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_bestpractices.html#apexunittestclassshouldhaverunas">
+          externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_apex_bestpractices.html#apexunittestclassshouldhaverunas">
         <description>
 Apex unit tests should include at least one runAs method.  This makes the tests more robust, and independent from the 
 user running it.
@@ -102,12 +102,61 @@ private class TestRunAs {
         </example>
     </rule>
 
+    <rule name="ApexUnitTestClassShouldHaveRunRelevantTestsAnnotation"
+          language="apex"
+          since="7.28.0"
+          message="Apex unit test classes should have either the 'critical' or the 'testFor' modifier of the @IsTest annotation"
+          class="net.sourceforge.pmd.lang.apex.rule.bestpractices.ApexUnitTestClassShouldHaveRunRelevantTestsAnnotationRule"
+          externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_apex_bestpractices.html#apexunittestclassshouldhaverunrelevanttestsannotation">
+        <description>
+Apex unit test classes should declare either `@IsTest(critical=true)` or `@IsTest(testFor='...')` (Beta, Salesforce
+API v66.0+), used together with the `RunRelevantTests` deployment test level. Without one of these modifiers, a test
+class relies entirely on Salesforce's automatic dependency detection to decide whether it runs during a
+`RunRelevantTests` deployment. For test classes covering critical paths, or classes that exercise code reached only
+through dynamic mechanisms (e.g. `Type.forName`, metadata-driven routing/dispatch), automatic detection can miss the
+dependency, and the test class may silently be skipped during a deployment even though the code it protects changed.
+
+Classes whose `meta.xml` declares an API version older than 66.0 are not flagged, since these modifiers aren't
+available to them. Classes whose API version couldn't be determined are still flagged.
+
+See more here: [IsTest Annotation](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_classes_annotation_isTest.htm)
+        </description>
+        <priority>3</priority>
+        <example>
+<![CDATA[
+@isTest
+private class OpportunityEODTest { // not good, no 'critical' or 'testFor' modifier
+    @isTest
+    static void validatesOrgWideBehavior() {
+        // ...
+    }
+}
+
+@isTest(critical=true) // good, explicitly marked as always relevant
+private class OpportunityEODTest {
+    @isTest
+    static void validatesOrgWideBehavior() {
+        // ...
+    }
+}
+
+@isTest(testFor='ApexClass:InvoiceEngine, ApexTrigger:InvoiceTrigger') // good, explicitly tied to its dependencies
+private class InvoiceDynamicFlowTests {
+    @isTest
+    static void validatesDynamicInvocationPath() {
+        // ...
+    }
+}
+]]>
+        </example>
+    </rule>
+
     <rule name="ApexUnitTestMethodShouldHaveIsTestAnnotation"
           since="6.13.0"
           language="apex"
           message="Apex test methods should have @isTest annotation."
           class="net.sourceforge.pmd.lang.rule.xpath.XPathRule"
-          externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_bestpractices.html#apexunittestmethodshouldhaveistestannotation">
+          externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_apex_bestpractices.html#apexunittestmethodshouldhaveistestannotation">
         <description>
 Apex test methods should have `@isTest` annotation instead of the `testMethod` keyword,
 as `testMethod` is deprecated.
@@ -152,7 +201,7 @@ private class ATest {
           since="5.5.1"
           message="Apex unit tests should not use @isTest(seeAllData = true)"
           class="net.sourceforge.pmd.lang.apex.rule.bestpractices.ApexUnitTestShouldNotUseSeeAllDataTrueRule"
-          externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_bestpractices.html#apexunittestshouldnotuseseealldatatrue">
+          externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_apex_bestpractices.html#apexunittestshouldnotuseseealldatatrue">
         <description>
 Apex unit tests should not use @isTest(seeAllData=true) because it opens up the existing database data for unexpected modification by tests.
         </description>
@@ -177,7 +226,7 @@ public class Foo {
           language="apex"
           message="Usage of @Future annotation should be limited. Consider implementing the Queueable interface instead."
           class="net.sourceforge.pmd.lang.rule.xpath.XPathRule"
-          externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_bestpractices.html#avoidfutureannotation">
+          externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_apex_bestpractices.html#avoidfutureannotation">
         <description>
 Usage of the `@Future` annotation should be limited. The `@Future` annotation is a legacy way to execute asynchronous Apex code, but it has several limitations:
 - Methods must be static
@@ -248,7 +297,7 @@ public class QueueableExample implements Queueable, Finalizer {
           since="5.5.0"
           message="Avoid using global modifier"
           class="net.sourceforge.pmd.lang.apex.rule.bestpractices.AvoidGlobalModifierRule"
-          externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_bestpractices.html#avoidglobalmodifier">
+          externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_apex_bestpractices.html#avoidglobalmodifier">
         <description>
 Global classes should be avoided (especially in managed packages) as they can never be deleted or changed in signature. Always check twice if something needs to be global.
 Many interfaces (e.g. Batch) required global modifiers in the past but don't require this anymore. Don't lock yourself in.
@@ -270,7 +319,7 @@ global class Unchangeable {
           since="5.5.0"
           message="Avoid logic in triggers"
           class="net.sourceforge.pmd.lang.apex.rule.bestpractices.AvoidLogicInTriggerRule"
-          externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_bestpractices.html#avoidlogicintrigger">
+          externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_apex_bestpractices.html#avoidlogicintrigger">
         <description>
 As triggers do not allow methods like regular classes they are less flexible and suited to apply good encapsulation style.
 Therefore delegate the triggers work to a regular class (often called Trigger handler class).
@@ -302,7 +351,7 @@ trigger Accounts on Account (before insert, before update, before delete, after 
           language="apex"
           message="Calls to System.debug should specify a logging level."
           class="net.sourceforge.pmd.lang.rule.xpath.XPathRule"
-          externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_bestpractices.html#debugsshoulduselogginglevel">
+          externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_apex_bestpractices.html#debugsshoulduselogginglevel">
        <description>
 The first parameter of System.debug, when using the signature with two parameters, is a LoggingLevel enum.
 
@@ -340,7 +389,7 @@ public class Foo {
           language="apex"
           message="This Queueable doesn't attach a Finalizer"
           class="net.sourceforge.pmd.lang.apex.rule.bestpractices.QueueableWithoutFinalizerRule"
-          externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_bestpractices.html#queueablewithoutfinalizer">
+          externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_apex_bestpractices.html#queueablewithoutfinalizer">
         <description>
             Detects when the Queueable interface is used but a Finalizer is not attached.
             It is best practice to call the `System.attachFinalizer(Finalizer f)` method within the `execute` method of a class which implements the `Queueable` interface.
@@ -392,7 +441,7 @@ public class UserUpdater implements Queueable, Finalizer {
           language="apex"
           message="Variable ''{0}'' defined but not used"
           class="net.sourceforge.pmd.lang.apex.rule.bestpractices.UnusedLocalVariableRule"
-          externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_bestpractices.html#unusedlocalvariable">
+          externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_apex_bestpractices.html#unusedlocalvariable">
         <description>
 Detects when a local variable is declared and/or assigned but not used.
         </description>

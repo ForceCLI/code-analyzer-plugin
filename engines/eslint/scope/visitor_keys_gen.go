@@ -311,7 +311,7 @@ var babelChildVisitorKeys = map[string][]string{
 	"TSNumberKeyword":                 {},
 	"TSObjectKeyword":                 {},
 	"TSOptionalType":                  {"typeAnnotation"},
-	"TSParameterProperty":             {"parameter"},
+	"TSParameterProperty":             {"decorators", "parameter"},
 	"TSParenthesizedType":             {"typeAnnotation"},
 	"TSPropertySignature":             {"key", "typeAnnotation"},
 	"TSQualifiedName":                 {"left", "right"},

@@ -1,6 +1,6 @@
 // Package typeutil ports the helpers with type information that the
-// typed rules of @typescript-eslint/eslint-plugin 8.68.0 use: those of
-// ts-api-utils 2.5.0, @typescript-eslint/type-utils 8.68.0 and the
+// typed rules of @typescript-eslint/eslint-plugin 8.74.0 use: those of
+// ts-api-utils 2.5.0, @typescript-eslint/type-utils 8.74.0 and the
 // plugin's dist/util, on TypeScript 7's checker (tsapi).
 //
 // TypeScript 7 does not escape symbol names: a property named __a is

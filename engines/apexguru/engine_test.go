@@ -87,7 +87,7 @@ func TestEngineNameAndVersion(t *testing.T) {
 	if h.engine.Name() != "apexguru" {
 		t.Errorf("Name() = %q", h.engine.Name())
 	}
-	if v, err := h.engine.EngineVersion(context.Background()); err != nil || v != "0.43.0" {
+	if v, err := h.engine.EngineVersion(context.Background()); err != nil || v != "0.44.0" {
 		t.Errorf("EngineVersion() = %q, %v", v, err)
 	}
 }

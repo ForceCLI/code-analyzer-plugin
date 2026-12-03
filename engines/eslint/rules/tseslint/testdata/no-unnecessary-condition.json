@@ -599,6 +599,186 @@
   },
   {
    "valid": true,
+   "code": "\nconst truthy = <T,>(value: Awaited<T>) => (value ? 1 : 2);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst nullish = <T,>(value: Awaited<T>) => value ?? 1;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst fromPromise = async <T,>(promise: Promise<T>) => {\n  const value = await promise;\n  return value ? 1 : 2;\n};\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype Id<T> = T extends unknown ? T : never;\nfunction test<T>(t: Id<T>) {\n  return t ? 'yes' : 'no';\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst truthyUnion = <T,>(value: Awaited<T> | string) => (value ? 1 : 2);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst truthy = <T extends string>(value: Awaited<T>) => (value ? 1 : 2);\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst nullish = <T extends Promise<string | null>>(value: Awaited<T>) =>\n  value ?? 1;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst isUndefined = <T,>(value: Awaited<T>) => value === undefined;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst isNull = <T,>(value: Awaited<T>) => value === null;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction test<T, K extends keyof T>(value: Awaited<T[K]>) {\n  return value ?? 1;\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
    "code": "\nfunction test<T>(arg: T, key: keyof T) {\n  if (arg[key]?.toString()) {\n  }\n}\n    ",
    "options": [],
    "parser": "typescript",
@@ -1107,7 +1287,7 @@
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
-   "filename": "file.ts",
+   "filename": "noUncheckedIndexedAccess/file.ts",
    "parserOptions": {
     "ecmaFeatures": {
      "jsx": true
@@ -1115,7 +1295,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.noUncheckedIndexedAccess.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1179,7 +1359,7 @@
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
-   "filename": "file.ts",
+   "filename": "noUncheckedIndexedAccess/file.ts",
    "parserOptions": {
     "ecmaFeatures": {
      "jsx": true
@@ -1187,7 +1367,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.noUncheckedIndexedAccess.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1248,6 +1428,42 @@
   {
    "valid": true,
    "code": "\ndeclare const b1: boolean;\ndeclare const b2: true;\nconst x = b1 && b2;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction test(foo?: boolean, bar?: boolean) {\n  return (foo && 'foo') || (bar && 'bar');\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare const b1: boolean;\ndeclare const b2: boolean;\nconst x = (b1 && 'b1') || b2;\n    ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -2095,7 +2311,7 @@
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
-   "filename": "file.ts",
+   "filename": "noUncheckedIndexedAccess/file.ts",
    "parserOptions": {
     "ecmaFeatures": {
      "jsx": true
@@ -2103,7 +2319,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.noUncheckedIndexedAccess.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -2113,7 +2329,7 @@
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
-   "filename": "file.ts",
+   "filename": "noUncheckedIndexedAccess/file.ts",
    "parserOptions": {
     "ecmaFeatures": {
      "jsx": true
@@ -2121,7 +2337,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.noUncheckedIndexedAccess.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -2131,7 +2347,7 @@
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
-   "filename": "file.ts",
+   "filename": "noUncheckedIndexedAccess/file.ts",
    "parserOptions": {
     "ecmaFeatures": {
      "jsx": true
@@ -2139,7 +2355,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.noUncheckedIndexedAccess.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -2149,7 +2365,7 @@
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
-   "filename": "file.ts",
+   "filename": "noUncheckedIndexedAccess/file.ts",
    "parserOptions": {
     "ecmaFeatures": {
      "jsx": true
@@ -2157,7 +2373,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.noUncheckedIndexedAccess.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -2167,7 +2383,7 @@
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
-   "filename": "file.ts",
+   "filename": "noUncheckedIndexedAccess/file.ts",
    "parserOptions": {
     "ecmaFeatures": {
      "jsx": true
@@ -2175,7 +2391,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.noUncheckedIndexedAccess.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -2185,7 +2401,7 @@
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
-   "filename": "file.ts",
+   "filename": "noUncheckedIndexedAccess/file.ts",
    "parserOptions": {
     "ecmaFeatures": {
      "jsx": true
@@ -2193,7 +2409,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.noUncheckedIndexedAccess.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -2203,7 +2419,7 @@
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
-   "filename": "file.ts",
+   "filename": "noUncheckedIndexedAccess/file.ts",
    "parserOptions": {
     "ecmaFeatures": {
      "jsx": true
@@ -2211,7 +2427,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.noUncheckedIndexedAccess.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -2221,7 +2437,7 @@
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
-   "filename": "file.ts",
+   "filename": "noUncheckedIndexedAccess/file.ts",
    "parserOptions": {
     "ecmaFeatures": {
      "jsx": true
@@ -2229,7 +2445,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.noUncheckedIndexedAccess.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -2455,6 +2671,96 @@
   },
   {
    "valid": true,
+   "code": "\ntype Fields = {\n  hello?: number;\n  world?: boolean;\n};\n\nlet fields: Fields = {};\n\nfor (const key of ['hello', 'world'] as const) {\n  fields[key] ??= undefined;\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype Fields = {\n  hello?: boolean | number;\n  world?: boolean;\n};\n\nlet fields: Fields = {};\n\nfor (const key of ['hello', 'world'] as const) {\n  fields[key] ??= undefined;\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype Fields = {\n  hello?: number;\n  world?: 1 | 2 | 3;\n};\n\nlet fields: Fields = {};\n\nfor (const key of ['hello', 'world'] as const) {\n  fields[key] ??= undefined;\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype Fields = {\n  hello?: 1 | 2 | 4;\n  world?: 1 | 3 | 5;\n};\n\nlet fields: Fields = {};\n\nfor (const key of ['hello', 'world'] as const) {\n  fields[key] ??= undefined;\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ninterface Foo {\n  bizz?: number;\n  buzz?: boolean;\n}\n\nlet fields: Fields = {};\n\nfor (const key of ['bizz', 'buzz'] as const) {\n  fields[key] ??= undefined;\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
    "code": "\nenum Keys {\n  A = 'A',\n  B = 'B',\n}\ntype Foo = {\n  [Keys.A]: number | null;\n  [Keys.B]: number;\n};\ndeclare const foo: Foo;\ndeclare const key: Keys;\nfoo[key] ??= 1;\n    ",
    "options": [],
    "parser": "typescript",
@@ -2477,7 +2783,7 @@
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
-   "filename": "file.ts",
+   "filename": "exactOptionalPropertyTypes/file.ts",
    "parserOptions": {
     "ecmaFeatures": {
      "jsx": true
@@ -2485,7 +2791,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.exactOptionalPropertyTypes.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -2495,7 +2801,7 @@
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
-   "filename": "file.ts",
+   "filename": "exactOptionalPropertyTypes/file.ts",
    "parserOptions": {
     "ecmaFeatures": {
      "jsx": true
@@ -2503,7 +2809,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.exactOptionalPropertyTypes.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -2513,7 +2819,7 @@
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
-   "filename": "file.ts",
+   "filename": "exactOptionalPropertyTypes/file.ts",
    "parserOptions": {
     "ecmaFeatures": {
      "jsx": true
@@ -2521,7 +2827,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.exactOptionalPropertyTypes.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -2585,7 +2891,7 @@
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
-   "filename": "file.ts",
+   "filename": "noUncheckedIndexedAccess/file.ts",
    "parserOptions": {
     "ecmaFeatures": {
      "jsx": true
@@ -2593,7 +2899,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.noUncheckedIndexedAccess.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -2707,7 +3013,7 @@
   },
   {
    "valid": true,
-   "code": "\nclass ConsistentRand {\n  #rand?: number;\n\n  getCachedRand() {\n    this.#rand ??= Math.random();\n    return this.#rand;\n  }\n}\n      ",
+   "code": "\ndeclare function maybe<T>(v: T): T | void;\nconst a = maybe({ key1: { key2: maybe({ i: 1 }) } })?.key1.key2?.i;\n    ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -2719,7 +3025,61 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.exactOptionalPropertyTypes.json"
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype Foo = { bar: { baz: number } | void } | null;\ndeclare const foo: Foo;\nfoo?.bar?.baz;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare function maybeFn(): { fn: (() => number) | void } | undefined;\nmaybeFn()?.fn?.();\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass ConsistentRand {\n  #rand?: number;\n\n  getCachedRand() {\n    this.#rand ??= Math.random();\n    return this.#rand;\n  }\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "exactOptionalPropertyTypes/file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
    },
    "messages": []
   },
@@ -3011,7 +3371,7 @@
   },
   {
    "valid": true,
-   "code": "\ntype A = { [name in Lowercase<string>]?: A };\ndeclare const a: A;\na.a?.a?.a;\n    ",
+   "code": "\ntype A = { [name in Lowercase<string>]?: A };\ndeclare const a: A;\na.a?.a?.a;\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -3029,7 +3389,7 @@
   },
   {
    "valid": true,
-   "code": "\ninterface T {\n  [name: Lowercase<string>]: {\n    [name: Lowercase<string>]: {\n      [name: Lowercase<string>]: {\n        value: 'value';\n      };\n    };\n  };\n  [name: Uppercase<string>]: null | {\n    [name: Uppercase<string>]: null | {\n      [name: Uppercase<string>]: null | {\n        VALUE: 'VALUE';\n      };\n    };\n  };\n}\n\ndeclare const t: T;\n\nt.a.a.a.value;\nt.A?.A?.A?.VALUE;\n    ",
+   "code": "\ninterface T {\n  [name: Lowercase<string>]: {\n    [name: Lowercase<string>]: {\n      [name: Lowercase<string>]: {\n        value: 'value';\n      };\n    };\n  };\n  [name: Uppercase<string>]: null | {\n    [name: Uppercase<string>]: null | {\n      [name: Uppercase<string>]: null | {\n        VALUE: 'VALUE';\n      };\n    };\n  };\n}\n\ndeclare const t: T;\n\nt.a.a.a.value;\nt.A?.A?.A?.VALUE;\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -3047,7 +3407,7 @@
   },
   {
    "valid": false,
-   "code": "\nconst b1 = true;\ndeclare const b2: boolean;\nconst t1 = b1 && b2;\nconst t2 = b1 || b2;\nif (b1 && b2) {\n}\nif (b2 && b1) {\n}\nwhile (b1 && b2) {}\nwhile (b2 && b1) {}\nfor (let i = 0; b1 && b2; i++) {\n  break;\n}\nconst t1 = b1 && b2 ? 'yes' : 'no';\nconst t1 = b2 && b1 ? 'yes' : 'no';\nswitch (b1) {\n  case true:\n  default:\n}\n      ",
+   "code": "\nconst b1 = true;\ndeclare const b2: boolean;\nconst t1 = b1 && b2;\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -3072,102 +3432,273 @@
      "endColumn": 14,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst b1 = true;\ndeclare const b2: boolean;\nconst t2 = b1 || b2;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unnecessary-condition",
      "fatal": false,
      "message": "Unnecessary conditional, value is always truthy.",
-     "line": 5,
+     "line": 4,
      "column": 12,
-     "endLine": 5,
+     "endLine": 4,
      "endColumn": 14,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst b1 = true;\ndeclare const b2: boolean;\nif (b1 && b2) {\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unnecessary-condition",
      "fatal": false,
      "message": "Unnecessary conditional, value is always truthy.",
-     "line": 6,
+     "line": 4,
      "column": 5,
-     "endLine": 6,
+     "endLine": 4,
      "endColumn": 7,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst b1 = true;\ndeclare const b2: boolean;\nif (b2 && b1) {\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unnecessary-condition",
      "fatal": false,
      "message": "Unnecessary conditional, value is always truthy.",
-     "line": 8,
+     "line": 4,
      "column": 11,
-     "endLine": 8,
+     "endLine": 4,
      "endColumn": 13,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst b1 = true;\ndeclare const b2: boolean;\nwhile (b1 && b2) {}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unnecessary-condition",
      "fatal": false,
      "message": "Unnecessary conditional, value is always truthy.",
-     "line": 10,
+     "line": 4,
      "column": 8,
-     "endLine": 10,
+     "endLine": 4,
      "endColumn": 10,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst b1 = true;\ndeclare const b2: boolean;\nwhile (b2 && b1) {}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unnecessary-condition",
      "fatal": false,
      "message": "Unnecessary conditional, value is always truthy.",
-     "line": 11,
+     "line": 4,
      "column": 14,
-     "endLine": 11,
+     "endLine": 4,
      "endColumn": 16,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst b1 = true;\ndeclare const b2: boolean;\nfor (let i = 0; b1 && b2; i++) {\n  break;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unnecessary-condition",
      "fatal": false,
      "message": "Unnecessary conditional, value is always truthy.",
-     "line": 12,
+     "line": 4,
      "column": 17,
-     "endLine": 12,
+     "endLine": 4,
      "endColumn": 19,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst b1 = true;\ndeclare const b2: boolean;\nconst t1 = b1 && b2 ? 'yes' : 'no';\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unnecessary-condition",
      "fatal": false,
      "message": "Unnecessary conditional, value is always truthy.",
-     "line": 15,
+     "line": 4,
      "column": 12,
-     "endLine": 15,
+     "endLine": 4,
      "endColumn": 14,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst b1 = true;\ndeclare const b2: boolean;\nconst t1 = b2 && b1 ? 'yes' : 'no';\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unnecessary-condition",
      "fatal": false,
      "message": "Unnecessary conditional, value is always truthy.",
-     "line": 16,
+     "line": 4,
      "column": 18,
-     "endLine": 16,
+     "endLine": 4,
      "endColumn": 20,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst b1 = true;\nswitch (b1) {\n  case true:\n  default:\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unnecessary-condition",
      "fatal": false,
      "message": "Unnecessary conditional, comparison is always true, since `true === true` is true.",
-     "line": 18,
+     "line": 4,
      "column": 8,
-     "endLine": 18,
+     "endLine": 4,
      "endColumn": 12,
      "fix": null,
      "suggestions": []
@@ -3536,7 +4067,7 @@
   },
   {
    "valid": false,
-   "code": "\ndeclare const b1: boolean;\ndeclare const b2: boolean;\nif (true && b1 && b2) {\n}\nif (b1 && false && b2) {\n}\nif (b1 || b2 || true) {\n}\n      ",
+   "code": "\ndeclare const b1: boolean;\ndeclare const b2: boolean;\nif (true && b1 && b2) {\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -3561,26 +4092,214 @@
      "endColumn": 9,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const b1: boolean;\ndeclare const b2: boolean;\nif (b1 && false && b2) {\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unnecessary-condition",
      "fatal": false,
      "message": "Unnecessary conditional, value is always falsy.",
-     "line": 6,
+     "line": 4,
      "column": 11,
-     "endLine": 6,
+     "endLine": 4,
      "endColumn": 16,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const b1: boolean;\ndeclare const b2: boolean;\nif (b1 || b2 || true) {\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unnecessary-condition",
      "fatal": false,
      "message": "Unnecessary conditional, value is always truthy.",
-     "line": 8,
+     "line": 4,
      "column": 17,
-     "endLine": 8,
+     "endLine": 4,
      "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const b1: boolean;\ndeclare const b2: boolean;\nif ((b1 && 'b1') || b2) {\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-condition",
+     "fatal": false,
+     "message": "Unnecessary conditional, value is always truthy.",
+     "line": 4,
+     "column": 12,
+     "endLine": 4,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const b1: boolean;\ndeclare const b2: boolean;\ndo {} while ((b1 && 'b1') || b2);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-condition",
+     "fatal": false,
+     "message": "Unnecessary conditional, value is always truthy.",
+     "line": 4,
+     "column": 21,
+     "endLine": 4,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const b1: boolean;\ndeclare const b2: boolean;\nfor (; (b1 && 'b1') || b2;) {}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-condition",
+     "fatal": false,
+     "message": "Unnecessary conditional, value is always truthy.",
+     "line": 4,
+     "column": 15,
+     "endLine": 4,
+     "endColumn": 19,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const b1: boolean;\ndeclare const b2: boolean;\nif (!((b1 && 'b1') || b2)) {\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-condition",
+     "fatal": false,
+     "message": "Unnecessary conditional, value is always truthy.",
+     "line": 4,
+     "column": 14,
+     "endLine": 4,
+     "endColumn": 18,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const b1: boolean;\ndeclare const b2: boolean;\nconst t1 = b1 && 'b1' && b2;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-condition",
+     "fatal": false,
+     "message": "Unnecessary conditional, value is always truthy.",
+     "line": 4,
+     "column": 18,
+     "endLine": 4,
+     "endColumn": 22,
      "fix": null,
      "suggestions": []
     }
@@ -4278,7 +4997,7 @@
   },
   {
    "valid": false,
-   "code": "\nfunction test(a: string) {\n  const t1 = a === undefined;\n  const t2 = undefined === a;\n  const t3 = a !== undefined;\n  const t4 = undefined !== a;\n  const t5 = a === null;\n  const t6 = null === a;\n  const t7 = a !== null;\n  const t8 = null !== a;\n}\n      ",
+   "code": "\nfunction test(a: string) {\n  const t1 = a === undefined;\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -4303,152 +5022,12 @@
      "endColumn": 29,
      "fix": null,
      "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/no-unnecessary-condition",
-     "fatal": false,
-     "message": "Unnecessary conditional, the types have no overlap.",
-     "line": 4,
-     "column": 14,
-     "endLine": 4,
-     "endColumn": 29,
-     "fix": null,
-     "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/no-unnecessary-condition",
-     "fatal": false,
-     "message": "Unnecessary conditional, the types have no overlap.",
-     "line": 5,
-     "column": 14,
-     "endLine": 5,
-     "endColumn": 29,
-     "fix": null,
-     "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/no-unnecessary-condition",
-     "fatal": false,
-     "message": "Unnecessary conditional, the types have no overlap.",
-     "line": 6,
-     "column": 14,
-     "endLine": 6,
-     "endColumn": 29,
-     "fix": null,
-     "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/no-unnecessary-condition",
-     "fatal": false,
-     "message": "Unnecessary conditional, the types have no overlap.",
-     "line": 7,
-     "column": 14,
-     "endLine": 7,
-     "endColumn": 24,
-     "fix": null,
-     "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/no-unnecessary-condition",
-     "fatal": false,
-     "message": "Unnecessary conditional, the types have no overlap.",
-     "line": 8,
-     "column": 14,
-     "endLine": 8,
-     "endColumn": 24,
-     "fix": null,
-     "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/no-unnecessary-condition",
-     "fatal": false,
-     "message": "Unnecessary conditional, the types have no overlap.",
-     "line": 9,
-     "column": 14,
-     "endLine": 9,
-     "endColumn": 24,
-     "fix": null,
-     "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/no-unnecessary-condition",
-     "fatal": false,
-     "message": "Unnecessary conditional, the types have no overlap.",
-     "line": 10,
-     "column": 14,
-     "endLine": 10,
-     "endColumn": 24,
-     "fix": null,
-     "suggestions": []
     }
    ]
   },
   {
    "valid": false,
-   "code": "\nfunction test(a?: string) {\n  const t1 = a === undefined;\n  const t2 = undefined === a;\n  const t3 = a !== undefined;\n  const t4 = undefined !== a;\n  const t5 = a === null;\n  const t6 = null === a;\n  const t7 = a !== null;\n  const t8 = null !== a;\n}\n      ",
-   "options": [],
-   "parser": "typescript",
-   "sourceType": "module",
-   "filename": "file.ts",
-   "parserOptions": {
-    "ecmaFeatures": {
-     "jsx": true
-    },
-    "jsxPragma": null,
-    "ecmaVersion": "latest",
-    "sourceType": "module",
-    "projectService": true
-   },
-   "messages": [
-    {
-     "ruleId": "@typescript-eslint/no-unnecessary-condition",
-     "fatal": false,
-     "message": "Unnecessary conditional, the types have no overlap.",
-     "line": 7,
-     "column": 14,
-     "endLine": 7,
-     "endColumn": 24,
-     "fix": null,
-     "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/no-unnecessary-condition",
-     "fatal": false,
-     "message": "Unnecessary conditional, the types have no overlap.",
-     "line": 8,
-     "column": 14,
-     "endLine": 8,
-     "endColumn": 24,
-     "fix": null,
-     "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/no-unnecessary-condition",
-     "fatal": false,
-     "message": "Unnecessary conditional, the types have no overlap.",
-     "line": 9,
-     "column": 14,
-     "endLine": 9,
-     "endColumn": 24,
-     "fix": null,
-     "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/no-unnecessary-condition",
-     "fatal": false,
-     "message": "Unnecessary conditional, the types have no overlap.",
-     "line": 10,
-     "column": 14,
-     "endLine": 10,
-     "endColumn": 24,
-     "fix": null,
-     "suggestions": []
-    }
-   ]
-  },
-  {
-   "valid": false,
-   "code": "\nfunction test(a: null | string) {\n  const t1 = a === undefined;\n  const t2 = undefined === a;\n  const t3 = a !== undefined;\n  const t4 = undefined !== a;\n  const t5 = a === null;\n  const t6 = null === a;\n  const t7 = a !== null;\n  const t8 = null !== a;\n}\n      ",
+   "code": "\nfunction test(a: string) {\n  const t2 = undefined === a;\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -4473,36 +5052,33 @@
      "endColumn": 29,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction test(a: string) {\n  const t3 = a !== undefined;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unnecessary-condition",
      "fatal": false,
      "message": "Unnecessary conditional, the types have no overlap.",
-     "line": 4,
+     "line": 3,
      "column": 14,
-     "endLine": 4,
-     "endColumn": 29,
-     "fix": null,
-     "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/no-unnecessary-condition",
-     "fatal": false,
-     "message": "Unnecessary conditional, the types have no overlap.",
-     "line": 5,
-     "column": 14,
-     "endLine": 5,
-     "endColumn": 29,
-     "fix": null,
-     "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/no-unnecessary-condition",
-     "fatal": false,
-     "message": "Unnecessary conditional, the types have no overlap.",
-     "line": 6,
-     "column": 14,
-     "endLine": 6,
+     "endLine": 3,
      "endColumn": 29,
      "fix": null,
      "suggestions": []
@@ -4511,7 +5087,397 @@
   },
   {
    "valid": false,
-   "code": "\nfunction test<T extends object>(a: T) {\n  const t1 = a == null;\n  const t2 = null == a;\n  const t3 = a != null;\n  const t4 = null != a;\n  const t5 = a == undefined;\n  const t6 = undefined == a;\n  const t7 = a != undefined;\n  const t8 = undefined != a;\n  const t9 = a === null;\n  const t10 = null === a;\n  const t11 = a !== null;\n  const t12 = null !== a;\n  const t13 = a === undefined;\n  const t14 = undefined === a;\n  const t15 = a !== undefined;\n  const t16 = undefined !== a;\n}\n      ",
+   "code": "\nfunction test(a: string) {\n  const t4 = undefined !== a;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-condition",
+     "fatal": false,
+     "message": "Unnecessary conditional, the types have no overlap.",
+     "line": 3,
+     "column": 14,
+     "endLine": 3,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction test(a: string) {\n  const t5 = a === null;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-condition",
+     "fatal": false,
+     "message": "Unnecessary conditional, the types have no overlap.",
+     "line": 3,
+     "column": 14,
+     "endLine": 3,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction test(a: string) {\n  const t6 = null === a;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-condition",
+     "fatal": false,
+     "message": "Unnecessary conditional, the types have no overlap.",
+     "line": 3,
+     "column": 14,
+     "endLine": 3,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction test(a: string) {\n  const t7 = a !== null;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-condition",
+     "fatal": false,
+     "message": "Unnecessary conditional, the types have no overlap.",
+     "line": 3,
+     "column": 14,
+     "endLine": 3,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction test(a: string) {\n  const t8 = null !== a;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-condition",
+     "fatal": false,
+     "message": "Unnecessary conditional, the types have no overlap.",
+     "line": 3,
+     "column": 14,
+     "endLine": 3,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction test(a?: string) {\n  const t1 = a === undefined;\n  const t2 = undefined === a;\n  const t3 = a !== undefined;\n  const t4 = undefined !== a;\n  const t5 = a === null;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-condition",
+     "fatal": false,
+     "message": "Unnecessary conditional, the types have no overlap.",
+     "line": 7,
+     "column": 14,
+     "endLine": 7,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction test(a?: string) {\n  const t1 = a === undefined;\n  const t2 = undefined === a;\n  const t3 = a !== undefined;\n  const t4 = undefined !== a;\n  const t6 = null === a;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-condition",
+     "fatal": false,
+     "message": "Unnecessary conditional, the types have no overlap.",
+     "line": 7,
+     "column": 14,
+     "endLine": 7,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction test(a?: string) {\n  const t1 = a === undefined;\n  const t2 = undefined === a;\n  const t3 = a !== undefined;\n  const t4 = undefined !== a;\n  const t7 = a !== null;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-condition",
+     "fatal": false,
+     "message": "Unnecessary conditional, the types have no overlap.",
+     "line": 7,
+     "column": 14,
+     "endLine": 7,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction test(a?: string) {\n  const t1 = a === undefined;\n  const t2 = undefined === a;\n  const t3 = a !== undefined;\n  const t4 = undefined !== a;\n  const t8 = null !== a;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-condition",
+     "fatal": false,
+     "message": "Unnecessary conditional, the types have no overlap.",
+     "line": 7,
+     "column": 14,
+     "endLine": 7,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction test(a: null | string) {\n  const t1 = a === undefined;\n  const t5 = a === null;\n  const t6 = null === a;\n  const t7 = a !== null;\n  const t8 = null !== a;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-condition",
+     "fatal": false,
+     "message": "Unnecessary conditional, the types have no overlap.",
+     "line": 3,
+     "column": 14,
+     "endLine": 3,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction test(a: null | string) {\n  const t2 = undefined === a;\n  const t5 = a === null;\n  const t6 = null === a;\n  const t7 = a !== null;\n  const t8 = null !== a;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-condition",
+     "fatal": false,
+     "message": "Unnecessary conditional, the types have no overlap.",
+     "line": 3,
+     "column": 14,
+     "endLine": 3,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction test(a: null | string) {\n  const t3 = a !== undefined;\n  const t5 = a === null;\n  const t6 = null === a;\n  const t7 = a !== null;\n  const t8 = null !== a;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-condition",
+     "fatal": false,
+     "message": "Unnecessary conditional, the types have no overlap.",
+     "line": 3,
+     "column": 14,
+     "endLine": 3,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction test(a: null | string) {\n  const t4 = undefined !== a;\n  const t5 = a === null;\n  const t6 = null === a;\n  const t7 = a !== null;\n  const t8 = null !== a;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-condition",
+     "fatal": false,
+     "message": "Unnecessary conditional, the types have no overlap.",
+     "line": 3,
+     "column": 14,
+     "endLine": 3,
+     "endColumn": 29,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction test<T extends object>(a: T) {\n  const t1 = a == null;\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -4536,168 +5502,453 @@
      "endColumn": 23,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction test<T extends object>(a: T) {\n  const t2 = null == a;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unnecessary-condition",
      "fatal": false,
      "message": "Unnecessary conditional, the types have no overlap.",
-     "line": 4,
+     "line": 3,
      "column": 14,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 23,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction test<T extends object>(a: T) {\n  const t3 = a != null;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unnecessary-condition",
      "fatal": false,
      "message": "Unnecessary conditional, the types have no overlap.",
-     "line": 5,
+     "line": 3,
      "column": 14,
-     "endLine": 5,
+     "endLine": 3,
      "endColumn": 23,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction test<T extends object>(a: T) {\n  const t4 = null != a;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unnecessary-condition",
      "fatal": false,
      "message": "Unnecessary conditional, the types have no overlap.",
-     "line": 6,
+     "line": 3,
      "column": 14,
-     "endLine": 6,
+     "endLine": 3,
      "endColumn": 23,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction test<T extends object>(a: T) {\n  const t5 = a == undefined;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unnecessary-condition",
      "fatal": false,
      "message": "Unnecessary conditional, the types have no overlap.",
-     "line": 7,
+     "line": 3,
      "column": 14,
-     "endLine": 7,
+     "endLine": 3,
      "endColumn": 28,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction test<T extends object>(a: T) {\n  const t6 = undefined == a;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unnecessary-condition",
      "fatal": false,
      "message": "Unnecessary conditional, the types have no overlap.",
-     "line": 8,
+     "line": 3,
      "column": 14,
-     "endLine": 8,
+     "endLine": 3,
      "endColumn": 28,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction test<T extends object>(a: T) {\n  const t7 = a != undefined;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unnecessary-condition",
      "fatal": false,
      "message": "Unnecessary conditional, the types have no overlap.",
-     "line": 9,
+     "line": 3,
      "column": 14,
-     "endLine": 9,
+     "endLine": 3,
      "endColumn": 28,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction test<T extends object>(a: T) {\n  const t8 = undefined != a;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unnecessary-condition",
      "fatal": false,
      "message": "Unnecessary conditional, the types have no overlap.",
-     "line": 10,
+     "line": 3,
      "column": 14,
-     "endLine": 10,
+     "endLine": 3,
      "endColumn": 28,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction test<T extends object>(a: T) {\n  const t9 = a === null;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unnecessary-condition",
      "fatal": false,
      "message": "Unnecessary conditional, the types have no overlap.",
-     "line": 11,
+     "line": 3,
      "column": 14,
-     "endLine": 11,
+     "endLine": 3,
      "endColumn": 24,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction test<T extends object>(a: T) {\n  const t10 = null === a;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unnecessary-condition",
      "fatal": false,
      "message": "Unnecessary conditional, the types have no overlap.",
-     "line": 12,
+     "line": 3,
      "column": 15,
-     "endLine": 12,
+     "endLine": 3,
      "endColumn": 25,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction test<T extends object>(a: T) {\n  const t11 = a !== null;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unnecessary-condition",
      "fatal": false,
      "message": "Unnecessary conditional, the types have no overlap.",
-     "line": 13,
+     "line": 3,
      "column": 15,
-     "endLine": 13,
+     "endLine": 3,
      "endColumn": 25,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction test<T extends object>(a: T) {\n  const t12 = null !== a;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unnecessary-condition",
      "fatal": false,
      "message": "Unnecessary conditional, the types have no overlap.",
-     "line": 14,
+     "line": 3,
      "column": 15,
-     "endLine": 14,
+     "endLine": 3,
      "endColumn": 25,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction test<T extends object>(a: T) {\n  const t13 = a === undefined;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unnecessary-condition",
      "fatal": false,
      "message": "Unnecessary conditional, the types have no overlap.",
-     "line": 15,
+     "line": 3,
      "column": 15,
-     "endLine": 15,
+     "endLine": 3,
      "endColumn": 30,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction test<T extends object>(a: T) {\n  const t14 = undefined === a;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unnecessary-condition",
      "fatal": false,
      "message": "Unnecessary conditional, the types have no overlap.",
-     "line": 16,
+     "line": 3,
      "column": 15,
-     "endLine": 16,
+     "endLine": 3,
      "endColumn": 30,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction test<T extends object>(a: T) {\n  const t15 = a !== undefined;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unnecessary-condition",
      "fatal": false,
      "message": "Unnecessary conditional, the types have no overlap.",
-     "line": 17,
+     "line": 3,
      "column": 15,
-     "endLine": 17,
+     "endLine": 3,
      "endColumn": 30,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction test<T extends object>(a: T) {\n  const t16 = undefined !== a;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unnecessary-condition",
      "fatal": false,
      "message": "Unnecessary conditional, the types have no overlap.",
-     "line": 18,
+     "line": 3,
      "column": 15,
-     "endLine": 18,
+     "endLine": 3,
      "endColumn": 30,
      "fix": null,
      "suggestions": []
@@ -4767,6 +6018,126 @@
   {
    "valid": false,
    "code": "\nfunction test<T extends string>(a: T) {\n  return a ?? 'default';\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-condition",
+     "fatal": false,
+     "message": "Unnecessary conditional, expected left-hand side of `??` operator to be possibly null or undefined.",
+     "line": 3,
+     "column": 10,
+     "endLine": 3,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction test<T extends string>(a: Awaited<T>) {\n  return a ?? 'default';\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-condition",
+     "fatal": false,
+     "message": "Unnecessary conditional, expected left-hand side of `??` operator to be possibly null or undefined.",
+     "line": 3,
+     "column": 10,
+     "endLine": 3,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction test<T extends Promise<object>>(a: Awaited<T>) {\n  return a ? 'yes' : 'no';\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-condition",
+     "fatal": false,
+     "message": "Unnecessary conditional, value is always truthy.",
+     "line": 3,
+     "column": 10,
+     "endLine": 3,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction test<T>(a: T extends string ? 'a' : 'b') {\n  return a ? 'yes' : 'no';\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-condition",
+     "fatal": false,
+     "message": "Unnecessary conditional, value is always truthy.",
+     "line": 3,
+     "column": 10,
+     "endLine": 3,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction test<T>(a: T extends string ? 'a' : 'b') {\n  return a ?? 'default';\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -4976,7 +6347,7 @@
   },
   {
    "valid": false,
-   "code": "\n[1, 3, 5].filter(() => true);\n[1, 2, 3].find(() => {\n  return false;\n});\n\n// with non-literal array\nfunction nothing(x: string[]) {\n  return x.filter(() => false);\n}\n// with readonly array\nfunction nothing2(x: readonly string[]) {\n  return x.filter(() => false);\n}\n// with tuple\nfunction nothing3(x: [string, string]) {\n  return x.filter(() => false);\n}\n      ",
+   "code": "\n[1, 3, 5].filter(() => true);\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -5001,47 +6372,123 @@
      "endColumn": 28,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n[1, 2, 3].find(() => {\n  return false;\n});\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-condition",
+     "fatal": false,
+     "message": "Unnecessary conditional, value is always falsy.",
+     "line": 3,
+     "column": 10,
+     "endLine": 3,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n// with non-literal array\nfunction nothing(x: string[]) {\n  return x.filter(() => false);\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unnecessary-condition",
      "fatal": false,
      "message": "Unnecessary conditional, value is always falsy.",
      "line": 4,
-     "column": 10,
+     "column": 25,
      "endLine": 4,
-     "endColumn": 15,
-     "fix": null,
-     "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/no-unnecessary-condition",
-     "fatal": false,
-     "message": "Unnecessary conditional, value is always falsy.",
-     "line": 9,
-     "column": 25,
-     "endLine": 9,
      "endColumn": 30,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n// with readonly array\nfunction nothing2(x: readonly string[]) {\n  return x.filter(() => false);\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unnecessary-condition",
      "fatal": false,
      "message": "Unnecessary conditional, value is always falsy.",
-     "line": 13,
+     "line": 4,
      "column": 25,
-     "endLine": 13,
+     "endLine": 4,
      "endColumn": 30,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\n// with tuple\nfunction nothing3(x: [string, string]) {\n  return x.filter(() => false);\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unnecessary-condition",
      "fatal": false,
      "message": "Unnecessary conditional, value is always falsy.",
-     "line": 17,
+     "line": 4,
      "column": 25,
-     "endLine": 17,
+     "endLine": 4,
      "endColumn": 30,
      "fix": null,
      "suggestions": []
@@ -5110,7 +6557,7 @@
   },
   {
    "valid": false,
-   "code": "\nconst x = [{}] as [{ foo: string }];\nif (x[0]) {\n}\nif (x[0]?.foo) {\n}\n      ",
+   "code": "\nconst x = [{}] as [{ foo: string }];\nif (x[0]) {\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -5135,14 +6582,33 @@
      "endColumn": 9,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst x = [{}] as [{ foo: string }];\nif (x[0]?.foo) {\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unnecessary-condition",
      "fatal": false,
      "message": "Unnecessary optional chain on a non-nullish value.",
-     "line": 5,
+     "line": 3,
      "column": 9,
-     "endLine": 5,
+     "endLine": 3,
      "endColumn": 11,
      "fix": null,
      "suggestions": [
@@ -5150,8 +6616,8 @@
        "desc": "Remove unnecessary optional chain",
        "fix": {
         "range": [
-         60,
-         62
+         46,
+         48
         ],
         "text": "."
        }
@@ -5192,7 +6658,7 @@
   },
   {
    "valid": false,
-   "code": "\nfunction truthy() {\n  return [];\n}\nfunction falsy() {}\n[1, 3, 5].filter(truthy);\n[1, 2, 3].find(falsy);\n[1, 2, 3].findLastIndex(falsy);\n      ",
+   "code": "\nfunction truthy() {\n  return [];\n}\n[1, 3, 5].filter(truthy);\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -5211,31 +6677,69 @@
      "ruleId": "@typescript-eslint/no-unnecessary-condition",
      "fatal": false,
      "message": "This callback should return a conditional, but return is always truthy.",
-     "line": 6,
+     "line": 5,
      "column": 18,
-     "endLine": 6,
+     "endLine": 5,
      "endColumn": 24,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction falsy() {}\n[1, 2, 3].find(falsy);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unnecessary-condition",
      "fatal": false,
      "message": "This callback should return a conditional, but return is always falsy.",
-     "line": 7,
+     "line": 3,
      "column": 16,
-     "endLine": 7,
+     "endLine": 3,
      "endColumn": 21,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction falsy() {}\n[1, 2, 3].findLastIndex(falsy);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unnecessary-condition",
      "fatal": false,
      "message": "This callback should return a conditional, but return is always falsy.",
-     "line": 8,
+     "line": 3,
      "column": 25,
-     "endLine": 8,
+     "endLine": 3,
      "endColumn": 30,
      "fix": null,
      "suggestions": []
@@ -5686,7 +7190,7 @@
   },
   {
    "valid": false,
-   "code": "\nlet foo = { bar: true };\nfoo?.bar;\nfoo ?. bar;\nfoo ?.\n  bar;\nfoo\n  ?. bar;\n      ",
+   "code": "\nlet foo = { bar: true };\nfoo?.bar;\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -5722,14 +7226,33 @@
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nlet foo = { bar: true };\nfoo ?. bar;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unnecessary-condition",
      "fatal": false,
      "message": "Unnecessary optional chain on a non-nullish value.",
-     "line": 4,
+     "line": 3,
      "column": 5,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 7,
      "fix": null,
      "suggestions": [
@@ -5737,52 +7260,8 @@
        "desc": "Remove unnecessary optional chain",
        "fix": {
         "range": [
-         40,
-         42
-        ],
-        "text": "."
-       }
-      }
-     ]
-    },
-    {
-     "ruleId": "@typescript-eslint/no-unnecessary-condition",
-     "fatal": false,
-     "message": "Unnecessary optional chain on a non-nullish value.",
-     "line": 5,
-     "column": 5,
-     "endLine": 5,
-     "endColumn": 7,
-     "fix": null,
-     "suggestions": [
-      {
-       "desc": "Remove unnecessary optional chain",
-       "fix": {
-        "range": [
-         52,
-         54
-        ],
-        "text": "."
-       }
-      }
-     ]
-    },
-    {
-     "ruleId": "@typescript-eslint/no-unnecessary-condition",
-     "fatal": false,
-     "message": "Unnecessary optional chain on a non-nullish value.",
-     "line": 8,
-     "column": 3,
-     "endLine": 8,
-     "endColumn": 5,
-     "fix": null,
-     "suggestions": [
-      {
-       "desc": "Remove unnecessary optional chain",
-       "fix": {
-        "range": [
-         68,
-         70
+         30,
+         32
         ],
         "text": "."
        }
@@ -5793,7 +7272,89 @@
   },
   {
    "valid": false,
-   "code": "\nlet foo = () => {};\nfoo?.();\nfoo ?. ();\nfoo ?.\n  ();\nfoo\n  ?. ();\n      ",
+   "code": "\nlet foo = { bar: true };\nfoo ?.\n  bar;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-condition",
+     "fatal": false,
+     "message": "Unnecessary optional chain on a non-nullish value.",
+     "line": 3,
+     "column": 5,
+     "endLine": 3,
+     "endColumn": 7,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove unnecessary optional chain",
+       "fix": {
+        "range": [
+         30,
+         32
+        ],
+        "text": "."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nlet foo = { bar: true };\nfoo\n  ?. bar;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-condition",
+     "fatal": false,
+     "message": "Unnecessary optional chain on a non-nullish value.",
+     "line": 4,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove unnecessary optional chain",
+       "fix": {
+        "range": [
+         32,
+         34
+        ],
+        "text": "."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nlet foo = () => {};\nfoo?.();\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -5829,14 +7390,33 @@
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nlet foo = () => {};\nfoo ?. ();\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unnecessary-condition",
      "fatal": false,
      "message": "Unnecessary optional chain on a non-nullish value.",
-     "line": 4,
+     "line": 3,
      "column": 5,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 7,
      "fix": null,
      "suggestions": [
@@ -5844,52 +7424,8 @@
        "desc": "Remove unnecessary optional chain",
        "fix": {
         "range": [
-         34,
-         36
-        ],
-        "text": ""
-       }
-      }
-     ]
-    },
-    {
-     "ruleId": "@typescript-eslint/no-unnecessary-condition",
-     "fatal": false,
-     "message": "Unnecessary optional chain on a non-nullish value.",
-     "line": 5,
-     "column": 5,
-     "endLine": 5,
-     "endColumn": 7,
-     "fix": null,
-     "suggestions": [
-      {
-       "desc": "Remove unnecessary optional chain",
-       "fix": {
-        "range": [
-         45,
-         47
-        ],
-        "text": ""
-       }
-      }
-     ]
-    },
-    {
-     "ruleId": "@typescript-eslint/no-unnecessary-condition",
-     "fatal": false,
-     "message": "Unnecessary optional chain on a non-nullish value.",
-     "line": 8,
-     "column": 3,
-     "endLine": 8,
-     "endColumn": 5,
-     "fix": null,
-     "suggestions": [
-      {
-       "desc": "Remove unnecessary optional chain",
-       "fix": {
-        "range": [
-         60,
-         62
+         25,
+         27
         ],
         "text": ""
        }
@@ -5900,7 +7436,89 @@
   },
   {
    "valid": false,
-   "code": "\nlet foo = () => {};\nfoo?.(bar);\nfoo ?. (bar);\nfoo ?.\n  (bar);\nfoo\n  ?. (bar);\n      ",
+   "code": "\nlet foo = () => {};\nfoo ?.\n  ();\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-condition",
+     "fatal": false,
+     "message": "Unnecessary optional chain on a non-nullish value.",
+     "line": 3,
+     "column": 5,
+     "endLine": 3,
+     "endColumn": 7,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove unnecessary optional chain",
+       "fix": {
+        "range": [
+         25,
+         27
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nlet foo = () => {};\nfoo\n  ?. ();\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-condition",
+     "fatal": false,
+     "message": "Unnecessary optional chain on a non-nullish value.",
+     "line": 4,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove unnecessary optional chain",
+       "fix": {
+        "range": [
+         27,
+         29
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nlet foo = () => {};\nfoo?.(bar);\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -5936,58 +7554,115 @@
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nlet foo = () => {};\nfoo ?. (bar);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-condition",
+     "fatal": false,
+     "message": "Unnecessary optional chain on a non-nullish value.",
+     "line": 3,
+     "column": 5,
+     "endLine": 3,
+     "endColumn": 7,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove unnecessary optional chain",
+       "fix": {
+        "range": [
+         25,
+         27
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nlet foo = () => {};\nfoo ?.\n  (bar);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-condition",
+     "fatal": false,
+     "message": "Unnecessary optional chain on a non-nullish value.",
+     "line": 3,
+     "column": 5,
+     "endLine": 3,
+     "endColumn": 7,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Remove unnecessary optional chain",
+       "fix": {
+        "range": [
+         25,
+         27
+        ],
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nlet foo = () => {};\nfoo\n  ?. (bar);\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unnecessary-condition",
      "fatal": false,
      "message": "Unnecessary optional chain on a non-nullish value.",
      "line": 4,
-     "column": 5,
-     "endLine": 4,
-     "endColumn": 7,
-     "fix": null,
-     "suggestions": [
-      {
-       "desc": "Remove unnecessary optional chain",
-       "fix": {
-        "range": [
-         37,
-         39
-        ],
-        "text": ""
-       }
-      }
-     ]
-    },
-    {
-     "ruleId": "@typescript-eslint/no-unnecessary-condition",
-     "fatal": false,
-     "message": "Unnecessary optional chain on a non-nullish value.",
-     "line": 5,
-     "column": 5,
-     "endLine": 5,
-     "endColumn": 7,
-     "fix": null,
-     "suggestions": [
-      {
-       "desc": "Remove unnecessary optional chain",
-       "fix": {
-        "range": [
-         51,
-         53
-        ],
-        "text": ""
-       }
-      }
-     ]
-    },
-    {
-     "ruleId": "@typescript-eslint/no-unnecessary-condition",
-     "fatal": false,
-     "message": "Unnecessary optional chain on a non-nullish value.",
-     "line": 8,
      "column": 3,
-     "endLine": 8,
+     "endLine": 4,
      "endColumn": 5,
      "fix": null,
      "suggestions": [
@@ -5995,8 +7670,8 @@
        "desc": "Remove unnecessary optional chain",
        "fix": {
         "range": [
-         69,
-         71
+         27,
+         29
         ],
         "text": ""
        }
@@ -7210,6 +8885,126 @@
   },
   {
    "valid": false,
+   "code": "\ndeclare const foo: { bar: null };\nfoo.bar ??= null;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-condition",
+     "fatal": false,
+     "message": "Unnecessary conditional, left-hand side of `??` operator is always `null` or `undefined`.",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 8,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const foo: Record<string, undefined>;\ndeclare const key: string;\nfoo[key] ??= undefined;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-condition",
+     "fatal": false,
+     "message": "Unnecessary conditional, left-hand side of `??` operator is always `null` or `undefined`.",
+     "line": 4,
+     "column": 1,
+     "endLine": 4,
+     "endColumn": 9,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype Fields = {\n  hello?: undefined;\n  world?: null;\n};\n\nlet fields: Fields = {};\n\nfor (const key of ['hello', 'world'] as const) {\n  fields[key] ??= undefined;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-condition",
+     "fatal": false,
+     "message": "Unnecessary conditional, left-hand side of `??` operator is always `null` or `undefined`.",
+     "line": 10,
+     "column": 3,
+     "endLine": 10,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Foo {\n  bizz?: undefined;\n  buzz?: null;\n}\n\nlet fields: Foo = {};\n\nfor (const key of ['buzz', 'bizz'] as const) {\n  fields[key] ??= undefined;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-condition",
+     "fatal": false,
+     "message": "Unnecessary conditional, left-hand side of `??` operator is always `null` or `undefined`.",
+     "line": 10,
+     "column": 3,
+     "endLine": 10,
+     "endColumn": 14,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
    "code": "\ndeclare let foo: {};\nfoo ||= 1;\n      ",
    "options": [],
    "parser": "typescript",
@@ -7334,7 +9129,7 @@
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
-   "filename": "file.ts",
+   "filename": "exactOptionalPropertyTypes/file.ts",
    "parserOptions": {
     "ecmaFeatures": {
      "jsx": true
@@ -7342,7 +9137,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.exactOptionalPropertyTypes.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -8357,7 +10152,7 @@
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
-   "filename": "file.ts",
+   "filename": "noUncheckedIndexedAccess/file.ts",
    "parserOptions": {
     "ecmaFeatures": {
      "jsx": true
@@ -8365,7 +10160,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.noUncheckedIndexedAccess.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -8398,7 +10193,7 @@
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
-   "filename": "file.ts",
+   "filename": "noUncheckedIndexedAccess/file.ts",
    "parserOptions": {
     "ecmaFeatures": {
      "jsx": true
@@ -8406,7 +10201,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.noUncheckedIndexedAccess.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -8461,7 +10256,7 @@
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
-   "filename": "file.ts",
+   "filename": "noUncheckedIndexedAccess/file.ts",
    "parserOptions": {
     "ecmaFeatures": {
      "jsx": true
@@ -8469,7 +10264,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.noUncheckedIndexedAccess.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -8491,7 +10286,7 @@
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
-   "filename": "file.ts",
+   "filename": "noUncheckedIndexedAccess/file.ts",
    "parserOptions": {
     "ecmaFeatures": {
      "jsx": true
@@ -8499,7 +10294,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.noUncheckedIndexedAccess.json"
+    "projectService": true
    },
    "messages": [
     {

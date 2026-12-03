@@ -4,7 +4,6 @@ import (
 	"slices"
 
 	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/linter"
-	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/rules/astutils"
 	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/rules/tseslint/tsutil"
 	tu "github.com/ForceCLI/code-analyzer-plugin/engines/eslint/rules/tseslint/typeutil"
 	"github.com/microsoft/typescript-go/pkg/tsapi"
@@ -23,10 +22,10 @@ var conceptuallyLiteralTypes = map[string]bool{
 	"FunctionExpression": true, "ArrowFunctionExpression": true, "JSXElement": true, "JSXFragment": true,
 }
 
-// maxTypeContainsDepth is the depth of nested types at which the type
-// walk of no-unnecessary-type-assertion stops as upstream's recursion does
-// when it exceeds the call stack.
-const maxTypeContainsDepth = 1000
+// maxTypeContainsDepth is the depth of nested types past which the type
+// walk of no-unnecessary-type-assertion stops: a recursive generic type
+// gives a new instantiation at each level.
+const maxTypeContainsDepth = 50
 
 var assertionSkipParentTypes = map[string]bool{
 	"TSAsExpression": true, "TSTypeAssertion": true, "SpreadElement": true, "TSSatisfiesExpression": true,
@@ -140,22 +139,12 @@ func noUnnecessaryTypeAssertion(ctx *linter.RuleContext) linter.Listeners {
 		}
 		return nil
 	}
-	// typeContains walks type arguments and signatures depth first, which
-	// for a recursive generic type gives new instantiations at each level,
-	// so that upstream's recursion exceeds the call stack (RangeError).
-	// maxTypeContainsDepth stands for that limit: with abort the walk
-	// stops with a RangeError, otherwise the branch below the limit counts
-	// as not containing the type and the walk goes on with the other
-	// branches.
-	var typeContains func(t *tsapi.Type, predicate func(*tsapi.Type) bool, seen map[*tsapi.Type]bool, depth int, abort bool) bool
-	typeContains = func(t *tsapi.Type, predicate func(*tsapi.Type) bool, seen map[*tsapi.Type]bool, depth int, abort bool) bool {
-		if depth > maxTypeContainsDepth {
-			if abort {
-				panic(linter.RangeError("Maximum call stack size exceeded"))
-			}
-			return false
-		}
-		if seen[t] {
+	// typeContains walks type arguments and signatures depth first; a
+	// branch deeper than maxTypeContainsDepth counts as not containing the
+	// type.
+	var typeContains func(t *tsapi.Type, predicate func(*tsapi.Type) bool, seen map[*tsapi.Type]bool, depth int) bool
+	typeContains = func(t *tsapi.Type, predicate func(*tsapi.Type) bool, seen map[*tsapi.Type]bool, depth int) bool {
+		if seen[t] || depth > maxTypeContainsDepth {
 			return false
 		}
 		seen[t] = true
@@ -164,7 +153,7 @@ func noUnnecessaryTypeAssertion(ctx *linter.RuleContext) linter.Listeners {
 		}
 		if t.Flags()&(tsapi.TypeFlagsUnion|tsapi.TypeFlagsIntersection) != 0 {
 			for _, part := range t.Types() {
-				if typeContains(part, predicate, seen, depth+1, abort) {
+				if typeContains(part, predicate, seen, depth+1) {
 					return true
 				}
 			}
@@ -178,31 +167,32 @@ func noUnnecessaryTypeAssertion(ctx *linter.RuleContext) linter.Listeners {
 			}
 		}
 		for _, n := range nested {
-			if typeContains(n, predicate, seen, depth+1, abort) {
+			if typeContains(n, predicate, seen, depth+1) {
 				return true
 			}
 		}
 		return false
 	}
-	containsAny := func(t *tsapi.Type) (found bool) {
-		// Upstream returns false when the walk exceeds the call stack
-		// (typescript-eslint issue 12705).
-		defer func() {
-			if r := recover(); r != nil {
-				if _, ok := r.(linter.RangeError); !ok {
-					panic(r)
-				}
-				found = false
-			}
-		}()
-		return typeContains(t, func(t *tsapi.Type) bool { return tu.IsTypeFlagSet(t, tsapi.TypeFlagsAny) }, map[*tsapi.Type]bool{}, 0, true)
+	containsAny := func(t *tsapi.Type) bool {
+		return typeContains(t, func(t *tsapi.Type) bool { return tu.IsTypeFlagSet(t, tsapi.TypeFlagsAny) }, map[*tsapi.Type]bool{}, 0)
 	}
-	// Upstream has no workaround for containsTypeVariable: a walk that
-	// exceeds the call stack throws, or, after a containsAny walk of the
-	// same type exceeded it, gives what the checker left behind. The port
-	// looks at the other branches, which finds a type variable in them.
 	containsTypeVariable := func(t *tsapi.Type) bool {
-		return typeContains(t, func(t *tsapi.Type) bool { return tu.IsTypeFlagSet(t, tsapi.TypeFlagsTypeVariable|tsapi.TypeFlagsIndex) }, map[*tsapi.Type]bool{}, 0, false)
+		return typeContains(t, func(t *tsapi.Type) bool { return tu.IsTypeFlagSet(t, tsapi.TypeFlagsTypeVariable|tsapi.TypeFlagsIndex) }, map[*tsapi.Type]bool{}, 0)
+	}
+	hasEnumConstituent := func(t *tsapi.Type) bool {
+		return slices.ContainsFunc(tu.UnionConstituents(t), func(part *tsapi.Type) bool { return tu.IsTypeFlagSet(part, tsapi.TypeFlagsEnumLike) })
+	}
+	hasPlainNumberConstituent := func(t *tsapi.Type) bool {
+		return slices.ContainsFunc(tu.UnionConstituents(t), func(part *tsapi.Type) bool {
+			return tu.IsTypeFlagSet(part, tsapi.TypeFlagsNumberLike) && !tu.IsTypeFlagSet(part, tsapi.TypeFlagsEnumLike)
+		})
+	}
+	// number and a numeric enum are assignable to each other, but the
+	// assertion changes the type: values[+key as Color] compiles where
+	// values[+key] does not.
+	isNumberToEnumAssertion := func(uncast, cast *tsapi.Type) bool {
+		return hasEnumConstituent(cast) && hasPlainNumberConstituent(uncast) ||
+			hasEnumConstituent(uncast) && hasPlainNumberConstituent(cast)
 	}
 	isTypeLiteral := func(t *tsapi.Type) bool { return tu.IsLiteral(t) || tu.IsBooleanLiteralType(t) }
 	hasIndexSignature := func(t *tsapi.Type) bool {
@@ -241,12 +231,13 @@ func noUnnecessaryTypeAssertion(ctx *linter.RuleContext) linter.Listeners {
 		if len(uncastProps) != len(castProps) {
 			return false
 		}
-		names := map[string]bool{}
+		castPropsByName := map[string]*tsapi.Symbol{}
 		for _, p := range castProps {
-			names[p.Name] = true
+			castPropsByName[p.Name] = p
 		}
 		for _, p := range uncastProps {
-			if !names[p.Name] || tu.IsPropertyReadonlyInType(uncast, p.Name, checker) != tu.IsPropertyReadonlyInType(cast, p.Name, checker) {
+			castProp := castPropsByName[p.Name]
+			if castProp == nil || tu.IsPropertySymbolReadonlyInType(uncast, p, checker) != tu.IsPropertySymbolReadonlyInType(cast, castProp, checker) {
 				return false
 			}
 		}
@@ -301,7 +292,8 @@ func noUnnecessaryTypeAssertion(ctx *linter.RuleContext) linter.Listeners {
 			return areUnionPartsEquivalentIgnoringUndefined(uncast, cast)
 		}
 		if (tu.IsTypeFlagSet(uncast, tsapi.TypeFlagsNonPrimitive) && !tu.IsTypeFlagSet(cast, tsapi.TypeFlagsNonPrimitive)) ||
-			(hasIndexSignature(uncast) && !hasIndexSignature(cast)) ||
+			hasIndexSignature(uncast) != hasIndexSignature(cast) ||
+			isNumberToEnumAssertion(uncast, cast) ||
 			containsAny(uncast) || containsAny(cast) ||
 			(containsTypeVariable(cast) && !containsTypeVariable(uncast)) {
 			return false
@@ -374,6 +366,33 @@ func noUnnecessaryTypeAssertion(ctx *linter.RuleContext) linter.Listeners {
 	}
 	hasGenericCallSignature := func(t *tsapi.Type) bool {
 		return slices.ContainsFunc(checker.GetCallSignatures(t), hasTypeParams)
+	}
+	// getInnermostCall is the call whose result the expression is, through
+	// await, optional chains, non-null assertions and sequences.
+	var getInnermostCall func(expression ast.Node) *ast.CallExpression
+	getInnermostCall = func(expression ast.Node) *ast.CallExpression {
+		switch e := expression.(type) {
+		case *ast.AwaitExpression:
+			return getInnermostCall(e.Argument)
+		case *ast.CallExpression:
+			return e
+		case *ast.ChainExpression:
+			return getInnermostCall(e.Expression)
+		case *ast.TSNonNullExpression:
+			return getInnermostCall(e.Expression)
+		case *ast.SequenceExpression:
+			if len(e.Expressions) == 0 {
+				panic(linter.TypeError("Expected SequenceExpression to have at least one expression"))
+			}
+			return getInnermostCall(e.Expressions[len(e.Expressions)-1])
+		}
+		return nil
+	}
+	// A generic call whose type arguments are not given may infer them
+	// from the assertion, so the assertion is not reported as unnecessary.
+	isGenericCallWithInferredTypeArguments := func(expression ast.Node) bool {
+		call := getInnermostCall(expression)
+		return call != nil && call.TypeArguments == nil && hasGenericCallSignature(services.GetTypeAtLocation(call.Callee))
 	}
 	isArgumentToOverloadedFunction := func(node ast.Node) bool {
 		parent := node.GetParent()
@@ -562,14 +581,14 @@ func noUnnecessaryTypeAssertion(ctx *linter.RuleContext) linter.Listeners {
 				if first == nil {
 					panic(linter.TypeError("Expected to find a operand for the type assertion."))
 				}
-				breaksStatement := (first.Value == "{" || first.Value == "function" || first.Value == "class") && astutils.IsStartOfExpressionStatement(node)
-				breaksArrowBody := first.Value == "{" && tsutil.IsStartOfArrowFunctionBody(node, sc)
+				needsParens := tsutil.IsStartOfExpressionStatementNeedingParentheses(node, first) ||
+					tsutil.IsStartOfArrowFunctionBodyNeedingParentheses(node, first, sc)
 				var fixes []linter.Fix
-				if breaksStatement || breaksArrowBody {
+				if needsParens {
 					fixes = append(fixes, f.InsertTextBefore(node, "("))
 				}
 				fixes = append(fixes, f.RemoveRange(ast.Range{opening.Range[0], closing.Range[1]}))
-				if breaksStatement || breaksArrowBody {
+				if needsParens {
 					fixes = append(fixes, f.InsertTextAfter(node, ")"))
 				}
 				return fixes
@@ -623,7 +642,11 @@ func noUnnecessaryTypeAssertion(ctx *linter.RuleContext) linter.Listeners {
 				wouldSameTypeBeInferred = isImplicitlyNarrowedLiteralDeclaration(node)
 			}
 			if typeIsUnchanged && wouldSameTypeBeInferred {
-				ctx.Report(linter.ReportDescriptor{Node: node, MessageID: "unnecessaryAssertion", Fix: createAssertionFixer(node)})
+				if isGenericCallWithInferredTypeArguments(expression) {
+					ctx.Report(linter.ReportDescriptor{Node: node, MessageID: "contextuallyInferredTypeArguments"})
+				} else {
+					ctx.Report(linter.ReportDescriptor{Node: node, MessageID: "unnecessaryAssertion", Fix: createAssertionFixer(node)})
+				}
 				return
 			}
 			originalNode := services.ESTreeNodeToTSNode(node)

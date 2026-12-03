@@ -158,12 +158,18 @@ func noUselessDefaultAssignment(ctx *linter.RuleContext) linter.Listeners {
 	removeDefault := func(f *linter.RuleFixer, node *ast.AssignmentPattern) linter.Fix {
 		return f.RemoveRange(ast.Range{node.Left.GetRange()[1], node.Range[1]})
 	}
+	removeDefaultSuggestion := func(node *ast.AssignmentPattern) []linter.SuggestionDescriptor {
+		return []linter.SuggestionDescriptor{{
+			MessageID: "removeDefaultAssignment",
+			Fix:       func(f *linter.RuleFixer) []linter.Fix { return linter.Fixes(removeDefault(f, node)) },
+		}}
+	}
 	reportUselessDefaultAssignment := func(node *ast.AssignmentPattern, kind string) {
 		ctx.Report(linter.ReportDescriptor{
 			Node:      node.Right,
 			MessageID: "uselessDefaultAssignment",
 			Data:      map[string]any{"type": kind},
-			Fix:       func(f *linter.RuleFixer) []linter.Fix { return linter.Fixes(removeDefault(f, node)) },
+			Suggest:   removeDefaultSuggestion(node),
 		})
 	}
 
@@ -178,14 +184,17 @@ func noUselessDefaultAssignment(ctx *linter.RuleContext) linter.Listeners {
 						ctx.Report(linter.ReportDescriptor{
 							Node:      node.Right,
 							MessageID: "preferOptionalSyntax",
-							Fix: func(f *linter.RuleFixer) []linter.Fix {
-								fixes := linter.Fixes(removeDefault(f, node))
-								if left, ok := node.Left.(*ast.Identifier); ok {
-									start := left.Range[0]
-									fixes = append(fixes, f.InsertTextAfterRange(ast.Range{start, start + len(utf16Units(left.Name))}, "?"))
-								}
-								return fixes
-							},
+							Suggest: []linter.SuggestionDescriptor{{
+								MessageID: "useOptionalSyntax",
+								Fix: func(f *linter.RuleFixer) []linter.Fix {
+									fixes := linter.Fixes(removeDefault(f, node))
+									if left, ok := node.Left.(*ast.Identifier); ok {
+										start := left.Range[0]
+										fixes = append(fixes, f.InsertTextAfterRange(ast.Range{start, start + len(utf16Units(left.Name))}, "?"))
+									}
+									return fixes
+								},
+							}},
 						})
 						return
 					}
@@ -199,7 +208,7 @@ func noUselessDefaultAssignment(ctx *linter.RuleContext) linter.Listeners {
 					Node:      node.Right,
 					MessageID: "uselessUndefined",
 					Data:      map[string]any{"type": kind},
-					Fix:       func(f *linter.RuleFixer) []linter.Fix { return linter.Fixes(removeDefault(f, node)) },
+					Suggest:   removeDefaultSuggestion(node),
 				})
 				return
 			}
@@ -251,7 +260,23 @@ func noUselessDefaultAssignment(ctx *linter.RuleContext) linter.Listeners {
 				if elementIndex < 0 || elementIndex >= len(tupleArgs) {
 					return
 				}
-				if !canBeUndefined(tupleArgs[elementIndex]) {
+				// An optional element, or one of a rest element, may be
+				// missing: const [a = 1]: [number?] = [];
+				target := sourceType.Target().AsTupleType()
+				minLength := 0
+				for _, flags := range target.ElementFlags() {
+					if flags&(tsapi.ElementFlagsRequired|tsapi.ElementFlagsVariadic) != 0 {
+						minLength++
+					}
+				}
+				if elementIndex >= minLength {
+					return
+				}
+				elementTypes := tupleArgs[target.FixedLength():]
+				if elementIndex < target.FixedLength() {
+					elementTypes = tupleArgs[elementIndex : elementIndex+1]
+				}
+				if !slices.ContainsFunc(elementTypes, canBeUndefined) {
 					reportUselessDefaultAssignment(node, "property")
 				}
 			}

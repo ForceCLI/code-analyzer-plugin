@@ -86,6 +86,26 @@ func noConfusingVoidExpression(ctx *linter.RuleContext) linter.Listeners {
 		}
 		return false
 	}
+	// functionDeclarationAllowsEmptyReturn reports whether a function
+	// without a return type, or whose declared return type (awaited for an
+	// async function) includes any or void, may return nothing, so that the
+	// fix can drop the returned value.
+	functionDeclarationAllowsEmptyReturn := func(functionNode ast.Node) bool {
+		returnType := nodeProp(functionNode, "returnType")
+		if returnType == nil {
+			return true
+		}
+		declaredReturnType := services.GetTypeFromTypeNode(returnType.(*ast.TSTypeAnnotation).TypeAnnotation)
+		resolvedReturnType := declaredReturnType
+		if async, _ := boolPropOK(functionNode, "async"); async {
+			if awaited := services.Checker().GetAwaitedType(declaredReturnType); awaited != nil {
+				resolvedReturnType = awaited
+			}
+		}
+		return slices.ContainsFunc(tu.UnionConstituents(resolvedReturnType), func(part *tsapi.Type) bool {
+			return tu.IsTypeFlagSet(part, tsapi.TypeFlagsAny) || tu.IsTypeFlagSet(part, tsapi.TypeFlagsVoidLike)
+		})
+	}
 	canFix := func(node ast.Node) bool {
 		var target ast.Node
 		if r, ok := node.(*ast.ReturnStatement); ok {
@@ -93,7 +113,17 @@ func noConfusingVoidExpression(ctx *linter.RuleContext) linter.Listeners {
 		} else {
 			target = node.(*ast.ArrowFunctionExpression).Body
 		}
-		return tu.HasTypeFlags(tu.GetConstrainedTypeAtLocation(services, target), tsapi.TypeFlagsVoidLike)
+		if !tu.HasTypeFlags(tu.GetConstrainedTypeAtLocation(services, target), tsapi.TypeFlagsVoidLike) {
+			return false
+		}
+		functionNode := node
+		if _, ok := node.(*ast.ArrowFunctionExpression); !ok {
+			functionNode = tsutil.GetParentFunctionNode(node)
+		}
+		if functionNode == nil {
+			panic(linter.TypeError("Expected a return statement to be inside a function."))
+		}
+		return functionDeclarationAllowsEmptyReturn(functionNode)
 	}
 	includesVoid := func(t *tsapi.Type) bool {
 		return slices.ContainsFunc(tu.UnionConstituents(t), func(part *tsapi.Type) bool { return tu.HasTypeFlags(part, tsapi.TypeFlagsVoid) })

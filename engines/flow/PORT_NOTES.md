@@ -1,7 +1,7 @@
 # Flow Engine Port Notes
 
-Port of `@salesforce/code-analyzer-flow-engine` 0.41.0 and the Python Flow
-Scanner 0.9.9 it runs (code-analyzer-core `e2ac4f9`,
+Port of `@salesforce/code-analyzer-flow-engine` 0.42.0 and the Python Flow
+Scanner 0.9.9 it runs (code-analyzer-core `d8ede21`,
 `packages/code-analyzer-flow-engine`) to Go.  The Go engine does not run
 Python: `engines/flow/scanner` is a port of the scanner.
 
@@ -75,6 +75,11 @@ results of upstream Python functions (expression parser, `find_cycles`, Id
 and copy-name checks, ElementTree line numbers and serialization).
 `testdata/synthetic` holds flows written for this port to reach the queries
 and executor paths that the upstream test flows do not reach.
+`testdata/synthetic/api68` holds flows with the elements of 0.42.0's
+changes: a top-level `ends` element (API v68), `runInMode` `UserMode` and an
+unknown run mode (treated as `DefaultMode` with a warning in the log), and
+hardcoded Ids of 15, 16 and 18 characters; its expected results come from
+sf code-analyzer 5.17.0.
 
 `TestParityExternal` runs cases kept outside the repository when
 `FLOW_PARITY_CASES` names their cases file.  It was run on 169 flow files
@@ -111,8 +116,8 @@ match).  The remaining differences are difference 4 below.
    with the copies differing only in hidden type information; Go reports
    them once.
 5. Errors.  The outcomes in which upstream leaves no usable results file
-   give the same errors: `ENOENT ... flowScannerResultsFile.json` when no
-   targeted flow passes validation or none can be scanned,
+   give the same errors: `ResultsFileNotProduced`, which names the log
+   file, when no targeted flow passes validation or none can be scanned,
    `ResultsFileNotValidJson` when report generation fails (for example a
    result for an element without a name), and
    `CouldNotParseExecutionResults` when a result lacks a field.  The JSON

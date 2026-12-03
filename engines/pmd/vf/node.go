@@ -1,4 +1,4 @@
-// Package vf builds the tree PMD 7.26.0 builds for Visualforce pages and
+// Package vf builds the tree PMD 7.29.0 builds for Visualforce pages and
 // components (pmd-visualforce): the parser JavaCC 5.0 generates from
 // Vf.jjt with JJTree, the AST node classes with their XPath attributes, and
 // the data types VfExpressionTypeVisitor gives identifiers and literals

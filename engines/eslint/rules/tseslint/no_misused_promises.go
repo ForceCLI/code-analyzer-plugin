@@ -15,7 +15,7 @@ import (
 func init() { register("no-misused-promises", noMisusedPromises) }
 
 type noMisusedPromisesOptions struct {
-	ChecksConditionals bool            `json:"checksConditionals"`
+	ChecksConditionals json.RawMessage `json:"checksConditionals"`
 	ChecksSpreads      bool            `json:"checksSpreads"`
 	ChecksVoidReturn   json.RawMessage `json:"checksVoidReturn"`
 }
@@ -52,6 +52,31 @@ func parseChecksVoidReturn(raw json.RawMessage) (checksVoidReturn, bool) {
 		panic(linter.TypeError(err.Error()))
 	}
 	return checksVoidReturn{Arguments: on(c.Arguments), Attributes: on(c.Attributes), InheritedMethods: on(c.InheritedMethods), Properties: on(c.Properties), Returns: on(c.Returns), Variables: on(c.Variables)}, true
+}
+
+// parseChecksConditionals reads checksConditionals, true (the default),
+// false or {flagUnions}: whether conditionals are checked, and which
+// unions with a promise they report (normalizeFlagUnionsOption): "none"
+// (only types that are always promises), "all" (any union with a promise)
+// or "strict" (a union of a promise and the type it resolves to).
+func parseChecksConditionals(raw json.RawMessage) (bool, string) {
+	var flag bool
+	if len(raw) == 0 || string(raw) == "null" {
+		return true, "none"
+	}
+	if json.Unmarshal(raw, &flag) == nil {
+		return flag, "none"
+	}
+	var options struct {
+		FlagUnions string `json:"flagUnions"`
+	}
+	if err := json.Unmarshal(raw, &options); err != nil {
+		panic(linter.TypeError(err.Error()))
+	}
+	if options.FlagUnions == "" {
+		return true, "none"
+	}
+	return true, options.FlagUnions
 }
 
 var arrayPredicateFunctions = map[string]bool{
@@ -126,6 +151,7 @@ func noMisusedPromises(ctx *linter.RuleContext) linter.Listeners {
 		panic(linter.TypeError(err.Error()))
 	}
 	voidChecks, checkVoid := parseChecksVoidReturn(options.ChecksVoidReturn)
+	checkConditionals, flagUnions := parseChecksConditionals(options.ChecksConditionals)
 	checkedNodes := map[ast.Node]bool{}
 
 	var checkConditional func(node ast.Node, isTestExpr bool)
@@ -145,7 +171,12 @@ func noMisusedPromises(ctx *linter.RuleContext) linter.Listeners {
 			}
 			return
 		}
-		if isAlwaysThenable(checker, services.ESTreeNodeToTSNode(node)) {
+		tsNode := services.ESTreeNodeToTSNode(node)
+		if isAlwaysThenable(checker, tsNode) {
+			ctx.Report(linter.ReportDescriptor{Node: node, MessageID: "conditional"})
+			return
+		}
+		if flagUnions == "all" && isSometimesThenable(checker, tsNode) || flagUnions == "strict" && hasMatchingPromiseTypeArgument(checker, tsNode) {
 			ctx.Report(linter.ReportDescriptor{Node: node, MessageID: "conditional"})
 		}
 	}
@@ -191,6 +222,9 @@ func noMisusedPromises(ctx *linter.RuleContext) linter.Listeners {
 			args = n.Arguments
 		case *ast.NewExpression:
 			args = n.Arguments
+		}
+		if len(args) == 0 {
+			return
 		}
 		voidArgs := voidFunctionArguments(checker, services.ESTreeNodeToTSNode(node))
 		if len(voidArgs) == 0 {
@@ -314,8 +348,10 @@ func noMisusedPromises(ctx *linter.RuleContext) linter.Listeners {
 		for current != nil && !tsutil.IsFunction(current) {
 			current = current.GetParent()
 		}
+		// A return outside a function is valid in a CommonJS module, and
+		// there is no signature to check the value with.
 		if current == nil {
-			panic(linter.TypeError("Expected node to have a parent."))
+			return
 		}
 		// Known-good cases are left out by the syntax, without types.
 		if returnType := functionReturnTypeOf(current); returnType != nil && !isPossiblyFunctionType(returnType) {
@@ -383,7 +419,7 @@ func noMisusedPromises(ctx *linter.RuleContext) linter.Listeners {
 	}
 
 	listeners := linter.Listeners{}
-	if options.ChecksConditionals {
+	if checkConditionals {
 		listeners["CallExpression > MemberExpression"] = checkArrayPredicates
 		listeners["ConditionalExpression"] = checkTestConditional
 		listeners["DoWhileStatement"] = checkTestConditional
@@ -638,4 +674,50 @@ func hasWellKnownSymbolWithVoidReturn(c *tsapi.Checker, node *tsapi.Node, t *tsa
 		}
 	}
 	return false
+}
+
+// hasMatchingPromiseTypeArgument reports whether the type at node is a
+// union of promises and of the types they resolve to (Promise<T> | T), each
+// of the other constituents equivalent to a constituent of an awaited type
+// and each of those equivalent to one of the others.
+func hasMatchingPromiseTypeArgument(c *tsapi.Checker, node *tsapi.Node) bool {
+	constituents := tu.UnionConstituents(c.GetApparentType(c.GetTypeAtLocation(node)))
+	var promiseTypes, others, awaitedConstituents []*tsapi.Type
+	for _, t := range constituents {
+		if tu.IsThenableType(c, node, t) {
+			promiseTypes = append(promiseTypes, t)
+		}
+	}
+	if len(promiseTypes) == 0 {
+		return false
+	}
+	for _, t := range constituents {
+		if !slices.Contains(promiseTypes, t) {
+			others = append(others, t)
+		}
+	}
+	for _, promiseType := range promiseTypes {
+		awaited := c.GetAwaitedType(promiseType)
+		if awaited == nil {
+			return false
+		}
+		awaitedConstituents = append(awaitedConstituents, tu.UnionConstituents(awaited)...)
+	}
+	equivalent := func(left, right *tsapi.Type) bool {
+		return c.IsTypeAssignableTo(left, right) && c.IsTypeAssignableTo(right, left)
+	}
+	matchesSome := func(t *tsapi.Type, candidates []*tsapi.Type) bool {
+		return slices.ContainsFunc(candidates, func(candidate *tsapi.Type) bool { return equivalent(t, candidate) })
+	}
+	for _, t := range others {
+		if !matchesSome(t, awaitedConstituents) {
+			return false
+		}
+	}
+	for _, t := range awaitedConstituents {
+		if !matchesSome(t, others) {
+			return false
+		}
+	}
+	return true
 }

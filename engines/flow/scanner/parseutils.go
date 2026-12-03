@@ -37,7 +37,7 @@ var (
 
 // ctrlFlowElem lists the element tags that take part in control flow.
 var ctrlFlowElem = []string{"actionCalls", "apexPluginCalls", "assignments", "collectionProcessors",
-	"customErrors", "decisions", "loops", "orchestratedStages", "recordLookups", "recordCreates",
+	"customErrors", "decisions", "ends", "loops", "orchestratedStages", "recordLookups", "recordCreates",
 	"recordDeletes", "recordLookups", "recordRollbacks", "recordUpdates", "screens", "subflows",
 	"transforms", "waits"}
 

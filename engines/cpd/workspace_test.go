@@ -108,14 +108,14 @@ const (
 
 // TestRunRules_matches_code_analyzer_on_the_cpd_workspace compares a run
 // on testdata/cpdWorkspace with what sf reported
-// (testdata/sf_run_cpdWorkspace.json, captured with code-analyzer 5.16.0
+// (testdata/sf_run_cpdWorkspace.json, captured with code-analyzer 5.17.0
 // by sf code-analyzer run -w . -r cpd in that folder, with the processing
 // errors of its log): the violations in their order and the processing
 // errors.  The port differs where upstream has a bug (PORT_NOTES.md,
 // "Upstream bugs not reproduced"):
 //
 //   - PMD reads the content of a script element as markup, which gives
-//     html/page.html three more tokens.
+//     html/page.html four more tokens (p, x, /p and a second text).
 //   - PMD locates the tokens after the emoji of apex/Repeated.cls one
 //     column too early.
 //   - PMD's ECMAScript 5 lexer fails on the private field of
@@ -139,8 +139,8 @@ func TestRunRules_matches_code_analyzer_on_the_cpd_workspace(t *testing.T) {
 		fmt.Sprintf(vfDuplicate, 2, 61, 7, "vf/first.page:1:1-7:17 vf/third.component:1:1-7:17"),
 		fmt.Sprintf(vfDuplicate, 4, 43, 4, "vf/first.page:3:25-6:11 vf/fourth.component:3:30-6:11 vf/second.page:3:25-6:11 vf/third.component:3:25-6:11"))
 	want = replaceLine(t, want,
-		"DetectCopyPasteForHtml | Duplicate code detected for language 'html'. Found 2 code locations containing the same block of code consisting of 27 tokens across 11 lines. | html/copy.html:1:1-11:8 html/page.html:1:1-11:8",
-		"DetectCopyPasteForHtml | Duplicate code detected for language 'html'. Found 2 code locations containing the same block of code consisting of 24 tokens across 11 lines. | html/copy.html:1:1-11:8 html/page.html:1:1-11:8")
+		"DetectCopyPasteForHtml | Duplicate code detected for language 'html'. Found 2 code locations containing the same block of code consisting of 34 tokens across 11 lines. | html/copy.html:1:1-11:9 html/page.html:1:1-11:9",
+		"DetectCopyPasteForHtml | Duplicate code detected for language 'html'. Found 2 code locations containing the same block of code consisting of 30 tokens across 11 lines. | html/copy.html:1:1-11:9 html/page.html:1:1-11:9")
 	want = replaceLine(t, want,
 		"DetectCopyPasteForApex | Duplicate code detected for language 'apex'. Found 2 code locations containing the same block of code consisting of 32 tokens across 7 lines. | apex/Repeated.cls:2:32-8:6 apex/Repeated.cls:26:32-32:5",
 		"DetectCopyPasteForApex | Duplicate code detected for language 'apex'. Found 2 code locations containing the same block of code consisting of 32 tokens across 7 lines. | apex/Repeated.cls:2:32-8:6 apex/Repeated.cls:26:33-32:6")

@@ -34,13 +34,11 @@ func ParseWithOptions(text string, opts Options) *Node {
 		var ok bool
 		n.BeginLine, n.BeginColumn, n.EndLine, n.EndColumn, ok = pos.location(n.startOffset, n.endOffset)
 		n.locErr = !ok
-		if !opts.Quirks && n.Type == ElementNode && n.endOffset > n.startOffset {
-			// PMD's region of an element ends before its last ">", and
-			// the end of a region that ends at the start of a line is the
-			// end of the line before. The port gives the position of the
-			// ">", which is the same except for a ">" that starts a line
-			// (</p and > on the next line).
-			n.EndLine, n.EndColumn = pos.lineColumnAtOffset(n.endOffset, true)
+		if n.Type == ElementNode {
+			n.OpeningTag = pos.region(n.srcStart, n.srcEnd)
+			if n.tagCloseStart >= 0 {
+				n.ClosingTag = pos.region(n.tagCloseStart, n.tagCloseEnd)
+			}
 		}
 		for _, c := range n.Children {
 			set(c)

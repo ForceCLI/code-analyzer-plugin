@@ -9,7 +9,7 @@ import (
 // apexUnitTestShouldNotUseSeeAllDataTrue is
 // ApexUnitTestShouldNotUseSeeAllDataTrueRule (category bestpractices): a
 // test class or test method with an annotation parameter seeAllData that
-// is true.
+// is true, reported on the parameter.
 type apexUnitTestShouldNotUseSeeAllDataTrue struct{}
 
 func init() {
@@ -29,7 +29,7 @@ func (apexUnitTestShouldNotUseSeeAllDataTrue) Apply(root *apex.Node, ctx *Contex
 			// getBooleanValue() is true only for the literal true, whose
 			// value is "true"; getValue() is compared ignoring case.
 			if strings.EqualFold(p.Attr("Name"), "seeAllData") && strings.EqualFold(p.Attr("Value"), "true") {
-				ctx.AddViolation(n)
+				ctx.AddViolation(p)
 				return
 			}
 		}

@@ -8,6 +8,7 @@ import (
 	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/scope"
 	"github.com/ForceCLI/code-analyzer-plugin/engines/regex/jsregex"
 	"github.com/octoberswimmer/skyfire/estree/ast"
+	"slices"
 )
 
 func init() { register("no-unused-vars", noUnusedVars) }
@@ -354,8 +355,10 @@ func noUnusedVars(ctx *linter.RuleContext) linter.Listeners {
 				break
 			}
 		}
+		// A later parameter used only as a type (b is true) does not make
+		// this one used.
 		for _, p := range params[index+1:] {
-			if len(p.References) > 0 || p.EslintUsed {
+			if p.EslintUsed || slices.ContainsFunc(p.References, func(ref *scope.Reference) bool { return !isTypeOnlyReference(p, ref) }) {
 				return false
 			}
 		}
@@ -558,7 +561,7 @@ func noUnusedVars(ctx *linter.RuleContext) linter.Listeners {
 				if len(unusedVar.Defs) > 0 {
 					usedOnlyAsType := false
 					for _, ref := range unusedVar.References {
-						if referenceContainsTypeQuery(ref.Identifier) || referenceContainsTypePredicate(ref.Identifier) {
+						if isTypeOnlyReference(unusedVar, ref) {
 							usedOnlyAsType = true
 							break
 						}

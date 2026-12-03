@@ -1251,7 +1251,7 @@
   },
   {
    "valid": false,
-   "code": "\ninterface Foo {\n  semi(arg: string): void;\n  comma(arg: string): void,\n  none(arg: string): void\n}\n      ",
+   "code": "\ninterface Foo {\n  semi(arg: string): void;\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1281,36 +1281,72 @@
       "text": "semi: (arg: string) => void;"
      },
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Foo {\n  comma(arg: string): void,\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/method-signature-style",
      "fatal": false,
      "message": "Shorthand method signature is forbidden. Use a function property instead.",
-     "line": 4,
+     "line": 3,
      "column": 3,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 28,
      "fix": {
       "range": [
-       46,
-       71
+       19,
+       44
       ],
       "text": "comma: (arg: string) => void,"
      },
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Foo {\n  none(arg: string): void\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/method-signature-style",
      "fatal": false,
      "message": "Shorthand method signature is forbidden. Use a function property instead.",
-     "line": 5,
+     "line": 3,
      "column": 3,
-     "endLine": 5,
+     "endLine": 3,
      "endColumn": 26,
      "fix": {
       "range": [
-       74,
-       97
+       19,
+       42
       ],
       "text": "none: (arg: string) => void"
      },
@@ -1320,7 +1356,7 @@
   },
   {
    "valid": false,
-   "code": "\ninterface Foo {\n  semi: (arg: string) => void;\n  comma: (arg: string) => void,\n  none: (arg: string) => void\n}\n      ",
+   "code": "\ninterface Foo {\n  semi: (arg: string) => void;\n}\n      ",
    "options": [
     "method"
    ],
@@ -1352,36 +1388,76 @@
       "text": "semi(arg: string): void;"
      },
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Foo {\n  comma: (arg: string) => void,\n}\n      ",
+   "options": [
+    "method"
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/method-signature-style",
      "fatal": false,
      "message": "Function property signature is forbidden. Use a method shorthand instead.",
-     "line": 4,
+     "line": 3,
      "column": 3,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 32,
      "fix": {
       "range": [
-       50,
-       79
+       19,
+       48
       ],
       "text": "comma(arg: string): void,"
      },
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Foo {\n  none: (arg: string) => void\n}\n      ",
+   "options": [
+    "method"
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/method-signature-style",
      "fatal": false,
      "message": "Function property signature is forbidden. Use a method shorthand instead.",
-     "line": 5,
+     "line": 3,
      "column": 3,
-     "endLine": 5,
+     "endLine": 3,
      "endColumn": 30,
      "fix": {
       "range": [
-       82,
-       109
+       19,
+       46
       ],
       "text": "none(arg: string): void"
      },
@@ -1391,7 +1467,7 @@
   },
   {
    "valid": false,
-   "code": "\ninterface Foo {\n  x(\n    args: Pick<\n      Bar,\n      'one' | 'two' | 'three'\n    >,\n  ): Baz;\n  y(\n    foo: string,\n    bar: number,\n  ): void;\n}\n      ",
+   "code": "\ninterface Foo {\n  x(\n    args: Pick<\n      Bar,\n      'one' | 'two' | 'three'\n    >,\n  ): Baz;\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1421,19 +1497,37 @@
       "text": "x: (\n    args: Pick<\n      Bar,\n      'one' | 'two' | 'three'\n    >,\n  ) => Baz;"
      },
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Foo {\n  y(\n    foo: string,\n    bar: number,\n  ): void;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/method-signature-style",
      "fatal": false,
      "message": "Shorthand method signature is forbidden. Use a function property instead.",
-     "line": 9,
+     "line": 3,
      "column": 3,
-     "endLine": 12,
+     "endLine": 6,
      "endColumn": 11,
      "fix": {
       "range": [
-       98,
-       145
+       19,
+       66
       ],
       "text": "y: (\n    foo: string,\n    bar: number,\n  ) => void;"
      },

@@ -17,13 +17,13 @@ import (
 	"github.com/ForceCLI/code-analyzer-plugin/engines/regex/jsregex"
 )
 
-// This file ports the parts of the retire npm package 5.4.3 that the
+// This file ports the parts of the retire npm package 5.7.0 that the
 // engine uses: the vulnerability repository, the extractors that detect a
 // library and its version from a file name or file contents, and the
 // version comparison that finds the vulnerabilities of that version.
 
 // RetireVersion is the version of the retire package this file ports.
-const RetireVersion = "5.4.3"
+const RetireVersion = "5.7.0"
 
 //go:embed vulnerabilities/RetireJsVulns.json
 var bundledRepository []byte

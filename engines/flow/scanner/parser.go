@@ -456,9 +456,11 @@ func (p *Parser) getRunMode() RunMode {
 	if len(elems) == 0 {
 		return RunModeDefaultMode
 	}
-	mode, ok := runModeNamed(elems[0].Text)
+	declared := strings.TrimFunc(elems[0].Text, isPySpace)
+	mode, ok := runModeNamed(declared)
 	if !ok {
-		panic(&ScanError{Msg: "KeyError: " + pyStr(textOf(elems[0]))})
+		logWarning("flow_parser.parse", "Unrecognized runInMode '%s' in %s, treating it as DefaultMode", declared, p.flowPath)
+		return RunModeDefaultMode
 	}
 	return mode
 }
@@ -588,7 +590,7 @@ func BuildVartypeFromElem(e *Element) (vt VariableType, ok bool) {
 		return node, true
 	case "actions":
 		return VariableType{Tag: tag, Reference: ReferenceElementReference}, true
-	case "apexPluginCalls", "assignments", "capabilityTypes", "customErrors", "decisions",
+	case "apexPluginCalls", "assignments", "capabilityTypes", "customErrors", "decisions", "ends",
 		"exitActionInputParameters", "entryActionInputParameters", "inputAssignments", "inputs",
 		"inputParameters", "orchestratedStages", "outputAssignments", "outputParameters",
 		"recordDeletes", "recordRollbacks", "recordUpdates", "rules", "scheduledPaths", "screens",

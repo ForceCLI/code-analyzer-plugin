@@ -113,9 +113,6 @@ func preferStringStartsEndsWith(ctx *linter.RuleContext) linter.Listeners {
 		return ast.Range{dotOrOpenBracket.Range[0], node.GetRange()[1]}
 	}
 	// parseRegExpText parses the pattern in the mode of its u or v flag.
-	// Upstream gives the parser the u flag only, so a pattern with the v
-	// flag is parsed without unicode mode, where `\p{L}` is the characters
-	// `p{L}`; the port does not reproduce that bug.
 	parseRegExpText := func(pattern string, flags string) (string, bool) {
 		parsed, err := regexpp.NewParser(regexpp.Options{}).ParsePattern(pattern, &regexpp.PatternFlags{
 			Unicode:     strings.Contains(flags, "u"),

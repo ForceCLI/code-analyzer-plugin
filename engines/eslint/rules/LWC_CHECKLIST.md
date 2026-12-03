@@ -3,7 +3,8 @@
 The 70 rules of the `lwc` rule mappings (catalog.json), in the order they
 are ported. Test cases are recorded with
 `generate/extract-plugin-rule-cases.js` from the installed packages of code
-analyzer 5.16.0 with the LWC configuration's Babel options.
+analyzer 5.16.0 with the LWC configuration's Babel options; code analyzer
+5.17.0 installs the same versions of these plugins.
 
 ## @lwc/lwc 3.5.0 (`rules/lwc`, tests: the plugin's `test/lib/rules`)
 
@@ -356,6 +357,12 @@ are left out.
 
 ## eslint-plugin-jest 29.16.0 (`rules/jest`, tests: the plugin's `src/rules/__tests__`, and `testdata/cases/extra-cases*.js`)
 
+Code analyzer 5.17.0 installs eslint-plugin-jest 29.17.2 in the eslint
+engine's own `node_modules`, but the engine takes the jest plugin from
+@salesforce/eslint-config-lwc's configurations, and that package resolves
+the 29.16.0 at the top of `node_modules`; nothing loads 29.17.2. The port
+therefore stays at 29.16.0.
+
 All 71 rules of the plugin are ported. The cases of the plugin's tests
 with @typescript-eslint/parser are recorded in `testdata/typescript`;
 those of the rules that require type information (no-error-equal,
@@ -401,7 +408,7 @@ unless noted.
 - [x] no-duplicate-hooks: 25 of 25 cases, 2 of 2 extra
 - [x] no-error-equal: 28 of 28 TypeScript cases (type information),
       1 of 1 extra and 2 of 2 extra TypeScript cases
-- [x] no-export
+- [x] no-export: 1 of 1 TypeScript case
 - [x] no-focused-tests
 - [x] no-hooks: 12 of 12 cases, 3 of 3 extra
 - [x] no-identical-title
@@ -485,10 +492,8 @@ unless noted.
 - [x] require-top-level-describe: 34 of 34 cases, 3 of 3 extra
 - [x] unbound-method: runs the port of @typescript-eslint/unbound-method
       with jest's exceptions for `jest.mocked` and expect calls: 274 of 274
-      TypeScript cases (type information), 1 of them a documented
-      TypeScript 7 difference (the union `Foo | Math` is ordered by name,
-      so the first constituent with the method is Foo and the message is
-      `unbound`), 1 of 1 extra and 2 of 2 extra TypeScript cases
+      TypeScript cases (type information), 1 of 1 extra and 2 of 2 extra
+      TypeScript cases
 - [x] valid-describe-callback
 - [x] valid-expect
 - [x] valid-expect-in-promise

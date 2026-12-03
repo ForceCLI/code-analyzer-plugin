@@ -1,7 +1,7 @@
 # UI Bundle Engine Port Notes
 
-Port of `@salesforce/code-analyzer-uibundle-engine` 0.2.0 (code-analyzer-core
-`e2ac4f9`, `packages/code-analyzer-uibundle-engine`) to Go.  The engine does
+Port of `@salesforce/code-analyzer-uibundle-engine` 0.3.0 (code-analyzer-core
+`d8ede21`, `packages/code-analyzer-uibundle-engine`) to Go.  The engine does
 not run Node.js.
 
 ## Files
@@ -22,7 +22,7 @@ not run Node.js.
 | `validators/structural-coherence.ts` | `structural_coherence.go` | [x] |
 | `validators/token-consistency.ts` | `token_consistency.go` | [x] |
 | `validators/source-content-verification.ts` | `source_content_verification.go` | [x] |
-| `@jridgewell/sourcemap-codec` 1.5.5 `decode`/`encode` | `internal/sourcemap/codec.go` | [x] |
+| `@jridgewell/sourcemap-codec` 1.6.0 `decode`/`encode` | `internal/sourcemap/codec.go` | [x] |
 | `@jridgewell/trace-mapping` 0.3.31, `@jridgewell/resolve-uri` 3.1.2 | `internal/sourcemap/tracemap.go`, `resolve.go` | [x] |
 | `JSON.parse` (V8 messages) | `internal/jsjson` | [x] |
 | `@babel/parser` + `@babel/traverse` | `internal/jsnodes` on skyfire v0.7.0 | [x] with differences below |

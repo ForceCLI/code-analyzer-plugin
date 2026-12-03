@@ -28,6 +28,27 @@ func noMeaninglessVoidOperator(ctx *linter.RuleContext) linter.Listeners {
 				tokens := sc.GetTokens(node)
 				return linter.Fixes(f.RemoveRange(ast.Range{tokens[0].Range[0], tokens[1].Range[0]}))
 			}
+			inner := unwrapVoidArgument(node.Argument)
+			if _, isCall := inner.(*ast.CallExpression); !isCall {
+				// void 0 is a common way to write undefined.
+				if literal, ok := inner.(*ast.Literal); ok && literal.Bigint == "" && literal.Value == float64(0) {
+					return
+				}
+				// () => void (x = 1) discards the assignment's value.
+				if _, ok := inner.(*ast.AssignmentExpression); ok {
+					return
+				}
+				// void promise is how no-floating-promises lets a promise go.
+				if tu.IsThenableType(services.Checker(), services.ESTreeNodeToTSNode(node.Argument), services.GetTypeAtLocation(node.Argument)) {
+					return
+				}
+				d := linter.ReportDescriptor{Node: node, MessageID: "meaninglessVoidOnNonCall"}
+				if _, ok := node.GetParent().(*ast.ExpressionStatement); ok {
+					d.Fix = fix
+				}
+				ctx.Report(d)
+				return
+			}
 			argType := services.GetTypeAtLocation(node.Argument)
 			every := func(flags tsapi.TypeFlags) bool {
 				for _, part := range tu.UnionConstituents(argType) {
@@ -49,5 +70,32 @@ func noMeaninglessVoidOperator(ctx *linter.RuleContext) linter.Listeners {
 				})
 			}
 		},
+	}
+}
+
+// unwrapVoidArgument is the expression inside the chains, type assertions,
+// non-null assertions and sequences (last expression) that wrap an
+// argument of void.
+func unwrapVoidArgument(node ast.Node) ast.Node {
+	for {
+		switch n := node.(type) {
+		case *ast.ChainExpression:
+			node = n.Expression
+		case *ast.TSAsExpression:
+			node = n.Expression
+		case *ast.TSNonNullExpression:
+			node = n.Expression
+		case *ast.TSSatisfiesExpression:
+			node = n.Expression
+		case *ast.TSTypeAssertion:
+			node = n.Expression
+		case *ast.SequenceExpression:
+			if len(n.Expressions) == 0 {
+				panic(linter.TypeError("Expected SequenceExpression to have at least one expression"))
+			}
+			node = n.Expressions[len(n.Expressions)-1]
+		default:
+			return node
+		}
 	}
 }

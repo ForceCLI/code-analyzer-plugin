@@ -4,7 +4,7 @@ The 132 rules of the `react` and `react-jsx-a11y` rule mappings
 (catalog.json): eslint-plugin-react (99), eslint-plugin-react-hooks (2) and
 eslint-plugin-jsx-a11y (31). (R) marks the 52 Recommended rules. Test cases
 are recorded with `generate/extract-react-rule-cases.js` from the installed
-packages of code analyzer 5.16.0, with @babel/eslint-parser (.js and .jsx
+packages of code analyzer 5.16.0 (5.17.0 installs the same versions), with @babel/eslint-parser (.js and .jsx
 files) and @typescript-eslint/parser (.tsx files) as code analyzer
 configures them. All 132 are ported: 40,494 of the 40,498 recorded
 cases pass, 4 are skipped (PORT_NOTES.md, Tests), and the results equal

@@ -2,6 +2,8 @@ package pmd
 
 import (
 	"fmt"
+	"os"
+	"path/filepath"
 	"regexp"
 	"strings"
 	"sync"
@@ -10,7 +12,7 @@ import (
 	pmdxml "github.com/ForceCLI/code-analyzer-plugin/engines/pmd/xml"
 )
 
-// This file ports how PMD 7.26.0 loads rulesets (RuleSetLoader,
+// This file ports how PMD 7.29.0 loads rulesets (RuleSetLoader,
 // RuleSetFactory, RuleFactory and RuleSetReferenceId of pmd-core) with the
 // reporter that code-analyzer-pmd-engine's describe command installs
 // (PmdErrorListener): every warning and error PMD reports about a ruleset
@@ -86,6 +88,75 @@ func newRefIDIn(name string, parent refID) refID {
 }
 
 func (r refID) allRules() bool { return !r.hasRuleName }
+
+// resolveSibling is RuleSetReferenceId.resolveSibling (PMD 7.28.0): a
+// reference to a ruleset file by a relative path is resolved against the
+// folder of the referencing ruleset when that gives an existing file;
+// otherwise it is returned unchanged, to be resolved as a file, a URL or a
+// class path resource. Java's File resolves a relative folder against the
+// folder Java runs in, the engine's installation folder, where no ruleset
+// of the user is, so only an absolute folder is used.
+func resolveSibling(parent, ref refID) refID {
+	if !parent.absolute || !ref.absolute || filepath.IsAbs(ref.ruleSetReference) {
+		return ref
+	}
+	dir, ok := javaParentFile(parent.ruleSetReference)
+	if !ok || !filepath.IsAbs(dir) {
+		return ref
+	}
+	sibling := javaFileChild(dir, ref.ruleSetReference)
+	if info, err := os.Stat(sibling); err != nil || !info.Mode().IsRegular() {
+		return ref
+	}
+	return refID{ruleSetReference: sibling, absolute: true, ruleName: ref.ruleName, hasRuleName: ref.hasRuleName, originalRef: sibling}
+}
+
+// javaNormalize is the path normalization of Java's File on Unix:
+// repeated separators are joined and a trailing separator is removed.
+func javaNormalize(p string) string {
+	var b strings.Builder
+	prev := byte(0)
+	for i := 0; i < len(p); i++ {
+		if p[i] == '/' && prev == '/' {
+			continue
+		}
+		b.WriteByte(p[i])
+		prev = p[i]
+	}
+	out := b.String()
+	if len(out) > 1 && strings.HasSuffix(out, "/") {
+		out = out[:len(out)-1]
+	}
+	return out
+}
+
+// javaParentFile is new File(p).getParent(): the path before the last
+// separator, "/" for a file in the root folder, and false for a path
+// without a separator.
+func javaParentFile(p string) (string, bool) {
+	p = javaNormalize(p)
+	i := strings.LastIndexByte(p, '/')
+	switch {
+	case i < 0:
+		return "", false
+	case i == 0:
+		if len(p) > 1 {
+			return "/", true
+		}
+		return "", false
+	}
+	return p[:i], true
+}
+
+// javaFileChild is new File(dir, child).getPath(), which does not resolve
+// "." and ".." segments.
+func javaFileChild(dir, child string) string {
+	child = javaNormalize(child)
+	if dir == "/" {
+		return "/" + strings.TrimPrefix(child, "/")
+	}
+	return dir + "/" + strings.TrimPrefix(child, "/")
+}
 
 func (r refID) String() string {
 	if !r.absolute {
@@ -301,10 +372,11 @@ func (l *rulesetLoader) parseRuleNode(id refID, rs *ruleset, node *pmdxml.Node, 
 			}
 		}
 		if len(refs) > 0 {
-			if refs[0].allRules() {
-				return l.parseRuleSetReferenceNode(rs, node, ref, refs[0], rulesetReferences, rep)
+			other := resolveSibling(id, refs[0])
+			if other.allRules() {
+				return l.parseRuleSetReferenceNode(rs, node, ref, other, rulesetReferences, rep)
 			}
-			return l.parseRuleReferenceNode(id, rs, node, ref, refs[0], withDeprecatedRuleReferences, rep)
+			return l.parseRuleReferenceNode(id, rs, node, ref, other, withDeprecatedRuleReferences, rep)
 		}
 	}
 	return l.parseSingleRuleNode(id, rs, node, rep)
@@ -450,7 +522,8 @@ func (l *rulesetLoader) parseRuleReferenceNode(id refID, rs *ruleset, node *pmdx
 		return err
 	}
 	if referenced == nil {
-		return rep.error(node, "", fmt.Sprintf("Unable to find referenced rule %s; perhaps the rule name is misspelled?", other.ruleName))
+		return rep.error(node, "", fmt.Sprintf("Unable to find rule '%s' in ruleset '%s' (PMD %s). Check the spelling and whether the rule is available in this PMD version.",
+			other.ruleName, other.ruleSetReference, PMDVersion))
 	}
 	if l.warnDeprecated && referenced.Deprecated {
 		var message string

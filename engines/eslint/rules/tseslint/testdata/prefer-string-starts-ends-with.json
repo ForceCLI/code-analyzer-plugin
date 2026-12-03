@@ -725,6 +725,24 @@
   },
   {
    "valid": true,
+   "code": "\nfunction f(s: string) {\n  /^\\p{N}/v.test(s); // property escape, not 'p{N}'\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
    "code": "\nfunction f(s: string) {\n  s.match() !== null;\n}\n    ",
    "options": [],
    "parser": "typescript",
@@ -3210,6 +3228,42 @@
        40
       ],
       "text": "s.startsWith(\"bar\""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction f(s: string) {\n  /^\\u{61}r/v.test(s);\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/prefer-string-starts-ends-with",
+     "fatal": false,
+     "message": "Use 'String#startsWith' method instead.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 22,
+     "fix": {
+      "range": [
+       27,
+       45
+      ],
+      "text": "s.startsWith(\"ar\""
      },
      "suggestions": []
     }

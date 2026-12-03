@@ -1,6 +1,6 @@
-// Package html builds the tree PMD 7.26.0 builds for HTML files
+// Package html builds the tree PMD 7.29.0 builds for HTML files
 // (pmd-html: HtmlParser, HtmlTreeBuilder, LineNumbers). PMD reads the file
-// with jsoup 1.22.2's XML parser (Parser.xmlParser()), and each jsoup node
+// with jsoup 1.23.2's XML parser (Parser.xmlParser()), and each jsoup node
 // becomes a PMD node with the text region LineNumbers computes.
 //
 // The package ports the part of jsoup's tokenizer that its XML parser uses
@@ -64,18 +64,39 @@ type Node struct {
 
 	BeginLine, BeginColumn, EndLine, EndColumn int
 
+	// OpeningTag is the source region of an element's start tag
+	// (ASTHtmlElement.getOpeningTagRegion); nil for the other nodes.
+	OpeningTag *Region
+	// ClosingTag is the source region of the end tag that closed an
+	// element (ASTHtmlElement.getClosingTagRegion), or nil when jsoup
+	// closed the element without an end tag of its name.
+	ClosingTag *Region
+
 	// srcStart and srcEnd are the source extent of the node's own markup:
 	// the start tag of an element, the whole text of the other nodes.
 	srcStart, srcEnd int
 	// closeEnd is the offset after the end tag that closed an element,
 	// or -1 when no end tag of its own closed it.
 	closeEnd int
+	// tagCloseStart and tagCloseEnd are jsoup's end source range of an
+	// element (Element.endSourceRange), or -1 when it is implicit: the
+	// region of the end tag that closed it when the tag's lower case name
+	// equals the element's. An end tag closes the elements opened after
+	// the element of its name, and those whose name differs only in case
+	// get its range too.
+	tagCloseStart, tagCloseEnd int
 	// locErr is set when the region is one that PMD's FileLocation
 	// rejects (Options.Quirks only).
 	locErr bool
 	// startOffset and endOffset are the region LineNumbers gives the node
 	// (endOffset is exclusive).
 	startOffset, endOffset int
+}
+
+// Region is a source region: the line and column of its first character
+// and the line and column after its last character.
+type Region struct {
+	BeginLine, BeginColumn, EndLine, EndColumn int
 }
 
 // Attribute returns the value of the element's first attribute whose name

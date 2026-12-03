@@ -127,11 +127,12 @@ func TestAvoidInterfaceAsMapKey_reports_nothing_without_multifile_analysis(t *te
 }
 
 func TestTypeShadowsBuiltInNamespace_compares_top_level_type_names(t *testing.T) {
-	if len(systemTypes) != 177 || len(schemaTypes) != 23 {
-		t.Errorf("%d System and %d Schema types, want 177 and 23", len(systemTypes), len(schemaTypes))
+	if len(systemTypes) != 180 || len(schemaTypes) != 23 {
+		t.Errorf("%d System and %d Schema types, want 180 and 23", len(systemTypes), len(schemaTypes))
 	}
 	for source, want := range map[string]string{
 		`public class database {}`:                 "1",
+		`public class IntegrationTest {}`:          "1",
 		`public class Foo { public class Url {} }`: "",
 		`public interface sobjecttype {}`:          "1",
 		`public enum TriggerOperation { A }`:       "1",

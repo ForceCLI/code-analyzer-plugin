@@ -2019,7 +2019,7 @@
   },
   {
    "valid": false,
-   "code": "\ntype Foo1 = {\n  [key: string]: { foo2: Foo2 };\n};\n\ntype Foo2 = {\n  [key: string]: Foo3;\n};\n\ntype Foo3 = {\n  [key: string]: Record<string, Foo1>;\n};\n      ",
+   "code": "\ntype Foo1 = {\n  [key: string]: { foo2: Foo2 };\n};\n\ntype Foo2 = Record<string, Foo3>;\n\ntype Foo3 = Record<string, Record<string, Foo1>>;\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -2049,7 +2049,60 @@
       "text": "Record<string, { foo2: Foo2 }>"
      },
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype Foo1 = Record<string, { foo2: Foo2 }>;\n\ntype Foo2 = {\n  [key: string]: Foo3;\n};\n\ntype Foo3 = Record<string, Record<string, Foo1>>;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/consistent-indexed-object-style",
+     "fatal": false,
+     "message": "A record is preferred over an index signature.",
+     "line": 4,
+     "column": 13,
+     "endLine": 6,
+     "endColumn": 2,
+     "fix": {
+      "range": [
+       58,
+       84
+      ],
+      "text": "Record<string, Foo3>"
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype Foo1 = Record<string, { foo2: Foo2 }>;\n\ntype Foo2 = Record<string, Foo3>;\n\ntype Foo3 = {\n  [key: string]: Record<string, Foo1>;\n};\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/consistent-indexed-object-style",
      "fatal": false,
@@ -2060,25 +2113,8 @@
      "endColumn": 2,
      "fix": {
       "range": [
-       64,
-       90
-      ],
-      "text": "Record<string, Foo3>"
-     },
-     "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/consistent-indexed-object-style",
-     "fatal": false,
-     "message": "A record is preferred over an index signature.",
-     "line": 10,
-     "column": 13,
-     "endLine": 12,
-     "endColumn": 2,
-     "fix": {
-      "range": [
-       105,
-       147
+       93,
+       135
       ],
       "text": "Record<string, Record<string, Foo1>>"
      },

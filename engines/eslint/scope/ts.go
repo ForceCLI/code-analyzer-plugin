@@ -8,7 +8,7 @@ import (
 )
 
 // This file and ts_referencer.go port @typescript-eslint/scope-manager
-// 8.68.0, the scope analysis of @typescript-eslint/parser, which ESLint
+// 8.74.0, the scope analysis of @typescript-eslint/parser, which ESLint
 // uses for TypeScript files. It shares the Scope, Variable, Reference and
 // Definition types with the eslint-scope port; the differences are:
 //

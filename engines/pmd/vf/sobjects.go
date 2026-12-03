@@ -11,7 +11,7 @@ import (
 
 // sobjectsData lists the data types of the standard fields of
 // Salesforce's objects, as ObjectFieldTypes finds them in the classes of
-// sobject-types 65.0.0 that code-analyzer puts on PMD's class path:
+// sobject-types 68.0.0 that code-analyzer 5.17.0 puts on PMD's class path:
 // written by internal/sobjects/SObjectFields.java, one line per object
 // with its lower case name, a tab and comma separated pairs of a lower
 // case field name and a DataType name. Fields whose type is Unknown are

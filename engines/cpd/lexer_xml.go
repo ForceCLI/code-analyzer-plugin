@@ -6,7 +6,7 @@ import (
 )
 
 // xmlLexer is XmlCpdLexer: the tokens of PMD's ANTLR lexer XMLLexer.g4
-// (pmd-xml 7.26.0, from the XML lexer of the ANTLR 4 reference; the
+// (pmd-xml 7.29.0, from the XML lexer of the ANTLR 4 reference; the
 // grammar's BSD license is in licenses/LICENSE-xmllexer), all of which are
 // on the default channel, read as AntlrCpdLexer reads them.
 //

@@ -9,8 +9,8 @@ require (
 	github.com/dlclark/regexp2 v1.11.5
 	github.com/knroy/go-xml/v2 v2.3.1
 	github.com/microsoft/typescript-go v0.7.0-tsapi.1
-	github.com/octoberswimmer/apexfmt v0.71.0
-	github.com/octoberswimmer/skyfire v0.9.0
+	github.com/octoberswimmer/apexfmt v0.72.0
+	github.com/octoberswimmer/skyfire v0.10.0
 	github.com/rivo/uniseg v0.4.7
 	golang.org/x/term v0.48.0
 	golang.org/x/text v0.44.0

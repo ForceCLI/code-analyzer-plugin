@@ -94,11 +94,22 @@ func TestApexLexer_fails_on_an_unterminated_string_with_the_text_read(t *testing
 	}
 }
 
-func TestApexLexer_reads_a_text_block_as_apex_parser_reads_it(t *testing.T) {
-	// apex-parser has no text blocks: ''' is an empty string literal
-	// followed by a string literal that starts with the third quote.
+func TestApexLexer_reads_a_multiline_string_as_apex_parser_reads_it(t *testing.T) {
+	// apex-parser 5.3.0's MultilineStringLiteral: ''' and a line break, up
+	// to the first ''' (checked with PMD 7.29.0's ApexCpdLexer).
 	expectImages(t, apexLexer{}, "s = '''\none 'two' three\n''';",
-		"s", "=", "''", "'\none '", "two", "' three\n'", "''", ";")
+		"s", "=", "'''\none 'two' three\n'''", ";")
+	expectImages(t, apexLexer{}, "s = '''\r\nX \\N \\u00E9\r\n''';",
+		"s", "=", "'''\nx \\n \\u00e9\n'''", ";")
+	// Without a line break after ''' it is an empty string literal followed
+	// by a string literal that starts with the third quote.
+	expectImages(t, apexLexer{}, "s = '''x''';", "s", "=", "''", "'x'", "''", ";")
+	// An escape that the rule does not accept makes it an empty string
+	// literal followed by a string literal that fails at the escape.
+	want := `LexException: Lexical error in file 'F' at line 1, column 7: token recognition error at: ''\na\q'`
+	if got := lexErrorOf(t, apexLexer{}, "s = '''\na\\qb\n''';"); got != want {
+		t.Errorf("error = %s", got)
+	}
 }
 
 func TestApexLexer_leaves_out_the_tokens_between_CPD_OFF_and_CPD_ON(t *testing.T) {
@@ -324,7 +335,51 @@ func TestHtmlLexer_reads_script_content_as_text(t *testing.T) {
 	// PMD reads the content of script as markup (upstream bug 30 of the
 	// pmd engine's PORT_NOTES.md).
 	expectImages(t, htmlLexer{}, "<script>if (a < b) { x('<p>'); }</script>",
-		"#document", "script", "if (a < b) { x('<p>'); }")
+		"#document", "script", "if (a < b) { x('<p>'); }", "/script")
+}
+
+// HtmlCpdLexerTest of PMD 7.29.0: recordsClosingTagsAtTheirSourceRanges,
+// doesNotInventClosingTags and recordsClosingTagsAfterCharacterReferences.
+// An element's token has the region of its start tag, and an end tag that
+// closed it is a token "/<name>" at the end tag's region.
+func TestHtmlLexer_records_start_and_end_tags_at_their_source_ranges(t *testing.T) {
+	for _, q := range []bool{false, true} {
+		quirks = q
+		want := []string{"#document@1:1-1:39", "html@1:1-1:7", "body@1:7-1:13", "div@1:13-1:18", "x@1:18-1:19",
+			"/div@1:19-1:25", "/body@1:25-1:32", "/html@1:32-1:39"}
+		if got := spans(t, htmlLexer{}, "<html><body><div>x</div></body></html>"); !slices.Equal(got, want) {
+			t.Errorf("quirks %v: spans = %q", q, got)
+		}
+		// With quirks the text has PMD's region, measured by its decoded
+		// length (upstream bug 32 of the pmd engine).
+		text := "&@1:18-1:23"
+		if q {
+			text = "&@1:18-1:19"
+		}
+		want = []string{"#document@1:1-1:43", "html@1:1-1:7", "body@1:7-1:13", "div@1:13-1:18", text,
+			"/div@1:23-1:29", "/body@1:29-1:36", "/html@1:36-1:43"}
+		if got := spans(t, htmlLexer{}, "<html><body><div>&amp;</div></body></html>"); !slices.Equal(got, want) {
+			t.Errorf("quirks %v: spans = %q", q, got)
+		}
+		expectImages(t, htmlLexer{}, "<html><body><br><hr/><p>x</body></html>",
+			"#document", "html", "body", "br", "hr", "p", "x", "/body", "/html")
+	}
+	quirks = false
+}
+
+// jsoup gives an element closed by the end tag of an enclosing element the
+// end tag's range when their lower case names are equal, and a
+// self-closing element no end range (checked with PMD 7.29.0's
+// HtmlCpdLexer, internal/tokdump/CpdTokDump.java).
+func TestHtmlLexer_records_end_tags_as_jsoup_tracks_them(t *testing.T) {
+	want := []string{"#document@1:1-1:16", "a@1:1-1:4", "A@1:4-1:7", "x@1:7-1:8", "/A@1:8-1:12", "/a@1:8-1:12", "b@1:12-1:16"}
+	for _, q := range []bool{false, true} {
+		quirks = q
+		if got := spans(t, htmlLexer{}, "<a><A>x</a><b/>"); !slices.Equal(got, want) {
+			t.Errorf("quirks %v: spans = %q", q, got)
+		}
+	}
+	quirks = false
 }
 
 func TestEcmascriptLexer_reads_a_division_after_this_as_a_division(t *testing.T) {
@@ -342,12 +397,30 @@ func TestTypescriptLexer_keeps_the_braces_of_a_substitution_after_a_nested_templ
 }
 
 func TestHtmlLexer_reads_an_empty_file(t *testing.T) {
-	// PMD's HTML tree gives the document of an empty file a region that
-	// FileLocation rejects, and the exception ends the CPD run of every
-	// language (upstream bug).
+	// PMD 7.26.0 gave the document of an empty file a region that
+	// FileLocation rejects, and the exception ended the CPD run of every
+	// language; PMD 7.29.0 gives it the empty region.
 	want := []string{"#document@1:1-1:1"}
-	if got := spans(t, htmlLexer{}, ""); !slices.Equal(got, want) {
-		t.Errorf("spans = %q", got)
+	for _, q := range []bool{false, true} {
+		quirks = q
+		if got := spans(t, htmlLexer{}, ""); !slices.Equal(got, want) {
+			t.Errorf("quirks %v: spans = %q", q, got)
+		}
+	}
+	quirks = false
+}
+
+// Upstream bug 2: PMD's region of text after a comment ended by "--!>"
+// lies outside the text, and the IndexOutOfBoundsException of
+// HtmlCpdLexer ends the CPD run (sf 5.17.0 reports UnexpectedEngineError).
+func TestHtmlLexer_reads_text_after_a_comment_ended_by_bang(t *testing.T) {
+	text := "<p>a</p><!-- x --!>text"
+	expectImages(t, htmlLexer{}, text, "#document", "p", "a", "/p", "#comment", "text")
+	quirks = true
+	defer func() { quirks = false }()
+	want := "IndexOutOfBoundsException in HtmlCpdLexer (sf's CPD run fails)"
+	if got := lexErrorOf(t, htmlLexer{}, text); !strings.Contains(got, want) {
+		t.Errorf("got %q, want %q", got, want)
 	}
 }
 

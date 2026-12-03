@@ -55,7 +55,12 @@ func noExplicitAny(ctx *linter.RuleContext) linter.Listeners {
 				return
 			}
 			propertyKeyFix := func(f *linter.RuleFixer) []linter.Fix { return linter.Fixes(f.ReplaceText(parent, "PropertyKey")) }
-			unknownFix := func(f *linter.RuleFixer) []linter.Fix { return linter.Fixes(f.ReplaceText(node, "unknown")) }
+			// The type of a rest parameter is an array type.
+			unknownType := "unknown"
+			if _, ok := parent.(*ast.TSTypeAnnotation); ok && isNodeRestElementInFunction(parent.GetParent()) {
+				unknownType = "unknown[]"
+			}
+			unknownFix := func(f *linter.RuleFixer) []linter.Fix { return linter.Fixes(f.ReplaceText(node, unknownType)) }
 			d := linter.ReportDescriptor{Node: node, MessageID: "unexpectedAny"}
 			if isKeyofAny {
 				d.Suggest = []linter.SuggestionDescriptor{{MessageID: "suggestPropertyKey", Fix: propertyKeyFix}}

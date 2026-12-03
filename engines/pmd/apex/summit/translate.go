@@ -46,8 +46,8 @@ func (t *translator) unreachable(tree antlr.ParseTree) {
 	t.fail(tree, "Unreachable case reached")
 }
 
-// Translate translates a compilation unit parse tree.
-func (t *translator) translate(tree parser.ICompilationUnitContext) (cu *CompilationUnit, err error) {
+// Translate translates a compilation unit or anonymous unit parse tree.
+func (t *translator) translate(tree antlr.ParserRuleContext) (cu *CompilationUnit, err error) {
 	defer func() {
 		if r := recover(); r != nil {
 			if te, ok := r.(*TranslationError); ok {
@@ -57,10 +57,17 @@ func (t *translator) translate(tree parser.ICompilationUnitContext) (cu *Compila
 			panic(r)
 		}
 	}()
-	if trigger := tree.TriggerUnit(); trigger != nil {
-		cu = t.visitTriggerUnit(trigger)
-	} else {
-		cu = t.visitCompilationUnit(tree)
+	switch tree := tree.(type) {
+	case *parser.AnonymousUnitContext:
+		cu = t.visitAnonymousUnit(tree)
+	case parser.ICompilationUnitContext:
+		if trigger := tree.TriggerUnit(); trigger != nil {
+			cu = t.visitTriggerUnit(trigger)
+		} else {
+			cu = t.visitCompilationUnit(tree)
+		}
+	default:
+		t.fail(tree, "Unexpected parse tree")
 	}
 	SetNodeParents(cu)
 	return cu, nil
@@ -82,13 +89,19 @@ func (t *translator) toSourceLocation(tree antlr.SyntaxTree) SourceLocation {
 
 // sourceInterval returns the token interval of a tree. The Go runtime sets
 // the stop token of a rule that ends with EOF to the token before EOF; the
-// Java runtime sets it to the EOF token, so that case is adjusted.
+// Java runtime sets it to the EOF token, so that case is adjusted. When EOF
+// is the only token of the rule, as in an empty anonymous unit, the Go
+// runtime has no stop token and the interval is invalid; the Java runtime's
+// starts and stops at EOF.
 func sourceInterval(tree antlr.SyntaxTree) antlr.Interval {
 	iv := tree.GetSourceInterval()
 	if ctx, ok := tree.(antlr.ParserRuleContext); ok {
 		if n := ctx.GetChildCount(); n > 0 {
 			if tn, ok := ctx.GetChild(n - 1).(antlr.TerminalNode); ok && tn.GetSymbol().GetTokenType() == antlr.TokenEOF {
 				iv.Stop = tn.GetSymbol().GetTokenIndex()
+				if iv.Start < 0 {
+					iv.Start = iv.Stop
+				}
 			}
 		}
 	}
@@ -132,6 +145,25 @@ func (t *translator) visitAnyId(ctx parser.IAnyIdContext) *Identifier {
 
 func (t *translator) visitCompilationUnit(ctx parser.ICompilationUnitContext) *CompilationUnit {
 	cu := &CompilationUnit{TypeDeclaration: t.visitTypeDeclaration(ctx.TypeDeclaration()), File: t.file}
+	cu.Loc = t.toSourceLocation(ctx)
+	return cu
+}
+
+// visitAnonymousUnit mirrors Translate.visitAnonymousUnit and
+// visitAnonymousBlock. apexfmt's anonymousUnit rule has no anonymousBlock
+// rule: the block's location is that of its members, or of the EOF token
+// when there are none, as for an empty rule in the Java runtime.
+func (t *translator) visitAnonymousUnit(ctx *parser.AnonymousUnitContext) *CompilationUnit {
+	members := ctx.AllAnonymousBlockMember()
+	start := ctx.EOF().GetSymbol().GetTokenIndex()
+	stop := start - 1
+	if len(members) > 0 {
+		start = members[0].GetStart().GetTokenIndex()
+		stop = members[len(members)-1].GetStop().GetTokenIndex()
+	}
+	au := &AnonymousUnit{Body: t.visitAnonymousBlockMembers(members)}
+	au.Loc = t.locationOfTokens(start, stop)
+	cu := &CompilationUnit{AnonymousUnit: au, File: t.file}
 	cu.Loc = t.toSourceLocation(ctx)
 	return cu
 }
@@ -262,8 +294,14 @@ func (t *translator) toKeywordModifier(tree antlr.ParseTree) *KeywordModifier {
 	return m
 }
 
+// visitAnnotation mirrors Translate.visitAnnotation. apex-parser's annotation
+// name is an id, so a qualified name is rejected.
 func (t *translator) visitAnnotation(ctx parser.IAnnotationContext) *AnnotationModifier {
-	a := &AnnotationModifier{Name: t.visitQualifiedName(ctx.QualifiedName())}
+	name := ctx.QualifiedName()
+	if ids := name.AllId(); len(ids) > 1 {
+		t.fail(name, "no viable alternative at input '@%s.'", ids[0].GetText())
+	}
+	a := &AnnotationModifier{Name: t.visitId(name.Id(0))}
 	switch {
 	case ctx.ElementValuePairs() != nil:
 		a.Args = t.visitElementValuePairs(ctx.ElementValuePairs())
@@ -296,27 +334,22 @@ func (t *translator) unnamedArgument(ctx parser.IElementValueContext) *ElementAr
 	return a
 }
 
+// visitElementValue mirrors Translate.visitElementValue. apex-parser's
+// elementValue is a literal; apexfmt's is an expression, an annotation or an
+// array initializer, so anything but a literal is rejected.
 func (t *translator) visitElementValue(ctx parser.IElementValueContext) ElementValue {
-	loc := t.toSourceLocation(ctx)
-	switch {
-	case ctx.Expression() != nil:
-		v := &ExpressionValue{Value: t.visitExpression(ctx.Expression())}
-		v.Loc = loc
-		return v
-	case ctx.Annotation() != nil:
-		v := &AnnotationValue{Value: t.visitAnnotation(ctx.Annotation())}
-		v.Loc = loc
-		return v
-	case ctx.ElementValueArrayInitializer() != nil:
-		v := &ArrayValue{}
-		for _, e := range ctx.ElementValueArrayInitializer().AllElementValue() {
-			v.Values = append(v.Values, t.visitElementValue(e))
+	var lit parser.ILiteralContext
+	if pe, ok := ctx.Expression().(*parser.PrimaryExpressionContext); ok {
+		if lp, ok := pe.Primary().(*parser.LiteralPrimaryContext); ok {
+			lit = lp.Literal()
 		}
-		v.Loc = loc
-		return v
 	}
-	t.unreachable(ctx)
-	return nil
+	if lit == nil {
+		t.fail(ctx, "mismatched input '%s' expecting a literal", ctx.GetStart().GetText())
+	}
+	v := &ExpressionValue{Value: t.visitLiteral(lit)}
+	v.Loc = t.toSourceLocation(ctx)
+	return v
 }
 
 func (t *translator) visitQualifiedName(ctx parser.IQualifiedNameContext) *Identifier {
@@ -427,14 +460,32 @@ func (t *translator) visitClassBodyDeclaration(ctx parser.IClassBodyDeclarationC
 	return nil
 }
 
+// memberDeclarations is a rule whose alternatives are member declarations:
+// memberDeclaration, and anonymousMemberDeclaration, which has the same
+// alternatives except constructorDeclaration.
+type memberDeclarations interface {
+	antlr.ParserRuleContext
+	MethodDeclaration() parser.IMethodDeclarationContext
+	FieldDeclaration() parser.IFieldDeclarationContext
+	ClassDeclaration() parser.IClassDeclarationContext
+	InterfaceDeclaration() parser.IInterfaceDeclarationContext
+	EnumDeclaration() parser.IEnumDeclarationContext
+	PropertyDeclaration() parser.IPropertyDeclarationContext
+}
+
 func (t *translator) visitMemberDeclaration(ctx parser.IMemberDeclarationContext) Node {
+	if c := ctx.ConstructorDeclaration(); c != nil {
+		return t.visitConstructorDeclaration(c)
+	}
+	return t.visitMemberDeclarations(ctx)
+}
+
+func (t *translator) visitMemberDeclarations(ctx memberDeclarations) Node {
 	switch {
 	case ctx.MethodDeclaration() != nil:
 		return t.visitMethodDeclaration(ctx.MethodDeclaration())
 	case ctx.FieldDeclaration() != nil:
 		return t.visitFieldDeclaration(ctx.FieldDeclaration())
-	case ctx.ConstructorDeclaration() != nil:
-		return t.visitConstructorDeclaration(ctx.ConstructorDeclaration())
 	case ctx.ClassDeclaration() != nil:
 		return t.visitClassDeclaration(ctx.ClassDeclaration())
 	case ctx.InterfaceDeclaration() != nil:
@@ -674,6 +725,20 @@ func removeSurroundingQuotes(s string) string {
 	return s
 }
 
+// multilineLiteral mirrors the MultilineStringLiteral case of
+// Translate.visitLiteral: text.removeSurrounding("”'\n", "”'"), which
+// removes nothing unless the text has both, so a literal whose opening line
+// ends with CRLF keeps its quotes.
+func (t *translator) multilineLiteral(text string, loc SourceLocation) *LiteralExpression {
+	l := t.newLiteral(LiteralString, loc)
+	l.Multiline = true
+	l.StringValue = text
+	if len(text) >= len("'''\n")+len("'''") && strings.HasPrefix(text, "'''\n") && strings.HasSuffix(text, "'''") {
+		l.StringValue = text[len("'''\n") : len(text)-len("'''")]
+	}
+	return l
+}
+
 func (t *translator) visitLiteral(ctx parser.ILiteralContext) *LiteralExpression {
 	loc := t.toSourceLocation(ctx)
 	text := ctx.GetText()
@@ -711,8 +776,7 @@ func (t *translator) visitLiteral(ctx parser.ILiteralContext) *LiteralExpression
 	case ctx.NULL() != nil:
 		return t.newLiteral(LiteralNull, loc)
 	case ctx.TextBlockLiteral() != nil:
-		// apex-parser has no text block literal.
-		t.fail(ctx, "token recognition error at: '''")
+		return t.multilineLiteral(text, loc)
 	}
 	t.fail(ctx, "Exactly one rule should match, but found 0")
 	return nil
@@ -738,14 +802,19 @@ func (t *translator) visitBlock(ctx parser.IBlockContext) *CompoundStatement {
 	return c
 }
 
-// visitTriggerBlock: apex-parser's triggerBlockMember tries
-// "modifier* triggerMemberDeclaration" before "statement", so a local
-// variable declaration at the top level of a trigger body is a field
-// declaration there. apexfmt's triggerStatement tries "statement" first, so
-// such declarations are converted back here.
 func (t *translator) visitTriggerBlock(ctx parser.ITriggerBlockContext) []Node {
+	return t.visitBlockMembers(ctx.AllTriggerStatement())
+}
+
+// visitBlockMembers translates the members of a trigger body.
+// apex-parser's triggerBlockMember tries "modifier* triggerMemberDeclaration"
+// before "statement", so a local variable declaration at the top level is a
+// field declaration there. apexfmt's triggerStatement tries "statement"
+// first, so such declarations are converted back by visitTopLevelStatement,
+// and it allows constructors, which triggerMemberDeclaration does not.
+func (t *translator) visitBlockMembers(members []parser.ITriggerStatementContext) []Node {
 	var out []Node
-	for _, m := range ctx.AllTriggerStatement() {
+	for _, m := range members {
 		switch {
 		case m.BlockMemberDeclaration() != nil:
 			bm := m.BlockMemberDeclaration()
@@ -753,30 +822,58 @@ func (t *translator) visitTriggerBlock(ctx parser.ITriggerBlockContext) []Node {
 			if md.ConstructorDeclaration() != nil {
 				t.fail(md, "no viable alternative at input '%s'", md.GetText())
 			}
-			member := t.visitMemberDeclaration(md)
+			member := t.visitMemberDeclarations(md)
 			member.(HasModifiers).SetModifiers(t.visitModifiers(bm.AllModifier()))
 			out = append(out, member)
 		case m.Statement() != nil:
-			s := m.Statement()
-			if lv := s.LocalVariableDeclarationStatement(); lv != nil {
-				decl := lv.LocalVariableDeclaration()
-				g := &FieldDeclarationGroup{Type: t.visitTypeRef(decl.TypeRef())}
-				for _, d := range t.visitVariableDeclarators(decl.VariableDeclarators()) {
-					f := &FieldDeclaration{ID: d.id, Initializer: d.initializer}
-					f.Loc = d.loc
-					g.Declarations = append(g.Declarations, f)
-				}
-				g.Loc = t.locationOfTokens(decl.TypeRef().GetStart().GetTokenIndex(), lv.GetStop().GetTokenIndex())
-				g.Modifiers = t.visitModifiers(decl.AllModifier())
-				out = append(out, g)
-				continue
-			}
-			out = append(out, t.visitStatement(s))
+			out = append(out, t.visitTopLevelStatement(m.Statement()))
 		default:
 			t.unreachable(m)
 		}
 	}
 	return out
+}
+
+// visitAnonymousBlockMembers translates the members of anonymous Apex.
+// apex-parser's anonymousBlockMember tries "modifier*
+// anonymousMemberDeclaration" before "statement"; apexfmt's tries
+// "statement" first, so local variable declarations are converted to field
+// declarations by visitTopLevelStatement.
+func (t *translator) visitAnonymousBlockMembers(members []parser.IAnonymousBlockMemberContext) []Node {
+	var out []Node
+	for _, m := range members {
+		switch {
+		case m.AnonymousMemberDeclaration() != nil:
+			member := t.visitMemberDeclarations(m.AnonymousMemberDeclaration())
+			member.(HasModifiers).SetModifiers(t.visitModifiers(m.AllModifier()))
+			out = append(out, member)
+		case m.Statement() != nil:
+			out = append(out, t.visitTopLevelStatement(m.Statement()))
+		default:
+			t.unreachable(m)
+		}
+	}
+	return out
+}
+
+// visitTopLevelStatement translates a statement of a trigger body or of
+// anonymous Apex, where apex-parser reads a local variable declaration as a
+// field declaration.
+func (t *translator) visitTopLevelStatement(s parser.IStatementContext) Node {
+	lv := s.LocalVariableDeclarationStatement()
+	if lv == nil {
+		return t.visitStatement(s)
+	}
+	decl := lv.LocalVariableDeclaration()
+	g := &FieldDeclarationGroup{Type: t.visitTypeRef(decl.TypeRef())}
+	for _, d := range t.visitVariableDeclarators(decl.VariableDeclarators()) {
+		f := &FieldDeclaration{ID: d.id, Initializer: d.initializer}
+		f.Loc = d.loc
+		g.Declarations = append(g.Declarations, f)
+	}
+	g.Loc = t.locationOfTokens(decl.TypeRef().GetStart().GetTokenIndex(), lv.GetStop().GetTokenIndex())
+	g.Modifiers = t.visitModifiers(decl.AllModifier())
+	return g
 }
 
 func (t *translator) visitCatchClause(ctx parser.ICatchClauseContext) *CatchBlock {
@@ -845,7 +942,8 @@ func (t *translator) toWhenType(ctx parser.IWhenValueContext, statement Statemen
 // sign is "(SUB|ADD)*", so ctx.SUB() is a list that is never null and Summit
 // wraps every integer when-literal in a negation; that behavior is kept. A
 // long when-literal is parsed from its text with the signs, as
-// Long.parseLong does, so "-5L" is -5 and "- -5L" fails.
+// Long.parseLong does, so "-5L" is -5 and "- -5L" fails. A parenthesized
+// when-literal is the literal inside the parentheses.
 func (t *translator) visitWhenLiteral(ctx parser.IWhenLiteralContext) Expression {
 	loc := t.toSourceLocation(ctx)
 	text := ctx.GetText()
@@ -861,12 +959,16 @@ func (t *translator) visitWhenLiteral(ctx parser.IWhenLiteralContext) Expression
 		l := t.newLiteral(LiteralString, loc)
 		l.StringValue = removeSurroundingQuotes(text)
 		return l
+	case ctx.TextBlockLiteral() != nil:
+		return t.multilineLiteral(text, loc)
 	case ctx.NULL() != nil:
 		return t.newLiteral(LiteralNull, loc)
-	case ctx.Id() != nil:
-		v := &VariableExpression{ID: t.visitId(ctx.Id())}
+	case ctx.QualifiedName() != nil:
+		v := &VariableExpression{ID: t.visitQualifiedName(ctx.QualifiedName())}
 		v.Loc = loc
 		return v
+	case ctx.WhenLiteral() != nil:
+		return t.visitWhenLiteral(ctx.WhenLiteral())
 	}
 	t.fail(ctx, "Exactly one rule should match, but found 0")
 	return nil
@@ -1349,32 +1451,32 @@ func (t *translator) visitSoslLiteral(ctx parser.ISoslLiteralContext) *SoslExpre
 
 // checkQuerySyntax fails on query syntax that apexfmt's grammar accepts and
 // apex-parser's does not:
-//   - the FORMULA function;
+//   - the FORMULA function anywhere but as the left side of a comparison in
+//     a WHERE clause (apex-parser's whereFieldExpression);
 //   - void as an alias;
-//   - ALL ROWS after FOR clauses or UPDATE (apex-parser reads ALL ROWS
-//     before them, apexfmt after them);
-//   - AND between data category selections (apex-parser expects "&&") and
-//     a parenthesized data category list (apex-parser expects it to end
-//     with "(");
+//   - ALL ROWS after FOR clauses, UPDATE or SET OPTIONS (apex-parser reads
+//     ALL ROWS before them, apexfmt after them);
+//   - a GROUP BY list entry other than a field name or a function, such as
+//     an aliased field, a subquery or TYPEOF (apex-parser's fieldGroupBy);
 //   - a SOSL field list that starts with a TOLABEL, CONVERTCURRENCY or
 //     FORMAT field and has more fields. In apex-parser such a field cannot
 //     be followed by a comma unless a plain field comes before it.
 func (t *translator) checkQuerySyntax(tree antlr.Tree) {
 	switch c := tree.(type) {
 	case *parser.QueryContext:
-		if c.AllRowsClause() != nil && (len(c.ForClauses().AllForClause()) > 0 || c.UPDATE() != nil) {
+		if c.AllRowsClause() != nil && (len(c.ForClauses().AllForClause()) > 0 || c.UPDATE() != nil || c.SetOptionsClause() != nil) {
 			t.fail(c.AllRowsClause(), "mismatched input 'ALL'")
 		}
-	case *parser.FilteringExpressionContext:
-		if and := c.AllSOQLAND(); len(and) > 0 {
-			t.fail(and[0], "mismatched input 'AND'")
-		}
-	case *parser.DataCategoryNameContext:
-		if c.LPAREN() != nil {
-			t.fail(c, "extraneous input ')'")
+	case *parser.GroupByClauseContext:
+		if l := c.SelectList(); l != nil {
+			for _, e := range l.AllSelectEntry() {
+				if (e.FieldName() == nil && e.SoqlFunction() == nil) || e.SoqlSelectAlias() != nil {
+					t.fail(e, "extraneous input '%s'", e.GetStart().GetText())
+				}
+			}
 		}
 	case *parser.SoqlFunctionContext:
-		if c.FORMULA() != nil {
+		if c.FORMULA() != nil && !isWhereFieldExpression(c.GetParent()) {
 			t.fail(c, "mismatched input '('")
 		}
 	case *parser.SoqlSelectAliasContext:
@@ -1392,6 +1494,24 @@ func (t *translator) checkQuerySyntax(tree antlr.Tree) {
 	}
 }
 
+// isWhereFieldExpression reports whether the tree is a field expression of
+// the logical expression of a WHERE clause, at any depth of parentheses.
+func isWhereFieldExpression(tree antlr.Tree) bool {
+	if _, ok := tree.(*parser.FieldExpressionContext); !ok {
+		return false
+	}
+	for p := tree.GetParent(); p != nil; p = p.GetParent() {
+		switch p.(type) {
+		case *parser.ConditionalExpressionContext, *parser.LogicalExpressionContext:
+			continue
+		case *parser.WhereClauseContext:
+			return true
+		}
+		return false
+	}
+	return false
+}
+
 func isKotlinWhitespace(r rune) bool {
 	switch r {
 	case ' ', '\t', '\n', '\r', '\f', '\v', 0x1c, 0x1d, 0x1e, 0x1f, 0x85, 0xa0, 0x1680, 0x2028, 0x2029, 0x202f, 0x205f, 0x3000:
@@ -1404,10 +1524,9 @@ func (t *translator) visitBoundExpression(ctx parser.IBoundExpressionContext) *S
 	return &SoqlOrSoslBinding{Expr: t.visitExpression(ctx.Expression())}
 }
 
+// queryBindings mirrors Translate.visitQuery, which does not visit the SET
+// OPTIONS clause, so its bound expression is not a binding.
 func (t *translator) queryBindings(ctx parser.IQueryContext) []*SoqlOrSoslBinding {
-	if ctx.SetOptionsClause() != nil {
-		t.fail(ctx.SetOptionsClause(), "extraneous input 'SET'")
-	}
 	var out []*SoqlOrSoslBinding
 	if ctx.SelectList() != nil {
 		out = append(out, t.selectListBindings(ctx.SelectList())...)
@@ -1461,19 +1580,13 @@ func (t *translator) withClauseBindings(ctx parser.IWithClauseContext) []*SoqlOr
 	return nil
 }
 
+// groupByBindings mirrors Translate.visitGroupByClause: the fields and
+// functions of the list have no bindings.
 func (t *translator) groupByBindings(ctx parser.IGroupByClauseContext) []*SoqlOrSoslBinding {
-	if (ctx.ROLLUP() != nil || ctx.CUBE() != nil) && ctx.HAVING() != nil {
-		// apex-parser accepts HAVING only after a plain GROUP BY list.
-		t.fail(ctx, "mismatched input 'HAVING'")
-	}
-	var out []*SoqlOrSoslBinding
-	if ctx.SelectList() != nil {
-		out = append(out, t.selectListBindings(ctx.SelectList())...)
-	}
 	if ctx.LogicalExpression() != nil {
-		out = append(out, t.logicalExpressionBindings(ctx.LogicalExpression())...)
+		return t.logicalExpressionBindings(ctx.LogicalExpression())
 	}
-	return out
+	return nil
 }
 
 func (t *translator) logicalExpressionBindings(ctx parser.ILogicalExpressionContext) []*SoqlOrSoslBinding {
@@ -1482,8 +1595,13 @@ func (t *translator) logicalExpressionBindings(ctx parser.ILogicalExpressionCont
 		if c.LogicalExpression() != nil {
 			out = append(out, t.logicalExpressionBindings(c.LogicalExpression())...)
 		}
-		if c.FieldExpression() != nil && c.FieldExpression().Value() != nil {
-			out = append(out, t.valueBindings(c.FieldExpression().Value())...)
+		if fe := c.FieldExpression(); fe != nil && fe.Value() != nil {
+			// Translate.visitWhereFieldExpression does not visit the value
+			// compared with a FORMULA function.
+			if f := fe.SoqlFunction(); f != nil && f.FORMULA() != nil {
+				continue
+			}
+			out = append(out, t.valueBindings(fe.Value())...)
 		}
 	}
 	return out
@@ -1505,16 +1623,24 @@ func (t *translator) valueBindings(ctx parser.IValueContext) []*SoqlOrSoslBindin
 	return nil
 }
 
+// soslClausesBindings mirrors Translate.visitSoslClauses: the bindings of
+// the RETURNING list, then those of the WITH clauses in order, then that of
+// LIMIT. apexfmt accepts the WITH clauses in one order only; apex-parser
+// accepts any order.
 func (t *translator) soslClausesBindings(ctx parser.ISoslClausesContext) []*SoqlOrSoslBinding {
-	if ctx.WithHighlight() != nil {
-		t.fail(ctx.WithHighlight(), "no viable alternative at input 'WITH HIGHLIGHT'")
-	}
-	if ctx.WithSpellCorrection() != nil {
-		t.fail(ctx.WithSpellCorrection(), "no viable alternative at input 'WITH SPELL_CORRECTION'")
+	if sc := ctx.WithSpellCorrection(); sc != nil && sc.ASSIGN() == nil {
+		// apex-parser requires a value.
+		t.fail(sc, "mismatched input after 'SPELL_CORRECTION' expecting '='")
 	}
 	var out []*SoqlOrSoslBinding
 	if ctx.ReturningFieldSpecList() != nil {
 		out = append(out, t.fieldSpecListBindings(ctx.ReturningFieldSpecList().FieldSpecList())...)
+	}
+	if d := ctx.WithDivisionAssign(); d != nil && d.BoundExpression() != nil {
+		out = append(out, t.visitBoundExpression(d.BoundExpression()))
+	}
+	if sc := ctx.WithSpellCorrection(); sc != nil && sc.BoundExpression() != nil {
+		out = append(out, t.visitBoundExpression(sc.BoundExpression()))
 	}
 	if ctx.LimitClause() != nil && ctx.LimitClause().BoundExpression() != nil {
 		out = append(out, t.visitBoundExpression(ctx.LimitClause().BoundExpression()))

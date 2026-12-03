@@ -1,5 +1,5 @@
 // Package pmd is the port of the pmd engine of code-analyzer-pmd-engine
-// 0.46.0: its configuration, the rules of PMD 7.26.0 and of the AppExchange
+// 0.48.0: its configuration, the rules of PMD 7.29.0 and of the AppExchange
 // rulesets it describes, the runs of the rules that are ported to Go, and
 // the AST dump of PmdEngine.generateAst.  The trees are built in the
 // language packages (engines/pmd/apex, engines/pmd/xml) and XPath rules
@@ -77,7 +77,7 @@ func (a jsAST) DumpJSON(w io.Writer, file string) error {
 }
 
 // GenerateAST returns the tree that PmdEngine.generateAst renders for a
-// file: PMD 7.26.0's TreeExporter with the XML renderer, called by the
+// file: PMD 7.29.0's TreeExporter with the XML renderer, called by the
 // "ast-dump" command of the PMD wrapper jar.  file is the absolute path of
 // the file; it is read as UTF-8, as the engine asks.
 //

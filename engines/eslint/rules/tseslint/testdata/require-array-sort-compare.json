@@ -392,6 +392,300 @@
    "messages": []
   },
   {
+   "valid": true,
+   "code": "\nfunction sort<T>(values: (T extends 0 ? string : string)[]) {\n  values.sort();\n}\n      ",
+   "options": [
+    {
+     "ignoreStringArrays": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction sort<T>(values: (T extends 0 ? string : 'asd')[]) {\n  values.sort();\n}\n      ",
+   "options": [
+    {
+     "ignoreStringArrays": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ninterface ExternalIdRow {\n  appointment_id: string;\n  patient_id: string;\n}\n\ndeclare function acquireAdvisoryLock(key: string): Promise<void>;\n\nasync function lockRowsInDeterministicOrder<C extends keyof ExternalIdRow>(\n  ids: ExternalIdRow[C][],\n): Promise<void> {\n  for (const id of [...ids].sort()) {\n    await acquireAdvisoryLock(id);\n  }\n}\n      ",
+   "options": [
+    {
+     "ignoreStringArrays": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction f(a: [string, string]) {\n  a.sort();\n}\n      ",
+   "options": [
+    {
+     "ignoreStringArrays": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction f<T extends [string, string]>(a: T) {\n  a.sort();\n}\n      ",
+   "options": [
+    {
+     "ignoreStringArrays": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nfunction f(a: readonly [string, ...string[]]) {\n  a.toSorted();\n}\n      ",
+   "options": [
+    {
+     "ignoreStringArrays": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": false,
+   "code": "\nfunction f(a: [number, number]) {\n  a.sort();\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/require-array-sort-compare",
+     "fatal": false,
+     "message": "Require 'compare' argument.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction f(a: [string, string]) {\n  a.sort();\n}\n      ",
+   "options": [
+    {
+     "ignoreStringArrays": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/require-array-sort-compare",
+     "fatal": false,
+     "message": "Require 'compare' argument.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction f<T extends [string, number]>(a: T) {\n  a.sort();\n}\n      ",
+   "options": [
+    {
+     "ignoreStringArrays": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/require-array-sort-compare",
+     "fatal": false,
+     "message": "Require 'compare' argument.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction f(a: readonly [string, ...number[]]) {\n  a.toSorted();\n}\n      ",
+   "options": [
+    {
+     "ignoreStringArrays": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/require-array-sort-compare",
+     "fatal": false,
+     "message": "Require 'compare' argument.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction f(a: number[] | [string, string]) {\n  a.sort();\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/require-array-sort-compare",
+     "fatal": false,
+     "message": "Require 'compare' argument.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
    "valid": false,
    "code": "\nfunction f(a: Array<any>) {\n  a.sort();\n}\n      ",
    "options": [],
@@ -920,6 +1214,74 @@
      "column": 3,
      "endLine": 3,
      "endColumn": 15,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction sort<T>(values: (T extends 0 ? string : string)[]) {\n  values.sort();\n}\n      ",
+   "options": [
+    {
+     "ignoreStringArrays": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/require-array-sort-compare",
+     "fatal": false,
+     "message": "Require 'compare' argument.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 16,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction sort<T>(values: (T extends 0 ? string : number)[]) {\n  values.sort();\n}\n      ",
+   "options": [
+    {
+     "ignoreStringArrays": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/require-array-sort-compare",
+     "fatal": false,
+     "message": "Require 'compare' argument.",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 16,
      "fix": null,
      "suggestions": []
     }

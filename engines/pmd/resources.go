@@ -27,6 +27,7 @@ const (
 	resourceURL
 	resourceEmbedded
 	resourceJar
+	resourceStaged
 )
 
 // resources finds rulesets as PMD's ResourceLoader does with the class
@@ -34,9 +35,13 @@ const (
 // URL, else a resource of the class path, which holds the jars of the
 // engine (the rulesets of rulesetFiles) and then the jars of
 // java_classpath_entries. A folder entry adds the jars in the folder, as
-// the class path entry "<folder>/*" does.
+// the class path entry "<folder>/*" does. Last on the class path are the
+// rulesets the engine stages (see stageReferencedRulesets).
 type resources struct {
 	jars []string
+	// staged maps the class path names of the staged rulesets to their
+	// files.
+	staged map[string]string
 
 	mu      sync.Mutex
 	entries map[string]map[string]*zip.File
@@ -118,6 +123,13 @@ func (r *resources) open(name string) ([]byte, resourceSource) {
 			rc.Close()
 			if err == nil {
 				return data, resourceJar
+			}
+		}
+	}
+	if rel, ok := stagedResourceName(name); ok {
+		if file, ok := r.staged[rel]; ok {
+			if data, err := os.ReadFile(file); err == nil {
+				return data, resourceStaged
 			}
 		}
 	}

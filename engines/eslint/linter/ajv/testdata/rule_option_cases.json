@@ -7272,8 +7272,20 @@
 		"rule": "@typescript-eslint/adjacent-overload-signatures",
 		"schema": {
 			"type": "array",
+			"items": [
+				{
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"ignoreAccessors": {
+							"type": "boolean",
+							"description": "Whether to ignore getters and setters, which cannot be overloaded."
+						}
+					}
+				}
+			],
 			"minItems": 0,
-			"maxItems": 0
+			"maxItems": 1
 		},
 		"cases": [
 			{
@@ -7284,37 +7296,203 @@
 			},
 			{
 				"options": [
-					1
+					{}
 				],
-				"valid": false,
-				"errors": [
-					{
-						"keyword": "maxItems",
-						"message": "should NOT have more than 0 items",
-						"params": {
-							"limit": 0
-						},
-						"data": "[1]"
-					}
-				],
-				"result": "[1]"
+				"valid": true,
+				"errors": [],
+				"result": "[{}]"
 			},
 			{
 				"options": [
-					{}
+					{
+						"ignoreAccessors": true
+					}
+				],
+				"valid": true,
+				"errors": [],
+				"result": "[{\"ignoreAccessors\":true}]"
+			},
+			{
+				"options": [
+					{
+						"ignoreAccessors": "yes"
+					}
+				],
+				"valid": false,
+				"errors": [
+					{
+						"keyword": "type",
+						"message": "should be boolean",
+						"params": {
+							"type": "boolean"
+						},
+						"data": "\"yes\""
+					}
+				],
+				"result": "[{\"ignoreAccessors\":\"yes\"}]"
+			},
+			{
+				"options": [
+					{
+						"ignoreAccessors": true,
+						"unknownProperty": 1
+					}
+				],
+				"valid": false,
+				"errors": [
+					{
+						"keyword": "additionalProperties",
+						"message": "should NOT have additional properties",
+						"params": {
+							"additionalProperty": "unknownProperty"
+						},
+						"data": "{\"ignoreAccessors\":true,\"unknownProperty\":1}"
+					}
+				],
+				"result": "[{\"ignoreAccessors\":true,\"unknownProperty\":1}]"
+			},
+			{
+				"options": [
+					{
+						"ignoreAccessors": false
+					}
+				],
+				"valid": true,
+				"errors": [],
+				"result": "[{\"ignoreAccessors\":false}]"
+			},
+			{
+				"options": [
+					"not-an-object"
+				],
+				"valid": false,
+				"errors": [
+					{
+						"keyword": "type",
+						"message": "should be object",
+						"params": {
+							"type": "object"
+						},
+						"data": "\"not-an-object\""
+					}
+				],
+				"result": "[\"not-an-object\"]"
+			},
+			{
+				"options": [
+					[
+						"in",
+						"array"
+					]
+				],
+				"valid": false,
+				"errors": [
+					{
+						"keyword": "type",
+						"message": "should be object",
+						"params": {
+							"type": "object"
+						},
+						"data": "[\"in\",\"array\"]"
+					}
+				],
+				"result": "[[\"in\",\"array\"]]"
+			},
+			{
+				"options": [
+					{},
+					"one too many"
 				],
 				"valid": false,
 				"errors": [
 					{
 						"keyword": "maxItems",
-						"message": "should NOT have more than 0 items",
+						"message": "should NOT have more than 1 items",
 						"params": {
-							"limit": 0
+							"limit": 1
 						},
-						"data": "[{}]"
+						"data": "[{},\"one too many\"]"
 					}
 				],
-				"result": "[{}]"
+				"result": "[{},\"one too many\"]"
+			},
+			{
+				"options": [
+					{
+						"mutatedProperty": true
+					}
+				],
+				"valid": false,
+				"errors": [
+					{
+						"keyword": "additionalProperties",
+						"message": "should NOT have additional properties",
+						"params": {
+							"additionalProperty": "mutatedProperty"
+						},
+						"data": "{\"mutatedProperty\":true}"
+					}
+				],
+				"result": "[{\"mutatedProperty\":true}]"
+			},
+			{
+				"options": [
+					{
+						"ignoreAccessors": true,
+						"mutatedProperty": true
+					}
+				],
+				"valid": false,
+				"errors": [
+					{
+						"keyword": "additionalProperties",
+						"message": "should NOT have additional properties",
+						"params": {
+							"additionalProperty": "mutatedProperty"
+						},
+						"data": "{\"ignoreAccessors\":true,\"mutatedProperty\":true}"
+					}
+				],
+				"result": "[{\"ignoreAccessors\":true,\"mutatedProperty\":true}]"
+			},
+			{
+				"options": [
+					{
+						"ignoreAccessors": "mutated"
+					}
+				],
+				"valid": false,
+				"errors": [
+					{
+						"keyword": "type",
+						"message": "should be boolean",
+						"params": {
+							"type": "boolean"
+						},
+						"data": "\"mutated\""
+					}
+				],
+				"result": "[{\"ignoreAccessors\":\"mutated\"}]"
+			},
+			{
+				"options": [
+					{
+						"ignoreAccessors": false,
+						"mutatedProperty": true
+					}
+				],
+				"valid": false,
+				"errors": [
+					{
+						"keyword": "additionalProperties",
+						"message": "should NOT have additional properties",
+						"params": {
+							"additionalProperty": "mutatedProperty"
+						},
+						"data": "{\"ignoreAccessors\":false,\"mutatedProperty\":true}"
+					}
+				],
+				"result": "[{\"ignoreAccessors\":false,\"mutatedProperty\":true}]"
 			}
 		]
 	},
@@ -7617,8 +7795,20 @@
 		"rule": "@typescript-eslint/await-thenable",
 		"schema": {
 			"type": "array",
+			"items": [
+				{
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"allowMixedPromiseArrays": {
+							"type": "boolean",
+							"description": "Whether to allow promise aggregators to receive iterables mixing Promise and non-Promise values, as long as at least one value may be a Promise."
+						}
+					}
+				}
+			],
 			"minItems": 0,
-			"maxItems": 0
+			"maxItems": 1
 		},
 		"cases": [
 			{
@@ -7629,37 +7819,203 @@
 			},
 			{
 				"options": [
-					1
+					{}
 				],
-				"valid": false,
-				"errors": [
-					{
-						"keyword": "maxItems",
-						"message": "should NOT have more than 0 items",
-						"params": {
-							"limit": 0
-						},
-						"data": "[1]"
-					}
-				],
-				"result": "[1]"
+				"valid": true,
+				"errors": [],
+				"result": "[{}]"
 			},
 			{
 				"options": [
-					{}
+					{
+						"allowMixedPromiseArrays": true
+					}
+				],
+				"valid": true,
+				"errors": [],
+				"result": "[{\"allowMixedPromiseArrays\":true}]"
+			},
+			{
+				"options": [
+					{
+						"allowMixedPromiseArrays": "yes"
+					}
+				],
+				"valid": false,
+				"errors": [
+					{
+						"keyword": "type",
+						"message": "should be boolean",
+						"params": {
+							"type": "boolean"
+						},
+						"data": "\"yes\""
+					}
+				],
+				"result": "[{\"allowMixedPromiseArrays\":\"yes\"}]"
+			},
+			{
+				"options": [
+					{
+						"allowMixedPromiseArrays": true,
+						"unknownProperty": 1
+					}
+				],
+				"valid": false,
+				"errors": [
+					{
+						"keyword": "additionalProperties",
+						"message": "should NOT have additional properties",
+						"params": {
+							"additionalProperty": "unknownProperty"
+						},
+						"data": "{\"allowMixedPromiseArrays\":true,\"unknownProperty\":1}"
+					}
+				],
+				"result": "[{\"allowMixedPromiseArrays\":true,\"unknownProperty\":1}]"
+			},
+			{
+				"options": [
+					{
+						"allowMixedPromiseArrays": false
+					}
+				],
+				"valid": true,
+				"errors": [],
+				"result": "[{\"allowMixedPromiseArrays\":false}]"
+			},
+			{
+				"options": [
+					"not-an-object"
+				],
+				"valid": false,
+				"errors": [
+					{
+						"keyword": "type",
+						"message": "should be object",
+						"params": {
+							"type": "object"
+						},
+						"data": "\"not-an-object\""
+					}
+				],
+				"result": "[\"not-an-object\"]"
+			},
+			{
+				"options": [
+					[
+						"in",
+						"array"
+					]
+				],
+				"valid": false,
+				"errors": [
+					{
+						"keyword": "type",
+						"message": "should be object",
+						"params": {
+							"type": "object"
+						},
+						"data": "[\"in\",\"array\"]"
+					}
+				],
+				"result": "[[\"in\",\"array\"]]"
+			},
+			{
+				"options": [
+					{},
+					"one too many"
 				],
 				"valid": false,
 				"errors": [
 					{
 						"keyword": "maxItems",
-						"message": "should NOT have more than 0 items",
+						"message": "should NOT have more than 1 items",
 						"params": {
-							"limit": 0
+							"limit": 1
 						},
-						"data": "[{}]"
+						"data": "[{},\"one too many\"]"
 					}
 				],
-				"result": "[{}]"
+				"result": "[{},\"one too many\"]"
+			},
+			{
+				"options": [
+					{
+						"mutatedProperty": true
+					}
+				],
+				"valid": false,
+				"errors": [
+					{
+						"keyword": "additionalProperties",
+						"message": "should NOT have additional properties",
+						"params": {
+							"additionalProperty": "mutatedProperty"
+						},
+						"data": "{\"mutatedProperty\":true}"
+					}
+				],
+				"result": "[{\"mutatedProperty\":true}]"
+			},
+			{
+				"options": [
+					{
+						"allowMixedPromiseArrays": true,
+						"mutatedProperty": true
+					}
+				],
+				"valid": false,
+				"errors": [
+					{
+						"keyword": "additionalProperties",
+						"message": "should NOT have additional properties",
+						"params": {
+							"additionalProperty": "mutatedProperty"
+						},
+						"data": "{\"allowMixedPromiseArrays\":true,\"mutatedProperty\":true}"
+					}
+				],
+				"result": "[{\"allowMixedPromiseArrays\":true,\"mutatedProperty\":true}]"
+			},
+			{
+				"options": [
+					{
+						"allowMixedPromiseArrays": "mutated"
+					}
+				],
+				"valid": false,
+				"errors": [
+					{
+						"keyword": "type",
+						"message": "should be boolean",
+						"params": {
+							"type": "boolean"
+						},
+						"data": "\"mutated\""
+					}
+				],
+				"result": "[{\"allowMixedPromiseArrays\":\"mutated\"}]"
+			},
+			{
+				"options": [
+					{
+						"allowMixedPromiseArrays": false,
+						"mutatedProperty": true
+					}
+				],
+				"valid": false,
+				"errors": [
+					{
+						"keyword": "additionalProperties",
+						"message": "should NOT have additional properties",
+						"params": {
+							"additionalProperty": "mutatedProperty"
+						},
+						"data": "{\"allowMixedPromiseArrays\":false,\"mutatedProperty\":true}"
+					}
+				],
+				"result": "[{\"allowMixedPromiseArrays\":false,\"mutatedProperty\":true}]"
 			}
 		]
 	},
@@ -25444,6 +25800,56 @@
 		]
 	},
 	{
+		"rule": "@typescript-eslint/no-generated-empty-object-type",
+		"schema": {
+			"type": "array",
+			"minItems": 0,
+			"maxItems": 0
+		},
+		"cases": [
+			{
+				"options": [],
+				"valid": true,
+				"errors": [],
+				"result": "[]"
+			},
+			{
+				"options": [
+					1
+				],
+				"valid": false,
+				"errors": [
+					{
+						"keyword": "maxItems",
+						"message": "should NOT have more than 0 items",
+						"params": {
+							"limit": 0
+						},
+						"data": "[1]"
+					}
+				],
+				"result": "[1]"
+			},
+			{
+				"options": [
+					{}
+				],
+				"valid": false,
+				"errors": [
+					{
+						"keyword": "maxItems",
+						"message": "should NOT have more than 0 items",
+						"params": {
+							"limit": 0
+						},
+						"data": "[{}]"
+					}
+				],
+				"result": "[{}]"
+			}
+		]
+	},
+	{
 		"rule": "@typescript-eslint/no-implied-eval",
 		"schema": {
 			"type": "array",
@@ -26799,7 +27205,7 @@
 					"properties": {
 						"checkNever": {
 							"type": "boolean",
-							"description": "Whether to suggest removing `void` when the argument has type `never`."
+							"description": "Whether to suggest removing `void` when a call's return type is `never`."
 						}
 					}
 				}
@@ -27076,8 +27482,29 @@
 					"additionalProperties": false,
 					"properties": {
 						"checksConditionals": {
-							"type": "boolean",
-							"description": "Whether to warn when a Promise is provided to conditional statements."
+							"description": "Whether to warn when a Promise is provided to conditional statements.",
+							"oneOf": [
+								{
+									"type": "boolean",
+									"description": "Whether to check conditionals."
+								},
+								{
+									"type": "object",
+									"additionalProperties": false,
+									"description": "Detailed settings for conditional inspection.",
+									"properties": {
+										"flagUnions": {
+											"type": "string",
+											"description": "Configures how union types containing Promise-like types are checked.",
+											"enum": [
+												"all",
+												"strict",
+												"none"
+											]
+										}
+									}
+								}
+							]
 						},
 						"checksSpreads": {
 							"type": "boolean",
@@ -27157,21 +27584,14 @@
 			{
 				"options": [
 					{
-						"checksConditionals": "yes"
+						"checksConditionals": {
+							"flagUnions": "none"
+						}
 					}
 				],
-				"valid": false,
-				"errors": [
-					{
-						"keyword": "type",
-						"message": "should be boolean",
-						"params": {
-							"type": "boolean"
-						},
-						"data": "\"yes\""
-					}
-				],
-				"result": "[{\"checksConditionals\":\"yes\"}]"
+				"valid": true,
+				"errors": [],
+				"result": "[{\"checksConditionals\":{\"flagUnions\":\"none\"}}]"
 			},
 			{
 				"options": [
@@ -27287,6 +27707,22 @@
 							"type": "boolean"
 						},
 						"data": "\"yes\""
+					},
+					{
+						"keyword": "type",
+						"message": "should be object",
+						"params": {
+							"type": "object"
+						},
+						"data": "\"yes\""
+					},
+					{
+						"keyword": "oneOf",
+						"message": "should match exactly one schema in oneOf",
+						"params": {
+							"passingSchemas": null
+						},
+						"data": "\"yes\""
 					}
 				],
 				"result": "[{\"checksConditionals\":\"yes\",\"checksSpreads\":\"yes\",\"checksVoidReturn\":\"yes\"}]"
@@ -27400,9 +27836,134 @@
 							"type": "boolean"
 						},
 						"data": "\"mutated\""
+					},
+					{
+						"keyword": "type",
+						"message": "should be object",
+						"params": {
+							"type": "object"
+						},
+						"data": "\"mutated\""
+					},
+					{
+						"keyword": "oneOf",
+						"message": "should match exactly one schema in oneOf",
+						"params": {
+							"passingSchemas": null
+						},
+						"data": "\"mutated\""
 					}
 				],
 				"result": "[{\"checksConditionals\":\"mutated\"}]"
+			},
+			{
+				"options": [
+					{
+						"checksConditionals": {
+							"flagUnions": "none"
+						},
+						"mutatedProperty": true
+					}
+				],
+				"valid": false,
+				"errors": [
+					{
+						"keyword": "additionalProperties",
+						"message": "should NOT have additional properties",
+						"params": {
+							"additionalProperty": "mutatedProperty"
+						},
+						"data": "{\"checksConditionals\":{\"flagUnions\":\"none\"},\"mutatedProperty\":true}"
+					}
+				],
+				"result": "[{\"checksConditionals\":{\"flagUnions\":\"none\"},\"mutatedProperty\":true}]"
+			},
+			{
+				"options": [
+					{
+						"checksConditionals": {
+							"flagUnions": "none",
+							"mutatedProperty": true
+						}
+					}
+				],
+				"valid": false,
+				"errors": [
+					{
+						"keyword": "type",
+						"message": "should be boolean",
+						"params": {
+							"type": "boolean"
+						},
+						"data": "{\"flagUnions\":\"none\",\"mutatedProperty\":true}"
+					},
+					{
+						"keyword": "additionalProperties",
+						"message": "should NOT have additional properties",
+						"params": {
+							"additionalProperty": "mutatedProperty"
+						},
+						"data": "{\"flagUnions\":\"none\",\"mutatedProperty\":true}"
+					},
+					{
+						"keyword": "oneOf",
+						"message": "should match exactly one schema in oneOf",
+						"params": {
+							"passingSchemas": null
+						},
+						"data": "{\"flagUnions\":\"none\",\"mutatedProperty\":true}"
+					}
+				],
+				"result": "[{\"checksConditionals\":{\"flagUnions\":\"none\",\"mutatedProperty\":true}}]"
+			},
+			{
+				"options": [
+					{
+						"checksConditionals": {
+							"flagUnions": 1
+						}
+					}
+				],
+				"valid": false,
+				"errors": [
+					{
+						"keyword": "type",
+						"message": "should be boolean",
+						"params": {
+							"type": "boolean"
+						},
+						"data": "{\"flagUnions\":1}"
+					},
+					{
+						"keyword": "type",
+						"message": "should be string",
+						"params": {
+							"type": "string"
+						},
+						"data": "1"
+					},
+					{
+						"keyword": "enum",
+						"message": "should be equal to one of the allowed values",
+						"params": {
+							"allowedValues": [
+								"all",
+								"strict",
+								"none"
+							]
+						},
+						"data": "1"
+					},
+					{
+						"keyword": "oneOf",
+						"message": "should match exactly one schema in oneOf",
+						"params": {
+							"passingSchemas": null
+						},
+						"data": "{\"flagUnions\":1}"
+					}
+				],
+				"result": "[{\"checksConditionals\":{\"flagUnions\":1}}]"
 			},
 			{
 				"options": [
@@ -27634,6 +28195,22 @@
 							"type": "boolean"
 						},
 						"data": "\"mutated\""
+					},
+					{
+						"keyword": "type",
+						"message": "should be object",
+						"params": {
+							"type": "object"
+						},
+						"data": "\"mutated\""
+					},
+					{
+						"keyword": "oneOf",
+						"message": "should match exactly one schema in oneOf",
+						"params": {
+							"passingSchemas": null
+						},
+						"data": "\"mutated\""
 					}
 				],
 				"result": "[{\"checksConditionals\":\"mutated\",\"checksSpreads\":true,\"checksVoidReturn\":true}]"
@@ -27733,6 +28310,22 @@
 						"message": "should be boolean",
 						"params": {
 							"type": "boolean"
+						},
+						"data": "\"mutated\""
+					},
+					{
+						"keyword": "type",
+						"message": "should be object",
+						"params": {
+							"type": "object"
+						},
+						"data": "\"mutated\""
+					},
+					{
+						"keyword": "oneOf",
+						"message": "should match exactly one schema in oneOf",
+						"params": {
+							"passingSchemas": null
 						},
 						"data": "\"mutated\""
 					}
@@ -32454,7 +33047,107 @@
 		]
 	},
 	{
+		"rule": "@typescript-eslint/no-unsafe-class-instance-assignment",
+		"schema": {
+			"type": "array",
+			"minItems": 0,
+			"maxItems": 0
+		},
+		"cases": [
+			{
+				"options": [],
+				"valid": true,
+				"errors": [],
+				"result": "[]"
+			},
+			{
+				"options": [
+					1
+				],
+				"valid": false,
+				"errors": [
+					{
+						"keyword": "maxItems",
+						"message": "should NOT have more than 0 items",
+						"params": {
+							"limit": 0
+						},
+						"data": "[1]"
+					}
+				],
+				"result": "[1]"
+			},
+			{
+				"options": [
+					{}
+				],
+				"valid": false,
+				"errors": [
+					{
+						"keyword": "maxItems",
+						"message": "should NOT have more than 0 items",
+						"params": {
+							"limit": 0
+						},
+						"data": "[{}]"
+					}
+				],
+				"result": "[{}]"
+			}
+		]
+	},
+	{
 		"rule": "@typescript-eslint/no-unsafe-declaration-merging",
+		"schema": {
+			"type": "array",
+			"minItems": 0,
+			"maxItems": 0
+		},
+		"cases": [
+			{
+				"options": [],
+				"valid": true,
+				"errors": [],
+				"result": "[]"
+			},
+			{
+				"options": [
+					1
+				],
+				"valid": false,
+				"errors": [
+					{
+						"keyword": "maxItems",
+						"message": "should NOT have more than 0 items",
+						"params": {
+							"limit": 0
+						},
+						"data": "[1]"
+					}
+				],
+				"result": "[1]"
+			},
+			{
+				"options": [
+					{}
+				],
+				"valid": false,
+				"errors": [
+					{
+						"keyword": "maxItems",
+						"message": "should NOT have more than 0 items",
+						"params": {
+							"limit": 0
+						},
+						"data": "[{}]"
+					}
+				],
+				"result": "[{}]"
+			}
+		]
+	},
+	{
+		"rule": "@typescript-eslint/no-unsafe-enum-assignment",
 		"schema": {
 			"type": "array",
 			"minItems": 0,

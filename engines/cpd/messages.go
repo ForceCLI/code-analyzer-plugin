@@ -3,7 +3,7 @@ package cpd
 import "github.com/ForceCLI/code-analyzer-plugin/engineapi"
 
 // messageCatalog holds the messages of messages.ts of
-// code-analyzer-pmd-engine 0.46.0 that the cpd engine uses, followed by
+// code-analyzer-pmd-engine 0.48.0 that the cpd engine uses, followed by
 // the messages of this port.
 var messageCatalog = engineapi.MessageCatalog{
 	"CpdConfigOverview": "CPD ENGINE CONFIGURATION\n" +

@@ -424,10 +424,11 @@ func TestRuleNamesMatchQueryIDs(t *testing.T) {
 // errors come from the scan outcomes that upstream turns into such files.
 func TestScanOutcomesBecomeUpstreamErrors(t *testing.T) {
 	folder := t.TempDir()
-	if got := scanError(scanner.ErrEmptyResultsFile, folder).Error(); !strings.Contains(got, "Results file contents are not a valid JSON") {
+	if got := scanError(scanner.ErrEmptyResultsFile, filepath.Join(folder, "sfca-flow.log")).Error(); !strings.Contains(got, "Results file contents are not a valid JSON") {
 		t.Errorf("got %q", got)
 	}
-	if got := scanError(scanner.ErrNoResultsFile, folder).Error(); got != "ENOENT: no such file or directory, open '"+filepath.Join(folder, "flowScannerResultsFile.json")+"'" {
+	logFile := filepath.Join(folder, "sfca-flow.log")
+	if got := scanError(scanner.ErrNoResultsFile, logFile).Error(); got != "Unexpected error: The Flow Scanner did not produce a results file, which usually means it failed to parse one or more flows. See the log file for details: "+logFile {
 		t.Errorf("got %q", got)
 	}
 	job := &scanner.JobResult{QueryIDs: []string{"TriggerCallout"}, Results: map[string][]scanner.RuleResult{

@@ -24,8 +24,12 @@ if (!nodeModules || !output || inputs.length === 0) {
 	console.error('usage: node record-node-maps.js <node_modules folder> <output file> <input>...');
 	process.exit(2);
 }
-const resolveInstalled = (request) => require.resolve(request, {paths: [nodeModules]});
-const estree = require(resolveInstalled('@typescript-eslint/typescript-estree'));
+// typescript-estree and its packages are resolved from
+// @typescript-eslint/parser, as the eslint engine loads them; in code
+// analyzer 5.17.0 the copies at the top of node_modules are an older version.
+const parserDir = require.resolve('@typescript-eslint/parser/package.json', {paths: [nodeModules]});
+const resolveInstalled = (request) => require.resolve(request, {paths: [require.resolve('@typescript-eslint/typescript-estree', {paths: [parserDir]})]});
+const estree = require(require.resolve('@typescript-eslint/typescript-estree', {paths: [parserDir]}));
 const {visitorKeys} = require(resolveInstalled('@typescript-eslint/visitor-keys'));
 const ts = require(resolveInstalled('typescript'));
 

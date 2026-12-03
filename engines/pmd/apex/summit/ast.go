@@ -94,13 +94,33 @@ func HasKeyword(n HasModifiers, k Keyword) bool {
 }
 
 // CompilationUnit is the root of a translated file.
+// CompilationUnit holds either a type declaration or, for anonymous Apex, an
+// anonymous unit.
 type CompilationUnit struct {
 	located
 	TypeDeclaration TypeDeclaration
+	AnonymousUnit   *AnonymousUnit
 	File            string
 }
 
-func (n *CompilationUnit) Children() []Node { return []Node{n.TypeDeclaration} }
+func (n *CompilationUnit) Children() []Node {
+	switch {
+	case n.TypeDeclaration != nil:
+		return []Node{n.TypeDeclaration}
+	case n.AnonymousUnit != nil:
+		return []Node{n.AnonymousUnit}
+	}
+	return nil
+}
+
+// AnonymousUnit holds the statements and member declarations of anonymous
+// Apex.
+type AnonymousUnit struct {
+	located
+	Body []Node
+}
+
+func (n *AnonymousUnit) Children() []Node { return n.Body }
 
 // Identifier is a name with a location.
 type Identifier struct {
@@ -655,6 +675,8 @@ type LiteralExpression struct {
 	Kind LiteralKind
 	// StringValue holds the string value (without the quotes).
 	StringValue string
+	// Multiline is set for a multiline string literal ('''...''').
+	Multiline bool
 	// CodeString is what asCodeString() returns for the numeric and boolean
 	// kinds, formatted as the JVM formats the value.
 	CodeString string
@@ -870,29 +892,6 @@ type ExpressionValue struct {
 
 func (*ExpressionValue) isElementValue()    {}
 func (n *ExpressionValue) Children() []Node { return []Node{n.Value} }
-
-type AnnotationValue struct {
-	located
-	Value *AnnotationModifier
-}
-
-func (*AnnotationValue) isElementValue()    {}
-func (n *AnnotationValue) Children() []Node { return []Node{n.Value} }
-
-type ArrayValue struct {
-	located
-	Values []ElementValue
-}
-
-func (*ArrayValue) isElementValue() {}
-
-func (n *ArrayValue) Children() []Node {
-	out := make([]Node, len(n.Values))
-	for i, v := range n.Values {
-		out[i] = v
-	}
-	return out
-}
 
 // Keyword mirrors KeywordModifier.Keyword.
 type Keyword int

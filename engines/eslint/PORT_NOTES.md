@@ -1,8 +1,8 @@
 # ESLint Engine Port Notes
 
-Port of `@salesforce/code-analyzer-eslint-engine` 0.47.0 (code-analyzer-core
-commit `e2ac4f9`, `packages/code-analyzer-eslint-engine`) as installed with
-code analyzer 5.16.0. Upstream runs ESLint 9.39.5 in Node.js. This port
+Port of `@salesforce/code-analyzer-eslint-engine` 0.48.0 (code-analyzer-core
+commit `d8ede21`, `packages/code-analyzer-eslint-engine`) as installed with
+code analyzer 5.17.0. Upstream runs ESLint 9.39.5 in Node.js. This port
 runs a Go port of ESLint's linter (`linter/`) on syntax trees from
 skyfire's ESTree parser, with the scope analysis of `scope/` and the code
 path analysis of `codepath/`. Rules are ported one by one (`rules/`).
@@ -166,7 +166,7 @@ only parses as a module) or as CommonJS, and interprets:
     bundles (`@lwc/eslint-plugin-lwc` 3.5.0, `@lwc/eslint-plugin-lwc-platform`
     6.3.0, `@salesforce/eslint-plugin-lightning` 2.0.0,
     `@salesforce-ux/eslint-plugin-slds` 1.2.1,
-    `@typescript-eslint/eslint-plugin` 8.68.0, `eslint-plugin-import`
+    `@typescript-eslint/eslint-plugin` 8.74.0, `eslint-plugin-import`
     2.32.0, `eslint-plugin-jest` 29.16.0, `eslint-plugin-jsx-a11y` 6.10.2,
     `eslint-plugin-react` 7.37.5, `eslint-plugin-react-hooks` 7.1.1), as
     values of `plugins` under the namespace the base configuration uses.
@@ -624,13 +624,13 @@ when a user's configuration file turns them on:
     `import type`.
 - eslint-plugin-jest 29.16.0: all 71 rules are ported (`rules/jest`). The
   plugin's tests give the 52 rules outside the LWC configuration 3149
-  cases with Babel and 535 with @typescript-eslint/parser, all equal but
-  one (a TypeScript 7 difference of jest/unbound-method: for
-  `const { floor } = Math.random() > 0.5 ? new Foo() : Math;`, TypeScript
-  7 sorts the union's constituents by name, so Foo is the first that has
-  the method and the message is `unbound`, where TypeScript 5.9 puts Math
-  first and upstream reports `unboundWithoutThisAnnotation`), plus 380
-  Babel and 12 TypeScript cases written for the port. no-error-equal,
+  cases with Babel and 535 with @typescript-eslint/parser, all equal,
+  plus 380 Babel and 12 TypeScript cases written for the port. Code
+  analyzer 5.17.0 also installs eslint-plugin-jest 29.17.2, in the eslint
+  engine's own `node_modules`, but the engine takes the jest plugin from
+  @salesforce/eslint-config-lwc's configurations, which resolve the
+  29.16.0 at the top of `node_modules`, so 29.17.2 is never loaded and the
+  port stays at 29.16.0. no-error-equal,
   no-unnecessary-assertion, unbound-method and valid-expect-with-promise
   require type information; their tests run against the program of a copy
   of the plugin's fixtures project, and on a file that
@@ -658,9 +658,9 @@ when a user's configuration file turns them on:
 `rules/tseslint` ports the 64 rules of the `typescript-eslint` rule
 mappings that do not require type information
 (`rules/TSESLINT_CHECKLIST.md`) from @typescript-eslint/eslint-plugin
-8.68.0, with the plugin's `dist/util` helpers and the ast-utils of
-@typescript-eslint/utils 8.68.0 (`rules/tseslint/tsutil`). Of the 61 rules
-with `requiresTypeChecking`, all 61 are ported with TypeScript 7's type
+8.74.0, with the plugin's `dist/util` helpers and the ast-utils of
+@typescript-eslint/utils 8.74.0 (`rules/tseslint/tsutil`). Of the 64 rules
+with `requiresTypeChecking`, all 64 are ported with TypeScript 7's type
 checker (await-thenable, no-floating-promises, no-misused-promises,
 no-unnecessary-type-assertion, the 15 rules of batch A of
 PORT_CHECKLIST.md about `any` and `unknown` values: no-unsafe-argument,
@@ -688,7 +688,9 @@ and strings: consistent-return, dot-notation, prefer-destructuring,
 require-await, return-await, promise-function-async, no-array-delete,
 no-for-in-array, no-misused-spread, prefer-find, prefer-includes,
 prefer-regexp-exec, prefer-string-starts-ends-with,
-require-array-sort-compare; see Type Information). The rules run on the
+require-array-sort-compare; and the 3 rules added in 8.74.0:
+no-generated-empty-object-type, no-unsafe-class-instance-assignment,
+no-unsafe-enum-assignment; see Type Information). The rules run on the
 TypeScript files with the scope analysis of the
 `@typescript-eslint/scope-manager` port (`scope/`).
 
@@ -737,12 +739,12 @@ TypeScript files with the scope analysis of the
   `Intl.Segmenter`. `member-ordering`'s natural order ports
   natural-compare 1.4.0.
 
-The 9 deprecated rules of @typescript-eslint/eslint-plugin 8.68.0
+The 9 deprecated rules of @typescript-eslint/eslint-plugin 8.74.0
 (no-empty-interface, no-loop-func, no-loss-of-precision,
 no-restricted-imports, no-type-alias, no-var-requires,
 prefer-ts-expect-error, sort-type-constituents, typedef) are ported in
-`rules/tseslint`. Their 605 cases recorded from the plugin's tests at tag
-v8.68.0 and 58 cases written for the port pass; no upstream bugs or errors
+`rules/tseslint`. Their 609 cases recorded from the plugin's tests at tag
+v8.74.0 and 58 cases written for the port pass; no upstream bugs or errors
 were found. no-loss-of-precision runs ESLint's rule. no-restricted-imports
 runs ESLint's rule, except that it does not check type-only imports and
 exports whose source a path or pattern with allowTypeImports allows, checks
@@ -1250,7 +1252,7 @@ options of `lib/shared/ajv.js` (`useDefaults`, `verbose`, `missingRefs:
   `engines/regex/jsregex`, string lengths count code points (ajv's
   `ucs2length`) and data is printed with `JSON.stringify`'s key order and
   escapes (`ajv.Stringify`).
-- The keywords are those of the catalog's 808 schemas: `type` (and type
+- The keywords are those of the catalog's 811 schemas: `type` (and type
   lists), `enum`, `const`, `properties`, `additionalProperties`,
   `patternProperties`, `required`, `propertyNames`, `items` (schema and
   list), `additionalItems`, `minItems`, `maxItems`, `uniqueItems`,
@@ -1317,7 +1319,7 @@ not give.
       in the catalog gave a "Definition for rule ... was not found"
       debug message that upstream does not give. The catalog now has every
       rule of ESLint 9.39.5 and of the plugins of the base configuration
-      (808 rules; `generate/extract-catalog.js`), and a rule without a Go
+      (811 rules; `generate/extract-catalog.js`), and a rule without a Go
       implementation is defined and does not run, so such a directive
       gives no message, as in ESLint. A directive comment that
       names a rule of the catalog whose plugin no configuration element of
@@ -1344,7 +1346,13 @@ not give.
       types and names those leave out; with the base configuration, the
       rules report the same violations on sfdx-core, source-deploy-retrieve
       and sfdx-git-delta as with `esnext`, and `jsxFragmentFactory` makes a
-      fragment a reference to its first name
+      fragment a reference to its first name. Since 8.74.0, without
+      `jsxFactory`, a `jsx` of `react-jsx` or `react-jsxdev` (the automatic
+      runtime, which imports its own factory) sets `jsxPragma` to null, so
+      JSX references no variable (`ScopeOptions.AutomaticJSXRuntime`). A
+      global that one lib file declares as a type and another as a value
+      (`Array`, `Date`, `Map`, `Set`) has both flags, as scope-manager
+      8.74.0's `populateGlobalsFromLib` merges them
 - [x] The 251 rules of the catalog that the base configurations do not
       name and that were not ported (`notYetPorted` in
       `not_yet_ported_test.go`, now empty) are ported: the 86 deprecated
@@ -1363,7 +1371,7 @@ not give.
 ## The Rule Catalog
 
 `catalog.json` is generated from the installed packages of code analyzer
-5.16.0 by `generate/extract-catalog.js`:
+5.17.0 by `generate/extract-catalog.js`:
 
 ```
 ESLINT_ENGINE_NODE_MODULES=<sf data>/node_modules/@salesforce/plugin-code-analyzer/node_modules go generate ./engines/eslint
@@ -1372,18 +1380,20 @@ ESLINT_ENGINE_NODE_MODULES=<sf data>/node_modules/@salesforce/plugin-code-analyz
 It holds:
 
 - `packages`: the versions the data comes from (eslint 9.39.5,
-  typescript-eslint 8.68.0, eslint-plugin-react 7.37.5, and so on);
+  typescript-eslint 8.74.0, eslint-plugin-react 7.37.5, and so on;
+  eslint-plugin-jest 29.16.0, the copy that @salesforce/eslint-config-lwc
+  loads, not the engine's own 29.17.2);
 - `configs`: the rule entries (severity and options) of each configuration
   object that `base-config.ts` composes: `@eslint/js` `all`, the six
   objects of `@salesforce/eslint-config-lwc/recommended` and
   `@lwc/eslint-plugin-lwc-platform` `recommended`, typescript-eslint `all`,
   the SLDS CSS and HTML configurations, eslint-plugin-react `all` and
   `jsx-runtime`, the two react-hooks rules and jsx-a11y `strict`;
-- `rules`: the 557 rules those configurations name, and the 251 other
+- `rules`: the 560 rules those configurations name, and the 251 other
   rules of ESLint and of the plugins they load (the plugins of the LWC,
   typescript-eslint, SLDS, React, React hooks and jsx-a11y elements,
   `@eslint/css` among them), which a user's configuration file or a
-  directive comment can turn on. 540 are in upstream's rule mappings and
+  directive comment can turn on. 543 are in upstream's rule mappings and
   are the rules upstream describes by default; the others are deprecated,
   turned off by every configuration, or not named by any. Every rule has
   a Go implementation; a rule without one would have to be listed in
@@ -1436,15 +1446,15 @@ Two typescript-eslint rules that do not require type checking read the
 TypeScript program when it is there
 (`@typescript-eslint/consistent-type-assertions`,
 `@typescript-eslint/consistent-type-imports`;
-`RuleInfo.UsesTypeInformationWhenAvailable`). 124 of the 540 rules are
-fixable and 72 have suggestions.
+`RuleInfo.UsesTypeInformationWhenAvailable`). 123 of the 543 rules are
+fixable and 73 have suggestions.
 
 Cells are Recommended rules / all rules that upstream describes:
 
 <!-- infrastructure table: generated by TestPortNotes_infrastructure_table_matches_the_catalog -->
 | Plugin | Rule mappings | AST only | tokens or comments | scope analysis | code path analysis | type information | HTML parser | CSS parser | HTML and CSS parsers | Total |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `eslint` | eslint-base | 22 / 65 | 11 / 49 | 24 / 70 | 5 / 15 | - | - | - | - | 62 / 199 |
+| `eslint` | eslint-base | 22 / 64 | 11 / 50 | 24 / 70 | 5 / 15 | - | - | - | - | 62 / 199 |
 | `@lwc/lwc` | lwc | 13 / 13 | - | 4 / 4 | - | - | - | - | - | 17 / 17 |
 | `@lwc/lwc-platform` | lwc | 27 / 27 | 2 / 2 | 1 / 1 | - | - | - | - | - | 30 / 30 |
 | `@salesforce/lightning` | lwc | - | - | 1 / 1 | - | - | - | - | - | 1 / 1 |
@@ -1453,9 +1463,9 @@ Cells are Recommended rules / all rules that upstream describes:
 | `react` | react | 11 / 44 | 2 / 22 | 6 / 33 | - | - | - | - | - | 19 / 99 |
 | `react-hooks` | react | - | - | 1 / 1 | 1 / 1 | - | - | - | - | 2 / 2 |
 | `jsx-a11y` | react-jsx-a11y | 31 / 31 | - | - | - | - | - | - | - | 31 / 31 |
-| `@typescript-eslint` | typescript-eslint | 11 / 29 | 5 / 19 | 4 / 15 | 0 / 1 | 0 / 61 | - | - | - | 20 / 125 |
+| `@typescript-eslint` | typescript-eslint | 11 / 29 | 5 / 19 | 4 / 15 | 0 / 1 | 0 / 64 | - | - | - | 20 / 128 |
 | `@salesforce-ux/slds` | slds-html, slds-css | - | - | - | - | - | 2 / 2 | 11 / 11 | 1 / 1 | 14 / 14 |
-| All |  | 120 / 214 | 21 / 93 | 57 / 141 | 6 / 17 | 0 / 61 | 2 / 2 | 11 / 11 | 1 / 1 | 218 / 540 |
+| All |  | 120 / 213 | 21 / 94 | 57 / 141 | 6 / 17 | 0 / 64 | 2 / 2 | 11 / 11 | 1 / 1 | 218 / 543 |
 <!-- end of infrastructure table -->
 
 What each level needs from the parser and the analysis infrastructure:
@@ -1505,9 +1515,9 @@ Parity tests:
   `file_extensions` values and no workspace, and 14 workspaces with 7 of the
   combinations (lower and upper case extensions, `node_modules`, nested
   folders).
-- `TestDescribeRules_matches_the_sf_rule_listing`: the 540 rules of
+- `TestDescribeRules_matches_the_sf_rule_listing`: the 543 rules of
   `sf code-analyzer rules -r eslint -f sf_rules_eslint.json` of code
-  analyzer 5.16.0, field by field and in order.
+  analyzer 5.17.0, field by field and in order.
 - `TestUserFlatConfigs_match_code_analyzer`: the rules and violations of
   `sf code-analyzer rules` and `run -r eslint` on the workspaces of
   `testdata/userFlatConfigs` with the configurations of
@@ -1565,8 +1575,8 @@ Rule option validation (see Rule Option Validation), with the results of
 the installed ajv and ESLint recorded by
 `linter/generate/record-rule-option-validation.js`:
 
-- `linter/ajv`: 7256 option lists for the schemas of the 808 rules of the
-  catalog (4741 rejected), generated from each schema (its types, enums,
+- `linter/ajv`: 7288 option lists for the schemas of the 811 rules of the
+  catalog (4763 rejected), generated from each schema (its types, enums,
   properties, items and limits, one-change variants of the accepted
   lists, and lists written by hand for 23 rules with large schemas),
   compared with ajv's errors (keyword, message, params, data) and the
@@ -1629,18 +1639,18 @@ with the installed packages and recording each call and its result
   lwcplatform, 6 importplugin, 2 jest): upstream throws for them, and
   the test checks the port's result (see Upstream Rule Errors the Port
   Does Not Reproduce).
-- typescript-eslint 8.68.0's `packages/eslint-plugin/tests/rules` for the
+- typescript-eslint 8.74.0's `packages/eslint-plugin/tests/rules` for the
   64 rules without type information
   (`generate/extract-tseslint-rule-cases.js`: the TypeScript tests are
   transpiled with the installed typescript, and each case is run in the
   installed ESLint with @typescript-eslint/parser and code analyzer's
   TypeScript parser options without `projectService`, overridden by the
   test's; `ruletest.RunTS` parses with skyfire's typescript-estree
-  flavor): 5031 cases, all of which pass; 1 case with another parser is
+  flavor): 5293 cases, all of which pass; 1 case with another parser is
   not recorded. For the 20 Recommended rules: 1322 of 1322 pass.
   Plus 4 cases written for this port (`rules/tseslint/testdata/cases`), 3
   of them documented differences (`rules/tseslint/testdata/differences`).
-- typescript-eslint 8.68.0's tests of the 61 ported rules that require
+- typescript-eslint 8.74.0's tests of the 64 ported rules that require
   type information (the same script, which runs them with
   createRuleTesterWithTypes's parser options on the fixtures folder
   `rules/tseslint/testdata/typed/fixtures`; the tests of
@@ -1650,51 +1660,52 @@ with the installed packages and recording each call and its result
   switch-exhaustiveness-check and no-useless-default-assignment name
   `tsconfig.noUncheckedIndexedAccess.json` or
   `tsconfig.exactOptionalPropertyTypes.json`, which the recording keeps):
-  4806 cases (await-thenable 122, no-floating-promises 180,
-  no-misused-promises 221, no-unnecessary-type-assertion 256,
-  no-unsafe-argument 45, no-unsafe-assignment 92, no-unsafe-call 39,
-  no-unsafe-member-access 36, no-unsafe-return 62,
-  no-unsafe-type-assertion 102, no-unsafe-unary-minus 23,
-  no-unsafe-enum-comparison 85, no-base-to-string 317,
+  the recorded cases (await-thenable 143, no-floating-promises 230, no-misused-promises
+  261, no-unnecessary-type-assertion 281, no-unsafe-argument 45,
+  no-unsafe-assignment 91, no-unsafe-call 41, no-unsafe-member-access 38,
+  no-unsafe-return 68, no-unsafe-type-assertion 102, no-unsafe-unary-minus
+  23, no-unsafe-enum-comparison 90, no-base-to-string 317,
   restrict-plus-operands 119, restrict-template-expressions 86,
-  use-unknown-in-catch-callback-variable 57, no-implied-eval 70,
+  use-unknown-in-catch-callback-variable 59, no-implied-eval 128,
   only-throw-error 89, prefer-promise-reject-errors 162,
-  strict-boolean-expressions 217, no-unnecessary-condition 299,
-  prefer-nullish-coalescing 620, prefer-optional-chain 1104,
+  strict-boolean-expressions 217, no-unnecessary-condition 387,
+  prefer-nullish-coalescing 637, prefer-optional-chain 1119,
   no-unnecessary-boolean-literal-compare 72,
-  non-nullable-type-assertion-style 26, no-confusing-void-expression 110,
-  no-meaningless-void-operator 5, switch-exhaustiveness-check 105,
-  no-useless-default-assignment 85, naming-convention 16112,
-  consistent-type-exports 49, no-deprecated 264,
+  non-nullable-type-assertion-style 26, no-confusing-void-expression 123,
+  no-meaningless-void-operator 43, switch-exhaustiveness-check 113,
+  no-useless-default-assignment 91, naming-convention 16,189,
+  consistent-type-exports 49, no-deprecated 306,
   no-duplicate-type-constituents 82, no-redundant-type-constituents 104,
-  no-mixed-enums 51, no-unnecessary-qualifier 17,
-  no-unnecessary-type-arguments 71, no-unnecessary-type-parameters 163,
+  no-mixed-enums 64, no-unnecessary-qualifier 17,
+  no-unnecessary-type-arguments 71, no-unnecessary-type-parameters 180,
   no-unnecessary-template-expression 184, no-unnecessary-type-conversion
-  70, prefer-readonly 162, prefer-readonly-parameter-types 132,
+  70, prefer-readonly 165, prefer-readonly-parameter-types 154,
   prefer-return-this-type 21, prefer-reduce-type-parameter 31,
-  related-getter-setter-pairs 23, unbound-method 211, strict-void-return
-  221, consistent-return 30, dot-notation 63, prefer-destructuring 92,
-  require-await 87, return-await 103, promise-function-async 54,
-  no-array-delete 31, no-for-in-array 24, no-misused-spread 131,
-  prefer-find 47, prefer-includes 42, prefer-regexp-exec 37,
-  prefer-string-starts-ends-with 133, require-array-sort-compare 37;
-  23,685 in all), of which 23,680 pass and 5 are documented
-  differences of TypeScript 7's order of union constituents (4 of
-  switch-exhaustiveness-check, 1 of unbound-method; `testdata/differences`,
-  see Measured Differences From TypeScript 5.9.3); 2 cases marked skip
-  upstream are not recorded. naming-convention's tests use RuleTester and
-  name a `project` only in 37 cases; the recording script reads the files
-  of the test folder's `cases` subfolder too (15 files, 16,075 cases), and
+  related-getter-setter-pairs 23, unbound-method 220, strict-void-return
+  240, consistent-return 30, dot-notation 63, prefer-destructuring 92,
+  require-await 87, return-await 114, promise-function-async 67,
+  no-array-delete 31, no-for-in-array 24, no-misused-spread 134,
+  prefer-find 47, prefer-includes 42, prefer-regexp-exec 38,
+  prefer-string-starts-ends-with 135, require-array-sort-compare 50,
+  no-generated-empty-object-type 27, no-unsafe-class-instance-assignment
+  137, no-unsafe-enum-assignment 259; 24,748 in all), of which 24,747 pass
+  and 1 is a documented difference of TypeScript 7
+  (prefer-readonly-parameter-types: TypeScript 7 does not treat a
+  JavaScript function that assigns properties of `this` as a constructor,
+  so a JSDoc type naming it is the error type; `testdata/differences`, see
+  Measured Differences From TypeScript 5.9.3); 1 case marked skip upstream
+  is not recorded. naming-convention's tests use RuleTester and
+  name a `project` only in 77 cases; the recording script reads the files
+  of the test folder's `cases` subfolder too (17 files, 16,112 cases), and
   `ruletest.RunTS` runs a case without `projectService` and `project`
   without a program, as RuleTester parses it. Two of the
   tests give their RuleTester run another name than the rule's
   (`prefer-optional-chain-and-boolean`, `non-nullable-type-assertion-style
   - noUncheckedIndexedAccess`); the script enables the rule by the
-  plugin's name. Plus 155 cases written for this port (`testdata/cases`,
+  plugin's name. Plus 168 cases written for this port (`testdata/cases`,
   linted as createRuleTesterWithTypes's cases are): 3 of them upstream
-  rule errors the port does not reproduce, 3 an upstream bug in a fix, 3
-  upstream bugs of prefer-string-starts-ends-with and prefer-includes
-  (batch D) and 3 differences of TypeScript 7's order of union
+  rule errors the port does not reproduce, 3 an upstream bug in a fix, 1
+  an upstream bug of prefer-includes (batch D) and 3 differences of TypeScript 7's order of union
   constituents (no-redundant-type-constituents; `testdata/differences`),
   and 108 the upstream cases of
   no-confusing-void-expression that call `console`, with `console`
@@ -1854,7 +1865,7 @@ the replaced `lib.es5.d.ts`.
 
 #### The Project Lookup
 
-With `projectService: true`, @typescript-eslint/parser 8.68.0
+With `projectService: true`, @typescript-eslint/parser 8.74.0
 (`useProgramFromProjectService`) opens each TypeScript file in TypeScript
 5.9.3's `ProjectService` (`openClientFile`, with
 `parserOptions.tsconfigRootDir` as the project root path) and lints it with
@@ -1868,6 +1879,16 @@ including it in the tsconfig.json or including it in
 allowDefaultProject.` (code analyzer does not set `allowDefaultProject`),
 which ESLint reports as the file's parsing error. The parser does this for
 every TypeScript file, whether or not a rule requires type information.
+
+typescript-estree 8.74.0 retries before it throws: it takes each project the
+service has loaded so far, maps the real path of each folder of the
+project's files (`getFileNames(true, true)`) to the folder's path when the
+two differ (`createSymlinkedDirectories`), and when the real folder of the
+linted file is one of them, opens the file again by the symlinked path and
+lints it with that path's default project. The port does not retry: a file
+that a project includes only through a symlinked folder, linted by its real
+path, still gets the parsing error. This needs the file in the workspace
+under both paths, or the symlinked folder outside the workspace.
 
 `ProjectService.tryFindDefaultConfiguredProjectForOpenScriptInfo` (with
 `tryFindDefaultConfiguredProjectForOpenScriptInfoOrClosedFileInfo`, kind
@@ -2063,22 +2084,18 @@ error on `import.meta.url` (sfdx-git-delta, sfdx-hardis,
 apex-mutation-testing).
 
 `TestNodeMap_pairs_nodes_as_typescript_estree_does` compares both maps
-with typescript-estree 8.68.0's (`typeinfo/generate/record-node-maps.js`)
-for the 7,342 distinct snippets of the 61 typed rules' recorded cases
-(of naming-convention, the 37 cases with a `project`; of the 14 rules of
-batch D, the cases written for the port too) and the import types of
-`typeinfo/testdata/import-types.ts`: 155,517 of 155,541 nodes equal. 18 are the `import` of `import.meta` and the `new`
+with typescript-estree 8.74.0's (`typeinfo/generate/record-node-maps.js`)
+for the 8,501 distinct snippets of the 64 typed rules' recorded cases
+and cases written for the port (of naming-convention, the 77 cases with
+a `project`) and the import types of
+`typeinfo/testdata/import-types.ts`: 186,872 of 186,894 nodes equal. 20 are the `import` of `import.meta` and the `new`
 of `new.target`, which typescript-estree pairs with the keyword token
 that `getFirstToken` creates; TypeScript 7's `MetaProperty` holds the
 keyword as a kind, and its Go API creates no token nodes, so the port
-leaves them unpaired (no rule asks for their types). The other 6 are
-differences of skyfire's tree, not of the pairing: the pattern of a rest element with a type
-annotation (`...[args]: [unknown]`, 4 nodes) has a range that ends at the
-end of the annotation, where typescript-estree's ends at the end of the
-pattern (the pattern is paired with its binding pattern all the same),
-and an object literal on the left of a compound assignment (`{} *= {}`,
-which TypeScript rejects; 2 nodes) is an ObjectExpression, where
-typescript-estree gives an ObjectPattern. With `TYPEINFO_NODE_MAPS` it
+leaves them unpaired (no rule asks for their types). The other 2 are a
+difference of skyfire's tree, not of the pairing: an object literal on the
+left of a compound assignment (`{} *= {}`, which TypeScript rejects) is an
+ObjectExpression, where typescript-estree gives an ObjectPattern. With `TYPEINFO_NODE_MAPS` it
 compares other recordings: the `src` folders of sfdx-core (90 files) and
 source-deploy-retrieve (82 files): 74,864 and 57,543 of as many nodes
 equal.
@@ -2090,7 +2107,7 @@ equal.
 `isPropertyReadonlyInType`, `getCallSignaturesOfType`,
 `typeConstituents`, `isTypeFlagSet` as `HasTypeFlags`, `isObjectFlagSet`,
 `isFalsyType`, `isTrueLiteralType`, `isFalseLiteralType` and the
-predicates), @typescript-eslint/type-utils 8.68.0
+predicates), @typescript-eslint/type-utils 8.74.0
 (`isBuiltinSymbolLike` and `isErrorLike`, `isReadonlyErrorLike`,
 `getConstrainedTypeAtLocation`, `getContextualType`, `getDeclaration`,
 `getTypeName`, `getTypeOfPropertyOfName`, `isUnsafeAssignment`,
@@ -2297,18 +2314,9 @@ The 14 rules of batch D add these helpers and differences:
   object type's properties, which TypeScript 7 does not escape (see
   above).
 
-Two upstream bugs the port does not reproduce (the cases are in
+An upstream bug the port does not reproduce (the cases are in
 `rules/tseslint/testdata/differences/`, with `bug`):
 
-- prefer-string-starts-ends-with's `parseRegExpText`
-  (`dist/rules/prefer-string-starts-ends-with.js:176`) passes regexpp's
-  `parsePattern` only the `u` flag, so the pattern of a regular expression
-  with the `v` flag is parsed without unicode mode, where `\p{L}` is the
-  characters `p{L}`: upstream reports `/^\p{L}a/v.test(s)` with the fix
-  `s.startsWith("p{L}a")` and `s.match(/a\p{L}$/v) === null` with
-  `!s.endsWith("ap{L}")`. The port parses the pattern with the `v` flag
-  (`unicodeSets`), where `\p{L}` is a character set, so the pattern is not
-  a string and there is no report.
 - prefer-includes listens to `BinaryExpression > CallExpression.left >
   MemberExpression` and its optional chain variant
   (`dist/rules/prefer-includes.js:197`, `:201`), which also match a member
@@ -2336,36 +2344,37 @@ fix of a chain inside parentheses that the reported range leaves open
 (`foo && (foo.bar && baz)`) removes the unmatched closing parentheses
 after the range from the text of the logical expression at their offsets
 in the file, and then slices that text at the end of the range, also an
-offset in the file (`dist/rules/prefer-optional-chain-utils/analyzeChain.js:415-423`).
+offset in the file (`dist/rules/prefer-optional-chain-utils/analyzeChain.js:410-434` in 8.74.0).
 The offsets are right only when the expression starts the file, as in the
 recorded cases; otherwise the fix keeps parentheses and drops text
 (`let a;\nfoo && (foo.bar && baz);` gives `foo?.bar)`). The port
 subtracts the start of the expression and gives `foo?.bar && baz`; the
 cases are in `rules/tseslint/testdata/differences/prefer-optional-chain.json`.
 
-An upstream bug the port does not reproduce: no-unnecessary-type-assertion
-walks type arguments and signatures depth first (`typeContains`), which on
-a recursive generic type gives new instantiations at each level until
-JavaScript's call stack is exceeded. Upstream catches the RangeError in
-`containsAny` (typescript-eslint issue 12705) but not in
-`containsTypeVariable`, which then gives what the checker left behind
-after the first overflow (on the recorded case it returns true at depth
-2276). The port stops the walk at depth 1000: `containsAny` gives false,
-as upstream, and `containsTypeVariable` goes on with the other branches,
-which finds the type variable of the signature's parameter (the recorded
-case passes).
+no-unnecessary-type-assertion walks type arguments and signatures depth
+first (`typeContains`), which on a recursive generic type gives new
+instantiations at each level. Up to typescript-eslint 8.68.0 the walk ran
+until JavaScript's call stack was exceeded (issue 12705); since 8.74.0 it
+stops past depth 50, for `containsAny` and `containsTypeVariable` alike,
+and the port does the same.
 
 ### Measured Differences From TypeScript 5.9.3
 
-On the recorded cases (whose fixture `tsconfig.json` sets `target`,
-`lib` and `strict`) TypeScript 7 gives the results of TypeScript 5.9.3 for
-all 2163 cases of the first 19 rules, for 2639 of the 2643 cases of
-the 10 rules of batch B, for 17,967 of the 17,968 cases of the 18
-rules of batch C, and for all 911 cases of the 14 rules of batch D; the
-other 5 are 4 of switch-exhaustiveness-check, whose
-missing cases follow the order of a union's constituents (below), and 1
-of unbound-method, which reports the first constituent of a union whose
-property is a method (below).
+On the recorded cases of typescript-eslint 8.74.0 (whose fixture
+`tsconfig.json` sets `target`, `lib` and `strict`) TypeScript 7 gives the
+results of TypeScript 5.9.3 for all 2373 cases of the first 19 rules, all
+2828 cases of the 10 rules of batch B, 18,169 of the 18,170 cases of the
+18 rules of batch C, all 954 cases of the 14 rules of batch D and all 423
+cases of the 3 rules added in 8.74.0. The other case is one of
+prefer-readonly-parameter-types in a JavaScript file: TypeScript 7 does
+not treat a function that assigns properties of `this` (`function
+Factory() { this.method = function () {}; }`) as a constructor, so the
+JSDoc type `{Factory}` of a parameter does not resolve and is the error
+type, which is `any` and readonly; TypeScript 5.9 gives the instance type
+of Factory, whose property `method` is mutable, so upstream reports the
+parameter. With typescript-eslint 8.68.0, 4 cases of
+switch-exhaustiveness-check and 1 of unbound-method also differed; 8.74.0
+no longer depends on the order of a union's constituents there (below).
 The fixtures folder has no
 `node_modules`, so the `types: ["node", "react"]` of its `tsconfig.json`
 are not found, for the recording and for the port alike.
@@ -2466,29 +2475,17 @@ projects (the first changes those of batch B too):
   of @salesforce/kit).
 
 switch-exhaustiveness-check lists the cases that a switch statement
-misses in the order of the constituents of the discriminant's union type
-(`unionConstituents`), in its message and in its suggestion's fix. That
-order is the one above: TypeScript 5.9 orders the constituents of a union
-by type id, the order in which the checker created the types, and
-TypeScript 7 sorts them by their flags and then by their names and values
-(`CompareTypes` in `internal/checker/utilities.go`), whatever the order of
-checking. `declare const value: boolean | 1` without a `case 1` and a
-`case true` gives `true | 1` in TypeScript 5.9 and `1 | true` in
-TypeScript 7; `type Day = 'Monday' | 'Tuesday' | ...` gives the days in
-the order of the declaration in TypeScript 5.9 and in alphabetical order
-in TypeScript 7; the union that `typeof x` compares with (sfdx-core
-`src/logger/logger.ts:516`) gives `"bigint" | "boolean" | "symbol" |
-"undefined" | "object" | "function"` in TypeScript 5.9, the order of the
-checker's list, and `"bigint" | "boolean" | "function" | "object" |
-"symbol" | "undefined"` in TypeScript 7. Four recorded cases differ this
-way (`rules/tseslint/testdata/differences/switch-exhaustiveness-check.json`).
-TypeScript 7 exports a type's id (`Type.Id`), and sorting the
-constituents by it would give the recorded cases' order; but a checker
-creates a literal type when a file first needs it, the port lints the
-files of a program on its checkers in parallel, and which of the files
-that share a checker is checked first varies between runs, so the order
-of ids, and with it the port's output, could vary too. The port keeps
-TypeScript 7's order.
+misses in its message and in its suggestion's fix. Up to
+typescript-eslint 8.68.0 they followed the order of the constituents of
+the discriminant's union type (`unionConstituents`), which differs
+between TypeScript 5.9 (type id, the order in which the checker created
+the types) and TypeScript 7 (`CompareTypes` in
+`internal/checker/utilities.go`: flags, then names and values), and the
+port kept TypeScript 7's order. Since 8.74.0 the rule sorts them by
+`typeToString` with `localeCompare`; the port sorts them with
+`golang.org/x/text/collate` (English), so the order no longer depends on
+the TypeScript version, and the 4 recorded cases that differed equal
+upstream.
 
 The 10 rules of batch B on the two checkouts of the lib files case
 differ by 302 violations of sf and 97 of the port, all of the lib files:
@@ -2526,9 +2523,11 @@ batch C as well:
 - unbound-method reports the first constituent of a union whose property
   is a method. For `const { floor } = cond ? new Foo() : Math` (Foo's
   `floor` a property set to a function expression), TypeScript 5.9 gives
-  `Math` first and upstream reports `unboundWithoutThisAnnotation`;
-  TypeScript 7 gives `Foo` first and the port reports `unbound`
-  (`rules/tseslint/testdata/differences/unbound-method.json`).
+  `Math` first and TypeScript 7 gives `Foo` first. Up to
+  typescript-eslint 8.68.0 the message differed (`unboundWithoutThisAnnotation`
+  for Math.floor, `unbound` for Foo's property); since 8.74.0 a property
+  set to a function expression is checked as a method, so both report
+  `unboundWithoutThisAnnotation`.
 
 prefer-readonly's `getTypeToClassRelation` also takes the first
 constituent of a union (`type.types[0]`), but only for a union of classes

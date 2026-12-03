@@ -389,9 +389,24 @@ func preferNullishCoalescing(ctx *linter.RuleContext) linter.Listeners {
 			if operator == "==" || operator == "!=" {
 				return true
 			}
+			leftType := services.GetTypeAtLocation(nullishCoalescingLeftNode)
 			var flags tsapi.TypeFlags
-			for _, part := range tu.UnionConstituents(services.GetTypeAtLocation(nullishCoalescingLeftNode)) {
+			for _, part := range tu.UnionConstituents(leftType) {
 				flags |= part.Flags()
+			}
+			// A generic type (T, NoInfer<T>, T[K]) may be null or undefined
+			// unless its constraint rules that out.
+			for _, part := range tu.UnionConstituents(leftType) {
+				if !tu.IsTypeFlagSet(part, tsapi.TypeFlagsInstantiable) {
+					continue
+				}
+				constraint := services.Checker().GetBaseConstraintOfType(part)
+				if constraint == nil {
+					return false
+				}
+				for _, constraintPart := range tu.UnionConstituents(constraint) {
+					flags |= constraintPart.Flags()
+				}
 			}
 			if flags&(tsapi.TypeFlagsAny|tsapi.TypeFlagsUnknown) != 0 {
 				return false

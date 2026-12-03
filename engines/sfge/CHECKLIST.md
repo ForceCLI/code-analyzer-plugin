@@ -1,8 +1,9 @@
 # sfge parity checklist
 
 Work to bring the sfge engine's results closer to Salesforce Graph Engine
-(SFGE) 5.16.0 (code-analyzer-sfge-engine 0.25.0, code-analyzer-core commit
-e2ac4f9).
+(SFGE) 5.17.0 (code-analyzer-sfge-engine 0.26.0, code-analyzer-core commit
+d8ede21; the rules are those of 0.25.0, as 0.26.0 changes only SFGE's
+collection classes and dependency versions).
 
 ## 1. Identified gaps
 

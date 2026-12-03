@@ -243,11 +243,11 @@ func TestAnalyzeTS_resolves_references_by_kind(t *testing.T) {
 	if typeRefs != 1 || valueRefs != 2 {
 		t.Errorf("type references %d, value references %d", typeRefs, valueRefs)
 	}
-	// The first lib that declares a name decides its kind: of the libs
-	// that esnext includes, an es2015 lib declares Array as a type before
-	// es5 declares it as a type and a value.
+	// A name is a type if any lib declares it as a type and a value if any
+	// declares it as a value: of the libs that esnext includes, an es2015
+	// lib declares Array as a type and es5 declares it as a type and a value.
 	arr := sm.GlobalScope.Set["Array"]
-	if arr == nil || !arr.IsTypeVariable() || arr.IsValueVariable() || arr.EslintImplicitGlobalSetting != "readonly" {
+	if arr == nil || !arr.IsTypeVariable() || !arr.IsValueVariable() || arr.EslintImplicitGlobalSetting != "readonly" {
 		t.Errorf("Array: %+v", arr)
 	}
 	sm5, err := AnalyzeTS(program, TSOptions{SourceType: "module", Lib: []string{"ES5"}})

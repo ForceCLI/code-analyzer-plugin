@@ -8,22 +8,21 @@ is a separate program; the engine only runs it.
 
 ## Requirements
 
-An aer whose `aer deduce` gives the facts `rules.mg` reads: the code
-occurrence facts (`occursIn`, `invokes`, `inLoop`, `line`, `column`,
-`selectsField` and the others listed in `aer deduce --help`), the
+aer v1.7.12 or later, whose `aer deduce` gives the facts `rules.mg` reads:
+the code occurrence facts (`occursIn`, `invokes`, `inLoop`, `line`,
+`column`, `selectsField` and the others listed in `aer deduce --help`), the
 per-declaration entities of overloaded methods (`overloadOf`), and the
 `Argument` and `Parameter` entities (`position`, `expressionKind`,
 `variableName`, `parameterName`, ...), property accesses (`PropertyAccess`,
 `accessesProperty`, `accessorBody`), `instantiates`, `sObjectTypeFilter`,
-`receiverName`, and the value analysis facts
-(`rootContext`, `constructedContext`, `contextOf`, `callFrom`, `callOf`,
-`callTo`, `unreachableIn`, `endsInThrow`, `nullDereference`, `operator`,
-`nullBind`, `knownBind`, `fieldBind`, the `ParameterFieldBind` entities
-with `bindContext`, `bindOf` and `parameterName`, and the `DescribeCheck` entities with
-`checkContext`, `checkHoldsAt`, `checkMethod`, `checkObject` and
-`checkField`). Configure the command with
-`engines.sfge.aer_command`: a command name found on the path or an absolute
-path (default `aer`).
+`receiverName`, and the value analysis facts (`rootContext`,
+`constructedContext`, `contextOf`, `callFrom`, `callOf`, `callTo`,
+`unreachableIn`, `endsInThrow`, `nullDereference`, `operator`, `nullBind`,
+`knownBind`, `fieldBind`, the `ParameterFieldBind` entities with
+`bindContext`, `bindOf` and `parameterName`, and the `DescribeCheck`
+entities with `checkContext`, `checkHoldsAt`, `checkMethod`, `checkObject`
+and `checkField`). Configure the command with `engines.sfge.aer_command`: a
+command name found on the path or an absolute path (default `aer`).
 
 The engine runs `aer deduce <empty folder> --quiet --predicates` once to check
 the command. If the command cannot be run, rule description and runs fail

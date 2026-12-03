@@ -55,7 +55,7 @@ type userConfigDifference struct {
 
 // TestUserFlatConfigs_match_code_analyzer compares the rules and
 // violations of the workspaces of testdata/userFlatConfigs with those of
-// sf code-analyzer 5.16.0 (testdata/userFlatConfigs/sf_results.json),
+// sf code-analyzer 5.17.0 (testdata/userFlatConfigs/sf_results.json),
 // leaving out the violations of rules that are not ported. In the recorded
 // violations, {ws} stands for the workspace folder, which the React
 // Compiler rules' messages for TypeScript files contain; a violation of

@@ -549,7 +549,7 @@
   },
   {
    "valid": false,
-   "code": "\nvar lib5 = require('lib5'),\n  lib6 = require('lib6');\n      ",
+   "code": "\nvar lib5 = require('lib5'),\n  lib6 = 'lib6';\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -573,7 +573,25 @@
      "endColumn": 27,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nvar lib5 = 'lib5',\n  lib6 = require('lib6');\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-require-imports",
      "fatal": false,
@@ -676,7 +694,7 @@
   },
   {
    "valid": false,
-   "code": "\nvar lib5 = require?.('lib5'),\n  lib6 = require?.('lib6');\n      ",
+   "code": "\nvar lib5 = require?.('lib5'),\n  lib6 = 'lib6';\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -700,7 +718,25 @@
      "endColumn": 29,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nvar lib5 = 'lib5',\n  lib6 = require?.('lib6');\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-require-imports",
      "fatal": false,
@@ -1112,7 +1148,7 @@
   },
   {
    "valid": false,
-   "code": "\nconst configValidator = new Validator(require('./a.json'));\nconfigValidator.addSchema(require('./a.json'));\n      ",
+   "code": "\nconst configValidator = new Validator(require('./a.json'));\n      ",
    "options": [
     {
      "allowAsImport": true
@@ -1140,7 +1176,29 @@
      "endColumn": 58,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const configValidator: Validator;\nconfigValidator.addSchema(require('./a.json'));\n      ",
+   "options": [
+    {
+     "allowAsImport": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-require-imports",
      "fatal": false,

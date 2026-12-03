@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Analyzes the fixtures of @typescript-eslint/scope-manager
-// (packages/scope-manager/tests/fixtures at tag v8.68.0 of
+// (packages/scope-manager/tests/fixtures at tag v8.74.0 of
 // https://github.com/typescript-eslint/typescript-eslint) with
-// @typescript-eslint/parser 8.68.0 and writes, for each fixture, its path,
+// @typescript-eslint/parser 8.74.0 and writes, for each fixture, its path,
 // source text, options and analysis (scope-dump.js) as a JSON line.
 // TestTSScopeManagerFixtures runs the same analyses with AnalyzeTS and
 // compares them.

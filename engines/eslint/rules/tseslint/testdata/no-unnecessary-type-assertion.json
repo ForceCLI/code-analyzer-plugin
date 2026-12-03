@@ -5,6 +5,24 @@
  "cases": [
   {
    "valid": true,
+   "code": "\ndeclare const source: { a: number };\nconst value = { ...source } as const;\nexport const mutable = value as { a: number };\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
    "code": "\ntype RecursiveMethod<Options = {}> = (<NewOptions = {}>(\n  options: NewOptions,\n) => RecursiveMethod<Options & NewOptions>) &\n  ((command: string) => Promise<void>);\n\ndeclare const recursiveMethod: RecursiveMethod;\ndeclare const value: object;\n\nvalue as unknown as typeof recursiveMethod;\n    ",
    "options": [],
    "parser": "typescript",
@@ -17,7 +35,43 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype RecursiveMethod<Options = {}> = (<NewOptions = {}>(\n  options: NewOptions,\n) => RecursiveMethod<Options & NewOptions>) &\n  ((command: string) => Promise<void>);\n\ndeclare const value: object;\n\nvalue as unknown as RecursiveMethod & { extra: true };\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype RecursiveMethod<Options = {}> = (<NewOptions = {}>(\n  options: NewOptions,\n) => RecursiveMethod<Options & NewOptions>) &\n  ((command: string) => Promise<void>);\n\ndeclare const recursiveMethod: RecursiveMethod;\n\nrecursiveMethod as RecursiveMethod & {};\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
    },
    "messages": []
   },
@@ -35,7 +89,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -53,7 +107,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -71,7 +125,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -89,7 +143,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -107,7 +161,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -125,7 +179,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -143,7 +197,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -161,7 +215,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -179,7 +233,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -197,7 +251,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -215,7 +269,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -233,7 +287,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -251,7 +305,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -269,7 +323,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -287,7 +341,25 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nconst a = {};\na as Record<string, string>;\ntype Dict = Record<string, string>;\na as Dict;\na as { [key: string]: string };\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
    },
    "messages": []
   },
@@ -305,7 +377,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -323,7 +395,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -341,7 +413,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -365,7 +437,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -389,7 +461,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -413,7 +485,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -437,7 +509,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -461,7 +533,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -479,7 +551,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -497,7 +569,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -515,7 +587,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -533,7 +605,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -551,7 +623,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -569,7 +641,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -587,7 +659,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -605,7 +677,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -623,7 +695,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -641,7 +713,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -659,7 +731,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -677,7 +749,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -695,7 +767,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -713,7 +785,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -731,7 +803,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -749,7 +821,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -767,7 +839,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -785,7 +857,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -803,7 +875,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -821,7 +893,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -839,7 +911,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -857,7 +929,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -875,7 +947,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -893,7 +965,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -911,7 +983,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -929,7 +1001,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -947,7 +1019,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -965,7 +1037,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -983,7 +1055,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1001,7 +1073,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1019,7 +1091,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1037,7 +1109,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1055,7 +1127,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1073,7 +1145,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1091,7 +1163,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1101,7 +1173,7 @@
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
-   "filename": "file.ts",
+   "filename": "noUncheckedIndexedAccess/file.ts",
    "parserOptions": {
     "ecmaFeatures": {
      "jsx": true
@@ -1109,7 +1181,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.noUncheckedIndexedAccess.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1127,7 +1199,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1149,7 +1221,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1167,7 +1239,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1185,7 +1257,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1203,7 +1275,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1221,7 +1293,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1231,7 +1303,7 @@
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
-   "filename": "file.ts",
+   "filename": "exactOptionalPropertyTypes/file.ts",
    "parserOptions": {
     "ecmaFeatures": {
      "jsx": true
@@ -1239,7 +1311,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.exactOptionalPropertyTypes.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1249,7 +1321,7 @@
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
-   "filename": "file.ts",
+   "filename": "exactOptionalPropertyTypes/file.ts",
    "parserOptions": {
     "ecmaFeatures": {
      "jsx": true
@@ -1257,7 +1329,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.exactOptionalPropertyTypes.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1267,7 +1339,7 @@
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
-   "filename": "file.ts",
+   "filename": "exactOptionalPropertyTypes/file.ts",
    "parserOptions": {
     "ecmaFeatures": {
      "jsx": true
@@ -1275,7 +1347,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.exactOptionalPropertyTypes.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1285,7 +1357,7 @@
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
-   "filename": "file.ts",
+   "filename": "exactOptionalPropertyTypes/file.ts",
    "parserOptions": {
     "ecmaFeatures": {
      "jsx": true
@@ -1293,7 +1365,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.exactOptionalPropertyTypes.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1303,7 +1375,7 @@
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
-   "filename": "file.ts",
+   "filename": "exactOptionalPropertyTypes/file.ts",
    "parserOptions": {
     "ecmaFeatures": {
      "jsx": true
@@ -1311,7 +1383,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.exactOptionalPropertyTypes.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1329,7 +1401,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1347,7 +1419,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1365,7 +1437,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1383,7 +1455,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1401,7 +1473,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1419,7 +1491,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1437,7 +1509,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1455,7 +1527,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1473,7 +1545,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1491,7 +1563,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1509,7 +1581,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1527,7 +1599,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1545,7 +1617,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1563,7 +1635,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1581,7 +1653,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1599,7 +1671,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1617,7 +1689,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1635,7 +1707,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1653,7 +1725,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1671,7 +1743,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1689,7 +1761,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1707,7 +1779,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1725,7 +1797,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1743,7 +1815,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1761,7 +1833,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1779,7 +1851,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1797,7 +1869,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1815,7 +1887,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1833,7 +1905,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1851,7 +1923,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1869,7 +1941,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1887,7 +1959,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1905,7 +1977,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1923,7 +1995,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -1941,13 +2013,13 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
   {
    "valid": true,
-   "code": "\ninterface Wide {\n  name?: string;\n}\ninterface Narrow {\n  name: string;\n}\ndeclare const narrow: Narrow;\nconst obj = { value: narrow as Wide } satisfies Record<string, Wide>;\n    ",
+   "code": "\ninterface Wide {\n  name?: string;\n}\ninterface Narrow {\n  name: string;\n}\ndeclare const narrow: Narrow;\nconst obj = { value: narrow as Wide } satisfies Record<string, Wide>;\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1959,13 +2031,13 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
   {
    "valid": true,
-   "code": "\ninterface Wide {\n  name?: string;\n}\ninterface Narrow {\n  name: string;\n}\ndeclare const narrow: Narrow;\nconst value = narrow as Wide satisfies Wide;\n    ",
+   "code": "\ninterface Wide {\n  name?: string;\n}\ninterface Narrow {\n  name: string;\n}\ndeclare const narrow: Narrow;\nconst value = narrow as Wide satisfies Wide;\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1977,13 +2049,13 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
   {
    "valid": true,
-   "code": "\ninterface Wide {\n  name?: string;\n}\ninterface Narrow {\n  name: string;\n}\ndeclare const narrow: Narrow;\ndeclare function identity<T>(x: T): T;\nconst result = identity({ value: narrow as Wide }) satisfies { value: Wide };\n    ",
+   "code": "\ninterface Wide {\n  name?: string;\n}\ninterface Narrow {\n  name: string;\n}\ndeclare const narrow: Narrow;\ndeclare function identity<T>(x: T): T;\nconst result = identity({ value: narrow as Wide }) satisfies { value: Wide };\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -1995,7 +2067,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -2013,7 +2085,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -2031,7 +2103,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -2049,7 +2121,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -2067,7 +2139,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -2085,7 +2157,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -2103,7 +2175,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -2121,7 +2193,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -2139,7 +2211,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -2157,7 +2229,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -2175,7 +2247,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -2193,7 +2265,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -2211,7 +2283,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -2229,7 +2301,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -2247,7 +2319,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -2265,7 +2337,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -2283,7 +2355,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -2301,7 +2373,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -2319,7 +2391,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -2337,7 +2409,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -2355,7 +2427,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -2373,7 +2445,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -2391,7 +2463,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -2409,7 +2481,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": []
   },
@@ -2427,7 +2499,205 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ninterface Obj {\n  id: number;\n}\ntype Optional<T> = { [K in keyof T]?: T[K] };\ntype ReadonlyOptional<T> = { [K in keyof Readonly<T>]?: Readonly<T>[K] };\ndeclare const obj: ReadonlyOptional<Obj>;\nconst obj2 = obj as Optional<Obj>;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nenum Color {\n  Red,\n  Green,\n  Blue,\n}\n\ndeclare const values: Record<Color, string>;\ndeclare const valueStr: string;\nvalues[+valueStr as Color] = 'updated';\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nenum Color {\n  Red,\n  Green,\n  Blue,\n}\n\ndeclare const values: Record<Color, string>;\ndeclare const valueStr: string;\nconst color = +valueStr as Color;\nvalues[color] = 'updated';\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nenum Color {\n  Red,\n  Green,\n  Blue,\n}\n\ndeclare const value: number;\nconst color = <Color>value;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nenum Color {\n  Red,\n  Green,\n  Blue,\n}\n\ndeclare const color: Color;\nconst value = color as number;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nenum Color {\n  Red,\n  Green,\n  Blue,\n}\n\ndeclare const value: Color | number;\nconst color = value as Color;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nenum Direction {\n  Up = 1,\n  Down,\n}\n\ndeclare const value: number | undefined;\nconst direction = value as Direction | undefined;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nenum Computed {\n  Length = 'abc'.length,\n}\n\ndeclare const value: number;\nconst computed = value as Computed;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nenum Color {\n  Red,\n  Green,\n  Blue,\n}\n\ndeclare const value: Color | 5;\nconst other = value as Color | number;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nenum Color {\n  Red,\n  Green,\n  Blue,\n}\n\ndeclare const value: number;\nconst other = value as Color | 5;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nenum Color {\n  Red,\n  Green,\n  Blue,\n}\n\ndeclare const value: Color | 5;\nconst other = value as number;\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
    },
    "messages": []
   },
@@ -2445,7 +2715,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -2481,7 +2751,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -2517,7 +2787,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -2553,7 +2823,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -2589,7 +2859,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -2625,7 +2895,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -2661,7 +2931,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -2697,7 +2967,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -2733,7 +3003,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -2769,7 +3039,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -2805,7 +3075,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -2841,7 +3111,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -2877,7 +3147,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -2913,7 +3183,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -2949,7 +3219,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -2985,7 +3255,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -3021,7 +3291,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -3057,7 +3327,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -3093,7 +3363,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -3129,7 +3399,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -3165,7 +3435,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -3201,7 +3471,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -3237,7 +3507,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -3273,7 +3543,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -3309,7 +3579,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -3345,7 +3615,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -3381,7 +3651,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -3417,7 +3687,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -3453,7 +3723,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -3489,7 +3759,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -3525,7 +3795,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -3561,7 +3831,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -3597,7 +3867,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -3633,7 +3903,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -3669,7 +3939,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -3705,7 +3975,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -3741,7 +4011,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -3777,7 +4047,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -3813,7 +4083,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -3849,7 +4119,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -3885,7 +4155,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -3913,7 +4183,7 @@
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
-   "filename": "file.ts",
+   "filename": "exactOptionalPropertyTypes/file.ts",
    "parserOptions": {
     "ecmaFeatures": {
      "jsx": true
@@ -3921,7 +4191,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.exactOptionalPropertyTypes.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -3949,7 +4219,7 @@
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
-   "filename": "file.ts",
+   "filename": "exactOptionalPropertyTypes/file.ts",
    "parserOptions": {
     "ecmaFeatures": {
      "jsx": true
@@ -3957,7 +4227,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.exactOptionalPropertyTypes.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -3993,7 +4263,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -4029,7 +4299,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -4065,7 +4335,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -4101,7 +4371,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -4137,7 +4407,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -4173,7 +4443,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -4209,7 +4479,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -4245,7 +4515,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -4269,6 +4539,150 @@
   },
   {
    "valid": false,
+   "code": "\nenum Color {\n  Red,\n  Green,\n  Blue,\n}\n\ndeclare const color: Color;\nconst other = color as Color;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 9,
+     "column": 15,
+     "endLine": 9,
+     "endColumn": 29,
+     "fix": {
+      "range": [
+       88,
+       97
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nenum Color {\n  Red,\n  Green,\n  Blue,\n}\n\ndeclare const value: number;\nconst other = value as number;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 9,
+     "column": 15,
+     "endLine": 9,
+     "endColumn": 30,
+     "fix": {
+      "range": [
+       89,
+       99
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nenum Color {\n  Red,\n  Green,\n  Blue,\n}\n\ndeclare const value: Color | number;\nconst other = value as number;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 9,
+     "column": 15,
+     "endLine": 9,
+     "endColumn": 30,
+     "fix": {
+      "range": [
+       97,
+       107
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nenum Color {\n  Red,\n  Green,\n  Blue,\n}\n\ndeclare const value: number;\nconst other = value as Color | number;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 9,
+     "column": 15,
+     "endLine": 9,
+     "endColumn": 38,
+     "fix": {
+      "range": [
+       89,
+       107
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
    "code": "\nconst foo: unknown = {};\nconst bar: unknown = foo!;\n      ",
    "options": [],
    "parser": "typescript",
@@ -4281,7 +4695,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -4317,7 +4731,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -4357,7 +4771,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -4397,7 +4811,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -4437,7 +4851,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -4477,7 +4891,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -4517,7 +4931,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -4557,7 +4971,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -4597,7 +5011,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -4637,7 +5051,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -4677,7 +5091,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -4717,7 +5131,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -4757,7 +5171,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -4793,7 +5207,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -4829,7 +5243,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -4865,7 +5279,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -4901,7 +5315,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -4937,7 +5351,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -4973,7 +5387,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -5009,7 +5423,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -5045,7 +5459,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -5081,7 +5495,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -5117,7 +5531,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -5153,7 +5567,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -5189,7 +5603,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -5225,7 +5639,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -5261,7 +5675,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -5297,7 +5711,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -5333,7 +5747,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -5369,7 +5783,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -5405,7 +5819,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -5441,7 +5855,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -5477,7 +5891,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -5513,7 +5927,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -5549,7 +5963,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -5585,7 +5999,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -5621,7 +6035,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -5657,7 +6071,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -5693,7 +6107,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -5729,7 +6143,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -5765,7 +6179,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -5801,7 +6215,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -5837,7 +6251,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -5873,7 +6287,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -5909,7 +6323,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -5945,7 +6359,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -5981,7 +6395,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -6017,7 +6431,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -6053,7 +6467,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -6089,7 +6503,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -6125,7 +6539,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -6161,7 +6575,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -6197,7 +6611,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -6233,7 +6647,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -6269,7 +6683,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -6305,7 +6719,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -6341,7 +6755,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -6377,7 +6791,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -6413,7 +6827,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -6449,7 +6863,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -6485,7 +6899,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -6521,7 +6935,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -6557,7 +6971,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -6593,7 +7007,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -6629,7 +7043,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -6665,7 +7079,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -6701,7 +7115,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -6737,7 +7151,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -6773,7 +7187,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -6809,7 +7223,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -6845,7 +7259,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -6881,7 +7295,7 @@
     "jsxPragma": null,
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "project": "./tsconfig.json"
+    "projectService": true
    },
    "messages": [
     {
@@ -6896,6 +7310,192 @@
       "range": [
        106,
        125
+      ],
+      "text": ""
+     },
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype Storage = {\n  list<T = unknown>(): Promise<Map<string, T>>;\n};\ndeclare const db: Storage;\nconst results = (await db.list()) as Map<string, Uint8Array>;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "The type arguments for this generic call may be inferred from the assertion. Specify them explicitly instead.",
+     "line": 6,
+     "column": 17,
+     "endLine": 6,
+     "endColumn": 61,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype Storage = {\n  list<T = unknown>(): Promise<Map<string, T>>;\n};\ndeclare const db: Storage;\nconst results = (alert(), db.list()) as Promise<Map<string, Uint8Array>>;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "The type arguments for this generic call may be inferred from the assertion. Specify them explicitly instead.",
+     "line": 6,
+     "column": 17,
+     "endLine": 6,
+     "endColumn": 73,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype Storage = {\n  list<T = unknown>(): Promise<Map<string, T>>;\n};\ndeclare const db: Storage;\nconst results = db?.list() as Promise<Map<string, Uint8Array>>;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "The type arguments for this generic call may be inferred from the assertion. Specify them explicitly instead.",
+     "line": 6,
+     "column": 17,
+     "endLine": 6,
+     "endColumn": 63,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype Storage = {\n  list<T = unknown>(): Promise<Map<string, T>>;\n};\ndeclare const db: Storage;\nconst results = (await db?.list()) as Map<string, Uint8Array>;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "The type arguments for this generic call may be inferred from the assertion. Specify them explicitly instead.",
+     "line": 6,
+     "column": 17,
+     "endLine": 6,
+     "endColumn": 62,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype Storage = {\n  list<T = unknown>(): Promise<Map<string, T>> | undefined;\n};\ndeclare const db: Storage;\nconst results = db.list()! as Promise<Map<string, Uint8Array>>;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "The type arguments for this generic call may be inferred from the assertion. Specify them explicitly instead.",
+     "line": 6,
+     "column": 17,
+     "endLine": 6,
+     "endColumn": 63,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare function get<T>(): T;\nconst value = get<string>() as string;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-assertion",
+     "fatal": false,
+     "message": "This assertion is unnecessary since it does not change the type of the expression.",
+     "line": 3,
+     "column": 15,
+     "endLine": 3,
+     "endColumn": 38,
+     "fix": {
+      "range": [
+       58,
+       68
       ],
       "text": ""
      },

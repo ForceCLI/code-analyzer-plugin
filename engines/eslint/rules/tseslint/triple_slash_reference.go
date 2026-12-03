@@ -41,7 +41,13 @@ func tripleSlashReference(ctx *linter.RuleContext) linter.Listeners {
 				return
 			}
 			programNode = node
-			for _, comment := range ctx.SourceCode.GetCommentsBefore(node) {
+			// The comments before the first token, or all comments in a
+			// file without tokens.
+			comments := ctx.SourceCode.GetAllComments()
+			if firstToken := ctx.SourceCode.GetFirstToken(node); firstToken != nil {
+				comments = ctx.SourceCode.GetCommentsBefore(firstToken)
+			}
+			for _, comment := range comments {
 				if comment.Type != "Line" {
 					continue
 				}

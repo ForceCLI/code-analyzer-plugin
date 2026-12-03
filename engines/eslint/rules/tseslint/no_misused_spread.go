@@ -29,14 +29,21 @@ func noMisusedSpread(ctx *linter.RuleContext) linter.Listeners {
 	checkArrayOrCallSpread := func(n ast.Node) {
 		node := n.(*ast.SpreadElement)
 		t := tu.GetConstrainedTypeAtLocation(services, node.Argument)
-		if !tu.TypeMatchesSomeSpecifier(program, t, allow) && isString(t) {
+		if !tu.TypeMatchesSomeSpecifier(program, services.Checker(), t, allow) && isString(t) {
 			ctx.Report(linter.ReportDescriptor{Node: node, MessageID: "noStringSpread"})
 		}
 	}
 
+	// A WeakMap cannot be iterated, so Object.fromEntries does not accept it.
+	isIterableMap := func(t *tsapi.Type) bool {
+		return isTypeRecurser(t, func(t *tsapi.Type) bool {
+			return tu.IsBuiltinSymbolLike(program, services.Checker(), t, "Map", "ReadonlyMap")
+		})
+	}
+
 	getMapSpreadSuggestions := func(node, argument ast.Node, t *tsapi.Type) []linter.SuggestionDescriptor {
 		for _, part := range tu.UnionConstituents(t) {
-			if !isMap(part) {
+			if !isIterableMap(part) {
 				return nil
 			}
 		}
@@ -76,7 +83,7 @@ func noMisusedSpread(ctx *linter.RuleContext) linter.Listeners {
 		}
 		checker := services.Checker()
 		t := tu.GetConstrainedTypeAtLocation(services, argument)
-		if tu.TypeMatchesSomeSpecifier(program, t, allow) {
+		if tu.TypeMatchesSomeSpecifier(program, services.Checker(), t, allow) {
 			return
 		}
 		report := func(messageID string, suggest []linter.SuggestionDescriptor) {

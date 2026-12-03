@@ -1,7 +1,7 @@
 # cmd Port Checklist
 
-Port of the command layer of `sf code-analyzer` 5.16.0 (`src/commands`, `src/lib`,
-`messages`).
+Port of the command layer of `sf code-analyzer` 5.17.0 (`src/commands`, `src/lib`,
+`messages`), which has the code of 5.16.0 (5.17.0 changes only dependencies).
 
 ## Infrastructure
 

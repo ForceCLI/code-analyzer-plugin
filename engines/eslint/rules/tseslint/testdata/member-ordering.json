@@ -7424,7 +7424,7 @@
   },
   {
    "valid": false,
-   "code": "\ninterface Foo {\n  c: string;\n  B: string;\n  a: string;\n}\n      ",
+   "code": "\ninterface Foo {\n  c: string;\n  B: string;\n}\n      ",
    "options": [
     {
      "default": {
@@ -7455,14 +7455,39 @@
      "endColumn": 13,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Foo {\n  B: string;\n  a: string;\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": "never",
+      "order": "alphabetically-case-insensitive"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/member-ordering",
      "fatal": false,
      "message": "Member a should be declared before member B.",
-     "line": 5,
+     "line": 4,
      "column": 3,
-     "endLine": 5,
+     "endLine": 4,
      "endColumn": 13,
      "fix": null,
      "suggestions": []
@@ -7615,7 +7640,7 @@
   },
   {
    "valid": false,
-   "code": "\ninterface Foo {\n  [a: string]: number;\n\n  a: x;\n  B: x;\n  c: x;\n\n  c(): void;\n  B(): void;\n  a(): void;\n\n  (): Baz;\n\n  new (): Bar;\n}\n      ",
+   "code": "\ninterface Foo {\n  [a: string]: number;\n\n  a: x;\n  B: x;\n  c: x;\n\n  c(): void;\n  B(): void;\n}\n      ",
    "options": [
     {
      "default": {
@@ -7764,36 +7789,465 @@
      "endColumn": 13,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Foo {\n  [a: string]: number;\n\n  a: x;\n  B: x;\n  c: x;\n\n  B(): void;\n  a(): void;\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": [
+       "signature",
+       "call-signature",
+       "public-static-field",
+       "protected-static-field",
+       "private-static-field",
+       "#private-static-field",
+       "public-decorated-field",
+       "protected-decorated-field",
+       "private-decorated-field",
+       "public-instance-field",
+       "protected-instance-field",
+       "private-instance-field",
+       "#private-instance-field",
+       "public-abstract-field",
+       "protected-abstract-field",
+       "public-field",
+       "protected-field",
+       "private-field",
+       "#private-field",
+       "static-field",
+       "instance-field",
+       "abstract-field",
+       "decorated-field",
+       "field",
+       "static-initialization",
+       "public-constructor",
+       "protected-constructor",
+       "private-constructor",
+       "constructor",
+       "public-static-accessor",
+       "protected-static-accessor",
+       "private-static-accessor",
+       "#private-static-accessor",
+       "public-decorated-accessor",
+       "protected-decorated-accessor",
+       "private-decorated-accessor",
+       "public-instance-accessor",
+       "protected-instance-accessor",
+       "private-instance-accessor",
+       "#private-instance-accessor",
+       "public-abstract-accessor",
+       "protected-abstract-accessor",
+       "public-accessor",
+       "protected-accessor",
+       "private-accessor",
+       "#private-accessor",
+       "static-accessor",
+       "instance-accessor",
+       "abstract-accessor",
+       "decorated-accessor",
+       "accessor",
+       "public-static-get",
+       "protected-static-get",
+       "private-static-get",
+       "#private-static-get",
+       "public-decorated-get",
+       "protected-decorated-get",
+       "private-decorated-get",
+       "public-instance-get",
+       "protected-instance-get",
+       "private-instance-get",
+       "#private-instance-get",
+       "public-abstract-get",
+       "protected-abstract-get",
+       "public-get",
+       "protected-get",
+       "private-get",
+       "#private-get",
+       "static-get",
+       "instance-get",
+       "abstract-get",
+       "decorated-get",
+       "get",
+       "public-static-set",
+       "protected-static-set",
+       "private-static-set",
+       "#private-static-set",
+       "public-decorated-set",
+       "protected-decorated-set",
+       "private-decorated-set",
+       "public-instance-set",
+       "protected-instance-set",
+       "private-instance-set",
+       "#private-instance-set",
+       "public-abstract-set",
+       "protected-abstract-set",
+       "public-set",
+       "protected-set",
+       "private-set",
+       "#private-set",
+       "static-set",
+       "instance-set",
+       "abstract-set",
+       "decorated-set",
+       "set",
+       "public-static-method",
+       "protected-static-method",
+       "private-static-method",
+       "#private-static-method",
+       "public-decorated-method",
+       "protected-decorated-method",
+       "private-decorated-method",
+       "public-instance-method",
+       "protected-instance-method",
+       "private-instance-method",
+       "#private-instance-method",
+       "public-abstract-method",
+       "protected-abstract-method",
+       "public-method",
+       "protected-method",
+       "private-method",
+       "#private-method",
+       "static-method",
+       "instance-method",
+       "abstract-method",
+       "decorated-method",
+       "method"
+      ],
+      "order": "alphabetically-case-insensitive"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/member-ordering",
      "fatal": false,
      "message": "Member a should be declared before member B.",
-     "line": 11,
+     "line": 10,
      "column": 3,
-     "endLine": 11,
+     "endLine": 10,
      "endColumn": 13,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Foo {\n  [a: string]: number;\n\n  a: x;\n  B: x;\n  c: x;\n\n  a(): void;\n\n  (): Baz;\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": [
+       "signature",
+       "call-signature",
+       "public-static-field",
+       "protected-static-field",
+       "private-static-field",
+       "#private-static-field",
+       "public-decorated-field",
+       "protected-decorated-field",
+       "private-decorated-field",
+       "public-instance-field",
+       "protected-instance-field",
+       "private-instance-field",
+       "#private-instance-field",
+       "public-abstract-field",
+       "protected-abstract-field",
+       "public-field",
+       "protected-field",
+       "private-field",
+       "#private-field",
+       "static-field",
+       "instance-field",
+       "abstract-field",
+       "decorated-field",
+       "field",
+       "static-initialization",
+       "public-constructor",
+       "protected-constructor",
+       "private-constructor",
+       "constructor",
+       "public-static-accessor",
+       "protected-static-accessor",
+       "private-static-accessor",
+       "#private-static-accessor",
+       "public-decorated-accessor",
+       "protected-decorated-accessor",
+       "private-decorated-accessor",
+       "public-instance-accessor",
+       "protected-instance-accessor",
+       "private-instance-accessor",
+       "#private-instance-accessor",
+       "public-abstract-accessor",
+       "protected-abstract-accessor",
+       "public-accessor",
+       "protected-accessor",
+       "private-accessor",
+       "#private-accessor",
+       "static-accessor",
+       "instance-accessor",
+       "abstract-accessor",
+       "decorated-accessor",
+       "accessor",
+       "public-static-get",
+       "protected-static-get",
+       "private-static-get",
+       "#private-static-get",
+       "public-decorated-get",
+       "protected-decorated-get",
+       "private-decorated-get",
+       "public-instance-get",
+       "protected-instance-get",
+       "private-instance-get",
+       "#private-instance-get",
+       "public-abstract-get",
+       "protected-abstract-get",
+       "public-get",
+       "protected-get",
+       "private-get",
+       "#private-get",
+       "static-get",
+       "instance-get",
+       "abstract-get",
+       "decorated-get",
+       "get",
+       "public-static-set",
+       "protected-static-set",
+       "private-static-set",
+       "#private-static-set",
+       "public-decorated-set",
+       "protected-decorated-set",
+       "private-decorated-set",
+       "public-instance-set",
+       "protected-instance-set",
+       "private-instance-set",
+       "#private-instance-set",
+       "public-abstract-set",
+       "protected-abstract-set",
+       "public-set",
+       "protected-set",
+       "private-set",
+       "#private-set",
+       "static-set",
+       "instance-set",
+       "abstract-set",
+       "decorated-set",
+       "set",
+       "public-static-method",
+       "protected-static-method",
+       "private-static-method",
+       "#private-static-method",
+       "public-decorated-method",
+       "protected-decorated-method",
+       "private-decorated-method",
+       "public-instance-method",
+       "protected-instance-method",
+       "private-instance-method",
+       "#private-instance-method",
+       "public-abstract-method",
+       "protected-abstract-method",
+       "public-method",
+       "protected-method",
+       "private-method",
+       "#private-method",
+       "static-method",
+       "instance-method",
+       "abstract-method",
+       "decorated-method",
+       "method"
+      ],
+      "order": "alphabetically-case-insensitive"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/member-ordering",
      "fatal": false,
      "message": "Member call should be declared before all field definitions.",
-     "line": 13,
+     "line": 11,
      "column": 3,
-     "endLine": 13,
+     "endLine": 11,
      "endColumn": 11,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Foo {\n  [a: string]: number;\n\n  a: x;\n  B: x;\n  c: x;\n\n  a(): void;\n\n  new (): Bar;\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": [
+       "signature",
+       "call-signature",
+       "public-static-field",
+       "protected-static-field",
+       "private-static-field",
+       "#private-static-field",
+       "public-decorated-field",
+       "protected-decorated-field",
+       "private-decorated-field",
+       "public-instance-field",
+       "protected-instance-field",
+       "private-instance-field",
+       "#private-instance-field",
+       "public-abstract-field",
+       "protected-abstract-field",
+       "public-field",
+       "protected-field",
+       "private-field",
+       "#private-field",
+       "static-field",
+       "instance-field",
+       "abstract-field",
+       "decorated-field",
+       "field",
+       "static-initialization",
+       "public-constructor",
+       "protected-constructor",
+       "private-constructor",
+       "constructor",
+       "public-static-accessor",
+       "protected-static-accessor",
+       "private-static-accessor",
+       "#private-static-accessor",
+       "public-decorated-accessor",
+       "protected-decorated-accessor",
+       "private-decorated-accessor",
+       "public-instance-accessor",
+       "protected-instance-accessor",
+       "private-instance-accessor",
+       "#private-instance-accessor",
+       "public-abstract-accessor",
+       "protected-abstract-accessor",
+       "public-accessor",
+       "protected-accessor",
+       "private-accessor",
+       "#private-accessor",
+       "static-accessor",
+       "instance-accessor",
+       "abstract-accessor",
+       "decorated-accessor",
+       "accessor",
+       "public-static-get",
+       "protected-static-get",
+       "private-static-get",
+       "#private-static-get",
+       "public-decorated-get",
+       "protected-decorated-get",
+       "private-decorated-get",
+       "public-instance-get",
+       "protected-instance-get",
+       "private-instance-get",
+       "#private-instance-get",
+       "public-abstract-get",
+       "protected-abstract-get",
+       "public-get",
+       "protected-get",
+       "private-get",
+       "#private-get",
+       "static-get",
+       "instance-get",
+       "abstract-get",
+       "decorated-get",
+       "get",
+       "public-static-set",
+       "protected-static-set",
+       "private-static-set",
+       "#private-static-set",
+       "public-decorated-set",
+       "protected-decorated-set",
+       "private-decorated-set",
+       "public-instance-set",
+       "protected-instance-set",
+       "private-instance-set",
+       "#private-instance-set",
+       "public-abstract-set",
+       "protected-abstract-set",
+       "public-set",
+       "protected-set",
+       "private-set",
+       "#private-set",
+       "static-set",
+       "instance-set",
+       "abstract-set",
+       "decorated-set",
+       "set",
+       "public-static-method",
+       "protected-static-method",
+       "private-static-method",
+       "#private-static-method",
+       "public-decorated-method",
+       "protected-decorated-method",
+       "private-decorated-method",
+       "public-instance-method",
+       "protected-instance-method",
+       "private-instance-method",
+       "#private-instance-method",
+       "public-abstract-method",
+       "protected-abstract-method",
+       "public-method",
+       "protected-method",
+       "private-method",
+       "#private-method",
+       "static-method",
+       "instance-method",
+       "abstract-method",
+       "decorated-method",
+       "method"
+      ],
+      "order": "alphabetically-case-insensitive"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/member-ordering",
      "fatal": false,
      "message": "Member new should be declared before all method definitions.",
-     "line": 15,
+     "line": 11,
      "column": 3,
-     "endLine": 15,
+     "endLine": 11,
      "endColumn": 15,
      "fix": null,
      "suggestions": []
@@ -7802,7 +8256,7 @@
   },
   {
    "valid": false,
-   "code": "\ntype Foo = {\n  [a: string]: number;\n\n  a: x;\n  B: x;\n  c: x;\n\n  c(): void;\n  B(): void;\n  a(): void;\n\n  (): Baz;\n\n  new (): Bar;\n};\n      ",
+   "code": "\ntype Foo = {\n  [a: string]: number;\n\n  a: x;\n  B: x;\n  c: x;\n\n  c(): void;\n  B(): void;\n};\n      ",
    "options": [
     {
      "default": {
@@ -7951,36 +8405,465 @@
      "endColumn": 13,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype Foo = {\n  [a: string]: number;\n\n  a: x;\n  B: x;\n  c: x;\n\n  B(): void;\n  a(): void;\n};\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": [
+       "signature",
+       "call-signature",
+       "public-static-field",
+       "protected-static-field",
+       "private-static-field",
+       "#private-static-field",
+       "public-decorated-field",
+       "protected-decorated-field",
+       "private-decorated-field",
+       "public-instance-field",
+       "protected-instance-field",
+       "private-instance-field",
+       "#private-instance-field",
+       "public-abstract-field",
+       "protected-abstract-field",
+       "public-field",
+       "protected-field",
+       "private-field",
+       "#private-field",
+       "static-field",
+       "instance-field",
+       "abstract-field",
+       "decorated-field",
+       "field",
+       "static-initialization",
+       "public-constructor",
+       "protected-constructor",
+       "private-constructor",
+       "constructor",
+       "public-static-accessor",
+       "protected-static-accessor",
+       "private-static-accessor",
+       "#private-static-accessor",
+       "public-decorated-accessor",
+       "protected-decorated-accessor",
+       "private-decorated-accessor",
+       "public-instance-accessor",
+       "protected-instance-accessor",
+       "private-instance-accessor",
+       "#private-instance-accessor",
+       "public-abstract-accessor",
+       "protected-abstract-accessor",
+       "public-accessor",
+       "protected-accessor",
+       "private-accessor",
+       "#private-accessor",
+       "static-accessor",
+       "instance-accessor",
+       "abstract-accessor",
+       "decorated-accessor",
+       "accessor",
+       "public-static-get",
+       "protected-static-get",
+       "private-static-get",
+       "#private-static-get",
+       "public-decorated-get",
+       "protected-decorated-get",
+       "private-decorated-get",
+       "public-instance-get",
+       "protected-instance-get",
+       "private-instance-get",
+       "#private-instance-get",
+       "public-abstract-get",
+       "protected-abstract-get",
+       "public-get",
+       "protected-get",
+       "private-get",
+       "#private-get",
+       "static-get",
+       "instance-get",
+       "abstract-get",
+       "decorated-get",
+       "get",
+       "public-static-set",
+       "protected-static-set",
+       "private-static-set",
+       "#private-static-set",
+       "public-decorated-set",
+       "protected-decorated-set",
+       "private-decorated-set",
+       "public-instance-set",
+       "protected-instance-set",
+       "private-instance-set",
+       "#private-instance-set",
+       "public-abstract-set",
+       "protected-abstract-set",
+       "public-set",
+       "protected-set",
+       "private-set",
+       "#private-set",
+       "static-set",
+       "instance-set",
+       "abstract-set",
+       "decorated-set",
+       "set",
+       "public-static-method",
+       "protected-static-method",
+       "private-static-method",
+       "#private-static-method",
+       "public-decorated-method",
+       "protected-decorated-method",
+       "private-decorated-method",
+       "public-instance-method",
+       "protected-instance-method",
+       "private-instance-method",
+       "#private-instance-method",
+       "public-abstract-method",
+       "protected-abstract-method",
+       "public-method",
+       "protected-method",
+       "private-method",
+       "#private-method",
+       "static-method",
+       "instance-method",
+       "abstract-method",
+       "decorated-method",
+       "method"
+      ],
+      "order": "alphabetically-case-insensitive"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/member-ordering",
      "fatal": false,
      "message": "Member a should be declared before member B.",
-     "line": 11,
+     "line": 10,
      "column": 3,
-     "endLine": 11,
+     "endLine": 10,
      "endColumn": 13,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype Foo = {\n  [a: string]: number;\n\n  a: x;\n  B: x;\n  c: x;\n\n  a(): void;\n\n  (): Baz;\n};\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": [
+       "signature",
+       "call-signature",
+       "public-static-field",
+       "protected-static-field",
+       "private-static-field",
+       "#private-static-field",
+       "public-decorated-field",
+       "protected-decorated-field",
+       "private-decorated-field",
+       "public-instance-field",
+       "protected-instance-field",
+       "private-instance-field",
+       "#private-instance-field",
+       "public-abstract-field",
+       "protected-abstract-field",
+       "public-field",
+       "protected-field",
+       "private-field",
+       "#private-field",
+       "static-field",
+       "instance-field",
+       "abstract-field",
+       "decorated-field",
+       "field",
+       "static-initialization",
+       "public-constructor",
+       "protected-constructor",
+       "private-constructor",
+       "constructor",
+       "public-static-accessor",
+       "protected-static-accessor",
+       "private-static-accessor",
+       "#private-static-accessor",
+       "public-decorated-accessor",
+       "protected-decorated-accessor",
+       "private-decorated-accessor",
+       "public-instance-accessor",
+       "protected-instance-accessor",
+       "private-instance-accessor",
+       "#private-instance-accessor",
+       "public-abstract-accessor",
+       "protected-abstract-accessor",
+       "public-accessor",
+       "protected-accessor",
+       "private-accessor",
+       "#private-accessor",
+       "static-accessor",
+       "instance-accessor",
+       "abstract-accessor",
+       "decorated-accessor",
+       "accessor",
+       "public-static-get",
+       "protected-static-get",
+       "private-static-get",
+       "#private-static-get",
+       "public-decorated-get",
+       "protected-decorated-get",
+       "private-decorated-get",
+       "public-instance-get",
+       "protected-instance-get",
+       "private-instance-get",
+       "#private-instance-get",
+       "public-abstract-get",
+       "protected-abstract-get",
+       "public-get",
+       "protected-get",
+       "private-get",
+       "#private-get",
+       "static-get",
+       "instance-get",
+       "abstract-get",
+       "decorated-get",
+       "get",
+       "public-static-set",
+       "protected-static-set",
+       "private-static-set",
+       "#private-static-set",
+       "public-decorated-set",
+       "protected-decorated-set",
+       "private-decorated-set",
+       "public-instance-set",
+       "protected-instance-set",
+       "private-instance-set",
+       "#private-instance-set",
+       "public-abstract-set",
+       "protected-abstract-set",
+       "public-set",
+       "protected-set",
+       "private-set",
+       "#private-set",
+       "static-set",
+       "instance-set",
+       "abstract-set",
+       "decorated-set",
+       "set",
+       "public-static-method",
+       "protected-static-method",
+       "private-static-method",
+       "#private-static-method",
+       "public-decorated-method",
+       "protected-decorated-method",
+       "private-decorated-method",
+       "public-instance-method",
+       "protected-instance-method",
+       "private-instance-method",
+       "#private-instance-method",
+       "public-abstract-method",
+       "protected-abstract-method",
+       "public-method",
+       "protected-method",
+       "private-method",
+       "#private-method",
+       "static-method",
+       "instance-method",
+       "abstract-method",
+       "decorated-method",
+       "method"
+      ],
+      "order": "alphabetically-case-insensitive"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/member-ordering",
      "fatal": false,
      "message": "Member call should be declared before all field definitions.",
-     "line": 13,
+     "line": 11,
      "column": 3,
-     "endLine": 13,
+     "endLine": 11,
      "endColumn": 11,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype Foo = {\n  [a: string]: number;\n\n  a: x;\n  B: x;\n  c: x;\n\n  a(): void;\n\n  new (): Bar;\n};\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": [
+       "signature",
+       "call-signature",
+       "public-static-field",
+       "protected-static-field",
+       "private-static-field",
+       "#private-static-field",
+       "public-decorated-field",
+       "protected-decorated-field",
+       "private-decorated-field",
+       "public-instance-field",
+       "protected-instance-field",
+       "private-instance-field",
+       "#private-instance-field",
+       "public-abstract-field",
+       "protected-abstract-field",
+       "public-field",
+       "protected-field",
+       "private-field",
+       "#private-field",
+       "static-field",
+       "instance-field",
+       "abstract-field",
+       "decorated-field",
+       "field",
+       "static-initialization",
+       "public-constructor",
+       "protected-constructor",
+       "private-constructor",
+       "constructor",
+       "public-static-accessor",
+       "protected-static-accessor",
+       "private-static-accessor",
+       "#private-static-accessor",
+       "public-decorated-accessor",
+       "protected-decorated-accessor",
+       "private-decorated-accessor",
+       "public-instance-accessor",
+       "protected-instance-accessor",
+       "private-instance-accessor",
+       "#private-instance-accessor",
+       "public-abstract-accessor",
+       "protected-abstract-accessor",
+       "public-accessor",
+       "protected-accessor",
+       "private-accessor",
+       "#private-accessor",
+       "static-accessor",
+       "instance-accessor",
+       "abstract-accessor",
+       "decorated-accessor",
+       "accessor",
+       "public-static-get",
+       "protected-static-get",
+       "private-static-get",
+       "#private-static-get",
+       "public-decorated-get",
+       "protected-decorated-get",
+       "private-decorated-get",
+       "public-instance-get",
+       "protected-instance-get",
+       "private-instance-get",
+       "#private-instance-get",
+       "public-abstract-get",
+       "protected-abstract-get",
+       "public-get",
+       "protected-get",
+       "private-get",
+       "#private-get",
+       "static-get",
+       "instance-get",
+       "abstract-get",
+       "decorated-get",
+       "get",
+       "public-static-set",
+       "protected-static-set",
+       "private-static-set",
+       "#private-static-set",
+       "public-decorated-set",
+       "protected-decorated-set",
+       "private-decorated-set",
+       "public-instance-set",
+       "protected-instance-set",
+       "private-instance-set",
+       "#private-instance-set",
+       "public-abstract-set",
+       "protected-abstract-set",
+       "public-set",
+       "protected-set",
+       "private-set",
+       "#private-set",
+       "static-set",
+       "instance-set",
+       "abstract-set",
+       "decorated-set",
+       "set",
+       "public-static-method",
+       "protected-static-method",
+       "private-static-method",
+       "#private-static-method",
+       "public-decorated-method",
+       "protected-decorated-method",
+       "private-decorated-method",
+       "public-instance-method",
+       "protected-instance-method",
+       "private-instance-method",
+       "#private-instance-method",
+       "public-abstract-method",
+       "protected-abstract-method",
+       "public-method",
+       "protected-method",
+       "private-method",
+       "#private-method",
+       "static-method",
+       "instance-method",
+       "abstract-method",
+       "decorated-method",
+       "method"
+      ],
+      "order": "alphabetically-case-insensitive"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/member-ordering",
      "fatal": false,
      "message": "Member new should be declared before all method definitions.",
-     "line": 15,
+     "line": 11,
      "column": 3,
-     "endLine": 15,
+     "endLine": 11,
      "endColumn": 15,
      "fix": null,
      "suggestions": []
@@ -7989,7 +8872,7 @@
   },
   {
    "valid": false,
-   "code": "\nclass Foo {\n  public static c: string = '';\n  public static B: string = '';\n  public static a: string;\n\n  constructor() {}\n\n  public d: string = '';\n}\n      ",
+   "code": "\nclass Foo {\n  public static c: string = '';\n  public static B: string = '';\n\n  constructor() {}\n}\n      ",
    "options": [
     {
      "default": {
@@ -8138,25 +9021,311 @@
      "endColumn": 32,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  public static B: string = '';\n  public static a: string;\n\n  constructor() {}\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": [
+       "signature",
+       "call-signature",
+       "public-static-field",
+       "protected-static-field",
+       "private-static-field",
+       "#private-static-field",
+       "public-decorated-field",
+       "protected-decorated-field",
+       "private-decorated-field",
+       "public-instance-field",
+       "protected-instance-field",
+       "private-instance-field",
+       "#private-instance-field",
+       "public-abstract-field",
+       "protected-abstract-field",
+       "public-field",
+       "protected-field",
+       "private-field",
+       "#private-field",
+       "static-field",
+       "instance-field",
+       "abstract-field",
+       "decorated-field",
+       "field",
+       "static-initialization",
+       "public-constructor",
+       "protected-constructor",
+       "private-constructor",
+       "constructor",
+       "public-static-accessor",
+       "protected-static-accessor",
+       "private-static-accessor",
+       "#private-static-accessor",
+       "public-decorated-accessor",
+       "protected-decorated-accessor",
+       "private-decorated-accessor",
+       "public-instance-accessor",
+       "protected-instance-accessor",
+       "private-instance-accessor",
+       "#private-instance-accessor",
+       "public-abstract-accessor",
+       "protected-abstract-accessor",
+       "public-accessor",
+       "protected-accessor",
+       "private-accessor",
+       "#private-accessor",
+       "static-accessor",
+       "instance-accessor",
+       "abstract-accessor",
+       "decorated-accessor",
+       "accessor",
+       "public-static-get",
+       "protected-static-get",
+       "private-static-get",
+       "#private-static-get",
+       "public-decorated-get",
+       "protected-decorated-get",
+       "private-decorated-get",
+       "public-instance-get",
+       "protected-instance-get",
+       "private-instance-get",
+       "#private-instance-get",
+       "public-abstract-get",
+       "protected-abstract-get",
+       "public-get",
+       "protected-get",
+       "private-get",
+       "#private-get",
+       "static-get",
+       "instance-get",
+       "abstract-get",
+       "decorated-get",
+       "get",
+       "public-static-set",
+       "protected-static-set",
+       "private-static-set",
+       "#private-static-set",
+       "public-decorated-set",
+       "protected-decorated-set",
+       "private-decorated-set",
+       "public-instance-set",
+       "protected-instance-set",
+       "private-instance-set",
+       "#private-instance-set",
+       "public-abstract-set",
+       "protected-abstract-set",
+       "public-set",
+       "protected-set",
+       "private-set",
+       "#private-set",
+       "static-set",
+       "instance-set",
+       "abstract-set",
+       "decorated-set",
+       "set",
+       "public-static-method",
+       "protected-static-method",
+       "private-static-method",
+       "#private-static-method",
+       "public-decorated-method",
+       "protected-decorated-method",
+       "private-decorated-method",
+       "public-instance-method",
+       "protected-instance-method",
+       "private-instance-method",
+       "#private-instance-method",
+       "public-abstract-method",
+       "protected-abstract-method",
+       "public-method",
+       "protected-method",
+       "private-method",
+       "#private-method",
+       "static-method",
+       "instance-method",
+       "abstract-method",
+       "decorated-method",
+       "method"
+      ],
+      "order": "alphabetically-case-insensitive"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/member-ordering",
      "fatal": false,
      "message": "Member a should be declared before member B.",
-     "line": 5,
+     "line": 4,
      "column": 3,
-     "endLine": 5,
+     "endLine": 4,
      "endColumn": 27,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  constructor() {}\n\n  public d: string = '';\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": [
+       "signature",
+       "call-signature",
+       "public-static-field",
+       "protected-static-field",
+       "private-static-field",
+       "#private-static-field",
+       "public-decorated-field",
+       "protected-decorated-field",
+       "private-decorated-field",
+       "public-instance-field",
+       "protected-instance-field",
+       "private-instance-field",
+       "#private-instance-field",
+       "public-abstract-field",
+       "protected-abstract-field",
+       "public-field",
+       "protected-field",
+       "private-field",
+       "#private-field",
+       "static-field",
+       "instance-field",
+       "abstract-field",
+       "decorated-field",
+       "field",
+       "static-initialization",
+       "public-constructor",
+       "protected-constructor",
+       "private-constructor",
+       "constructor",
+       "public-static-accessor",
+       "protected-static-accessor",
+       "private-static-accessor",
+       "#private-static-accessor",
+       "public-decorated-accessor",
+       "protected-decorated-accessor",
+       "private-decorated-accessor",
+       "public-instance-accessor",
+       "protected-instance-accessor",
+       "private-instance-accessor",
+       "#private-instance-accessor",
+       "public-abstract-accessor",
+       "protected-abstract-accessor",
+       "public-accessor",
+       "protected-accessor",
+       "private-accessor",
+       "#private-accessor",
+       "static-accessor",
+       "instance-accessor",
+       "abstract-accessor",
+       "decorated-accessor",
+       "accessor",
+       "public-static-get",
+       "protected-static-get",
+       "private-static-get",
+       "#private-static-get",
+       "public-decorated-get",
+       "protected-decorated-get",
+       "private-decorated-get",
+       "public-instance-get",
+       "protected-instance-get",
+       "private-instance-get",
+       "#private-instance-get",
+       "public-abstract-get",
+       "protected-abstract-get",
+       "public-get",
+       "protected-get",
+       "private-get",
+       "#private-get",
+       "static-get",
+       "instance-get",
+       "abstract-get",
+       "decorated-get",
+       "get",
+       "public-static-set",
+       "protected-static-set",
+       "private-static-set",
+       "#private-static-set",
+       "public-decorated-set",
+       "protected-decorated-set",
+       "private-decorated-set",
+       "public-instance-set",
+       "protected-instance-set",
+       "private-instance-set",
+       "#private-instance-set",
+       "public-abstract-set",
+       "protected-abstract-set",
+       "public-set",
+       "protected-set",
+       "private-set",
+       "#private-set",
+       "static-set",
+       "instance-set",
+       "abstract-set",
+       "decorated-set",
+       "set",
+       "public-static-method",
+       "protected-static-method",
+       "private-static-method",
+       "#private-static-method",
+       "public-decorated-method",
+       "protected-decorated-method",
+       "private-decorated-method",
+       "public-instance-method",
+       "protected-instance-method",
+       "private-instance-method",
+       "#private-instance-method",
+       "public-abstract-method",
+       "protected-abstract-method",
+       "public-method",
+       "protected-method",
+       "private-method",
+       "#private-method",
+       "static-method",
+       "instance-method",
+       "abstract-method",
+       "decorated-method",
+       "method"
+      ],
+      "order": "alphabetically-case-insensitive"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/member-ordering",
      "fatal": false,
      "message": "Member d should be declared before all public constructor definitions.",
-     "line": 9,
+     "line": 5,
      "column": 3,
-     "endLine": 9,
+     "endLine": 5,
      "endColumn": 25,
      "fix": null,
      "suggestions": []
@@ -8165,7 +9334,7 @@
   },
   {
    "valid": false,
-   "code": "\nconst foo = class Foo {\n  public static c: string = '';\n  public static B: string = '';\n  public static a: string;\n\n  constructor() {}\n\n  public d: string = '';\n};\n      ",
+   "code": "\nconst foo = class Foo {\n  public static c: string = '';\n  public static B: string = '';\n\n  constructor() {}\n};\n      ",
    "options": [
     {
      "default": {
@@ -8314,25 +9483,311 @@
      "endColumn": 32,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst foo = class Foo {\n  public static B: string = '';\n  public static a: string;\n\n  constructor() {}\n};\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": [
+       "signature",
+       "call-signature",
+       "public-static-field",
+       "protected-static-field",
+       "private-static-field",
+       "#private-static-field",
+       "public-decorated-field",
+       "protected-decorated-field",
+       "private-decorated-field",
+       "public-instance-field",
+       "protected-instance-field",
+       "private-instance-field",
+       "#private-instance-field",
+       "public-abstract-field",
+       "protected-abstract-field",
+       "public-field",
+       "protected-field",
+       "private-field",
+       "#private-field",
+       "static-field",
+       "instance-field",
+       "abstract-field",
+       "decorated-field",
+       "field",
+       "static-initialization",
+       "public-constructor",
+       "protected-constructor",
+       "private-constructor",
+       "constructor",
+       "public-static-accessor",
+       "protected-static-accessor",
+       "private-static-accessor",
+       "#private-static-accessor",
+       "public-decorated-accessor",
+       "protected-decorated-accessor",
+       "private-decorated-accessor",
+       "public-instance-accessor",
+       "protected-instance-accessor",
+       "private-instance-accessor",
+       "#private-instance-accessor",
+       "public-abstract-accessor",
+       "protected-abstract-accessor",
+       "public-accessor",
+       "protected-accessor",
+       "private-accessor",
+       "#private-accessor",
+       "static-accessor",
+       "instance-accessor",
+       "abstract-accessor",
+       "decorated-accessor",
+       "accessor",
+       "public-static-get",
+       "protected-static-get",
+       "private-static-get",
+       "#private-static-get",
+       "public-decorated-get",
+       "protected-decorated-get",
+       "private-decorated-get",
+       "public-instance-get",
+       "protected-instance-get",
+       "private-instance-get",
+       "#private-instance-get",
+       "public-abstract-get",
+       "protected-abstract-get",
+       "public-get",
+       "protected-get",
+       "private-get",
+       "#private-get",
+       "static-get",
+       "instance-get",
+       "abstract-get",
+       "decorated-get",
+       "get",
+       "public-static-set",
+       "protected-static-set",
+       "private-static-set",
+       "#private-static-set",
+       "public-decorated-set",
+       "protected-decorated-set",
+       "private-decorated-set",
+       "public-instance-set",
+       "protected-instance-set",
+       "private-instance-set",
+       "#private-instance-set",
+       "public-abstract-set",
+       "protected-abstract-set",
+       "public-set",
+       "protected-set",
+       "private-set",
+       "#private-set",
+       "static-set",
+       "instance-set",
+       "abstract-set",
+       "decorated-set",
+       "set",
+       "public-static-method",
+       "protected-static-method",
+       "private-static-method",
+       "#private-static-method",
+       "public-decorated-method",
+       "protected-decorated-method",
+       "private-decorated-method",
+       "public-instance-method",
+       "protected-instance-method",
+       "private-instance-method",
+       "#private-instance-method",
+       "public-abstract-method",
+       "protected-abstract-method",
+       "public-method",
+       "protected-method",
+       "private-method",
+       "#private-method",
+       "static-method",
+       "instance-method",
+       "abstract-method",
+       "decorated-method",
+       "method"
+      ],
+      "order": "alphabetically-case-insensitive"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/member-ordering",
      "fatal": false,
      "message": "Member a should be declared before member B.",
-     "line": 5,
+     "line": 4,
      "column": 3,
-     "endLine": 5,
+     "endLine": 4,
      "endColumn": 27,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst foo = class Foo {\n  constructor() {}\n\n  public d: string = '';\n};\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": [
+       "signature",
+       "call-signature",
+       "public-static-field",
+       "protected-static-field",
+       "private-static-field",
+       "#private-static-field",
+       "public-decorated-field",
+       "protected-decorated-field",
+       "private-decorated-field",
+       "public-instance-field",
+       "protected-instance-field",
+       "private-instance-field",
+       "#private-instance-field",
+       "public-abstract-field",
+       "protected-abstract-field",
+       "public-field",
+       "protected-field",
+       "private-field",
+       "#private-field",
+       "static-field",
+       "instance-field",
+       "abstract-field",
+       "decorated-field",
+       "field",
+       "static-initialization",
+       "public-constructor",
+       "protected-constructor",
+       "private-constructor",
+       "constructor",
+       "public-static-accessor",
+       "protected-static-accessor",
+       "private-static-accessor",
+       "#private-static-accessor",
+       "public-decorated-accessor",
+       "protected-decorated-accessor",
+       "private-decorated-accessor",
+       "public-instance-accessor",
+       "protected-instance-accessor",
+       "private-instance-accessor",
+       "#private-instance-accessor",
+       "public-abstract-accessor",
+       "protected-abstract-accessor",
+       "public-accessor",
+       "protected-accessor",
+       "private-accessor",
+       "#private-accessor",
+       "static-accessor",
+       "instance-accessor",
+       "abstract-accessor",
+       "decorated-accessor",
+       "accessor",
+       "public-static-get",
+       "protected-static-get",
+       "private-static-get",
+       "#private-static-get",
+       "public-decorated-get",
+       "protected-decorated-get",
+       "private-decorated-get",
+       "public-instance-get",
+       "protected-instance-get",
+       "private-instance-get",
+       "#private-instance-get",
+       "public-abstract-get",
+       "protected-abstract-get",
+       "public-get",
+       "protected-get",
+       "private-get",
+       "#private-get",
+       "static-get",
+       "instance-get",
+       "abstract-get",
+       "decorated-get",
+       "get",
+       "public-static-set",
+       "protected-static-set",
+       "private-static-set",
+       "#private-static-set",
+       "public-decorated-set",
+       "protected-decorated-set",
+       "private-decorated-set",
+       "public-instance-set",
+       "protected-instance-set",
+       "private-instance-set",
+       "#private-instance-set",
+       "public-abstract-set",
+       "protected-abstract-set",
+       "public-set",
+       "protected-set",
+       "private-set",
+       "#private-set",
+       "static-set",
+       "instance-set",
+       "abstract-set",
+       "decorated-set",
+       "set",
+       "public-static-method",
+       "protected-static-method",
+       "private-static-method",
+       "#private-static-method",
+       "public-decorated-method",
+       "protected-decorated-method",
+       "private-decorated-method",
+       "public-instance-method",
+       "protected-instance-method",
+       "private-instance-method",
+       "#private-instance-method",
+       "public-abstract-method",
+       "protected-abstract-method",
+       "public-method",
+       "protected-method",
+       "private-method",
+       "#private-method",
+       "static-method",
+       "instance-method",
+       "abstract-method",
+       "decorated-method",
+       "method"
+      ],
+      "order": "alphabetically-case-insensitive"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/member-ordering",
      "fatal": false,
      "message": "Member d should be declared before all public constructor definitions.",
-     "line": 9,
+     "line": 5,
      "column": 3,
-     "endLine": 9,
+     "endLine": 5,
      "endColumn": 25,
      "fix": null,
      "suggestions": []
@@ -11857,8 +13312,246 @@
    "messages": []
   },
   {
+   "valid": true,
+   "code": "\nclass Foo {\n  readonly b: number = 42;\n  readonly c: number = 100;\n  readonly a: number = this.b + this.c;\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": "never",
+      "order": "alphabetically"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo {\n  readonly b: number = 42;\n  readonly c: number = 100;\n  readonly a: number = this.b + this.c;\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "order": "alphabetically"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo {\n  static b: number = 42;\n  static a: number = this.b;\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": "never",
+      "order": "alphabetically"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo {\n  #b: number = 42;\n  #a: number = this.#b;\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": "never",
+      "order": "alphabetically"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo {\n  accessor b: number = 42;\n  accessor a: number = this.b;\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": "never",
+      "order": "alphabetically"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo {\n  b: number = 42;\n  a: number = this['b'];\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": "never",
+      "order": "alphabetically"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo {\n  zz: number = 42;\n  a: number = this[`zz`];\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "order": "alphabetically"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo {\n  zz: number = 42;\n  a: number = this[`zz`];\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": "never",
+      "order": "alphabetically"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo {\n  b: number = 42;\n  a = [this.b, ,];\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": "never",
+      "order": "alphabetically"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\nclass Foo {\n  b: number = 42;\n  a: number = this.b;\n  a2: number = this.a;\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": "never",
+      "order": "alphabetically"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
    "valid": false,
-   "code": "\ninterface Foo {\n  b(): void;\n  a: b;\n  [a: string]: number;\n  new (): Bar;\n  (): Baz;\n}\n      ",
+   "code": "\ninterface Foo {\n  b(): void;\n  a: b;\n  [a: string]: number;\n}\n      ",
    "options": [
     {
      "default": {
@@ -11889,14 +13582,39 @@
      "endColumn": 8,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Foo {\n  a: b;\n  [a: string]: number;\n  new (): Bar;\n  (): Baz;\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": "never",
+      "order": "alphabetically"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/member-ordering",
      "fatal": false,
      "message": "Member call should be declared before member new.",
-     "line": 7,
+     "line": 6,
      "column": 3,
-     "endLine": 7,
+     "endLine": 6,
      "endColumn": 11,
      "fix": null,
      "suggestions": []
@@ -11905,7 +13623,7 @@
   },
   {
    "valid": false,
-   "code": "\ninterface Foo {\n  'b.d': Foo;\n  'b.c': Foo;\n  a: Foo;\n}\n      ",
+   "code": "\ninterface Foo {\n  'b.d': Foo;\n  'b.c': Foo;\n}\n      ",
    "options": [
     {
      "default": {
@@ -11935,14 +13653,38 @@
      "endColumn": 14,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Foo {\n  'b.c': Foo;\n  a: Foo;\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "order": "alphabetically"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/member-ordering",
      "fatal": false,
      "message": "Member a should be declared before member b.c.",
-     "line": 5,
+     "line": 4,
      "column": 3,
-     "endLine": 5,
+     "endLine": 4,
      "endColumn": 10,
      "fix": null,
      "suggestions": []
@@ -11998,7 +13740,7 @@
   },
   {
    "valid": false,
-   "code": "\ntype Foo = {\n  b(): void;\n  a: b;\n  [a: string]: number;\n  new (): Bar;\n  (): Baz;\n};\n      ",
+   "code": "\ntype Foo = {\n  b(): void;\n  a: b;\n  [a: string]: number;\n  new (): Bar;\n};\n      ",
    "options": [
     {
      "default": {
@@ -12029,14 +13771,39 @@
      "endColumn": 8,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype Foo = {\n  a: b;\n  [a: string]: number;\n  new (): Bar;\n  (): Baz;\n};\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": "never",
+      "order": "alphabetically"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/member-ordering",
      "fatal": false,
      "message": "Member call should be declared before member new.",
-     "line": 7,
+     "line": 6,
      "column": 3,
-     "endLine": 7,
+     "endLine": 6,
      "endColumn": 11,
      "fix": null,
      "suggestions": []
@@ -12045,7 +13812,7 @@
   },
   {
    "valid": false,
-   "code": "\ntype Foo = {\n  'b.d': Foo;\n  'b.c': Foo;\n  a: Foo;\n};\n      ",
+   "code": "\ntype Foo = {\n  'b.d': Foo;\n  'b.c': Foo;\n};\n      ",
    "options": [
     {
      "default": {
@@ -12075,14 +13842,38 @@
      "endColumn": 14,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype Foo = {\n  'b.c': Foo;\n  a: Foo;\n};\n      ",
+   "options": [
+    {
+     "default": {
+      "order": "alphabetically"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/member-ordering",
      "fatal": false,
      "message": "Member a should be declared before member b.c.",
-     "line": 5,
+     "line": 4,
      "column": 3,
-     "endLine": 5,
+     "endLine": 4,
      "endColumn": 10,
      "fix": null,
      "suggestions": []
@@ -12470,7 +14261,7 @@
   },
   {
    "valid": false,
-   "code": "\ninterface Foo {\n  b(): void;\n  a: b;\n  [a: string]: number;\n  new (): Bar;\n  (): Baz;\n}\n      ",
+   "code": "\ninterface Foo {\n  b(): void;\n  a: b;\n  [a: string]: number;\n}\n      ",
    "options": [
     {
      "interfaces": {
@@ -12501,14 +14292,39 @@
      "endColumn": 8,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Foo {\n  a: b;\n  [a: string]: number;\n  new (): Bar;\n  (): Baz;\n}\n      ",
+   "options": [
+    {
+     "interfaces": {
+      "memberTypes": "never",
+      "order": "alphabetically"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/member-ordering",
      "fatal": false,
      "message": "Member call should be declared before member new.",
-     "line": 7,
+     "line": 6,
      "column": 3,
-     "endLine": 7,
+     "endLine": 6,
      "endColumn": 11,
      "fix": null,
      "suggestions": []
@@ -12564,7 +14380,7 @@
   },
   {
    "valid": false,
-   "code": "\ntype Foo = {\n  b(): void;\n  a: b;\n  [a: string]: number;\n  new (): Bar;\n  (): Baz;\n};\n      ",
+   "code": "\ntype Foo = {\n  b(): void;\n  a: b;\n  [a: string]: number;\n};\n      ",
    "options": [
     {
      "typeLiterals": {
@@ -12595,14 +14411,39 @@
      "endColumn": 8,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype Foo = {\n  a: b;\n  [a: string]: number;\n  new (): Bar;\n  (): Baz;\n};\n      ",
+   "options": [
+    {
+     "typeLiterals": {
+      "memberTypes": "never",
+      "order": "alphabetically"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/member-ordering",
      "fatal": false,
      "message": "Member call should be declared before member new.",
-     "line": 7,
+     "line": 6,
      "column": 3,
-     "endLine": 7,
+     "endLine": 6,
      "endColumn": 11,
      "fix": null,
      "suggestions": []
@@ -12812,7 +14653,7 @@
   },
   {
    "valid": false,
-   "code": "\nclass Foo {\n  @Bar\n  get a() {}\n\n  get b() {}\n\n  @Bar\n  set c() {}\n\n  set d() {}\n}\n      ",
+   "code": "\nclass Foo {\n  @Bar\n  get a() {}\n\n  get b() {}\n}\n      ",
    "options": [
     {
      "default": {
@@ -12848,14 +14689,44 @@
      "endColumn": 13,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  @Bar\n  set c() {}\n\n  set d() {}\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": [
+       "get",
+       "decorated-get",
+       "set",
+       "decorated-set"
+      ],
+      "order": "alphabetically"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/member-ordering",
      "fatal": false,
      "message": "Member d should be declared before all decorated set definitions.",
-     "line": 11,
+     "line": 6,
      "column": 3,
-     "endLine": 11,
+     "endLine": 6,
      "endColumn": 13,
      "fix": null,
      "suggestions": []
@@ -12864,7 +14735,7 @@
   },
   {
    "valid": false,
-   "code": "\nclass FooTestGetter {\n  public static a: string;\n  protected static b: string = '';\n  private static c: string = '';\n\n  public d: string = '';\n  protected e: string = '';\n  private f: string = '';\n\n  set g() {}\n\n  constructor() {}\n\n  get h() {}\n}\n      ",
+   "code": "\nclass FooTestGetter {\n  public static a: string;\n  protected static b: string = '';\n  private static c: string = '';\n\n  public d: string = '';\n  protected e: string = '';\n  private f: string = '';\n\n  set g() {}\n\n  constructor() {}\n}\n      ",
    "options": [
     {
      "default": {
@@ -13013,14 +14884,157 @@
      "endColumn": 19,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass FooTestGetter {\n  public static a: string;\n  protected static b: string = '';\n  private static c: string = '';\n\n  public d: string = '';\n  protected e: string = '';\n  private f: string = '';\n\n  set g() {}\n\n  get h() {}\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": [
+       "signature",
+       "call-signature",
+       "public-static-field",
+       "protected-static-field",
+       "private-static-field",
+       "#private-static-field",
+       "public-decorated-field",
+       "protected-decorated-field",
+       "private-decorated-field",
+       "public-instance-field",
+       "protected-instance-field",
+       "private-instance-field",
+       "#private-instance-field",
+       "public-abstract-field",
+       "protected-abstract-field",
+       "public-field",
+       "protected-field",
+       "private-field",
+       "#private-field",
+       "static-field",
+       "instance-field",
+       "abstract-field",
+       "decorated-field",
+       "field",
+       "static-initialization",
+       "public-constructor",
+       "protected-constructor",
+       "private-constructor",
+       "constructor",
+       "public-static-accessor",
+       "protected-static-accessor",
+       "private-static-accessor",
+       "#private-static-accessor",
+       "public-decorated-accessor",
+       "protected-decorated-accessor",
+       "private-decorated-accessor",
+       "public-instance-accessor",
+       "protected-instance-accessor",
+       "private-instance-accessor",
+       "#private-instance-accessor",
+       "public-abstract-accessor",
+       "protected-abstract-accessor",
+       "public-accessor",
+       "protected-accessor",
+       "private-accessor",
+       "#private-accessor",
+       "static-accessor",
+       "instance-accessor",
+       "abstract-accessor",
+       "decorated-accessor",
+       "accessor",
+       "public-static-get",
+       "protected-static-get",
+       "private-static-get",
+       "#private-static-get",
+       "public-decorated-get",
+       "protected-decorated-get",
+       "private-decorated-get",
+       "public-instance-get",
+       "protected-instance-get",
+       "private-instance-get",
+       "#private-instance-get",
+       "public-abstract-get",
+       "protected-abstract-get",
+       "public-get",
+       "protected-get",
+       "private-get",
+       "#private-get",
+       "static-get",
+       "instance-get",
+       "abstract-get",
+       "decorated-get",
+       "get",
+       "public-static-set",
+       "protected-static-set",
+       "private-static-set",
+       "#private-static-set",
+       "public-decorated-set",
+       "protected-decorated-set",
+       "private-decorated-set",
+       "public-instance-set",
+       "protected-instance-set",
+       "private-instance-set",
+       "#private-instance-set",
+       "public-abstract-set",
+       "protected-abstract-set",
+       "public-set",
+       "protected-set",
+       "private-set",
+       "#private-set",
+       "static-set",
+       "instance-set",
+       "abstract-set",
+       "decorated-set",
+       "set",
+       "public-static-method",
+       "protected-static-method",
+       "private-static-method",
+       "#private-static-method",
+       "public-decorated-method",
+       "protected-decorated-method",
+       "private-decorated-method",
+       "public-instance-method",
+       "protected-instance-method",
+       "private-instance-method",
+       "#private-instance-method",
+       "public-abstract-method",
+       "protected-abstract-method",
+       "public-method",
+       "protected-method",
+       "private-method",
+       "#private-method",
+       "static-method",
+       "instance-method",
+       "abstract-method",
+       "decorated-method",
+       "method"
+      ],
+      "order": "alphabetically"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/member-ordering",
      "fatal": false,
      "message": "Member h should be declared before all public instance set definitions.",
-     "line": 15,
+     "line": 13,
      "column": 3,
-     "endLine": 15,
+     "endLine": 13,
      "endColumn": 13,
      "fix": null,
      "suggestions": []
@@ -13029,7 +15043,7 @@
   },
   {
    "valid": false,
-   "code": "\nconst foo = class Foo {\n  public static c: string = '';\n  public static b: string = '';\n  public static a: string;\n\n  constructor() {}\n\n  public d: string = '';\n};\n      ",
+   "code": "\nconst foo = class Foo {\n  public static c: string = '';\n  public static b: string = '';\n\n  constructor() {}\n};\n      ",
    "options": [
     {
      "default": {
@@ -13178,25 +15192,311 @@
      "endColumn": 32,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst foo = class Foo {\n  public static b: string = '';\n  public static a: string;\n\n  constructor() {}\n};\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": [
+       "signature",
+       "call-signature",
+       "public-static-field",
+       "protected-static-field",
+       "private-static-field",
+       "#private-static-field",
+       "public-decorated-field",
+       "protected-decorated-field",
+       "private-decorated-field",
+       "public-instance-field",
+       "protected-instance-field",
+       "private-instance-field",
+       "#private-instance-field",
+       "public-abstract-field",
+       "protected-abstract-field",
+       "public-field",
+       "protected-field",
+       "private-field",
+       "#private-field",
+       "static-field",
+       "instance-field",
+       "abstract-field",
+       "decorated-field",
+       "field",
+       "static-initialization",
+       "public-constructor",
+       "protected-constructor",
+       "private-constructor",
+       "constructor",
+       "public-static-accessor",
+       "protected-static-accessor",
+       "private-static-accessor",
+       "#private-static-accessor",
+       "public-decorated-accessor",
+       "protected-decorated-accessor",
+       "private-decorated-accessor",
+       "public-instance-accessor",
+       "protected-instance-accessor",
+       "private-instance-accessor",
+       "#private-instance-accessor",
+       "public-abstract-accessor",
+       "protected-abstract-accessor",
+       "public-accessor",
+       "protected-accessor",
+       "private-accessor",
+       "#private-accessor",
+       "static-accessor",
+       "instance-accessor",
+       "abstract-accessor",
+       "decorated-accessor",
+       "accessor",
+       "public-static-get",
+       "protected-static-get",
+       "private-static-get",
+       "#private-static-get",
+       "public-decorated-get",
+       "protected-decorated-get",
+       "private-decorated-get",
+       "public-instance-get",
+       "protected-instance-get",
+       "private-instance-get",
+       "#private-instance-get",
+       "public-abstract-get",
+       "protected-abstract-get",
+       "public-get",
+       "protected-get",
+       "private-get",
+       "#private-get",
+       "static-get",
+       "instance-get",
+       "abstract-get",
+       "decorated-get",
+       "get",
+       "public-static-set",
+       "protected-static-set",
+       "private-static-set",
+       "#private-static-set",
+       "public-decorated-set",
+       "protected-decorated-set",
+       "private-decorated-set",
+       "public-instance-set",
+       "protected-instance-set",
+       "private-instance-set",
+       "#private-instance-set",
+       "public-abstract-set",
+       "protected-abstract-set",
+       "public-set",
+       "protected-set",
+       "private-set",
+       "#private-set",
+       "static-set",
+       "instance-set",
+       "abstract-set",
+       "decorated-set",
+       "set",
+       "public-static-method",
+       "protected-static-method",
+       "private-static-method",
+       "#private-static-method",
+       "public-decorated-method",
+       "protected-decorated-method",
+       "private-decorated-method",
+       "public-instance-method",
+       "protected-instance-method",
+       "private-instance-method",
+       "#private-instance-method",
+       "public-abstract-method",
+       "protected-abstract-method",
+       "public-method",
+       "protected-method",
+       "private-method",
+       "#private-method",
+       "static-method",
+       "instance-method",
+       "abstract-method",
+       "decorated-method",
+       "method"
+      ],
+      "order": "alphabetically"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/member-ordering",
      "fatal": false,
      "message": "Member a should be declared before member b.",
-     "line": 5,
+     "line": 4,
      "column": 3,
-     "endLine": 5,
+     "endLine": 4,
      "endColumn": 27,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nconst foo = class Foo {\n  constructor() {}\n\n  public d: string = '';\n};\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": [
+       "signature",
+       "call-signature",
+       "public-static-field",
+       "protected-static-field",
+       "private-static-field",
+       "#private-static-field",
+       "public-decorated-field",
+       "protected-decorated-field",
+       "private-decorated-field",
+       "public-instance-field",
+       "protected-instance-field",
+       "private-instance-field",
+       "#private-instance-field",
+       "public-abstract-field",
+       "protected-abstract-field",
+       "public-field",
+       "protected-field",
+       "private-field",
+       "#private-field",
+       "static-field",
+       "instance-field",
+       "abstract-field",
+       "decorated-field",
+       "field",
+       "static-initialization",
+       "public-constructor",
+       "protected-constructor",
+       "private-constructor",
+       "constructor",
+       "public-static-accessor",
+       "protected-static-accessor",
+       "private-static-accessor",
+       "#private-static-accessor",
+       "public-decorated-accessor",
+       "protected-decorated-accessor",
+       "private-decorated-accessor",
+       "public-instance-accessor",
+       "protected-instance-accessor",
+       "private-instance-accessor",
+       "#private-instance-accessor",
+       "public-abstract-accessor",
+       "protected-abstract-accessor",
+       "public-accessor",
+       "protected-accessor",
+       "private-accessor",
+       "#private-accessor",
+       "static-accessor",
+       "instance-accessor",
+       "abstract-accessor",
+       "decorated-accessor",
+       "accessor",
+       "public-static-get",
+       "protected-static-get",
+       "private-static-get",
+       "#private-static-get",
+       "public-decorated-get",
+       "protected-decorated-get",
+       "private-decorated-get",
+       "public-instance-get",
+       "protected-instance-get",
+       "private-instance-get",
+       "#private-instance-get",
+       "public-abstract-get",
+       "protected-abstract-get",
+       "public-get",
+       "protected-get",
+       "private-get",
+       "#private-get",
+       "static-get",
+       "instance-get",
+       "abstract-get",
+       "decorated-get",
+       "get",
+       "public-static-set",
+       "protected-static-set",
+       "private-static-set",
+       "#private-static-set",
+       "public-decorated-set",
+       "protected-decorated-set",
+       "private-decorated-set",
+       "public-instance-set",
+       "protected-instance-set",
+       "private-instance-set",
+       "#private-instance-set",
+       "public-abstract-set",
+       "protected-abstract-set",
+       "public-set",
+       "protected-set",
+       "private-set",
+       "#private-set",
+       "static-set",
+       "instance-set",
+       "abstract-set",
+       "decorated-set",
+       "set",
+       "public-static-method",
+       "protected-static-method",
+       "private-static-method",
+       "#private-static-method",
+       "public-decorated-method",
+       "protected-decorated-method",
+       "private-decorated-method",
+       "public-instance-method",
+       "protected-instance-method",
+       "private-instance-method",
+       "#private-instance-method",
+       "public-abstract-method",
+       "protected-abstract-method",
+       "public-method",
+       "protected-method",
+       "private-method",
+       "#private-method",
+       "static-method",
+       "instance-method",
+       "abstract-method",
+       "decorated-method",
+       "method"
+      ],
+      "order": "alphabetically"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/member-ordering",
      "fatal": false,
      "message": "Member d should be declared before all public constructor definitions.",
-     "line": 9,
+     "line": 5,
      "column": 3,
-     "endLine": 9,
+     "endLine": 5,
      "endColumn": 25,
      "fix": null,
      "suggestions": []
@@ -13205,7 +15505,7 @@
   },
   {
    "valid": false,
-   "code": "\nclass Foo {\n  @Dec() a1: string;\n  @Dec()\n  a3: string;\n  @Dec()\n  a2: string;\n\n  constructor() {}\n\n  b1: string;\n  b2: string;\n\n  public c(): void;\n  @Dec() d(): void {}\n}\n      ",
+   "code": "\nclass Foo {\n  @Dec() a1: string;\n  @Dec()\n  a3: string;\n  @Dec()\n  a2: string;\n\n  b1: string;\n  b2: string;\n\n  constructor() {}\n\n  public c(): void;\n  @Dec() d(): void {}\n}\n      ",
    "options": [
     {
      "default": {
@@ -13241,7 +15541,37 @@
      "endColumn": 14,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  @Dec() a1: string;\n  @Dec()\n  a2: string;\n  @Dec()\n  a3: string;\n\n  constructor() {}\n\n  b1: string;\n\n  public c(): void;\n  @Dec() d(): void {}\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": [
+       "decorated-field",
+       "field",
+       "constructor",
+       "decorated-method"
+      ],
+      "order": "alphabetically"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/member-ordering",
      "fatal": false,
@@ -13252,14 +15582,44 @@
      "endColumn": 14,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  @Dec() a1: string;\n  @Dec()\n  a2: string;\n  @Dec()\n  a3: string;\n\n  constructor() {}\n\n  b2: string;\n\n  public c(): void;\n  @Dec() d(): void {}\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": [
+       "decorated-field",
+       "field",
+       "constructor",
+       "decorated-method"
+      ],
+      "order": "alphabetically"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/member-ordering",
      "fatal": false,
      "message": "Member b2 should be declared before all constructor definitions.",
-     "line": 12,
+     "line": 11,
      "column": 3,
-     "endLine": 12,
+     "endLine": 11,
      "endColumn": 14,
      "fix": null,
      "suggestions": []
@@ -13268,7 +15628,7 @@
   },
   {
    "valid": false,
-   "code": "\nclass Foo {\n  public static c: string = '';\n  public static b: string = '';\n  public static a: string;\n\n  constructor() {}\n\n  public d: string = '';\n}\n      ",
+   "code": "\nclass Foo {\n  public static c: string = '';\n  public static b: string = '';\n\n  constructor() {}\n}\n      ",
    "options": [
     {
      "default": {
@@ -13417,25 +15777,311 @@
      "endColumn": 32,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  public static b: string = '';\n  public static a: string;\n\n  constructor() {}\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": [
+       "signature",
+       "call-signature",
+       "public-static-field",
+       "protected-static-field",
+       "private-static-field",
+       "#private-static-field",
+       "public-decorated-field",
+       "protected-decorated-field",
+       "private-decorated-field",
+       "public-instance-field",
+       "protected-instance-field",
+       "private-instance-field",
+       "#private-instance-field",
+       "public-abstract-field",
+       "protected-abstract-field",
+       "public-field",
+       "protected-field",
+       "private-field",
+       "#private-field",
+       "static-field",
+       "instance-field",
+       "abstract-field",
+       "decorated-field",
+       "field",
+       "static-initialization",
+       "public-constructor",
+       "protected-constructor",
+       "private-constructor",
+       "constructor",
+       "public-static-accessor",
+       "protected-static-accessor",
+       "private-static-accessor",
+       "#private-static-accessor",
+       "public-decorated-accessor",
+       "protected-decorated-accessor",
+       "private-decorated-accessor",
+       "public-instance-accessor",
+       "protected-instance-accessor",
+       "private-instance-accessor",
+       "#private-instance-accessor",
+       "public-abstract-accessor",
+       "protected-abstract-accessor",
+       "public-accessor",
+       "protected-accessor",
+       "private-accessor",
+       "#private-accessor",
+       "static-accessor",
+       "instance-accessor",
+       "abstract-accessor",
+       "decorated-accessor",
+       "accessor",
+       "public-static-get",
+       "protected-static-get",
+       "private-static-get",
+       "#private-static-get",
+       "public-decorated-get",
+       "protected-decorated-get",
+       "private-decorated-get",
+       "public-instance-get",
+       "protected-instance-get",
+       "private-instance-get",
+       "#private-instance-get",
+       "public-abstract-get",
+       "protected-abstract-get",
+       "public-get",
+       "protected-get",
+       "private-get",
+       "#private-get",
+       "static-get",
+       "instance-get",
+       "abstract-get",
+       "decorated-get",
+       "get",
+       "public-static-set",
+       "protected-static-set",
+       "private-static-set",
+       "#private-static-set",
+       "public-decorated-set",
+       "protected-decorated-set",
+       "private-decorated-set",
+       "public-instance-set",
+       "protected-instance-set",
+       "private-instance-set",
+       "#private-instance-set",
+       "public-abstract-set",
+       "protected-abstract-set",
+       "public-set",
+       "protected-set",
+       "private-set",
+       "#private-set",
+       "static-set",
+       "instance-set",
+       "abstract-set",
+       "decorated-set",
+       "set",
+       "public-static-method",
+       "protected-static-method",
+       "private-static-method",
+       "#private-static-method",
+       "public-decorated-method",
+       "protected-decorated-method",
+       "private-decorated-method",
+       "public-instance-method",
+       "protected-instance-method",
+       "private-instance-method",
+       "#private-instance-method",
+       "public-abstract-method",
+       "protected-abstract-method",
+       "public-method",
+       "protected-method",
+       "private-method",
+       "#private-method",
+       "static-method",
+       "instance-method",
+       "abstract-method",
+       "decorated-method",
+       "method"
+      ],
+      "order": "alphabetically"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/member-ordering",
      "fatal": false,
      "message": "Member a should be declared before member b.",
-     "line": 5,
+     "line": 4,
      "column": 3,
-     "endLine": 5,
+     "endLine": 4,
      "endColumn": 27,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  constructor() {}\n\n  public d: string = '';\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": [
+       "signature",
+       "call-signature",
+       "public-static-field",
+       "protected-static-field",
+       "private-static-field",
+       "#private-static-field",
+       "public-decorated-field",
+       "protected-decorated-field",
+       "private-decorated-field",
+       "public-instance-field",
+       "protected-instance-field",
+       "private-instance-field",
+       "#private-instance-field",
+       "public-abstract-field",
+       "protected-abstract-field",
+       "public-field",
+       "protected-field",
+       "private-field",
+       "#private-field",
+       "static-field",
+       "instance-field",
+       "abstract-field",
+       "decorated-field",
+       "field",
+       "static-initialization",
+       "public-constructor",
+       "protected-constructor",
+       "private-constructor",
+       "constructor",
+       "public-static-accessor",
+       "protected-static-accessor",
+       "private-static-accessor",
+       "#private-static-accessor",
+       "public-decorated-accessor",
+       "protected-decorated-accessor",
+       "private-decorated-accessor",
+       "public-instance-accessor",
+       "protected-instance-accessor",
+       "private-instance-accessor",
+       "#private-instance-accessor",
+       "public-abstract-accessor",
+       "protected-abstract-accessor",
+       "public-accessor",
+       "protected-accessor",
+       "private-accessor",
+       "#private-accessor",
+       "static-accessor",
+       "instance-accessor",
+       "abstract-accessor",
+       "decorated-accessor",
+       "accessor",
+       "public-static-get",
+       "protected-static-get",
+       "private-static-get",
+       "#private-static-get",
+       "public-decorated-get",
+       "protected-decorated-get",
+       "private-decorated-get",
+       "public-instance-get",
+       "protected-instance-get",
+       "private-instance-get",
+       "#private-instance-get",
+       "public-abstract-get",
+       "protected-abstract-get",
+       "public-get",
+       "protected-get",
+       "private-get",
+       "#private-get",
+       "static-get",
+       "instance-get",
+       "abstract-get",
+       "decorated-get",
+       "get",
+       "public-static-set",
+       "protected-static-set",
+       "private-static-set",
+       "#private-static-set",
+       "public-decorated-set",
+       "protected-decorated-set",
+       "private-decorated-set",
+       "public-instance-set",
+       "protected-instance-set",
+       "private-instance-set",
+       "#private-instance-set",
+       "public-abstract-set",
+       "protected-abstract-set",
+       "public-set",
+       "protected-set",
+       "private-set",
+       "#private-set",
+       "static-set",
+       "instance-set",
+       "abstract-set",
+       "decorated-set",
+       "set",
+       "public-static-method",
+       "protected-static-method",
+       "private-static-method",
+       "#private-static-method",
+       "public-decorated-method",
+       "protected-decorated-method",
+       "private-decorated-method",
+       "public-instance-method",
+       "protected-instance-method",
+       "private-instance-method",
+       "#private-instance-method",
+       "public-abstract-method",
+       "protected-abstract-method",
+       "public-method",
+       "protected-method",
+       "private-method",
+       "#private-method",
+       "static-method",
+       "instance-method",
+       "abstract-method",
+       "decorated-method",
+       "method"
+      ],
+      "order": "alphabetically"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/member-ordering",
      "fatal": false,
      "message": "Member d should be declared before all public constructor definitions.",
-     "line": 9,
+     "line": 5,
      "column": 3,
-     "endLine": 9,
+     "endLine": 5,
      "endColumn": 25,
      "fix": null,
      "suggestions": []
@@ -13444,7 +16090,7 @@
   },
   {
    "valid": false,
-   "code": "\ninterface Foo {\n  [a: string]: number;\n\n  a: x;\n  b: x;\n  c: x;\n\n  c(): void;\n  b(): void;\n  a(): void;\n\n  (): Baz;\n\n  new (): Bar;\n}\n      ",
+   "code": "\ninterface Foo {\n  [a: string]: number;\n\n  a: x;\n  b: x;\n  c: x;\n\n  c(): void;\n  b(): void;\n}\n      ",
    "options": [
     {
      "default": {
@@ -13593,18 +16239,304 @@
      "endColumn": 13,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Foo {\n  [a: string]: number;\n\n  a: x;\n  b: x;\n  c: x;\n\n  b(): void;\n  a(): void;\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": [
+       "signature",
+       "call-signature",
+       "public-static-field",
+       "protected-static-field",
+       "private-static-field",
+       "#private-static-field",
+       "public-decorated-field",
+       "protected-decorated-field",
+       "private-decorated-field",
+       "public-instance-field",
+       "protected-instance-field",
+       "private-instance-field",
+       "#private-instance-field",
+       "public-abstract-field",
+       "protected-abstract-field",
+       "public-field",
+       "protected-field",
+       "private-field",
+       "#private-field",
+       "static-field",
+       "instance-field",
+       "abstract-field",
+       "decorated-field",
+       "field",
+       "static-initialization",
+       "public-constructor",
+       "protected-constructor",
+       "private-constructor",
+       "constructor",
+       "public-static-accessor",
+       "protected-static-accessor",
+       "private-static-accessor",
+       "#private-static-accessor",
+       "public-decorated-accessor",
+       "protected-decorated-accessor",
+       "private-decorated-accessor",
+       "public-instance-accessor",
+       "protected-instance-accessor",
+       "private-instance-accessor",
+       "#private-instance-accessor",
+       "public-abstract-accessor",
+       "protected-abstract-accessor",
+       "public-accessor",
+       "protected-accessor",
+       "private-accessor",
+       "#private-accessor",
+       "static-accessor",
+       "instance-accessor",
+       "abstract-accessor",
+       "decorated-accessor",
+       "accessor",
+       "public-static-get",
+       "protected-static-get",
+       "private-static-get",
+       "#private-static-get",
+       "public-decorated-get",
+       "protected-decorated-get",
+       "private-decorated-get",
+       "public-instance-get",
+       "protected-instance-get",
+       "private-instance-get",
+       "#private-instance-get",
+       "public-abstract-get",
+       "protected-abstract-get",
+       "public-get",
+       "protected-get",
+       "private-get",
+       "#private-get",
+       "static-get",
+       "instance-get",
+       "abstract-get",
+       "decorated-get",
+       "get",
+       "public-static-set",
+       "protected-static-set",
+       "private-static-set",
+       "#private-static-set",
+       "public-decorated-set",
+       "protected-decorated-set",
+       "private-decorated-set",
+       "public-instance-set",
+       "protected-instance-set",
+       "private-instance-set",
+       "#private-instance-set",
+       "public-abstract-set",
+       "protected-abstract-set",
+       "public-set",
+       "protected-set",
+       "private-set",
+       "#private-set",
+       "static-set",
+       "instance-set",
+       "abstract-set",
+       "decorated-set",
+       "set",
+       "public-static-method",
+       "protected-static-method",
+       "private-static-method",
+       "#private-static-method",
+       "public-decorated-method",
+       "protected-decorated-method",
+       "private-decorated-method",
+       "public-instance-method",
+       "protected-instance-method",
+       "private-instance-method",
+       "#private-instance-method",
+       "public-abstract-method",
+       "protected-abstract-method",
+       "public-method",
+       "protected-method",
+       "private-method",
+       "#private-method",
+       "static-method",
+       "instance-method",
+       "abstract-method",
+       "decorated-method",
+       "method"
+      ],
+      "order": "alphabetically"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/member-ordering",
      "fatal": false,
      "message": "Member a should be declared before member b.",
-     "line": 11,
+     "line": 10,
      "column": 3,
-     "endLine": 11,
+     "endLine": 10,
      "endColumn": 13,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Foo {\n  [a: string]: number;\n\n  a: x;\n  b: x;\n  c: x;\n\n  a(): void;\n  b(): void;\n  c(): void;\n\n  (): Baz;\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": [
+       "signature",
+       "call-signature",
+       "public-static-field",
+       "protected-static-field",
+       "private-static-field",
+       "#private-static-field",
+       "public-decorated-field",
+       "protected-decorated-field",
+       "private-decorated-field",
+       "public-instance-field",
+       "protected-instance-field",
+       "private-instance-field",
+       "#private-instance-field",
+       "public-abstract-field",
+       "protected-abstract-field",
+       "public-field",
+       "protected-field",
+       "private-field",
+       "#private-field",
+       "static-field",
+       "instance-field",
+       "abstract-field",
+       "decorated-field",
+       "field",
+       "static-initialization",
+       "public-constructor",
+       "protected-constructor",
+       "private-constructor",
+       "constructor",
+       "public-static-accessor",
+       "protected-static-accessor",
+       "private-static-accessor",
+       "#private-static-accessor",
+       "public-decorated-accessor",
+       "protected-decorated-accessor",
+       "private-decorated-accessor",
+       "public-instance-accessor",
+       "protected-instance-accessor",
+       "private-instance-accessor",
+       "#private-instance-accessor",
+       "public-abstract-accessor",
+       "protected-abstract-accessor",
+       "public-accessor",
+       "protected-accessor",
+       "private-accessor",
+       "#private-accessor",
+       "static-accessor",
+       "instance-accessor",
+       "abstract-accessor",
+       "decorated-accessor",
+       "accessor",
+       "public-static-get",
+       "protected-static-get",
+       "private-static-get",
+       "#private-static-get",
+       "public-decorated-get",
+       "protected-decorated-get",
+       "private-decorated-get",
+       "public-instance-get",
+       "protected-instance-get",
+       "private-instance-get",
+       "#private-instance-get",
+       "public-abstract-get",
+       "protected-abstract-get",
+       "public-get",
+       "protected-get",
+       "private-get",
+       "#private-get",
+       "static-get",
+       "instance-get",
+       "abstract-get",
+       "decorated-get",
+       "get",
+       "public-static-set",
+       "protected-static-set",
+       "private-static-set",
+       "#private-static-set",
+       "public-decorated-set",
+       "protected-decorated-set",
+       "private-decorated-set",
+       "public-instance-set",
+       "protected-instance-set",
+       "private-instance-set",
+       "#private-instance-set",
+       "public-abstract-set",
+       "protected-abstract-set",
+       "public-set",
+       "protected-set",
+       "private-set",
+       "#private-set",
+       "static-set",
+       "instance-set",
+       "abstract-set",
+       "decorated-set",
+       "set",
+       "public-static-method",
+       "protected-static-method",
+       "private-static-method",
+       "#private-static-method",
+       "public-decorated-method",
+       "protected-decorated-method",
+       "private-decorated-method",
+       "public-instance-method",
+       "protected-instance-method",
+       "private-instance-method",
+       "#private-instance-method",
+       "public-abstract-method",
+       "protected-abstract-method",
+       "public-method",
+       "protected-method",
+       "private-method",
+       "#private-method",
+       "static-method",
+       "instance-method",
+       "abstract-method",
+       "decorated-method",
+       "method"
+      ],
+      "order": "alphabetically"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/member-ordering",
      "fatal": false,
@@ -13615,14 +16547,157 @@
      "endColumn": 11,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Foo {\n  [a: string]: number;\n\n  a: x;\n  b: x;\n  c: x;\n\n  a(): void;\n  b(): void;\n  c(): void;\n\n  new (): Bar;\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": [
+       "signature",
+       "call-signature",
+       "public-static-field",
+       "protected-static-field",
+       "private-static-field",
+       "#private-static-field",
+       "public-decorated-field",
+       "protected-decorated-field",
+       "private-decorated-field",
+       "public-instance-field",
+       "protected-instance-field",
+       "private-instance-field",
+       "#private-instance-field",
+       "public-abstract-field",
+       "protected-abstract-field",
+       "public-field",
+       "protected-field",
+       "private-field",
+       "#private-field",
+       "static-field",
+       "instance-field",
+       "abstract-field",
+       "decorated-field",
+       "field",
+       "static-initialization",
+       "public-constructor",
+       "protected-constructor",
+       "private-constructor",
+       "constructor",
+       "public-static-accessor",
+       "protected-static-accessor",
+       "private-static-accessor",
+       "#private-static-accessor",
+       "public-decorated-accessor",
+       "protected-decorated-accessor",
+       "private-decorated-accessor",
+       "public-instance-accessor",
+       "protected-instance-accessor",
+       "private-instance-accessor",
+       "#private-instance-accessor",
+       "public-abstract-accessor",
+       "protected-abstract-accessor",
+       "public-accessor",
+       "protected-accessor",
+       "private-accessor",
+       "#private-accessor",
+       "static-accessor",
+       "instance-accessor",
+       "abstract-accessor",
+       "decorated-accessor",
+       "accessor",
+       "public-static-get",
+       "protected-static-get",
+       "private-static-get",
+       "#private-static-get",
+       "public-decorated-get",
+       "protected-decorated-get",
+       "private-decorated-get",
+       "public-instance-get",
+       "protected-instance-get",
+       "private-instance-get",
+       "#private-instance-get",
+       "public-abstract-get",
+       "protected-abstract-get",
+       "public-get",
+       "protected-get",
+       "private-get",
+       "#private-get",
+       "static-get",
+       "instance-get",
+       "abstract-get",
+       "decorated-get",
+       "get",
+       "public-static-set",
+       "protected-static-set",
+       "private-static-set",
+       "#private-static-set",
+       "public-decorated-set",
+       "protected-decorated-set",
+       "private-decorated-set",
+       "public-instance-set",
+       "protected-instance-set",
+       "private-instance-set",
+       "#private-instance-set",
+       "public-abstract-set",
+       "protected-abstract-set",
+       "public-set",
+       "protected-set",
+       "private-set",
+       "#private-set",
+       "static-set",
+       "instance-set",
+       "abstract-set",
+       "decorated-set",
+       "set",
+       "public-static-method",
+       "protected-static-method",
+       "private-static-method",
+       "#private-static-method",
+       "public-decorated-method",
+       "protected-decorated-method",
+       "private-decorated-method",
+       "public-instance-method",
+       "protected-instance-method",
+       "private-instance-method",
+       "#private-instance-method",
+       "public-abstract-method",
+       "protected-abstract-method",
+       "public-method",
+       "protected-method",
+       "private-method",
+       "#private-method",
+       "static-method",
+       "instance-method",
+       "abstract-method",
+       "decorated-method",
+       "method"
+      ],
+      "order": "alphabetically"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/member-ordering",
      "fatal": false,
      "message": "Member new should be declared before all method definitions.",
-     "line": 15,
+     "line": 13,
      "column": 3,
-     "endLine": 15,
+     "endLine": 13,
      "endColumn": 15,
      "fix": null,
      "suggestions": []
@@ -13631,7 +16706,7 @@
   },
   {
    "valid": false,
-   "code": "\ntype Foo = {\n  [a: string]: number;\n\n  a: x;\n  b: x;\n  c: x;\n\n  c(): void;\n  b(): void;\n  a(): void;\n\n  (): Baz;\n\n  new (): Bar;\n};\n      ",
+   "code": "\ntype Foo = {\n  [a: string]: number;\n\n  a: x;\n  b: x;\n  c: x;\n\n  c(): void;\n  b(): void;\n};\n      ",
    "options": [
     {
      "default": {
@@ -13780,18 +16855,304 @@
      "endColumn": 13,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype Foo = {\n  [a: string]: number;\n\n  a: x;\n  b: x;\n  c: x;\n\n  b(): void;\n  a(): void;\n};\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": [
+       "signature",
+       "call-signature",
+       "public-static-field",
+       "protected-static-field",
+       "private-static-field",
+       "#private-static-field",
+       "public-decorated-field",
+       "protected-decorated-field",
+       "private-decorated-field",
+       "public-instance-field",
+       "protected-instance-field",
+       "private-instance-field",
+       "#private-instance-field",
+       "public-abstract-field",
+       "protected-abstract-field",
+       "public-field",
+       "protected-field",
+       "private-field",
+       "#private-field",
+       "static-field",
+       "instance-field",
+       "abstract-field",
+       "decorated-field",
+       "field",
+       "static-initialization",
+       "public-constructor",
+       "protected-constructor",
+       "private-constructor",
+       "constructor",
+       "public-static-accessor",
+       "protected-static-accessor",
+       "private-static-accessor",
+       "#private-static-accessor",
+       "public-decorated-accessor",
+       "protected-decorated-accessor",
+       "private-decorated-accessor",
+       "public-instance-accessor",
+       "protected-instance-accessor",
+       "private-instance-accessor",
+       "#private-instance-accessor",
+       "public-abstract-accessor",
+       "protected-abstract-accessor",
+       "public-accessor",
+       "protected-accessor",
+       "private-accessor",
+       "#private-accessor",
+       "static-accessor",
+       "instance-accessor",
+       "abstract-accessor",
+       "decorated-accessor",
+       "accessor",
+       "public-static-get",
+       "protected-static-get",
+       "private-static-get",
+       "#private-static-get",
+       "public-decorated-get",
+       "protected-decorated-get",
+       "private-decorated-get",
+       "public-instance-get",
+       "protected-instance-get",
+       "private-instance-get",
+       "#private-instance-get",
+       "public-abstract-get",
+       "protected-abstract-get",
+       "public-get",
+       "protected-get",
+       "private-get",
+       "#private-get",
+       "static-get",
+       "instance-get",
+       "abstract-get",
+       "decorated-get",
+       "get",
+       "public-static-set",
+       "protected-static-set",
+       "private-static-set",
+       "#private-static-set",
+       "public-decorated-set",
+       "protected-decorated-set",
+       "private-decorated-set",
+       "public-instance-set",
+       "protected-instance-set",
+       "private-instance-set",
+       "#private-instance-set",
+       "public-abstract-set",
+       "protected-abstract-set",
+       "public-set",
+       "protected-set",
+       "private-set",
+       "#private-set",
+       "static-set",
+       "instance-set",
+       "abstract-set",
+       "decorated-set",
+       "set",
+       "public-static-method",
+       "protected-static-method",
+       "private-static-method",
+       "#private-static-method",
+       "public-decorated-method",
+       "protected-decorated-method",
+       "private-decorated-method",
+       "public-instance-method",
+       "protected-instance-method",
+       "private-instance-method",
+       "#private-instance-method",
+       "public-abstract-method",
+       "protected-abstract-method",
+       "public-method",
+       "protected-method",
+       "private-method",
+       "#private-method",
+       "static-method",
+       "instance-method",
+       "abstract-method",
+       "decorated-method",
+       "method"
+      ],
+      "order": "alphabetically"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/member-ordering",
      "fatal": false,
      "message": "Member a should be declared before member b.",
-     "line": 11,
+     "line": 10,
      "column": 3,
-     "endLine": 11,
+     "endLine": 10,
      "endColumn": 13,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype Foo = {\n  [a: string]: number;\n\n  a: x;\n  b: x;\n  c: x;\n\n  a(): void;\n  b(): void;\n  c(): void;\n\n  (): Baz;\n};\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": [
+       "signature",
+       "call-signature",
+       "public-static-field",
+       "protected-static-field",
+       "private-static-field",
+       "#private-static-field",
+       "public-decorated-field",
+       "protected-decorated-field",
+       "private-decorated-field",
+       "public-instance-field",
+       "protected-instance-field",
+       "private-instance-field",
+       "#private-instance-field",
+       "public-abstract-field",
+       "protected-abstract-field",
+       "public-field",
+       "protected-field",
+       "private-field",
+       "#private-field",
+       "static-field",
+       "instance-field",
+       "abstract-field",
+       "decorated-field",
+       "field",
+       "static-initialization",
+       "public-constructor",
+       "protected-constructor",
+       "private-constructor",
+       "constructor",
+       "public-static-accessor",
+       "protected-static-accessor",
+       "private-static-accessor",
+       "#private-static-accessor",
+       "public-decorated-accessor",
+       "protected-decorated-accessor",
+       "private-decorated-accessor",
+       "public-instance-accessor",
+       "protected-instance-accessor",
+       "private-instance-accessor",
+       "#private-instance-accessor",
+       "public-abstract-accessor",
+       "protected-abstract-accessor",
+       "public-accessor",
+       "protected-accessor",
+       "private-accessor",
+       "#private-accessor",
+       "static-accessor",
+       "instance-accessor",
+       "abstract-accessor",
+       "decorated-accessor",
+       "accessor",
+       "public-static-get",
+       "protected-static-get",
+       "private-static-get",
+       "#private-static-get",
+       "public-decorated-get",
+       "protected-decorated-get",
+       "private-decorated-get",
+       "public-instance-get",
+       "protected-instance-get",
+       "private-instance-get",
+       "#private-instance-get",
+       "public-abstract-get",
+       "protected-abstract-get",
+       "public-get",
+       "protected-get",
+       "private-get",
+       "#private-get",
+       "static-get",
+       "instance-get",
+       "abstract-get",
+       "decorated-get",
+       "get",
+       "public-static-set",
+       "protected-static-set",
+       "private-static-set",
+       "#private-static-set",
+       "public-decorated-set",
+       "protected-decorated-set",
+       "private-decorated-set",
+       "public-instance-set",
+       "protected-instance-set",
+       "private-instance-set",
+       "#private-instance-set",
+       "public-abstract-set",
+       "protected-abstract-set",
+       "public-set",
+       "protected-set",
+       "private-set",
+       "#private-set",
+       "static-set",
+       "instance-set",
+       "abstract-set",
+       "decorated-set",
+       "set",
+       "public-static-method",
+       "protected-static-method",
+       "private-static-method",
+       "#private-static-method",
+       "public-decorated-method",
+       "protected-decorated-method",
+       "private-decorated-method",
+       "public-instance-method",
+       "protected-instance-method",
+       "private-instance-method",
+       "#private-instance-method",
+       "public-abstract-method",
+       "protected-abstract-method",
+       "public-method",
+       "protected-method",
+       "private-method",
+       "#private-method",
+       "static-method",
+       "instance-method",
+       "abstract-method",
+       "decorated-method",
+       "method"
+      ],
+      "order": "alphabetically"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/member-ordering",
      "fatal": false,
@@ -13802,14 +17163,157 @@
      "endColumn": 11,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ntype Foo = {\n  [a: string]: number;\n\n  a: x;\n  b: x;\n  c: x;\n\n  a(): void;\n  b(): void;\n  c(): void;\n\n  new (): Bar;\n};\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": [
+       "signature",
+       "call-signature",
+       "public-static-field",
+       "protected-static-field",
+       "private-static-field",
+       "#private-static-field",
+       "public-decorated-field",
+       "protected-decorated-field",
+       "private-decorated-field",
+       "public-instance-field",
+       "protected-instance-field",
+       "private-instance-field",
+       "#private-instance-field",
+       "public-abstract-field",
+       "protected-abstract-field",
+       "public-field",
+       "protected-field",
+       "private-field",
+       "#private-field",
+       "static-field",
+       "instance-field",
+       "abstract-field",
+       "decorated-field",
+       "field",
+       "static-initialization",
+       "public-constructor",
+       "protected-constructor",
+       "private-constructor",
+       "constructor",
+       "public-static-accessor",
+       "protected-static-accessor",
+       "private-static-accessor",
+       "#private-static-accessor",
+       "public-decorated-accessor",
+       "protected-decorated-accessor",
+       "private-decorated-accessor",
+       "public-instance-accessor",
+       "protected-instance-accessor",
+       "private-instance-accessor",
+       "#private-instance-accessor",
+       "public-abstract-accessor",
+       "protected-abstract-accessor",
+       "public-accessor",
+       "protected-accessor",
+       "private-accessor",
+       "#private-accessor",
+       "static-accessor",
+       "instance-accessor",
+       "abstract-accessor",
+       "decorated-accessor",
+       "accessor",
+       "public-static-get",
+       "protected-static-get",
+       "private-static-get",
+       "#private-static-get",
+       "public-decorated-get",
+       "protected-decorated-get",
+       "private-decorated-get",
+       "public-instance-get",
+       "protected-instance-get",
+       "private-instance-get",
+       "#private-instance-get",
+       "public-abstract-get",
+       "protected-abstract-get",
+       "public-get",
+       "protected-get",
+       "private-get",
+       "#private-get",
+       "static-get",
+       "instance-get",
+       "abstract-get",
+       "decorated-get",
+       "get",
+       "public-static-set",
+       "protected-static-set",
+       "private-static-set",
+       "#private-static-set",
+       "public-decorated-set",
+       "protected-decorated-set",
+       "private-decorated-set",
+       "public-instance-set",
+       "protected-instance-set",
+       "private-instance-set",
+       "#private-instance-set",
+       "public-abstract-set",
+       "protected-abstract-set",
+       "public-set",
+       "protected-set",
+       "private-set",
+       "#private-set",
+       "static-set",
+       "instance-set",
+       "abstract-set",
+       "decorated-set",
+       "set",
+       "public-static-method",
+       "protected-static-method",
+       "private-static-method",
+       "#private-static-method",
+       "public-decorated-method",
+       "protected-decorated-method",
+       "private-decorated-method",
+       "public-instance-method",
+       "protected-instance-method",
+       "private-instance-method",
+       "#private-instance-method",
+       "public-abstract-method",
+       "protected-abstract-method",
+       "public-method",
+       "protected-method",
+       "private-method",
+       "#private-method",
+       "static-method",
+       "instance-method",
+       "abstract-method",
+       "decorated-method",
+       "method"
+      ],
+      "order": "alphabetically"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/member-ordering",
      "fatal": false,
      "message": "Member new should be declared before all method definitions.",
-     "line": 15,
+     "line": 13,
      "column": 3,
-     "endLine": 15,
+     "endLine": 13,
      "endColumn": 15,
      "fix": null,
      "suggestions": []
@@ -13818,7 +17322,7 @@
   },
   {
    "valid": false,
-   "code": "\nclass Foo {\n  #c = 3;\n  #b = 2;\n  #a = 1;\n}\n      ",
+   "code": "\nclass Foo {\n  #c = 3;\n  #b = 2;\n}\n      ",
    "options": [
     {
      "default": {
@@ -13967,14 +17471,157 @@
      "endColumn": 10,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  #b = 2;\n  #a = 1;\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": [
+       "signature",
+       "call-signature",
+       "public-static-field",
+       "protected-static-field",
+       "private-static-field",
+       "#private-static-field",
+       "public-decorated-field",
+       "protected-decorated-field",
+       "private-decorated-field",
+       "public-instance-field",
+       "protected-instance-field",
+       "private-instance-field",
+       "#private-instance-field",
+       "public-abstract-field",
+       "protected-abstract-field",
+       "public-field",
+       "protected-field",
+       "private-field",
+       "#private-field",
+       "static-field",
+       "instance-field",
+       "abstract-field",
+       "decorated-field",
+       "field",
+       "static-initialization",
+       "public-constructor",
+       "protected-constructor",
+       "private-constructor",
+       "constructor",
+       "public-static-accessor",
+       "protected-static-accessor",
+       "private-static-accessor",
+       "#private-static-accessor",
+       "public-decorated-accessor",
+       "protected-decorated-accessor",
+       "private-decorated-accessor",
+       "public-instance-accessor",
+       "protected-instance-accessor",
+       "private-instance-accessor",
+       "#private-instance-accessor",
+       "public-abstract-accessor",
+       "protected-abstract-accessor",
+       "public-accessor",
+       "protected-accessor",
+       "private-accessor",
+       "#private-accessor",
+       "static-accessor",
+       "instance-accessor",
+       "abstract-accessor",
+       "decorated-accessor",
+       "accessor",
+       "public-static-get",
+       "protected-static-get",
+       "private-static-get",
+       "#private-static-get",
+       "public-decorated-get",
+       "protected-decorated-get",
+       "private-decorated-get",
+       "public-instance-get",
+       "protected-instance-get",
+       "private-instance-get",
+       "#private-instance-get",
+       "public-abstract-get",
+       "protected-abstract-get",
+       "public-get",
+       "protected-get",
+       "private-get",
+       "#private-get",
+       "static-get",
+       "instance-get",
+       "abstract-get",
+       "decorated-get",
+       "get",
+       "public-static-set",
+       "protected-static-set",
+       "private-static-set",
+       "#private-static-set",
+       "public-decorated-set",
+       "protected-decorated-set",
+       "private-decorated-set",
+       "public-instance-set",
+       "protected-instance-set",
+       "private-instance-set",
+       "#private-instance-set",
+       "public-abstract-set",
+       "protected-abstract-set",
+       "public-set",
+       "protected-set",
+       "private-set",
+       "#private-set",
+       "static-set",
+       "instance-set",
+       "abstract-set",
+       "decorated-set",
+       "set",
+       "public-static-method",
+       "protected-static-method",
+       "private-static-method",
+       "#private-static-method",
+       "public-decorated-method",
+       "protected-decorated-method",
+       "private-decorated-method",
+       "public-instance-method",
+       "protected-instance-method",
+       "private-instance-method",
+       "#private-instance-method",
+       "public-abstract-method",
+       "protected-abstract-method",
+       "public-method",
+       "protected-method",
+       "private-method",
+       "#private-method",
+       "static-method",
+       "instance-method",
+       "abstract-method",
+       "decorated-method",
+       "method"
+      ],
+      "order": "alphabetically"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/member-ordering",
      "fatal": false,
      "message": "Member a should be declared before member b.",
-     "line": 5,
+     "line": 4,
      "column": 3,
-     "endLine": 5,
+     "endLine": 4,
      "endColumn": 10,
      "fix": null,
      "suggestions": []
@@ -13983,7 +17630,7 @@
   },
   {
    "valid": false,
-   "code": "\nclass Foo {\n  @Dec() accessor b;\n  @Dec() accessor a;\n\n  accessor d;\n  accessor c;\n\n  abstract accessor f;\n  abstract accessor e;\n}\n      ",
+   "code": "\nclass Foo {\n  @Dec() accessor b;\n  @Dec() accessor a;\n}\n      ",
    "options": [
     {
      "default": {
@@ -14132,25 +17779,311 @@
      "endColumn": 21,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  accessor d;\n  accessor c;\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": [
+       "signature",
+       "call-signature",
+       "public-static-field",
+       "protected-static-field",
+       "private-static-field",
+       "#private-static-field",
+       "public-decorated-field",
+       "protected-decorated-field",
+       "private-decorated-field",
+       "public-instance-field",
+       "protected-instance-field",
+       "private-instance-field",
+       "#private-instance-field",
+       "public-abstract-field",
+       "protected-abstract-field",
+       "public-field",
+       "protected-field",
+       "private-field",
+       "#private-field",
+       "static-field",
+       "instance-field",
+       "abstract-field",
+       "decorated-field",
+       "field",
+       "static-initialization",
+       "public-constructor",
+       "protected-constructor",
+       "private-constructor",
+       "constructor",
+       "public-static-accessor",
+       "protected-static-accessor",
+       "private-static-accessor",
+       "#private-static-accessor",
+       "public-decorated-accessor",
+       "protected-decorated-accessor",
+       "private-decorated-accessor",
+       "public-instance-accessor",
+       "protected-instance-accessor",
+       "private-instance-accessor",
+       "#private-instance-accessor",
+       "public-abstract-accessor",
+       "protected-abstract-accessor",
+       "public-accessor",
+       "protected-accessor",
+       "private-accessor",
+       "#private-accessor",
+       "static-accessor",
+       "instance-accessor",
+       "abstract-accessor",
+       "decorated-accessor",
+       "accessor",
+       "public-static-get",
+       "protected-static-get",
+       "private-static-get",
+       "#private-static-get",
+       "public-decorated-get",
+       "protected-decorated-get",
+       "private-decorated-get",
+       "public-instance-get",
+       "protected-instance-get",
+       "private-instance-get",
+       "#private-instance-get",
+       "public-abstract-get",
+       "protected-abstract-get",
+       "public-get",
+       "protected-get",
+       "private-get",
+       "#private-get",
+       "static-get",
+       "instance-get",
+       "abstract-get",
+       "decorated-get",
+       "get",
+       "public-static-set",
+       "protected-static-set",
+       "private-static-set",
+       "#private-static-set",
+       "public-decorated-set",
+       "protected-decorated-set",
+       "private-decorated-set",
+       "public-instance-set",
+       "protected-instance-set",
+       "private-instance-set",
+       "#private-instance-set",
+       "public-abstract-set",
+       "protected-abstract-set",
+       "public-set",
+       "protected-set",
+       "private-set",
+       "#private-set",
+       "static-set",
+       "instance-set",
+       "abstract-set",
+       "decorated-set",
+       "set",
+       "public-static-method",
+       "protected-static-method",
+       "private-static-method",
+       "#private-static-method",
+       "public-decorated-method",
+       "protected-decorated-method",
+       "private-decorated-method",
+       "public-instance-method",
+       "protected-instance-method",
+       "private-instance-method",
+       "#private-instance-method",
+       "public-abstract-method",
+       "protected-abstract-method",
+       "public-method",
+       "protected-method",
+       "private-method",
+       "#private-method",
+       "static-method",
+       "instance-method",
+       "abstract-method",
+       "decorated-method",
+       "method"
+      ],
+      "order": "alphabetically"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/member-ordering",
      "fatal": false,
      "message": "Member c should be declared before member d.",
-     "line": 7,
+     "line": 4,
      "column": 3,
-     "endLine": 7,
+     "endLine": 4,
      "endColumn": 14,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  abstract accessor f;\n  abstract accessor e;\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": [
+       "signature",
+       "call-signature",
+       "public-static-field",
+       "protected-static-field",
+       "private-static-field",
+       "#private-static-field",
+       "public-decorated-field",
+       "protected-decorated-field",
+       "private-decorated-field",
+       "public-instance-field",
+       "protected-instance-field",
+       "private-instance-field",
+       "#private-instance-field",
+       "public-abstract-field",
+       "protected-abstract-field",
+       "public-field",
+       "protected-field",
+       "private-field",
+       "#private-field",
+       "static-field",
+       "instance-field",
+       "abstract-field",
+       "decorated-field",
+       "field",
+       "static-initialization",
+       "public-constructor",
+       "protected-constructor",
+       "private-constructor",
+       "constructor",
+       "public-static-accessor",
+       "protected-static-accessor",
+       "private-static-accessor",
+       "#private-static-accessor",
+       "public-decorated-accessor",
+       "protected-decorated-accessor",
+       "private-decorated-accessor",
+       "public-instance-accessor",
+       "protected-instance-accessor",
+       "private-instance-accessor",
+       "#private-instance-accessor",
+       "public-abstract-accessor",
+       "protected-abstract-accessor",
+       "public-accessor",
+       "protected-accessor",
+       "private-accessor",
+       "#private-accessor",
+       "static-accessor",
+       "instance-accessor",
+       "abstract-accessor",
+       "decorated-accessor",
+       "accessor",
+       "public-static-get",
+       "protected-static-get",
+       "private-static-get",
+       "#private-static-get",
+       "public-decorated-get",
+       "protected-decorated-get",
+       "private-decorated-get",
+       "public-instance-get",
+       "protected-instance-get",
+       "private-instance-get",
+       "#private-instance-get",
+       "public-abstract-get",
+       "protected-abstract-get",
+       "public-get",
+       "protected-get",
+       "private-get",
+       "#private-get",
+       "static-get",
+       "instance-get",
+       "abstract-get",
+       "decorated-get",
+       "get",
+       "public-static-set",
+       "protected-static-set",
+       "private-static-set",
+       "#private-static-set",
+       "public-decorated-set",
+       "protected-decorated-set",
+       "private-decorated-set",
+       "public-instance-set",
+       "protected-instance-set",
+       "private-instance-set",
+       "#private-instance-set",
+       "public-abstract-set",
+       "protected-abstract-set",
+       "public-set",
+       "protected-set",
+       "private-set",
+       "#private-set",
+       "static-set",
+       "instance-set",
+       "abstract-set",
+       "decorated-set",
+       "set",
+       "public-static-method",
+       "protected-static-method",
+       "private-static-method",
+       "#private-static-method",
+       "public-decorated-method",
+       "protected-decorated-method",
+       "private-decorated-method",
+       "public-instance-method",
+       "protected-instance-method",
+       "private-instance-method",
+       "#private-instance-method",
+       "public-abstract-method",
+       "protected-abstract-method",
+       "public-method",
+       "protected-method",
+       "private-method",
+       "#private-method",
+       "static-method",
+       "instance-method",
+       "abstract-method",
+       "decorated-method",
+       "method"
+      ],
+      "order": "alphabetically"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/member-ordering",
      "fatal": false,
      "message": "Member e should be declared before member f.",
-     "line": 10,
+     "line": 4,
      "column": 3,
-     "endLine": 10,
+     "endLine": 4,
      "endColumn": 23,
      "fix": null,
      "suggestions": []
@@ -14159,7 +18092,7 @@
   },
   {
    "valid": false,
-   "code": "\nclass Foo {\n  accessor a;\n  abstract accessor b;\n  accessor c;\n  @Dec() accessor d;\n}\n      ",
+   "code": "\nclass Foo {\n  accessor a;\n  abstract accessor b;\n  accessor c;\n}\n      ",
    "options": [
     {
      "default": {
@@ -14194,15 +18127,332 @@
      "endColumn": 14,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  accessor a;\n  abstract accessor b;\n  @Dec() accessor d;\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": [
+       "decorated-accessor",
+       "accessor",
+       "abstract-accessor"
+      ],
+      "order": "alphabetically"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/member-ordering",
      "fatal": false,
      "message": "Member d should be declared before all accessor definitions.",
-     "line": 6,
+     "line": 5,
+     "column": 3,
+     "endLine": 5,
+     "endColumn": 21,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  b: number = 42;\n  a: () => number = () => this.b;\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": "never",
+      "order": "alphabetically"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/member-ordering",
+     "fatal": false,
+     "message": "Member a should be declared before member b.",
+     "line": 4,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 34,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  b: number = 42;\n  a: () => number = function () {\n    return this.b;\n  };\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": "never",
+      "order": "alphabetically"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/member-ordering",
+     "fatal": false,
+     "message": "Member a should be declared before member b.",
+     "line": 4,
      "column": 3,
      "endLine": 6,
-     "endColumn": 21,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  b: number = 42;\n  a = class {\n    value = this.b;\n  };\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": "never",
+      "order": "alphabetically"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/member-ordering",
+     "fatal": false,
+     "message": "Member a should be declared before member b.",
+     "line": 4,
+     "column": 3,
+     "endLine": 6,
+     "endColumn": 5,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  a: number = 1;\n  c: number = 2;\n  b: number = this.a;\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": "never",
+      "order": "alphabetically"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/member-ordering",
+     "fatal": false,
+     "message": "Member b should be declared before member c.",
+     "line": 5,
+     "column": 3,
+     "endLine": 5,
+     "endColumn": 22,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  c: number = 1;\n  a: number = this.c;\n  b: number = 2;\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": "never",
+      "order": "alphabetically"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/member-ordering",
+     "fatal": false,
+     "message": "Member b should be declared before member c.",
+     "line": 5,
+     "column": 3,
+     "endLine": 5,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const key: string;\nclass Foo {\n  b: number = 42;\n  a: number = this[key];\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": "never",
+      "order": "alphabetically"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/member-ordering",
+     "fatal": false,
+     "message": "Member a should be declared before member b.",
+     "line": 5,
+     "column": 3,
+     "endLine": 5,
+     "endColumn": 25,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare const other: { b: number };\nclass Foo {\n  b: number = 42;\n  a: number = other.b;\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": "never",
+      "order": "alphabetically"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/member-ordering",
+     "fatal": false,
+     "message": "Member a should be declared before member b.",
+     "line": 5,
+     "column": 3,
+     "endLine": 5,
+     "endColumn": 23,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  b: number;\n  a: number = this.b;\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": "never",
+      "order": "alphabetically"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/member-ordering",
+     "fatal": false,
+     "message": "Member a should be declared before member b.",
+     "line": 4,
+     "column": 3,
+     "endLine": 4,
+     "endColumn": 22,
      "fix": null,
      "suggestions": []
     }
@@ -14296,7 +18546,7 @@
   },
   {
    "valid": false,
-   "code": "\ninterface Example {\n  new (): unknown;\n\n  a1(): void;\n  a10(): void;\n  a5(): void;\n  B5(): void;\n  B10(): void;\n  B1(): void;\n\n  a5: number;\n  a10: number;\n  B1: number;\n  a1: number;\n  B5: number;\n  B10: number;\n}\n      ",
+   "code": "\ninterface Example {\n  new (): unknown;\n\n  a1(): void;\n  a10(): void;\n  a5(): void;\n  B1(): void;\n  B5(): void;\n  B10(): void;\n\n  a1: number;\n  a5: number;\n  a10: number;\n  B1: number;\n  B5: number;\n  B10: number;\n}\n      ",
    "options": [
     {
      "default": {
@@ -14331,7 +18581,36 @@
      "endColumn": 14,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Example {\n  new (): unknown;\n\n  a1(): void;\n  a5(): void;\n  a10(): void;\n  B5(): void;\n  B10(): void;\n  B1(): void;\n\n  a1: number;\n  a5: number;\n  a10: number;\n  B1: number;\n  B5: number;\n  B10: number;\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": [
+       "constructor",
+       "method",
+       "field"
+      ],
+      "order": "natural-case-insensitive"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/member-ordering",
      "fatal": false,
@@ -14342,7 +18621,36 @@
      "endColumn": 14,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Example {\n  new (): unknown;\n\n  a1(): void;\n  a5(): void;\n  a10(): void;\n  B1(): void;\n  B5(): void;\n  B10(): void;\n\n  a5: number;\n  a10: number;\n  B1: number;\n  a1: number;\n  B5: number;\n  B10: number;\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": [
+       "constructor",
+       "method",
+       "field"
+      ],
+      "order": "natural-case-insensitive"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/member-ordering",
      "fatal": false,
@@ -14444,7 +18752,7 @@
   },
   {
    "valid": false,
-   "code": "\ninterface Example {\n  new (): unknown;\n\n  a1(): void;\n  a10(): void;\n  a5(): void;\n  B5(): void;\n  B10(): void;\n  B1(): void;\n\n  a5: number;\n  a10: number;\n  B1: number;\n  a1: number;\n  B5: number;\n  B10: number;\n}\n      ",
+   "code": "\ninterface Example {\n  new (): unknown;\n\n  a1(): void;\n  a10(): void;\n  a5(): void;\n  b1(): void;\n  b5(): void;\n  b10(): void;\n\n  a1: number;\n  a5: number;\n  a10: number;\n  b1: number;\n  b5: number;\n  b10: number;\n}\n      ",
    "options": [
     {
      "default": {
@@ -14479,18 +18787,76 @@
      "endColumn": 14,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Example {\n  new (): unknown;\n\n  a1(): void;\n  a5(): void;\n  a10(): void;\n  B5(): void;\n  B10(): void;\n  B100(): void;\n\n  a1: number;\n  a5: number;\n  a10: number;\n  b1: number;\n  b5: number;\n  b10: number;\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": [
+       "constructor",
+       "method",
+       "field"
+      ],
+      "order": "natural"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/member-ordering",
      "fatal": false,
-     "message": "Member B5 should be declared before member a5.",
+     "message": "Member B5 should be declared before member a10.",
      "line": 8,
      "column": 3,
      "endLine": 8,
      "endColumn": 14,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Example {\n  new (): unknown;\n\n  A1(): void;\n  A5(): void;\n  A10(): void;\n  B5(): void;\n  B10(): void;\n  B1(): void;\n\n  a1: number;\n  a5: number;\n  a10: number;\n  b1: number;\n  b5: number;\n  b10: number;\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": [
+       "constructor",
+       "method",
+       "field"
+      ],
+      "order": "natural"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/member-ordering",
      "fatal": false,
@@ -14501,18 +18867,76 @@
      "endColumn": 14,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Example {\n  new (): unknown;\n\n  A1(): void;\n  A5(): void;\n  A10(): void;\n  B1(): void;\n  B5(): void;\n  B10(): void;\n\n  a1: number;\n  a5: number;\n  a10: number;\n  B1: number;\n  B5: number;\n  B10: number;\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": [
+       "constructor",
+       "method",
+       "field"
+      ],
+      "order": "natural"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/member-ordering",
      "fatal": false,
      "message": "Member B1 should be declared before member a10.",
-     "line": 14,
+     "line": 15,
      "column": 3,
-     "endLine": 14,
+     "endLine": 15,
      "endColumn": 14,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Example {\n  new (): unknown;\n\n  A1(): void;\n  A5(): void;\n  A10(): void;\n  B1(): void;\n  B5(): void;\n  B10(): void;\n\n  A5: number;\n  A10: number;\n  B1: number;\n  a1: number;\n  B5: number;\n  B10: number;\n}\n      ",
+   "options": [
+    {
+     "default": {
+      "memberTypes": [
+       "constructor",
+       "method",
+       "field"
+      ],
+      "order": "natural"
+     }
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/member-ordering",
      "fatal": false,

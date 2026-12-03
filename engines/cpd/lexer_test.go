@@ -113,8 +113,11 @@ var lexerTestsNotRun = map[string]bool{
 // upstream bug that the port does not reproduce; they run with quirks.
 // MetaTag.html: PMD's region of the void element <meta> reaches into the
 // nodes that follow it (upstream bug 31 of the pmd engine's PORT_NOTES.md).
+// UnescapedTagInScript.html: PMD reads the content of a script as markup
+// (upstream bug 30).
 var lexerTestsWithQuirks = map[string]bool{
-	"html/MetaTag.html": true,
+	"html/MetaTag.html":              true,
+	"html/UnescapedTagInScript.html": true,
 }
 
 func TestLexers_produce_the_token_tables_of_PMDs_lexer_tests(t *testing.T) {

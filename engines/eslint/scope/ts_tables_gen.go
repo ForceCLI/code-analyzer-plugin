@@ -2,7 +2,7 @@
 
 package scope
 
-// tsChildVisitorKeys holds the keys of @typescript-eslint/visitor-keys 8.68.0.
+// tsChildVisitorKeys holds the keys of @typescript-eslint/visitor-keys 8.74.0.
 var tsChildVisitorKeys = map[string][]string{
 	"AccessorProperty":                {"decorators", "key", "typeAnnotation", "value"},
 	"ArrayExpression":                 {"elements"},
@@ -176,7 +176,7 @@ var tsChildVisitorKeys = map[string][]string{
 	"YieldExpression":                 {"argument"},
 }
 
-// tsLibs holds the lib definitions of @typescript-eslint/scope-manager 8.68.0
+// tsLibs holds the lib definitions of @typescript-eslint/scope-manager 8.74.0
 // (dist/lib): the libs each one includes and the globals it declares.
 var tsLibs = map[string]tsLibDefinition{
 	"es5": {

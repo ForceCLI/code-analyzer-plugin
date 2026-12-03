@@ -565,6 +565,69 @@
    "messages": []
   },
   {
+   "valid": true,
+   "code": "\nclass Test {\n  get a(): number {\n    return 1;\n  }\n  get b(): number {\n    return 2;\n  }\n  set a(val: number) {}\n}\n      ",
+   "options": [
+    {
+     "ignoreAccessors": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ninterface Test {\n  get a(): number;\n  get b(): number;\n  set a(val: number);\n}\n      ",
+   "options": [
+    {
+     "ignoreAccessors": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ntype Test = {\n  get a(): number;\n  get b(): number;\n  set a(val: number);\n};\n      ",
+   "options": [
+    {
+     "ignoreAccessors": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": []
+  },
+  {
    "valid": false,
    "code": "\nfunction wrap() {\n  function foo(s: string);\n  function foo(n: number);\n  type bar = number;\n  function foo(sn: string | number) {}\n}\n      ",
    "options": [],
@@ -1567,6 +1630,68 @@
      "column": 3,
      "endLine": 6,
      "endColumn": 35,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Test {\n  get a(): number {\n    return 1;\n  }\n  get b(): number {\n    return 2;\n  }\n  set a(val: number) {}\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/adjacent-overload-signatures",
+     "fatal": false,
+     "message": "All a signatures should be adjacent.",
+     "line": 9,
+     "column": 3,
+     "endLine": 9,
+     "endColumn": 24,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Test {\n  foo(s: string): void;\n  get bar(): number {\n    return 1;\n  }\n  foo(n: number): void;\n  foo(sn: string | number): void {}\n}\n      ",
+   "options": [
+    {
+     "ignoreAccessors": true
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/adjacent-overload-signatures",
+     "fatal": false,
+     "message": "All foo signatures should be adjacent.",
+     "line": 7,
+     "column": 3,
+     "endLine": 7,
+     "endColumn": 24,
      "fix": null,
      "suggestions": []
     }

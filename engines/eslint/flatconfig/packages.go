@@ -11,7 +11,7 @@ import (
 
 const eslintJSPackage = "@eslint/js"
 
-// Versions of the packages that Code Analyzer 5.16.0's eslint engine
+// Versions of the packages that Code Analyzer 5.17.0's eslint engine
 // bundles, which the port implements.
 const (
 	eslintVersion        = "9.39.5"
@@ -26,7 +26,7 @@ var bundledPlugins = map[string]struct{ version, namespace string }{
 	"@lwc/eslint-plugin-lwc-platform":     {"6.3.0", "@lwc/lwc-platform"},
 	"@salesforce/eslint-plugin-lightning": {"2.0.0", "@salesforce/lightning"},
 	"@salesforce-ux/eslint-plugin-slds":   {"1.2.1", "@salesforce-ux/slds"},
-	"@typescript-eslint/eslint-plugin":    {"8.68.0", "@typescript-eslint"},
+	"@typescript-eslint/eslint-plugin":    {"8.74.0", "@typescript-eslint"},
 	"eslint-plugin-import":                {"2.32.0", "import"},
 	"eslint-plugin-jest":                  {"29.16.0", "jest"},
 	"eslint-plugin-jsx-a11y":              {"6.10.2", "jsx-a11y"},

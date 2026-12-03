@@ -2,9 +2,12 @@ package cmd
 
 // Tests transcribed from test/commands/code-analyzer/ast-dump.test.ts and
 // test/lib/actions/AstDumpAction.test.ts of the code-analyzer sf plugin
-// 5.16.0, golden tests against captures of the real sf 2.138.6 with
-// code-analyzer 5.16.0 (testdata/astdump), and tests of what the port does
-// differently: Apex parse errors.
+// 5.16.0 (unchanged in 5.17.0), golden tests against captures of the real
+// sf 2.138.6 with code-analyzer 5.16.0 (testdata/astdump), and tests of
+// what the port does differently: Apex parse errors.  The dumps of Apex
+// files in the captures were made again with code-analyzer 5.17.0, whose
+// PMD 7.29.0 adds the MultilineString and ReferenceExpression Name
+// attributes; flags-dir.out is the dump of json.out, which it equals.
 //
 // Differences in the transcription:
 //   - AstDumpAction.test.ts mocks PmdEngine.generateAst with an XML string

@@ -6,7 +6,6 @@ import (
 	"strings"
 
 	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/linter"
-	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/rules/tseslint/tsutil"
 	tu "github.com/ForceCLI/code-analyzer-plugin/engines/eslint/rules/tseslint/typeutil"
 	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/scope"
 	"github.com/microsoft/typescript-go/pkg/tsapi"
@@ -105,29 +104,32 @@ func replaceTypeParameterWithConstraint(f *linter.RuleFixer, sc *linter.SourceCo
 			constraintText = sc.GetText(constraint)
 		}
 	}
-	isComplexType := false
+	// A constraint whose operators bind more weakly than the type around
+	// the reference is parenthesized: T[] with T extends () => number gives
+	// (() => number)[].
+	isWeakPrecedenceConstraint := false
 	switch constraint.(type) {
-	case *ast.TSUnionType, *ast.TSIntersectionType, *ast.TSConditionalType:
-		isComplexType = true
+	case *ast.TSUnionType, *ast.TSIntersectionType, *ast.TSConditionalType, *ast.TSTypeOperator, *ast.TSFunctionType, *ast.TSConstructorType:
+		isWeakPrecedenceConstraint = true
 	}
 	for _, reference := range variable.References {
 		if !reference.IsTypeReference {
 			continue
 		}
 		referenceNode := reference.Identifier
-		hasMatchingAncestorType := false
-		switch referenceNode.GetParent().GetParent().(type) {
-		case *ast.TSArrayType, *ast.TSIndexedAccessType, *ast.TSIntersectionType, *ast.TSUnionType:
-			hasMatchingAncestorType = true
+		grandparent := referenceNode.GetParent().GetParent()
+		if grandparent == nil {
+			panic(linter.TypeError("Expected node to have a parent."))
 		}
-		if isComplexType && hasMatchingAncestorType {
-			fixes = append(fixes, tsutil.GetWrappingFixer(sc, tsutil.WrappingFixer{
-				Node:       referenceNode,
-				InnerNodes: []ast.Node{constraint},
-				Wrap:       func(codes ...string) string { return codes[0] },
-			})(f)...)
+		isWeakPrecedenceTypeParent := false
+		switch grandparent.(type) {
+		case *ast.TSArrayType, *ast.TSIndexedAccessType, *ast.TSIntersectionType, *ast.TSUnionType, *ast.TSConditionalType, *ast.TSTypeOperator, *ast.TSOptionalType:
+			isWeakPrecedenceTypeParent = true
+		}
+		if isWeakPrecedenceConstraint && isWeakPrecedenceTypeParent {
+			fixes = append(fixes, f.ReplaceText(referenceNode.GetParent(), "("+constraintText+")"))
 		} else {
-			fixes = append(fixes, f.ReplaceText(referenceNode, constraintText))
+			fixes = append(fixes, f.ReplaceText(referenceNode.GetParent(), constraintText))
 		}
 	}
 	typeParamsNode, _ := presentPropNode(node, "typeParameters").(*ast.TSTypeParameterDeclaration)
@@ -362,11 +364,28 @@ func collectTypeParameterUsageCounts(checker *tsapi.Checker, node *tsapi.Node, f
 				mapped := t.AsMappedType()
 				visitType(mapped.TypeParameterField(), false, false)
 				if len(properties) == 0 {
+					// An instantiated mapped type sets its template type
+					// when it is first needed; building a type node for it,
+					// as upstream's typeToTypeNode does, sets it.
+					if mapped.TemplateTypeField() == nil {
+						checker.TypeToString(t)
+					}
 					if template := mapped.TemplateTypeField(); template != nil {
 						visitType(template, false, false)
 					} else {
 						visitType(mapped.ConstraintTypeField(), false, false)
 					}
+					// Once the template type is set, the instantiated
+					// constraint is found only here; the type parameter's
+					// declaration has the constraint before instantiation.
+					if mapped.TemplateTypeField() != nil && mapped.ConstraintTypeField() != nil && mapped.ConstraintTypeField() != declaredConstraintType(checker, mapped.TypeParameterField()) {
+						visitType(mapped.ConstraintTypeField(), false, false)
+					}
+				}
+				// Getting the awaited type sets the name type of an
+				// instantiated mapped type ({ [K in 'a' as T]: 0 }).
+				if mapped.NameTypeField() == nil {
+					checker.GetAwaitedType(t)
 				}
 				if nameType := mapped.NameTypeField(); nameType != nil {
 					visitType(nameType, false, false)
@@ -396,4 +415,21 @@ func collectTypeParameterUsageCounts(checker *tsapi.Checker, node *tsapi.Node, f
 	if !functionLikeType {
 		visitType(nodeType, false, false)
 	}
+}
+
+// declaredConstraintType is the type of the constraint in the declaration
+// of a type parameter, or nil.
+func declaredConstraintType(checker *tsapi.Checker, typeParameter *tsapi.Type) *tsapi.Type {
+	if typeParameter == nil || typeParameter.Symbol() == nil {
+		return nil
+	}
+	for _, declaration := range typeParameter.Symbol().Declarations {
+		if declaration.Kind == tsapi.KindTypeParameter {
+			if constraint := declaration.AsTypeParameterDeclaration().Constraint; constraint != nil {
+				return checker.GetTypeAtLocation(constraint)
+			}
+			return nil
+		}
+	}
+	return nil
 }

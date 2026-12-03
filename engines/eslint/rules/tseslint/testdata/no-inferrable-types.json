@@ -770,7 +770,7 @@
   },
   {
    "valid": true,
-   "code": "\nclass Foo {\n  accessor a = 5;\n}\n    ",
+   "code": "\nclass Foo {\n  accessor a = 5;\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -2438,7 +2438,7 @@
   },
   {
    "valid": false,
-   "code": "\nclass Foo {\n  a: number = 5;\n  b: boolean = true;\n  c: string = 'foo';\n}\n      ",
+   "code": "\nclass Foo {\n  a: number = 5;\n}\n      ",
    "options": [
     {
      "ignoreParameters": false,
@@ -2473,36 +2473,82 @@
       "text": ""
      },
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  b: boolean = true;\n}\n      ",
+   "options": [
+    {
+     "ignoreParameters": false,
+     "ignoreProperties": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-inferrable-types",
      "fatal": false,
      "message": "Type boolean trivially inferred from a boolean literal, remove type annotation.",
-     "line": 4,
+     "line": 3,
      "column": 3,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 21,
      "fix": {
       "range": [
-       33,
-       42
+       16,
+       25
       ],
       "text": ""
      },
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  c: string = 'foo';\n}\n      ",
+   "options": [
+    {
+     "ignoreParameters": false,
+     "ignoreProperties": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-inferrable-types",
      "fatal": false,
      "message": "Type string trivially inferred from a string literal, remove type annotation.",
-     "line": 5,
+     "line": 3,
      "column": 3,
-     "endLine": 5,
+     "endLine": 3,
      "endColumn": 21,
      "fix": {
       "range": [
-       54,
-       62
+       16,
+       24
       ],
       "text": ""
      },

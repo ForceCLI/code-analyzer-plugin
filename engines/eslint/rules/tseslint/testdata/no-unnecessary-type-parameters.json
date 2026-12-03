@@ -1666,6 +1666,96 @@
   },
   {
    "valid": true,
+   "code": "\ndeclare function fill<T, Value>(\n  shape: T,\n  value: Value,\n): { [K in keyof T]: Value };\ndeclare function unfill<U>(mapped: { [K in keyof U]: number }): U;\n\nfunction filled<T>(shape: T, warmed = !unfill(fill(shape, 1))) {\n  return fill(shape, 1);\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare function fill<T, Value>(\n  shape: T,\n  value: Value,\n): { [K in keyof T]: Value };\ndeclare function unfill<U>(mapped: { [K in keyof U]: number }): U;\n\nfunction filled<T>(shape: T) {\n  return [!unfill(fill(shape, 1)), fill(shape, 1)] as const;\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare function remap<T extends string>(t: T): { [K in 'a' as T]: 0 };\n\nfunction f<P extends string>(p: P) {\n  return remap(p);\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare function remap<T extends string, V>(t: T, v: V): { [K in 'a' as T]: V };\n\nfunction f<P extends string, N>(p: P, n: N) {\n  return remap(p, n);\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
+   "code": "\ndeclare function prefixKeys<O, T extends string>(\n  obj: O,\n  prefix: T,\n): { [K in keyof O & string as `${T}${K}`]: O[K] };\n\nfunction f<P extends string, N>(p: P, n: N) {\n  return prefixKeys({ a: n }, p);\n}\n    ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": []
+  },
+  {
+   "valid": true,
    "code": "\ntype Identity<T> = T;\n\ntype Mapped<T, Value> = Identity<{ [P in keyof T]: Value }>;\n\ndeclare function sillyFoo<Data, Value>(\n  c: Value,\n): (data: Data) => Mapped<Data, Value>;\n    ",
    "options": [],
    "parser": "typescript",
@@ -2642,7 +2732,7 @@
   },
   {
    "valid": false,
-   "code": "\nfunction both<\n  Args extends unknown[],\n  CB1 extends (...args: Args) => void,\n  CB2 extends (...args: Args) => void,\n>(fn1: CB1, fn2: CB2): (...args: Args) => void {\n  return function (...args: Args) {\n    fn1(...args);\n    fn2(...args);\n  };\n}\n      ",
+   "code": "\nfunction both<Args extends unknown[], CB1 extends (...args: Args) => void>(\n  fn1: CB1,\n  fn2: (...args: Args) => void,\n): (...args: Args) => void {\n  return function (...args: Args) {\n    fn1(...args);\n    fn2(...args);\n  };\n}\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -2661,42 +2751,61 @@
      "ruleId": "@typescript-eslint/no-unnecessary-type-parameters",
      "fatal": false,
      "message": "Type parameter CB1 is used only once in the function signature.",
-     "line": 4,
-     "column": 3,
-     "endLine": 4,
-     "endColumn": 38,
+     "line": 2,
+     "column": 39,
+     "endLine": 2,
+     "endColumn": 74,
      "fix": null,
      "suggestions": [
       {
        "desc": "Replace all usages of type parameter with its constraint.",
        "fix": {
         "range": [
-         40,
-         130
+         37,
+         87
         ],
-        "text": ",\n  CB2 extends (...args: Args) => void,\n>(fn1: (...args: Args) => void"
+        "text": ">(\n  fn1: (...args: Args) => void"
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction both<Args extends unknown[], CB2 extends (...args: Args) => void>(\n  fn1: (...args: Args) => void,\n  fn2: CB2,\n): (...args: Args) => void {\n  return function (...args: Args) {\n    fn1(...args);\n    fn2(...args);\n  };\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-unnecessary-type-parameters",
      "fatal": false,
      "message": "Type parameter CB2 is used only once in the function signature.",
-     "line": 5,
-     "column": 3,
-     "endLine": 5,
-     "endColumn": 38,
+     "line": 2,
+     "column": 39,
+     "endLine": 2,
+     "endColumn": 74,
      "fix": null,
      "suggestions": [
       {
        "desc": "Replace all usages of type parameter with its constraint.",
        "fix": {
         "range": [
-         79,
-         140
+         37,
+         119
         ],
-        "text": ",\n>(fn1: CB1, fn2: (...args: Args) => void"
+        "text": ">(\n  fn1: (...args: Args) => void,\n  fn2: (...args: Args) => void"
        }
       }
      ]
@@ -4064,6 +4173,47 @@
   },
   {
    "valid": false,
+   "code": "\ndeclare function remap<T extends string, V>(t: T, v: V): { [K in 'a' as T]: V };\n\nfunction f<P extends string, N>(p: P) {\n  return remap<P, N>(p, null!);\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-parameters",
+     "fatal": false,
+     "message": "Type parameter N is used only once in the function signature.",
+     "line": 4,
+     "column": 30,
+     "endLine": 4,
+     "endColumn": 31,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Replace all usages of type parameter with its constraint.",
+       "fix": {
+        "range": [
+         110,
+         142
+        ],
+        "text": ">(p: P) {\n  return remap<P, unknown"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
    "code": "type Fn = <T>(value: unknown) => value is T;",
    "options": [],
    "parser": "typescript",
@@ -4693,6 +4843,416 @@
          125
         ],
         "text": "(): (A extends B ? C : D)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare function foo<T extends () => number>(arg: T[]): void;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-parameters",
+     "fatal": false,
+     "message": "Type parameter T is used only once in the function signature.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 44,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Replace all usages of type parameter with its constraint.",
+       "fix": {
+        "range": [
+         20,
+         51
+        ],
+        "text": "(arg: (() => number)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface Foo {\n  a: string;\n  b: number;\n}\ndeclare function foo<T extends keyof Foo>(arg: T[]): void;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-parameters",
+     "fatal": false,
+     "message": "Type parameter T is used only once in the function signature.",
+     "line": 6,
+     "column": 22,
+     "endLine": 6,
+     "endColumn": 41,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Replace all usages of type parameter with its constraint.",
+       "fix": {
+        "range": [
+         65,
+         93
+        ],
+        "text": "(arg: (keyof Foo)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare function foo<T extends () => void>(arg: T | string): void;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-parameters",
+     "fatal": false,
+     "message": "Type parameter T is used only once in the function signature.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Replace all usages of type parameter with its constraint.",
+       "fix": {
+        "range": [
+         20,
+         49
+        ],
+        "text": "(arg: (() => void)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare function foo<T extends string | number>(arg: [T?]): void;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-parameters",
+     "fatal": false,
+     "message": "Type parameter T is used only once in the function signature.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 47,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Replace all usages of type parameter with its constraint.",
+       "fix": {
+        "range": [
+         20,
+         55
+        ],
+        "text": "(arg: [(string | number)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare function foo<T extends () => void>(arg: [T?]): void;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-parameters",
+     "fatal": false,
+     "message": "Type parameter T is used only once in the function signature.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 42,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Replace all usages of type parameter with its constraint.",
+       "fix": {
+        "range": [
+         20,
+         50
+        ],
+        "text": "(arg: [(() => void)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare function foo<T extends string>(arg: [T?]): void;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-parameters",
+     "fatal": false,
+     "message": "Type parameter T is used only once in the function signature.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 38,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Replace all usages of type parameter with its constraint.",
+       "fix": {
+        "range": [
+         20,
+         46
+        ],
+        "text": "(arg: [string"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ninterface A {\n  x: string;\n  shared: string;\n}\ninterface B {\n  y: string;\n  shared: string;\n}\ndeclare function foo<T extends A | B>(k: keyof T): void;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-parameters",
+     "fatal": false,
+     "message": "Type parameter T is used only once in the function signature.",
+     "line": 10,
+     "column": 22,
+     "endLine": 10,
+     "endColumn": 37,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Replace all usages of type parameter with its constraint.",
+       "fix": {
+        "range": [
+         115,
+         143
+        ],
+        "text": "(k: keyof (A | B)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {}\ndeclare function bar<T extends new () => Foo>(arg: T[]): void;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-parameters",
+     "fatal": false,
+     "message": "Type parameter T is used only once in the function signature.",
+     "line": 3,
+     "column": 22,
+     "endLine": 3,
+     "endColumn": 45,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Replace all usages of type parameter with its constraint.",
+       "fix": {
+        "range": [
+         34,
+         66
+        ],
+        "text": "(arg: (new () => Foo)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\ndeclare function foo<T extends () => Promise<string>>(\n  arg: T extends () => Promise<infer R> ? R : never,\n): void;\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-parameters",
+     "fatal": false,
+     "message": "Type parameter T is used only once in the function signature.",
+     "line": 2,
+     "column": 22,
+     "endLine": 2,
+     "endColumn": 53,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Replace all usages of type parameter with its constraint.",
+       "fix": {
+        "range": [
+         21,
+         64
+        ],
+        "text": "(\n  arg: (() => Promise<string>)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "declare function foo<T extends readonly string[]>(x: T[]): void;",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "projectService": true
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-unnecessary-type-parameters",
+     "fatal": false,
+     "message": "Type parameter T is used only once in the function signature.",
+     "line": 1,
+     "column": 22,
+     "endLine": 1,
+     "endColumn": 49,
+     "fix": null,
+     "suggestions": [
+      {
+       "desc": "Replace all usages of type parameter with its constraint.",
+       "fix": {
+        "range": [
+         20,
+         54
+        ],
+        "text": "(x: (readonly string[])"
        }
       }
      ]

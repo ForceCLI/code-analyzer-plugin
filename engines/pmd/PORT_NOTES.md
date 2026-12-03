@@ -2,12 +2,12 @@
 
 ## Apex syntax tree (`engines/pmd/apex`)
 
-The package builds the tree PMD 7.26.0 builds for Apex: the same node kinds,
+The package builds the tree PMD 7.29.0 builds for Apex: the same node kinds,
 XPath attributes and coordinates. It is the base for porting PMD's Apex rules.
 
 ### Checklist
 
-- [x] Port Summit AST 2.4.0 node classes (`apex/summit/ast.go`)
+- [x] Port Summit AST 3.1.0 node classes (`apex/summit/ast.go`)
 - [x] Port Summit's `Translate.kt` to apexfmt's parse tree (`apex/summit/translate.go`)
 - [x] Port `ApexTreeBuilder.kt` (`apex/treebuilder.go`)
 - [x] Port the XPath attributes of the `AST*.java` classes (`apex/attributes.go`)
@@ -46,13 +46,17 @@ apex.Select(root, q, fileName)                      // nodes selected, in docume
 PMD parses Apex in three steps, and the Go code keeps them apart so that a
 difference can be traced to one step:
 
-1. apex-parser 5.0.0 (ANTLR, Java) parses the source. Here apexfmt's ANTLR
+1. apex-parser 5.3.0 (ANTLR, Java) parses the source. Here apexfmt's ANTLR
    Go parser (`github.com/octoberswimmer/apexfmt/parser`) does, with the
    same two-stage SLL/LL prediction apexfmt uses (`summit/parse.go`). The
-   port needs the apexfmt grammar after v0.70.0 (signed long `when`
-   literals, `merge as user|system`, more fields after a SOSL field
-   function);
-   `go.work` points at a local checkout until a release includes it.
+   port needs apexfmt v0.72.0 or later, whose grammar has the
+   `anonymousUnit` rule, qualified enum values in `when`, multiline strings
+   in SOQL and SOSL values, and binds in SOSL `WITH DIVISION` and
+   `WITH SPELL_CORRECTION`.
+   Before parsing, `determineCompilationType` chooses the entry rule as
+   Summit does: `compilationUnit` when a `class`, `enum`, `interface` or
+   `trigger` keyword comes before the first `{` (apexfmt's
+   `compilationUnit` also accepts a trigger), `anonymousUnit` otherwise.
 2. Summit's `Translate` turns the parse tree into the Summit AST. The Go port
    (`summit/translate.go`) has one method per Kotlin `visitX` method, with
    the Kotlin name; the AST types in `summit/ast.go` mirror the Kotlin
@@ -69,10 +73,20 @@ difference can be traced to one step:
 
 Behavior of PMD that is reproduced on purpose:
 
-- Summit 2.4.0 is compiled against apex-parser 4.4.0, where `whenLiteral`
-  has `(SUB|ADD)* IntegerLiteral`, so `ctx.SUB()` is a list that is never
-  null and every integer `when` value becomes a negation: `when 1` gives
+- In apex-parser `whenLiteral` has `(SUB|ADD)* IntegerLiteral`, so
+  `ctx.SUB()` is a list that is never null and Summit makes every integer
+  `when` value a negation: `when 1` gives
   `LiteralCase/PrefixExpression[@Op='-']/LiteralExpression[@Image='1']`.
+  A parenthesized `when` value is the value inside the parentheses.
+- Summit takes the value of a multiline string literal with
+  `removeSurrounding("'''\n", "'''")`, which removes nothing unless both
+  are present: when the opening `'''` is followed by CRLF, `@Image` keeps
+  the quotes. Escape sequences are not processed in either kind of string.
+- Anonymous Apex (a `.cls` or `.trigger` file without a type declaration,
+  including an empty or comment-only file) is an `AnonymousBlock` under
+  `ApexFile`, with the statements and members of the file. A top-level
+  local variable declaration is a field declaration, whose `Field` nodes
+  are added to the `AnonymousBlock`.
 - `MapEntryNode/@Image` is `Object.toString()` of two Summit expressions, so
   it contains JVM identity hash codes that change between runs. The port
   writes the class names with `@0`.
@@ -83,9 +97,10 @@ Behavior of PMD that is reproduced on purpose:
 - Line endings are normalized to `\n` and a byte order mark is removed
   before parsing, as PMD's `TextFileContent` does. Columns from the lexer
   count code points while PMD's offsets count UTF-16 units; the mix is kept.
-- A top-level local variable declaration in a trigger body is a field
-  declaration in PMD (apex-parser tries `triggerMemberDeclaration` before
-  `statement`); apexfmt parses it as a statement, and `visitTriggerBlock`
+- A top-level local variable declaration in a trigger body or in anonymous
+  Apex is a field declaration in PMD (apex-parser tries
+  `triggerMemberDeclaration` or `anonymousMemberDeclaration` before
+  `statement`); apexfmt parses it as a statement, and `visitBlockMembers`
   converts it.
 - Doc comments attach to the nearest following `UserClass`, `UserInterface`,
   `Property`, `FieldDeclaration` or `Method`, inserted as first child, in
@@ -101,7 +116,12 @@ Adaptations to the Go ANTLR runtime and apexfmt's lexer:
 - The Go runtime sets the stop token of a rule ending in `EOF` to the token
   before `EOF`; the Java runtime sets it to `EOF`. This changes the end of
   `UserTrigger` (the trigger rule includes `EOF`); `sourceInterval` corrects
-  it.
+  it. When `EOF` is the only token of the rule (an empty anonymous unit),
+  the Go runtime gives no interval and the Java runtime's starts at `EOF`.
+- apexfmt's `anonymousUnit` has no `anonymousBlock` rule; the location of
+  the `AnonymousBlock` is computed from its first and last members, or is
+  that of `EOF` when there are none, as the Java runtime gives an empty
+  rule.
 - apexfmt's comment tokens include the whitespace around them; the comment
   builder trims it to get apex-parser's token start, text and position.
 - apexfmt's `DOC_COMMENT` requires a line break after `/**`; a one-line
@@ -111,21 +131,24 @@ Adaptations to the Go ANTLR runtime and apexfmt's lexer:
   and comments lie in between (if code lies in between, apex-parser would
   lex the code as comment; that is not reproduced).
 
-### apexfmt grammar vs. apex-parser 5.0.0
+### apexfmt grammar vs. apex-parser 5.3.0
 
-Compared: apexfmt `grammar/ApexParser.g4`, `ApexLexer.g4` at v0.70.0 plus
-the changes listed in step 1 above, with apex-parser
-`antlr/BaseApexParser.g4`, `BaseApexLexer.g4` at tag v5.0.0.
+Compared: apexfmt `grammar/ApexParser.g4`, `ApexLexer.g4` at v0.72.0, with
+apex-parser `antlr/BaseApexParser.g4`, `BaseApexLexer.g4` at tag v5.3.0.
 
 | Difference | Effect | Handling |
 |---|---|---|
 | apexfmt lexer is case-insensitive through fragments; apex-parser lowercases its input stream | none | — |
 | Comment tokens include surrounding whitespace; `DOC_COMMENT` needs a newline after `/**` | comment positions and doc detection | trimmed and reclassified in `comments.go` |
 | `compilationUnit` also accepts `triggerUnit` | none | — |
-| Trigger body: `triggerStatement: statement \| blockMemberDeclaration` vs `triggerBlockMember: modifier* triggerMemberDeclaration \| statement` (member first, no constructors) | local declarations become fields in PMD | converted in `visitTriggerBlock`; constructor rejected |
+| Trigger body: `triggerStatement: statement \| blockMemberDeclaration` vs `triggerBlockMember: modifier* triggerMemberDeclaration \| statement` (member first, no constructors) | local declarations become fields in PMD | converted in `visitBlockMembers`; constructor rejected |
+| Anonymous Apex: apexfmt's `anonymousBlockMember: statement \| modifier* anonymousMemberDeclaration` tries the statement first; apex-parser's tries the member first (both without constructors) | local declarations become fields in PMD | converted in `visitAnonymousBlockMembers` |
+| Compilation type: Summit 3.1.0 is compiled against apex-parser 5.2.0, and the token type it compares with `LBRACE` (207) is `NullLiteral` in 5.3.0, a token the lexer never produces | PMD reads `class`, `enum`, `interface` and `trigger` keywords anywhere in the file, not only before the first `{`, so anonymous Apex that declares a class or uses `Foo.class` after its first `{` fails to parse | not reproduced: the port stops at the first `{` (`determineCompilationType`) |
+| Annotations: apexfmt's name is a `qualifiedName` and a value is an `expression`, an annotation or an array; apex-parser's name is an `id` and a value is a `literal` | PMD fails on `@Schema.AuraEnabled`, `@Foo(x=bar)`, `@Foo(x=-1)`, `@Foo(x={'a'})` | rejected (`visitAnnotation`, `visitElementValue`) |
 | `methodId` accepts `delete`, `insert`, `merge`, `undelete`, `update`, `upsert` | PMD fails | rejected |
 | `id`/`anyId` accept `void`; apex-parser has `VOID DOT CLASS # voidPrimary` | `void foo()` may come as a typeRef; `void.class` fails in Summit | void type refs mapped to `void`; `void` identifiers and `void.class` rejected |
-| `%` and `%=` (`MOD`, `MOD_ASSIGN`), `'''` text blocks | PMD fails to lex | rejected |
+| `%` and `%=` (`MOD`, `MOD_ASSIGN`) | PMD fails to lex | rejected |
+| Multiline strings: apexfmt's `TextBlockLiteral` accepts a backslash before any character, including a line break; apex-parser's `MultilineStringLiteral` accepts only its escape sequences (no `\s`), and also a bare CR after the opening `'''` | PMD fails to lex the other escapes; apexfmt fails on a bare CR | other escapes rejected (`checkApexParserTokens`) |
 | `instanceOfTypeRef` rule | none | translated like `typeRef` |
 | `arrayCreatorRest: (LBRACK RBRACK)+` | PMD fails for more than one pair | rejected |
 | `DO statement WHILE` vs `DO block WHILE` | PMD fails without a block | rejected |
@@ -133,37 +156,54 @@ the changes listed in step 1 above, with apex-parser
 | `whenLiteral`: both have `(SUB\|ADD)* IntegerLiteral \| (SUB\|ADD)* LongLiteral` | Summit parses a long's text with its signs, so `when - -5L` and `when +-5L` fail in PMD | same failure (`longLiteral`) |
 | DML: `accessLevel` rule vs inline `AS (SYSTEM\|USER)`, on all six statements including `merge` | none | `SYSTEM()`/`USER()` read in `dml` |
 | `expression` alternatives: apexfmt lists `methodCall` before `primary` | `merge a(b) b;` is a call `a(b)` and `b` in apexfmt, `a` and a cast `(b) b` in PMD | not handled (see below) |
-| SOQL: `SET OPTIONS`, `WITH RecordVisibilityContext(...)`, `HAVING` after `ROLLUP`/`CUBE`, `FORMULA(...)`, `void` as alias | PMD fails | rejected (`queryBindings`, `checkQuerySyntax`) |
+| SOQL: `WITH RecordVisibilityContext(...)`, `void` as alias, `FORMULA(...)` anywhere but on the left of a comparison in `WHERE` (apex-parser's `whereFieldExpression`) | PMD fails | rejected (`withClauseBindings`, `checkQuerySyntax`) |
+| SOQL `GROUP BY`: apexfmt reads a `selectList` (aliases, subqueries, `TYPEOF`); apex-parser reads field names and functions | PMD fails on the others | rejected (`checkQuerySyntax`) |
 | SOQL alias: apexfmt's `soqlSelectAlias` allows the keywords Salesforce accepts as aliases; apex-parser allows any `id` (`SELECT`, `FROM`, `LIMIT`, ...) | PMD accepts aliases that apexfmt and Salesforce reject | — |
-| SOQL `ALL ROWS`: apex-parser reads it before the `FOR` clauses and `UPDATE`, apexfmt after them, as Salesforce does | PMD fails on `FOR VIEW ALL ROWS`; apexfmt fails on `ALL ROWS FOR UPDATE` | first rejected (`checkQuerySyntax`) |
-| `WITH DATA CATEGORY`: apex-parser joins selections with `&&` and ends a category list with `(`; apexfmt uses `AND` and `)` | PMD fails on `AND` and on `(a, b)` | rejected (`checkQuerySyntax`) |
-| SOSL: `WITH HIGHLIGHT`, `WITH SPELL_CORRECTION`; with-clauses in fixed order instead of `soslWithClause*` | PMD fails on the first two; order not checked | first two rejected |
+| SOQL `ALL ROWS`: apex-parser reads it before the `FOR` clauses, `UPDATE` and `SET OPTIONS`, apexfmt after them, as Salesforce does | PMD fails on `FOR VIEW ALL ROWS`; apexfmt fails on `ALL ROWS FOR UPDATE` and on `ALL ROWS SET OPTIONS`, which Salesforce rejects ("unexpected token: 'SET'") | first rejected (`checkQuerySyntax`); second not reproduced (`testdata/rejected`) |
+| SOSL `WITH SPELL_CORRECTION`: apexfmt accepts it without a value | PMD fails | rejected (`soslClausesBindings`) |
+| SOSL with-clauses: apexfmt accepts them once each in a fixed order, apex-parser in any order (`soslWithClause*`) | apexfmt fails on other orders | not handled |
 | SOSL `fieldList`: apex-parser allows an alias after `TOLABEL(x)`, `CONVERTCURRENCY(x)`, `FORMAT(x)`; Salesforce rejects it ("Expecting ')' but was: '<alias>'", checked by deploying to an org) and apexfmt does too | PMD accepts aliases Salesforce rejects | not reproduced: such a file cannot be deployed (`testdata/rejected`) |
 | SOSL `fieldList`: apexfmt allows more fields after a function field that comes first (`Account(toLabel(Name), Id)`), apex-parser only after a plain field | PMD fails when the field list starts with a function and has more fields | rejected (`checkQuerySyntax`) |
 | SOQL date literal names (`LAST_N_DAYS` vs `LAST_N_DAYS_N`), `value` alternatives labeled | none | — |
 
 Summit only collects SOQL/SOSL bind expressions from the clauses it visits
-(select list subqueries, `WHERE`, `WITH`, `GROUP BY ... HAVING`, `LIMIT`,
-`OFFSET`, SOSL `RETURNING` specs and `LIMIT`, then the `FIND :x` binding);
-binds elsewhere (for example inside `DISTANCE(...)`) produce no
-`BindExpressions` node. The port visits the same clauses.
+(select list subqueries, `WHERE`, `WITH`, `HAVING`, `LIMIT`, `OFFSET`,
+SOSL `RETURNING` specs, the binds of `WITH DIVISION` and
+`WITH SPELL_CORRECTION`, SOSL `LIMIT`, then the `FIND :x` binding); binds
+elsewhere (inside `DISTANCE(...)`, in `SET OPTIONS :x`, and the value
+compared with a `FORMULA(...)` in `WHERE`) produce no `BindExpressions`
+node. The port visits the same clauses.
 
 ### Parity
 
-Reference: PMD 7.26.0 from code-analyzer 5.16.0, run through
+Reference: PMD 7.29.0 from code-analyzer 5.17.0, run through
 `internal/astdump/RefDump.java` (same renderer as `sf code-analyzer ast-dump`;
 the CLI adds one newline, checked on samples) with and without the
 coordinate attributes. A file matches when both dumps are byte-identical.
 
 | Corpus | Files | Match | Match except MapEntryNode hash codes | Both fail | Only Go fails | Only PMD fails | Differ |
 |---|---|---|---|---|---|---|---|
-| PMD test sources (`pmd-apex/src/test/resources/**/*.cls`) | 60 | 58 | 1 | 0 | 1 | 0 | 0 |
-| PMD rule test code samples (all `rule/**/xml/*.xml`) | 799 | 799 | 0 | 0 | 0 | 0 | 0 |
+| PMD 7.29.0 test sources (`pmd-apex/src/test/resources/**/*.cls`, `*.trigger`) | 65 | 63 | 1 | 0 | 1 | 0 | 0 |
+| PMD 7.29.0 rule test code samples (unique `code` and `code-fragment` texts of `rule/**/xml/*.xml`) | 732 | 732 | 0 | 0 | 0 | 0 | 0 |
+| Apex classes and triggers of 12 local projects (open-source and Salesforce samples, `.sfdx` standard library stubs included) | 7089 | 6981 | 95 | 13 | 0 | 0 | 0 |
+| `testdata/ast` (self-written and PMD sources, including the 5.17.0 grammar cases) | 45 | 45 | 0 | 0 | 0 | 0 | 0 |
+| grammar-difference cases for apex-parser 5.1–5.3 (anonymous Apex, multiline strings, annotations, `when`, SOQL and SOSL clauses) | 90 | 69 | 0 | 17 | 0 | 4 | 0 |
+
+The 13 files of the local projects that both reject are standard library
+stubs that use `delete` as a method name, `void` as an identifier or a
+qualified class name; for 6 of them the first error message differs (the
+port reports a translation error, or apexfmt's token names). The 4 grammar
+cases that only PMD rejects are anonymous Apex with a class or enum
+declaration after the first `{` (see the compilation type row above).
+
+Measured with PMD 7.26.0 (code-analyzer 5.16.0) and not repeated for 7.29.0:
+
+| Corpus | Files | Match | Match except MapEntryNode hash codes | Both fail | Only Go fails | Only PMD fails | Differ |
+|---|---|---|---|---|---|---|---|
 | apexfmt formatter test inputs (string literals that start a type) | 132 | 94 | 0 | 36 | 0 | 0 | 2 |
 | `sf-plugin-use-example/force-app` | 5 | 5 | 0 | 0 | 0 | 0 | 0 |
 | client project sample (every 10th file) | 391 | 346 | 45 | 0 | 0 | 0 | 0 |
 | client project, all classes and triggers (local only) | 3909 | 3419 | 489 | 1 | 0 | 0 | 0 |
-| self-written edge cases (CRLF, BOM, emoji, comments, literals, triggers) | 6 | 5 | 1 | 0 | 0 | 0 | 0 |
 | grammar-difference cases | 24 | 8 | 0 | 16 | 0 | 0 | 0 |
 | grammar-difference cases for signs, `merge` access, SOSL and SOQL clauses | 18 | 6 | 0 | 10 | 2 | 0 | 0 |
 
@@ -189,7 +229,7 @@ Remaining differences:
 
 ### XPath
 
-PMD 7.26.0 evaluates XPath 3.1 with Saxon-HE 12.9 over a view of its tree
+PMD 7.29.0 evaluates XPath 3.1 with Saxon-HE 12.10 over a view of its tree
 (`pmd-core/.../rule/xpath/internal`). The package `engines/pmd/xpath`
 builds the same view as an XDM tree of `github.com/knroy/go-xml/v2`
 (MIT, pure Go, one dependency: `golang.org/x/text`) and evaluates XPath 3.1
@@ -315,16 +355,17 @@ The rules themselves are read from the rulesets the engine uses
   ConvertCurrencyInSoqlAndSosl).
 - `apex/testdata/xpath/*.xml`: the 17 rule test files of the Apex XPath rules from
   `pmd-apex/src/test/resources/net/sourceforge/pmd/lang/apex/rule/*/xml/`.
-- The `.xml` and `.pos.xml` files in `apex/testdata/ast/` are PMD 7.26.0's
+- The `.xml` and `.pos.xml` files in `apex/testdata/ast/` are PMD 7.29.0's
   output for each source (MapEntryNode hash codes replaced by `0`); the
-  `.json` files are code-analyzer 5.16.0's output with the path replaced by
+  `.json` files are code-analyzer 5.17.0's output with the path replaced by
   `FILE`.
-- The other sources in `apex/testdata/ast/` are self-written.
+- The other sources in `apex/testdata/ast/` and
+  `apex/testdata/rejected/AllRowsBeforeSetOptions.cls` are self-written.
 - `apex/internal/astdump/RefDump.java` is self-written; it calls PMD.
 
 ## XML tree (`engines/pmd/xml`)
 
-The package builds the tree PMD 7.26.0 builds for XML files
+The package builds the tree PMD 7.29.0 builds for XML files
 (`pmd-xml/.../lang/xml/ast/internal`): `XmlParserImpl` parses the file with
 the JDK's Xerces into a DOM, `XmlNodeWrapper` wraps each DOM node as a PMD
 node, and `DOMLineNumbers` gives each node its text region. The XML rules
@@ -484,9 +525,9 @@ attributes) of each file, or the error.
 
 ## Apex Java rules (`engines/pmd/apex/rules`)
 
-The package ports the 54 Java rules of PMD 7.26.0's Apex category
+The package ports the 55 Java rules of PMD 7.29.0's Apex category
 rulesets and the 13 Java rules of `AppExchange_apex.xml` of
-`sfca-pmd-rules` 1.0.0 (code-analyzer-core `e2ac4f9`,
+`sfca-pmd-rules` 1.0.0 (code-analyzer-core `e2ac4f9`, unchanged at `d8ede21`,
 `packages/code-analyzer-pmd-engine/pmd-rules/src/main/java/com/salesforce/security/pmd/apex`).
 Each rule class is one Go file named after the rule
 (`apexcrudviolation.go`); the shared Java classes are ported once:
@@ -570,10 +611,12 @@ Rules whose behavior needs a note:
   (checked on a small SFDX project). The port has no ApexLink, and both
   rules report nothing.
 - **TypeShadowsBuiltInNamespace** compares a type's defining type, in lower
-  case, with the 177 class names of `com.nawforce.runforce.System` and the
-  23 of `com.nawforce.runforce.Schema`. PMD lists these from its class
-  path at run time; the port embeds the names listed in code-analyzer
-  5.16.0's `standard-types-65.0.0.jar` (the jar's file listing). A nested
+  case, with the 180 class names of `io.github.apexdevtools.standardtypes.System`
+  and the 23 of `io.github.apexdevtools.standardtypes.Schema`. PMD lists
+  these from its class path at run time; the port embeds the names listed
+  in code-analyzer 5.17.0's `standard-types-68.0.0.jar` (the jar's file
+  listing; 65.0.0 in 5.16.0 lacked `FormulaEvaluationException`,
+  `FormulaValidationException` and `IntegrationTest`). A nested
   type's defining type is `Outer.Inner`, so only top-level types are
   reported, as in PMD.
 - **AvoidSecurityEnforcedOldApiVersion** reads `<file>-meta.xml` with the
@@ -607,8 +650,8 @@ Rules whose behavior needs a note:
 ### Tests
 
 - `rules_test.go` runs every ported rule on its rule tests
-  (`testdata/<rule>.xml`): PMD 7.26.0's for the 54 PMD rules (UnusedMethod
-  has none), `pmd-rules`'s for 12 AppExchange rules. 718 test cases (one
+  (`testdata/<rule>.xml`): PMD 7.29.0's for the 55 PMD rules (UnusedMethod
+  has none), `pmd-rules`'s for 12 AppExchange rules. 727 test cases (one
   disabled case of ApexCRUDViolation is skipped); counts, lines (`begin`
   or `begin-end`) and messages are compared. All pass; `knownDifferences`
   is empty.
@@ -620,7 +663,7 @@ Rules whose behavior needs a note:
   which has no upstream test, with 15 metadata files.
 - Each upstream bug has a test (see "Upstream bugs not reproduced"), and
   each group of rules has tests of edge cases (`*_test.go`).
-- `engines/pmd/apexjava_test.go` runs all 84 Apex rules on
+- `engines/pmd/apexjava_test.go` runs all 85 Apex rules on
   `testdata/apexJavaRulesWorkspace` and compares with sf's results
   (`testdata/sf_run_apexJavaRulesWorkspace.json`, see "Parity" under
   "Engine").
@@ -633,7 +676,7 @@ from PMD's `pmd-apex/src/test/resources/net/sourceforge/pmd/lang/apex/metrics/in
 
 ## JavaScript tree (`engines/pmd/js`)
 
-PMD 7.26.0 parses JavaScript with Mozilla Rhino 1.7.15.1
+PMD 7.29.0 parses JavaScript with Mozilla Rhino 1.7.15.1
 (`EcmascriptParser.parseEcmascript`): language version `VERSION_ES6`
 (code-analyzer's wrapper forces PMD's default version "9", ES2018, which
 `determineRhinoLanguageVersion` maps to ES6), IDE mode, comments and
@@ -921,7 +964,7 @@ block comment is the line it starts on. JavaScript has no
 
 `engines/pmd/jsrules_test.go` runs the 19 rules, read from the vendored
 rulesets, on their rule tests (`js/testdata/rules`, with the
-`rule-property` values of each test): PMD 7.26.0's tests of the 18 PMD
+`rule-property` values of each test): PMD 7.29.0's tests of the 18 PMD
 rules and `pmd-rules`'s test of AvoidLwcBubblesComposedTrue, 114 cases.
 105 pass (counts, lines and messages); 9 are not run because their code is
 not JavaScript, which Rhino parses and skyfire rejects
@@ -946,8 +989,9 @@ read to write the translation; no Rhino code is copied.
 
 ## HTML tree (`engines/pmd/html`)
 
-PMD 7.26.0 parses HTML with jsoup 1.22.2's XML parser
-(`pmd-html/.../ast/HtmlParser.java`: `Parser.xmlParser().parseInput`),
+PMD 7.29.0 parses HTML with jsoup 1.23.2's XML parser
+(`pmd-html/.../ast/HtmlParser.java`: `Parser.xmlParser().setTrackPosition(true).parseInput`;
+the positions jsoup records are used only by the CPD lexer),
 not with jsoup's HTML5 tree builder. `HtmlTreeBuilder` wraps each jsoup
 node in a PMD node (`ASTHtmlDocument`, `ASTHtmlElement`, `ASTHtmlTextNode`,
 `ASTHtmlComment`, `ASTHtmlCDataNode`, `ASTHtmlDocumentType`,
@@ -972,11 +1016,13 @@ and has an empty `TagSet`, so jsoup knows no HTML element: there are no
 implied `html`, `head` or `body` elements, no foster parenting and no
 adoption agency, no void elements and no elements whose content is text.
 Its tree construction is four rules: a start tag's element is appended to
-the current element and opened unless the tag ends in `/>`; an end tag
-closes the nearest open element of the same name (case-sensitive, among
-the 256 most recently opened) and the elements opened after it; an end tag
-without such an element is ignored; the elements still open at the end of
-the text stay open.
+the current element and opened unless the tag ends in `/>`, after the
+most recently opened elements are closed while 512 are open
+(`TreeBuilder.enforceStackDepthLimit`; jsoup 1.22.2 had no limit for
+XML); an end tag closes the nearest open element of the same name
+(case-sensitive; 1.22.2 looked only among the 256 most recently opened)
+and the elements opened after it; an end tag without such an element is
+ignored; the elements still open at the end of the text stay open.
 
 The tokenizer is jsoup's HTML5 tokenizer with its XML syntax:
 `<?name ...>` and `<!NAME ...>` are XML declarations (`#declaration`);
@@ -1030,18 +1076,19 @@ Without `Options.Quirks` the port does not reproduce upstream bugs 30 to
   written in any form (`</p >`, `</p` and `>` on the next line); an
   element closed by the end tag of an enclosing element, or by none, ends
   where its last child ends, as in PMD; text nodes, comments, CDATA
-  sections, document types and declarations cover their source. The end
-  of an element is the position of its last `>`; PMD gives the same
-  position except for a `>` that starts a line, which PMD reports as the
-  end of the line before.
+  sections, document types and declarations cover their source. A region
+  ends after its last character, so an element ends after its last `>`,
+  as in PMD 7.29.0 (7.26.0 ended regions one character earlier; PMD
+  #7166).
 
 `Options.Quirks` reproduces PMD: content of `script` and `style` read as
 markup, void elements holding the nodes that follow them, and
 `LineNumbers`' regions (searches for `<name`, `<!--`, `<![CDATA[` and
-`<?`, a start tag ending at its first `>`, texts measured by their decoded
-length, an element's end tag recognized only as `</name>` at the place
-LineNumbers reached, regions PMD rejects reported as LOCERR). The engine
-does not use it.
+`<?` with PMD's `Chars.indexOf`, which finds nothing from a negative
+offset, a start tag ending at its first `>`, a comment ending at the next
+`-->` or `>`, texts measured by their decoded length, an element's end tag
+recognized only as `</name>` at the place LineNumbers reached, regions
+PMD rejects reported as LOCERR). The engine does not use it.
 
 ### Tree and XPath
 
@@ -1075,8 +1122,9 @@ rules (checked with sf).
 
 - `html/tree_test.go`: the trees of `html/testdata/trees` built with
   `Options.Quirks` are compared with PMD's (`<name>.pmd.txt`, written by
-  `html/internal/refdump/HtmlRefDump.java` with code-analyzer's PMD jars):
-  17 self-written files for the tokenizer's states and the four files of
+  `html/internal/refdump/HtmlRefDump.java` with code-analyzer 5.17.0's PMD
+  jars): 17 self-written files for the tokenizer's states, one for the
+  limit of 512 open elements (`depth.html`), and the four files of
   PMD's `pmd-html/src/test/resources/.../html/ast/testdata`
   (`pmd_*.html`), all identical. PMD's `HtmlTreeDumpTest` and
   `PositionTest` with their expected dumps (`html/testdata/ast`, printed
@@ -1089,8 +1137,9 @@ rules (checked with sf).
 
 ### Parity
 
-`HtmlRefDump` and `htmldump -quirks` dumped every node (name,
-coordinates, getters and attributes) of every file with an extension of
+`HtmlRefDump` with PMD 7.29.0 (code-analyzer 5.17.0) and `htmldump -quirks`
+dumped every node (name, coordinates, getters and attributes) of every
+file with an extension of
 the HTML language (`.html`, `.htm`, `.xhtml`, `.xht`, `.shtml`, `.cmp`)
 outside `node_modules` and `.git` of these corpora:
 
@@ -1104,10 +1153,12 @@ outside `node_modules` and `.git` of these corpora:
 | total | 5,203 | 5,203 |
 
 The files include 30 whose PMD tree has elements in `script` or `style`
-content (bug 30), 45 empty files of lwc whose document region PMD rejects
-and Nonprofit-Success-Pack's `NPSP_Robot_Library.html`, with four comments
-that LineNumbers does not find (bug 34); the dumps are equal for these
-too.
+content (bug 30), and flyingsaucer's `tests/regress/xhtml/support/index.html`,
+whose `</table>` closes an element opened more than 256 elements before
+it. With PMD 7.26.0 the 45 empty files of lwc had document regions PMD
+rejected, and Nonprofit-Success-Pack's `NPSP_Robot_Library.html` had four
+comments that LineNumbers did not find (bug 34); with 7.29.0 no node of
+the corpora is LOCERR.
 
 ## HTML rules
 
@@ -1151,7 +1202,7 @@ the other languages. No violation is suppressed (see "HTML tree").
 ### Tests
 
 `engines/pmd/htmlrules_test.go` runs the 5 rules, read from the vendored
-rulesets, on their rule tests (`html/testdata/rules`): PMD 7.26.0's tests
+rulesets, on their rule tests (`html/testdata/rules`): PMD 7.29.0's tests
 of the 3 PMD rules (5 cases, among them the one that expects the begin and
 end line of an image's violation) and `pmd-rules`'s tests of the 2
 AppExchange rules (5 cases; its file for DetectUseLwcDomManual has none);
@@ -1160,7 +1211,7 @@ all 10 cases pass. It also tests bugs 30 to 33, 35, 36 and 37 and that
 
 `engines/pmd/htmlworkspace_test.go` compares a run of the 5 rules on
 `testdata/htmlWorkspace` with sf's (`testdata/sf_run_htmlWorkspace.json`,
-captured with code-analyzer 5.16.0 by `sf code-analyzer run -w . -r pmd:HTML`
+captured with code-analyzer 5.17.0 by `sf code-analyzer run -w . -r pmd:HTML`
 in the workspace, with the processing errors of its log): an LWC template
 for each rule, with upper case names, an expression with `>`, an end tag
 broken over two lines, a text with character references and images with
@@ -1181,19 +1232,19 @@ and in sf's order.
 
 Files copied: `html/testdata/rules/AvoidInlineStyles.xml`,
 `UnnecessaryTypeAttribute.xml` and `UseAltAttributeForImages.xml` from PMD
-7.26.0 `pmd-html/src/test/resources/net/sourceforge/pmd/lang/html/rule/bestpractices/xml/`
+7.29.0 `pmd-html/src/test/resources/net/sourceforge/pmd/lang/html/rule/bestpractices/xml/`
 and `html/testdata/ast/*` from `pmd-html/src/test/resources/net/sourceforge/pmd/lang/html/ast/testdata/`
 (BSD-style); `html/testdata/rules/AvoidHardCodedCredentialsInAura.xml` and
 `AvoidUnescapedHtmlInAura.xml` from
 `pmd-rules/src/test/resources/sfca/rulesets/appexchange_html/xml` of
-code-analyzer-core `e2ac4f9` (BSD-3-Clause). The files of
+code-analyzer-core `d8ede21` (BSD-3-Clause). The files of
 `html/testdata/trees` other than `pmd_*.html`, and of
 `testdata/htmlWorkspace`, are self-written; the `.pmd.txt` files are PMD's
 output for them.
 
 ## Visualforce tree (`engines/pmd/vf`)
 
-PMD 7.26.0 parses Visualforce pages and components (`.page`,
+PMD 7.29.0 parses Visualforce pages and components (`.page`,
 `.component`) with a parser that JavaCC 5.0 and JJTree generate from
 `pmd-visualforce/src/main/javacc/Vf.jjt` (`VfParserImpl`,
 `VfParserImplTokenManager`, with PMD's changes to the generated code in
@@ -1330,11 +1381,16 @@ none to its `AstInfo`), so `NOPMD` suppresses nothing (checked with sf).
   API format (`<dir>/<object>.object`) give the type. Names are compared
   ignoring case; each name is looked up once per file.
 - The definitions of Salesforce's objects come, in PMD, from the classes
-  of `sobject-types` 65.0.0 on the class path (`ClassPath` and reflection
-  on their fields). `sobjects.txt.gz` holds the data types of their fields,
-  written by `internal/sobjects/SObjectFields.java` with that jar.
+  of `sobject-types` 68.0.0 on the class path (`ClassPath` and reflection
+  on their fields; 7.26.0 used 65.0.0, with 4,542 objects that have typed
+  fields, where 68.0.0 has 5,258). `sobjects.txt.gz` holds the data types
+  of their fields, written by `internal/sobjects/SObjectFields.java` with
+  that jar.
 - Metadata files are read with the port's XML parser (`engines/pmd/xml`)
-  without namespaces. A file that is not well-formed is PMD's
+  without namespaces and, as PMD 7.29.0's `XmlUtil.newDocumentBuilderFactory`
+  sets `disallow-doctype-decl`, with a document type declaration as an
+  error ("DOCTYPE is disallowed when the feature ..."; 7.26.0 read such
+  files). A file that is not well-formed is PMD's
   `ContextedRuntimeException` with the `SAXParseException` (system id the
   file's URI) and the context; an Apex class that does not parse is PMD's
   `ParseException` with the context of the expression; a field of a
@@ -1356,7 +1412,9 @@ none to its `AstInfo`), so `NOPMD` suppresses nothing (checked with sf).
 - `tree_test.go`: the tree, with data types, or the error of each `.page`
   and `.component` of `testdata` compared with PMD's (`<file>.pmd.txt`,
   written by `internal/refdump/VfRefDump.java` with the PMD jars of
-  code-analyzer 5.16.0): 46 sources of PMD's parser tests
+  code-analyzer 5.16.0, and compared again with those of 5.17.0: only the
+  expected tokens of the Apex syntax error of `metadata/Resolution/c3`
+  changed): 46 sources of PMD's parser tests
   (`VfDocStyleTest`, `VfPageStyleTest`, `VfParserTest`; `trees/pmd_*`),
   40 self-written sources for the lexical states, the parser's choices,
   the tag register, parse and lexical errors, a byte order mark with CRLF
@@ -1471,7 +1529,7 @@ same tree, with the data types.
 ### Tests
 
 `engines/pmd/vfrules_test.go` runs the 11 rules, read from the vendored
-rulesets, on their rule tests (`vf/testdata/rules`): PMD 7.26.0's tests of
+rulesets, on their rule tests (`vf/testdata/rules`): PMD 7.29.0's tests of
 the 3 PMD rules (67 cases) and `pmd-rules`' tests of the 8 AppExchange
 rules (8 cases); all 75 cases pass. It also ports PMD's `VfUnescapeElTest`
 (pages with Apex controllers, extensions and objects of both metadata
@@ -1481,8 +1539,9 @@ custom XPath rule of Visualforce with properties, a message argument and
 
 `engines/pmd/vfworkspace_test.go` compares a run of the 11 rules on
 `testdata/vfWorkspace` with sf's (`testdata/sf_run_vfWorkspace.json`,
-captured with code-analyzer 5.16.0 by `sf code-analyzer run -w . -r pmd:Visualforce`
-in the workspace, with the processing errors of its log): data types
+captured with code-analyzer 5.17.0 by `sf code-analyzer run -w . -r pmd:Visualforce`
+in the workspace, with the processing errors of its log; 5.16.0 reported
+the same violations): data types
 from an extension with properties, getters and an inner class, from
 standard fields without a type and from custom objects; the processing
 errors of malformed metadata, an Apex class that does not parse, a
@@ -1513,7 +1572,7 @@ were read to write the lexer and the parser; the expected-token tables
 ## AST dump (`astdump.go`)
 
 `GenerateAST(language, file)` is `PmdEngine.generateAst` of
-code-analyzer-pmd-engine 0.46.0, which `sf code-analyzer ast-dump` calls.
+code-analyzer-pmd-engine 0.46.0 (unchanged in 0.48.0), which `sf code-analyzer ast-dump` calls.
 Upstream runs the `ast-dump` command of the PMD wrapper jar
 (`PmdAstDumper.java`): it looks the language up in PMD's registry and runs
 PMD's `TreeExporter` with the XML renderer. The port builds PMD's tree for
@@ -1683,7 +1742,10 @@ to them hold the port's.
 
 The code-analyzer files are at tag v5.16.0 of forcedotcom/code-analyzer,
 the engine files at the 0.46.0 release of forcedotcom/code-analyzer-core,
-and the PMD files at `pmd_releases/7.26.0`.
+and the PMD files at `pmd_releases/7.26.0`. PMD's test files copied
+from `pmd_releases/7.26.0` (200 files under the `testdata` folders of
+`engines/pmd`) are unchanged at `pmd_releases/7.29.0`; those that changed
+were copied again from 7.29.0 and say so.
 
 ### Parity
 
@@ -1768,8 +1830,8 @@ a lexical error, which the port's output equals.
 
 ## Engine
 
-The engine ports `PmdEngine` of code-analyzer-pmd-engine 0.46.0 and the
-parts of its Java wrapper and of PMD 7.26.0 that decide what the engine
+The engine ports `PmdEngine` of code-analyzer-pmd-engine 0.48.0 and the
+parts of its Java wrapper and of PMD 7.29.0 that decide what the engine
 reports. No Java runs: the rules are read from vendored ruleset files, and
 the rules that run are evaluated in Go.
 
@@ -1782,9 +1844,9 @@ the rules that run are evaluated in Go.
 - [x] Rule definitions: PMD's category rulesets and the AppExchange
       rulesets vendored in `rulesets/`; severities and tags of
       `RULE_MAPPINGS` generated into `rule_mappings.go`
-- [x] `describeRules`: the 134 rules of `sf code-analyzer rules -r pmd`,
+- [x] `describeRules`: the 135 rules of `sf code-analyzer rules -r pmd`,
       by workspace languages and `rule_languages`, cached per workspace
-- [x] `runRules`: the 84 Apex rules (17 XPath, 54 PMD Java, 13
+- [x] `runRules`: the 85 Apex rules (17 XPath, 55 PMD Java, 13
       AppExchange Java) on the Apex tree, the 15 XML rules on the XML
       tree, the 19 JavaScript rules on the JavaScript tree, the 5 HTML
       rules on the HTML tree and the 11 Visualforce rules on the
@@ -1848,7 +1910,7 @@ the rules that run are evaluated in Go.
 | PMD `XPathRule.apply`, `RuleContext.makeMessage`, `ApexAnnotationSuppressor`, `AbstractAnnotationSuppressor`, `ViolationSuppressor.NOPMD_COMMENT_SUPPRESSOR`, `RuleViolation.DEFAULT_COMPARATOR` | `apexrules.go`, `xmlrules.go`, `messageformat.go`, `engine.go` (`sortPMDViolations`) |
 | The expressions of GlobalVariable and UnreachableCode in `category/ecmascript/*.xml` (bugs 28 and 29) | `xpathoverrides.go` |
 | PMD `pmd-xml` (`XmlParserImpl`, `XmlNodeWrapper`, `DOMLineNumbers`) | `xml/` (see "XML tree") |
-| PMD `pmd-html` (`HtmlParser`, `HtmlTreeBuilder`, `LineNumbers`, the `AST*` classes), jsoup 1.22.2 (`TokeniserState`, `Tokeniser`, `CharacterReader`, `Token`, `XmlTreeBuilder`, `EntitiesData`) | `html/` (see "HTML tree") |
+| PMD `pmd-html` (`HtmlParser`, `HtmlTreeBuilder`, `LineNumbers`, the `AST*` classes), jsoup 1.23.2 (`TokeniserState`, `Tokeniser`, `CharacterReader`, `Token`, `TreeBuilder`, `XmlTreeBuilder`, `EntitiesData`) | `html/` (see "HTML tree") |
 | PMD `pmd-html/.../rule/bestpractices/*Rule.java` | `html/rules.go` |
 | PMD `pmd-visualforce` (`Vf.jjt` and the parser JavaCC 5.0 generates from it, the `AST*` node classes, `OpenTagRegister`, `VfExpressionTypeVisitor`, `ApexClassPropertyTypes`, `ApexClassPropertyTypesVisitor`, `ObjectFieldTypes`, `SalesforceFieldTypes`, `DataType`, `VfCpdLexer`, `JavaEscapeTranslator` of pmd-core) | `vf/` (see "Visualforce tree") |
 | PMD `pmd-visualforce/.../rule/security/*Rule.java`, `ElEscapeDetector` | `vf/rules.go`, `vf/escape.go` |
@@ -1863,10 +1925,10 @@ the rules that run are evaluated in Go.
 ### Rule definitions
 
 `generate/vendor-rulesets.sh` copies the ruleset files of the jar files of
-an installed code-analyzer 5.16.0 that the wrapper puts on the class path
+an installed code-analyzer 5.17.0 that the wrapper puts on the class path
 into `rulesets/`: every `category/**/*.xml` and `rulesets/**/*.xml` of
 `pmd-apex`, `pmd-core`, `pmd-html`, `pmd-javascript`, `pmd-visualforce`
-and `pmd-xml` 7.26.0 (67 files, of which the engine describes the
+and `pmd-xml` 7.29.0 (73 files, of which the engine describes the
 category rulesets of the five languages of
 `PmdRuleDescriber.LANGUAGE_TO_STANDARD_RULESETS`: `apex`, `ecmascript`,
 `html`, `visualforce` and `xml`, 15 files; the others are resources that
@@ -1874,12 +1936,12 @@ custom rulesets can name or reference, such as
 `rulesets/apex/quickstart.xml` and the empty categories), and the rulesets
 of `sfca-pmd-rules-1.0.0.jar` (the five AppExchange rulesets of
 `SFCA_RULESETS_TO_MAKE_AVAILABLE`, and `examples.xml`). The PMD files in
-the jars equal the files of tag `pmd_releases/7.26.0` with
+the jars equal the files of tag `pmd_releases/7.29.0` with
 `${pmd.website.baseurl}` replaced by
-`https://docs.pmd-code.org/pmd-doc-7.26.0` (checked for the 15 described
+`https://docs.pmd-code.org/pmd-doc-7.29.0` (checked for the 15 described
 files). The
 AppExchange files equal `packages/code-analyzer-pmd-engine/pmd-rules/src/main/resources/sfca/rulesets`
-of code-analyzer-core at `e2ac4f9` (BSD-3-Clause, Salesforce). The files
+of code-analyzer-core at `d8ede21` (BSD-3-Clause, Salesforce). The files
 are embedded in the binary and read when the engine first describes
 rules.
 
@@ -1952,8 +2014,8 @@ wrapper's steps give upstream.
 
    A rule whose `minimumLanguageVersion` or `maximumLanguageVersion`
    excludes the default version of its language, which code-analyzer gives
-   PMD for every file (Apex and Visualforce 60, ecmascript 9, HTML 5, XML
-   1.1), is not applied, as PMD does not apply it (`RuleSet.applies`).
+   PMD for every file (Apex and Visualforce 67 in PMD 7.29.0, 60 in 7.26.0;
+   ecmascript 9, HTML 5, XML 1.1), is not applied, as PMD does not apply it (`RuleSet.applies`).
 4. Each rule's XPath expression is compiled once per run with the rule's
    properties as variables (see "XPath" above). A file to which no
    selected rule applies by the include and exclude patterns of the
@@ -2112,7 +2174,7 @@ entry found on disk under the config root or a folder of
 `java_classpath_entries` becomes an absolute path; the others are kept as
 written. When the workspace has files of a rule language, the describe
 loads the AppExchange rulesets, then each custom ruleset, then the
-standard rulesets, with a port of PMD 7.26.0's `RuleSetLoader`,
+standard rulesets, with a port of PMD 7.29.0's `RuleSetLoader`,
 `RuleSetFactory`, `RuleFactory` and `RuleSetReferenceId`
 (`rulesetloader.go`):
 
@@ -2124,11 +2186,25 @@ standard rulesets, with a port of PMD 7.26.0's `RuleSetLoader`,
   `http` or `https` URL (5 s timeouts), else a resource of the class path:
   the vendored rulesets (the jars of the engine), then the entries of the
   jars of `java_classpath_entries` in order, where a folder entry adds the
-  jars in the folder, sorted by name (the class path entry `<folder>/*`).
-  A relative path is not looked up on disk: code-analyzer-engine-api runs
-  Java in the folder of its installation (`JavaCommandExecutor`), so
-  upstream finds no file of the user by a relative path either (checked
-  with a reference `other.xml/Other` next to the referring ruleset).
+  jars in the folder, sorted by name (the class path entry `<folder>/*`),
+  then the staged rulesets (below). A relative path is not looked up on
+  disk: code-analyzer-engine-api runs Java in the folder of its
+  installation (`JavaCommandExecutor`), so upstream finds no file of the
+  user by a relative path either.
+- A reference to a ruleset file by a relative path is first resolved
+  against the folder of the referencing ruleset, if that folder is an
+  absolute path and the file exists there (`resolveSibling`, PMD 7.28.0's
+  `RuleSetReferenceId.resolveSibling`; `testdata/customRulesetErrors/relative-reference`).
+- code-analyzer-pmd-engine 0.48.0 stages the `.xml` rulesets that the
+  custom rulesets reference by a path relative to the folder Code Analyzer
+  runs from, and those that staged rulesets reference in turn: each
+  `ref` attribute of a `rule` element found in the text of a ruleset on
+  disk, when the path names a regular file inside that folder after
+  resolving symbolic links (`ruleset-staging.ts`). It copies them into a
+  folder that it puts last on the class path. The port maps the class
+  path names to the files instead of copying them (`rulesetstaging.go`);
+  a name is looked up with its `.` and `..` segments resolved, as the
+  class loader of a folder does.
 - A rule element is a definition (`class`, `name`, `language`,
   `minimumLanguageVersion`, `maximumLanguageVersion`, `message`,
   `externalInfoUrl`, `deprecated`, and the elements `description`,
@@ -2662,9 +2738,9 @@ ported (`apex/rules/examplejavabasedrule.go`, with its rule test of
 31. **A void element without `/>` holds the nodes that follow it.** For
     `<img src="noalt.png">` followed by other elements, sf reports
     UseAltAttributeForImages from the `img` to the end tag of the
-    enclosing element (`lwc/rules/rules.html` 13:9-15:4 for a tag that
-    ends at 13:29); sf-plugin-use-example's `eslintExamples.html` ends at
-    3:30 instead of 3:29 (the line break after the tag). In LWC templates
+    enclosing element (`lwc/rules/rules.html` 13:9-15:5 for a tag that
+    ends at 13:30); sf-plugin-use-example's `eslintExamples.html` ends one
+    column later than the tag (the line break after the tag). In LWC templates
     `src={url}/>` is an unquoted value `{url}/`, so the tag does not end
     with `/>` and the image holds the rest of its parent. Cause: the empty
     `TagSet` of `XmlTreeBuilder` (bug 30) has no void elements, so
@@ -2681,7 +2757,7 @@ ported (`apex/rules/examplejavabasedrule.go`, with its rule test of
     (`lwc/rules/rules.html`, `lwc/voids/voids.html`).
 32. **LineNumbers measures a text by its decoded length.** For
     `<p style="margin: 0">a &amp; b &lt; c</p>` sf reports the element at
-    6:9-6:38; it ends at 6:49. The text that follows starts too early.
+    6:9-6:39; it ends at 6:50. The text that follows starts too early.
     Cause: `LineNumbers.determineLocation` adds
     `getWholeText().length()`, the length after jsoup decoded the
     character references, to the offset. The port gives each text its
@@ -2691,29 +2767,40 @@ ported (`apex/rules/examplejavabasedrule.go`, with its rule test of
     (`lwc/rules/rules.html` line 6, `lwc/voids/voids.html` line 9).
 33. **LineNumbers ends a start tag at its first `>`.** For
     `<span class="{!v.count > 3}" style="font-weight: bold"></span>` sf
-    reports 7:9-7:32 (the `>` inside the Aura expression); the element
-    ends at 7:70. Cause: `determineLocation` sets the start tag's length
+    reports 7:9-7:33 (the `>` inside the Aura expression); the element
+    ends at 7:71. Cause: `determineLocation` sets the start tag's length
     to `htmlString.indexOf(">", nextIndex) - nextIndex + 1`. Aura
     expressions with `>` in attribute values are common. The port ends
     the start tag at its own `>`. Tests: as bug 32 (`lwc/rules/rules.html`
     line 7).
-34. **LineNumbers searches for the markup of comments and declarations
-    and computes their length.** A comment starts at the next `<!--` and
-    ends 7 characters after its data, a CDATA section at the next
+34. **LineNumbers searches for the markup of comments and declarations.**
+    In PMD 7.29.0 a comment starts at the next `<!--`, or where the search
+    is when there is none; it ends after the next `-->` when it starts
+    with `<!--`, else after the next `>`, and at the end of the text when
+    there is no such marker. A CDATA section starts at the next
     `<![CDATA[`, a declaration (`<?xml ...?>`, and `<!NAME ...>`, which
     jsoup's XML syntax reads as a declaration) at the next `<?` and ends
     after the next `?>`. A bogus comment (`<!x>`, `</ x>`, `<? x>`), a
     comment ending in `--!>`, an unterminated comment or a `<!NAME>`
-    declaration therefore gets the region of a later node, -1 (PMD's
-    `FileLocation` rejects it: the four LOCERR comments of
-    `NPSP_Robot_Library.html`) or a region that ends early, and the text
-    after it starts at the wrong place. No rule reports these nodes, but
-    an element whose start LineNumbers then does not find gets -1 and a
-    processing error when a rule reports it. Cause:
-    `LineNumbers.determineLocation`. The port gives these nodes their
-    source regions. Tests: `TestParse_gives_nodes_the_regions_of_their_source`,
-    `TestParse_builds_the_trees_of_pmd` (the quirks regions of `bogus.html`
-    and `comments.html`).
+    declaration therefore gets the region of another node, -1 (which
+    PMD's `FileLocation` rejects) or a region that ends late or early, and
+    the text after it starts at the wrong place. No rule reports these
+    nodes, but an element whose start LineNumbers then does not find gets
+    -1, and a rule that reports it fails with a processing error
+    (`IndexOutOfBoundsException: offset must be in range [0,<length>],
+    got -1`) and loses its other violations in the file. With 7.29.0 a
+    comment ending in `--!>` makes LineNumbers search for `-->`; when no
+    later comment has one, it continues at the end of the text, and no
+    element after the comment is found (`static/page.html` and
+    `static/bom.html` of `testdata/htmlWorkspace`, where AvoidInlineStyles
+    fails; 7.26.0 reported their violations). Cause:
+    `LineNumbers.determineLocation`, `indexOfComment` and `endOfComment`.
+    The port gives these nodes their source regions. Tests:
+    `TestParse_gives_nodes_the_regions_of_their_source`,
+    `TestParse_builds_the_trees_of_pmd` (the quirks regions of
+    `bogus.html` and `comments.html`),
+    `TestRunRules_matches_code_analyzer_on_the_html_workspace`
+    (`static/declaration.html`, `static/page.html`, `static/bom.html`).
 35. **AvoidHardCodedCredentialsInAura fails on an `aura:attribute` without
     a name.** For `<aura:attribute type="String" default="x"/>` sf logs
     the processing error `ContextedRuntimeException:
@@ -2745,8 +2832,8 @@ ported (`apex/rules/examplejavabasedrule.go`, with its rule test of
     (`lwc/rules/rules.html` lines 11 and 12).
 37. **LineNumbers recognizes an end tag only as `</name>`.** For
     `<span style="color: blue"\n>wrapped</span\n>` (a format Prettier
-    writes for LWC templates) sf reports the element at 8:9-9:20, ending
-    at its text; the end tag ends at 10:9. Likewise `</p >`, and an end
+    writes for LWC templates) sf reports the element at 8:9-9:21, ending
+    at its text; the end tag ends at 10:10. Likewise `</p >`, and an end
     tag after an ignored end tag (`<u>e</x></u>`). Cause:
     `determineLocation` checks `htmlString.startsWith("</" + name + ">",
     nextIndex)`. The port ends an element closed by its own end tag at the
@@ -2976,20 +3063,23 @@ ported (`apex/rules/examplejavabasedrule.go`, with its rule test of
   `testdata/customRulesetsWorkspace` compared with sf's
   (`testdata/sf_rules_customRulesetsWorkspace.json` and
   `testdata/sf_run_customRulesetsWorkspace.json`, captured with
-  code-analyzer 5.16.0 by `sf code-analyzer rules` and `run` with
+  code-analyzer 5.17.0 by `sf code-analyzer rules` and `run` with
   `-w force-app` and the selectors of `customRulesetsWorkspaceRules` in the
   workspace, with the processing errors and warnings of the log), the
   differences listed with their reasons in
   `customRulesetsWorkspaceDifferences`; the 22 cases of
   `testdata/customRulesetErrors` (each a folder with a `code-analyzer.yml`,
-  a ruleset, an Apex file and `sf.txt`, the error, warnings and rules sf
-  logged for `sf code-analyzer rules -w .` in it); upstream bugs 38 to 44;
+  a ruleset, an Apex file and `sf.txt`, the error, warnings and rules
+  code-analyzer 5.17.0 logged for `sf code-analyzer rules -w . -r pmd:Probe
+  -r pmd:NcssCount` in it); upstream bugs 38 to 44; references resolved
+  next to the referencing ruleset and staged from the current folder
+  (`rulesetstaging_test.go`, upstream's `ruleset-staging.test.ts`);
   reference parsing, rule chain nodes, property values, language
   versions, the suppression properties for each language and rulesets
   from URLs.
 - `run_test.go`: a run of eight rules on `testdata/runWorkspace` compared
   with sf's results (`testdata/sf_run_runWorkspace.json`, captured with
-  code-analyzer 5.16.0): `NOPMD` comments in several forms,
+  code-analyzer 5.16.0; 5.17.0 reports the same): `NOPMD` comments in several forms,
   `@SuppressWarnings` on methods and classes with several values, a byte
   order mark with CRLF line endings and characters outside the BMP,
   triggers, an upper case extension; the two upstream bugs; processing
@@ -3001,7 +3091,7 @@ ported (`apex/rules/examplejavabasedrule.go`, with its rule test of
 - `xml_test.go`: a run of the 15 XML rules on `testdata/xmlWorkspace`
   compared with sf's violations and processing errors
   (`testdata/sf_run_xmlWorkspace.json`, captured with code-analyzer
-  5.16.0); the workspace has a file for each rule, Salesforce metadata
+  5.16.0; 5.17.0 reports the same); the workspace has a file for each rule, Salesforce metadata
   with and without the metadata namespace, custom objects, custom
   metadata types and custom settings for ProtectSensitiveData, comments,
   processing instructions, CDATA sections, a document type with an
@@ -3014,7 +3104,8 @@ ported (`apex/rules/examplejavabasedrule.go`, with its rule test of
   `testdata/jsWorkspace` compared with sf's violations and processing
   errors (`testdata/sf_run_jsWorkspace.json`, captured with code-analyzer
   5.16.0 by `sf code-analyzer run -w . -r pmd:JavaScript` in the
-  workspace, with the processing errors of its log): `es5/rules.js`
+  workspace, with the processing errors of its log; 5.17.0 reports the
+  same): `es5/rules.js`
   triggers every rule on code Rhino parses without errors, `es5/nopmd.js`
   and `es5/crlf.js` test `NOPMD` comments, a byte order mark and CRLF
   line endings, the other files of `es5` the upstream bugs 18 to 29, and
@@ -3035,10 +3126,10 @@ ported (`apex/rules/examplejavabasedrule.go`, with its rule test of
   violations; `run_test.go` checks the warning about rules that are not
   ported with the two classes of the engine's jars that only custom
   rulesets name.
-- `apexjava_test.go`: a run of all 84 Apex rules on
+- `apexjava_test.go`: a run of all 85 Apex rules on
   `testdata/apexJavaRulesWorkspace` compared with sf's violations
   (`testdata/sf_run_apexJavaRulesWorkspace.json`, captured with
-  code-analyzer 5.16.0 by `sf code-analyzer run -w apexJavaRulesWorkspace -r pmd:Apex`):
+  code-analyzer 5.17.0 by `sf code-analyzer run -w apexJavaRulesWorkspace -r pmd:Apex`):
   self-written files for each Java rule of Apex and its edge cases, in
   the folders `bestpractices_codestyle`, `design`, `errorprone_performance`,
   `crud`, `security` and `appexchange`, with the differences of the

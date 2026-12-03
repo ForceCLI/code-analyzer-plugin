@@ -18,8 +18,16 @@ type overloadMethod struct {
 	static        string
 }
 
+type adjacentOverloadSignaturesOptions struct {
+	IgnoreAccessors bool `json:"ignoreAccessors"`
+}
+
 // adjacentOverloadSignatures ports adjacent-overload-signatures.
 func adjacentOverloadSignatures(ctx *linter.RuleContext) linter.Listeners {
+	var options adjacentOverloadSignaturesOptions
+	if err := ctx.DecodeOption(0, &options); err != nil {
+		panic(linter.TypeError(err.Error()))
+	}
 	var getMemberMethod func(member ast.Node) *overloadMethod
 	getMemberMethod = func(member ast.Node) *overloadMethod {
 		switch m := member.(type) {
@@ -40,6 +48,12 @@ func adjacentOverloadSignatures(ctx *linter.RuleContext) linter.Listeners {
 			}
 			return &overloadMethod{name: id.Name, nameType: tsutil.MemberNameNormal}
 		case *ast.TSMethodSignature, *ast.MethodDefinition:
+			// Getters and setters cannot be overloaded.
+			if options.IgnoreAccessors {
+				if kind := stringProp(m, "kind"); kind == "get" || kind == "set" {
+					return nil
+				}
+			}
 			name, nameType := tsutil.GetNameFromMember(m, ctx.SourceCode)
 			static := ""
 			if v, ok := boolPropOK(m, "static"); ok {

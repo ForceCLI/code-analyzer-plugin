@@ -1,7 +1,7 @@
 // Package cmd is the command line of the code-analyzer plugin: the flags,
 // messages, output and exit codes of the "code-analyzer run", "rules",
 // "config" and "ast-dump" commands.  It is a port of the command layer of the
-// code-analyzer sf plugin 5.16.0.
+// code-analyzer sf plugin 5.17.0.
 package cmd
 
 import (
@@ -19,7 +19,7 @@ import (
 
 // Version is the version of the plugin.  It follows the version of the sf
 // plugin whose behavior it reproduces.
-var Version = "5.16.0"
+var Version = "5.17.0"
 
 const topicDescription = "Analyze your code to ensure it adheres to best practices."
 

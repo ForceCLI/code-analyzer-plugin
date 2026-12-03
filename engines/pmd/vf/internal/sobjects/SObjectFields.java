@@ -6,7 +6,7 @@ import net.sourceforge.pmd.lang.visualforce.DataType;
 
 // SObjectFields prints the data types that PMD's ObjectFieldTypes gives
 // the standard fields of Salesforce's objects: for each class of
-// com.nawforce.runforce.SObjects (sobject-types, found on the class path
+// io.github.apexdevtools.sobjecttypes (sobject-types, found on the class path
 // as ObjectFieldTypes finds them), a line with the lower case object name,
 // a tab, and comma separated pairs of a lower case field name and the
 // name of its DataType (DataType.fromTypeName of the field's type), for
@@ -19,7 +19,7 @@ import net.sourceforge.pmd.lang.visualforce.DataType;
 public class SObjectFields {
 	public static void main(String[] a) throws Exception {
 		List<ClassPath.ClassInfo> classes = new ArrayList<>(ClassPath.from(ClassLoader.getSystemClassLoader())
-			.getTopLevelClasses(com.nawforce.runforce.SObjects.Account.class.getPackage().getName()));
+			.getTopLevelClasses(io.github.apexdevtools.sobjecttypes.Account.class.getPackage().getName()));
 		classes.sort(Comparator.comparing(c -> c.getSimpleName().toLowerCase(Locale.ROOT)));
 		StringBuilder out = new StringBuilder();
 		for (ClassPath.ClassInfo c : classes) {

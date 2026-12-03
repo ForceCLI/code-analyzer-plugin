@@ -128,7 +128,7 @@ func TestAvoidHardCodedCredentialsInAura_goes_on_after_an_attribute_without_a_na
 		"    <aura:attribute name=\"apiKey\" type=\"String\" default=\"x\"/>\n" +
 		"</aura:component>\n"
 	got := htmlViolationLines(runHTMLRule(t, "AvoidHardCodedCredentialsInAura", code))
-	want := []string{`AvoidHardCodedCredentialsInAura :3:5-3:61 Detected a potential hard coded secret in aura:attribute "apiKey"`}
+	want := []string{`AvoidHardCodedCredentialsInAura :3:5-3:62 Detected a potential hard coded secret in aura:attribute "apiKey"`}
 	if !slices.Equal(got, want) {
 		t.Errorf("got %q, want %q", got, want)
 	}
@@ -141,11 +141,11 @@ func TestHTMLRules_match_names_in_any_case(t *testing.T) {
 		"<SCRIPT TYPE=\"text/javascript\"></SCRIPT>\n<LINK REL=\"StyleSheet\" Type=\"text/css\"/>\n" +
 		"<AURA:UNESCAPEDHTML value=\"x\"/>\n<C:Foo ApiKey=\"k\"/>\n</HTML>\n"
 	for rule, want := range map[string][]string{
-		"UseAltAttributeForImages":        {"UseAltAttributeForImages :2:1-2:18 The image is missing an alternate text."},
-		"AvoidInlineStyles":               {"AvoidInlineStyles :3:1-3:18 Avoid inline styles"},
-		"UnnecessaryTypeAttribute":        {"UnnecessaryTypeAttribute :5:1-5:40 Type attribute for link and script elements is not needed.", "UnnecessaryTypeAttribute :6:1-6:40 Type attribute for link and script elements is not needed."},
-		"AvoidUnescapedHtmlInAura":        {"AvoidUnescapedHtmlInAura :7:1-7:31 Detected use of aura:unescapedHtml"},
-		"AvoidHardCodedCredentialsInAura": {`AvoidHardCodedCredentialsInAura :8:1-8:19 Detected a potential hard coded secret in aura:attribute "ApiKey"`},
+		"UseAltAttributeForImages":        {"UseAltAttributeForImages :2:1-2:19 The image is missing an alternate text."},
+		"AvoidInlineStyles":               {"AvoidInlineStyles :3:1-3:19 Avoid inline styles"},
+		"UnnecessaryTypeAttribute":        {"UnnecessaryTypeAttribute :5:1-5:41 Type attribute for link and script elements is not needed.", "UnnecessaryTypeAttribute :6:1-6:41 Type attribute for link and script elements is not needed."},
+		"AvoidUnescapedHtmlInAura":        {"AvoidUnescapedHtmlInAura :7:1-7:32 Detected use of aura:unescapedHtml"},
+		"AvoidHardCodedCredentialsInAura": {`AvoidHardCodedCredentialsInAura :8:1-8:20 Detected a potential hard coded secret in aura:attribute "ApiKey"`},
 	} {
 		if got := htmlViolationLines(runHTMLRule(t, rule, code)); !slices.Equal(got, want) {
 			t.Errorf("%s: got %q, want %q", rule, got, want)
@@ -166,10 +166,10 @@ func TestHTMLRules_report_the_regions_of_the_source(t *testing.T) {
 		"</div>\n"
 	got := append(htmlViolationLines(runHTMLRule(t, "UseAltAttributeForImages", code)), htmlViolationLines(runHTMLRule(t, "AvoidInlineStyles", code))...)
 	want := []string{
-		"UseAltAttributeForImages :2:1-2:17 The image is missing an alternate text.",
-		"AvoidInlineStyles :3:1-3:26 Avoid inline styles",
-		"AvoidInlineStyles :4:1-4:36 Avoid inline styles",
-		"AvoidInlineStyles :5:1-6:1 Avoid inline styles",
+		"UseAltAttributeForImages :2:1-2:18 The image is missing an alternate text.",
+		"AvoidInlineStyles :3:1-3:27 Avoid inline styles",
+		"AvoidInlineStyles :4:1-4:37 Avoid inline styles",
+		"AvoidInlineStyles :5:1-6:2 Avoid inline styles",
 	}
 	if !slices.Equal(got, want) {
 		t.Errorf("got\n%s\nwant\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))

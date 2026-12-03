@@ -23,6 +23,10 @@ var messageCatalog = engineapi.MessageCatalog{
 
 	"ResultsFileNotValidJson": "Unexpected error: Results file contents are not a valid JSON: %s",
 
+	"ResultsFileNotProduced": "Unexpected error: The Flow Scanner did not produce a results file, which usually means it failed to parse one or more flows. See the log file for details: %s",
+
+	"ResultsFileNotReadable": "Unexpected error: The Flow Scanner results file '%s' could not be read: %s",
+
 	"CouldNotParseExecutionResults": "Unexpected error: Could not parse results from %s",
 
 	"UserSpecifiedPythonCommandProducedUnrecognizableVersion": "The '%s' configuration value is invalid. The command '%s' does not seem to be a recognizable version of Python.",

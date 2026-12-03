@@ -10,7 +10,7 @@ import (
 	"github.com/ForceCLI/code-analyzer-plugin/engines/pmd/apex/rules"
 )
 
-// This file ports the property types of PMD 7.26.0 (PropertyTypeId and
+// This file ports the property types of PMD 7.29.0 (PropertyTypeId and
 // PropertyParsingUtil) and the languages of the jars Code Analyzer puts on
 // the classpath, as rulesets use them.
 
@@ -25,14 +25,14 @@ type pmdLanguage struct {
 	defaultVersion string
 }
 
-// pmdLanguages are the languages of the PMD jars of Code Analyzer 5.16.0,
-// sorted by id.
+// pmdLanguages are the languages of the PMD 7.29.0 jars of Code Analyzer
+// 5.17.0, sorted by id. Visualforce has the versions of Apex.
 var pmdLanguages = []*pmdLanguage{
-	{id: "apex", versions: []string{"52", "53", "54", "55", "56", "57", "58", "59", "60"}, defaultVersion: "60"},
+	{id: "apex", versions: []string{"52", "53", "54", "55", "56", "57", "58", "59", "60", "61", "62", "63", "64", "65", "66", "67"}, defaultVersion: "67"},
 	{id: "ecmascript", versions: []string{"3", "5", "6", "7", "8", "9"}, aliases: map[string]string{"ES6": "6", "ES2015": "6", "ES2016": "7", "ES2017": "8", "ES2018": "9"}, defaultVersion: "9"},
 	{id: "html", versions: []string{"4", "5"}, defaultVersion: "5"},
 	{id: "pom", versions: []string{"4.0.0"}, defaultVersion: "4.0.0"},
-	{id: "visualforce", versions: []string{"52", "53", "54", "55", "56", "57", "58", "59", "60"}, defaultVersion: "60"},
+	{id: "visualforce", versions: []string{"52", "53", "54", "55", "56", "57", "58", "59", "60", "61", "62", "63", "64", "65", "66", "67"}, defaultVersion: "67"},
 	{id: "wsdl", versions: []string{"1.1", "2.0"}, defaultVersion: "2.0"},
 	{id: "xml", versions: []string{"1.0", "1.1"}, defaultVersion: "1.1"},
 	{id: "xsl", versions: []string{"1.0", "2.0", "3.0"}, defaultVersion: "3.0"},

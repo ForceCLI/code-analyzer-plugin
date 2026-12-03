@@ -12,7 +12,7 @@ import (
 	"github.com/ForceCLI/code-analyzer-plugin/engineapi"
 )
 
-// The message files are those of the code-analyzer sf plugin 5.16.0.
+// The message files are those of the code-analyzer sf plugin 5.17.0.
 //
 //go:embed messages/*.md
 var messageFiles embed.FS

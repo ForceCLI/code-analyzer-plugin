@@ -207,7 +207,7 @@
   },
   {
    "valid": false,
-   "code": "\nvar unscoped = this;\n\nfunction testFunction() {\n  let inFunction = this;\n}\nconst testLambda = () => {\n  const inLambda = this;\n};\n      ",
+   "code": "\nvar unscoped = this;\n      ",
    "options": [],
    "parser": "typescript",
    "sourceType": "module",
@@ -231,25 +231,32 @@
      "endColumn": 13,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nfunction testFunction() {\n  let inFunction = this;\n}\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-this-alias",
      "fatal": false,
      "message": "Unexpected aliasing of 'this' to local variable.",
-     "line": 5,
+     "line": 3,
      "column": 7,
-     "endLine": 5,
-     "endColumn": 17,
-     "fix": null,
-     "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/no-this-alias",
-     "fatal": false,
-     "message": "Unexpected aliasing of 'this' to local variable.",
-     "line": 8,
-     "column": 9,
-     "endLine": 8,
+     "endLine": 3,
      "endColumn": 17,
      "fix": null,
      "suggestions": []
@@ -258,7 +265,36 @@
   },
   {
    "valid": false,
-   "code": "\nclass TestClass {\n  constructor() {\n    const inConstructor = this;\n    const asThis: this = this;\n\n    const asString = 'this';\n    const asArray = [this];\n    const asArrayString = ['this'];\n  }\n\n  public act(scope: this = this) {\n    const inMemberFunction = this;\n    const { act } = this;\n    const { act, constructor } = this;\n    const [foo] = this;\n    const [foo, bar] = this;\n  }\n}\n      ",
+   "code": "\nconst testLambda = () => {\n  const inLambda = this;\n};\n      ",
+   "options": [],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-this-alias",
+     "fatal": false,
+     "message": "Unexpected aliasing of 'this' to local variable.",
+     "line": 3,
+     "column": 9,
+     "endLine": 3,
+     "endColumn": 17,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass TestClass {\n  constructor() {\n    const inConstructor = this;\n\n    const asString = 'this';\n    const asArray = [this];\n    const asArrayString = ['this'];\n  }\n}\n      ",
    "options": [
     {
      "allowDestructuring": false
@@ -286,69 +322,201 @@
      "endColumn": 24,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass TestClass {\n  constructor() {\n    const asThis: this = this;\n\n    const asString = 'this';\n    const asArray = [this];\n    const asArrayString = ['this'];\n  }\n}\n      ",
+   "options": [
+    {
+     "allowDestructuring": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-this-alias",
      "fatal": false,
      "message": "Unexpected aliasing of 'this' to local variable.",
-     "line": 5,
+     "line": 4,
      "column": 11,
-     "endLine": 5,
+     "endLine": 4,
      "endColumn": 23,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass TestClass {\n  public act(scope: this = this) {\n    const inMemberFunction = this;\n  }\n}\n      ",
+   "options": [
+    {
+     "allowDestructuring": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-this-alias",
      "fatal": false,
      "message": "Unexpected aliasing of 'this' to local variable.",
-     "line": 13,
+     "line": 4,
      "column": 11,
-     "endLine": 13,
+     "endLine": 4,
      "endColumn": 27,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass TestClass {\n  public act(scope: this = this) {\n    const { act } = this;\n  }\n}\n      ",
+   "options": [
+    {
+     "allowDestructuring": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-this-alias",
      "fatal": false,
      "message": "Unexpected aliasing of members of 'this' to local variables.",
-     "line": 14,
+     "line": 4,
      "column": 11,
-     "endLine": 14,
+     "endLine": 4,
      "endColumn": 18,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass TestClass {\n  public act(scope: this = this) {\n    const { act, constructor } = this;\n  }\n}\n      ",
+   "options": [
+    {
+     "allowDestructuring": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-this-alias",
      "fatal": false,
      "message": "Unexpected aliasing of members of 'this' to local variables.",
-     "line": 15,
+     "line": 4,
      "column": 11,
-     "endLine": 15,
+     "endLine": 4,
      "endColumn": 31,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass TestClass {\n  public act(scope: this = this) {\n    const [foo] = this;\n  }\n}\n      ",
+   "options": [
+    {
+     "allowDestructuring": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-this-alias",
      "fatal": false,
      "message": "Unexpected aliasing of members of 'this' to local variables.",
-     "line": 16,
+     "line": 4,
      "column": 11,
-     "endLine": 16,
+     "endLine": 4,
      "endColumn": 16,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass TestClass {\n  public act(scope: this = this) {\n    const [foo, bar] = this;\n  }\n}\n      ",
+   "options": [
+    {
+     "allowDestructuring": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-this-alias",
      "fatal": false,
      "message": "Unexpected aliasing of members of 'this' to local variables.",
-     "line": 17,
+     "line": 4,
      "column": 11,
-     "endLine": 17,
+     "endLine": 4,
      "endColumn": 21,
      "fix": null,
      "suggestions": []

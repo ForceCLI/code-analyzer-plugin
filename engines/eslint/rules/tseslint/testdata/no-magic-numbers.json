@@ -1155,7 +1155,7 @@
   },
   {
    "valid": false,
-   "code": "\nenum foo {\n  SECOND = 1000,\n  NUM = '0123456789',\n  NEG = -1,\n  POS = +1,\n}\n      ",
+   "code": "\nenum foo {\n  SECOND = 1000,\n  NUM = '0123456789',\n}\n      ",
    "options": [
     {
      "ignoreEnums": false
@@ -1183,25 +1183,36 @@
      "endColumn": 16,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nenum foo {\n  NUM = '0123456789',\n  NEG = -1,\n}\n      ",
+   "options": [
+    {
+     "ignoreEnums": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-magic-numbers",
      "fatal": false,
      "message": "No magic number: -1.",
-     "line": 5,
+     "line": 4,
      "column": 9,
-     "endLine": 5,
-     "endColumn": 11,
-     "fix": null,
-     "suggestions": []
-    },
-    {
-     "ruleId": "@typescript-eslint/no-magic-numbers",
-     "fatal": false,
-     "message": "No magic number: 1.",
-     "line": 6,
-     "column": 10,
-     "endLine": 6,
+     "endLine": 4,
      "endColumn": 11,
      "fix": null,
      "suggestions": []
@@ -1210,7 +1221,40 @@
   },
   {
    "valid": false,
-   "code": "\nclass Foo {\n  readonly A = 1;\n  readonly B = 2;\n  public static readonly C = 3;\n  static readonly D = 4;\n  readonly E = -5;\n  readonly F = +6;\n  private readonly G = 100n;\n}\n      ",
+   "code": "\nenum foo {\n  NUM = '0123456789',\n  POS = +1,\n}\n      ",
+   "options": [
+    {
+     "ignoreEnums": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
+    },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
+    {
+     "ruleId": "@typescript-eslint/no-magic-numbers",
+     "fatal": false,
+     "message": "No magic number: 1.",
+     "line": 4,
+     "column": 10,
+     "endLine": 4,
+     "endColumn": 11,
+     "fix": null,
+     "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  readonly A = 1;\n}\n      ",
    "options": [
     {
      "ignoreReadonlyClassProperties": false
@@ -1238,69 +1282,201 @@
      "endColumn": 17,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  readonly B = 2;\n}\n      ",
+   "options": [
+    {
+     "ignoreReadonlyClassProperties": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-magic-numbers",
      "fatal": false,
      "message": "No magic number: 2.",
-     "line": 4,
+     "line": 3,
      "column": 16,
-     "endLine": 4,
+     "endLine": 3,
      "endColumn": 17,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  public static readonly C = 3;\n}\n      ",
+   "options": [
+    {
+     "ignoreReadonlyClassProperties": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-magic-numbers",
      "fatal": false,
      "message": "No magic number: 3.",
-     "line": 5,
+     "line": 3,
      "column": 30,
-     "endLine": 5,
+     "endLine": 3,
      "endColumn": 31,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  static readonly D = 4;\n}\n      ",
+   "options": [
+    {
+     "ignoreReadonlyClassProperties": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-magic-numbers",
      "fatal": false,
      "message": "No magic number: 4.",
-     "line": 6,
+     "line": 3,
      "column": 23,
-     "endLine": 6,
+     "endLine": 3,
      "endColumn": 24,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  readonly E = -5;\n}\n      ",
+   "options": [
+    {
+     "ignoreReadonlyClassProperties": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-magic-numbers",
      "fatal": false,
      "message": "No magic number: -5.",
-     "line": 7,
+     "line": 3,
      "column": 16,
-     "endLine": 7,
+     "endLine": 3,
      "endColumn": 18,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  readonly F = +6;\n}\n      ",
+   "options": [
+    {
+     "ignoreReadonlyClassProperties": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-magic-numbers",
      "fatal": false,
      "message": "No magic number: 6.",
-     "line": 8,
+     "line": 3,
      "column": 17,
-     "endLine": 8,
+     "endLine": 3,
      "endColumn": 18,
      "fix": null,
      "suggestions": []
+    }
+   ]
+  },
+  {
+   "valid": false,
+   "code": "\nclass Foo {\n  private readonly G = 100n;\n}\n      ",
+   "options": [
+    {
+     "ignoreReadonlyClassProperties": false
+    }
+   ],
+   "parser": "typescript",
+   "sourceType": "module",
+   "filename": "file.ts",
+   "parserOptions": {
+    "ecmaFeatures": {
+     "jsx": true
     },
+    "jsxPragma": null,
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+   },
+   "messages": [
     {
      "ruleId": "@typescript-eslint/no-magic-numbers",
      "fatal": false,
      "message": "No magic number: 100n.",
-     "line": 9,
+     "line": 3,
      "column": 24,
-     "endLine": 9,
+     "endLine": 3,
      "endColumn": 28,
      "fix": null,
      "suggestions": []
