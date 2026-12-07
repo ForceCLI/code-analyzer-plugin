@@ -13,7 +13,7 @@ type xpathTree struct{}
 
 func (xpathTree) Children(n *Node) []*Node { return n.Children }
 
-func (xpathTree) Info(n *Node) xpath.Info {
+func (xpathTree) Info(n *Node, _ []xpath.Attribute) xpath.Info {
 	info := xpath.Info{
 		Kind:        xpath.Element,
 		Name:        n.XPathName(),

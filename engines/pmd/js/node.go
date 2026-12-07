@@ -119,7 +119,12 @@ func (n *Node) Local() bool { return n.local }
 // the getters of its node class that AttributeAxisIterator finds, with
 // their DomainConversion types.
 func (n *Node) XPathAttributes() []xpath.Attribute {
-	var attrs []xpath.Attribute
+	return n.AppendXPathAttributes(nil)
+}
+
+// AppendXPathAttributes appends the attributes XPathAttributes returns to
+// attrs and returns the result.
+func (n *Node) AppendXPathAttributes(attrs []xpath.Attribute) []xpath.Attribute {
 	if n.BadLocation {
 		for _, name := range []string{"BeginColumn", "BeginLine", "EndColumn", "EndLine"} {
 			attrs = append(attrs, xpath.Attribute{Name: name, Type: xpath.Untyped})

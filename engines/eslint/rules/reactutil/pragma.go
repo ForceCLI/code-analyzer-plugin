@@ -71,20 +71,38 @@ func GetFragmentFromContext(ctx *linter.RuleContext) string {
 	return pragma
 }
 
+type jsxAnnotationKey struct{}
+
+type jsxAnnotationResult struct {
+	pragma string
+	found  bool
+}
+
+// jsxAnnotation returns the object of the first @jsx comment's value, and
+// whether a comment has one.
+func jsxAnnotation(source *linter.SourceCode) (string, bool) {
+	r := source.Memo(jsxAnnotationKey{}, func() any {
+		for _, comment := range source.GetAllComments() {
+			// The annotation starts with the text @jsx.
+			if !strings.Contains(comment.Value, "@jsx") {
+				continue
+			}
+			if m := jsxAnnotationRegex.FindStringSubmatch(comment.Value); m != nil {
+				return jsxAnnotationResult{pragma: strings.SplitN(m[1], ".", 2)[0], found: true}
+			}
+		}
+		return jsxAnnotationResult{}
+	}).(jsxAnnotationResult)
+	return r.pragma, r.found
+}
+
 // GetFromContext returns the React pragma: the object of the first @jsx
 // comment's value, settings.react.pragma, or "React". An invalid name
 // gives "React".
 func GetFromContext(ctx *linter.RuleContext) string {
-	pragma := "React"
-	found := false
-	for _, comment := range ctx.SourceCode.GetAllComments() {
-		if m := jsxAnnotationRegex.FindStringSubmatch(comment.Value); m != nil {
-			pragma = strings.SplitN(m[1], ".", 2)[0]
-			found = true
-			break
-		}
-	}
+	pragma, found := jsxAnnotation(ctx.SourceCode)
 	if !found {
+		pragma = "React"
 		if s, ok := settingString(ctx, "pragma"); ok {
 			pragma = s
 		}

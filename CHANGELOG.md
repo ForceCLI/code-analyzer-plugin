@@ -2,6 +2,19 @@
 
 Versions are named `<upstream version>-force.<n>`: `<upstream version>` is the version of Salesforce Code Analyzer that the release ports, and `<n>` counts the releases of the port of that version.
 
+## 5.17.0-force.2
+
+Ports Code Analyzer 5.17.0, as 5.17.0-force.1 does. The eslint and pmd engines run faster; the violations they report are unchanged.
+
+### ESLint Engine
+
+- The react rules read a file's `@jsx` comment once, where they ran a regular expression over every comment of the file for each node they checked. The Recommended rules include `react/prop-types`, which checks each member expression. On the 378 JavaScript files of the Nonprofit Success Pack, all ESLint rules take 3.5 seconds instead of 28.7, and `jquery-ui-1.12.1.js` alone 2.1 seconds instead of 27.0.
+
+### PMD Engine
+
+- Building the XPath view of a file allocates one slice of attributes for all its nodes, where it allocated one per node, and each Apex node keeps a slice of exactly its attributes.
+- go-xml v2.3.1-typedvalue.2 evaluates `//T[p]` while it walks the descendants, where it built a sequence of every node of the file first, and it annotates attributes without waiting on a counter that all goroutines share. On the `force-app` folder of the Nonprofit Success Pack, all pmd rules (`-r pmd`) allocate 8.9 GB instead of 13.8, use 38 seconds of CPU instead of 56, and take 4.2 seconds instead of 5.2.
+
 ## 5.17.0-force.1
 
 Ports Code Analyzer 5.17.0. The commands, flags and messages of the plugin are unchanged in 5.17.0; the changes are in the engines.

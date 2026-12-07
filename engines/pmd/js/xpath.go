@@ -16,11 +16,11 @@ type xpathTree struct{}
 
 func (xpathTree) Children(n *Node) []*Node { return n.Children }
 
-func (xpathTree) Info(n *Node) xpath.Info {
+func (xpathTree) Info(n *Node, attrs []xpath.Attribute) xpath.Info {
 	return xpath.Info{
 		Kind:        xpath.Element,
 		Name:        n.Kind,
-		Attributes:  n.XPathAttributes(),
+		Attributes:  n.AppendXPathAttributes(attrs),
 		BeginLine:   n.BeginLine,
 		BeginColumn: n.BeginColumn,
 		EndLine:     n.EndLine,

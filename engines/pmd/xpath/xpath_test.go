@@ -23,7 +23,7 @@ type node struct {
 type tree struct{}
 
 func (tree) Children(n *node) []*node { return n.kids }
-func (tree) Info(n *node) Info {
+func (tree) Info(n *node, _ []Attribute) Info {
 	return Info{Kind: n.kind, Name: n.name, Text: n.text, Attributes: n.attrs,
 		BeginLine: n.line, BeginColumn: 1, EndLine: n.line, EndColumn: 10}
 }
@@ -338,6 +338,47 @@ func TestBuild_keeps_one_entry_per_node_and_none_per_attribute(t *testing.T) {
 // library of a document must not keep the document alive, or each rule
 // keeps the first document it ran on, syntax tree included, for the rest
 // of the run.
+// appendingTree is tree with an Info that appends the attributes to the
+// buffer Build passes, as the Apex and JavaScript trees do.
+type appendingTree struct{}
+
+func (appendingTree) Children(n *node) []*node { return n.kids }
+func (appendingTree) Info(n *node, attrs []Attribute) Info {
+	info := tree{}.Info(n, nil)
+	info.Attributes = append(attrs, n.attrs...)
+	return info
+}
+
+func TestBuild_gives_each_element_its_own_attributes_when_Info_appends_to_the_buffer(t *testing.T) {
+	root := el("Root", 1, []Attribute{attr("A", String, "root")},
+		el("Many", 2, []Attribute{attr("A", String, "many"), attr("B", Integer, "2"), attr("C", Boolean, "true")},
+			el("One", 3, []Attribute{attr("A", String, "one")}),
+			el("None", 4, nil),
+		),
+		el("Two", 5, []Attribute{attr("B", Integer, "5"), attr("A", String, "two")}),
+	)
+	d := Build[*node](appendingTree{}, root, "Foo.cls")
+	for _, c := range []struct{ expr, want string }{
+		{`/Root/@A`, "root"},
+		{`//Many/(@* ! string())`, "many 2 true"},
+		{`//One/(@* ! name())`, "A"},
+		{`//One/@A`, "one"},
+		{`count(//None/@*)`, "0"},
+		{`//Two/(@* ! name())`, "B A"},
+		{`//*[@B = 5]/@A`, "two"},
+		{`//*[@C]/name()`, "Many"},
+	} {
+		got, err := strs(t, d, c.expr, nil)
+		if err != nil {
+			t.Errorf("%s: %v", c.expr, err)
+			continue
+		}
+		if strings.Join(got, " ") != c.want {
+			t.Errorf("%s = %q, want %q", c.expr, got, c.want)
+		}
+	}
+}
+
 func TestDocument_is_released_after_a_query_with_function_calls_ran_on_it(t *testing.T) {
 	q, err := Compile(`//Block[pmd:startLine(.) = 3 and pmd:fileName() = 'Foo.cls' and count(@*) > 0]`, nil)
 	if err != nil {

@@ -12,9 +12,8 @@ type xpathTree struct{}
 
 func (xpathTree) Children(n *Node) []*Node { return n.Children }
 
-func (xpathTree) Info(n *Node) xpath.Info {
-	attrs := make([]xpath.Attribute, len(n.attributes))
-	for i, a := range n.attributes {
+func (xpathTree) Info(n *Node, attrs []xpath.Attribute) xpath.Info {
+	for _, a := range n.attributes {
 		x := xpath.Attribute{Name: a.Name, Value: a.Value}
 		switch a.Type {
 		case AttrBoolean:
@@ -27,7 +26,7 @@ func (xpathTree) Info(n *Node) xpath.Info {
 		default:
 			x.Type = xpath.String
 		}
-		attrs[i] = x
+		attrs = append(attrs, x)
 	}
 	return xpath.Info{
 		Kind:        xpath.Element,

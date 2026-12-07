@@ -2,7 +2,7 @@ package apex
 
 import (
 	"regexp"
-	"sort"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -65,8 +65,11 @@ func (s *attrSet) list(name string, v []string) {
 // public no-argument methods of the PMD node classes that return a
 // primitive, a String, an enum or a List of those (see AttributeAxisIterator).
 func computeAttributes(root *Node) {
+	// s collects each node's attributes in turn; the node keeps a copy of
+	// exactly their length.
+	s := &attrSet{}
 	root.Walk(func(n *Node) bool {
-		s := &attrSet{}
+		s.attrs = s.attrs[:0]
 		s.integer("BeginLine", n.BeginLine)
 		s.integer("BeginColumn", n.BeginColumn)
 		s.integer("EndLine", n.EndLine)
@@ -75,8 +78,8 @@ func computeAttributes(root *Node) {
 		s.str("Image", n.image())
 		s.boolean("RealLoc", n.RealLoc())
 		n.kindAttributes(s)
-		sort.SliceStable(s.attrs, func(i, j int) bool { return s.attrs[i].Name < s.attrs[j].Name })
-		n.attributes = s.attrs
+		slices.SortStableFunc(s.attrs, func(a, b Attribute) int { return strings.Compare(a.Name, b.Name) })
+		n.attributes = slices.Clone(s.attrs)
 		return true
 	})
 }

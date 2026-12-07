@@ -83,7 +83,12 @@ type Info struct {
 // Tree gives Build access to a syntax tree with nodes of type N.
 type Tree[N comparable] interface {
 	Children(n N) []N
-	Info(n N) Info
+	// Info returns what XPath sees of n. attrs has length zero; Info may
+	// append n's attributes to it and return the result as Attributes.
+	// Build reads the attributes before it calls Info again, and passes
+	// the same array to every call, so a tree that appends to attrs
+	// allocates no slice per node.
+	Info(n N, attrs []Attribute) Info
 }
 
 // Document is the XDM view of one syntax tree. It is read-only once built
@@ -146,9 +151,10 @@ func Build[N comparable](t Tree[N], root N, fileName string) *Document[N] {
 	x := xdm.NewTree()
 	d := &Document[N]{root: root, tree: x}
 	d.set(x.Root, root, Info{})
+	var attrs []Attribute
 	var add func(parent *xdm.Node, n N)
 	add = func(parent *xdm.Node, n N) {
-		info := t.Info(n)
+		info := t.Info(n, attrs[:0])
 		var e *xdm.Node
 		switch info.Kind {
 		case Text:
@@ -160,6 +166,9 @@ func Build[N comparable](t Tree[N], root N, fileName string) *Document[N] {
 			for _, a := range info.Attributes {
 				appendAttribute(e, a)
 			}
+		}
+		if cap(info.Attributes) > cap(attrs) {
+			attrs = info.Attributes
 		}
 		info.Attributes = nil
 		d.set(e, n, info)

@@ -6,6 +6,7 @@ import (
 	"github.com/octoberswimmer/skyfire/eshtml"
 	"regexp"
 	"strings"
+	"sync"
 	"unicode/utf8"
 
 	"github.com/ForceCLI/code-analyzer-plugin/engines/eslint/scope"
@@ -64,6 +65,33 @@ type SourceCode struct {
 	inlineGlobals   map[string]*inlineGlobal
 	inlineGlobalIDs []string
 	exported        []string
+
+	memoMu sync.Mutex
+	memo   map[any]any
+}
+
+// Memo returns the value compute returns for key, for values derived from
+// the whole file that several rules or nodes need. compute runs without a
+// lock held, so it may call Memo; when two calls compute the same key at
+// once, both return the value stored first.
+func (s *SourceCode) Memo(key any, compute func() any) any {
+	s.memoMu.Lock()
+	v, ok := s.memo[key]
+	s.memoMu.Unlock()
+	if ok {
+		return v
+	}
+	v = compute()
+	s.memoMu.Lock()
+	defer s.memoMu.Unlock()
+	if stored, ok := s.memo[key]; ok {
+		return stored
+	}
+	if s.memo == nil {
+		s.memo = map[any]any{}
+	}
+	s.memo[key] = v
+	return v
 }
 
 // SourceCodeOptions are the optional parts of a SourceCode.
